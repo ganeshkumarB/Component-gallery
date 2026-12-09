@@ -56,6 +56,19 @@
       "V" + r2(y + tl) + (tl ? "A" + r2(tl) + " " + r2(tl) + " 0 0 1 " + r2(x + tl) + " " + r2(y) : "") + "Z";
     return '<path d="' + d + '" ' + attrs + "/>";
   }
+  /* a CSS length against a reference size: px, %, or calc(a% ± bpx) */
+  function cssLen(v, ref) {
+    v = String(v || "0").trim();
+    var m = v.match(/^calc\((.*)\)$/);
+    if (m) { var sum = 0, sign = 1; m[1].replace(/\(|\)/g, "").split(/\s+/).forEach(function (t) { if (t === "+") sign = 1; else if (t === "-") sign = -1; else if (t) { sum += sign * cssLen(t, ref); sign = 1; } }); return sum; }
+    return /%$/.test(v) ? px(v) / 100 * ref : px(v);
+  }
+  function splitSpace(s) { /* split on spaces outside parentheses */
+    var out = [], depth = 0, cur = "";
+    for (var i = 0; i < s.length; i++) { var c = s[i]; if (c === "(") depth++; else if (c === ")") depth--; if (/\s/.test(c) && depth === 0) { if (cur) out.push(cur); cur = ""; } else cur += c; }
+    if (cur) out.push(cur);
+    return out;
+  }
   function inset(r, d) { return r.map(function (v) { return Math.max(0, v - d); }); }
 
   /* ---------- one export ---------- */
@@ -527,9 +540,9 @@
     /* clip-path: polygon(), circle() and inset() clip the whole element, as a Figma mask */
     var cp = cs.clipPath, cshape = "";
     if (out && cp && cp !== "none") {
-      var W = rect.width, H = rect.height, len = function (v, ref) { return /%$/.test(v) ? px(v) / 100 * ref : px(v); }, m2;
+      var W = rect.width, H = rect.height, len = cssLen, m2;
       if ((m2 = cp.match(/^polygon\((.*)\)$/))) {
-        var pts = splitTop(m2[1].replace(/^(nonzero|evenodd)\s*,/, "")).map(function (pt) { var v = pt.trim().split(/\s+/); return r2(x + len(v[0], W)) + "," + r2(y + len(v[1], H)); });
+        var pts = splitTop(m2[1].replace(/^(nonzero|evenodd)\s*,/, "")).map(function (pt) { var v = splitSpace(pt.trim()); return r2(x + len(v[0], W)) + "," + r2(y + len(v[1], H)); });
         cshape = '<polygon points="' + pts.join(" ") + '"/>';
       } else if ((m2 = cp.match(/^circle\(([^)]*)\)$/))) {
         var cr0 = m2[1].split(/\s+at\s+/), rad = /%$/.test(cr0[0]) ? px(cr0[0]) / 100 * Math.sqrt((W * W + H * H) / 2) : (px(cr0[0]) || Math.min(W, H) / 2);
@@ -579,5 +592,587 @@
       '<g id="' + esc(name || "UI Gallery") + '">' + body + "</g></svg>";
   }
 
-  window.UGFigma = { toSVG: toSVG };
+
+  /* =====================================================================
+     Layout tree for the UI Gallery Figma plugin.
+     The same rendered specimen, read as nested auto-layout frames: direction, gap, padding,
+     alignment, hug / fill / fixed sizing, fills, strokes, radii, effects and styled text.
+     Things auto layout cannot draw (ring masks, native checkboxes, clip-paths, rotated parts)
+     become small vectors (the SVG drawing above) placed inside the frames.
+     ===================================================================== */
+  function rgba(c) { return c ? { r: parseInt(c.hex.substr(1, 2), 16) / 255, g: parseInt(c.hex.substr(3, 2), 16) / 255, b: parseInt(c.hex.substr(5, 2), 16) / 255, a: c.a } : null; }
+  function colA(s) { var c = col(s); if (!c && /^(transparent|rgba\(|color\(|#[0-9a-f]{4}$|#[0-9a-f]{8}$)/i.test(String(s).trim())) c = { hex: "#000000", a: 0 }; return c; }
+  function R(r) { return { x: r.left, y: r.top, w: r.width, h: r.height }; }
+  function near(a, b, t) { return Math.abs(a - b) <= (t == null ? 1.5 : t); }
+  function boxPad(cs) { return [px(cs.paddingTop) + px(cs.borderTopWidth), px(cs.paddingRight) + px(cs.borderRightWidth), px(cs.paddingBottom) + px(cs.borderBottomWidth), px(cs.paddingLeft) + px(cs.borderLeftWidth)]; }
+  var BLOCKISH = /^(block|flex|grid|table|list-item|flow-root|table-row-group|table-header-group|table-footer-group|table-row|table-caption)$/;
+
+  /* gradients → Figma paints (gradientTransform maps node space to gradient space) */
+  function gradPaint(g, w, h) {
+    var kind = /^(repeating-)?conic/.test(g) ? "A" : (/^(repeating-)?radial/.test(g) ? "R" : (/^(repeating-)?linear/.test(g) ? "L" : null));
+    if (!kind) return null;
+    var inner = g.slice(g.indexOf("(") + 1, g.lastIndexOf(")")), parts = splitTop(inner), head = "";
+    var stripPos = function (p) { return p.replace(/\s+(-?[\d.]+(deg|%|px|turn))(\s+-?[\d.]+(deg|%|px|turn))?$/, "").trim(); };
+    if (parts.length && !colA(stripPos(parts[0]))) head = parts.shift();
+    var stops = [];
+    parts.forEach(function (p) {
+      var c = colA(stripPos(p)); if (!c) return;
+      var pos = (p.slice(stripPos(p).length).match(/-?[\d.]+(deg|%|px|turn)/g) || []).map(function (v) {
+        if (/%$/.test(v)) return px(v) / 100;
+        if (/deg$/.test(v)) return px(v) / 360;
+        if (/turn$/.test(v)) return px(v);
+        return px(v) / Math.max(1, kind === "L" ? w : Math.max(w, h)); /* px stops, roughly */
+      });
+      if (!pos.length) stops.push({ p: null, c: c }); else pos.forEach(function (q) { stops.push({ p: q, c: c }); });
+    });
+    if (!stops.length) return null;
+    if (stops[0].p == null) stops[0].p = 0;
+    if (stops[stops.length - 1].p == null) stops[stops.length - 1].p = 1;
+    for (var i = 1; i < stops.length; i++) if (stops[i].p == null) { var j = i; while (stops[j].p == null) j++; for (var k = i; k < j; k++) stops[k].p = stops[i - 1].p + (stops[j].p - stops[i - 1].p) * (k - i + 1) / (j - i + 1); }
+    for (var n = 1; n < stops.length; n++) stops[n].p = Math.max(stops[n].p, stops[n - 1].p);
+    var st = stops.map(function (s) { return { p: Math.max(0, Math.min(1, s.p)), c: rgba(s.c) }; });
+    if (stops.length === 1) return { k: "S", c: st[0].c };
+    var m;
+    if (kind === "L") {
+      var ang = 180, mm;
+      if ((mm = head.match(/(-?[\d.]+)deg/))) ang = px(mm[1]);
+      else if ((mm = head.match(/(-?[\d.]+)turn/))) ang = px(mm[1]) * 360;
+      else if (/^to /.test(head)) {
+        var t = head.slice(3).trim().split(/\s+/).sort().join(" "), map = { "top": 0, "right": 90, "bottom": 180, "left": 270, "right top": 45, "bottom right": 135, "bottom left": 225, "left top": 315 };
+        ang = map[t] != null ? map[t] : 180;
+        if (/ /.test(t)) ang = (t === "right top" ? 90 - Math.atan2(w, h) * 180 / Math.PI : t === "bottom right" ? 90 + Math.atan2(w, h) * 180 / Math.PI : t === "bottom left" ? 270 - Math.atan2(w, h) * 180 / Math.PI : 270 + Math.atan2(w, h) * 180 / Math.PI);
+      }
+      var a = ang * Math.PI / 180, L = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a)), dx = Math.sin(a), dy = -Math.cos(a);
+      var S = { x: (w / 2 - dx * L / 2) / w, y: (h / 2 - dy * L / 2) / h }, E = { x: (w / 2 + dx * L / 2) / w, y: (h / 2 + dy * L / 2) / h };
+      var v = { x: E.x - S.x, y: E.y - S.y }, nn = v.x * v.x + v.y * v.y || 1, A = v.x / nn, B = v.y / nn, C = -v.y / nn, D = v.x / nn;
+      m = [[A, B, -(A * S.x + B * S.y)], [C, D, 0.5 - (C * S.x + D * S.y)]];
+    } else if (kind === "R") {
+      var at = (head.match(/at\s+([^,]+)$/) || [])[1], cxn = 0.5, cyn = 0.5;
+      if (at) { var ps = at.trim().split(/\s+/), kw = { left: 0, center: 0.5, right: 1, top: 0, bottom: 1 }; var f1 = function (s, ref) { return kw[s] != null ? kw[s] : (/%$/.test(s) ? px(s) / 100 : px(s) / ref); }; cxn = f1(ps[0], w); cyn = f1(ps[1] || "center", h); }
+      var circle = /circle/.test(head), closest = /closest-side/.test(head), fside = /farthest-side/.test(head), rx, ry;
+      if (fside) { rx = Math.max(cxn, 1 - cxn); ry = Math.max(cyn, 1 - cyn); }
+      else if (closest) { rx = Math.min(cxn, 1 - cxn); ry = Math.min(cyn, 1 - cyn); }
+      else { rx = Math.SQRT2 * Math.max(cxn, 1 - cxn); ry = Math.SQRT2 * Math.max(cyn, 1 - cyn); }
+      if (circle) { var rp = Math.max(rx * w, ry * h); if (closest) rp = Math.min(rx * w, ry * h); rx = rp / w; ry = rp / h; }
+      rx = rx || 0.5; ry = ry || 0.5;
+      m = [[0.5 / rx, 0, 0.5 - cxn * 0.5 / rx], [0, 0.5 / ry, 0.5 - cyn * 0.5 / ry]];
+    } else { /* conic: Figma's angular starts at 3 o'clock, CSS at 12, both clockwise */
+      var fm = head.match(/from\s+(-?[\d.]+)(deg|turn)/), f0 = fm ? px(fm[1]) * (fm[2] === "turn" ? 360 : 1) : 0, fr = f0 * Math.PI / 180, sn = Math.sin(fr), cn = Math.cos(fr);
+      m = [[sn, -cn, 0.5 - 0.5 * sn + 0.5 * cn], [cn, sn, 0.5 - 0.5 * cn - 0.5 * sn]];
+    }
+    return { k: kind, m: m.map(function (row) { return row.map(function (q) { return Math.round(q * 10000) / 10000; }); }), st: st };
+  }
+
+  function Tree(root) { this.root = root; this.names = {}; }
+  Tree.prototype.name = Export.prototype.name;
+
+  /* fills, strokes, radii, effects, opacity: the frame's own look */
+  Tree.prototype.look = function (n, cs, w, h, skipBg) {
+    var fills = [], strokePaint = null;
+    if (!skipBg) {
+      var layers = cs.backgroundImage && cs.backgroundImage !== "none" ? splitTop(cs.backgroundImage) : [], clips = splitTop(cs.backgroundClip || "border-box");
+      var clipOf = function (i) { return clips[i % clips.length] || "border-box"; };
+      var bw0 = px(cs.borderTopWidth), clearBorder = bw0 > 0 && !col(cs.borderTopColor);
+      var bg = col(cs.backgroundColor); if (bg) fills.push({ k: "S", c: rgba(bg) });
+      var sizes = splitTop(cs.backgroundSize || "auto"), poss = splitTop(cs.backgroundPosition || "0% 0%"), reps = splitTop(cs.backgroundRepeat || "repeat");
+      for (var i = layers.length - 1; i >= 0; i--) {
+        /* a layer with its own size that does not repeat (a dot, a bar): its own small rectangle, placed absolutely */
+        var bs = splitSpace(sizes[i % sizes.length] || "auto"), rep = reps[i % reps.length] || "repeat";
+        if (/no-repeat/.test(rep) && bs[0] !== "auto" && !/cover|contain/.test(bs[0])) {
+          var lw = cssLen(bs[0], w), lh = bs[1] && bs[1] !== "auto" ? cssLen(bs[1], h) : lw;
+          if (lw < w - 0.5 || lh < h - 0.5) {
+            var lp = gradPaint(layers[i], lw, lh); if (!lp) continue;
+            var pp = splitSpace(poss[i % poss.length] || "0% 0%");
+            var lx = /%$/.test(pp[0]) ? px(pp[0]) / 100 * (w - lw) : cssLen(pp[0], w), ly = /%$/.test(pp[1] || "50%") ? px(pp[1] || "50%") / 100 * (h - lh) : cssLen(pp[1], h);
+            (n._bgRel = n._bgRel || []).unshift({ p: lp, x: lx, y: ly, w: lw, h: lh });
+            continue;
+          }
+        }
+        var gp = gradPaint(layers[i], w, h); if (!gp) continue;
+        /* "gradient border": the bottom layer paints the border box under a padding-box fill, through a clear border */
+        if (clearBorder && clipOf(i) === "border-box" && layers.some(function (_, j) { return j < i && clipOf(j) === "padding-box"; })) { strokePaint = gp; continue; }
+        fills.push(gp);
+      }
+    }
+    if (fills.length) n.fills = fills;
+    if (strokePaint) n.stroke = { p: strokePaint, w: ["Top", "Right", "Bottom", "Left"].map(function (k) { return px(cs["border" + k + "Width"]); }) };
+    var sides = ["Top", "Right", "Bottom", "Left"].map(function (k) { var on = cs["border" + k + "Style"] !== "none" && cs["border" + k + "Style"] !== "hidden"; return { w: on ? px(cs["border" + k + "Width"]) : 0, c: col(cs["border" + k + "Color"]), s: cs["border" + k + "Style"] }; });
+    var vis = sides.filter(function (s) { return s.w > 0 && s.c; });
+    if (vis.length && !strokePaint) {
+      var main = vis.slice().sort(function (a, b) { return b.w - a.w; })[0];
+      n.stroke = { c: rgba(main.c), w: sides.map(function (s) { return s.c ? s.w : 0; }) };
+      if (main.s === "dashed") n.stroke.dash = [main.w * 3, main.w * 2]; else if (main.s === "dotted") n.stroke.dash = [main.w, main.w];
+    }
+    var r = radii(cs, w, h); if (r.some(function (v) { return v > 0; })) n.r = r.map(r2);
+    var fx = [];
+    shadows(cs.boxShadow).reverse().forEach(function (s) { fx.push({ k: s.inset ? "I" : "D", c: rgba(s.c), x: s.x, y: s.y, b: s.blur, s: s.spread }); });
+    var bf = (cs.backdropFilter || cs.webkitBackdropFilter || "").match(/blur\(([\d.]+)px\)/); if (bf) fx.push({ k: "BB", b: px(bf[1]) });
+    var lf = (cs.filter || "").match(/blur\(([\d.]+)px\)/); if (lf) fx.push({ k: "LB", b: px(lf[1]) });
+    (cs.filter || "").replace(/drop-shadow\(([^()]*(\([^()]*\))?[^()]*)\)/g, function (_, inner) { var s = shadows(inner)[0]; if (s) fx.push({ k: "D", c: rgba(s.c), x: s.x, y: s.y, b: s.blur, s: 0 }); });
+    if (fx.length) n.fx = fx;
+    if (cs.opacity !== "1") n.op = px(cs.opacity);
+    return n;
+  };
+  function decorated(cs) {
+    return col(cs.backgroundColor) || (cs.backgroundImage && cs.backgroundImage !== "none") || cs.boxShadow !== "none" ||
+      ["Top", "Right", "Bottom", "Left"].some(function (k) { return px(cs["border" + k + "Width"]) > 0 && cs["border" + k + "Style"] !== "none"; }) ||
+      px(cs.paddingTop) + px(cs.paddingRight) + px(cs.paddingBottom) + px(cs.paddingLeft) > 0 || px(cs.borderTopLeftRadius) > 0 || (cs.backdropFilter && cs.backdropFilter !== "none");
+  }
+
+  /* styled text runs for a text block: text nodes, <br> and inline elements in reading order */
+  function runStyle(cs) {
+    var fc = cs.webkitTextFillColor && col(cs.webkitTextFillColor) && cs.webkitTextFillColor !== cs.color ? col(cs.webkitTextFillColor) : col(cs.color);
+    var dl = cs.textDecorationLine || "";
+    return { f: family(cs), w: parseInt(cs.fontWeight, 10) || 400, i: cs.fontStyle === "italic", s: px(cs.fontSize), c: rgba(fc) || { r: 0, g: 0, b: 0, a: 1 },
+      d: dl.indexOf("underline") > -1 ? "U" : (dl.indexOf("line-through") > -1 ? "S" : ""), ls: cs.letterSpacing === "normal" ? 0 : r2(px(cs.letterSpacing)),
+      lh: cs.lineHeight === "normal" ? 0 : r2(px(cs.lineHeight)), tc: cs.textTransform === "uppercase" ? "U" : cs.textTransform === "lowercase" ? "L" : cs.textTransform === "capitalize" ? "T" : "" };
+  }
+  var mctx;
+  function spaces(w, cs) { /* as many spaces as fill w px in this font */
+    mctx = mctx || document.createElement("canvas").getContext("2d");
+    mctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    var sw = mctx.measureText(" ").width + px(cs.letterSpacing) || 4;
+    return new Array(Math.max(1, Math.round(w / sw)) + 1).join(" ");
+  }
+  function pseudoText(cs) { var m = (cs.content || "").match(/^"(.*)"$/); return m ? m[1].replace(/\\([0-9a-f]{1,6})\s?/gi, function (_, h) { return String.fromCodePoint(parseInt(h, 16)); }) : ""; }
+  function isAbs(cs) { return cs.position === "absolute" || cs.position === "fixed"; }
+  function pseudoOn(el, which) { var cs = getComputedStyle(el, which); return cs && cs.content !== "none" && cs.content !== "normal" && cs.display !== "none" ? cs : null; }
+  /* can this element be one Figma text layer? only text, <br> and plain inline elements inside */
+  function textOnly(el) {
+    var hasText = false, ok = true;
+    (function walk(e, top) {
+      ["::before", "::after"].forEach(function (w) { var p = pseudoOn(e, w); if (!p || isAbs(p)) return; if (p.display !== "inline" || decorated(p) && !pseudoText(p)) ok = false; else if (pseudoText(p)) hasText = true; });
+      for (var c = e.firstChild; c && ok; c = c.nextSibling) {
+        if (c.nodeType === 3) { if (/\S/.test(c.nodeValue)) hasText = true; continue; }
+        if (c.nodeType !== 1) continue;
+        var t = c.tagName.toLowerCase(); if (t === "br") continue;
+        var ccs = getComputedStyle(c); if (ccs.display === "none") continue;
+        if (top && isAbs(ccs)) continue; /* drawn as an absolute child */
+        if (/^(svg|img|input|textarea|select|progress|meter|canvas|video)$/.test(t)) { ok = false; return; }
+        /* an undecorated inline-block (a text-styled button or link) still reads as part of the sentence */
+        if (ccs.display !== "inline" && !(/^inline-(block|flex)$/.test(ccs.display) && !decorated(ccs) && !px(ccs.paddingLeft) && !px(ccs.paddingRight))) { ok = false; return; }
+        if (t === "button" && ccs.display === "inline" && decorated(ccs)) { ok = false; return; }
+        walk(c, false);
+      }
+    })(el, true);
+    return ok && hasText;
+  }
+  Tree.prototype.runs = function (el) {
+    var segs = [];
+    /* Figma text has no margins: side margin and padding of inline parts become spaces of about the same width */
+    var gapL = function (c) { return px(c.marginLeft) + px(c.paddingLeft); }, gapR = function (c) { return px(c.marginRight) + px(c.paddingRight); };
+    var pad = function (w, c) { if (w > 1.5) segs.push({ t: spaces(w, c), cs: c, pre: true }); };
+    var pseudo = function (p) { pad(gapL(p), p); segs.push({ t: pseudoText(p), cs: p, pre: true }); pad(gapR(p), p); };
+    (function walk(e, cs, top) {
+      if (!top) pad(gapL(cs), cs);
+      var b = pseudoOn(e, "::before"); if (b && !isAbs(b) && pseudoText(b)) pseudo(b);
+      for (var c = e.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) segs.push({ t: c.nodeValue, cs: cs, pre: /^pre/.test(cs.whiteSpace) || cs.whiteSpace === "break-spaces" });
+        else if (c.nodeType === 1) {
+          var ccs = getComputedStyle(c); if (ccs.display === "none" || (top && isAbs(ccs))) continue;
+          if (c.tagName.toLowerCase() === "br") segs.push({ t: "\n", cs: cs, pre: true }); else walk(c, ccs, false);
+        }
+      }
+      var a = pseudoOn(e, "::after"); if (a && !isAbs(a) && pseudoText(a)) pseudo(a);
+      if (!top) pad(gapR(cs), cs);
+    })(el, getComputedStyle(el), true);
+    var out = "", runs = [];
+    segs.forEach(function (s) {
+      var t = s.pre ? s.t : s.t.replace(/[\t\n\r ]+/g, " ");
+      if (!s.pre && / $/.test(out) && /^ /.test(t)) t = t.slice(1);
+      if (!t) return;
+      var st = runStyle(s.cs), tc = textCase(t, s.cs);
+      runs.push({ a: out.length, b: out.length + tc.length, st: st });
+      out += tc;
+    });
+    var lead = out.length - out.replace(/^[ \n]+/, "").length; out = out.replace(/^[ \n]+/, "");
+    var trimmed = out.replace(/[ \n]+$/, ""), cut = out.length - trimmed.length; out = trimmed;
+    runs = runs.map(function (r) { return { a: Math.max(0, r.a - lead), b: Math.min(out.length, r.b - lead), st: r.st }; }).filter(function (r) { return r.b > r.a; });
+    /* merge neighbours with the same style */
+    var merged = [];
+    runs.forEach(function (r) { var p = merged[merged.length - 1]; if (p && JSON.stringify(p.st) === JSON.stringify(r.st) && p.b === r.a) p.b = r.b; else merged.push(r); });
+    return { chars: out, runs: merged, cut: cut };
+  };
+  /* rects of the text a reader sees: skips text inside absolutely positioned or hidden parts */
+  function textRects(el) {
+    var out = [], rg = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (var t = w.nextNode(); t; t = w.nextNode()) {
+      if (!/\S/.test(t.nodeValue)) continue;
+      var hidden = false;
+      for (var a = t.parentElement; a && a !== el.parentElement; a = a.parentElement) { var acs = getComputedStyle(a); if (a !== el && isAbs(acs) || acs.display === "none" || acs.visibility === "hidden") { hidden = true; break; } }
+      if (hidden) continue;
+      rg.selectNodeContents(t);
+      Array.prototype.forEach.call(rg.getClientRects(), function (q) { if (q.width > 0.5 && q.height > 0.5) out.push(q); });
+    }
+    return out;
+  }
+  function lineCount(el) {
+    var tops = []; textRects(el).forEach(function (q) { if (!tops.some(function (t) { return near(t, q.top, 3); })) tops.push(q.top); });
+    return tops.length || 1;
+  }
+  function textNode(chars, runs, align) { return { t: "T", chars: chars, runs: runs.map(function (r) { var o = { a: r.a, b: r.b }; for (var k in r.st) o[k] = r.st[k]; return o; }), al: align }; }
+  function alignOf(cs) { var a = cs.textAlign; return a === "center" || a === "-webkit-center" ? "CENTER" : (a === "right" || a === "end" || a === "-webkit-right" ? "RIGHT" : (a === "justify" ? "JUSTIFIED" : "LEFT")); }
+
+  /* a vector stand-in, drawn with the SVG exporter above, for what auto layout cannot express */
+  Tree.prototype.vec = function (el, box, which) {
+    var ex = new Export(this.root); ex.ox = box.x; ex.oy = box.y;
+    var body = which ? ex.pseudo(el, which, el.getBoundingClientRect(), getComputedStyle(el)) : ex.node(el);
+    if (!body) return null;
+    var w = Math.max(1, Math.ceil(box.w)), h = Math.max(1, Math.ceil(box.h));
+    return { t: "V", svg: '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" fill="none">' + (ex.defs.length ? "<defs>" + ex.defs.join("") + "</defs>" : "") + body + "</svg>", _r: { x: box.x, y: box.y, w: w, h: h } };
+  };
+  function needsVector(el, cs, tag) {
+    if (tag === "progress" || tag === "meter") return true;
+    if (tag === "input" && /^(checkbox|radio)$/.test((el.getAttribute("type") || "").toLowerCase()) && cs.appearance !== "none" && cs.webkitAppearance !== "none") return true;
+    if (cs.clipPath && cs.clipPath !== "none") return true;
+    var r = el.getBoundingClientRect();
+    if (ringMask(cs, r.width)) return true;
+    if (/repeating-/.test(cs.backgroundImage) && !el.firstElementChild && !/\S/.test(el.textContent)) return true;
+    if (cs.transform && cs.transform !== "none") { var m = cs.transform.match(/matrix\(([^)]+)\)/); if (!m) return true; var v = m[1].split(",").map(px); if (!near(v[0], 1, 0.01) || !near(v[1], 0, 0.01) || !near(v[2], 0, 0.01) || !near(v[3], 1, 0.01)) return true; }
+    return false;
+  }
+
+  /* one element → a frame, a text layer or a vector */
+  Tree.prototype.el = function (el) {
+    if (el.nodeType !== 1) return null;
+    var tag = el.tagName.toLowerCase();
+    if (/^(script|style|template|option|datalist|br)$/.test(tag)) return null;
+    if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return null;
+    var cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0" || cs.display === "contents") return null;
+    var rect = el.getBoundingClientRect(), box = R(rect);
+    if (rect.width <= 1 && rect.height <= 1) return null; /* visually hidden */
+    if (rect.width < 0.5 || rect.height < 0.5) return null; /* scaled to nothing (a fill waiting for hover) */
+    var node;
+    if (tag === "svg") {
+      var ex = new Export(this.root); ex.ox = box.x; ex.oy = box.y;
+      var w = Math.max(1, Math.round(box.w * 100) / 100), h = Math.max(1, Math.round(box.h * 100) / 100);
+      node = { t: "V", svg: '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" fill="none">' + ex.svg(el, rect) + "</svg>", _r: box };
+    } else if (needsVector(el, cs, tag)) node = this.vec(el, box);
+    else if (/^(input|textarea|select)$/.test(tag)) node = this.field(el, cs, box, tag);
+    else if (textOnly(el)) node = this.textBlock(el, cs, box);
+    else node = this.frame(el, cs, box);
+    if (!node) return null;
+    node.n = node.n || this.name(el);
+    node._r = node._r || box; node._el = el;
+    node._cs = { position: cs.position, zIndex: cs.zIndex, display: cs.display, flexGrow: cs.flexGrow, alignSelf: cs.alignSelf, marginLeft: cs.marginLeft, marginRight: cs.marginRight, marginTop: cs.marginTop, marginBottom: cs.marginBottom };
+    if (isAbs(cs)) node.abs = 1;
+    return node;
+  };
+  Tree.prototype.textBlock = function (el, cs, box) {
+    var rr = this.runs(el); if (!rr.chars) return null;
+    var t = textNode(rr.chars, rr.runs, alignOf(cs));
+    if (cs.backgroundClip === "text" || cs.webkitBackgroundClip === "text") { var g = (cs.backgroundImage || "").match(/(linear|radial|conic)-gradient\(.*\)/); var gp = g && gradPaint(splitTop(cs.backgroundImage)[0], box.w, box.h); if (gp) t.gf = gp; }
+    var lines = lineCount(el), pad = boxPad(cs), inner = { x: box.x + pad[3], y: box.y + pad[0], w: box.w - pad[1] - pad[3], h: box.h - pad[0] - pad[2] };
+    var trunc = cs.textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth + 1;
+    t.lines = lines; if (trunc) t.trunc = 1;
+    var abs = this.absKids(el, box);
+    var deco = decorated(cs) && !(cs.backgroundClip === "text" || cs.webkitBackgroundClip === "text");
+    if (!deco && !abs.length) { /* plain text element: one text layer the size of the element */
+      t._r = box; t.n = this.name(el);
+      t._block = BLOCKISH.test(cs.display);
+      var q0 = textRects(el); t._tw = q0.length ? Math.max.apply(null, q0.map(function (q) { return q.right; })) - Math.min.apply(null, q0.map(function (q) { return q.left; })) : 0; /* the text's own width, to tell a stretched box from a hugging one */
+      return t;
+    }
+    /* decorated text (a pill, a label with padding): a frame that hugs a text layer */
+    var qs = textRects(el), tb = inner;
+    if (qs.length) { var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; qs.forEach(function (q) { x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top); x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom); }); tb = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+    if (lines > 1 || trunc) { tb.x = inner.x; tb.w = inner.w; } /* wrapping text fills the box */
+    t._r = tb; t.n = "text"; t._block = lines > 1;
+    var f = this.look({ t: "F", n: this.name(el), kids: [t].concat(abs) }, cs, box.w, box.h, cs.backgroundClip === "text");
+    f._r = box; if (cs.overflow !== "visible" && cs.overflowX !== "visible") f.clip = 1;
+    this.layout(f, cs, box, [t]);
+    return f;
+  };
+  Tree.prototype.field = function (el, cs, box, tag) {
+    var type = (el.getAttribute("type") || "text").toLowerCase(), text = "", phCs = null;
+    if (tag === "select") text = el.options && el.selectedIndex > -1 ? el.options[el.selectedIndex].text : "";
+    else if (!/^(range|color|file|hidden|submit|button|reset|image|checkbox|radio)$/.test(type)) {
+      text = el.value; if (type === "password" && text) text = text.replace(/./g, "•");
+      if (!text && el.placeholder) { text = el.placeholder; phCs = getComputedStyle(el, "::placeholder"); }
+    }
+    var f = this.look({ t: "F", n: this.name(el), kids: [] }, cs, box.w, box.h);
+    var pad = boxPad(cs), inner = { x: box.x + pad[3], y: box.y + pad[0], w: box.w - pad[1] - pad[3], h: box.h - pad[0] - pad[2] };
+    var area = tag === "textarea";
+    f.L = { m: area ? "V" : "H", sp: 8, pad: pad.map(r2), pa: tag === "select" ? "SB" : (alignOf(cs) === "CENTER" ? "CENTER" : alignOf(cs) === "RIGHT" ? "MAX" : "MIN"), ca: area ? "MIN" : "CENTER" };
+    f.sz = { h: "FIXED", v: "FIXED" }; f.clip = 1;
+    if (text) {
+      var st = runStyle(cs); if (phCs) st.c = rgba(col(phCs.color)) || st.c;
+      var t = textNode(text, [{ a: 0, b: text.length, st: st }], alignOf(cs));
+      t.n = phCs ? "placeholder" : "value"; t._r = inner; t.sz = { h: "FILL", v: "HUG" };
+      if (area) t.lines = 2; else t.trunc = 1;
+      f.kids.push(t);
+    }
+    if (tag === "select") { /* the native chevron */
+      var c = rgba(col(cs.color)) || { r: 0, g: 0, b: 0, a: 1 }, hx = "#" + [c.r, c.g, c.b].map(function (v) { var s = Math.round(v * 255).toString(16); return s.length < 2 ? "0" + s : s; }).join("");
+      f.kids.push({ t: "V", n: "chevron", svg: '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="' + hx + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>', _r: { x: inner.x + inner.w - 12, y: inner.y + inner.h / 2 - 6, w: 12, h: 12 }, sz: { h: "FIXED", v: "FIXED" } });
+    }
+    return f;
+  };
+  /* absolutely positioned children and pseudo-elements, placed by x / y inside their frame */
+  Tree.prototype.absKids = function (el, box) {
+    var out = [], self = this;
+    ["::before", "::after"].forEach(function (w) { var p = pseudoOn(el, w); if (p && isAbs(p)) { var n = self.absPseudo(el, w, p); if (n) out.push(n); } });
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) { var ccs = getComputedStyle(c); if (isAbs(ccs)) { var n = this.el(c); if (n) { n.abs = 1; out.push(n); } } }
+    return out;
+  };
+  Tree.prototype.absPseudo = function (el, which, cs) {
+    if (cs.visibility === "hidden" || cs.opacity === "0") return null;
+    var cb = el; while (cb && cb !== this.root.parentNode && getComputedStyle(cb).position === "static") cb = cb.parentElement;
+    if (!cb || cb === this.root.parentNode) return null;
+    var cbCs = getComputedStyle(cb), cr = cb.getBoundingClientRect(), pl = cr.left + px(cbCs.borderLeftWidth), pt = cr.top + px(cbCs.borderTopWidth);
+    var pw = cr.width - px(cbCs.borderLeftWidth) - px(cbCs.borderRightWidth), ph = cr.height - px(cbCs.borderTopWidth) - px(cbCs.borderBottomWidth);
+    var w = px(cs.width), h = px(cs.height);
+    if (cs.boxSizing === "content-box") { w += px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth); h += px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth); }
+    var x = cs.left !== "auto" ? pl + px(cs.left) : (cs.right !== "auto" ? pl + pw - px(cs.right) - w : pl);
+    var y = cs.top !== "auto" ? pt + px(cs.top) : (cs.bottom !== "auto" ? pt + ph - px(cs.bottom) - h : pt);
+    if (w < 0.5 && h < 0.5) return null;
+    var box = { x: x, y: y, w: w, h: h }, n;
+    var mz = (cs.transform || "").match(/matrix\(([^)]+)\)/); if (mz) { var mzv = mz[1].split(",").map(px); if (Math.abs(mzv[0]) < 0.01 && Math.abs(mzv[1]) < 0.01 || Math.abs(mzv[2]) < 0.01 && Math.abs(mzv[3]) < 0.01) return null; }
+    var rot = cs.transform && cs.transform !== "none" && !/^matrix\(1, 0, 0, 1,/.test(cs.transform);
+    if (rot || ringMask(cs, w) || (cs.clipPath && cs.clipPath !== "none")) {
+      /* rotated or masked: a vector the size of what it covers */
+      var pad = rot ? Math.max(w, h) * 0.5 : 0, vb = { x: x - pad, y: y - pad, w: w + pad * 2, h: h + pad * 2 };
+      n = this.vec(el, vb, which); if (!n) return null;
+    } else {
+      if (cs.transform && cs.transform !== "none") { var mv = cs.transform.match(/matrix\(([^)]+)\)/)[1].split(",").map(px); box.x += mv[4]; box.y += mv[5]; }
+      n = this.look({ t: "F", n: "", kids: [] }, cs, w, h); n._r = box;
+      var txt = pseudoText(cs);
+      if (txt) { var t = textNode(textCase(txt, cs), [{ a: 0, b: textCase(txt, cs).length, st: runStyle(cs) }], alignOf(cs)); t.n = "text"; t._r = box; t.lines = 1; n.kids.push(t); n.L = { m: "H", sp: 0, pad: boxPad(cs).map(r2), pa: "CENTER", ca: "CENTER" }; }
+      else n.L = { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" };
+      n.sz = { h: "FIXED", v: "FIXED" };
+    }
+    n.n = this.name(el, which); n.abs = 1; n._which = which; n._cs = { position: cs.position, zIndex: cs.zIndex, display: cs.display };
+    return n;
+  };
+  /* an in-flow pseudo-element has no box to measure, so a real span stands in for it a moment */
+  Tree.prototype.flowPseudo = function (el, which, cs) {
+    if (cs.display === "inline" && !pseudoText(cs)) return null;
+    if (!hide) { hide = document.createElement("style"); hide.textContent = ".ug-hb::before { content: none !important; } .ug-ha::after { content: none !important; }"; document.head.appendChild(hide); }
+    var span = document.createElement("span"), cls = which === "::before" ? "ug-hb" : "ug-ha";
+    for (var i = 0; i < cs.length; i++) { var k = cs[i]; if (k !== "content") span.style.setProperty(k, cs.getPropertyValue(k)); }
+    span.style.setProperty("animation", "none"); span.style.setProperty("transition", "none");
+    var txt = pseudoText(cs); if (txt) span.textContent = txt;
+    el.classList.add(cls);
+    if (which === "::before") el.insertBefore(span, el.firstChild); else el.appendChild(span);
+    try { var n = this.el(span); if (n) { n.n = this.name(el, which); } return n; }
+    finally { span.remove(); el.classList.remove(cls); }
+  };
+  /* the anonymous text between elements inside a flex row or a block */
+  Tree.prototype.anonText = function (node, cs) {
+    var rg = document.createRange(); rg.selectNodeContents(node);
+    var rs = Array.prototype.filter.call(rg.getClientRects(), function (q) { return q.width > 0.5; }); if (!rs.length) return null;
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, tops = [];
+    rs.forEach(function (q) { x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top); x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom); if (!tops.some(function (t) { return near(t, q.top, 3); })) tops.push(q.top); });
+    var t = /^pre/.test(cs.whiteSpace) ? node.nodeValue : node.nodeValue.replace(/[\t\n\r ]+/g, " ");
+    if (!/^pre/.test(cs.whiteSpace)) { /* in a line of text, a space next to an inline part is part of the sentence; flex and grid drop it */
+      var inl = !/flex|grid/.test(cs.display);
+      if (!(inl && node.previousSibling)) t = t.replace(/^ /, "");
+      if (!(inl && node.nextSibling)) t = t.replace(/ $/, "");
+      if (!t.trim()) return null;
+    }
+    t = textCase(t, cs);
+    var n = textNode(t, [{ a: 0, b: t.length, st: runStyle(cs) }], alignOf(cs));
+    n.n = "text"; n._r = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; n.lines = tops.length;
+    return n;
+  };
+
+  Tree.prototype.frame = function (el, cs, box) {
+    var f = this.look({ t: "F", n: "", kids: [] }, cs, box.w, box.h);
+    if (cs.overflow !== "visible" && cs.overflowX !== "visible") f.clip = 1;
+    var flow = [], abs = [], self = this;
+    ["::before"].forEach(function (w) { var p = pseudoOn(el, w); if (!p) return; var n = isAbs(p) ? self.absPseudo(el, w, p) : self.flowPseudo(el, w, p); if (n) (n.abs ? abs : flow).push(n); });
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { if (/\S/.test(c.nodeValue)) { var tn = this.anonText(c, cs); if (tn) flow.push(tn); } continue; }
+      var n = this.el(c); if (!n) continue;
+      (n.abs ? abs : flow).push(n);
+    }
+    var pa = pseudoOn(el, "::after"); if (pa) { var an = isAbs(pa) ? this.absPseudo(el, "::after", pa) : this.flowPseudo(el, "::after", pa); if (an) (an.abs ? abs : flow).push(an); }
+    f.kids = abs; this.layout(f, cs, box, flow); /* layout() places the absolute layers above or below the flow */
+    return f;
+  };
+
+  /* infer auto layout from where the browser put the children */
+  Tree.prototype.layout = function (f, cs, box, flow, padOverride) {
+    var pad = padOverride || boxPad(cs), cb = { x: box.x + pad[3], y: box.y + pad[0], w: box.w - pad[1] - pad[3], h: box.h - pad[0] - pad[2] };
+    var disp = cs.display, flex = /flex/.test(disp), grid = /grid/.test(disp), mode, wrap = false;
+    var items = flow.slice();
+    function rr(n) { return n._r; }
+    if (flex) {
+      mode = /column/.test(cs.flexDirection) ? "V" : "H";
+      if (cs.flexWrap !== "nowrap" && mode === "H" && items.length > 1) { var t0 = rr(items[0]).y; wrap = items.some(function (n) { return rr(n).y > t0 + rr(items[0]).h - 1; }); }
+    } else if (/table-row$/.test(disp)) mode = "H";
+    else if (items.length < 2) mode = grid ? "H" : "V";
+    else {
+      var vert = true, horiz = true;
+      var byY = items.slice().sort(function (a, b) { return rr(a).y - rr(b).y; }), byX = items.slice().sort(function (a, b) { return rr(a).x - rr(b).x; });
+      for (var i = 1; i < items.length; i++) { if (rr(byY[i]).y < rr(byY[i - 1]).y + rr(byY[i - 1]).h - 1.5) vert = false; if (rr(byX[i]).x < rr(byX[i - 1]).x + rr(byX[i - 1]).w - 1.5) horiz = false; }
+      mode = vert ? "V" : "H"; if (!vert && !horiz) wrap = true; /* a grid or a flow of inline boxes: rows that wrap */
+    }
+    var P = mode === "H" ? "x" : "y", Q = mode === "H" ? "y" : "x", PS = mode === "H" ? "w" : "h", QS = mode === "H" ? "h" : "w";
+    if (wrap) items.sort(function (a, b) { return near(rr(a).y, rr(b).y, 2) ? rr(a).x - rr(b).x : rr(a).y - rr(b).y; });
+    else items.sort(function (a, b) { return rr(a)[P] - rr(b)[P]; });
+    var L = { m: mode, sp: 0, pad: pad.slice(), pa: "MIN", ca: "MIN" }, kids = [];
+    var lines = [items];
+    if (wrap) { /* rows: an item joins the row its vertical extent overlaps */
+      lines = []; var lb = null;
+      items.slice().sort(function (a, b) { return rr(a).y - rr(b).y; }).forEach(function (n) {
+        var A = rr(n); if (lb && A.y < lb.y1 - 0.5) { lines[lines.length - 1].push(n); lb.y1 = Math.max(lb.y1, A.y + A.h); } else { lines.push([n]); lb = { y1: A.y + A.h }; }
+      });
+      lines.forEach(function (ln) { ln.sort(function (a, b) { return rr(a).x - rr(b).x; }); });
+      items = [].concat.apply([], lines);
+    }
+    /* gaps along the main axis */
+    var gaps = [];
+    lines.forEach(function (ln) { for (var i = 1; i < ln.length; i++) gaps.push({ g: rr(ln[i])[P] - (rr(ln[i - 1])[P] + rr(ln[i - 1])[PS]), i: ln[i], prev: ln[i - 1] }); });
+    var jc = cs.justifyContent || "normal", sb = flex && /space-(between|around|evenly)/.test(jc) && !wrap;
+    var autoGap = function (gp) { var a = gp.i._cs, b = gp.prev._cs; return (a && (mode === "H" ? a.marginLeft : a.marginTop) === "auto") || (b && (mode === "H" ? b.marginRight : b.marginBottom) === "auto"); };
+    var spacers = {};
+    if (gaps.length) {
+      var fixed = gaps.filter(function (gp) { return !autoGap(gp); }).map(function (gp) { return gp.g; });
+      var uni = fixed.length && Math.max.apply(null, fixed) - Math.min.apply(null, fixed) <= 1.5;
+      if (sb) { L.pa = "SB"; L.sp = fixed.length ? Math.max(0, Math.round(Math.min.apply(null, fixed))) : 0; }
+      else if (!fixed.length || uni) { L.sp = fixed.length ? Math.round(fixed.reduce(function (s, v) { return s + v; }, 0) / fixed.length * 100) / 100 : 0; }
+      else { L.sp = 0; }
+      if (!sb) gaps.forEach(function (gp) {
+        if (autoGap(gp)) spacers[items.indexOf(gp.i)] = { grow: 1 };
+        else if (!uni && !wrap && gp.g > 0.5) spacers[items.indexOf(gp.i)] = { size: r2(gp.g) };
+      });
+      if (wrap) { var lg = []; for (var li = 1; li < lines.length; li++) lg.push(Math.min.apply(null, lines[li].map(function (n) { return rr(n).y; })) - Math.max.apply(null, lines[li - 1].map(function (n) { return rr(n).y + rr(n).h; }))); L.csp = lg.length ? Math.max(0, Math.round(Math.min.apply(null, lg))) : 0; L.wrap = 1; }
+    }
+    /* main-axis alignment and padding */
+    var first = items[0], last = items[items.length - 1], cbP = cb[P], cbPE = cb[P] + cb[PS];
+    var anyFill = false;
+    if (items.length && !wrap) {
+      var start = rr(first)[P] - cbP, end = cbPE - (rr(last)[P] + rr(last)[PS]);
+      var grows = items.some(function (n) { return n._cs && flex && px(n._cs.flexGrow) > 0; }) || Object.keys(spacers).some(function (k) { return spacers[k].grow; });
+      if (L.pa === "SB" || grows) { anyFill = true; L.pad[mode === "H" ? 3 : 0] += Math.max(0, start); L.pad[mode === "H" ? 1 : 2] += Math.max(0, end); }
+      else if (near(start, 0, 1) && near(end, 0, 1)) { /* hugs */ }
+      else if (near(start, end, 1.5) && /center/.test(jc + " " + (mode === "V" && !flex ? "" : ""))) L.pa = "CENTER";
+      else if (near(start, end, 1.5) && start > 1) L.pa = "CENTER";
+      else if (near(end, 0, 1) && start > 1) L.pa = "MAX";
+      else if (mode === "V") { L.pad[0] += Math.max(0, start); L.pad[2] += Math.max(0, end); } /* margins inside a block become padding, so it still hugs */
+      else { L.pad[3] += Math.max(0, start); } /* free space at the end of a row */
+      var used = items.reduce(function (s, n) { return s + rr(n)[PS]; }, 0) + gaps.reduce(function (s, gp) { return s + gp.g; }, 0);
+      var hugP = near(box[PS], used + L.pad[mode === "H" ? 3 : 0] + L.pad[mode === "H" ? 1 : 2], 1.5) && L.pa !== "SB" && !anyFill;
+      f.sz = f.sz || {}; f.sz[mode === "H" ? "h" : "v"] = hugP ? "HUG" : "FIXED";
+    } else { f.sz = f.sz || {}; f.sz[mode === "H" ? "h" : "v"] = items.length ? "FIXED" : "FIXED"; }
+    /* cross-axis alignment */
+    if (items.length) {
+      var cS = cb[Q], cE = cb[Q] + cb[QS], offs = (wrap ? [] : items).map(function (n) { return { s: rr(n)[Q] - cS, e: cE - (rr(n)[Q] + rr(n)[QS]) }; });
+      var ai = cs.alignItems || "normal";
+      if (wrap) L.ca = "MIN";
+      else if (offs.every(function (o) { return near(o.s, 0, 1); })) L.ca = "MIN";
+      else if (offs.every(function (o) { return near(o.s, o.e, 1.5); })) L.ca = "CENTER";
+      else if (offs.every(function (o) { return near(o.e, 0, 1); })) L.ca = "MAX";
+      else if (flex && mode === "H" && /baseline/.test(ai)) L.ca = "BASELINE";
+      else if (/center/.test(ai)) L.ca = "CENTER";
+      else if (/end/.test(ai)) L.ca = "MAX";
+      if (L.ca === "MIN" && !wrap) { var ms = Math.min.apply(null, offs.map(function (o) { return o.s; })); if (ms > 1) L.pad[mode === "H" ? 0 : 3] += ms; }
+      var maxQ = Math.max.apply(null, items.map(function (n) { return rr(n)[QS]; }));
+      var crossUsed = wrap ? (Math.max.apply(null, items.map(function (n) { return rr(n)[Q] + rr(n)[QS]; })) - Math.min.apply(null, items.map(function (n) { return rr(n)[Q]; }))) : maxQ;
+      var hugQ = near(box[QS], crossUsed + L.pad[mode === "H" ? 0 : 3] + L.pad[mode === "H" ? 2 : 1], 1.5);
+      f.sz[mode === "H" ? "v" : "h"] = hugQ ? "HUG" : "FIXED";
+      /* children: fill along the cross axis when they span it, fill along the main axis when they grow */
+      items.forEach(function (n, k) {
+        var o = wrap ? { s: 1e9, e: 1e9 } : offs[k], ncs = n._cs, blockish = n.t === "T" ? (n._block || n.lines > 1) : (ncs ? (BLOCKISH.test(ncs.display) || (flex && !/^(center|start|end|flex-start|flex-end|baseline)/.test(ncs.alignSelf === "auto" ? ai : ncs.alignSelf))) : false);
+        n.sz = n.sz || {}; n._own = { h: n.sz.h, v: n.sz.v }; /* its own sizing, before the parent asks it to fill */
+        if (near(o.s, 0, 1) && near(o.e, 0, 1) && blockish && !(n.t === "T" && n.lines < 2 && mode === "H")) n.sz[mode === "H" ? "v" : "h"] = "FILL";
+        if (flex && ncs && px(ncs.flexGrow) > 0) n.sz[mode === "H" ? "h" : "v"] = "FILL";
+      });
+      var qk = mode === "H" ? "v" : "h";
+      /* a column whose children stretch across it gets its width from its own box, not from them */
+      if (hugQ && mode === "V" && items.some(function (n) { return n.sz.h === "FILL"; }) && !/^inline/.test(disp) && !isAbs(cs)) { f.sz.h = "FIXED"; hugQ = false; }
+      if (hugQ) items.forEach(function (n) { /* in a hugging frame, the child that sets the size keeps it; only smaller ones stretch */
+        if (n.sz[qk] === "FILL" && rr(n)[QS] >= maxQ - 1) { if (n._own && n._own[qk]) n.sz[qk] = n._own[qk]; else delete n.sz[qk]; }
+      });
+    } else { f.sz[mode === "H" ? "v" : "h"] = "FIXED"; }
+    if (wrap) { f.sz.h = f.sz.h === "HUG" ? "FIXED" : f.sz.h; items.forEach(function (n) { n.sz = n.sz || {}; n.sz.h = "FIXED"; if (n.sz.v === "FILL") n.sz.v = undefined; }); }
+    /* put spacers in */
+    items.forEach(function (n, k) {
+      var s = spacers[k];
+      if (s) kids.push(s.grow ? { t: "F", n: "spacer", sz: mode === "H" ? { h: "FILL", v: "FIXED" } : { h: "FIXED", v: "FILL" }, _r: { x: 0, y: 0, w: mode === "H" ? 1 : 1, h: 1 }, L: { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" }, kids: [] }
+        : { t: "F", n: "space", sz: { h: "FIXED", v: "FIXED" }, _r: { x: 0, y: 0, w: mode === "H" ? s.size : 1, h: mode === "H" ? 1 : s.size }, L: { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" }, kids: [] });
+      kids.push(n);
+    });
+    L.pad = L.pad.map(function (v) { return r2(Math.max(0, v)); }); L.sp = r2(L.sp);
+    f.L = L;
+    /* layer order: in-flow kids stay in flow order (auto layout reads it); an absolute kid goes beneath them
+       when CSS paints it under an in-flow kid it overlaps, otherwise on top */
+    var key = function (n) {
+      var c = n._cs; if (!c || c.position === "static") return 1;
+      var z = c.zIndex === "auto" ? 0 : parseInt(c.zIndex, 10) || 0; return z < 0 ? 0 : (z === 0 ? 2 : 3 + z / 1e4);
+    };
+    var hit = function (a, b) { var A = rr(a), B = rr(b); return A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h; };
+    var under = [], over = [];
+    var first = function (n, k) { /* same layer: DOM order decides; a ::before comes before its element's children */
+      if (n._which === "::before") return true; if (n._which === "::after") return false;
+      return !!(n._el && k._el && n._el.compareDocumentPosition(k._el) & 4);
+    };
+    f.kids.filter(function (n) { return n.abs; }).forEach(function (n) { (kids.some(function (k) { return hit(n, k) && (key(k) > key(n) || key(k) === key(n) && first(n, k)); }) ? under : over).push(n); });
+    f.kids = under.concat(kids, over);
+    return f;
+  };
+
+  /* sizes for leaves the layout pass did not size */
+  function finish(n, parent) {
+    var r = n._r || { x: 0, y: 0, w: 1, h: 1 };
+    n.w = r2(Math.max(0.01, r.w)); n.h = r2(Math.max(0.01, r.h));
+    if (parent) { n.x = r2(r.x - parent._r.x); n.y = r2(r.y - parent._r.y); }
+    n.sz = n.sz || {};
+    if (n.t === "T") {
+      if (!n.sz.h) n.sz.h = n.trunc || n.lines > 1 || (n._block && n.al !== "LEFT") || (n._tw && r.w - n._tw > 2) ? "FIXED" : "HUG";
+      if (n.sz.h === "HUG") n.auto = "WH"; else n.auto = n.trunc ? "NONE" : "H";
+      if (!n.sz.v || n.sz.v === "FILL") n.sz.v = n.sz.v === "FILL" && n.lines < 2 ? "FILL" : "HUG";
+      if (n.auto === "NONE") n.sz.v = "FIXED";
+    } else if (n.t === "V") { n.sz.h = n.sz.h === "FILL" ? "FILL" : "FIXED"; n.sz.v = n.sz.v === "FILL" ? "FILL" : "FIXED"; }
+    else {
+      if (!n.L) n.L = { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" };
+      n.sz.h = n.sz.h || "FIXED"; n.sz.v = n.sz.v || "FIXED";
+      if (!n.kids || !n.kids.length) { if (n.sz.h === "HUG") n.sz.h = "FIXED"; if (n.sz.v === "HUG") n.sz.v = "FIXED"; }
+      if (n._bgRel) n.kids = n._bgRel.map(function (b, i) { /* sized background layers, under the content */
+        return { t: "F", n: "background " + (i + 1), kids: [], fills: [b.p], abs: 1, L: { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" }, sz: { h: "FIXED", v: "FIXED" }, _r: { x: r.x + b.x, y: r.y + b.y, w: b.w, h: b.h } };
+      }).concat(n.kids || []);
+      (n.kids || []).forEach(function (k) { finish(k, n); });
+    }
+    if (n.abs) { if (n.sz.h === "FILL") n.sz.h = "FIXED"; if (n.sz.v === "FILL") n.sz.v = "FIXED"; }
+    return n;
+  }
+  function strip(k, v) { return k.charAt(0) === "_" ? undefined : v; }
+
+  /* public: specimen → layout tree (JSON-ready) */
+  function toTree(spec, name) {
+    if (!still) { still = document.createElement("style"); still.textContent = ".ug-still, .ug-still *, .ug-still *::before, .ug-still *::after { animation: none !important; transition: none !important; }"; document.head.appendChild(still); }
+    spec.classList.add("ug-still");
+    try {
+      var tr = new Tree(spec), kids = [];
+      for (var c = spec.firstElementChild; c; c = c.nextElementSibling) { var n = tr.el(c); if (n) kids.push(n); }
+      if (!kids.length) return null;
+      var root;
+      if (kids.length === 1 && kids[0].t === "F" && !kids[0].abs) root = kids[0];
+      else { /* several top-level parts: a plain frame around them, laid out the way the specimen lays them out */
+        var x0 = Math.min.apply(null, kids.map(function (k) { return k._r.x; })), y0 = Math.min.apply(null, kids.map(function (k) { return k._r.y; }));
+        var x1 = Math.max.apply(null, kids.map(function (k) { return k._r.x + k._r.w; })), y1 = Math.max.apply(null, kids.map(function (k) { return k._r.y + k._r.h; }));
+        root = { t: "F", n: name, kids: [], _r: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
+        var scs = getComputedStyle(spec);
+        tr.layout(root, scs, root._r, kids.filter(function (k) { return !k.abs; }), [0, 0, 0, 0]);
+        root.kids = root.kids.concat(kids.filter(function (k) { return k.abs; }));
+        root.sz = { h: "HUG", v: "HUG" }; if (root.L.wrap) root.sz.h = "FIXED";
+      }
+      root.n = name || root.n;
+      if (root.sz) { if (root.sz.h === "FILL") root.sz.h = "FIXED"; if (root.sz.v === "FILL") root.sz.v = "FIXED"; }
+      finish(root, null);
+      return JSON.parse(JSON.stringify(root, strip));
+    } finally { spec.classList.remove("ug-still"); }
+  }
+  /* the clipboard payload: the SVG (Figma's own paste) with the layout tree tucked inside, for the plugin */
+  function toClipboard(spec, name) {
+    var svg = toSVG(spec, name); if (!svg) return "";
+    var tree = null; try { tree = toTree(spec, name); } catch (e) { tree = null; }
+    if (!tree) return svg;
+    var json = JSON.stringify({ v: 1, src: "ui-gallery", tree: tree }), b64 = btoa(unescape(encodeURIComponent(json)));
+    return svg.replace(/^(<svg[^>]*>)/, '$1<metadata id="ug-layout">' + b64 + "</metadata>");
+  }
+
+  window.UGFigma = { toSVG: toSVG, toTree: toTree, toClipboard: toClipboard };
 })();

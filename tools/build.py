@@ -275,7 +275,7 @@ def home_page(comps):
     <ol class="how__steps">
       <li><strong>Pick a style.</strong> Flip the theme to see it on light and dark.</li>
       <li><strong>Copy HTML and CSS.</strong> Classes are scoped, so nothing collides with your code.</li>
-      <li><strong>Or paste it into Figma.</strong> The Figma button copies the style as layers: named groups, editable text, vector icons, in the theme you are viewing.</li>
+      <li><strong>Or paste it into Figma.</strong> The Figma button copies the style in the theme you are viewing. Paste on the canvas for layers, or into the <a href="{rel}figma-plugin.zip" download>UI Gallery plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</li>
       <li><strong>Make it yours.</strong> Set <code>--accent</code>, <code>--fg</code>, <code>--bg</code> on any parent to retheme; every value has a fallback.</li>
     </ol>
   </section>
@@ -286,6 +286,20 @@ def home_page(comps):
 </body>
 </html>
 '''
+
+
+# ---------------------------------------------------------------- figma plugin
+
+def plugin_zip():
+    """docs/figma-plugin.zip: the UI Gallery Figma plugin, with fixed dates so rebuilds do not churn."""
+    import zipfile
+    src = ROOT / "figma-plugin"
+    with zipfile.ZipFile(OUT / "figma-plugin.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(src.iterdir()):
+            if f.is_file() and not f.name.startswith("."):
+                info = zipfile.ZipInfo("ui-gallery-figma/" + f.name, date_time=(2026, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, f.read_bytes())
 
 
 # ---------------------------------------------------------------- main
@@ -299,6 +313,7 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
+    plugin_zip()
     for c in comps:
         d = OUT / c["slug"]
         d.mkdir(exist_ok=True)

@@ -1,0 +1,49 @@
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font: 12px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text, #1e1e1e); background: var(--figma-color-bg, #fff); }
+  .drop { position: relative; display: grid; place-items: center; height: 116px; border: 1px dashed var(--figma-color-border-strong, #b3b3b3); border-radius: 6px; text-align: center; padding: 12px; }
+  .drop:focus-within { border-style: solid; border-color: var(--figma-color-border-brand-strong, #0d99ff); }
+  .drop strong { display: block; font-size: 13px; font-weight: 600; }
+  .drop span { color: var(--figma-color-text-secondary, #666); }
+  kbd { font: inherit; padding: 0 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 3px; }
+  textarea { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; resize: none; border: 0; cursor: text; }
+  .status { min-height: 34px; margin: 10px 0 0; color: var(--figma-color-text-secondary, #666); }
+  .status[data-tone="ok"] { color: var(--figma-color-text-success, #14ae5c); }
+  .status[data-tone="error"] { color: var(--figma-color-text-danger, #f24822); }
+</style>
+<div class="drop">
+  <div aria-hidden="true">
+    <strong>Paste a UI Gallery style</strong>
+    <span>Click Figma on a card, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
+  </div>
+  <textarea id="paste" aria-label="Paste the copied style here" autofocus spellcheck="false"></textarea>
+</div>
+<p class="status" id="status" role="status" aria-live="polite">Builds the style as auto layout frames you can edit.</p>
+<script>
+  var box = document.getElementById("paste"), note = document.getElementById("status"); /* not "status": that is window.status, a string */
+  function say(text, tone) { note.textContent = text; note.dataset.tone = tone || ""; }
+  function read(text) {
+    var m = /<metadata id="ug-layout">([A-Za-z0-9+/=\s]+)<\/metadata>/.exec(text || "");
+    if (!m) {
+      say(/<svg/.test(text || "") ? "This is plain SVG without layout. Copy the style again from UI Gallery." : "Nothing to build. Click Figma on a UI Gallery card first.", "error");
+      return;
+    }
+    try {
+      var data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, "")))));
+      if (!data || data.src !== "ui-gallery" || !data.tree) throw new Error("not a UI Gallery layout");
+      say("Building…");
+      parent.postMessage({ pluginMessage: { type: "build", tree: data.tree } }, "*");
+    } catch (e) { say("Could not read this paste: " + e.message, "error"); }
+  }
+  box.addEventListener("paste", function (e) { e.preventDefault(); read(e.clipboardData && e.clipboardData.getData("text/plain")); });
+  box.addEventListener("input", function () { if (box.value) { read(box.value); box.value = ""; } });
+  window.onmessage = function (e) {
+    var m = e.data && e.data.pluginMessage; if (!m) return;
+    if (m.type === "done") say("Added " + m.name + " · " + m.frames + " auto layout frames. Paste another any time.", "ok");
+    if (m.type === "error") say("Could not build it: " + m.message, "error");
+    box.focus();
+  };
+  window.addEventListener("focus", function () { box.focus(); });
+</script>

@@ -65,9 +65,9 @@
     var b = e.target.closest("[data-figma]"); if (!b || !window.UGFigma) return;
     var s = styles[b.dataset.figma], card = b.closest(".card"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
     var svg = "";
-    try { svg = window.UGFigma.toSVG(spec, s.name); } catch (err) { svg = ""; }
+    try { svg = window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
     if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }
-    copy(svg, function () { flash(b); say("Copied for Figma · paste on the canvas · " + s.name); });
+    copy(svg, function () { flash(b); say("Copied " + s.name + " · paste on the Figma canvas, or into the UI Gallery plugin for auto layout"); });
   });
 
   /* code dialog */

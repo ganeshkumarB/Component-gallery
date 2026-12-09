@@ -44,6 +44,7 @@ ORDER = ["button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
     "copy": '<path d="M8 8h9v9H8z"/><path d="M5 12H4V4h8v1"/>',
+    "figma": '<path d="M7 2h3v5H7a2.5 2.5 0 0 1 0-5z"/><path d="M10 2h3a2.5 2.5 0 0 1 0 5h-3z"/><path d="M7 7h3v5H7a2.5 2.5 0 0 1 0-5zM10 9.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zM7 12h3v2.5A2.5 2.5 0 1 1 7 12z"/>',
     "code": '<path d="m7 7-4 5 4 5"/><path d="m13 7 4 5-4 5"/>',
     "sun": '<circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>',
     "moon": '<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z"/>',
@@ -162,6 +163,7 @@ def card(comp, s):
     <div class="card__act">
       <button class="act" type="button" data-copy="html" data-for="{esc(s["id"])}" aria-label="Copy HTML of {esc(s["name"])}">{ico("copy")}<span>HTML</span></button>
       <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>
+      <button class="act act--figma" type="button" data-figma="{esc(s["id"])}" aria-label="Copy {esc(s["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
       <button class="act act--code" type="button" data-code="{esc(s["id"])}" aria-label="View code of {esc(s["name"])}">{ico("code")}<span>Code</span></button>
     </div>
   </div>
@@ -233,6 +235,7 @@ def component_page(comp, comps):
   <pre class="code__pre" tabindex="0"><code></code></pre>
 </dialog>
 <script>window.UG = {{ component: "{esc(comp["slug"])}", styles: {payload} }};</script>
+<script src="{rel}assets/js/figma.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
 </body>
 </html>
@@ -272,6 +275,7 @@ def home_page(comps):
     <ol class="how__steps">
       <li><strong>Pick a style.</strong> Flip the theme to see it on light and dark.</li>
       <li><strong>Copy HTML and CSS.</strong> Classes are scoped, so nothing collides with your code.</li>
+      <li><strong>Or paste it into Figma.</strong> The Figma button copies the style as layers: named groups, editable text, vector icons, in the theme you are viewing.</li>
       <li><strong>Make it yours.</strong> Set <code>--accent</code>, <code>--fg</code>, <code>--bg</code> on any parent to retheme; every value has a fallback.</li>
     </ol>
   </section>

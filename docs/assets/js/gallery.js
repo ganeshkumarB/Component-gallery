@@ -60,6 +60,16 @@
     copy(s[kind], function () { flash(b); say((kind === "html" ? "HTML" : "CSS") + " copied · " + s.name); });
   });
 
+  /* Figma: draw the rendered specimen as SVG; Figma turns pasted SVG code into layers */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-figma]"); if (!b || !window.UGFigma) return;
+    var s = styles[b.dataset.figma], card = b.closest(".card"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
+    var svg = "";
+    try { svg = window.UGFigma.toSVG(spec, s.name); } catch (err) { svg = ""; }
+    if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }
+    copy(svg, function () { flash(b); say("Copied for Figma · paste on the canvas · " + s.name); });
+  });
+
   /* code dialog */
   var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";
   function render() {

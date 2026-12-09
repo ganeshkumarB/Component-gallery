@@ -1,0 +1,63 @@
+# Style modules
+
+One Python module per component in `styles/`. The build reads `COMPONENT` and `STYLES`; `tools/check.py` enforces the rules below. Every style is plain HTML + CSS that a visitor copies and pastes: no JavaScript, no external assets, no framework.
+
+```python
+COMPONENT = dict(
+    slug="button",            # folder name: docs/button/
+    name="Buttons",           # page title (plural)
+    prefix="btn",             # class prefix, lowercase, short
+    blurb="One line, under 90 characters, said plainly.",
+    families=["Solid", "Outline", "Soft", "Gradient", "Glass", "Neumorphic", "Brutalist", "Retro", "3D", "Motion", "Icon", "Loading"],
+)
+
+STYLES = [
+    dict(
+        id="solid-ink",              # kebab-case, unique in this module; the root class is {prefix}-{id}
+        name="Solid ink",            # 1–3 words, title case first word only
+        family="Solid",              # one of COMPONENT.families
+        tags=["primary", "dark", "minimal"],   # 2–4 lowercase words for filtering
+        html='<button class="btn-solid-ink" type="button">Save changes</button>',
+        css='''.btn-solid-ink { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .15s, transform .15s; }
+.btn-solid-ink:hover { background: var(--fg-hover, #2a2d36); }
+.btn-solid-ink:active { transform: translateY(1px); }
+.btn-solid-ink:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
+        note="Optional: one sentence a designer would want to know (when to use it, a trade-off).",
+    ),
+]
+```
+
+## Rules the checker enforces
+
+1. **Scope.** Every class in `html` and every selector in `css` is under the root class `{prefix}-{id}`. Sub-elements use `{prefix}-{id}__part`, modifiers `{prefix}-{id}--mod`. Selectors start with the scoped class (`.btn-x:hover`, `.btn-x .btn-x__icon`, `.btn-x:has(input:checked)`); no bare element selectors, no `*`, no `body`. `@keyframes` names start with the root class too.
+2. **No ids, no `for`.** Twenty copies of a style sit in one page. Wrap inputs in `<label>` instead of `for`/`id`.
+3. **No script, no URLs, no `<style>` in html.** Icons are inline SVG with `aria-hidden="true"`, `fill="none" stroke="currentColor" stroke-width="2"`, at most three paths, ≤ 20px.
+4. **Interactive components** (button, input, checkbox, toggle, tabs) have `:hover`, `:active` where it makes sense, and a visible `:focus-visible` ring (2px, offset 2px). Don't remove the outline without replacing it.
+5. **Continuous animation** (`animation:`) comes with `@media (prefers-reduced-motion: reduce) { .root { animation: none; } }` or a still fallback. Hover transitions ≤ 250ms.
+6. **Form controls** carry a label: a `<label>` wrapping the control or `aria-label`.
+
+## Canvas variables (theme awareness)
+
+Specimens sit on a canvas that flips light/dark. Styles that should follow the theme read these variables **with fallbacks** so the copied CSS works anywhere:
+
+| var | light | dark | use |
+|---|---|---|---|
+| `--bg` | `#ffffff` | `#0f1115` | page / control background |
+| `--bg-2` | `#f4f5f7` | `#171a21` | raised or subtle surface |
+| `--fg` | `#111318` | `#f3f4f6` | primary text, solid fills |
+| `--fg-hover` | `#2a2d36` | `#ffffff` | hover of solid fills |
+| `--muted` | `#6b7280` | `#9aa3b2` | secondary text |
+| `--line` | `#e5e7eb` | `#2a2f3a` | hairlines, borders |
+| `--accent` | `#2f62e8` | `#6d8cff` | the one accent, focus ring |
+| `--on-accent` | `#ffffff` | `#0f1115` | text on the accent |
+
+Always write `var(--fg, #111318)` with the light fallback. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
+
+## Quality bar
+
+- **Distinct.** Twenty styles are twenty different ideas, not one button in twenty colours. Vary shape, fill, border, depth, motion, typography, and composition (icon placement, counters, split buttons, loading states).
+- **Real.** Each would ship in a product: readable text (contrast ≥ 4.5:1 on its own fill, 3:1 for large text and UI edges), touch-friendly sizes (≥ 36px tall for controls, 44px for mobile-first ones), text that fits (`white-space: nowrap` on buttons).
+- **Compact.** CSS ≤ 60 lines (80 absolute max), html ≤ 12 lines. One style, one job; no utility classes.
+- **Named well.** The name says the idea (“Soft indigo”, “Brutalist shadow”, “Split action”, “Skeleton row”), never “Style 7”.
+- **Copy-ready text.** Realistic microcopy: “Save changes”, “Invite people”, “Export CSV”, not “Button”/“Lorem”.
+- **Sample content** is neutral and product-like (names, counts, dates). No real brands or people.

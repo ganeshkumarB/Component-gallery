@@ -1,0 +1,98 @@
+/* UI Gallery · frame behaviour: theme, filter, copy, code dialog. No dependencies. */
+(function () {
+  "use strict";
+  var root = document.documentElement, $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* theme: follows the system until the visitor picks one; the choice is kept */
+  var tbtn = $("[data-theme-toggle]");
+  function label() { if (tbtn) tbtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
+  if (tbtn) tbtn.addEventListener("click", function () {
+    var t = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = t; label();
+    try { localStorage.setItem("ug-theme", t); } catch (e) {}
+  });
+  label();
+
+  /* toast */
+  var toast = $(".toast"), toastT;
+  function say(t) { if (!toast) return; toast.textContent = t; toast.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("is-on"); }, 1600); }
+
+  /* clipboard */
+  function copy(text, done) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { legacy(text); done(); }); } else { legacy(text); done(); }
+  }
+  function legacy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} ta.remove();
+  }
+  function flash(btn) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1200); }
+
+  var UG = window.UG; if (!UG) return; /* home page stops here */
+  var styles = UG.styles;
+
+  /* filter: one family at a time, plus a text filter on name, family and tags */
+  var cards = $$(".card[data-id]"), chips = $$(".chip"), search = $(".search input"), shown = $("[data-shown]"), empty = $(".empty"), family = "", q = "";
+  function apply() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (!family || c.dataset.family === family) && (!q || c.dataset.search.indexOf(q) > -1);
+      c.hidden = !ok; if (ok) n++;
+    });
+    if (shown) shown.textContent = n;
+    if (empty) empty.hidden = n > 0;
+  }
+  chips.forEach(function (ch) {
+    ch.addEventListener("click", function () {
+      family = ch.dataset.family || "";
+      chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === ch)); });
+      apply();
+    });
+  });
+  if (search) {
+    var st; search.addEventListener("input", function () { clearTimeout(st); st = setTimeout(function () { q = search.value.trim().toLowerCase(); apply(); }, 80); });
+    search.addEventListener("keydown", function (e) { if (e.key === "Escape" && search.value) { search.value = ""; q = ""; apply(); } });
+  }
+
+  /* copy buttons on cards */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy][data-for]"); if (!b) return;
+    var s = styles[b.dataset.for]; if (!s) return;
+    var kind = b.dataset.copy;
+    copy(s[kind], function () { flash(b); say((kind === "html" ? "HTML" : "CSS") + " copied · " + s.name); });
+  });
+
+  /* code dialog */
+  var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";
+  function render() {
+    if (!current) return;
+    code.textContent = current[lang];
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.lang === lang)); });
+  }
+  function open(id, from) {
+    current = styles[id]; if (!current || !dlg) return;
+    opener = from; title.textContent = current.name;
+    if (current.note) { note.textContent = current.note; note.hidden = false; } else { note.hidden = true; }
+    lang = "html"; render();
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    $(".code__pre", dlg).scrollTop = 0;
+  }
+  function close() { if (!dlg) return; if (dlg.open) dlg.close(); else dlg.removeAttribute("open"); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-code]"); if (b) open(b.dataset.code, b);
+  });
+  if (dlg) {
+    tabs.forEach(function (t) { t.addEventListener("click", function () { lang = t.dataset.lang; render(); }); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.target.getAttribute("role") !== "tab") return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lang = lang === "html" ? "css" : "html"; render(); tabs.filter(function (t) { return t.dataset.lang === lang; })[0].focus(); }
+    });
+    copyBtn.addEventListener("click", function () { if (!current) return; copy(current[lang], function () { flash(copyBtn); say(lang.toUpperCase() + " copied · " + current.name); }); });
+    $("[data-close]", dlg).addEventListener("click", close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); }); /* click on the backdrop */
+    dlg.addEventListener("close", function () { if (opener && document.contains(opener)) opener.focus(); });
+  }
+
+  /* keyboard: "/" focuses the filter, like most catalogues */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && search && !e.target.closest("input, textarea, [contenteditable]") && !(dlg && dlg.open)) { e.preventDefault(); search.focus(); }
+  });
+})();

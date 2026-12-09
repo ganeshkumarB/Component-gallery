@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Build UI Gallery into docs/ (GitHub Pages serves that folder).
+
+    python3 tools/build.py            # all components
+    python3 tools/build.py button     # one component (plus the home page)
+
+Reads styles/*.py (see styles/SCHEMA.md) and src/ (frame CSS, JS, fonts). Output:
+    docs/index.html                   home
+    docs/<slug>/index.html            one page per component
+    docs/<slug>/styles.css            every style of that component, copy-ready
+    docs/assets/…                     frame assets
+"""
+import html as H
+import importlib.util
+import json
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
+VER = str(int(time.time()))
+
+SITE = dict(
+    name="UI Gallery",
+    tagline="Copy-paste UI styles. Plain HTML and CSS, no framework.",
+    description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, accessible by default.",
+    url="https://ganeshkumarb.github.io/Component-gallery/",
+    author="Ganeshkumar B",
+    author_url="https://ganeshuxcraft.in/",
+    repo="https://github.com/ganeshkumarB/Component-gallery",
+)
+ORDER = ["button", "input", "checkbox", "toggle", "tabs", "card", "badge", "avatar", "tooltip", "loader"]
+
+# Small inline icons for the frame (16px, stroke).
+ICO = {
+    "copy": '<path d="M8 8h9v9H8z"/><path d="M5 12H4V4h8v1"/>',
+    "code": '<path d="m7 7-4 5 4 5"/><path d="m13 7 4 5-4 5"/>',
+    "sun": '<circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/>',
+    "moon": '<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z"/>',
+    "github": '<path d="M10 2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1 3 3 0 0 1 .1-2.1s.7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1 .2 1.8.1 2.1a3 3 0 0 1 .8 2.1c0 3.1-1.9 3.8-3.6 4 .3.3.5.7.5 1.4v2.2c0 .2.1.5.6.4A8 8 0 0 0 10 2Z"/>',
+    "arrow": '<path d="M4 10h12"/><path d="m11 5 5 5-5 5"/>',
+    "search": '<circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/>',
+    "x": '<path d="m5 5 10 10M15 5 5 15"/>',
+    "check": '<path d="m4 10 4 4 8-8"/>',
+    "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
+    "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
+}
+
+
+def ico(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">{ICO[name]}</svg>'
+
+
+def esc(s):
+    return H.escape(str(s), quote=True)
+
+
+def load_components(only=None):
+    comps = []
+    for p in sorted(STYLES.glob("*.py")):
+        if p.stem.startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location(p.stem, p)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        comp = dict(mod.COMPONENT)
+        comp["styles"] = list(mod.STYLES)
+        comps.append(comp)
+    comps.sort(key=lambda c: (ORDER.index(c["slug"]) if c["slug"] in ORDER else 99, c["slug"]))
+    if only:
+        comps = [c for c in comps if c["slug"] in only] or comps
+    return comps
+
+
+# ---------------------------------------------------------------- shell
+
+def head(title, description, rel, extra_css="", canonical=""):
+    return f'''<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
+{f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''}
+<link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
+<script>(function(){{try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+<link rel="stylesheet" href="{rel}assets/fonts/fonts.css">
+<link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
+{extra_css}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+
+def short(comp):
+    """Nav label: the first noun of the name ("Checkboxes & radios" → "Checkboxes", "Text inputs" → "Inputs")."""
+    return comp.get("short") or comp["name"].split(" & ")[0].replace("Text inputs", "Inputs")
+
+
+def topbar(rel, comps, current=None):
+    links = "".join(
+        f'<li><a href="{rel}{c["slug"]}/"{" aria-current=\"page\"" if current == c["slug"] else ""}>{esc(short(c))}<span class="top__n">{len(c["styles"])}</span></a></li>'
+        for c in comps)
+    return f'''<header class="top">
+  <a class="top__brand" href="{rel}">{ico("grid", "ico top__mark")}<span>{esc(SITE["name"])}</span></a>
+  <nav class="top__nav" aria-label="Components"><ul>{links}</ul></nav>
+  <div class="top__tools">
+    <a class="top__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <button class="top__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
+  </div>
+</header>
+'''
+
+
+def footer(rel):
+    return f'''<footer class="foot">
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>.</p>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+'''
+
+
+# ---------------------------------------------------------------- component page
+
+def card(comp, s):
+    root = f'{comp["prefix"]}-{s["id"]}'
+    wide = " card--wide" if s.get("wide") else ""
+    tags = " ".join(s.get("tags", []))
+    return f'''<li class="card{wide}" data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
+  <div class="canvas"><div class="specimen">{s["html"]}</div></div>
+  <div class="card__foot">
+    <div class="card__id"><h3 class="card__name">{esc(s["name"])}</h3><span class="card__fam">{esc(s["family"])}</span></div>
+    <div class="card__act">
+      <button class="act" type="button" data-copy="html" data-for="{esc(s["id"])}" aria-label="Copy HTML of {esc(s["name"])}">{ico("copy")}<span>HTML</span></button>
+      <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>
+      <button class="act act--code" type="button" data-code="{esc(s["id"])}" aria-label="View code of {esc(s["name"])}">{ico("code")}<span>Code</span></button>
+    </div>
+  </div>
+</li>'''
+
+
+def component_css(comp):
+    lines = [f"/* {SITE['name']} · {comp['name']} · {len(comp['styles'])} styles · {SITE['url']}{comp['slug']}/",
+             "   Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.",
+             "   Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */", ""]
+    for s in comp["styles"]:
+        lines.append(f"/* {s['name']} · .{comp['prefix']}-{s['id']} */")
+        lines.append(s["css"].strip())
+        lines.append("")
+    return "\n".join(lines)
+
+
+def component_page(comp, comps):
+    rel = "../"
+    fams = []
+    for s in comp["styles"]:
+        if s["family"] not in fams:
+            fams.append(s["family"])
+    fams = [f for f in comp["families"] if f in fams] + [f for f in fams if f not in comp["families"]]
+    counts = {f: sum(1 for s in comp["styles"] if s["family"] == f) for f in fams}
+    chips = f'<button class="chip" type="button" data-family="" aria-pressed="true">All<span class="chip__n">{len(comp["styles"])}</span></button>' + "".join(
+        f'<button class="chip" type="button" data-family="{esc(f)}" aria-pressed="false">{esc(f)}<span class="chip__n">{counts[f]}</span></button>' for f in fams)
+    cards = "\n".join(card(comp, s) for s in comp["styles"])
+    others = "".join(
+        f'<a class="tile tile--sm" href="{rel}{c["slug"]}/"><span class="tile__name">{esc(c["name"])}</span><span class="tile__n">{len(c["styles"])}</span></a>'
+        for c in comps if c["slug"] != comp["slug"])
+    more = f'  <section class="more">\n    <h2 class="more__title">Other components</h2>\n    <div class="tiles tiles--sm">{others}</div>\n  </section>\n' if others else ""
+    data = {s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in comp["styles"]}
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    title = f'{comp["name"]} · {len(comp["styles"])} styles · {SITE["name"]}'
+    desc = f'{comp["blurb"]} {len(comp["styles"])} copy-paste {comp["name"].lower()} styles in plain HTML and CSS.'
+    return head(title, desc, rel, f'<link rel="stylesheet" href="styles.css?v={VER}">\n', SITE["url"] + comp["slug"] + "/") + topbar(rel, comps, comp["slug"]) + f'''<main id="main" class="page" data-component="{esc(comp["slug"])}">
+  <section class="head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">{esc(comp["name"])}</span></nav>
+    <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1>
+    <p class="head__blurb">{esc(comp["blurb"])}</p>
+  </section>
+  <div class="bar" role="region" aria-label="Filter styles">
+    <div class="bar__chips" role="group" aria-label="Family">{chips}</div>
+    <div class="bar__right">
+      <label class="search">{ico("search")}<input type="search" placeholder="Filter by name or tag" aria-label="Filter styles by name or tag" autocomplete="off"></label>
+      <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>
+    </div>
+  </div>
+  <p class="count" aria-live="polite"><span data-shown>{len(comp["styles"])}</span> of {len(comp["styles"])} styles</p>
+  <ul class="grid" aria-label="{esc(comp["name"])} styles">
+{cards}
+  </ul>
+  <p class="empty" hidden>No styles match. Clear the filter to see all {len(comp["styles"])}.</p>
+{more}</main>
+{footer(rel)}
+<dialog class="code" aria-labelledby="codeTitle">
+  <div class="code__head">
+    <h2 class="code__title" id="codeTitle">Code</h2>
+    <div class="code__tabs" role="tablist" aria-label="Language">
+      <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
+    </div>
+    <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
+    <button class="top__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
+  </div>
+  <p class="code__note" hidden></p>
+  <pre class="code__pre" tabindex="0"><code></code></pre>
+</dialog>
+<script>window.UG = {{ component: "{esc(comp["slug"])}", styles: {payload} }};</script>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------- home
+
+def home_page(comps):
+    rel = "./"
+    total = sum(len(c["styles"]) for c in comps)
+    tiles = []
+    for c in comps:
+        hero = next((s for s in c["styles"] if s.get("hero")), None) or next((s for s in c["styles"] if not s.get("wide")), c["styles"][0])
+        fams = []
+        for s in c["styles"]:
+            if s["family"] not in fams:
+                fams.append(s["family"])
+        tiles.append(f'''<a class="tile" href="{rel}{c["slug"]}/">
+  <div class="tile__canvas canvas"><div class="specimen specimen--tile">{hero["html"]}</div></div>
+  <div class="tile__foot"><span class="tile__name">{esc(c["name"])}</span><span class="tile__n">{len(c["styles"])} styles</span></div>
+  <p class="tile__fams">{esc(" · ".join(fams[:5]))}</p>
+</a>''')
+    css_links = "".join(f'<link rel="stylesheet" href="{c["slug"]}/styles.css?v={VER}">\n' for c in comps)
+    return head(f'{SITE["name"]} · {total} copy-paste UI styles', SITE["description"], rel, css_links, SITE["url"]) + topbar(rel, comps) + f'''<main id="main" class="page page--home">
+  <section class="hero">
+    <p class="hero__kicker">{total} styles · {len(comps)} components · light and dark</p>
+    <h1 class="hero__title">UI styles you can copy, paste and ship.</h1>
+    <p class="hero__lead">Plain HTML and CSS. No framework, no build step, no sign-up. Every style has hover, focus and reduced-motion handled, so it is ready for a real product.</p>
+    <div class="hero__act"><a class="btn btn--primary" href="{rel}button/">Browse buttons{ico("arrow")}</a><a class="btn" href="#how">How to use</a></div>
+  </section>
+  <section class="tiles" aria-label="Components">
+{"".join(tiles)}
+  </section>
+  <section class="how" id="how">
+    <h2 class="how__title">How to use</h2>
+    <ol class="how__steps">
+      <li><strong>Pick a style.</strong> Flip the theme to see it on light and dark.</li>
+      <li><strong>Copy HTML and CSS.</strong> Classes are scoped, so nothing collides with your code.</li>
+      <li><strong>Make it yours.</strong> Set <code>--accent</code>, <code>--fg</code>, <code>--bg</code> on any parent to retheme; every value has a fallback.</li>
+    </ol>
+  </section>
+</main>
+{footer(rel)}
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv):
+    only = set(argv) or None
+    comps_all = load_components()
+    comps = [c for c in comps_all if not only or c["slug"] in only]
+    OUT.mkdir(exist_ok=True)
+    (OUT / ".nojekyll").write_text("")
+    if (OUT / "assets").exists():
+        shutil.rmtree(OUT / "assets")
+    shutil.copytree(SRC / "assets", OUT / "assets")
+    for c in comps:
+        d = OUT / c["slug"]
+        d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(component_page(c, comps_all))
+        (d / "styles.css").write_text(component_css(c))
+    (OUT / "index.html").write_text(home_page(comps_all))
+    total = sum(len(c["styles"]) for c in comps_all)
+    print(f"docs/: home + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

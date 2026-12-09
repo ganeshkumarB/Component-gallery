@@ -32,14 +32,15 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* ---------- shell: sidebar on the left, content on the right ---------- */
 .shell { display: grid; grid-template-columns: var(--ug-side) minmax(0, 1fr); min-height: 100dvh; }
 .shell__main { min-width: 0; }
-.side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; height: 100dvh; padding: 14px 12px 14px; border-right: 1px solid var(--line); background: var(--bg); overflow-y: auto; }
+.side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; height: 100dvh; padding: 14px 12px 14px; border-right: 1px solid var(--line); background: var(--bg); overflow: hidden; }
 .side__brand { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; border-radius: 8px; }
 .side__brand:hover { background: var(--bg-2); }
 .side__mark { width: 22px; height: 22px; stroke-width: 1.6; color: var(--fg); }
-.side__nav { margin-top: 10px; }
-.side__label { margin: 12px 0 4px; padding: 0 8px; font: 500 11px/1 var(--ug-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.side__nav { flex: 1 1 auto; min-height: 0; margin: 10px -4px 0; padding: 0 4px; overflow-y: auto; scrollbar-width: thin; }
+.side__label { margin: 6px 0 6px; padding: 0 10px; font: 600 10.5px/1 var(--ug-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 .side__nav ul { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
-.side__nav > ul + .side__label { margin-top: 14px; }
+/* Each group after the first opens with a hairline and air, so the four sections read as four. */
+.side__nav > ul + .side__label { margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
 .side__nav a { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 30px; padding: 0 8px 0 10px; border-radius: 8px; color: var(--muted); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .15s, color .15s; }
 .side__nav a:hover { background: var(--bg-2); color: var(--fg); }
 .side__nav a[aria-current="page"] { background: var(--bg-2); color: var(--fg); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); }
@@ -171,6 +172,7 @@ code, pre, kbd { font-family: var(--ug-mono); }
   .side__nav { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .side__nav::-webkit-scrollbar { display: none; }
   .side__nav ul { flex-direction: row; gap: 2px; }
+  .side__nav ul + ul { margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--line); }
   .side__nav a { height: 32px; padding: 0 10px; gap: 6px; }
   .side__nav a[aria-current="page"] { box-shadow: none; }
   .side__tools { margin: 0; padding: 0; border: 0; }

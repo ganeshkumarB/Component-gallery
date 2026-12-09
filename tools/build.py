@@ -32,7 +32,14 @@ SITE = dict(
     author_url="https://ganeshuxcraft.in/",
     repo="https://github.com/ganeshkumarB/Component-gallery",
 )
-ORDER = ["button", "input", "checkbox", "toggle", "tabs", "card", "badge", "avatar", "tooltip", "loader"]
+# Sidebar groups (label, slugs). ORDER below still decides sequence inside a group and on the home page.
+GROUPS = [
+    ("Actions", ["button", "menu", "pagination", "tabs", "stepper", "accordion"]),
+    ("Forms", ["input", "checkbox", "toggle"]),
+    ("Surfaces", ["card", "table", "modal", "alert"]),
+    ("Display", ["badge", "avatar", "tooltip", "loader", "empty"]),
+]
+ORDER = ["button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "stepper", "accordion", "card", "table", "modal", "alert", "badge", "avatar", "tooltip", "loader", "empty"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -108,13 +115,23 @@ def short(comp):
 
 
 def sidebar(rel, comps, current=None):
-    links = "".join(
-        f'<li><a href="{rel}{c["slug"]}/"{" aria-current=\"page\"" if current == c["slug"] else ""}><span>{esc(short(c))}</span><span class="side__n">{len(c["styles"])}</span></a></li>'
-        for c in comps)
+    def link(c):
+        cur = ' aria-current="page"' if current == c["slug"] else ""
+        return f'<li><a href="{rel}{c["slug"]}/"{cur}><span>{esc(short(c))}</span><span class="side__n">{len(c["styles"])}</span></a></li>'
+    by_slug = {c["slug"]: c for c in comps}
+    groups = []
+    for label, slugs in GROUPS:
+        items = [by_slug[x] for x in slugs if x in by_slug]
+        if items:
+            groups.append((label, items))
+    rest = [c for c in comps if not any(c["slug"] in sl for _, sl in GROUPS)]
+    if rest:
+        groups.append(("Other", rest))
+    nav = "".join(f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 <aside class="side">
   <a class="side__brand" href="{rel}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
-  <nav class="side__nav" aria-label="Components"><p class="side__label">Components</p><ul>{links}</ul></nav>
+  <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
@@ -195,7 +212,7 @@ def component_page(comp, comps):
     </div>
   </div>
   <p class="count" aria-live="polite"><span data-shown>{len(comp["styles"])}</span> of {len(comp["styles"])} styles</p>
-  <ul class="grid" aria-label="{esc(comp["name"])} styles">
+  <ul class="grid{" grid--wide" if sum(1 for x in comp["styles"] if x.get("wide")) >= 0.5 * len(comp["styles"]) else ""}" aria-label="{esc(comp["name"])} styles">
 {cards}
   </ul>
   <p class="empty" hidden>No styles match. Clear the filter to see all {len(comp["styles"])}.</p>

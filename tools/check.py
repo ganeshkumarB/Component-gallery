@@ -6,7 +6,7 @@ from pathlib import Path
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "toggle", "tabs"}
+INTERACTIVE = {"button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):

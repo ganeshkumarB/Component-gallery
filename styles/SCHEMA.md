@@ -32,7 +32,7 @@ STYLES = [
 1. **Scope.** Every class in `html` and every selector in `css` is under the root class `{prefix}-{id}`. Sub-elements use `{prefix}-{id}__part`, modifiers `{prefix}-{id}--mod`. Selectors start with the scoped class (`.btn-x:hover`, `.btn-x .btn-x__icon`, `.btn-x:has(input:checked)`); no bare element selectors, no `*`, no `body`. `@keyframes` names start with the root class too.
 2. **No ids, no `for`.** Twenty copies of a style sit in one page. Wrap inputs in `<label>` instead of `for`/`id`.
 3. **No script, no URLs, no `<style>` in html.** Icons are inline SVG with `aria-hidden="true"`, `fill="none" stroke="currentColor" stroke-width="2"`, at most three paths, ≤ 20px.
-4. **Interactive components** (button, input, checkbox, toggle, tabs) have `:hover`, `:active` where it makes sense, and a visible `:focus-visible` ring (2px, offset 2px). Don't remove the outline without replacing it.
+4. **Interactive components** (button, input, checkbox, toggle, tabs, menu, pagination, accordion, modal) have `:hover`, `:active` where it makes sense, and a visible `:focus-visible` ring (2px, offset 2px). Don't remove the outline without replacing it.
 5. **Continuous animation** (`animation:`) comes with `@media (prefers-reduced-motion: reduce) { .root { animation: none; } }` or a still fallback. Hover transitions ≤ 250ms.
 6. **Form controls** carry a label: a `<label>` wrapping the control or `aria-label`.
 

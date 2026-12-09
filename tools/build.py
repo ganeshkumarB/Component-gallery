@@ -107,18 +107,20 @@ def short(comp):
     return comp.get("short") or comp["name"].split(" & ")[0].replace("Text inputs", "Inputs")
 
 
-def topbar(rel, comps, current=None):
+def sidebar(rel, comps, current=None):
     links = "".join(
-        f'<li><a href="{rel}{c["slug"]}/"{" aria-current=\"page\"" if current == c["slug"] else ""}>{esc(short(c))}<span class="top__n">{len(c["styles"])}</span></a></li>'
+        f'<li><a href="{rel}{c["slug"]}/"{" aria-current=\"page\"" if current == c["slug"] else ""}><span>{esc(short(c))}</span><span class="side__n">{len(c["styles"])}</span></a></li>'
         for c in comps)
-    return f'''<header class="top">
-  <a class="top__brand" href="{rel}">{ico("grid", "ico top__mark")}<span>{esc(SITE["name"])}</span></a>
-  <nav class="top__nav" aria-label="Components"><ul>{links}</ul></nav>
-  <div class="top__tools">
-    <a class="top__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
-    <button class="top__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
+    return f'''<div class="shell">
+<aside class="side">
+  <a class="side__brand" href="{rel}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
+  <nav class="side__nav" aria-label="Components"><p class="side__label">Components</p><ul>{links}</ul></nav>
+  <div class="side__tools">
+    <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
   </div>
-</header>
+</aside>
+<div class="shell__main">
 '''
 
 
@@ -179,7 +181,7 @@ def component_page(comp, comps):
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     title = f'{comp["name"]} · {len(comp["styles"])} styles · {SITE["name"]}'
     desc = f'{comp["blurb"]} {len(comp["styles"])} copy-paste {comp["name"].lower()} styles in plain HTML and CSS.'
-    return head(title, desc, rel, f'<link rel="stylesheet" href="styles.css?v={VER}">\n', SITE["url"] + comp["slug"] + "/") + topbar(rel, comps, comp["slug"]) + f'''<main id="main" class="page" data-component="{esc(comp["slug"])}">
+    return head(title, desc, rel, f'<link rel="stylesheet" href="styles.css?v={VER}">\n', SITE["url"] + comp["slug"] + "/") + sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page" data-component="{esc(comp["slug"])}">
   <section class="head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">{esc(comp["name"])}</span></nav>
     <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1>
@@ -199,6 +201,7 @@ def component_page(comp, comps):
   <p class="empty" hidden>No styles match. Clear the filter to see all {len(comp["styles"])}.</p>
 {more}</main>
 {footer(rel)}
+</div></div>
 <dialog class="code" aria-labelledby="codeTitle">
   <div class="code__head">
     <h2 class="code__title" id="codeTitle">Code</h2>
@@ -207,7 +210,7 @@ def component_page(comp, comps):
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
     </div>
     <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
-    <button class="top__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
+    <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
   </div>
   <p class="code__note" hidden></p>
   <pre class="code__pre" tabindex="0"><code></code></pre>
@@ -237,7 +240,7 @@ def home_page(comps):
   <p class="tile__fams">{esc(" · ".join(fams[:5]))}</p>
 </a>''')
     css_links = "".join(f'<link rel="stylesheet" href="{c["slug"]}/styles.css?v={VER}">\n' for c in comps)
-    return head(f'{SITE["name"]} · {total} copy-paste UI styles', SITE["description"], rel, css_links, SITE["url"]) + topbar(rel, comps) + f'''<main id="main" class="page page--home">
+    return head(f'{SITE["name"]} · {total} copy-paste UI styles', SITE["description"], rel, css_links, SITE["url"]) + sidebar(rel, comps) + f'''<main id="main" class="page page--home">
   <section class="hero">
     <p class="hero__kicker">{total} styles · {len(comps)} components · light and dark</p>
     <h1 class="hero__title">UI styles you can copy, paste and ship.</h1>
@@ -257,6 +260,7 @@ def home_page(comps):
   </section>
 </main>
 {footer(rel)}
+</div></div>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
 </body>
 </html>

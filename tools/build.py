@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 import behaviour
+import complete
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
@@ -78,6 +79,7 @@ def load_components(only=None):
         spec.loader.exec_module(mod)
         comp = dict(mod.COMPONENT)
         comp["styles"] = behaviour.apply(comp, list(mod.STYLES))
+        comp["model"] = getattr(mod, "MODEL", None)  # complete components (see tools/complete.py)
         comps.append(comp)
     comps.sort(key=lambda c: (ORDER.index(c["slug"]) if c["slug"] in ORDER else 99, c["slug"]))
     if only:
@@ -196,7 +198,25 @@ def component_css(comp):
     return "\n".join(lines)
 
 
+def code_dialog():
+    return f'''<dialog class="code" aria-labelledby="codeTitle">
+  <div class="code__head">
+    <h2 class="code__title" id="codeTitle">Code</h2>
+    <div class="code__tabs" role="tablist" aria-label="Language">
+      <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
+    </div>
+    <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
+    <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
+  </div>
+  <p class="code__note" hidden></p>
+  <pre class="code__pre" tabindex="0"><code></code></pre>
+</dialog>'''
+
+
 def component_page(comp, comps):
+    if comp.get("model"):
+        return complete.page(comp, comps, sys.modules[__name__])
     rel = "../"
     fams = []
     for s in comp["styles"]:
@@ -236,19 +256,7 @@ def component_page(comp, comps):
 {more}</main>
 {footer(rel)}
 </div></div>
-<dialog class="code" aria-labelledby="codeTitle">
-  <div class="code__head">
-    <h2 class="code__title" id="codeTitle">Code</h2>
-    <div class="code__tabs" role="tablist" aria-label="Language">
-      <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
-      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
-    </div>
-    <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
-    <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
-  </div>
-  <p class="code__note" hidden></p>
-  <pre class="code__pre" tabindex="0"><code></code></pre>
-</dialog>
+{code_dialog()}
 <script>window.UG = {{ component: "{esc(comp["slug"])}", styles: {payload} }};</script>
 <script src="{rel}assets/js/figma.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
@@ -361,6 +369,9 @@ def main(argv):
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(component_page(c, comps_all))
         (d / "styles.css").write_text(component_css(c))
+        if c.get("model"):
+            (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
+                                          + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if L.get("look")) + "\n")
     (OUT / "index.html").write_text(home_page(comps_all))
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: home + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")

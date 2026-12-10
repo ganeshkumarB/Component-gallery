@@ -22,6 +22,59 @@ def strip_comments(css):
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 
 
+# The completeness standard: what a complete component's page must demonstrate.
+COMPLETE = {
+    "input": dict(
+        states={"default", "hover", "focus", "filled", "disabled", "readonly", "error", "success", "loading"},
+        edges={"long-label", "translation", "rtl", "affix", "numbers", "required", "hint-error", "counter",
+               "password", "clear", "readonly-disabled", "permission", "loading", "narrow", "empty"},
+    ),
+}
+SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
+
+
+def pairing(html):
+    """Templated components may use ids: every for= and aria-describedby must point at an id in the same snippet."""
+    ids, out = set(re.findall(r'\sid="([^"]+)"', html)), []
+    for ref in re.findall(r'\sfor="([^"]+)"', html):
+        if ref not in ids:
+            out.append(f'label for="{ref}" has no matching id')
+    for refs in re.findall(r'aria-(?:describedby|labelledby|controls)="([^"]+)"', html):
+        out += [f'aria reference "{r}" has no matching id' for r in refs.split() if r not in ids]
+    if len(ids) != len(re.findall(r'\sid="', html)):
+        out.append("duplicate id")
+    return out
+
+
+def check_complete(mod, slug, prefix):
+    """Every look renders every state, content case and edge case, and the manifest covers the standard."""
+    errors, M = [], mod.MODEL
+    need = COMPLETE.get(slug)
+    if need:
+        have_s, have_e = {x["id"] for x in M.STATES}, {x["id"] for x in M.EDGES}
+        errors += [f"state '{x}' missing (completeness standard)" for x in sorted(need["states"] - have_s)]
+        errors += [f"edge case '{x}' missing (completeness standard)" for x in sorted(need["edges"] - have_e)]
+    errors += [f"SPEC lacks '{k}'" for k in SPEC_KEYS if not M.SPEC.get(k)]
+    for L in M.LOOKS:
+        base = f"{prefix}-{L['id']}"
+        cases = [x["m"] for x in M.STATES + M.CONTENT] + [m for e in M.EDGES for m in e["ms"]] + [d for pair in M.SPEC["dos"] for d in (pair[0], pair[2])]
+        for i, m in enumerate(cases):
+            html = M.render(L, m)
+            for e in pairing(html):
+                errors.append(f"look {L['id']} case {i}: {e}")
+            for cls_attr in re.findall(r'class="([^"]*)"', html):
+                for c in cls_attr.split():
+                    if not (c == base or c.startswith(base + "__") or c.startswith(base + "--")):
+                        errors.append(f"look {L['id']} case {i}: class '{c}' not under '{base}'")
+            if "<label" not in html and "aria-label" not in html:
+                errors.append(f"look {L['id']} case {i}: field without a label")
+        css = M.look_css(L)
+        for sel in (":disabled", "[readonly]", 'aria-invalid="true"', "--success", "__spin", "focus-visible", ":hover", "prefers-reduced-motion", "forced-colors"):
+            if sel not in css:
+                errors.append(f"look {L['id']}: no rule for {sel}")
+    return errors
+
+
 def check(path):
     errors, warnings = [], []
     try:
@@ -40,10 +93,12 @@ def check(path):
     if errors:
         return errors, warnings
     styles = behaviour.apply(comp, styles)  # what the build publishes
+    if hasattr(mod, "MODEL"):
+        errors += check_complete(mod, comp["slug"], comp["prefix"])
     prefix, slug = comp["prefix"], comp["slug"]
     if not re.fullmatch(r"[a-z][a-z0-9]*", prefix):
         errors.append(f"prefix '{prefix}' must be lowercase letters/digits")
-    if len(styles) < 18:
+    if len(styles) < 18 and not hasattr(mod, "MODEL"):
         errors.append(f"only {len(styles)} styles; aim for 20 (minimum 18)")
     if len(styles) > 26:
         warnings.append(f"{len(styles)} styles; 20–24 is the target")
@@ -71,7 +126,9 @@ def check(path):
         # html rules
         if re.search(r"<script|javascript:|\son[a-z]+\s*=", html, re.I):
             errors.append(f"{tag}: html contains script or inline handlers")
-        if re.search(r"\s(id|for)=", html):
+        if s.get("look"):
+            errors += [f"{tag}: {e}" for e in pairing(html)]
+        elif re.search(r"\s(id|for)=", html):
             errors.append(f"{tag}: html uses id/for (would collide in the grid); wrap inputs in <label> instead")
         if "<style" in html:
             errors.append(f"{tag}: html contains a <style> tag; put CSS in 'css'")
@@ -139,7 +196,7 @@ def check(path):
 
 
 if __name__ == "__main__":
-    paths = sys.argv[1:] or sorted(str(p) for p in Path("styles").glob("*.py") if p.stem not in ("__init__",))
+    paths = sys.argv[1:] or sorted(str(p) for p in Path("styles").glob("*.py") if not p.stem.startswith("_"))
     failed = False
     for p in paths:
         errors, warnings = check(p)

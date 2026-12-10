@@ -63,7 +63,7 @@
   /* Figma: draw the rendered specimen as SVG; Figma turns pasted SVG code into layers */
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-figma]"); if (!b || !window.UGFigma) return;
-    var s = styles[b.dataset.figma], card = b.closest(".card"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
+    var s = styles[b.dataset.figma], card = b.closest(".card, .insp"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
     var svg = "";
     try { svg = window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
     if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }

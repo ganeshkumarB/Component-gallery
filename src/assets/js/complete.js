@@ -1,26 +1,160 @@
-/* UI Gallery · complete component pages: the state switcher on each card and the look picker for edge
-   cases. Copy, Figma and Code read what the card shows, so they follow the switcher. No dependencies. */
+/* UI Gallery · complete component pages. No dependencies.
+   - Section tabs (Styles, States, Edge cases, Guidelines) follow the URL hash, so links and the back
+     button work; an anchor inside a panel (#anatomy, #edge-rtl, #patterns) opens its panel first.
+     Without JavaScript every panel shows, one after the other.
+   - One preview switch sets the state of every look. Copy, Figma and Code take what the card shows.
+   - Edge cases redraw in the chosen look.
+   - Anatomy: pointing at a part in the list outlines it on the example. */
 (function () {
   "use strict";
-  var UG = window.UG; if (!UG || !UG.states) return;
+  var UG = window.UG; if (!UG || !UG.inspect) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
   function show(canvas, tpl) {
-    var spec = canvas.querySelector(".specimen");
+    var spec = $(".specimen", canvas);
     spec.innerHTML = tpl.innerHTML;
     if (tpl.dataset.force) spec.dataset.force = tpl.dataset.force; else delete spec.dataset.force;
   }
-  document.querySelectorAll("[data-state-for]").forEach(function (sel) {
-    var id = sel.dataset.stateFor, card = sel.closest(".card"), canvas = card.querySelector(".canvas");
-    sel.addEventListener("change", function () {
-      var tpl = canvas.querySelector('template[data-state="' + sel.value + '"]'); if (!tpl) return;
-      show(canvas, tpl);
-      UG.styles[id].html = UG.states[id][sel.value];
-      card.dataset.state = sel.value;
+
+  /* ---- tabs */
+  var tabs = $$(".ctab"), panels = $$(".panel"), main = $(".page--complete");
+  if (tabs.length && panels.length) {
+    main.classList.add("is-tabbed");
+    var select = function (id, target) {
+      tabs.forEach(function (t) { if (t.dataset.tab === id) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
+      panels.forEach(function (p) { p.hidden = p.id !== id; });
+      var el = target && target !== id && document.getElementById(target);
+      if (el) el.scrollIntoView({ block: "start" });
+    };
+    var route = function () {
+      var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
+      var panel = el && (el.classList.contains("panel") ? el : el.closest(".panel"));
+      if (panel) select(panel.id, hash); else select(panels[0].id);
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab);
+        select(t.dataset.tab);
+        var bar = $(".ctabs"); if (bar && bar.getBoundingClientRect().top < 1) bar.scrollIntoView({ block: "start" });
+      });
     });
-  });
-  var pick = document.querySelector("[data-edge-look]");
+    window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", route);
+    route();
+  }
+
+  /* ---- Inspector: look, state, content and parts re-render the one field; copy takes what it shows */
+  var insp = $("[data-insp]"), I = UG.inspect, R = insp && I && window.UGRender && UGRender[UG.component];
+  if (R) {
+    R = R(I.model);
+    var spec = $(".insp__spec", insp), canvas = $(".insp__canvas", insp);
+    var looks = {}; I.model.looks.forEach(function (L) { looks[L.id] = L; });
+    var val = function (name) { var r = $('input[name="' + name + '"]:checked', insp); return r ? r.value : ""; };
+    var draw = function () {
+      var look = val("insp-look"), state = val("insp-state"), content = $("#insp-content", insp).value;
+      var parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; });
+      var st = I.states[state] || { m: {} };
+      var html = R.render(looks[look], R.compose(I.content[content], st.m, parts));
+      spec.innerHTML = html;
+      if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
+      /* the clear button hides while the field is empty, as input.js does on a real page */
+      $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
+      UG.styles[look].html = html;
+      $$("[data-for], [data-figma], [data-code]", insp).forEach(function (b) {
+        ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = look; });
+      });
+      $("[data-insp-name]", insp).textContent = I.looks[look].name;
+      var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
+      $("[data-insp-note]", insp).hidden = !(parts.indexOf("clear") > -1 || parts.indexOf("counter") > -1);
+    };
+    insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel")) draw(); });
+    /* look list: keep the chosen look in view; past a few looks, a filter narrows the rows */
+    var lookList = $(".insp__looks", insp), filter = $("[data-look-filter]", insp), none = $("[data-look-none]", insp);
+    var keepInView = function () { var r = $('input[name="insp-look"]:checked', insp); if (r) { var row = r.closest(".lk"); if (row.offsetTop < lookList.scrollTop || row.offsetTop + row.offsetHeight > lookList.scrollTop + lookList.clientHeight) lookList.scrollTop = row.offsetTop - lookList.clientHeight / 2 + row.offsetHeight / 2; } };
+    insp.addEventListener("change", function (e) { if (e.target.name === "insp-look") keepInView(); });
+    if (filter) {
+      var narrow = function () {
+        var q = filter.value.trim().toLowerCase(), n = 0;
+        $$(".lk", lookList).forEach(function (row) { var ok = !q || row.dataset.q.indexOf(q) > -1; row.hidden = !ok; if (ok) n++; });
+        none.hidden = n > 0;
+      };
+      filter.addEventListener("input", narrow);
+      filter.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && filter.value) { e.preventDefault(); filter.value = ""; narrow(); }
+        if (e.key === "Enter") { /* Enter takes the first match */
+          e.preventDefault();
+          var first = $$(".lk", lookList).filter(function (r) { return !r.hidden; })[0];
+          if (first) { var r = $("input", first); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); r.focus(); }
+        }
+      });
+    }
+    /* canvas only: preview the field on the other theme, or at another width, without touching the page */
+    var setSeg = function (attr, v) { $$("[" + attr + "]", insp).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); };
+    var siteTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    setSeg("data-canvas-theme", siteTheme);
+    insp.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-canvas-theme]"), w = e.target.closest("[data-canvas-width]");
+      if (t) { canvas.dataset.preview = t.dataset.canvasTheme; setSeg("data-canvas-theme", t.dataset.canvasTheme); }
+      if (w) { canvas.dataset.width = w.dataset.canvasWidth; setSeg("data-canvas-width", w.dataset.canvasWidth); }
+    });
+    /* the site theme switch resets the canvas to match */
+    new MutationObserver(function () {
+      siteTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      delete canvas.dataset.preview; setSeg("data-canvas-theme", siteTheme);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    draw();
+  }
+
+  /* ---- edge cases in any look */
+  var pick = $("[data-edge-look]");
   if (pick) pick.addEventListener("change", function () {
-    document.querySelectorAll(".edge__demo").forEach(function (canvas) {
-      var tpl = canvas.querySelector('template[data-look="' + pick.value + '"]'); if (tpl) show(canvas, tpl);
+    $$(".edge__demo").forEach(function (canvas) {
+      var tpl = $('template[data-look="' + pick.value + '"]', canvas); if (tpl) show(canvas, tpl);
     });
   });
+
+  /* ---- anatomy: outline the part you point at */
+  var demo = $(".anat__demo"), mark = demo && $(".anat__mark", demo);
+  if (demo && mark) {
+    var pre = demo.dataset.prefix;
+    var outline = function (li) {
+      var part = li && demo.querySelector("." + pre + li.dataset.part);
+      $$(".anat__list li").forEach(function (x) { x.classList.toggle("is-on", x === li && !!part); });
+      if (!part) { mark.hidden = true; $$(".anat__pin", demo).forEach(function (p) { p.classList.remove("is-on"); }); return; }
+      var a = demo.getBoundingClientRect(), b = part.getBoundingClientRect();
+      mark.style.cssText = "left:" + (b.left - a.left - 3) + "px;top:" + (b.top - a.top - 3) + "px;width:" + (b.width + 6) + "px;height:" + (b.height + 6) + "px";
+      mark.dataset.n = $(".anat__n", li).textContent;
+      $$(".anat__pin", demo).forEach(function (p) { p.classList.toggle("is-on", p.dataset.n === mark.dataset.n); });
+      mark.hidden = false;
+    };
+    $$(".anat__list li").forEach(function (li) { li.addEventListener("mouseenter", function () { outline(li); }); });
+    $(".anat__list").addEventListener("mouseleave", function () { outline(null); });
+    /* numbered pins on the demo, so the list and the field read together without hovering.
+       Parts inside the box get a pin above it; the rest sit beside their part. */
+    var pins = $(".anat__pins", demo), lis = $$(".anat__list li");
+    var SIDE = { __label: "left", __opt: "right", __control: "left", __msg: "left", __count: "right" };
+    var place = function () {
+      var a = demo.getBoundingClientRect(); if (!a.width) return;
+      pins.textContent = "";
+      lis.forEach(function (li) {
+        var n = $(".anat__n", li).textContent, side = SIDE[li.dataset.part] || "top";
+        $$("." + pre + li.dataset.part, demo).forEach(function (part) {
+          var b = part.getBoundingClientRect(), box = part.closest("[class$='__control']") || part, c = box.getBoundingClientRect();
+          var x = side === "left" ? b.left - 22 : side === "right" ? b.right + 6 : b.left + b.width / 2 - 8;
+          var y = side === "top" ? c.top - 22 : b.top + b.height / 2 - 8;
+          var pin = document.createElement("span");
+          pin.className = "anat__pin"; pin.textContent = n; pin.dataset.n = n;
+          pin.style.left = (x - a.left) + "px"; pin.style.top = (y - a.top) + "px";
+          pin.addEventListener("mouseenter", function () { outline(li); });
+          pin.addEventListener("mouseleave", function () { outline(null); });
+          pins.appendChild(pin);
+        });
+      });
+    };
+    if (window.ResizeObserver) new ResizeObserver(place).observe(demo);
+    if (document.fonts) document.fonts.ready.then(place);
+    place();
+  }
 })();

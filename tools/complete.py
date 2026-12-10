@@ -57,38 +57,84 @@ class Ids:
         return f"f{self.n}"
 
 
+LOOK_FILTER_AT = 8  # the look list grows a filter field past this many looks
+
+
 def page(comp, comps, B):
     M = comp["model"]
     rel, esc, ico = "../", B.esc, B.ico
     uid = Ids()
     looks, states, content, edges, spec = M.LOOKS, M.STATES, M.CONTENT, M.EDGES, M.SPEC
     outline = looks[0]
-    cases = {x["id"]: x for x in states + content}
+    prefix = comp["prefix"]
 
     def spec_html(L, m, force=""):
         f = f' data-force="{force}"' if force else ""
         return f'<div class="specimen"{f}>{B.demo(M.render(L, m, uid()))}</div>'
 
-    # --- styles: one card per look, with a state and content switcher
-    copies = {L["id"]: {x["id"]: M.render(L, x["m"]) for x in states + content} for L in looks}
-    opts = ('<optgroup label="States">' + "".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in states)
-            + '</optgroup><optgroup label="Content">' + "".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in content) + "</optgroup>")
-    cards = []
-    for L in looks:
-        tpls = "".join(f'<template data-state="{x["id"]}"{f" data-force=" + chr(34) + x["force"] + chr(34) if x.get("force") else ""}>{B.demo(M.render(L, x["m"], uid()))}</template>' for x in states + content)
-        cards.append(f'''<li class="card" data-id="{L["id"]}" data-family="{esc(L["family"])}" data-search="{esc(L["name"].lower())}">
-  <div class="canvas">{spec_html(L, {})}{tpls}</div>
-  <div class="card__foot">
-    <div class="card__id"><h3 class="card__name">{esc(L["name"])}</h3><span class="card__meta"><span class="card__fam">{esc(L["family"])}</span>{B.badge(comp, L)}</span></div>
-    <label class="state"><span class="sr">State of {esc(L["name"])}</span><select data-state-for="{L["id"]}">{opts}</select></label>
-    <div class="card__act">
-      <button class="act" type="button" data-copy="html" data-for="{L["id"]}" aria-label="Copy HTML of {esc(L["name"])}">{ico("copy")}<span>HTML</span></button>
-      <button class="act" type="button" data-copy="css" data-for="{L["id"]}" aria-label="Copy CSS of {esc(L["name"])}">{ico("copy")}<span>CSS</span></button>
-      <button class="act act--figma" type="button" data-figma="{L["id"]}" aria-label="Copy {esc(L["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
-      <button class="act act--code" type="button" data-code="{L["id"]}" aria-label="View code of {esc(L["name"])}">{ico("code")}<span>Code</span></button>
-    </div>
-  </div>
-</li>''')
+    def force_attr(x):
+        return f' data-force="{x["force"]}"' if x.get("force") else ""
+
+    # --- styles: the Inspector. One field on a canvas, a properties panel beside it; every switch
+    # re-renders the field in the browser (render-input.js, checked against render() by check.py)
+    inspect_content = [x for x in content if x["id"] in ("long", "translated", "rtl", "multiline")]
+
+    def radios(name, items, checked, label=lambda x: esc(x["name"])):
+        return "".join(
+            f'<label class="pick"><input type="radio" name="{name}" value="{x["id"]}"{" checked" if x["id"] == checked else ""}><span>{label(x)}</span></label>'
+            for x in items)
+
+    def thumb(L):
+        """The look's box, drawn small: enough to tell the skins apart at a glance."""
+        c = f"{prefix}-{L['id']}"
+        return f'<span class="insp__thumb" aria-hidden="true"><span class="{c}"><span class="{c}__control"></span></span></span>'
+    look_rows = "".join(
+        f'<label class="lk" data-q="{esc((L["name"] + " " + L["family"]).lower())}"><input type="radio" name="insp-look" value="{L["id"]}"{" checked" if L is outline else ""}>'
+        f'{thumb(L)}<span class="lk__name">{esc(L["name"])}</span><span class="lk__fam">{esc(L["family"]) if L["family"] != L["name"] else ""}</span></label>'
+        for L in looks)
+
+    def switch(p):
+        note = ' <small>input.js</small>' if p.get("js") else ""
+        return (f'<label class="sw"><input type="checkbox" name="insp-part" value="{p["id"]}"{" checked" if p.get("on") else ""}>'
+                f'<span class="sw__track" aria-hidden="true"></span><span>{esc(p["name"])}{note}</span></label>')
+
+    def seg(attr, items, on):
+        return "".join(f'<button type="button" {attr}="{v}" aria-pressed="{"true" if v == on else "false"}">{esc(t)}</button>' for v, t in items)
+
+    first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")]))
+    inspector = f'''<div class="insp" data-insp>
+      <div class="insp__canvas canvas" data-width="default">
+        <div class="insp__bar">
+          <p class="insp__name"><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam>{esc(outline["family"])}</span></p>
+          <div class="insp__view">
+            <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
+            <div class="seg" role="group" aria-label="Field width">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
+          </div>
+        </div>
+        <div class="specimen insp__spec" aria-live="off">{first}</div>
+      </div>
+      <div class="insp__panel">
+        <fieldset class="insp__sec insp__sec--looks"><legend>Look <span class="insp__count">{len(looks)}</span></legend>
+          <input class="insp__filter" type="search" placeholder="Filter looks" aria-label="Filter looks" autocomplete="off" data-look-filter{"" if len(looks) > LOOK_FILTER_AT else " hidden"}>
+          <div class="insp__looks">{look_rows}</div>
+          <p class="insp__none" data-look-none hidden>No look matches.</p>
+        </fieldset>
+        <fieldset class="insp__sec"><legend>State</legend><div class="insp__chips">{radios("insp-state", states, "default")}</div></fieldset>
+        <div class="insp__sec"><label class="insp__h" for="insp-content">Content</label>
+          <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
+        <fieldset class="insp__sec"><legend>Parts</legend>
+          <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>Label <small>always on</small></span></label>
+          {"".join(switch(p) for p in M.PARTS)}
+        </fieldset>
+        <div class="insp__act">
+          <button class="act" type="button" data-copy="html" data-for="{outline["id"]}">{ico("copy")}<span>HTML</span></button>
+          <button class="act" type="button" data-copy="css" data-for="{outline["id"]}">{ico("copy")}<span>CSS</span></button>
+          <button class="act act--figma" type="button" data-figma="{outline["id"]}" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
+          <button class="act act--code" type="button" data-code="{outline["id"]}">{ico("code")}<span>Code</span></button>
+        </div>
+        <p class="insp__note" data-insp-note hidden>Clear and counter need <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a>.</p>
+      </div>
+    </div>'''
 
     # --- states matrix
     head_row = "".join(f'<th scope="col">{esc(x["name"])}</th>' for x in states)
@@ -97,7 +143,7 @@ def page(comp, comps, B):
             f'<td><div class="canvas canvas--cell">{spec_html(L, x["m"], x.get("force", ""))}</div></td>' for x in states) + "</tr>"
         for L in looks)
 
-    # --- edge cases, each shown in the chosen look
+    # --- edge cases: the demo and the rule; the reason folds away
     look_opts = "".join(f'<option value="{L["id"]}">{esc(L["name"])}</option>' for L in looks)
     edge_items = []
     for e in edges:
@@ -106,113 +152,121 @@ def page(comp, comps, B):
             return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
         tpls = "".join(f'<template data-look="{L["id"]}">{stack(L)}</template>' for L in looks)
         edge_items.append(f'''<li class="edge" id="edge-{e["id"]}">
-  <h3 class="edge__title">{esc(e["title"])}</h3>
   <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div>{tpls}</div>
-  <p class="edge__why">{esc(e["why"])}</p>
-  <p class="edge__rule"><strong>Rule.</strong> {esc(e["rule"])}</p>
+  <div class="edge__body">
+    <h3 class="edge__title">{esc(e["title"])}</h3>
+    <p class="edge__rule">{esc(e["rule"])}</p>
+    <details class="edge__why"><summary>Why it matters</summary><p>{esc(e["why"])}</p></details>
+  </div>
 </li>''')
 
-    # --- overview, anatomy, keyboard, responsive, do and don't
+    # --- guidelines
     use = "".join(f"<li>{esc(x)}</li>" for x in spec["use"])
-    avoid = "".join(f"<li>{esc(a)} <span class=\"ov__alt\">→ {esc(b)}</span></li>" for a, b in spec["avoid"])
-    full = dict(label="Workspace address", optional=True, icon="mail", prefix="https://", suffix=".acme.app", value="acme-design",
-                success=True, success_msg="acme-design is available.", action="clear")
+    avoid = "".join(f'<li>{esc(a)} <span class="ov__alt">→ {esc(b)}</span></li>' for a, b in spec["avoid"])
+    full = dict(label="Workspace address", optional=True, icon="globe", prefix="https://", suffix=".acme.app", value="acme-design",
+                success=True, success_msg="acme-design is available.", action="clear", count=(11, 40), hint="")
+    def opt_tag(req):
+        return "" if req == "Required" else '<span class="tag">Optional</span>'
     anat = "".join(
-        f'<li><span class="anat__name">{esc(n)}</span><code>{esc(part)}</code><span class="tag{" tag--req" if req == "Required" else ""}">{esc(req)}</span><span class="anat__desc">{esc(d)}</span></li>'
-        for n, part, req, d in spec["anatomy"])
-    keys = "".join(f"<tr><th scope=\"row\"><kbd>{esc(k)}</kbd></th><td>{esc(v)}</td></tr>" for k, v in spec["keys"])
-    sr = "".join(f"<tr><th scope=\"row\">{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in spec["sr"])
+        f'<li data-part="{esc(part)}"><span class="anat__n" aria-hidden="true">{i}</span><span class="anat__name">{esc(n)}{opt_tag(req)}</span>'
+        f'<code>{esc(part)}</code><span class="anat__desc">{esc(d)}</span></li>'
+        for i, (n, part, req, d) in enumerate(spec["anatomy"], 1))
+    keys = "".join(f'<tr><th scope="row"><kbd>{esc(k)}</kbd></th><td>{esc(v)}</td></tr>' for k, v in spec["keys"])
+    sr = "".join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in spec["sr"])
     resp = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in spec["responsive"])
     dos = "".join(f'''<li class="dd">
-  <figure class="dd__item dd__item--dont"><div class="canvas canvas--cell">{spec_html(outline, a)}</div><figcaption><strong>Don't.</strong> {esc(at)}</figcaption></figure>
-  <figure class="dd__item dd__item--do"><div class="canvas canvas--cell">{spec_html(outline, b)}</div><figcaption><strong>Do.</strong> {esc(bt)}</figcaption></figure>
+  <figure class="dd__item dd__item--dont"><div class="canvas canvas--cell">{spec_html(outline, a)}</div><figcaption>{ico("x")}<span>{esc(at)}</span></figcaption></figure>
+  <figure class="dd__item dd__item--do"><div class="canvas canvas--cell">{spec_html(outline, b)}</div><figcaption>{ico("check")}<span>{esc(bt)}</span></figcaption></figure>
 </li>''' for a, at, b, bt in spec["dos"])
 
-    # --- patterns: hand-built cards, as on every other page
     patterns = [s for s in comp["styles"] if not s.get("look")]
     pat_cards = "\n".join(B.card(comp, s) for s in patterns)
 
-    data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
+    data = {L["id"]: dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
     data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns})
-    payload = json.dumps(dict(styles=data, states=copies), ensure_ascii=False).replace("</", "<\\/")
+    inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
+                   states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
+                   content={x["id"]: x["m"] for x in inspect_content})
+    payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
     n = len(comp["styles"])
-    toc = [("overview", "Overview"), ("anatomy", "Anatomy"), ("styles", "Styles"), ("states", "States"), ("edges", "Edge cases"),
-           ("keyboard", "Keyboard"), ("responsive", "Responsive"), ("dos", "Do and don't"), ("patterns", "Patterns")]
+    tabs = [("styles", "Styles", n), ("states", "States", len(states)), ("edges", "Edge cases", len(edges)), ("guidelines", "Guidelines", None)]
+    def count(k):
+        return f'<span class="ctab__n">{k}</span>' if k else ""
+    tablist = "".join(
+        f'<a class="ctab" href="#{t}" id="tab-{t}" data-tab="{t}">{esc(label)}{count(k)}</a>'
+        for t, label, k in tabs)
     title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
-  <section class="head">
+  <section class="head head--complete">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">{esc(comp["name"])}</span></nav>
-    <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{n}</span></h1>
+    <h1 class="head__title">{esc(comp["name"])}</h1>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
-    <p class="head__how"><strong>CSS only.</strong> Every look and state works without JavaScript. The clear button, password reveal and live counter need <code>input.js</code> (no dependencies).</p>
-    <ul class="head__stats" aria-label="Coverage"><li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states each</li><li><b>{len(edges)}</b> edge cases</li><li><b>{len(patterns)}</b> patterns</li></ul>
-  </section>
-  <nav class="toc" aria-label="On this page"><ul>{"".join(f'<li><a href="#{a}">{esc(b)}</a></li>' for a, b in toc)}</ul>
-    <span class="toc__dl"><a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a><a class="act act--dl" href="{rel}assets/js/patterns/input.js" download="input.js">{ico("download")}<span>input.js</span></a></span></nav>
-
-  <section class="sec" id="overview" aria-labelledby="h-overview">
-    <h2 class="sec__title" id="h-overview">Overview</h2>
-    <div class="ov">
-      <div><h3 class="ov__h">Use it for</h3><ul class="ov__list">{use}</ul></div>
-      <div><h3 class="ov__h">Don't use it for</h3><ul class="ov__list ov__list--no">{avoid}</ul></div>
-    </div>
-  </section>
-
-  <section class="sec" id="anatomy" aria-labelledby="h-anatomy">
-    <h2 class="sec__title" id="h-anatomy">Anatomy</h2>
-    <div class="anat">
-      <div class="canvas anat__demo">{spec_html(outline, full)}</div>
-      <ol class="anat__list">{anat}</ol>
-    </div>
-  </section>
-
-  <section class="sec" id="styles" aria-labelledby="h-styles">
-    <h2 class="sec__title" id="h-styles">Styles</h2>
-    <p class="sec__lead">Every look shares one structure and covers every state. Switch a card to a state or to harder content; HTML, CSS and Figma copy exactly what the card shows.</p>
-    <ul class="grid" aria-label="{esc(comp["name"])} looks">
-{"".join(cards)}
+    <ul class="facts" aria-label="Coverage">
+      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li><li><b>{len(patterns)}</b> patterns</li>
+      <li class="facts__js">CSS only · <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a> adds clear, reveal and counter</li>
     </ul>
   </section>
 
-  <section class="sec" id="states" aria-labelledby="h-states">
-    <h2 class="sec__title" id="h-states">States</h2>
-    <p class="sec__lead">{len(looks)} looks × {len(states)} states. Hover and focus are drawn as they appear; the rest are real attributes (disabled, readonly, aria-invalid).</p>
-    <div class="matrix" role="region" aria-labelledby="h-states" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
-  </section>
+  <nav class="ctabs" aria-label="{esc(comp["name"])} sections">
+    <div class="ctabs__list">{tablist}</div>
+    <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>
+  </nav>
 
-  <section class="sec" id="edges" aria-labelledby="h-edges">
-    <div class="sec__row"><h2 class="sec__title" id="h-edges">Edge cases</h2>
-      <label class="state state--wide"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
-    <p class="sec__lead">Content, data and environment extremes, each with the rule it follows. Pick a look to see every case in it.</p>
-    <ul class="edges">{"".join(edge_items)}</ul>
-  </section>
-
-  <section class="sec" id="keyboard" aria-labelledby="h-keyboard">
-    <h2 class="sec__title" id="h-keyboard">Keyboard and screen readers</h2>
-    <div class="kv2">
-      <table class="kv"><caption>Keyboard</caption><tbody>{keys}</tbody></table>
-      <table class="kv"><caption>What a screen reader says</caption><tbody>{sr}</tbody></table>
-    </div>
-  </section>
-
-  <section class="sec" id="responsive" aria-labelledby="h-responsive">
-    <h2 class="sec__title" id="h-responsive">Responsive and environment</h2>
-    <dl class="rules">{resp}</dl>
-  </section>
-
-  <section class="sec" id="dos" aria-labelledby="h-dos">
-    <h2 class="sec__title" id="h-dos">Do and don't</h2>
-    <ul class="dds">{dos}</ul>
-  </section>
-
-  <section class="sec" id="patterns" aria-labelledby="h-patterns">
-    <h2 class="sec__title" id="h-patterns">Patterns</h2>
-    <p class="sec__lead">Specialised inputs, hand-built for one job. They are copied as they are.</p>
+  <section class="panel" id="styles" aria-labelledby="tab-styles">
+    <h2 class="panel__title">Styles</h2>
+    {inspector}
+    <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
     <ul class="grid" aria-label="Input patterns">
 {pat_cards}
     </ul>
+  </section>
+
+  <section class="panel" id="states" aria-labelledby="tab-states">
+    <h2 class="panel__title">States</h2>
+    <p class="panel__lead">Every look in every state, side by side.</p>
+    <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
+  </section>
+
+  <section class="panel" id="edges" aria-labelledby="tab-edges">
+    <h2 class="panel__title">Edge cases</h2>
+    <div class="panel__bar"><p class="panel__lead">Real content, data and environments, and the rule each one follows.</p>
+      <label class="state"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
+    <ul class="edges">{"".join(edge_items)}</ul>
+  </section>
+
+  <section class="panel" id="guidelines" aria-labelledby="tab-guidelines">
+    <h2 class="panel__title">Guidelines</h2>
+    <div class="gl" id="overview">
+      <h3 class="sub">When to use</h3>
+      <div class="ov">
+        <ul class="ov__list">{use}</ul>
+        <ul class="ov__list ov__list--no">{avoid}</ul>
+      </div>
+    </div>
+    <div class="gl" id="anatomy">
+      <h3 class="sub">Anatomy <span class="sub__note">Point at a part to find it.</span></h3>
+      <div class="anat">
+        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}">{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
+        <ol class="anat__list">{anat}</ol>
+      </div>
+    </div>
+    <div class="gl" id="dos">
+      <h3 class="sub">Do and don't</h3>
+      <ul class="dds">{dos}</ul>
+    </div>
+    <div class="gl" id="keyboard">
+      <h3 class="sub">Keyboard and screen readers</h3>
+      <div class="kv2">
+        <table class="kv"><caption class="sr">Keyboard</caption><tbody>{keys}</tbody></table>
+        <table class="kv"><caption class="sr">What a screen reader says</caption><tbody>{sr}</tbody></table>
+      </div>
+    </div>
+    <div class="gl" id="responsive">
+      <h3 class="sub">Responsive and environment</h3>
+      <dl class="rules">{resp}</dl>
+    </div>
   </section>
 </main>
 {B.footer(rel)}
@@ -221,6 +275,7 @@ def page(comp, comps, B):
 <script>window.UG = Object.assign({{ component: "{esc(comp["slug"])}" }}, {payload});</script>
 <script src="{rel}assets/js/figma.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/patterns/input.js?v={B.VER}" defer></script>
 </body>

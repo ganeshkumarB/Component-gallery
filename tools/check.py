@@ -46,6 +46,47 @@ def pairing(html):
     return out
 
 
+def inspector_cases(M):
+    """Models the Inspector can produce: every part combination in two states, and every state and
+    content case with no parts and with all of them."""
+    if not hasattr(M, "compose"):
+        return []
+    ids = [p["id"] for p in M.PARTS]
+    subsets = [[x for j, x in enumerate(ids) if n >> j & 1] for n in range(1 << len(ids))]
+    by = {x["id"]: x["m"] for x in M.STATES}
+    out = [M.compose(None, by[s], ps) for ps in subsets for s in ("default", "error")]
+    for c in [None] + [x["m"] for x in M.CONTENT]:
+        for s in M.STATES:
+            out += [M.compose(c, s["m"], []), M.compose(c, s["m"], ids)]
+    return out
+
+
+def check_parity(M, js):
+    """The browser renderer must produce exactly what render() produces."""
+    import json, shutil, subprocess, tempfile
+    if not js.exists():
+        return [f"{js.name} missing"], []
+    node = shutil.which("node")
+    if not node:
+        return [], [f"node not found: {js.name} was not compared with render()"]
+    cases = [x["m"] for x in M.STATES + M.CONTENT] + [m for e in M.EDGES for m in e["ms"]] + inspector_cases(M)
+    data = M.render_data()
+    jobs = [dict(look=L, m=m) for L in data["looks"] for m in cases]
+    looks = {L["id"]: L for L in M.LOOKS}
+    want = [M.render(looks[j["look"]["id"]], j["m"]) for j in jobs]
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump(dict(D=data, jobs=jobs), f)
+    run = ("const make=require(process.argv[1]);const {D,jobs}=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));"
+           "const r=make(D);process.stdout.write(JSON.stringify(jobs.map(j=>r.render(j.look,j.m))));")
+    got = json.loads(subprocess.run([node, "-e", run, str(js), f.name], capture_output=True, text=True, check=True).stdout)
+    Path(f.name).unlink()
+    bad = [i for i, (a, b) in enumerate(zip(want, got)) if a != b]
+    if bad:
+        i = bad[0]
+        return [f"{js.name} differs from render() in {len(bad)} of {len(jobs)} cases; first: look {jobs[i]['look']['id']} model {jobs[i]['m']}"], []
+    return [], []
+
+
 def check_complete(mod, slug, prefix):
     """Every look renders every state, content case and edge case, and the manifest covers the standard."""
     errors, M = [], mod.MODEL
@@ -68,6 +109,9 @@ def check_complete(mod, slug, prefix):
                         errors.append(f"look {L['id']} case {i}: class '{c}' not under '{base}'")
             if "<label" not in html and "aria-label" not in html:
                 errors.append(f"look {L['id']} case {i}: field without a label")
+        for i, m in enumerate(inspector_cases(M)):
+            for e in pairing(M.render(L, m)):
+                errors.append(f"look {L['id']} inspector case {i}: {e}")
         css = M.look_css(L)
         for sel in (":disabled", "[readonly]", 'aria-invalid="true"', "--success", "__spin", "focus-visible", ":hover", "prefers-reduced-motion", "forced-colors"):
             if sel not in css:
@@ -95,6 +139,8 @@ def check(path):
     styles = behaviour.apply(comp, styles)  # what the build publishes
     if hasattr(mod, "MODEL"):
         errors += check_complete(mod, comp["slug"], comp["prefix"])
+        e, w = check_parity(mod.MODEL, Path(__file__).resolve().parent.parent / "src/assets/js" / f"render-{comp['slug']}.js")
+        errors += e; warnings += w
     prefix, slug = comp["prefix"], comp["slug"]
     if not re.fullmatch(r"[a-z][a-z0-9]*", prefix):
         errors.append(f"prefix '{prefix}' must be lowercase letters/digits")

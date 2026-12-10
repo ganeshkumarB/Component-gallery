@@ -29,6 +29,7 @@ ICONS = {
     "check": '<path d="m5 12 4 4L19 7"/>',
     "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
     "x": '<path d="M18 6 6 18M6 6l12 12"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     "eye": '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
 }
 
@@ -122,7 +123,7 @@ def look_css(L):
         f".{c}__msg {{ display: flex; gap: 6px; margin: 0; overflow-wrap: anywhere; }}",
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
         # a counted field always carries the alert icon; it shows only while the field is over the limit
-        f".{c}[data-ug=\"field\"]:not(:has(.{c}__field[aria-invalid=\"true\"])) .{c}__msg svg {{ display: none; }}",
+        f".{c}[data-ug=\"field\"]:not(.{c}--success):not(:has(.{c}__field[aria-invalid=\"true\"])) .{c}__msg svg {{ display: none; }}",
         f".{c}__count {{ flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; }}",
         # error: border + icon + message that says how to fix it (never colour alone)
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__control {{ {L['error']} }}",
@@ -189,7 +190,7 @@ def render(look, m, uid="workspace"):
     opt = f' <span class="{c}__opt">(optional)</span>' if m.get("optional") else ""
     label = "" if m.get("aria_only") else f'<label class="{c}__label" for="{uid}">{_h.escape(m["label"])}{opt}</label>'
     msg = m.get("error") or m.get("success_msg") or m.get("hint")
-    msg_icon = icon("alert") if m.get("error") or m.get("count") else (icon("check") if m.get("success_msg") else "")
+    msg_icon = icon("alert") if m.get("error") else icon("check") if m.get("success_msg") else icon("alert") if m.get("count") else ""
     described = " ".join(x for x in (f"{uid}-msg" if msg else "", f"{uid}-count" if m.get("count") else "", m.get("describe", "")) if x)
     tag = "textarea" if m.get("multiline") else "input"
     attrs = [f'class="{c}__field"', f'id="{uid}"']
@@ -283,6 +284,40 @@ CONTENT = [
     dict(id="icon-clear", name="Icon and clear", m=dict(label="Filter by owner", icon="search", value="Priya N.", action="clear", hint="")),
     dict(id="multiline", name="Multi-line + counter", m=dict(label="Description", multiline=True, value="Redesign of the billing settings, starting with invoice history and payment methods.", count=(84, 200), hint="Shown to everyone in the workspace.")),
 ]
+
+# Parts the Inspector switches on and off (Label is always on; Helper text is on by default)
+PARTS = [
+    dict(id="hint", name="Helper text", on=True, off=dict(hint="")),
+    dict(id="optional", name="Optional marker", m=dict(optional=True)),
+    dict(id="required", name="Required", m=dict(required=True)),
+    dict(id="icon", name="Leading icon", m=dict(icon="search")),
+    dict(id="prefix", name="Prefix", m=dict(prefix="https://")),
+    dict(id="suffix", name="Suffix", m=dict(suffix=".acme.app")),
+    dict(id="clear", name="Clear button", m=dict(action="clear"), js=True),
+    dict(id="counter", name="Character counter", m=dict(count=(0, 40)), js=True),
+]
+
+
+def compose(content=None, state=None, parts=()):
+    """The model the Inspector shows: base, then content, then state, then the parts switched on.
+    The page's render-input.js composes the same way; tools/check.py compares the two."""
+    m = {}
+    for x in (content or {}, state or {}):
+        m.update(x)
+    for p in PARTS:
+        if p["id"] in parts:
+            m.update(p.get("m", {}))
+        elif "off" in p:
+            m.update(p["off"])
+    return m
+
+
+def render_data():
+    """What render-input.js needs to render exactly as render() does."""
+    return dict(base=BASE, icons=ICONS, svg=SVG,
+                parts=[{k: p[k] for k in ("id", "m", "off") if k in p} for p in PARTS],
+                looks=[{k: L[k] for k in ("id", "float") if k in L} for L in LOOKS])
+
 
 # ------------------------------------------------------------------ edge cases (shown once, in any look)
 EDGES = [

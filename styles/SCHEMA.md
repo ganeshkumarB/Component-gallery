@@ -70,3 +70,20 @@ Always write `var(--fg, #111318)` with the light fallback. Styles with their own
 - **Named well.** The name says the idea (“Soft indigo”, “Brutalist shadow”, “Split action”, “Skeleton row”), never “Style 7”.
 - **Copy-ready text.** Realistic microcopy: “Save changes”, “Invite people”, “Export CSV”, not “Button”/“Lorem”.
 - **Sample content** is neutral and product-like (names, counts, dates). No real brands or people.
+
+## Complete components (the completeness standard)
+
+A component can be covered end to end instead of as a list of styles. Text inputs are the first (`styles/input.py` with `styles/_input_model.py`). Such a module exposes `MODEL`, a module with:
+
+- `LOOKS`: the visual skins. Every look renders from **one** anatomy template, `render(look, model, uid)`, and gets its CSS from `look_css(look)`. A look is a skin, never a new structure.
+- `STATES`: default, hover, focus, filled, disabled, read-only, error, success, loading. Hover and focus carry `force` so the gallery can draw them (build writes `<slug>/forced.css`, gallery only, never copied).
+- `CONTENT`: harder content any look must survive (long text, translation, RTL, affixes, icons, multi-line).
+- `EDGES`: content, data and environment extremes, each with `title`, `why` (the real problem), `rule` (what the component does) and `ms` (the models to demo).
+- `SPEC`: `use`, `avoid` (each with the alternative), `anatomy`, `keys`, `sr` (what a screen reader says), `responsive`, `dos` (don't / do pairs).
+- `FAMILIES`.
+
+Hand-built specialised styles stay in `STYLES` as patterns (no `look` key) and are checked like any other style.
+
+`tools/check.py` holds the manifest (`COMPLETE`): the states and edge cases each complete component must have. It fails when one is missing, when any look × state × content × edge render breaks label pairing or ARIA references, or when a look's CSS has no rule for disabled, read-only, invalid, success, loading, focus-visible, hover, reduced motion or forced colours. Templated looks may use ids; `pairing()` validates them. The gallery page (`tools/complete.py`) gives each rendered instance a unique id; copied code uses the readable default.
+
+Model files start with `_` so the checker and builder don't load them as components; `.gitignore` keeps `styles/_*.py` tracked.

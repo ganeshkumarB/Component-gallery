@@ -30,7 +30,7 @@ SETS = [
      ("badge", "status-trio", "dark", (4, 50, 42, 46)),
      ("avatar", "presence-set", "light", (50, 50, 46, 46))],
     [("menu", "shortcut-hints", "dark", (4, 6, 48, 60)),
-     ("input", "label-above", "light", (56, 6, 40, 34)),
+     ("input", "outline", "light", (56, 6, 40, 34)),
      ("checkbox", "classic-square", "light", (56, 44, 40, 22)),
      ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
      ("toggle", "setting-row", "dark", (56, 70, 40, 26))],
@@ -44,7 +44,7 @@ SETS = [
 OPEN = ["solid-ink", "accent-pill", "ghost", "hairline", "arrow-nudge", "split-action"]
 # Nav panel: one card per sidebar group, each with one of its styles.
 NAV_CARDS = [("Actions", "button", "solid-ink", "Buttons, menus, tabs, pagers"),
-             ("Forms", "input", "label-above", "Text inputs, checkboxes, toggles"),
+             ("Forms", "input", "outline", "Text inputs, checkboxes, toggles"),
              ("Surfaces", "card", "stat-delta", "Cards, tables, dialogs, alerts"),
              ("Display", "badge", "status-trio", "Badges, avatars, tooltips, loaders")]
 # Component tiles: how far each specimen is zoomed to fit a 200px tile.
@@ -397,7 +397,7 @@ def render(comps, site, demo, ver):
       <p class="mo-la__sub">No framework, build step or sign-up. Open a component, copy a style and paste it into your project.</p>
       <div class="plain-strip" role="img" aria-label="Four styles as they ship: a button, an email field, a toggle and status badges">
         <div class="half half--light">{spec("button", "solid-ink", "light")}</div>
-        <div class="half half--light">{spec("input", "label-above", "light")}</div>
+        <div class="half half--light">{spec("input", "outline", "light")}</div>
         <div class="half half--dark">{spec("toggle", "ios-pill", "dark")}</div>
         <div class="half half--dark">{spec("badge", "status-trio", "dark")}</div>
       </div>

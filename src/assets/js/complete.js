@@ -66,6 +66,7 @@
         ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = look; });
       });
       $("[data-insp-name]", insp).textContent = I.looks[look].name;
+      $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
       $("[data-insp-note]", insp).hidden = !(parts.indexOf("clear") > -1 || parts.indexOf("counter") > -1);
       showCode();

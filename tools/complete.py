@@ -112,9 +112,9 @@ def page(comp, comps, B):
             <div class="seg" role="group" aria-label="Field width">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
           </div>
           <div class="insp__act">
-            <button class="act" type="button" data-copy="html" data-for="{outline["id"]}">{ico("copy")}<span>HTML</span></button>
-            <button class="act" type="button" data-copy="css" data-for="{outline["id"]}">{ico("copy")}<span>CSS</span></button>
-            <button class="act act--figma" type="button" data-figma="{outline["id"]}" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
+            <button class="act" type="button" data-copy="html" data-for="{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
+            <button class="act" type="button" data-copy="css" data-for="{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
+            <button class="act act--figma" type="button" data-figma="{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
           </div>
         </div>
         <div class="insp__canvas canvas" data-width="default">

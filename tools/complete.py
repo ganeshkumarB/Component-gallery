@@ -1,5 +1,7 @@
 """The complete component page: one component covered end to end (the completeness standard in
-styles/SCHEMA.md). Used for modules that expose MODEL (see styles/_input_model.py).
+styles/SCHEMA.md). Used for modules that expose MODEL (see styles/_input_model.py, styles/_button_model.py).
+The model may also set: CONTROLS (extra panel choices, such as tone and size), INSPECT_CONTENT, INLINE,
+TILE_BOX, WIDTH_LABEL, LOCKED, ANATOMY_DEMO / _BOX / _SIDES and JS (a helper script some parts need).
 
 Sections: overview, anatomy, styles (each card switches state and content), states matrix, edge cases
 (shown in any look), keyboard and screen readers, responsive, do and don't, patterns.
@@ -8,7 +10,7 @@ build.py passes itself in as B for the shared shell (head, sidebar, footer, card
 import json
 import re
 
-FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus")}
+FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus"), "active": (":active",)}
 
 
 def _split(sel):
@@ -77,7 +79,12 @@ def page(comp, comps, B):
 
     # --- styles: the Inspector. One field on a canvas, a properties panel beside it; every switch
     # re-renders the field in the browser (render-input.js, checked against render() by check.py)
-    inspect_content = [x for x in content if x["id"] in ("long", "translated", "rtl", "multiline")]
+    keep = getattr(M, "INSPECT_CONTENT", None)
+    inspect_content = [x for x in content if keep is None or x["id"] in keep]
+    controls = getattr(M, "CONTROLS", [])
+    js = getattr(M, "JS", None)
+    tile_box = getattr(M, "TILE_BOX", "__control")
+    locked_name, locked_note = getattr(M, "LOCKED", ("Label", "always on"))
 
     def radios(name, items, checked, label=lambda x: esc(x["name"])):
         return "".join(
@@ -88,28 +95,43 @@ def page(comp, comps, B):
         """A tile: the look's real box on a canvas-coloured surface, with a grey bar for text so it reads as a
         choice rather than a field, and the name underneath in the panel's own type."""
         c = f"{prefix}-{L['id']}"
+        bar = '<span class="lk__bar"></span>'
+        box = f'<span class="{c}">' + (f'<span class="{c}{tile_box}">{bar}</span>' if tile_box else bar) + "</span>"
         return (f'<label class="lk" data-q="{esc((L["name"] + " " + L["family"]).lower())}">'
                 f'<input type="radio" name="insp-look" value="{L["id"]}"{" checked" if L is outline else ""}>'
-                f'<span class="lk__pv" aria-hidden="true"><span class="{c}"><span class="{c}__control"><span class="lk__bar"></span></span></span></span>'
+                f'<span class="lk__pv{"" if tile_box else " lk__pv--root"}" aria-hidden="true">{box}</span>'
                 f'<span class="lk__name">{esc(L["name"])}</span></label>')
     look_rows = "".join(look_row(L) for L in looks)
 
     def switch(p):
-        note = ' <small>input.js</small>' if p.get("js") else ""
+        note = f' <small>{esc(js["file"])}</small>' if p.get("js") and js else ""
         return (f'<label class="sw"><input type="checkbox" name="insp-part" value="{p["id"]}"{" checked" if p.get("on") else ""}>'
                 f'<span class="sw__track" aria-hidden="true"></span><span>{esc(p["name"])}{note}</span></label>')
 
     def seg(attr, items, on):
         return "".join(f'<button type="button" {attr}="{v}" aria-pressed="{"true" if v == on else "false"}">{esc(t)}</button>' for v, t in items)
 
-    first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")]))
-    inspector = f'''<div class="insp" data-insp>
+    def control(k):
+        opts = "".join(f'<label class="pick"><input type="radio" name="insp-ctl-{k["id"]}" value="{o["id"]}"{" checked" if o["id"] == k["default"] else ""}><span>{esc(o["name"])}</span></label>'
+                       for o in k["options"])
+        return f'<fieldset class="insp__sec"><legend>{esc(k["name"])}</legend><div class="insp__picks">{opts}</div></fieldset>'
+
+    def ctl_default():
+        m = {}
+        for k in controls:
+            m.update(next(o["m"] for o in k["options"] if o["id"] == k["default"]))
+        return m
+
+    first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")], ctl_default()))
+    js_note = (f'<p class="insp__note" data-insp-note hidden>{esc(js["note"])} <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>.</p>'
+               if js else "")
+    inspector = f'''<div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
           <p class="insp__name"><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam hidden>{esc(outline["family"])}</span></p>
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
-            <div class="seg" role="group" aria-label="Field width">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
+            <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
           </div>
           <div class="insp__act">
             <button class="act" type="button" data-copy="html" data-for="{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
@@ -127,7 +149,7 @@ def page(comp, comps, B):
               <button type="button" role="tab" id="insp-tab-html" aria-selected="true" aria-controls="insp-code" data-lang="html">HTML</button>
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
             </div>
-            <p class="insp__note" data-insp-note hidden>Clear and counter need <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a>.</p>
+            {js_note}
           </div>
           <pre class="insp__pre" id="insp-code" role="tabpanel" aria-labelledby="insp-tab-html" tabindex="0"><code data-insp-code>{esc(first)}</code></pre>
         </div>
@@ -138,10 +160,11 @@ def page(comp, comps, B):
           <div class="insp__looks">{look_rows}</div>
           <p class="insp__none" data-look-none hidden>No look matches.</p>
         </fieldset>
+        {"".join(control(k) for k in controls)}
         <div class="insp__sec"><label class="insp__h" for="insp-content">Content</label>
           <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
         <fieldset class="insp__sec"><legend>Parts</legend>
-          <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>Label <small>always on</small></span></label>
+          <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
           {"".join(switch(p) for p in M.PARTS)}
         </fieldset>
       </div>
@@ -174,8 +197,8 @@ def page(comp, comps, B):
     # --- guidelines
     use = "".join(f"<li>{esc(x)}</li>" for x in spec["use"])
     avoid = "".join(f'<li>{esc(a)} <span class="ov__alt">→ {esc(b)}</span></li>' for a, b in spec["avoid"])
-    full = dict(label="Workspace address", optional=True, icon="globe", prefix="https://", suffix=".acme.app", value="acme-design",
-                success=True, success_msg="acme-design is available.", action="clear", count=(11, 40), hint="")
+    full = M.ANATOMY_DEMO
+    anat_attrs = f'data-box="{esc(getattr(M, "ANATOMY_BOX", "__control"))}" data-sides="{esc(json.dumps(getattr(M, "ANATOMY_SIDES", {})))}"'
     def opt_tag(req):
         return "" if req == "Required" else '<span class="tag">Optional</span>'
     anat = "".join(
@@ -197,7 +220,9 @@ def page(comp, comps, B):
     data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns})
     inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
-                   content={x["id"]: x["m"] for x in inspect_content})
+                   content={x["id"]: x["m"] for x in inspect_content},
+                   controls={k["id"]: {o["id"]: o["m"] for o in k["options"]} for k in controls},
+                   jsParts=js["parts"] if js else [])
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
     n = len(comp["styles"])
     tabs = [("styles", "Styles", n), ("states", "States", len(states)), ("edges", "Edge cases", len(edges)), ("guidelines", "Guidelines", None)]
@@ -216,7 +241,7 @@ def page(comp, comps, B):
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
       <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li><li><b>{len(patterns)}</b> patterns</li>
-      <li class="facts__js">CSS only · <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a> adds clear, reveal and counter</li>
+      <li class="facts__js">CSS only{f' · <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
     </ul>
   </section>
 
@@ -229,7 +254,7 @@ def page(comp, comps, B):
     <h2 class="panel__title">Styles</h2>
     {inspector}
     <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
-    <ul class="grid" aria-label="Input patterns">
+    <ul class="grid" aria-label="{esc(comp["name"])} patterns">
 {pat_cards}
     </ul>
   </section>
@@ -259,7 +284,7 @@ def page(comp, comps, B):
     <div class="gl" id="anatomy">
       <h3 class="sub">Anatomy <span class="sub__note">Point at a part to find it.</span></h3>
       <div class="anat">
-        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}">{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
+        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
         <ol class="anat__list">{anat}</ol>
       </div>
     </div>
@@ -288,7 +313,7 @@ def page(comp, comps, B):
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
-<script src="{rel}assets/js/patterns/input.js?v={B.VER}" defer></script>
+{f'<script src="{rel}assets/js/patterns/{js["file"]}?v={B.VER}" defer></script>' if js else ""}
 </body>
 </html>
 '''

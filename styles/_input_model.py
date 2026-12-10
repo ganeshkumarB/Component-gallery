@@ -298,11 +298,26 @@ PARTS = [
 ]
 
 
-def compose(content=None, state=None, parts=()):
+# Page settings read by tools/complete.py
+INSPECT_CONTENT = ["long", "translated", "rtl", "multiline"]
+ANATOMY_DEMO = dict(label="Workspace address", optional=True, icon="globe", prefix="https://", suffix=".acme.app", value="acme-design",
+                    success=True, success_msg="acme-design is available.", action="clear", count=(11, 40), hint="")
+ANATOMY_BOX = "__control"
+ANATOMY_SIDES = {"__label": "left", "__opt": "right", "__control": "left", "__msg": "left", "__count": "right"}
+JS = dict(file="input.js", parts=["clear", "counter"], note="Clear and counter need", facts="adds clear, reveal and counter")
+REQUIRED_CSS = (":disabled", "[readonly]", 'aria-invalid="true"', "--success", "__spin", "focus-visible", ":hover", "prefers-reduced-motion", "forced-colors")
+
+
+def named(html):
+    """Every rendered field has a label or an aria-label."""
+    return "<label" in html or "aria-label" in html
+
+
+def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: base, then content, then state, then the parts switched on.
     The page's render-input.js composes the same way; tools/check.py compares the two."""
     m = {}
-    for x in (content or {}, state or {}):
+    for x in (content or {}, controls or {}, state or {}):
         m.update(x)
     for p in PARTS:
         if p["id"] in parts:

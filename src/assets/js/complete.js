@@ -55,8 +55,9 @@
     var draw = function () {
       var look = val("insp-look"), state = val("insp-state"), content = $("#insp-content", insp).value;
       var parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; });
-      var st = I.states[state] || { m: {} };
-      var html = R.render(looks[look], R.compose(I.content[content], st.m, parts));
+      var st = I.states[state] || { m: {} }, ctl = {};
+      Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
+      var html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
       spec.innerHTML = html;
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
@@ -68,7 +69,8 @@
       $("[data-insp-name]", insp).textContent = I.looks[look].name;
       $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
-      $("[data-insp-note]", insp).hidden = !(parts.indexOf("clear") > -1 || parts.indexOf("counter") > -1);
+      var note = $("[data-insp-note]", insp);
+      if (note) note.hidden = !(I.jsParts || []).some(function (p) { return parts.indexOf(p) > -1; });
       showCode();
     };
     /* live code under the canvas: always exactly what the copy buttons copy */
@@ -152,14 +154,14 @@
     /* numbered pins on the demo, so the list and the field read together without hovering.
        Parts inside the box get a pin above it; the rest sit beside their part. */
     var pins = $(".anat__pins", demo), lis = $$(".anat__list li");
-    var SIDE = { __label: "left", __opt: "right", __control: "left", __msg: "left", __count: "right" };
+    var SIDE = JSON.parse(demo.dataset.sides || "{}"), BOX = demo.dataset.box || "";
     var place = function () {
       var a = demo.getBoundingClientRect(); if (!a.width) return;
       pins.textContent = "";
       lis.forEach(function (li) {
         var n = $(".anat__n", li).textContent, side = SIDE[li.dataset.part] || "top";
         $$("." + pre + li.dataset.part, demo).forEach(function (part) {
-          var b = part.getBoundingClientRect(), box = part.closest("[class$='__control']") || part, c = box.getBoundingClientRect();
+          var b = part.getBoundingClientRect(), box = part.closest("." + pre + BOX) || part, c = box.getBoundingClientRect();
           var x = side === "left" ? b.left - 22 : side === "right" ? b.right + 6 : b.left + b.width / 2 - 8;
           var y = side === "top" ? c.top - 22 : b.top + b.height / 2 - 8;
           var pin = document.createElement("span");

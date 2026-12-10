@@ -25,7 +25,7 @@ GRID = '<svg class="ui-brand" aria-hidden="true" viewBox="0 0 20 20" fill="none"
 # Hero collage: three sets of real styles, placed in % of the collage (left, top, width, height).
 # One piece in each set ends at 96% x 96% (the pause disc sits on its corner).
 SETS = [
-    [("button", "accent-pill", "light", (4, 6, 50, 40)),
+    [("button", "pill", "light", (4, 6, 50, 40)),
      ("toggle", "ios-pill", "dark", (58, 6, 38, 40)),
      ("badge", "status-trio", "dark", (4, 50, 42, 46)),
      ("avatar", "presence-set", "light", (50, 50, 46, 46))],
@@ -41,9 +41,9 @@ SETS = [
      ("button", "split-action", "light", (54, 66, 42, 30))],
 ]
 # The open pane of the app window: the button page.
-OPEN = ["solid-ink", "accent-pill", "ghost", "hairline", "arrow-nudge", "split-action"]
+OPEN = ["solid", "soft", "outline", "ghost", "pill", "split-action"]
 # Nav panel: one card per sidebar group, each with one of its styles.
-NAV_CARDS = [("Actions", "button", "solid-ink", "Buttons, menus, tabs, pagers"),
+NAV_CARDS = [("Actions", "button", "solid", "Buttons, menus, tabs, pagers"),
              ("Forms", "input", "outline", "Text inputs, checkboxes, toggles"),
              ("Surfaces", "card", "stat-delta", "Cards, tables, dialogs, alerts"),
              ("Display", "badge", "status-trio", "Badges, avatars, tooltips, loaders")]
@@ -396,7 +396,7 @@ def render(comps, site, demo, ver):
       <h2 id="plain-h" class="mo-la__type">Plain HTML and CSS</h2>
       <p class="mo-la__sub">No framework, build step or sign-up. Open a component, copy a style and paste it into your project.</p>
       <div class="plain-strip" role="img" aria-label="Four styles as they ship: a button, an email field, a toggle and status badges">
-        <div class="half half--light">{spec("button", "solid-ink", "light")}</div>
+        <div class="half half--light">{spec("button", "solid", "light")}</div>
         <div class="half half--light">{spec("input", "outline", "light")}</div>
         <div class="half half--dark">{spec("toggle", "ios-pill", "dark")}</div>
         <div class="half half--dark">{spec("badge", "status-trio", "dark")}</div>
@@ -413,7 +413,7 @@ def render(comps, site, demo, ver):
         <div class="grid">
           <article class="card card--row span-6 m-nolift">
             <h3>Keeps each class scoped</h3>
-            <p>Every style lives under one prefixed class, such as .btn-solid-ink, so it never touches the rest of your CSS.</p>
+            <p>Every style lives under one prefixed class, such as .btn-solid, so it never touches the rest of your CSS.</p>
             <div class="panel panel--flush">
               <div class="stage stage--fade-b"><div class="at-corner" style="--ax:28px;--ay:32px" data-ui-loop>
                 <div class="ui ui-panel ui-code" data-ui="code">
@@ -423,11 +423,11 @@ def render(comps, site, demo, ver):
                     <span class="ui-spacer"></span>
                     <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>CSS</span>
                   </div>
-                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="f">.btn-solid-ink</span> {{</span>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="f">.btn-solid</span> {{</span>
 <span class="ui-code__ln" data-n="2" data-note="Reads the theme, else ink.">  background: <span class="f">var</span>(--fg, <span class="n">#111</span>);</span>
 <span class="ui-code__ln is-mark" data-n="3">  color: <span class="f">var</span>(--bg, <span class="n">#fff</span>);</span>
 <span class="ui-code__ln" data-n="4">}}</span>
-<span class="ui-code__ln" data-n="5" data-note="A visible ring for the keyboard."><span class="f">.btn-solid-ink</span>:focus-visible {{</span>
+<span class="ui-code__ln" data-n="5" data-note="A visible ring for the keyboard."><span class="f">.btn-solid</span>:focus-visible {{</span>
 <span class="ui-code__ln" data-n="6">  outline: <span class="n">2px</span> solid <span class="f">var</span>(--accent);</span>
 <span class="ui-code__ln" data-n="7">  outline-offset: <span class="n">2px</span>;</span>
 <span class="ui-code__ln" data-n="8">}}</span></code></pre>

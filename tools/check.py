@@ -29,6 +29,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "affix", "numbers", "required", "hint-error", "counter",
                "password", "clear", "readonly-disabled", "permission", "loading", "narrow", "empty"},
     ),
+    "button": dict(
+        states={"default", "hover", "focus", "pressed", "disabled", "loading"},
+        edges={"long-label", "translation", "rtl", "icon-only", "loading-width", "double-submit", "disabled-why",
+               "destructive", "link-vs-button", "form-submit", "hierarchy", "touch", "full-width", "forced-colors", "reduced-motion"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 
@@ -47,17 +52,24 @@ def pairing(html):
 
 
 def inspector_cases(M):
-    """Models the Inspector can produce: every part combination in two states, and every state and
-    content case with no parts and with all of them."""
+    """Models the Inspector can produce: every part combination in two states, every state and content
+    case with no parts and with all of them, and every combination of the panel controls in every state."""
     if not hasattr(M, "compose"):
         return []
+    import itertools
     ids = [p["id"] for p in M.PARTS]
     subsets = [[x for j, x in enumerate(ids) if n >> j & 1] for n in range(1 << len(ids))]
     by = {x["id"]: x["m"] for x in M.STATES}
-    out = [M.compose(None, by[s], ps) for ps in subsets for s in ("default", "error")]
+    out = [M.compose(None, by[s], ps) for ps in subsets for s in getattr(M, "PARITY_STATES", ("default", "error"))]
     for c in [None] + [x["m"] for x in M.CONTENT]:
         for s in M.STATES:
             out += [M.compose(c, s["m"], []), M.compose(c, s["m"], ids)]
+    for combo in itertools.product(*[k["options"] for k in getattr(M, "CONTROLS", [])]):
+        ctl = {}
+        for o in combo:
+            ctl.update(o["m"])
+        for s in M.STATES:
+            out += [M.compose(None, s["m"], [], ctl), M.compose(None, s["m"], ids, ctl)]
     return out
 
 
@@ -107,13 +119,13 @@ def check_complete(mod, slug, prefix):
                 for c in cls_attr.split():
                     if not (c == base or c.startswith(base + "__") or c.startswith(base + "--")):
                         errors.append(f"look {L['id']} case {i}: class '{c}' not under '{base}'")
-            if "<label" not in html and "aria-label" not in html:
-                errors.append(f"look {L['id']} case {i}: field without a label")
+            if not M.named(html):
+                errors.append(f"look {L['id']} case {i}: no accessible name")
         for i, m in enumerate(inspector_cases(M)):
             for e in pairing(M.render(L, m)):
                 errors.append(f"look {L['id']} inspector case {i}: {e}")
         css = M.look_css(L)
-        for sel in (":disabled", "[readonly]", 'aria-invalid="true"', "--success", "__spin", "focus-visible", ":hover", "prefers-reduced-motion", "forced-colors"):
+        for sel in M.REQUIRED_CSS:
             if sel not in css:
                 errors.append(f"look {L['id']}: no rule for {sel}")
     return errors

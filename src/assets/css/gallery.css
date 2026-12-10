@@ -285,6 +285,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .lk__pv { display: block; pointer-events: none; }
 .lk__pv > * { width: 100% !important; max-width: none !important; }
 .lk__pv [class$="__control"] { box-sizing: border-box; height: 26px; min-height: 0; padding-block: 0; }
+/* components whose root is the box (buttons): the tile draws the root, without its shadow or lift */
+.lk__pv--root { padding: 0 4px 4px 0; }
+.lk__pv--root > * { box-sizing: border-box; height: 26px; min-height: 0; padding-block: 0; transform: none !important; }
 .lk__bar { display: block; width: 42%; height: 4px; border-radius: 2px; background: currentColor; opacity: .3; }
 .lk__name { overflow: hidden; font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
 .lk:has(input:checked) .lk__name { font-weight: 600; }
@@ -293,6 +296,13 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__dock .pick span { height: 28px; padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
 .insp__none { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .insp__panel .pick span { height: 28px; padding: 0 8px; font-size: 12.5px; }
+/* panel choices such as tone and size: one segmented row */
+.insp__picks { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; }
+.insp__picks .pick { flex: 1; }
+.insp__picks .pick span { justify-content: center; width: 100%; padding: 0 6px; }
+/* components whose root is the box: centred at its own width; Full width fills the container */
+.insp--inline .insp__canvas[data-width="wide"] .insp__spec > * { width: auto; }
+.insp--inline .insp__canvas[data-width="wide"] .insp__spec > [class*="--block"] { width: 100%; }
 .insp__select { width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: 500 12.5px var(--ug-sans); }
 .sw { display: flex; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; }
 .sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -356,6 +366,7 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat__demo .specimen { min-width: 0; width: 100%; padding-inline: 32px; }
 .anat__demo .specimen > * { width: 340px; max-width: 100%; }
 .anat__demo .specimen [class$="__control"] { margin-top: 22px; } /* room for the pins above the box */
+.anat__demo[data-box=""] .specimen > * { width: auto; margin-top: 22px; }
 .anat__pins { position: absolute; inset: 0; pointer-events: none; }
 .anat__pin { position: absolute; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--muted); border-radius: 50%; background: var(--bg); color: var(--fg); font: 600 9.5px/1 var(--ug-mono); pointer-events: auto; cursor: default; transition: background-color .15s, color .15s, border-color .15s; }
 .anat__pin.is-on { border-color: var(--ug-accent); background: var(--ug-accent); color: var(--bg); }

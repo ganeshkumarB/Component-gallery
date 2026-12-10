@@ -1,0 +1,148 @@
+"""Behaviour layer: hooks and states that every style of a component gets.
+
+tools/build.py and tools/check.py both run apply() on each style module after loading it, so the
+modules in styles/ stay readable and nobody has to hand-write the same hooks twenty times.
+
+  button   a disabled state for every <button> class
+  menu     data-ug="menu" on role="menu" (menu.js wires the keys); disabled items
+  tabs     a wrapper with data-ug="tabs" and one role="tabpanel" per tab (tabs.js links them); disabled tabs
+  tooltip  data-ug="tip" on every bubble (tooltip.js adds aria-describedby and Esc)
+  modal    native <dialog>: a UA reset, ::backdrop, display only while open, docking for sheets
+  table    IDs like INV-2041 never break; numeric cells stay on one line
+
+BEHAVIOUR says, per component, whether a style works with CSS alone or needs a script, and how the
+keyboard works. The build shows it on every card and at the top of every page.
+"""
+import re
+
+BEHAVIOUR = {
+    "button": dict(keys="Native <button>: Tab to reach, Enter or Space to press. Disabled styles cover :disabled and aria-disabled."),
+    "input": dict(keys="Native form fields: the browser handles typing, focus and validation states."),
+    "checkbox": dict(keys="Native checkboxes and radios: Space toggles, arrow keys move between radios."),
+    "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
+    "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),
+    "menu": dict(js="menu.js", keys="↑ ↓ move, Home and End jump, typing a letter jumps to an item, Esc closes and returns focus to the trigger."),
+    "pagination": dict(keys="Plain links and buttons: Tab and Enter. The current page carries aria-current."),
+    "stepper": dict(keys="Static progress, read in order. Nothing to wire."),
+    "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
+    "card": dict(keys="Static surfaces. Links and buttons inside work as usual."),
+    "table": dict(keys="Real <table> markup, so screen readers announce rows and columns."),
+    "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it."),
+    "alert": dict(keys="Static messages. Add role=\"status\" or role=\"alert\" when you insert one after the page loads."),
+    "badge": dict(keys="Static labels. Nothing to wire."),
+    "avatar": dict(keys="Static images and initials. Give real photos alt text."),
+    "tooltip": dict(js="tooltip.js", keys="Shows on hover and focus. tooltip.js links it to its trigger with aria-describedby and hides it on Esc."),
+    "loader": dict(keys="Animated with CSS and still under reduced motion. Label the region with aria-busy while it loads."),
+    "empty": dict(keys="Static states. The buttons inside work as usual."),
+}
+
+
+def needs_js(slug):
+    return bool(BEHAVIOUR.get(slug, {}).get("js"))
+
+
+def _classes(html, tag_re):
+    """First class of every tag matching tag_re, in order, without repeats."""
+    out = []
+    for tag in re.findall(tag_re, html):
+        m = re.search(r'class="([^"]*)"', tag)
+        if m and m.group(1).split() and m.group(1).split()[0] not in out:
+            out.append(m.group(1).split()[0])
+    return out
+
+
+def _disabled(css, classes, look="opacity: .45; pointer-events: none;"):
+    todo = [c for c in classes if f".{c}:disabled" not in css and f'.{c}[aria-disabled' not in css]
+    if not todo:
+        return css
+    sel = ", ".join(f'.{c}:disabled, .{c}[aria-disabled="true"]' for c in todo)
+    return css.rstrip() + f"\n{sel} {{ {look} }}"
+
+
+def _text(inner):
+    words = re.sub(r"<[^>]+>", " ", inner).split()
+    return " ".join(w for w in words if not w.isdigit() and w not in ("×", "·"))
+
+
+def _tabs(base, html, css):
+    tabs = re.findall(r'<(\w+)\b([^>]*\brole="tab"[^>]*)>(.*?)</\1>', html, flags=re.S)
+    labels = []
+    for _, attrs, inner in tabs:
+        label = _text(inner)
+        if not label:
+            m = re.search(r'aria-label="([^"]*)"', attrs)
+            label = m.group(1) if m else "this tab"
+        labels.append(label)
+    sel = next((i for i, (_, a, _) in enumerate(tabs) if 'aria-selected="true"' in a), 0)
+    panels = "\n".join(
+        f'<div class="{base}__panel" role="tabpanel" tabindex="0"{"" if i == sel else " hidden"}>The {label} panel.</div>'
+        for i, label in enumerate(labels))
+    vertical = 'aria-orientation="vertical"' in html
+    wrap = f' class="{base}__layout"' if vertical else ""
+    html = f'<div{wrap} data-ug="tabs">\n{html.strip()}\n{panels}\n</div>'
+    css = css.rstrip() + (
+        f"\n.{base}__panel {{ padding: 12px 4px 0; font-size: 13px; line-height: 20px; color: var(--muted, #6b7280); }}"
+        f"\n.{base}__panel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }}")
+    if vertical:
+        css += (f"\n.{base}__layout {{ display: flex; align-items: flex-start; gap: 16px; }}"
+                f"\n.{base}__layout > .{base}__panel {{ padding-top: 6px; }}")
+    return html, _disabled(css, _classes(html, r'<\w+\b[^>]*\brole="tab"[^>]*>'))
+
+
+def _modal(base, html, css):
+    dialogs = _classes(html, r"<dialog\b[^>]*>")
+    # The UA gives <dialog> a border, padding, canvas colours and fit-content sizing; the reset comes
+    # first so the style's own rules win wherever they set the same property.
+    # Width and height stay fit-content (UA), so a modal never stretches to the viewport.
+    reset = "\n".join(f".{c} {{ margin: auto; padding: 0; border: 0; background: transparent; color: inherit; }}" for c in dialogs)
+    own = css
+    css = reset + "\n" + css.strip()
+    for c in dialogs:
+        rule = re.search(rf"\.{re.escape(c)}\s*\{{([^}}]*)\}}", own)
+        css += f"\n.{c}::backdrop {{ background: rgba(15, 17, 21, .5); }}"
+        if not html.lstrip().startswith("<dialog"):
+            # a panel inside a stand-in page: as wide as that page until it is opened as a modal
+            css += f"\n.{c}:not(:modal) {{ width: 100%; }}"
+        if rule and re.search(r"(^|[;\s])display\s*:", rule.group(1)):
+            css += f"\n.{c}:not([open]) {{ display: none; }}"
+    if base.endswith("side-drawer"):
+        css += f"\n.{base}__panel:modal {{ width: min(320px, 100vw); height: 100%; max-height: none; margin: 0 0 0 auto; border-radius: 0; }}"
+    if base.endswith("bottom-sheet"):
+        css += f"\n.{base}__panel:modal {{ width: min(480px, 100vw); max-width: none; margin: auto auto 0; }}"
+    return html, css
+
+
+def _table(base, html, css):
+    if re.search(r">INV-\d+<", html):
+        html = re.sub(r">(INV-\d+)<", rf'><span class="{base}__id">\1</span><', html)
+        css = css.rstrip() + f"\n.{base}__id {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}"
+    nums = sorted(set(re.findall(rf'\b({re.escape(base)}__[\w-]+--num)\b', html)))
+    if nums:
+        css = css.rstrip() + "\n" + ", ".join(f".{c}" for c in nums) + " { white-space: nowrap; font-variant-numeric: tabular-nums; }"
+    return html, css
+
+
+def apply(comp, styles):
+    """Return the styles with this component's behaviour hooks and states added."""
+    slug, prefix = comp["slug"], comp["prefix"]
+    out = []
+    for s in styles:
+        s = dict(s)
+        base = f'{prefix}-{s["id"]}'
+        html, css = s["html"], s["css"]
+        if slug == "button":
+            css = _disabled(css, _classes(html, r"<button\b[^>]*>"), "opacity: .5; pointer-events: none; box-shadow: none; transform: none;")
+        elif slug == "menu":
+            html = html.replace('role="menu"', 'role="menu" data-ug="menu"', 1)
+            css = _disabled(css, _classes(html, r'<\w+\b[^>]*\brole="menuitem[^"]*"[^>]*>'))
+        elif slug == "tabs":
+            html, css = _tabs(base, html, css)
+        elif slug == "tooltip":
+            html = re.sub(r'(class="[\w-]+__bubble[^"]*" role="(?:tooltip|dialog)")', r'\1 data-ug="tip"', html)
+        elif slug == "modal":
+            html, css = _modal(base, html, css)
+        elif slug == "table":
+            html, css = _table(base, html, css)
+        s["html"], s["css"] = html, css
+        out.append(s)
+    return out

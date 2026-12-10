@@ -1,11 +1,12 @@
 """Tabs & segmented controls: static tablists. The selected tab is styled through
-[aria-selected="true"] on the scoped class, so wiring real JS later changes one attribute, not the CSS."""
+[aria-selected="true"] on the scoped class. tools/behaviour.py wraps each tablist with its panels
+(data-ug="tabs"); tabs.js links them and adds the keyboard."""
 
 COMPONENT = dict(
     slug="tabs",
     name="Tabs & segmented controls",
     prefix="tabs",
-    blurb="Tablists with a real role, a visible selected state and a focus ring; swap aria-selected and they work.",
+    blurb="Tablists with panels, a selected state, disabled tabs and a focus ring. Add tabs.js for the keyboard.",
     families=["Underline", "Pill", "Segmented", "Boxed", "Vertical", "Icon"],
 )
 

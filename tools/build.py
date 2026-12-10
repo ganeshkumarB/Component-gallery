@@ -19,6 +19,8 @@ import sys
 import time
 from pathlib import Path
 
+import behaviour
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
@@ -26,7 +28,7 @@ VER = str(int(time.time()))
 SITE = dict(
     name="UI Gallery",
     tagline="Copy-paste UI styles. Plain HTML and CSS, no framework.",
-    description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, accessible by default.",
+    description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, with focus and reduced-motion states built in.",
     url="https://ganeshkumarb.github.io/Component-gallery/",
     author="Ganeshkumar B",
     author_url="https://ganeshuxcraft.in/",
@@ -75,7 +77,7 @@ def load_components(only=None):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         comp = dict(mod.COMPONENT)
-        comp["styles"] = list(mod.STYLES)
+        comp["styles"] = behaviour.apply(comp, list(mod.STYLES))
         comps.append(comp)
     comps.sort(key=lambda c: (ORDER.index(c["slug"]) if c["slug"] in ORDER else 99, c["slug"]))
     if only:
@@ -152,14 +154,27 @@ def footer(rel):
 
 # ---------------------------------------------------------------- component page
 
+def demo(html):
+    """The specimen as drawn in the gallery: dialogs shown open in place (non-modal, so the page stays
+    usable), and headings inside demos kept out of the page outline. Copied code keeps the original."""
+    html = re.sub(r"<dialog\b", "<dialog open", html)
+    return re.sub(r"<h([1-6])\b", r'<h\1 role="presentation"', html)
+
+
+def badge(comp, s):
+    js = s.get("js", behaviour.needs_js(comp["slug"]))
+    return f'<span class="card__js{" card__js--needs" if js else ""}">{"Needs JS" if js else "CSS only"}</span>'
+
+
+
 def card(comp, s):
     root = f'{comp["prefix"]}-{s["id"]}'
     wide = " card--wide" if s.get("wide") else ""
     tags = " ".join(s.get("tags", []))
     return f'''<li class="card{wide}" data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
-  <div class="canvas"><div class="specimen">{s["html"]}</div></div>
+  <div class="canvas"><div class="specimen">{demo(s["html"])}</div></div>
   <div class="card__foot">
-    <div class="card__id"><h3 class="card__name">{esc(s["name"])}</h3><span class="card__fam">{esc(s["family"])}</span></div>
+    <div class="card__id"><h3 class="card__name">{esc(s["name"])}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
     <div class="card__act">
       <button class="act" type="button" data-copy="html" data-for="{esc(s["id"])}" aria-label="Copy HTML of {esc(s["name"])}">{ico("copy")}<span>HTML</span></button>
       <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>
@@ -205,12 +220,12 @@ def component_page(comp, comps):
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">{esc(comp["name"])}</span></nav>
     <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
-  </section>
+{behaviour_note(comp)}  </section>
   <div class="bar" role="region" aria-label="Filter styles">
     <div class="bar__chips" role="group" aria-label="Family">{chips}</div>
     <div class="bar__right">
       <label class="search">{ico("search")}<input type="search" placeholder="Filter by name or tag" aria-label="Filter styles by name or tag" autocomplete="off"></label>
-      <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>
+      <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>{script_link(comp, rel)}
     </div>
   </div>
   <p class="count" aria-live="polite"><span data-shown>{len(comp["styles"])}</span> of {len(comp["styles"])} styles</p>
@@ -237,9 +252,36 @@ def component_page(comp, comps):
 <script>window.UG = {{ component: "{esc(comp["slug"])}", styles: {payload} }};</script>
 <script src="{rel}assets/js/figma.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
-</body>
+{script_tag(comp, rel)}</body>
 </html>
 '''
+
+
+def _js_file(comp):
+    js = behaviour.BEHAVIOUR.get(comp["slug"], {}).get("js", "")
+    return js if js.endswith(".js") else ""
+
+
+def behaviour_note(comp):
+    b = behaviour.BEHAVIOUR.get(comp["slug"], {})
+    if not b:
+        return ""
+    if b.get("js"):
+        what = (f'<strong>Needs JS.</strong> Add <code>{esc(b["js"])}</code> once per page (no dependencies).' if _js_file(comp)
+                else "<strong>Needs JS.</strong>")
+    else:
+        what = "<strong>CSS only.</strong> Works without JavaScript."
+    return f'    <p class="head__how">{what} {esc(b["keys"])}</p>\n'
+
+
+def script_link(comp, rel):
+    f = _js_file(comp)
+    return f'<a class="act act--dl" href="{rel}assets/js/patterns/{f}" download="{f}">{ico("download")}<span>{f}</span></a>' if f else ""
+
+
+def script_tag(comp, rel):
+    f = _js_file(comp)
+    return f'<script src="{rel}assets/js/patterns/{f}?v={VER}" defer></script>\n' if f else ""
 
 
 # ---------------------------------------------------------------- home
@@ -255,7 +297,7 @@ def home_page(comps):
             if s["family"] not in fams:
                 fams.append(s["family"])
         tiles.append(f'''<a class="tile" href="{rel}{c["slug"]}/">
-  <div class="tile__canvas canvas"><div class="specimen specimen--tile">{hero["html"]}</div></div>
+  <div class="tile__canvas canvas"><div class="specimen specimen--tile">{demo(hero["html"])}</div></div>
   <div class="tile__foot"><span class="tile__name">{esc(c["name"])}</span><span class="tile__n">{len(c["styles"])} styles</span></div>
   <p class="tile__fams">{esc(" · ".join(fams[:5]))}</p>
 </a>''')
@@ -264,7 +306,7 @@ def home_page(comps):
   <section class="hero">
     <p class="hero__kicker">{total} styles · {len(comps)} components · light and dark</p>
     <h1 class="hero__title">UI styles you can copy, paste and ship.</h1>
-    <p class="hero__lead">Plain HTML and CSS. No framework, no build step, no sign-up. Every style has hover, focus and reduced-motion handled, so it is ready for a real product.</p>
+    <p class="hero__lead">Plain HTML and CSS. No framework, no build step, no sign-up. Every style has hover, focus and reduced-motion states. Most work with CSS alone; menus, tabs, tooltips and dialogs need a few lines of script for the keyboard, and every card says which.</p>
     <div class="hero__act"><a class="btn btn--primary" href="{rel}button/">Browse buttons{ico("arrow")}</a><a class="btn" href="#how">How to use</a></div>
   </section>
   <section class="tiles" aria-label="Components">

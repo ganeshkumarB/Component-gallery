@@ -1,5 +1,6 @@
 """Dialogs & modals: twenty dialog panels drawn in place, statically open. Each root carries
-role="dialog" aria-modal="true" and an aria-label (no ids, so twenty copies can share one page).
+a native <dialog> with an aria-label (no ids, so twenty copies can share one page). The gallery
+shows each one open in place; in a product, open it with dialog.showModal().
 Backdrops are suggested with a soft shadow or a tinted padding box inside the specimen; nothing is fixed."""
 
 COMPONENT = dict(
@@ -7,7 +8,7 @@ COMPONENT = dict(
     name="Dialogs & modals",
     short="Dialogs",
     prefix="modal",
-    blurb="Confirmations, forms, sheets and alerts with a focusable footer and no JavaScript.",
+    blurb="Confirmations, forms, sheets and alerts on the native <dialog>. Open them with showModal().",
     families=["Confirm", "Form", "Sheet", "Alert", "Minimal", "Rich"],
 )
 
@@ -64,14 +65,14 @@ STYLES = [
         family="Confirm",
         tags=["destructive", "red", "default"],
         wide=True,
-        html='''<div class="modal-delete-confirm" role="dialog" aria-modal="true" aria-label="Delete project">
+        html='''<dialog class="modal-delete-confirm" aria-label="Delete project">
   <h2 class="modal-delete-confirm__title">Delete “Billing redesign”?</h2>
   <p class="modal-delete-confirm__text">This removes the project and its 42 files for everyone on the team. This can’t be undone.</p>
   <div class="modal-delete-confirm__footer">
     <button class="modal-delete-confirm__btn" type="button">Cancel</button>
     <button class="modal-delete-confirm__btn modal-delete-confirm__btn--primary" type="button">Delete project</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-delete-confirm {{ box-sizing: border-box; width: 360px; padding: 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-delete-confirm__title {{ margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 .modal-delete-confirm__text {{ margin: 0 0 18px; font-size: 14px; line-height: 20px; color: var(--muted, #6b7280); }}
@@ -85,7 +86,7 @@ STYLES = [
         family="Confirm",
         tags=["warning", "icon", "side-by-side"],
         wide=True,
-        html=f'''<div class="modal-icon-medallion" role="dialog" aria-modal="true" aria-label="Unpublish page">
+        html=f'''<dialog class="modal-icon-medallion" aria-label="Unpublish page">
   <span class="modal-icon-medallion__medallion">{ico("warn", 20)}</span>
   <div class="modal-icon-medallion__body">
     <h2 class="modal-icon-medallion__title">Unpublish this page?</h2>
@@ -95,7 +96,7 @@ STYLES = [
       <button class="modal-icon-medallion__btn modal-icon-medallion__btn--primary" type="button">Unpublish</button>
     </div>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-icon-medallion {{ box-sizing: border-box; display: flex; gap: 14px; width: 400px; padding: 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-icon-medallion__medallion {{ display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fef3c7; color: #b45309; }}
 .modal-icon-medallion__body {{ flex: 1; min-width: 0; }}
@@ -111,7 +112,7 @@ STYLES = [
         family="Confirm",
         tags=["destructive", "input", "danger"],
         wide=True,
-        html='''<div class="modal-type-to-confirm" role="dialog" aria-modal="true" aria-label="Delete workspace">
+        html='''<dialog class="modal-type-to-confirm" aria-label="Delete workspace">
   <h2 class="modal-type-to-confirm__title">Delete workspace</h2>
   <p class="modal-type-to-confirm__text">All 12 projects, members and billing history will be removed. Type <strong class="modal-type-to-confirm__name">acme-finance</strong> to confirm.</p>
   <label class="modal-type-to-confirm__field"><span class="modal-type-to-confirm__label">Workspace name</span><input class="modal-type-to-confirm__input" type="text" placeholder="acme-finance" autocomplete="off"></label>
@@ -119,7 +120,7 @@ STYLES = [
     <button class="modal-type-to-confirm__btn" type="button">Cancel</button>
     <button class="modal-type-to-confirm__btn modal-type-to-confirm__btn--primary" type="button">Delete workspace</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-type-to-confirm {{ box-sizing: border-box; width: 380px; padding: 20px; border-top: 3px solid #b91c1c; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-type-to-confirm__title {{ margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 .modal-type-to-confirm__text {{ margin: 0 0 14px; font-size: 14px; line-height: 20px; color: var(--muted, #6b7280); }}
@@ -135,14 +136,14 @@ STYLES = [
         family="Confirm",
         tags=["cookies", "privacy", "two-actions"],
         wide=True,
-        html='''<div class="modal-consent-choice" role="dialog" aria-modal="true" aria-label="Cookie preferences">
+        html='''<dialog class="modal-consent-choice" aria-label="Cookie preferences">
   <h2 class="modal-consent-choice__title">Cookies on this site</h2>
   <p class="modal-consent-choice__text">We use necessary cookies to keep you signed in. Analytics cookies are optional and help us see which pages are useful.</p>
   <div class="modal-consent-choice__footer">
     <button class="modal-consent-choice__btn" type="button">Only necessary</button>
     <button class="modal-consent-choice__btn modal-consent-choice__btn--primary" type="button">Accept all</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-consent-choice {{ box-sizing: border-box; width: 400px; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
 .modal-consent-choice__title {{ margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }}
 .modal-consent-choice__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
@@ -157,7 +158,7 @@ STYLES = [
         family="Form",
         tags=["input", "invite", "simple"],
         wide=True,
-        html='''<div class="modal-single-field" role="dialog" aria-modal="true" aria-label="Invite a teammate">
+        html='''<dialog class="modal-single-field" aria-label="Invite a teammate">
   <h2 class="modal-single-field__title">Invite a teammate</h2>
   <p class="modal-single-field__text">They get editor access to this workspace.</p>
   <label class="modal-single-field__field"><span class="modal-single-field__label">Email address</span><input class="modal-single-field__input" type="email" placeholder="name@company.com"></label>
@@ -165,7 +166,7 @@ STYLES = [
     <button class="modal-single-field__btn" type="button">Cancel</button>
     <button class="modal-single-field__btn modal-single-field__btn--primary" type="button">Send invite</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-single-field {{ box-sizing: border-box; width: 360px; padding: 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-single-field__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 .modal-single-field__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
@@ -180,7 +181,7 @@ STYLES = [
         family="Form",
         tags=["input", "create", "grid"],
         wide=True,
-        html='''<div class="modal-two-field" role="dialog" aria-modal="true" aria-label="New environment">
+        html='''<dialog class="modal-two-field" aria-label="New environment">
   <h2 class="modal-two-field__title">New environment</h2>
   <div class="modal-two-field__grid">
     <label class="modal-two-field__field"><span class="modal-two-field__label">Name</span><input class="modal-two-field__input" type="text" placeholder="staging"></label>
@@ -191,7 +192,7 @@ STYLES = [
     <button class="modal-two-field__btn" type="button">Cancel</button>
     <button class="modal-two-field__btn modal-two-field__btn--primary" type="button">Create environment</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-two-field {{ box-sizing: border-box; width: 400px; padding: 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-two-field__title {{ margin: 0 0 14px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 .modal-two-field__grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
@@ -207,13 +208,13 @@ STYLES = [
         family="Form",
         tags=["compact", "rename", "small"],
         wide=True,
-        html='''<div class="modal-rename-inline" role="dialog" aria-modal="true" aria-label="Rename file">
+        html='''<dialog class="modal-rename-inline" aria-label="Rename file">
   <label class="modal-rename-inline__field"><span class="modal-rename-inline__label">Rename file</span><input class="modal-rename-inline__input" type="text" value="Q3-report-final.pdf"></label>
   <div class="modal-rename-inline__footer">
     <button class="modal-rename-inline__btn" type="button">Cancel</button>
     <button class="modal-rename-inline__btn modal-rename-inline__btn--primary" type="button">Rename</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-rename-inline {{ box-sizing: border-box; width: 300px; padding: 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 8px 24px -8px rgba(16, 24, 40, .25); }}
 {field_css("rename-inline")}
 .modal-rename-inline__footer {{ display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }}
@@ -227,7 +228,7 @@ STYLES = [
         family="Form",
         tags=["share", "copy", "readonly"],
         wide=True,
-        html=f'''<div class="modal-share-link" role="dialog" aria-modal="true" aria-label="Share Roadmap 2026">
+        html=f'''<dialog class="modal-share-link" aria-label="Share Roadmap 2026">
   <div class="modal-share-link__head"><h2 class="modal-share-link__title">Share “Roadmap 2026”</h2><button class="modal-share-link__close" type="button" aria-label="Close">{ico("x", 16)}</button></div>
   <p class="modal-share-link__text">Anyone with the link can view. Editing stays with the 6 members.</p>
   <div class="modal-share-link__row">
@@ -235,7 +236,7 @@ STYLES = [
     <button class="modal-share-link__btn modal-share-link__btn--primary" type="button">{ico("copy", 14)}Copy</button>
   </div>
   <p class="modal-share-link__meta">Link expires in 7 days.</p>
-</div>''',
+</dialog>''',
         css=f'''.modal-share-link {{ box-sizing: border-box; width: 400px; padding: 18px 20px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-share-link__head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }}
 .modal-share-link__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
@@ -255,7 +256,7 @@ STYLES = [
         family="Form",
         tags=["stepper", "multi-step", "progress"],
         wide=True,
-        html='''<div class="modal-wizard-step" role="dialog" aria-modal="true" aria-label="Set up workspace, step 2 of 3">
+        html='''<dialog class="modal-wizard-step" aria-label="Set up workspace, step 2 of 3">
   <p class="modal-wizard-step__kicker">Step 2 of 3</p>
   <div class="modal-wizard-step__track" aria-hidden="true"><span class="modal-wizard-step__seg modal-wizard-step__seg--done"></span><span class="modal-wizard-step__seg modal-wizard-step__seg--done"></span><span class="modal-wizard-step__seg"></span></div>
   <h2 class="modal-wizard-step__title">Choose a plan</h2>
@@ -264,7 +265,7 @@ STYLES = [
     <button class="modal-wizard-step__btn" type="button">Back</button>
     <button class="modal-wizard-step__btn modal-wizard-step__btn--primary" type="button">Next</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-wizard-step {{ box-sizing: border-box; width: 400px; padding: 18px 20px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-wizard-step__kicker {{ margin: 0 0 8px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #6b7280); }}
 .modal-wizard-step__track {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 16px; }}
@@ -284,13 +285,13 @@ STYLES = [
         tags=["mobile", "handle", "options"],
         wide=True,
         html=f'''<div class="modal-bottom-sheet">
-  <div class="modal-bottom-sheet__panel" role="dialog" aria-modal="true" aria-label="Sort by">
+  <dialog class="modal-bottom-sheet__panel" aria-label="Sort by">
     <span class="modal-bottom-sheet__handle" aria-hidden="true"></span>
     <h2 class="modal-bottom-sheet__title">Sort by</h2>
     <button class="modal-bottom-sheet__option" type="button" aria-pressed="true">Last edited{ico("check", 16)}</button>
     <button class="modal-bottom-sheet__option" type="button" aria-pressed="false">Date created</button>
     <button class="modal-bottom-sheet__option" type="button" aria-pressed="false">Name</button>
-  </div>
+  </dialog>
 </div>''',
         css='''.modal-bottom-sheet { box-sizing: border-box; width: 400px; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
 .modal-bottom-sheet__panel { box-sizing: border-box; padding: 8px 8px 12px; border-radius: 16px 16px 0 0; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 -8px 24px -12px rgba(16, 24, 40, .4); }
@@ -310,7 +311,7 @@ STYLES = [
         tags=["panel", "filters", "right"],
         wide=True,
         html=f'''<div class="modal-side-drawer">
-  <div class="modal-side-drawer__panel" role="dialog" aria-modal="true" aria-label="Filters">
+  <dialog class="modal-side-drawer__panel" aria-label="Filters">
     <div class="modal-side-drawer__head"><h2 class="modal-side-drawer__title">Filters</h2><button class="modal-side-drawer__close" type="button" aria-label="Close">{ico("x", 16)}</button></div>
     <dl class="modal-side-drawer__list">
       <div class="modal-side-drawer__row"><dt class="modal-side-drawer__key">Status</dt><dd class="modal-side-drawer__val">Open, In review</dd></div>
@@ -318,7 +319,7 @@ STYLES = [
       <div class="modal-side-drawer__row"><dt class="modal-side-drawer__key">Updated</dt><dd class="modal-side-drawer__val">Last 7 days</dd></div>
     </dl>
     <button class="modal-side-drawer__apply" type="button">Show 128 results</button>
-  </div>
+  </dialog>
 </div>''',
         css='''.modal-side-drawer { box-sizing: border-box; display: flex; justify-content: flex-end; width: 400px; padding: 10px 0 10px 110px; border-radius: 14px; background: rgba(16, 24, 40, .45); }
 .modal-side-drawer__panel { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 14px 16px 16px; border-radius: 12px 0 0 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: -8px 0 24px -12px rgba(16, 24, 40, .4); }
@@ -341,11 +342,11 @@ STYLES = [
         name="Single OK",
         family="Alert",
         tags=["info", "one-button", "small"],
-        html='''<div class="modal-single-ok" role="dialog" aria-modal="true" aria-label="Export finished">
+        html='''<dialog class="modal-single-ok" aria-label="Export finished">
   <h2 class="modal-single-ok__title">Export finished</h2>
   <p class="modal-single-ok__text">report-q3.csv (1,284 rows) is in your downloads folder.</p>
   <button class="modal-single-ok__btn modal-single-ok__btn--primary" type="button">OK</button>
-</div>''',
+</dialog>''',
         css=f'''.modal-single-ok {{ box-sizing: border-box; display: flex; flex-direction: column; width: 252px; padding: 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-single-ok__title {{ margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }}
 .modal-single-ok__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
@@ -359,7 +360,7 @@ STYLES = [
         family="Alert",
         tags=["success", "centered", "receipt"],
         wide=True,
-        html=f'''<div class="modal-success-check" role="dialog" aria-modal="true" aria-label="Payment received">
+        html=f'''<dialog class="modal-success-check" aria-label="Payment received">
   <span class="modal-success-check__medallion">{ico("check", 20)}</span>
   <h2 class="modal-success-check__title">Payment received</h2>
   <p class="modal-success-check__text">Invoice INV-2041 for $1,240.00 was paid by Northwind Traders. A receipt was sent to billing.</p>
@@ -367,7 +368,7 @@ STYLES = [
     <button class="modal-success-check__btn" type="button">Close</button>
     <button class="modal-success-check__btn modal-success-check__btn--primary" type="button">View receipt</button>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-success-check {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 340px; padding: 24px 20px 20px; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); text-align: center; {SHADOW} }}
 .modal-success-check__medallion {{ display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 50%; background: #dcfce7; color: #15803d; }}
 .modal-success-check__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
@@ -382,14 +383,14 @@ STYLES = [
         family="Alert",
         tags=["progress", "spinner", "busy"],
         wide=True,
-        html='''<div class="modal-loading-wait" role="dialog" aria-modal="true" aria-label="Exporting rows" aria-busy="true">
+        html='''<dialog class="modal-loading-wait" aria-label="Exporting rows" aria-busy="true">
   <span class="modal-loading-wait__spinner" aria-hidden="true"></span>
   <div class="modal-loading-wait__body">
     <h2 class="modal-loading-wait__title">Exporting 1,284 rows…</h2>
     <p class="modal-loading-wait__text">Usually under a minute. You can keep working; we’ll notify you.</p>
   </div>
   <button class="modal-loading-wait__btn" type="button">Cancel</button>
-</div>''',
+</dialog>''',
         css=f'''.modal-loading-wait {{ box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; padding: 16px 16px 16px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-loading-wait__spinner {{ flex: none; width: 24px; height: 24px; border: 3px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: modal-loading-wait-spin .8s linear infinite; }}
 @keyframes modal-loading-wait-spin {{ to {{ transform: rotate(360deg); }} }}
@@ -407,13 +408,13 @@ STYLES = [
         family="Minimal",
         tags=["plain", "discard", "ghost"],
         hero=True,
-        html='''<div class="modal-text-only" role="dialog" aria-modal="true" aria-label="Discard unsaved changes">
+        html='''<dialog class="modal-text-only" aria-label="Discard unsaved changes">
   <p class="modal-text-only__text">Discard unsaved changes to this page?</p>
   <div class="modal-text-only__footer">
     <button class="modal-text-only__btn" type="button">Keep editing</button>
     <button class="modal-text-only__btn modal-text-only__btn--danger" type="button">Discard</button>
   </div>
-</div>''',
+</dialog>''',
         css='''.modal-text-only { box-sizing: border-box; width: 252px; padding: 16px 16px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 8px 24px -10px rgba(16, 24, 40, .25); }
 .modal-text-only__text { margin: 0 0 10px; font-size: 14px; font-weight: 500; line-height: 20px; }
 .modal-text-only__footer { display: flex; justify-content: flex-end; gap: 4px; margin-right: -8px; }
@@ -429,11 +430,11 @@ STYLES = [
         name="Toast mini",
         family="Minimal",
         tags=["inverse", "undo", "compact"],
-        html=f'''<div class="modal-toast-mini" role="dialog" aria-modal="true" aria-label="Message archived">
+        html=f'''<dialog class="modal-toast-mini" aria-label="Message archived">
   <p class="modal-toast-mini__text">Message archived</p>
   <button class="modal-toast-mini__undo" type="button">Undo</button>
   <button class="modal-toast-mini__close" type="button" aria-label="Dismiss">{ico("x", 14)}</button>
-</div>''',
+</dialog>''',
         css='''.modal-toast-mini { box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 252px; padding: 8px 8px 8px 14px; border-radius: 10px; background: var(--fg, #111318); color: var(--bg, #fff); box-shadow: 0 10px 24px -8px rgba(16, 24, 40, .4); }
 .modal-toast-mini__text { flex: 1; margin: 0; font-size: 13px; font-weight: 500; line-height: 18px; }
 .modal-toast-mini__undo { height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: color-mix(in srgb, var(--accent, #2f62e8) 55%, var(--bg, #fff)); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s; }
@@ -448,7 +449,7 @@ STYLES = [
         family="Minimal",
         tags=["divider", "ghost", "permission"],
         wide=True,
-        html='''<div class="modal-hairline-footer" role="dialog" aria-modal="true" aria-label="Desktop notifications">
+        html='''<dialog class="modal-hairline-footer" aria-label="Desktop notifications">
   <div class="modal-hairline-footer__body">
     <h2 class="modal-hairline-footer__title">Turn on desktop notifications?</h2>
     <p class="modal-hairline-footer__text">You’ll be told when someone mentions you or assigns you a task. Change this any time in Settings.</p>
@@ -457,7 +458,7 @@ STYLES = [
     <button class="modal-hairline-footer__btn" type="button">Not now</button>
     <button class="modal-hairline-footer__btn modal-hairline-footer__btn--primary" type="button">Turn on</button>
   </div>
-</div>''',
+</dialog>''',
         css='''.modal-hairline-footer { box-sizing: border-box; width: 340px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; }
 .modal-hairline-footer__body { padding: 18px 20px; }
 .modal-hairline-footer__title { margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }
@@ -477,7 +478,7 @@ STYLES = [
         family="Rich",
         tags=["gradient", "upgrade", "header"],
         wide=True,
-        html=f'''<div class="modal-image-band" role="dialog" aria-modal="true" aria-label="Welcome to Team">
+        html=f'''<dialog class="modal-image-band" aria-label="Welcome to Team">
   <div class="modal-image-band__band"><h2 class="modal-image-band__title">You’re on Team</h2></div>
   <div class="modal-image-band__body">
     <p class="modal-image-band__text">Your workspace now has unlimited projects, 90-day version history and shared libraries.</p>
@@ -486,7 +487,7 @@ STYLES = [
       <button class="modal-image-band__btn modal-image-band__btn--primary" type="button">Explore features{ico("arrow", 14)}</button>
     </div>
   </div>
-</div>''',
+</dialog>''',
         css=f'''.modal-image-band {{ box-sizing: border-box; width: 360px; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; {SHADOW} }}
 .modal-image-band__band {{ display: flex; align-items: flex-end; height: 84px; padding: 16px 20px; background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 55%, #6d28d9 100%); }}
 .modal-image-band__title {{ margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #fff; }}
@@ -502,7 +503,7 @@ STYLES = [
         family="Rich",
         tags=["dark", "glass", "blur"],
         wide=True,
-        html=f'''<div class="modal-dark-glass" role="dialog" aria-modal="true" aria-label="Enable single sign-on">
+        html=f'''<dialog class="modal-dark-glass" aria-label="Enable single sign-on">
   <span class="modal-dark-glass__icon">{ico("lock", 18)}</span>
   <h2 class="modal-dark-glass__title">Enable single sign-on?</h2>
   <p class="modal-dark-glass__text">Members will sign in through your identity provider. Password logins stop working after 24 hours.</p>
@@ -510,7 +511,7 @@ STYLES = [
     <button class="modal-dark-glass__btn" type="button">Cancel</button>
     <button class="modal-dark-glass__btn modal-dark-glass__btn--primary" type="button">Enable SSO</button>
   </div>
-</div>''',
+</dialog>''',
         css='''.modal-dark-glass { box-sizing: border-box; width: 360px; padding: 20px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: rgba(21, 24, 31, .9); color: #f3f4f6; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
 .modal-dark-glass__icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 10px; background: rgba(255, 255, 255, .08); color: #a5b4fc; }
 .modal-dark-glass__title { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }
@@ -530,14 +531,14 @@ STYLES = [
         family="Rich",
         tags=["brutalist", "hard-shadow", "bold"],
         wide=True,
-        html='''<div class="modal-brutalist-shadow" role="dialog" aria-modal="true" aria-label="Leave without saving">
+        html='''<dialog class="modal-brutalist-shadow" aria-label="Leave without saving">
   <h2 class="modal-brutalist-shadow__title">Leave without saving?</h2>
   <p class="modal-brutalist-shadow__text">Your draft from the last 12 minutes will be lost.</p>
   <div class="modal-brutalist-shadow__footer">
     <button class="modal-brutalist-shadow__btn" type="button">Stay</button>
     <button class="modal-brutalist-shadow__btn modal-brutalist-shadow__btn--primary" type="button">Leave</button>
   </div>
-</div>''',
+</dialog>''',
         css='''.modal-brutalist-shadow { box-sizing: border-box; width: 340px; padding: 20px; border: 3px solid #111; background: #ffe14d; color: #111; box-shadow: 8px 8px 0 var(--fg, #111318); }
 .modal-brutalist-shadow__title { margin: 0 0 6px; font-size: 18px; font-weight: 800; line-height: 24px; letter-spacing: -.01em; text-transform: uppercase; }
 .modal-brutalist-shadow__text { margin: 0 0 18px; font-size: 14px; font-weight: 500; line-height: 20px; }

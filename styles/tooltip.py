@@ -2,7 +2,7 @@ COMPONENT = dict(
     slug="tooltip",
     name="Tooltips & popovers",
     prefix="tip",
-    blurb="Hover and focus hints in dark, light, rich and inline flavours, positioned with pure CSS.",
+    blurb="Hover and focus hints positioned with CSS. Add tooltip.js for screen readers and Esc.",
     families=["Dark", "Light", "Arrow", "Rich", "Placement", "Inline"],
 )
 

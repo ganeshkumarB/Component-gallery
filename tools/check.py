@@ -4,6 +4,8 @@ Exit code 1 if any module has errors. Warnings do not fail the check."""
 import importlib.util, re, sys
 from pathlib import Path
 
+import behaviour
+
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
 INTERACTIVE = {"button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
@@ -37,6 +39,7 @@ def check(path):
             errors.append(f"COMPONENT lacks '{k}'")
     if errors:
         return errors, warnings
+    styles = behaviour.apply(comp, styles)  # what the build publishes
     prefix, slug = comp["prefix"], comp["slug"]
     if not re.fullmatch(r"[a-z][a-z0-9]*", prefix):
         errors.append(f"prefix '{prefix}' must be lowercase letters/digits")
@@ -107,6 +110,17 @@ def check(path):
         for c in re.findall(r"\.([a-zA-Z_][\w-]*)", body):
             if not (c == base or c.startswith(base + "__") or c.startswith(base + "--")):
                 errors.append(f"{tag}: css class '.{c}' is not under '{base}'")
+        # behaviour (see tools/behaviour.py): roles must come with what they promise
+        if slug == "modal" and (not re.match(r"\s*<(dialog|div)\b", html) or "<dialog" not in html or "aria-modal" in html or 'role="dialog"' in html):
+            errors.append(f"{tag}: dialogs use a native <dialog> (no role=\"dialog\" / aria-modal; showModal() makes it modal)")
+        if html.count('role="tab"') != html.count('role="tabpanel"'):
+            errors.append(f"{tag}: every role=\"tab\" needs a role=\"tabpanel\"")
+        if 'role="menu"' in html and 'data-ug="menu"' not in html:
+            errors.append(f"{tag}: role=\"menu\" without data-ug=\"menu\" (menu.js wires the keyboard)")
+        if 'role="tooltip"' in html and 'data-ug="tip"' not in html:
+            errors.append(f"{tag}: role=\"tooltip\" without data-ug=\"tip\" (tooltip.js adds aria-describedby and Esc)")
+        if slug in ("button", "menu", "tabs") and ":disabled" not in css and "aria-disabled" not in css:
+            errors.append(f"{tag}: no disabled state")
         if slug in INTERACTIVE and "focus-visible" not in css:
             errors.append(f"{tag}: interactive component without a :focus-visible style")
         if re.search(r"animation\s*:", css) and "prefers-reduced-motion" not in css:

@@ -1,6 +1,6 @@
 # Style modules
 
-One Python module per component in `styles/`. The build reads `COMPONENT` and `STYLES`; `tools/check.py` enforces the rules below. Every style is plain HTML + CSS that a visitor copies and pastes: no JavaScript, no external assets, no framework.
+One Python module per component in `styles/`. The build reads `COMPONENT` and `STYLES`; `tools/check.py` enforces the rules below. Every style is plain HTML + CSS that a visitor copies and pastes: no JavaScript in the snippet, no external assets, no framework. Patterns whose ARIA role promises keyboard behaviour (menu, tabs, tooltip) get a hook from `tools/behaviour.py` and a small shared script in `src/assets/js/patterns/`; dialogs use the native `<dialog>`.
 
 ```python
 COMPONENT = dict(
@@ -35,6 +35,15 @@ STYLES = [
 4. **Interactive components** (button, input, checkbox, toggle, tabs, menu, pagination, accordion, modal) have `:hover`, `:active` where it makes sense, and a visible `:focus-visible` ring (2px, offset 2px). Don't remove the outline without replacing it.
 5. **Continuous animation** (`animation:`) comes with `@media (prefers-reduced-motion: reduce) { .root { animation: none; } }` or a still fallback. Hover transitions ≤ 250ms.
 6. **Form controls** carry a label: a `<label>` wrapping the control or `aria-label`.
+
+7. **Behaviour comes with the role** (`tools/behaviour.py`, run by build and check): don't hand-write these, the layer adds them.
+   - Buttons, menu items and tabs get a disabled state (`:disabled`, `[aria-disabled="true"]`).
+   - `role="menu"` gets `data-ug="menu"` (menu.js: arrow keys, Home/End, type-ahead, Esc).
+   - Each tablist is wrapped with one `role="tabpanel"` per tab in a `data-ug="tabs"` element (tabs.js links them and adds arrow keys).
+   - Tooltip bubbles get `data-ug="tip"` (tooltip.js: aria-describedby, Esc).
+   - Modals are a `<dialog>` with an `aria-label` and no `aria-modal`; the layer adds the UA reset and `::backdrop`. The gallery shows them with `open` (non-modal); products call `showModal()`.
+   - Table IDs like `INV-2041` and `--num` cells never wrap.
+   `BEHAVIOUR` in the same file says per component whether it is CSS only or needs JS; every card shows it.
 
 ## Canvas variables (theme awareness)
 

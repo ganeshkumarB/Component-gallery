@@ -1,5 +1,6 @@
 """Dropdown menus: 20 open menu panels drawn in place. Items are real <button role="menuitem">
-elements, so wiring keyboard navigation later is a JS concern, not a CSS one. Checkable and radio
+elements; menu.js (src/assets/js/patterns) adds the keyboard through data-ug="menu", which
+tools/behaviour.py puts on every menu. Checkable and radio
 items carry aria-checked; the CSS reads that attribute, nothing else."""
 
 COMPONENT = dict(
@@ -7,7 +8,7 @@ COMPONENT = dict(
     name="Dropdown menus",
     short="Menus",
     prefix="menu",
-    blurb="Open menu panels with real roles, hover, focus and checked states; wire the trigger and they work.",
+    blurb="Menu panels with real roles and hover, focus, checked and disabled states. Add menu.js for the keyboard.",
     families=["Classic", "Dense", "Icon", "Grouped", "Context", "Command"],
 )
 

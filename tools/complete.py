@@ -84,14 +84,15 @@ def page(comp, comps, B):
             f'<label class="pick"><input type="radio" name="{name}" value="{x["id"]}"{" checked" if x["id"] == checked else ""}><span>{label(x)}</span></label>'
             for x in items)
 
-    def thumb(L):
-        """The look's box, drawn small: enough to tell the skins apart at a glance."""
+    def look_row(L):
+        """A tile: the look's real box on a canvas-coloured surface, with a grey bar for text so it reads as a
+        choice rather than a field, and the name underneath in the panel's own type."""
         c = f"{prefix}-{L['id']}"
-        return f'<span class="insp__thumb" aria-hidden="true"><span class="{c}"><span class="{c}__control"></span></span></span>'
-    look_rows = "".join(
-        f'<label class="lk" data-q="{esc((L["name"] + " " + L["family"]).lower())}"><input type="radio" name="insp-look" value="{L["id"]}"{" checked" if L is outline else ""}>'
-        f'{thumb(L)}<span class="lk__name">{esc(L["name"])}</span><span class="lk__fam">{esc(L["family"]) if L["family"] != L["name"] else ""}</span></label>'
-        for L in looks)
+        return (f'<label class="lk" data-q="{esc((L["name"] + " " + L["family"]).lower())}">'
+                f'<input type="radio" name="insp-look" value="{L["id"]}"{" checked" if L is outline else ""}>'
+                f'<span class="lk__pv" aria-hidden="true"><span class="{c}"><span class="{c}__control"><span class="lk__bar"></span></span></span></span>'
+                f'<span class="lk__name">{esc(L["name"])}</span></label>')
+    look_rows = "".join(look_row(L) for L in looks)
 
     def switch(p):
         note = ' <small>input.js</small>' if p.get("js") else ""
@@ -103,15 +104,33 @@ def page(comp, comps, B):
 
     first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")]))
     inspector = f'''<div class="insp" data-insp>
-      <div class="insp__canvas canvas" data-width="default">
+      <div class="insp__work">
         <div class="insp__bar">
-          <p class="insp__name"><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam>{esc(outline["family"])}</span></p>
+          <p class="insp__name"><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam hidden>{esc(outline["family"])}</span></p>
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="Field width">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
           </div>
+          <div class="insp__act">
+            <button class="act" type="button" data-copy="html" data-for="{outline["id"]}">{ico("copy")}<span>HTML</span></button>
+            <button class="act" type="button" data-copy="css" data-for="{outline["id"]}">{ico("copy")}<span>CSS</span></button>
+            <button class="act act--figma" type="button" data-figma="{outline["id"]}" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
+          </div>
         </div>
-        <div class="specimen insp__spec" aria-live="off">{first}</div>
+        <div class="insp__canvas canvas" data-width="default">
+          <div class="specimen insp__spec" aria-live="off">{first}</div>
+          <fieldset class="insp__dock"><legend class="sr">State</legend>{radios("insp-state", states, "default")}</fieldset>
+        </div>
+        <div class="insp__code">
+          <div class="insp__codebar">
+            <div class="insp__tabs" role="tablist" aria-label="Code">
+              <button type="button" role="tab" id="insp-tab-html" aria-selected="true" aria-controls="insp-code" data-lang="html">HTML</button>
+              <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
+            </div>
+            <p class="insp__note" data-insp-note hidden>Clear and counter need <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a>.</p>
+          </div>
+          <pre class="insp__pre" id="insp-code" role="tabpanel" aria-labelledby="insp-tab-html" tabindex="0"><code data-insp-code>{esc(first)}</code></pre>
+        </div>
       </div>
       <div class="insp__panel">
         <fieldset class="insp__sec insp__sec--looks"><legend>Look <span class="insp__count">{len(looks)}</span></legend>
@@ -119,20 +138,12 @@ def page(comp, comps, B):
           <div class="insp__looks">{look_rows}</div>
           <p class="insp__none" data-look-none hidden>No look matches.</p>
         </fieldset>
-        <fieldset class="insp__sec"><legend>State</legend><div class="insp__chips">{radios("insp-state", states, "default")}</div></fieldset>
         <div class="insp__sec"><label class="insp__h" for="insp-content">Content</label>
           <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
         <fieldset class="insp__sec"><legend>Parts</legend>
           <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>Label <small>always on</small></span></label>
           {"".join(switch(p) for p in M.PARTS)}
         </fieldset>
-        <div class="insp__act">
-          <button class="act" type="button" data-copy="html" data-for="{outline["id"]}">{ico("copy")}<span>HTML</span></button>
-          <button class="act" type="button" data-copy="css" data-for="{outline["id"]}">{ico("copy")}<span>CSS</span></button>
-          <button class="act act--figma" type="button" data-figma="{outline["id"]}" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
-          <button class="act act--code" type="button" data-code="{outline["id"]}">{ico("code")}<span>Code</span></button>
-        </div>
-        <p class="insp__note" data-insp-note hidden>Clear and counter need <a href="{rel}assets/js/patterns/input.js" download="input.js">input.js</a>.</p>
       </div>
     </div>'''
 

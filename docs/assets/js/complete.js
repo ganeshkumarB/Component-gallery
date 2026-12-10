@@ -68,8 +68,25 @@
       $("[data-insp-name]", insp).textContent = I.looks[look].name;
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
       $("[data-insp-note]", insp).hidden = !(parts.indexOf("clear") > -1 || parts.indexOf("counter") > -1);
+      showCode();
     };
-    insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel")) draw(); });
+    /* live code under the canvas: always exactly what the copy buttons copy */
+    var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html";
+    var showCode = function () {
+      var s = UG.styles[val("insp-look")]; if (!s) return;
+      codeEl.textContent = lang === "css" ? s.css : s.html;
+      ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);
+    };
+    ctabs.forEach(function (t) {
+      t.addEventListener("click", function () { lang = t.dataset.lang; showCode(); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault(); lang = lang === "html" ? "css" : "html"; showCode();
+        ctabs.filter(function (x) { return x.dataset.lang === lang; })[0].focus();
+      });
+    });
+    insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel, .insp__dock")) draw(); });
     /* look list: keep the chosen look in view; past a few looks, a filter narrows the rows */
     var lookList = $(".insp__looks", insp), filter = $("[data-look-filter]", insp), none = $("[data-look-none]", insp);
     var keepInView = function () { var r = $('input[name="insp-look"]:checked', insp); if (r) { var row = r.closest(".lk"); if (row.offsetTop < lookList.scrollTop || row.offsetTop + row.offsetHeight > lookList.scrollTop + lookList.clientHeight) lookList.scrollTop = row.offsetTop - lookList.clientHeight / 2 + row.offsetHeight / 2; } };

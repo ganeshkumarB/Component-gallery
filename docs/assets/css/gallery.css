@@ -249,47 +249,50 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .pick input:checked + span { background: var(--fg); color: var(--bg); }
 .pick input:focus-visible + span { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
 
-/* Inspector: the field on a canvas, a properties panel beside it */
+/* Inspector: work column (toolbar with copy, canvas with the state dock, live code) and a properties panel */
 .insp { display: grid; grid-template-columns: minmax(0, 1fr) 280px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--ug-r); overflow: clip; }
-.insp__canvas { display: grid; grid-template-rows: auto 1fr; place-items: stretch; min-height: 100%; padding: 0; color: var(--fg); background-color: var(--bg); }
+.insp__work { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.insp__canvas { overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; height: clamp(300px, 44vh, 420px); padding: 0; color: var(--fg); background-color: var(--bg); }
 .insp__canvas[data-preview="light"] { --bg: #ffffff; --bg-2: #f4f5f7; --fg: #111318; --fg-hover: #2a2d36; --muted: #6b7280; --line: #e5e7eb; --accent: #2f62e8; --on-accent: #ffffff; --ug-soft: #f8f9fb; --ug-accent: #0a0d14; }
 .insp__canvas[data-preview="dark"] { --bg: #0a0d14; --bg-2: #131824; --fg: #e9edf3; --fg-hover: #ffffff; --muted: #8891a1; --line: #252c3a; --accent: #6d8cff; --on-accent: #0a0d14; --ug-soft: #0f131c; --ug-accent: #5ab9fc; }
-.insp__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 10px 12px; }
+.insp__bar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
 .insp__name { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 13.5px; }
 .insp__name span { font: 500 11px/1 var(--ug-mono); color: var(--muted); }
-.insp__view { display: flex; gap: 8px; flex-wrap: wrap; }
+.insp__view { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .seg { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 .seg button { height: 26px; padding: 0 9px; border: 0; border-radius: 4px; background: none; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; }
 .seg button:hover { color: var(--fg); }
 .seg button[aria-pressed="true"] { background: var(--bg-2); color: var(--fg); }
-.insp__spec { position: sticky; top: calc(var(--ug-top) + 140px); align-self: start; justify-self: center; width: 260px; max-width: calc(100% - 48px); padding: 96px 0 72px; }
+.insp__spec { align-self: center; justify-self: center; width: 260px; max-width: calc(100% - 48px); padding: 24px 0; }
 .insp__canvas[data-width="narrow"] .insp__spec { width: 200px; }
 .insp__canvas[data-width="wide"] .insp__spec { width: min(520px, 100% - 48px); }
 .insp__canvas[data-width="wide"] .insp__spec > * { width: 100%; }
-.insp__panel { display: grid; align-content: start; gap: 0; border-left: 1px solid var(--line); background: var(--ug-soft); font-size: 13px; }
+.insp__panel { display: grid; align-content: start; gap: 0; min-width: 0; border-left: 1px solid var(--line); background: var(--ug-soft); font-size: 13px; }
 .insp__sec { min-width: 0; margin: 0; padding: 12px 14px 14px; border: 0; border-bottom: 1px solid var(--line); }
 .insp__sec legend, .insp__h { display: block; float: left; width: 100%; margin: 0 0 8px; padding: 0; font: 500 10.5px/1 var(--ug-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .insp__sec legend + * { clear: both; }
 .insp__count { margin-left: 4px; color: var(--muted); opacity: .8; }
 .insp__filter { box-sizing: border-box; width: 100%; height: 30px; margin: 0 0 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: 400 12.5px var(--ug-sans); }
 .insp__filter:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 1px; }
-/* one row per look; the list holds ~6.5 rows and scrolls, so the cut-off row says there is more */
-.insp__looks { position: relative; display: grid; gap: 1px; max-height: 236px; margin-inline: -6px; padding: 1px 6px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.lk { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 34px; padding: 0 8px 0 6px; border-radius: 4px; color: var(--muted); cursor: pointer; }
-.lk:hover { background: var(--bg-2); color: var(--fg); }
+/* looks as tiles, two per row: the look's real box with a grey bar standing in for text, name underneath.
+   Up to 8 looks show whole; from 9 (when the filter appears) the list scrolls and the cut row says there is more */
+.insp__looks { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 334px; margin-inline: -2px; padding: 2px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.lk { position: relative; display: grid; gap: 8px; padding: 12px 10px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s; }
 .lk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.lk:has(input:checked) { background: var(--bg-2); color: var(--fg); box-shadow: inset 2px 0 0 var(--fg); }
+.lk:hover { border-color: var(--muted); color: var(--fg); }
+.lk:has(input:checked) { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); color: var(--fg); }
+.lk:has(input:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.lk__pv { display: block; pointer-events: none; }
+.lk__pv > * { width: 100% !important; max-width: none !important; }
+.lk__pv [class$="__control"] { box-sizing: border-box; height: 26px; min-height: 0; padding-block: 0; }
+.lk__bar { display: block; width: 42%; height: 4px; border-radius: 2px; background: currentColor; opacity: .3; }
+.lk__name { overflow: hidden; font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
 .lk:has(input:checked) .lk__name { font-weight: 600; }
-.lk:has(input:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: -2px; }
-.lk__name { overflow: hidden; font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; }
-.lk__fam { font: 500 10.5px/1 var(--ug-mono); color: var(--muted); }
-.insp__thumb { display: block; width: 40px; height: 22px; overflow: hidden; pointer-events: none; }
-.insp__thumb > * { width: 40px !important; max-width: none !important; }
-.insp__thumb [class$="__control"] { box-sizing: border-box; height: 22px; min-height: 0; padding: 0; }
+/* states live in the work area: a dock at the foot of the canvas that stays in view */
+.insp__dock { align-self: end; justify-self: center; display: flex; gap: 2px; min-width: 0; max-width: calc(100% - 24px); margin: 0 0 16px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: var(--ug-shadow); overflow-x: auto; scrollbar-width: none; }
+.insp__dock .pick span { height: 28px; padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
 .insp__none { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-.insp__chips { display: flex; flex-wrap: wrap; gap: 2px; }
 .insp__panel .pick span { height: 28px; padding: 0 8px; font-size: 12.5px; }
-.insp__looks .pick, .insp__looks .pick span { width: 100%; }
 .insp__select { width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: 500 12.5px var(--ug-sans); }
 .sw { display: flex; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; }
 .sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -301,8 +304,17 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .sw small { margin-left: 4px; font: 500 10.5px/1 var(--ug-mono); color: var(--muted); }
 .sw--locked { cursor: default; color: var(--muted); }
 .sw--locked .sw__track { opacity: .5; }
-.insp__act { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 14px 4px; }
-.insp__note { margin: 0; padding: 4px 14px 12px; color: var(--muted); font-size: 12px; }
+.insp__act { display: flex; flex-wrap: wrap; gap: 4px; }
+.insp__code { display: grid; grid-template-rows: auto 1fr; min-width: 0; border-top: 1px solid var(--line); background: var(--bg); }
+.insp__codebar { display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.insp__tabs { display: flex; gap: 16px; }
+.insp__tabs button { position: relative; height: 38px; padding: 0; border: 0; background: none; color: var(--muted); font: 500 12px var(--ug-mono); cursor: pointer; }
+.insp__tabs button:hover { color: var(--fg); }
+.insp__tabs button[aria-selected="true"] { color: var(--fg); }
+.insp__tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--fg); }
+.insp__tabs button:focus-visible, .insp__pre:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: -2px; }
+.insp__pre { max-height: 300px; margin: 0; padding: 14px 16px 18px; overflow: auto; color: var(--fg); font: 400 12px/1.65 var(--ug-mono); tab-size: 2; scrollbar-width: thin; }
+.insp__note { margin: 0 0 0 auto; color: var(--muted); font-size: 12px; }
 .insp__note a { color: var(--fg); }
 
 /* states matrix */
@@ -378,10 +390,15 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .rules dd { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
 @media (max-width: 900px) {
   .ov, .anat, .kv2, .dd, .insp { grid-template-columns: minmax(0, 1fr); }
+  /* phone: toolbar, then the canvas staying under the tabs while the panel scrolls beneath, then the code */
   .insp { overflow: visible; }
-  .insp__canvas { position: sticky; top: calc(var(--ug-top) + 45px); z-index: 2; border-bottom: 1px solid var(--line); }
-  .insp__spec { position: static; padding: 16px 0 28px; }
-  .insp__panel { border-left: 0; }
+  .insp__work { display: contents; }
+  .insp__bar { order: 0; }
+  .insp__canvas { order: 1; position: sticky; top: calc(var(--ug-top) + 45px); z-index: 2; height: auto; border-bottom: 1px solid var(--line); }
+  .insp__spec { padding: 16px 0 12px; }
+  .insp__dock { justify-self: stretch; margin: 0 12px 12px; }
+  .insp__panel { order: 2; border-left: 0; }
+  .insp__code { order: 3; }
   .anat__demo { position: relative; top: 0; }
   .ctabs .act--dl span { display: none; }
   .facts__js { padding-left: 0; border-left: 0; flex-basis: 100%; }

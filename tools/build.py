@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 import behaviour
+import home
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
@@ -97,14 +98,16 @@ def head(title, description, rel, extra_css="", canonical=""):
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
 {f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''}
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <script>(function(){{try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
-<link rel="stylesheet" href="{rel}assets/fonts/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 {extra_css}</head>
 <body>
@@ -361,7 +364,10 @@ def main(argv):
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(component_page(c, comps_all))
         (d / "styles.css").write_text(component_css(c))
-    (OUT / "index.html").write_text(home_page(comps_all))
+    page, css = home.render(comps_all, SITE, demo, VER)
+    (OUT / "index.html").write_text(page)
+    (OUT / "assets/css/home-specimens.css").write_text(css)
+    shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: home + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
 

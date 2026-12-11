@@ -23,7 +23,7 @@ BEHAVIOUR = {
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),
     "menu": dict(js="menu.js", keys="The button opens it; ↑ ↓ move, Home and End jump, typing jumps to an item, → and ← open and close submenus, Esc closes and returns focus to the button."),
     "pagination": dict(keys="Plain links: Tab and Enter. The current page carries aria-current, and ends that can't be followed have no href."),
-    "stepper": dict(keys="Static progress, read in order. Nothing to wire."),
+    "stepper": dict(keys="Read in order. Done steps can be links back (Tab, Enter); current and future steps are not stops."),
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
     "card": dict(keys="Static surfaces. Links and buttons inside work as usual."),
     "table": dict(keys="Real <table> markup, so screen readers announce rows and columns."),

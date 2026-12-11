@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "stepper": dict(
+        states={"default", "first", "complete", "error", "loading", "hover", "focus"},
+        edges={"long-label", "translation", "rtl", "many-steps", "narrow", "current-step", "done-sr", "error", "optional",
+               "links-back", "saving", "complete", "stepper-or-progress", "forced-colors", "reduced-motion"},
+    ),
     "pagination": dict(
         states={"default", "first", "last", "hover", "focus", "pressed", "loading"},
         edges={"large-numbers", "translation", "rtl", "links-or-buttons", "not-colour", "ends", "ellipsis", "narrow",

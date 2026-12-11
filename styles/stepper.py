@@ -1,23 +1,28 @@
-"""Steppers & progress steps: static ordered lists. Each step is an <li> that carries its state as a
-modifier (--done / --current / --todo); the current one also carries aria-current="step". Wiring real
-state later means moving one class and one attribute, not touching the CSS. Connectors are pseudo-elements."""
+"""Steppers & progress steps, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+styles/_stepper_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of
+each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
+copied as they are."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_stepper_model", _P(__file__).with_name("_stepper_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="stepper",
-    name="Steppers & progress steps",
-    short="Steppers",
+    name='Steppers & progress steps',
+    short='Steppers',
     prefix="step",
-    blurb="Numbered, dotted and timeline steps with one clear current step and aria-current set.",
-    families=["Horizontal", "Vertical", "Dots", "Numbered", "Timeline"],
+    blurb='Steppers covered end to end: seven looks, horizontal and vertical, numbers or dots, errors and saving, and the edge cases multi-step flows hit.',
+    families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 
 SR = (
     "position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; "
     "clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;"
 )
-
 CHECKOUT = ["Account", "Plan", "Payment", "Review"]
-
 
 def check(sid, size=14):
     """Check-mark for done steps; one path, sized by the style."""
@@ -27,10 +32,8 @@ def check(sid, size=14):
         '<path d="M5 12l5 5 9-10"/></svg>'
     )
 
-
 def state(i, current):
     return "done" if i < current else "current" if i == current else "todo"
-
 
 def steps(sid, inners, current=1, label="Progress"):
     """<ol class="step-sid"> with one <li> per inner html; `current` is the index of the active step."""
@@ -42,7 +45,6 @@ def steps(sid, inners, current=1, label="Progress"):
     rows.append("</ol>")
     return "\n".join(rows)
 
-
 def numbered(sid, labels, current=1, label="Progress", size=14, pad=False):
     """Numbered dot + label per step; done steps swap the number for a check."""
     inners = []
@@ -52,126 +54,22 @@ def numbered(sid, labels, current=1, label="Progress", size=14, pad=False):
         inners.append(f'<span class="step-{sid}__dot">{mark}</span><span class="step-{sid}__label">{text}</span>')
     return steps(sid, inners, current, label)
 
-
 def sr_steps(sid, labels, current=1, label="Progress"):
     """Dots or bars with no visible text: the step name stays for screen readers."""
     return steps(sid, [f'<span class="step-{sid}__sr">{t}</span>' for t in labels], current, label)
 
 
-STYLES = [
-    # --------------------------------------------------------------- Numbered
-    dict(
-        id="numbered-line",
-        name="Numbered line",
-        family="Numbered",
-        tags=["default", "connector", "labels-under"],
-        wide=True,
-        html=numbered("numbered-line", CHECKOUT, 1, "Checkout progress"),
-        css='''.step-numbered-line { display: flex; width: 560px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-numbered-line__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted, #6b7280); text-align: center; }
-.step-numbered-line__item:not(:last-child)::after { content: ""; position: absolute; top: 13px; left: calc(50% + 22px); right: calc(-50% + 22px); height: 2px; background: var(--line, #e5e7eb); }
-.step-numbered-line--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
-.step-numbered-line__dot { display: grid; place-items: center; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #6b7280); font-size: 12px; font-weight: 600; line-height: 1; }
-.step-numbered-line--done .step-numbered-line__dot { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-numbered-line--current .step-numbered-line__dot { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); }
-.step-numbered-line--done { color: var(--fg, #111318); }
-.step-numbered-line--current { color: var(--fg, #111318); font-weight: 600; }''',
-        note="The default stepper. The connector is drawn by each step from its own centre to the next, so the list needs no wrapper and any step count works.",
-    ),
-    dict(
-        id="pill-steps",
-        name="Pill steps",
-        family="Numbered",
-        tags=["pill", "soft", "connector"],
-        wide=True,
-        html='''<ol class="step-pill-steps" aria-label="Checkout progress">
-<li class="step-pill-steps__item step-pill-steps--done"><span class="step-pill-steps__pill"><span class="step-pill-steps__n">''' + check("pill-steps", 12) + '''</span>Account</span></li>
-<li class="step-pill-steps__item step-pill-steps--current" aria-current="step"><span class="step-pill-steps__pill"><span class="step-pill-steps__n">2</span>Plan</span></li>
-<li class="step-pill-steps__item step-pill-steps--todo"><span class="step-pill-steps__pill"><span class="step-pill-steps__n">3</span>Payment</span></li>
-<li class="step-pill-steps__item step-pill-steps--todo"><span class="step-pill-steps__pill"><span class="step-pill-steps__n">4</span>Review</span></li>
-</ol>''',
-        css='''.step-pill-steps { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-pill-steps__item { display: flex; align-items: center; }
-.step-pill-steps__item + .step-pill-steps__item::before { content: ""; width: 20px; height: 2px; margin: 0 6px; background: var(--line, #e5e7eb); }
-.step-pill-steps--done + .step-pill-steps__item::before { background: var(--accent, #2f62e8); }
-.step-pill-steps__pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 6px; box-sizing: border-box; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; color: var(--muted, #6b7280); font-weight: 500; white-space: nowrap; }
-.step-pill-steps__n { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); font-size: 11px; font-weight: 600; line-height: 1; }
-.step-pill-steps--done .step-pill-steps__pill { border-color: transparent; background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); color: var(--fg, #111318); }
-.step-pill-steps--done .step-pill-steps__n { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-pill-steps--current .step-pill-steps__pill { border-color: var(--accent, #2f62e8); color: var(--fg, #111318); font-weight: 600; }
-.step-pill-steps--current .step-pill-steps__n { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }''',
-        note="The connector between two pills takes the accent only when the step before it is done, so the line reads as progress, not decoration.",
-    ),
-    dict(
-        id="brutalist",
-        name="Brutalist squares",
-        family="Numbered",
-        tags=["brutalist", "mono", "hard-shadow"],
-        wide=True,
-        html=numbered("brutalist", CHECKOUT, 2, "Checkout progress", 14, pad=True).replace("step-brutalist__dot", "step-brutalist__n"),
-        css='''.step-brutalist { display: flex; align-items: center; margin: 0; padding: 14px 16px; list-style: none; border: 2px solid #111; background: #fff; color: #111; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-.step-brutalist__item { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.step-brutalist__item + .step-brutalist__item::before { content: ""; width: 22px; height: 2px; margin: 0 8px; background: #111; }
-.step-brutalist__n { display: grid; place-items: center; width: 30px; height: 30px; box-sizing: border-box; border: 2px solid #111; background: #fff; font-weight: 700; line-height: 1; }
-.step-brutalist--done .step-brutalist__n { background: #111; color: #fff; }
-.step-brutalist--current .step-brutalist__n { background: #ffd84d; box-shadow: 3px 3px 0 #111; }
-.step-brutalist--current { font-weight: 700; }
-.step-brutalist--todo { color: #5c5c5c; }
-.step-brutalist--todo .step-brutalist__n { border-style: dashed; }''',
-        note="Carries its own white panel and 2px frame so the black connectors survive the dark canvas. Done inverts, current goes yellow with a hard shadow, to-do is dashed.",
-    ),
-    dict(
-        id="text-minimal",
-        name="Text only",
-        family="Numbered",
-        tags=["minimal", "text", "compact"],
-        html=steps("text-minimal", [f'{i + 1}<span class="step-text-minimal__sr">{t}</span>' for i, t in enumerate(CHECKOUT)], 1, "Checkout progress"),
-        css=f'''.step-text-minimal {{ display: flex; align-items: center; margin: 0; padding: 0; list-style: none; color: var(--muted, #6b7280); font-size: 15px; font-variant-numeric: tabular-nums; }}
-.step-text-minimal__item {{ padding: 4px 2px; }}
-.step-text-minimal__item + .step-text-minimal__item::before {{ content: "\\2014"; display: inline-block; margin: 0 14px; color: var(--muted, #6b7280); font-weight: 400; }}
-.step-text-minimal--done {{ color: var(--fg, #111318); }}
-.step-text-minimal--current {{ color: var(--fg, #111318); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent, #2f62e8); text-decoration-thickness: 2px; text-underline-offset: 5px; }}
-.step-text-minimal__sr {{ {SR} }}''',
-        note="1 — 2 — 3 — 4 and nothing else. The dashes are inline-block so the current step's accent underline does not run under its separator; step names stay in the DOM for screen readers.",
-    ),
-    # ------------------------------------------------------------- Horizontal
-    dict(
-        id="inline-labels",
-        name="Inline labels",
-        family="Horizontal",
-        tags=["labels-beside", "hairline", "compact"],
-        wide=True,
-        html=numbered("inline-labels", CHECKOUT, 2, "Checkout progress", 12),
-        css='''.step-inline-labels { display: flex; align-items: center; width: 560px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-inline-labels__item { display: flex; align-items: center; gap: 8px; color: var(--muted, #6b7280); white-space: nowrap; }
-.step-inline-labels__item:not(:last-child) { flex: 1; }
-.step-inline-labels__item:not(:last-child)::after { content: ""; flex: 1; height: 1px; margin: 0 8px; background: var(--line, #e5e7eb); }
-.step-inline-labels--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
-.step-inline-labels__dot { display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box; border: 1.5px solid var(--muted, #6b7280); border-radius: 50%; color: var(--muted, #6b7280); font-size: 11px; font-weight: 600; line-height: 1; }
-.step-inline-labels--done .step-inline-labels__dot { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-inline-labels--current .step-inline-labels__dot { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2f62e8) 18%, transparent); }
-.step-inline-labels--done { color: var(--fg, #111318); }
-.step-inline-labels--current { color: var(--fg, #111318); font-weight: 600; }''',
-        note="Labels sit beside the dots and the connector is a flexible hairline, so it fits a toolbar or a dialog header at 24px tall.",
-    ),
-    dict(
-        id="segmented-bar",
-        name="Segmented bar",
-        family="Horizontal",
-        tags=["bar", "segments", "labels-under"],
-        html=steps("segmented-bar", CHECKOUT, 1, "Checkout progress"),
-        css='''.step-segmented-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 250px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 11px; }
-.step-segmented-bar__item { display: grid; gap: 8px; color: var(--muted, #6b7280); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.step-segmented-bar__item::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--line, #e5e7eb); }
-.step-segmented-bar--done::before { background: var(--accent, #2f62e8); }
-.step-segmented-bar--current::before { background: linear-gradient(90deg, var(--accent, #2f62e8) 0 50%, var(--line, #e5e7eb) 50%); }
-.step-segmented-bar--current { color: var(--fg, #111318); font-weight: 600; }''',
-        note="Four equal segments; the current one is half filled so 'in progress' is visible even before the label is read.",
-    ),
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "stepper"],
+         html=MODEL.render(L, {}), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = [
     dict(
         id="chevron-arrows",
         name="Chevron arrows",
-        family="Horizontal",
+        family="Pattern",
         tags=["arrows", "clip-path", "breadcrumb"],
         wide=True,
         html=numbered("chevron-arrows", CHECKOUT, 2, "Checkout progress", 12).replace("step-chevron-arrows__dot", "step-chevron-arrows__n"),
@@ -187,26 +85,9 @@ STYLES = [
         note="Breadcrumb-style arrows cut with clip-path; the 4px gap lets the canvas show through the notch, which is what makes the arrows read. First and last keep a 6px radius on their flat side.",
     ),
     dict(
-        id="editorial-bars",
-        name="Editorial bars",
-        family="Horizontal",
-        tags=["underline", "mono", "typographic"],
-        wide=True,
-        html=steps("editorial-bars", [f'<span class="step-editorial-bars__n">{i + 1:02d}</span><span class="step-editorial-bars__label">{t}</span>' for i, t in enumerate(CHECKOUT)], 1, "Checkout progress"),
-        css='''.step-editorial-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 560px; max-width: 100%; margin: 0; padding: 0; list-style: none; }
-.step-editorial-bars__item { display: grid; gap: 4px; padding-bottom: 10px; border-bottom: 3px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); }
-.step-editorial-bars__n { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .08em; }
-.step-editorial-bars__label { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.step-editorial-bars--done { border-color: var(--accent, #2f62e8); color: var(--fg, #111318); }
-.step-editorial-bars--current { border-color: var(--fg, #111318); color: var(--fg, #111318); }
-.step-editorial-bars--current .step-editorial-bars__n { color: var(--accent, #2f62e8); font-weight: 700; }
-.step-editorial-bars--current .step-editorial-bars__label { font-weight: 600; }''',
-        note="A continuous 3px rule broken into steps, with mono counters above. Done bars take the accent and the current bar goes ink, so the eye lands on the darkest segment.",
-    ),
-    dict(
         id="wizard-header",
         name="Wizard header",
-        family="Horizontal",
+        family="Pattern",
         tags=["header", "step-of", "bar"],
         hero=True,
         html='''<div class="step-wizard-header">
@@ -224,28 +105,9 @@ STYLES = [
         note="For dialogs and mobile wizards where there is no room for every label: the count and the current title do the talking, and the thin bar confirms position.",
     ),
     dict(
-        id="dark-glass",
-        name="Dark glass",
-        family="Horizontal",
-        tags=["glass", "dark", "gradient"],
-        wide=True,
-        html=numbered("dark-glass", CHECKOUT, 1, "Checkout progress", 12),
-        css='''.step-dark-glass { display: flex; align-items: center; width: 560px; max-width: 100%; margin: 0; padding: 18px 20px; box-sizing: border-box; list-style: none; border-radius: 14px; background: radial-gradient(120% 160% at 0% 0%, #2a3566 0%, #141a33 60%, #0b0e1c 100%); font-size: 13px; }
-.step-dark-glass__item { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, .62); white-space: nowrap; }
-.step-dark-glass__item:not(:last-child) { flex: 1; }
-.step-dark-glass__item:not(:last-child)::after { content: ""; flex: 1; height: 1px; margin: 0 10px; background: rgba(255, 255, 255, .18); }
-.step-dark-glass--done:not(:last-child)::after { background: rgba(255, 255, 255, .5); }
-.step-dark-glass__dot { display: grid; place-items: center; width: 26px; height: 26px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; background: rgba(255, 255, 255, .1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 11px; font-weight: 600; line-height: 1; }
-.step-dark-glass--done .step-dark-glass__dot { background: #fff; color: #141a33; }
-.step-dark-glass--current .step-dark-glass__dot { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .18); }
-.step-dark-glass--done { color: rgba(255, 255, 255, .85); }
-.step-dark-glass--current { color: #fff; font-weight: 600; }''',
-        note="Brings its own navy backdrop so the frosted dots have something to blur. To-do labels are white at 62%, which is about 6.5:1 on the panel.",
-    ),
-    dict(
         id="icon-steps",
         name="Icon steps",
-        family="Horizontal",
+        family="Pattern",
         tags=["icons", "tiles", "labels-under"],
         wide=True,
         html='''<ol class="step-icon-steps" aria-label="Checkout progress">
@@ -266,24 +128,10 @@ STYLES = [
 .step-icon-steps--current { font-weight: 600; }''',
         note="One icon per step in a 36px tile; the current tile is the only solid one and the only one with a shadow. Icons are decorative, so the label does the work.",
     ),
-    # ------------------------------------------------------------------- Dots
-    dict(
-        id="dot-progress",
-        name="Dot progress",
-        family="Dots",
-        tags=["dots", "compact", "carousel"],
-        html=sr_steps("dot-progress", CHECKOUT, 1, "Checkout progress"),
-        css=f'''.step-dot-progress {{ display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }}
-.step-dot-progress__item {{ width: 8px; height: 8px; box-sizing: border-box; border: 2px solid var(--muted, #6b7280); border-radius: 4px; transition: width .2s, background-color .2s; }}
-.step-dot-progress--done {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }}
-.step-dot-progress--current {{ width: 24px; border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }}
-.step-dot-progress__sr {{ {SR} }}''',
-        note="The current dot stretches into a 24px pill, so shape, not only colour, tells done from current. Step names stay in the DOM for screen readers.",
-    ),
     dict(
         id="ring-percent",
         name="Percentage ring",
-        family="Dots",
+        family="Pattern",
         tags=["ring", "conic", "summary"],
         html='''<div class="step-ring-percent" role="group" aria-label="Checkout progress">
 <span class="step-ring-percent__ring" role="img" aria-label="2 of 4 steps complete"><span class="step-ring-percent__num">2/4</span></span>
@@ -300,7 +148,7 @@ STYLES = [
     dict(
         id="mobile-compact",
         name="Mobile compact",
-        family="Dots",
+        family="Pattern",
         tags=["mobile", "thin-bar", "count"],
         html='''<div class="step-mobile-compact" role="group" aria-label="Checkout, step 2 of 4: Plan">
 <div class="step-mobile-compact__row"><span class="step-mobile-compact__title">Plan</span><span class="step-mobile-compact__count">2/4</span></div>
@@ -313,33 +161,10 @@ STYLES = [
 .step-mobile-compact__bar { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent, #2f62e8) 0 50%, var(--line, #e5e7eb) 50%); }''',
         note="Title, count and a 3px bar: the smallest stepper that still answers 'where am I'. Fits under a mobile app bar.",
     ),
-    # --------------------------------------------------------------- Vertical
-    dict(
-        id="vertical-desc",
-        name="Vertical descriptions",
-        family="Vertical",
-        tags=["vertical", "descriptions", "connector"],
-        html='''<ol class="step-vertical-desc" aria-label="Setup progress">
-<li class="step-vertical-desc__item step-vertical-desc--done"><span class="step-vertical-desc__dot">''' + check("vertical-desc", 12) + '''</span><span class="step-vertical-desc__title">Create account</span><span class="step-vertical-desc__desc">Email and password</span></li>
-<li class="step-vertical-desc__item step-vertical-desc--current" aria-current="step"><span class="step-vertical-desc__dot">2</span><span class="step-vertical-desc__title">Choose a plan</span><span class="step-vertical-desc__desc">Team or Business</span></li>
-<li class="step-vertical-desc__item step-vertical-desc--todo"><span class="step-vertical-desc__dot">3</span><span class="step-vertical-desc__title">Add payment</span><span class="step-vertical-desc__desc">Card or invoice</span></li>
-</ol>''',
-        css='''.step-vertical-desc { display: grid; gap: 16px; width: 240px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-vertical-desc__item { position: relative; display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; color: var(--muted, #6b7280); }
-.step-vertical-desc__dot { grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; background: var(--bg, #fff); font-size: 11px; font-weight: 600; line-height: 1; }
-.step-vertical-desc__item:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 28px; bottom: -14px; width: 2px; background: var(--line, #e5e7eb); }
-.step-vertical-desc--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
-.step-vertical-desc__title { color: var(--fg, #111318); font-weight: 600; line-height: 24px; }
-.step-vertical-desc__desc { font-size: 12px; line-height: 1.4; }
-.step-vertical-desc--done .step-vertical-desc__dot { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-vertical-desc--current .step-vertical-desc__dot { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); }
-.step-vertical-desc--todo .step-vertical-desc__title { color: var(--muted, #6b7280); font-weight: 500; }''',
-        note="The title's line-height equals the dot's height so the two centre on each other; the description hangs below without pushing the dot.",
-    ),
     dict(
         id="rail-substeps",
         name="Rail with substeps",
-        family="Vertical",
+        family="Pattern",
         tags=["vertical", "nested", "rail"],
         html='''<ol class="step-rail-substeps" aria-label="Setup progress">
 <li class="step-rail-substeps__item step-rail-substeps--done">Workspace</li>
@@ -365,7 +190,7 @@ STYLES = [
     dict(
         id="status-badges",
         name="Status badges",
-        family="Vertical",
+        family="Pattern",
         tags=["vertical", "badges", "list"],
         html='''<ol class="step-status-badges" aria-label="Onboarding progress">
 <li class="step-status-badges__item step-status-badges--done"><span class="step-status-badges__label">Verify email</span><span class="step-status-badges__badge">Done</span></li>
@@ -381,11 +206,10 @@ STYLES = [
 .step-status-badges--todo { color: var(--muted, #6b7280); }''',
         note="A checklist rather than a path: each row names its state in words, which suits onboarding where steps can be done out of order. Done is a fixed green (5.9:1) so the accent stays reserved for the active row.",
     ),
-    # --------------------------------------------------------------- Timeline
     dict(
         id="timeline-dates",
         name="Timeline with dates",
-        family="Timeline",
+        family="Pattern",
         tags=["vertical", "dates", "rail"],
         html=steps("timeline-dates", [
             f'<time class="step-timeline-dates__date">{d}</time><span class="step-timeline-dates__title">{t}</span>'
@@ -407,7 +231,7 @@ STYLES = [
     dict(
         id="order-tracker",
         name="Order tracker",
-        family="Timeline",
+        family="Pattern",
         tags=["tracker", "pulse", "dates"],
         wide=True,
         html=steps("order-tracker", [
@@ -432,7 +256,7 @@ STYLES = [
     dict(
         id="milestone-line",
         name="Milestone line",
-        family="Timeline",
+        family="Pattern",
         tags=["horizontal", "dates", "milestones"],
         wide=True,
         html=steps("milestone-line", [
@@ -453,3 +277,5 @@ STYLES = [
         note="Dates above, names below, dots on one line: a roadmap strip rather than a form stepper. The dot is the list item's ::before placed with flex order, so the markup is the same as every other stepper here.",
     ),
 ]
+
+STYLES = LOOK_STYLES + PATTERNS

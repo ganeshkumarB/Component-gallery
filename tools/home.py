@@ -26,14 +26,14 @@ GRID = '<svg class="ui-brand" aria-hidden="true" viewBox="0 0 20 20" fill="none"
 # One piece in each set ends at 96% x 96% (the pause disc sits on its corner).
 SETS = [
     [("button", "pill", "light", (4, 6, 50, 40)),
-     ("toggle", "ios-pill", "dark", (58, 6, 38, 40)),
+     ("toggle", "pill", "dark", (58, 6, 38, 40)),
      ("badge", "status-trio", "dark", (4, 50, 42, 46)),
      ("avatar", "presence-set", "light", (50, 50, 46, 46))],
     [("menu", "shortcut-hints", "dark", (4, 6, 48, 60)),
      ("input", "outline", "light", (56, 6, 40, 34)),
      ("checkbox", "classic", "light", (56, 44, 40, 22)),
      ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
-     ("toggle", "setting-row", "dark", (56, 70, 40, 26))],
+     ("toggle", "outlined", "dark", (56, 70, 40, 26))],
     [("card", "stat-delta", "light", (4, 6, 46, 50)),
      ("tabs", "underline-accent", "dark", (54, 6, 42, 30)),
      ("alert", "success-check", "dark", (4, 60, 46, 36)),
@@ -398,7 +398,7 @@ def render(comps, site, demo, ver):
       <div class="plain-strip" role="img" aria-label="Four styles as they ship: a button, an email field, a toggle and status badges">
         <div class="half half--light">{spec("button", "solid", "light")}</div>
         <div class="half half--light">{spec("input", "outline", "light")}</div>
-        <div class="half half--dark">{spec("toggle", "ios-pill", "dark")}</div>
+        <div class="half half--dark">{spec("toggle", "pill", "dark")}</div>
         <div class="half half--dark">{spec("badge", "status-trio", "dark")}</div>
       </div>
     </div>

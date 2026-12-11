@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "toggle": dict(
+        states={"default", "off", "hover", "focus", "pressed", "disabled", "saving", "error"},
+        edges={"long-label", "translation", "rtl", "switch-or-checkbox", "announce", "not-colour", "autosave", "save-failed",
+               "locked", "hit-area", "dense", "high-impact", "label-wording", "forced-colors", "reduced-motion"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

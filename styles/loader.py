@@ -1,9 +1,21 @@
+"""Loaders & progress, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+styles/_loader_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of
+each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
+copied as they are."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_loader_model", _P(__file__).with_name("_loader_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
+
 COMPONENT = dict(
     slug="loader",
-    name="Loaders & progress",
+    name='Loaders & progress',
+    short='Loaders',
     prefix="loader",
-    blurb="Spinners, dots, bars and skeletons that say “working on it” without JavaScript.",
-    families=["Spinner", "Dots", "Bar", "Skeleton", "Shape", "Text"],
+    blurb='Loaders covered end to end: one anatomy for bars and spinners in seven looks, determinate or not, a label that names the progress bar, and slow, done and failed announced once.',
+    families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 
 SR = (
@@ -11,12 +23,18 @@ SR = (
     "clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;"
 )
 
-STYLES = [
-    # ---------------------------------------------------------------- Spinner
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "loader"],
+         html=MODEL.pair(L), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = [
     dict(
         id="ring",
         name="Ring spinner",
-        family="Spinner",
+        family="Pattern",
         tags=["spinner", "classic", "minimal"],
         html='<span class="loader-ring" role="status"><span class="loader-ring__sr">Loading</span></span>',
         css=f'''.loader-ring {{ position: relative; display: inline-block; width: 36px; height: 36px; box-sizing: border-box; border: 3px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: loader-ring-spin .9s linear infinite; }}
@@ -28,7 +46,7 @@ STYLES = [
     dict(
         id="dual-ring",
         name="Dual ring",
-        family="Spinner",
+        family="Pattern",
         tags=["spinner", "counter-rotating", "layered"],
         html='<span class="loader-dual-ring" role="status" aria-label="Loading"></span>',
         css='''.loader-dual-ring { position: relative; display: inline-block; width: 40px; height: 40px; }
@@ -39,31 +57,9 @@ STYLES = [
 @media (prefers-reduced-motion: reduce) { .loader-dual-ring::before, .loader-dual-ring::after { animation: none; } }''',
     ),
     dict(
-        id="dashed-ring",
-        name="Dashed ring",
-        family="Spinner",
-        tags=["spinner", "dashed", "slow"],
-        html='<span class="loader-dashed-ring" role="status" aria-label="Loading"></span>',
-        css='''.loader-dashed-ring { display: inline-block; width: 36px; height: 36px; box-sizing: border-box; border: 3px dashed var(--accent, #2f62e8); border-radius: 50%; animation: loader-dashed-ring-spin 1.6s linear infinite; }
-@keyframes loader-dashed-ring-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .loader-dashed-ring { animation: none; } }''',
-        note="Slower than a solid ring on purpose: dashes read as motion at lower speed.",
-    ),
-    dict(
-        id="conic-arc",
-        name="Gradient arc",
-        family="Spinner",
-        tags=["spinner", "gradient", "tail"],
-        html='<span class="loader-conic-arc" role="status" aria-label="Loading"></span>',
-        css='''.loader-conic-arc { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 20%, var(--accent, #2f62e8) 100%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); animation: loader-conic-arc-spin 1s linear infinite; }
-@keyframes loader-conic-arc-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .loader-conic-arc { animation: none; } }''',
-        note="A conic gradient masked to a ring gives the fading tail with no SVG.",
-    ),
-    dict(
         id="orbit",
         name="Orbit",
-        family="Spinner",
+        family="Pattern",
         tags=["spinner", "dot", "track"],
         html='<span class="loader-orbit" role="status" aria-label="Loading"><span class="loader-orbit__dot"></span></span>',
         css='''.loader-orbit { position: relative; display: inline-block; width: 40px; height: 40px; box-sizing: border-box; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; }
@@ -72,11 +68,10 @@ STYLES = [
 @keyframes loader-orbit-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loader-orbit__dot { animation: none; } }''',
     ),
-    # ------------------------------------------------------------------- Dots
     dict(
         id="bounce-dots",
         name="Bouncing dots",
-        family="Dots",
+        family="Pattern",
         tags=["dots", "bounce", "playful"],
         html='''<span class="loader-bounce-dots" role="status" aria-label="Loading">
   <span class="loader-bounce-dots__dot"></span><span class="loader-bounce-dots__dot"></span><span class="loader-bounce-dots__dot"></span>
@@ -89,25 +84,9 @@ STYLES = [
 @media (prefers-reduced-motion: reduce) { .loader-bounce-dots__dot { animation: none; } }''',
     ),
     dict(
-        id="pulse-dots",
-        name="Pulsing dots",
-        family="Dots",
-        tags=["dots", "fade", "calm"],
-        html='''<span class="loader-pulse-dots" role="status" aria-label="Loading">
-  <span class="loader-pulse-dots__dot"></span><span class="loader-pulse-dots__dot"></span><span class="loader-pulse-dots__dot"></span>
-</span>''',
-        css='''.loader-pulse-dots { display: inline-flex; align-items: center; gap: 8px; height: 24px; }
-.loader-pulse-dots__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent, #2f62e8); opacity: .3; animation: loader-pulse-dots-fade 1.2s ease-in-out infinite; }
-.loader-pulse-dots__dot:nth-child(2) { animation-delay: .2s; }
-.loader-pulse-dots__dot:nth-child(3) { animation-delay: .4s; }
-@keyframes loader-pulse-dots-fade { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .loader-pulse-dots__dot { animation: none; opacity: .6; } }''',
-        note="Quieter than a bounce; suits inline waits next to text.",
-    ),
-    dict(
         id="typing-bubble",
         name="Typing dots",
-        family="Dots",
+        family="Pattern",
         tags=["dots", "chat", "bubble"],
         html='''<span class="loader-typing-bubble" role="status">
   <span class="loader-typing-bubble__dot"></span><span class="loader-typing-bubble__dot"></span><span class="loader-typing-bubble__dot"></span>
@@ -122,38 +101,10 @@ STYLES = [
 @media (prefers-reduced-motion: reduce) {{ .loader-typing-bubble__dot {{ animation: none; opacity: .7; }} }}''',
         note="Tail bottom-left for an incoming message; mirror the radius for outgoing.",
     ),
-    # -------------------------------------------------------------------- Bar
-    dict(
-        id="bar-indeterminate",
-        name="Indeterminate bar",
-        family="Bar",
-        tags=["bar", "indeterminate", "slide"],
-        html='<span class="loader-bar-indeterminate" role="status" aria-label="Loading"></span>',
-        css='''.loader-bar-indeterminate { position: relative; display: block; width: 200px; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line, #e5e7eb); }
-.loader-bar-indeterminate::after { content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); transform: translateX(-100%); animation: loader-bar-indeterminate-slide 1.4s ease-in-out infinite; }
-@keyframes loader-bar-indeterminate-slide { to { transform: translateX(250%); } }
-@media (prefers-reduced-motion: reduce) { .loader-bar-indeterminate::after { animation: none; transform: translateX(75%); } }''',
-        note="Use when the total is unknown; switch to the determinate bar as soon as it is.",
-    ),
-    dict(
-        id="bar-determinate",
-        name="Progress bar",
-        family="Bar",
-        tags=["bar", "determinate", "percent"],
-        html='''<span class="loader-bar-determinate" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress">
-  <span class="loader-bar-determinate__track"><span class="loader-bar-determinate__fill"></span></span>
-  <span class="loader-bar-determinate__value" aria-hidden="true">64%</span>
-</span>''',
-        css='''.loader-bar-determinate { display: inline-flex; align-items: center; gap: 10px; width: 220px; }
-.loader-bar-determinate__track { flex: 1; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line, #e5e7eb); }
-.loader-bar-determinate__fill { display: block; width: 64%; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); transition: width .3s ease-out; }
-.loader-bar-determinate__value { min-width: 3ch; font: 500 12px/1 inherit; font-variant-numeric: tabular-nums; color: var(--muted, #6b7280); text-align: right; }''',
-        note="Set the fill width and aria-valuenow together; tabular numerals keep the label from jittering.",
-    ),
     dict(
         id="bar-striped",
         name="Striped progress",
-        family="Bar",
+        family="Pattern",
         tags=["bar", "stripes", "active"],
         html='''<span class="loader-bar-striped" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Import progress">
   <span class="loader-bar-striped__fill"></span>
@@ -167,7 +118,7 @@ STYLES = [
     dict(
         id="segmented-bar",
         name="Segmented bar",
-        family="Bar",
+        family="Pattern",
         tags=["bar", "blocks", "sequence"],
         html='''<span class="loader-segmented-bar" role="status" aria-label="Loading">
   <span class="loader-segmented-bar__seg"></span><span class="loader-segmented-bar__seg"></span><span class="loader-segmented-bar__seg"></span><span class="loader-segmented-bar__seg"></span><span class="loader-segmented-bar__seg"></span>
@@ -182,47 +133,9 @@ STYLES = [
 @media (prefers-reduced-motion: reduce) { .loader-segmented-bar__seg { animation: none; } .loader-segmented-bar__seg:nth-child(-n+3) { background: var(--accent, #2f62e8); } }''',
     ),
     dict(
-        id="wave-bars",
-        name="Wave bars",
-        family="Bar",
-        tags=["equaliser", "audio", "bars"],
-        html='''<span class="loader-wave-bars" role="status" aria-label="Loading">
-  <span class="loader-wave-bars__bar"></span><span class="loader-wave-bars__bar"></span><span class="loader-wave-bars__bar"></span><span class="loader-wave-bars__bar"></span><span class="loader-wave-bars__bar"></span>
-</span>''',
-        css='''.loader-wave-bars { display: inline-flex; align-items: center; gap: 4px; height: 32px; }
-.loader-wave-bars__bar { width: 4px; height: 100%; border-radius: 2px; background: var(--accent, #2f62e8); transform: scaleY(.4); animation: loader-wave-bars-rise 1s ease-in-out infinite; }
-.loader-wave-bars__bar:nth-child(2) { animation-delay: .1s; }
-.loader-wave-bars__bar:nth-child(3) { animation-delay: .2s; }
-.loader-wave-bars__bar:nth-child(4) { animation-delay: .3s; }
-.loader-wave-bars__bar:nth-child(5) { animation-delay: .4s; }
-@keyframes loader-wave-bars-rise { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .loader-wave-bars__bar { animation: none; } .loader-wave-bars__bar:nth-child(2), .loader-wave-bars__bar:nth-child(4) { transform: scaleY(.7); } .loader-wave-bars__bar:nth-child(3) { transform: scaleY(1); } }''',
-        note="Reads as audio or processing; pair with a label when the task is not sound-related.",
-    ),
-    dict(
-        id="ring-progress",
-        name="Ring progress",
-        family="Bar",
-        tags=["ring", "determinate", "svg"],
-        html='''<span class="loader-ring-progress" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Sync progress">
-  <svg class="loader-ring-progress__svg" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="4">
-    <circle class="loader-ring-progress__track" cx="20" cy="20" r="16"/>
-    <circle class="loader-ring-progress__fill" cx="20" cy="20" r="16"/>
-  </svg>
-  <span class="loader-ring-progress__value" aria-hidden="true">72%</span>
-</span>''',
-        css='''.loader-ring-progress { display: inline-grid; place-items: center; width: 56px; height: 56px; }
-.loader-ring-progress__svg { grid-area: 1 / 1; width: 56px; height: 56px; transform: rotate(-90deg); }
-.loader-ring-progress__track { stroke: var(--line, #e5e7eb); }
-.loader-ring-progress__fill { stroke: var(--accent, #2f62e8); stroke-linecap: round; stroke-dasharray: 100.5; stroke-dashoffset: 28.1; transition: stroke-dashoffset .4s ease-out; }
-.loader-ring-progress__value { grid-area: 1 / 1; font: 600 12px/1 inherit; font-variant-numeric: tabular-nums; color: var(--fg, #111318); }''',
-        note="r=16 gives a circumference of 100.5, so dashoffset = 100.5 × (1 − value).",
-    ),
-    # --------------------------------------------------------------- Skeleton
-    dict(
         id="skeleton-lines",
         name="Skeleton lines",
-        family="Skeleton",
+        family="Pattern",
         tags=["skeleton", "shimmer", "text"],
         html='''<span class="loader-skeleton-lines" role="status" aria-busy="true" aria-label="Loading content">
   <span class="loader-skeleton-lines__line"></span><span class="loader-skeleton-lines__line"></span><span class="loader-skeleton-lines__line"></span>
@@ -238,7 +151,7 @@ STYLES = [
     dict(
         id="skeleton-card",
         name="Skeleton card",
-        family="Skeleton",
+        family="Pattern",
         tags=["skeleton", "avatar", "list-item"],
         html='''<span class="loader-skeleton-card" role="status" aria-busy="true" aria-label="Loading content">
   <span class="loader-skeleton-card__avatar"></span>
@@ -253,35 +166,10 @@ STYLES = [
 @keyframes loader-skeleton-card-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .loader-skeleton-card__avatar, .loader-skeleton-card__line { animation: none; background: var(--line, #e5e7eb); } }''',
     ),
-    # ------------------------------------------------------------------ Shape
-    dict(
-        id="flip-square",
-        name="Flip square",
-        family="Shape",
-        tags=["square", "3d", "flip"],
-        html='<span class="loader-flip-square" role="status" aria-label="Loading"></span>',
-        css='''.loader-flip-square { display: inline-block; width: 28px; height: 28px; border-radius: 4px; background: var(--accent, #2f62e8); animation: loader-flip-square-turn 1.2s ease-in-out infinite; }
-@keyframes loader-flip-square-turn { 0% { transform: perspective(120px) rotateX(0) rotateY(0); } 50% { transform: perspective(120px) rotateX(-180deg) rotateY(0); } 100% { transform: perspective(120px) rotateX(-180deg) rotateY(-180deg); } }
-@media (prefers-reduced-motion: reduce) { .loader-flip-square { animation: none; opacity: .7; } }''',
-    ),
-    dict(
-        id="heartbeat",
-        name="Heartbeat pulse",
-        family="Shape",
-        tags=["pulse", "ripple", "live"],
-        html='<span class="loader-heartbeat" role="status" aria-label="Loading"></span>',
-        css='''.loader-heartbeat { position: relative; display: inline-block; width: 16px; height: 16px; margin: 14px; border-radius: 50%; background: var(--accent, #2f62e8); }
-.loader-heartbeat::before, .loader-heartbeat::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent, #2f62e8); opacity: .4; animation: loader-heartbeat-ripple 1.6s ease-out infinite; }
-.loader-heartbeat::after { animation-delay: .8s; }
-@keyframes loader-heartbeat-ripple { to { transform: scale(2.8); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .loader-heartbeat::before { animation: none; transform: scale(1.8); opacity: .2; } .loader-heartbeat::after { display: none; } }''',
-        note="Also works as a “live” indicator next to a status label.",
-    ),
-    # ------------------------------------------------------------------- Text
     dict(
         id="saving-button",
         name="Saving button",
-        family="Text",
+        family="Pattern",
         tags=["button", "inline", "pending"],
         html='''<span class="loader-saving-button" role="status">
   <button class="loader-saving-button__btn" type="button" disabled aria-busy="true"><span class="loader-saving-button__spin" aria-hidden="true"></span>Saving…</button>
@@ -296,7 +184,7 @@ STYLES = [
     dict(
         id="ellipsis-text",
         name="Loading ellipsis",
-        family="Text",
+        family="Pattern",
         tags=["text", "ellipsis", "steps"],
         html='<p class="loader-ellipsis-text" role="status">Loading<span class="loader-ellipsis-text__dots" aria-hidden="true"></span></p>',
         css='''.loader-ellipsis-text { margin: 0; font: 500 14px/1.4 inherit; color: var(--muted, #6b7280); }
@@ -307,3 +195,5 @@ STYLES = [
         note="The dots span has a fixed width so the word does not shift as dots appear.",
     ),
 ]
+
+STYLES = LOOK_STYLES + PATTERNS

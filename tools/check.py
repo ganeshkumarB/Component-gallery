@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "loader": dict(
+        states={"default", "slow", "done", "error"},
+        edges={"determinate", "long-label", "translation", "rtl", "reduced-motion", "delay", "announce", "slow", "done", "error",
+               "busy", "skeleton", "cancel", "contrast", "forced-colors"},
+    ),
     "tooltip": dict(
         states={"default", "hover", "focus", "disabled"},
         edges={"long-text", "translation", "rtl", "icon-name", "no-title", "description", "hoverable", "disabled", "touch", "placement",

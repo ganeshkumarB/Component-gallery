@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "avatar": dict(
+        states={"default", "unnamed", "off", "loading"},
+        edges={"long-name", "scripts", "rtl", "translation", "presence", "colour", "beside-name", "no-name", "photo", "teams",
+               "sizes", "count", "deactivated", "loading", "forced-colors"},
+    ),
     "badge": dict(
         states={"default", "count", "overflow", "empty", "loading"},
         edges={"long-label", "translation", "rtl", "not-colour", "contrast", "counts", "zero", "context", "not-a-button", "in-tables",

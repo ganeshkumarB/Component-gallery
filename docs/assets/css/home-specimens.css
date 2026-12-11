@@ -599,7 +599,35 @@
 .badge-soft { background: color-mix(in srgb, var(--_t) 13%, var(--bg, #fff)); color: color-mix(in srgb, var(--_t) 58%, var(--fg, #111318)); }
 @media (prefers-reduced-motion: reduce) { .badge-soft--loading { animation: none; } }
 @media (forced-colors: active) { .badge-soft { border: 1px solid CanvasText; } .badge-soft__dot { background: CanvasText; forced-color-adjust: none; } }
-.avatar-soft-tint { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e0e7ff; color: #3730a3; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .02em; }
+.avatar-soft { --_s: 40px; position: relative; display: inline-grid; flex: none; width: var(--_s); height: var(--_s); vertical-align: middle; }
+.avatar-soft--c0 { --_bg: #dbe4ff; --_ink: #1d3a8a; }
+.avatar-soft--c1 { --_bg: #d3f5e3; --_ink: #0b5a35; }
+.avatar-soft--c2 { --_bg: #fde9c8; --_ink: #7a3b05; }
+.avatar-soft--c3 { --_bg: #fde0e4; --_ink: #8a1538; }
+.avatar-soft--c4 { --_bg: #e9e1ff; --_ink: #4c2a9c; }
+.avatar-soft--c5 { --_bg: #ccf2f0; --_ink: #0d5452; }
+.avatar-soft__face { display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-size: calc(var(--_s) * .38); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; user-select: none; }
+.avatar-soft--square .avatar-soft__face { border-radius: 25%; }
+.avatar-soft__status { position: absolute; inset-inline-end: 0; bottom: 0; box-sizing: border-box; width: max(8px, calc(var(--_s) * .28)); height: max(8px, calc(var(--_s) * .28)); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-soft--square .avatar-soft__status { inset-inline-end: -2px; bottom: -2px; }
+.avatar-soft__status--online { background: #12b76a; }
+.avatar-soft__status--away { background: radial-gradient(circle at 28% 28%, var(--bg, #fff) 0 34%, #f79009 35%); }
+.avatar-soft__status--busy { background: #d92d20; }
+.avatar-soft__status--busy::after { content: ""; position: absolute; inset: 42% 22%; border-radius: 1px; background: #fff; }
+.avatar-soft__status--offline { background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), inset 0 0 0 2px #98a2b3; }
+.avatar-soft__count { position: absolute; top: -4px; inset-inline-end: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #b42318; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-soft--unnamed .avatar-soft__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.avatar-soft--off .avatar-soft__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); box-shadow: inset 0 0 0 1.5px var(--line, #e5e7eb); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.avatar-soft--loading .avatar-soft__face { background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: avatar-soft-shimmer 1.4s ease-in-out infinite; }
+@keyframes avatar-soft-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.avatar-soft--s { --_s: 28px; }
+.avatar-soft--s .avatar-soft__count { top: -6px; }
+.avatar-soft--l { --_s: 56px; }
+.avatar-soft--xl { --_s: 80px; }
+.avatar-soft--xl .avatar-soft__face { font-size: 28px; }
+.avatar-soft__face { background: var(--_bg); color: var(--_ink); }
+@media (prefers-reduced-motion: reduce) { .avatar-soft--loading .avatar-soft__face { animation: none; } }
+@media (forced-colors: active) { .avatar-soft__face { border: 1px solid CanvasText; } .avatar-soft__status, .avatar-soft__count { forced-color-adjust: none; } }
 .tip-dark-compact { position: relative; display: inline-flex; }
 .tip-dark-compact__trigger { height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: 500 14px/1 inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
 .tip-dark-compact__trigger:hover { background: var(--bg-2, #f4f5f7); }

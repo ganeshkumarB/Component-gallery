@@ -1,7 +1,7 @@
 /* UI Gallery · tooltip.js · makes CSS tooltips meet WCAG 1.4.13 and reach screen readers. MIT, no dependencies.
    Mark each bubble with data-ug="tip"; its trigger is the first button, link or field beside it.
    - role="tooltip" bubbles are linked to the trigger with aria-describedby (generated id), unless the
-     trigger's name already says the same thing.
+     trigger's name already says the same thing or the trigger already points at the bubble.
    - Esc hides the tooltip under the pointer or around the focused element, until the pointer leaves
      or focus moves on. */
 (function () {
@@ -15,7 +15,9 @@
   function wire(b) {
     if (b.dataset.ugReady) return; b.dataset.ugReady = '1';
     var t = trigger(b), h = host(b);
-    if (t && b.getAttribute('role') === 'tooltip') {
+    var refs = ((t && t.getAttribute('aria-labelledby')) || '') + ' ' + ((t && t.getAttribute('aria-describedby')) || '');
+    var linked = refs.split(/\s+/).some(function (id) { var el = id && document.getElementById(id); return el && (el === b || b.contains(el)); });
+    if (t && !linked && b.getAttribute('role') === 'tooltip') {
       var name = (t.getAttribute('aria-label') || t.textContent).trim(), text = b.textContent.trim();
       if (name !== text) {
         if (!b.id) b.id = 'ug-tip-' + (++n);

@@ -333,6 +333,17 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat__demo .specimen > [class^="alert-"] { width: 100%; }
 /* several badges in one specimen: a wrapping row */
 .specimen:has(> [class^="badge-"] + [class^="badge-"]) { flex-wrap: wrap; gap: 8px 8px; }
+/* complete tooltips: shown in the gallery (in a page they open on hover and focus), with room for the bubble */
+.specimen [class^="tip-"]:is([class*="--top"], [class*="--bottom"], [class*="--start"], [class*="--end"]) > [role="tooltip"] { opacity: 1; visibility: visible; }
+.specimen:has(> [class^="tip-"][class*="--top"]) { padding-top: 76px; }
+.specimen:has(> [class^="tip-"][class*="--bottom"]) { padding-bottom: 76px; }
+/* side placements: push the trigger away from the side its bubble opens on (auto margins work in rows and stacks) */
+.specimen:has(> [class^="tip-"]:is([class*="--start"], [class*="--end"])) { align-self: stretch; box-sizing: border-box; width: 100%; }
+.specimen > [class^="tip-"]:is([class*="--end"]:not([dir="rtl"]), [class*="--start"][dir="rtl"]) { margin-right: auto; }
+.specimen > [class^="tip-"]:is([class*="--start"]:not([dir="rtl"]), [class*="--end"][dir="rtl"]) { margin-left: auto; }
+.lk__pv--own > .lk__tip { display: flex; justify-content: center; width: 100%; }
+.lk__pv--own > .lk__tip > [class$="__bubble"] { position: relative; inset: auto; width: 64%; transform: none; opacity: 1; visibility: visible; }
+.lk__pv--own > .lk__tip .lk__bar { width: 100%; background: currentColor; opacity: .5; }
 .specimen:has(> [class^="avatar-"][role="img"] + [class^="avatar-"]) { flex-wrap: wrap; align-items: center; gap: 14px; }
 .lk__pv--own > [class^="avatar-"] { width: 28px !important; margin: 0 auto; }
 .lk__pv--own > [class^="badge-"] { display: flex; justify-content: center; }

@@ -31,7 +31,7 @@ BEHAVIOUR = {
     "alert": dict(keys="Static messages. Add role=\"status\" (or role=\"alert\" for a failure) only when you insert one after the page loads; Tab reaches its action, link and Dismiss."),
     "badge": dict(keys="Static labels, skipped by Tab. Chips that remove or filter are real buttons."),
     "avatar": dict(keys="Images, skipped by Tab: one role=\"img\" with the name, presence and count in aria-label. Wrap one in a button to make it interactive."),
-    "tooltip": dict(js="tooltip.js", keys="Shows on hover and focus. tooltip.js links it to its trigger with aria-describedby and hides it on Esc."),
+    "tooltip": dict(js="tooltip.js", keys="Shows after a short delay on hover and at once on focus, and stays while the pointer is over it. tooltip.js hides it on Esc and links it to its trigger when the markup doesn't."),
     "loader": dict(keys="Animated with CSS and still under reduced motion. Label the region with aria-busy while it loads."),
     "empty": dict(keys="Static states. The buttons inside work as usual."),
 }

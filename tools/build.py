@@ -172,14 +172,16 @@ def badge(comp, s):
 
 
 
-def card(comp, s):
+def card(comp, s, open_href=""):
+    """One style card. open_href makes the card open a detail view (the name is the link; the preview is its hit area)."""
     root = f'{comp["prefix"]}-{s["id"]}'
-    wide = " card--wide" if s.get("wide") else ""
+    wide = (" card--wide" if s.get("wide") else "") + (" card--open" if open_href else "")
+    name = (f'<a class="card__open" href="{esc(open_href)}" data-open-look="{esc(s["id"])}">{esc(s["name"])}</a>' if open_href else esc(s["name"]))
     tags = " ".join(s.get("tags", []))
     return f'''<li class="card{wide}" data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
   <div class="canvas"><div class="specimen">{demo(s["html"])}</div></div>
   <div class="card__foot">
-    <div class="card__id"><h3 class="card__name">{esc(s["name"])}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
+    <div class="card__id"><h3 class="card__name">{name}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
     <div class="card__act">
       <button class="act" type="button" data-copy="html" data-for="{esc(s["id"])}" aria-label="Copy HTML of {esc(s["name"])}">{ico("copy")}<span>HTML</span></button>
       <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>

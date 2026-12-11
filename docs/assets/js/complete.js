@@ -2,6 +2,8 @@
    - Section tabs (Styles, States, Edge cases, Guidelines) follow the URL hash, so links and the back
      button work; an anchor inside a panel (#anatomy, #edge-rtl, #patterns) opens its panel first.
      Without JavaScript every panel shows, one after the other.
+   - Styles opens on a grid of looks and patterns. A look card opens the Inspector for that look
+     (#look-<id>); All styles, Esc or the back button return to the grid with focus on that card.
    - One preview switch sets the state of every look. Copy, Figma and Code take what the card shows.
    - Edge cases redraw in the chosen look.
    - Anatomy: pointing at a part in the list outlines it on the example. */
@@ -17,6 +19,38 @@
     if (tpl.dataset.force) spec.dataset.force = tpl.dataset.force; else delete spec.dataset.force;
   }
 
+  /* ---- grid first: a look card opens the Inspector in place */
+  var grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), lastLook = "";
+  var openLook = function (id) {
+    if (!view) return;
+    var r = $('input[name="insp-look"][value="' + id + '"]');
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
+    if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } var bar = $(".ctabs"); if (bar) window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY); }
+  };
+  var closeLook = function () {
+    if (!view || !grid) return;
+    var was = !view.hidden; view.hidden = true; grid.hidden = false;
+    if (was && lastLook) { var a = $('[data-open-look="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
+  };
+  if (grid && view) {
+    view.hidden = true;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-open-look]");
+      if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); openLook(a.dataset.openLook); return; }
+      var back = e.target.closest("[data-insp-back]");
+      if (back) { e.preventDefault(); history.pushState(null, "", "#styles"); closeLook(); }
+    });
+    /* Esc returns to the grid, unless it belongs to a field (the look filter clears itself first) */
+    view.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (e.target.matches('input[type="search"], input[type="text"], select, textarea')) return;
+      e.preventDefault(); history.pushState(null, "", "#styles"); closeLook();
+    });
+    /* picking another look in the panel keeps the URL in step, without adding history */
+    view.addEventListener("change", function (e) { if (e.target.name === "insp-look") { lastLook = e.target.value; history.replaceState(null, "", "#look-" + e.target.value); } });
+  }
+
   /* ---- tabs */
   var tabs = $$(".ctab"), panels = $$(".panel"), main = $(".page--complete");
   if (tabs.length && panels.length) {
@@ -29,6 +63,9 @@
     };
     var route = function () {
       var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
+      var look = /^look-/.test(hash) && hash.slice(5);
+      if (look && UG.inspect.looks[look]) { select("styles"); openLook(look); return; }
+      closeLook();
       var panel = el && (el.classList.contains("panel") ? el : el.closest(".panel"));
       if (panel) select(panel.id, hash); else select(panels[0].id);
     };
@@ -62,9 +99,10 @@
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
       $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
-      UG.styles[look].html = html;
+      var key = "insp-" + look;
+      UG.styles[key] = Object.assign({}, UG.styles[look], { html: html });
       $$("[data-for], [data-figma], [data-code]", insp).forEach(function (b) {
-        ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = look; });
+        ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = key; });
       });
       $("[data-insp-name]", insp).textContent = I.looks[look].name;
       $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
@@ -77,7 +115,7 @@
     /* live code under the canvas: always exactly what the copy buttons copy */
     var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html";
     var showCode = function () {
-      var s = UG.styles[val("insp-look")]; if (!s) return;
+      var s = UG.styles["insp-" + val("insp-look")]; if (!s) return;
       codeEl.textContent = lang === "css" ? s.css : s.html;
       ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);

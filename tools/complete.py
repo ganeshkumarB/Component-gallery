@@ -136,18 +136,19 @@ def page(comp, comps, B):
     first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")], ctl_default()))
     js_note = (f'<p class="insp__note" data-insp-note hidden>{esc(js["note"])} <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>.</p>'
                if js else "")
-    inspector = f'''<div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
+    inspector = f'''<div class="insp-back"><a class="insp-back__link" href="#styles" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a><span class="insp-back__hint">Esc</span></div>
+    <div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
-          <p class="insp__name"><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam hidden>{esc(outline["family"])}</span></p>
+          <p class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam hidden>{esc(outline["family"])}</span></p>
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
           </div>
           <div class="insp__act">
-            <button class="act" type="button" data-copy="html" data-for="{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
-            <button class="act" type="button" data-copy="css" data-for="{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
-            <button class="act act--figma" type="button" data-figma="{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
+            <button class="act" type="button" data-copy="html" data-for="insp-{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
+            <button class="act" type="button" data-copy="css" data-for="insp-{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
+            <button class="act act--figma" type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
           </div>
         </div>
         <div class="insp__canvas canvas" data-width="default">
@@ -226,8 +227,10 @@ def page(comp, comps, B):
 
     patterns = [s for s in comp["styles"] if not s.get("look")]
     pat_cards = "\n".join(B.card(comp, s) for s in patterns)
+    look_cards = "\n".join(B.card(comp, s, f"#look-{s['id']}") for s in comp["styles"] if s.get("look"))
 
-    data = {L["id"]: dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
+    data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
+    data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks})
     data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns})
     inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
@@ -263,11 +266,19 @@ def page(comp, comps, B):
 
   <section class="panel" id="styles" aria-labelledby="tab-styles">
     <h2 class="panel__title">Styles</h2>
-    {inspector}
+    <div class="styles-grid" data-styles-grid>
+    <h3 class="sub" id="looks">Looks <span class="sub__note">Open one to set its state, size and parts, and copy the result.</span></h3>
+    <ul class="grid" aria-label="{esc(comp["name"])} looks">
+{look_cards}
+    </ul>
     <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
     <ul class="grid" aria-label="{esc(comp["name"])} patterns">
 {pat_cards}
     </ul>
+    </div>
+    <div class="insp-view" id="inspect" data-insp-view>
+    {inspector}
+    </div>
   </section>
 
   <section class="panel" id="states" aria-labelledby="tab-states">

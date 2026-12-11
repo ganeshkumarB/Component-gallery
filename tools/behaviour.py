@@ -26,7 +26,7 @@ BEHAVIOUR = {
     "stepper": dict(keys="Read in order. Done steps can be links back (Tab, Enter); current and future steps are not stops."),
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
     "card": dict(keys="One link or one checkbox per card, stretched over it: Tab reaches it, then the card's buttons. Enter follows the link, Space selects."),
-    "table": dict(keys="Real <table> markup, so screen readers announce rows and columns."),
+    "table": dict(keys="Real <table> markup, so screen readers announce rows and columns. Tab reaches the scrolling region, then each sort button, checkbox and row action."),
     "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it."),
     "alert": dict(keys="Static messages. Add role=\"status\" or role=\"alert\" when you insert one after the page loads."),
     "badge": dict(keys="Static labels. Nothing to wire."),
@@ -115,6 +115,8 @@ def _modal(base, html, css):
 
 
 def _table(base, html, css):
+    if f'class="{base}__id"' in html:
+        return html, css  # complete looks wrap their own ids and numbers
     if re.search(r">INV-\d+<", html):
         html = re.sub(r">(INV-\d+)<", rf'><span class="{base}__id">\1</span><', html)
         css = css.rstrip() + f"\n.{base}__id {{ white-space: nowrap; font-variant-numeric: tabular-nums; }}"

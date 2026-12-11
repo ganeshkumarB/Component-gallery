@@ -235,7 +235,11 @@ def page(comp, comps, B):
 
     patterns = [s for s in comp["styles"] if not s.get("look")]
     pat_cards = "\n".join(B.card(comp, s) for s in patterns)
-    look_cards = "\n".join(B.card(comp, s, f"#look-{s['id']}") for s in comp["styles"] if s.get("look"))
+    look_styles = [s for s in comp["styles"] if s.get("look")]
+    look_cards = "\n".join(B.card(comp, s, f"#look-{s['id']}") for s in look_styles)
+
+    def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
+        return "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
 
     data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
     data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks})
@@ -276,11 +280,11 @@ def page(comp, comps, B):
     <h2 class="panel__title">Styles</h2>
     <div class="styles-grid" data-styles-grid>
     <h3 class="sub" id="looks">Looks <span class="sub__note">Open one to set its state, size and parts, and copy the result.</span></h3>
-    <ul class="grid" aria-label="{esc(comp["name"])} looks">
+    <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
 {look_cards}
     </ul>
     <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
-    <ul class="grid" aria-label="{esc(comp["name"])} patterns">
+    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
 {pat_cards}
     </ul>
     </div>

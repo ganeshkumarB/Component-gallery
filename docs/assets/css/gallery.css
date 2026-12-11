@@ -311,7 +311,15 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> article[class^="card-"]) { width: 240px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> article[class^="card-"]) { width: calc(100% - 48px); }
 :where(.specimen:has(> article[class^="card-"])) { width: 100%; }
-.anat__demo .specimen > article[class^="card-"] { width: 100%; }  /* cards and edge demos: the whole width */
+.anat__demo .specimen > article[class^="card-"] { width: 100%; }
+/* a table takes the canvas width; its wrapper scrolls when that's too narrow */
+.insp__spec:has(> [class^="table-"][role="region"]) { width: min(720px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="table-"][role="region"]) { width: 340px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="table-"][role="region"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="table-"][role="region"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="table-"][role="region"]) { grid-template-columns: minmax(0, 1fr); }
+.card .canvas:has(> .specimen > [class^="table-"][role="region"]) { padding-inline: 16px; }
+.anat__demo .specimen > [class^="table-"][role="region"] { width: 100%; }  /* cards and edge demos: the whole width */
 .anat__demo .specimen > [class^="step-"] { width: 100%; }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="pager-"]) { width: 300px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="pager-"]) { width: calc(100% - 48px); }
@@ -348,6 +356,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .lk__pv--own [class$="__list"]:has(> [aria-selected]) { display: flex; width: 100%; max-width: 100%; margin-block-end: 0; overflow: hidden; }
 .lk__pv--own [aria-selected][class$="__tab"] { flex: 1 1 0; min-width: 0; min-height: 26px; padding-inline: 6px; }
 .lk__pv--own [aria-selected][class$="__tab"] .lk__bar { width: 70%; }
+.lk__pv--own [class^="table-"] { overflow: hidden; }
+.lk__pv--own [class^="table-"] .lk__tr { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
+.lk__pv--own [class^="table-"] .lk__tr > * { padding-block: 5px; }
 .lk__bar { display: block; width: 42%; height: 4px; border-radius: 2px; background: currentColor; opacity: .3; }
 .lk__name { overflow: hidden; font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
 .lk:has(> input:checked) .lk__name { font-weight: 600; }
@@ -389,19 +400,20 @@ code, pre, kbd { font-family: var(--ug-mono); }
 
 /* states matrix */
 .matrix { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--ug-r); scrollbar-width: thin; }
-.matrix table { border-collapse: collapse; min-width: 100%; }
-.matrix th, .matrix td { padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; vertical-align: top; }
-.matrix tr:last-child > * { border-bottom: 0; }
-.matrix thead th { padding: 10px 14px; background: var(--ug-soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.matrix tbody th { position: sticky; left: 0; z-index: 1; padding: 14px; background: var(--ug-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.matrix thead th:first-child { position: sticky; left: 0; z-index: 2; }
+.matrix > table { border-collapse: collapse; min-width: 100%; }
+.matrix > table > * > tr > :is(th, td) { padding: 0; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; vertical-align: top; }
+.matrix > table > * > tr:last-child > * { border-bottom: 0; }
+.matrix > table > thead > tr > th { padding: 10px 14px; background: var(--ug-soft); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.matrix > table > tbody > tr > th { position: sticky; left: 0; z-index: 1; padding: 14px; background: var(--ug-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.matrix > table > thead > tr > th:first-child { position: sticky; left: 0; z-index: 2; }
 .canvas--cell { min-height: 0; padding: 18px; border-radius: 0; }
 .matrix .specimen { width: 260px; }
 .matrix .specimen:has(> [data-ug="tabs"]) { width: 100%; }  /* a tab row needs the whole cell */
-.matrix .specimen:has(> nav[class^="pager-"]) { width: max-content; }
-.matrix .specimen:has(> [class^="step-"] > ol) { width: 440px; }
+.matrix .specimen:has(> nav[class^="pager-"]) { width: max-content; }  /* a pager keeps its row: the matrix scrolls instead */
+.matrix .specimen:has(> [class^="step-"] > ol) { width: 440px; }  /* a stepper needs room for its labels */
 .matrix .specimen:has(> [class^="acc-"] > details) { width: 340px; }
-.matrix .specimen:has(> article[class^="card-"]) { width: 300px; }  /* a stepper needs room for its labels */  /* a pager keeps its row: the matrix scrolls instead */
+.matrix .specimen:has(> article[class^="card-"]) { width: 300px; }
+.matrix .specimen:has(> [class^="table-"][role="region"]) { width: 600px; }
 
 /* edge cases: picture first, then the rule */
 .edges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

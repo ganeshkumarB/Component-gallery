@@ -22,7 +22,7 @@ BEHAVIOUR = {
     "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),
     "menu": dict(js="menu.js", keys="The button opens it; ↑ ↓ move, Home and End jump, typing jumps to an item, → and ← open and close submenus, Esc closes and returns focus to the button."),
-    "pagination": dict(keys="Plain links and buttons: Tab and Enter. The current page carries aria-current."),
+    "pagination": dict(keys="Plain links: Tab and Enter. The current page carries aria-current, and ends that can't be followed have no href."),
     "stepper": dict(keys="Static progress, read in order. Nothing to wire."),
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
     "card": dict(keys="Static surfaces. Links and buttons inside work as usual."),

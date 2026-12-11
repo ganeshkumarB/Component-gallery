@@ -32,7 +32,7 @@ SETS = [
     [("menu", "count-badges", "dark", (4, 6, 48, 60)),
      ("input", "outline", "light", (56, 6, 40, 34)),
      ("checkbox", "classic", "light", (56, 44, 40, 22)),
-     ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
+     ("pagination", "classic", "light", (4, 70, 48, 26)),
      ("toggle", "outlined", "dark", (56, 70, 40, 26))],
     [("card", "stat-delta", "light", (4, 6, 46, 50)),
      ("tabs", "underline", "dark", (54, 6, 42, 30)),

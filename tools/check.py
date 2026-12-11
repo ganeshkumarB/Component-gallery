@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "accordion": dict(
+        states={"default", "closed", "all-open", "hover", "focus", "pressed", "disabled", "loading"},
+        edges={"long-label", "translation", "rtl", "headings", "exclusive", "find-in-page", "deep-link", "locked", "loading",
+               "nested", "accordion-or-tabs", "counts", "print", "forced-colors", "reduced-motion"},
+    ),
     "stepper": dict(
         states={"default", "first", "complete", "error", "loading", "hover", "focus"},
         edges={"long-label", "translation", "rtl", "many-steps", "narrow", "current-step", "done-sr", "error", "optional",

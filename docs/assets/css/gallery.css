@@ -298,7 +298,13 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__spec:has(> [class^="step-"] > ol) { width: min(560px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="step-"] > ol) { width: 300px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> [class^="step-"] > ol) { width: calc(100% - 48px); }
-:where(.specimen:has(> [class^="step-"]:not([class*="__"]) > ol)) { width: 100%; }  /* cards and edge demos: the whole width */
+:where(.specimen:has(> [class^="step-"]:not([class*="__"]) > ol)) { width: 100%; }
+/* an accordion fills its container like a settings panel: Default is a panel's width, Narrow a phone's */
+.insp__spec:has(> [class^="acc-"] > details) { width: min(480px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="acc-"] > details) { width: 300px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="acc-"] > details) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="acc-"]:not([class*="__"]) > details)) { width: 100%; }
+.anat__demo .specimen > [class^="acc-"] { width: 100%; }  /* cards and edge demos: the whole width */
 .anat__demo .specimen > [class^="step-"] { width: 100%; }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="pager-"]) { width: 300px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="pager-"]) { width: calc(100% - 48px); }
@@ -386,7 +392,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix .specimen { width: 260px; }
 .matrix .specimen:has(> [data-ug="tabs"]) { width: 100%; }  /* a tab row needs the whole cell */
 .matrix .specimen:has(> nav[class^="pager-"]) { width: max-content; }
-.matrix .specimen:has(> [class^="step-"] > ol) { width: 440px; }  /* a stepper needs room for its labels */  /* a pager keeps its row: the matrix scrolls instead */
+.matrix .specimen:has(> [class^="step-"] > ol) { width: 440px; }
+.matrix .specimen:has(> [class^="acc-"] > details) { width: 340px; }  /* a stepper needs room for its labels */  /* a pager keeps its row: the matrix scrolls instead */
 
 /* edge cases: picture first, then the rule */
 .edges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

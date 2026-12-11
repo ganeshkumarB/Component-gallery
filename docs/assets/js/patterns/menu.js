@@ -1,61 +1,103 @@
-/* UI Gallery · menu.js · keyboard for role="menu" (WAI-ARIA APG menu pattern). MIT, no dependencies.
-   Mark each menu with data-ug="menu". It gets roving focus: ↑ ↓ move, Home and End jump, a letter
-   jumps to the next item starting with it, Enter and Space choose. Checkbox and radio items flip
-   aria-checked. Optional trigger: give a button aria-haspopup="menu" aria-controls="<menu id>" and
-   hide the menu; the button then opens it (click, ↓ or ↑), and Esc, Tab or a click outside close it. */
+/* UI Gallery · menu.js · keyboard and opening for role="menu" (WAI-ARIA APG menu button pattern). MIT, no dependencies.
+   Mark each menu with data-ug="menu". It gets roving focus: ↑ ↓ move, Home and End jump, typing jumps to the
+   next item whose label starts with what was typed, Enter and Space choose. Checkbox and radio items flip
+   aria-checked. Items with aria-disabled="true" stay focusable (so people learn they exist) but can't be chosen.
+   Button: give it aria-haspopup="menu" and aria-controls="<menu id>", and hide the menu. The button then opens
+   it (click, Enter, Space, ↓ or ↑); Esc, choosing an item, Tab or a click outside close it, and Esc and choosing
+   return focus to the button.
+   Submenus: an item with aria-haspopup="menu" and aria-controls="<submenu id>", the submenu inside the menu and
+   hidden. → opens it and ← or Esc closes it (mirrored in right-to-left); pointing at the item opens it after a
+   short delay. A menu that is open when the page loads stays open until someone uses its button. */
 (function () {
-  var ITEM = '[role^="menuitem"]';
-  function items(m) {
-    return Array.prototype.filter.call(m.querySelectorAll(ITEM), function (i) {
-      return !i.disabled && i.getAttribute('aria-disabled') !== 'true' && i.closest('[role="menu"]') === m;
-    });
-  }
-  function focus(m, item) {
-    Array.prototype.forEach.call(m.querySelectorAll(ITEM), function (i) { i.tabIndex = i === item ? 0 : -1; });
+  var ITEM = '[role^="menuitem"]', typed = '', typedAt = 0;
+  function own(m) { return Array.prototype.filter.call(m.querySelectorAll(ITEM), function (i) { return i.closest('[role="menu"]') === m; }); }
+  function off(i) { return i.disabled || i.getAttribute('aria-disabled') === 'true'; }
+  function byId(id) { return id ? document.getElementById(id) : null; }
+  function subOf(i) { return i && i.getAttribute('aria-haspopup') === 'menu' ? byId(i.getAttribute('aria-controls')) : null; }
+  function parentItem(m) { return m.id ? document.querySelector(ITEM + '[aria-controls="' + CSS.escape(m.id) + '"]') : null; }
+  function trigger(m) { return m.id ? document.querySelector('[aria-controls="' + CSS.escape(m.id) + '"]:not(' + ITEM + ')') : null; }
+  function top(m) { var p; while ((p = parentItem(m))) m = p.closest('[role="menu"]'); return m; }
+  function rove(m, item) {
+    own(m).forEach(function (i) { i.tabIndex = i === item ? 0 : -1; });
     if (item) item.focus();
   }
-  function trigger(m) { return m.id ? document.querySelector('[aria-controls="' + CSS.escape(m.id) + '"]') : null; }
+  function shutSubs(m) {
+    own(m).forEach(function (i) {
+      var s = subOf(i); if (!s || s.hidden) return;
+      shutSubs(s); s.hidden = true; i.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function openSub(i, focus) {
+    var s = subOf(i); if (!s || off(i)) return;
+    shutSubs(i.closest('[role="menu"]'));
+    s.hidden = false; i.setAttribute('aria-expanded', 'true');
+    if (focus) rove(s, own(s)[0]);
+  }
+  function closeSub(s, refocus) {
+    var p = parentItem(s); shutSubs(s); s.hidden = true;
+    if (p) { p.setAttribute('aria-expanded', 'false'); if (refocus) p.focus(); }
+  }
   function close(m, refocus) {
-    var t = trigger(m); if (!t || m.hidden) return;
-    m.hidden = true; t.setAttribute('aria-expanded', 'false'); if (refocus) t.focus();
+    var t = trigger(m); shutSubs(m);
+    if (!t || m.hidden) return;
+    m.hidden = true; m.ugOpened = false; t.setAttribute('aria-expanded', 'false');
+    if (refocus) t.focus();
   }
   function open(m, last) {
-    var t = trigger(m), list = items(m);
-    m.hidden = false; if (t) t.setAttribute('aria-expanded', 'true');
-    focus(m, last ? list[list.length - 1] : list[0]);
+    var t = trigger(m), list = own(m);
+    m.hidden = false; m.ugOpened = true; if (t) t.setAttribute('aria-expanded', 'true');
+    rove(m, last ? list[list.length - 1] : list[0]);
   }
   function choose(m, item) {
+    if (off(item)) return;
+    if (subOf(item)) { openSub(item, true); return; }
     var role = item.getAttribute('role');
     if (role === 'menuitemcheckbox') item.setAttribute('aria-checked', String(item.getAttribute('aria-checked') !== 'true'));
-    if (role === 'menuitemradio') {
+    else if (role === 'menuitemradio') {
       var group = item.closest('[role="group"]') || m;
       Array.prototype.forEach.call(group.querySelectorAll('[role="menuitemradio"]'), function (r) { r.setAttribute('aria-checked', String(r === item)); });
-    }
-    if (role === 'menuitem') close(m, true);
+    } else close(top(m), true);
   }
   function wire(m) {
     if (m.dataset.ugReady) return; m.dataset.ugReady = '1';
-    focus(m, null); var first = items(m)[0]; if (first) first.tabIndex = 0;
+    var first = own(m)[0]; rove(m, null); if (first) first.tabIndex = 0;
     m.addEventListener('keydown', function (e) {
-      var list = items(m), at = list.indexOf(document.activeElement), next = null, k = e.key;
+      var menu = e.target.closest('[role="menu"]'); if (!menu || !m.contains(menu)) return;
+      var list = own(menu), at = list.indexOf(document.activeElement), k = e.key, next = null;
+      var rtl = getComputedStyle(menu).direction === 'rtl', inward = rtl ? 'ArrowLeft' : 'ArrowRight', outward = rtl ? 'ArrowRight' : 'ArrowLeft';
+      var nested = !!parentItem(menu);
       if (k === 'ArrowDown') next = list[(at + 1) % list.length];
       else if (k === 'ArrowUp') next = list[(at - 1 + list.length) % list.length];
       else if (k === 'Home') next = list[0];
       else if (k === 'End') next = list[list.length - 1];
-      else if (k === 'Escape') { close(m, true); return; }
-      else if (k === 'Tab') { close(m, false); return; }
-      else if ((k === 'Enter' || k === ' ') && at > -1 && !/^(BUTTON|A)$/.test(list[at].tagName)) { e.preventDefault(); list[at].click(); return; }
+      else if (k === inward && at > -1 && subOf(list[at])) { e.preventDefault(); openSub(list[at], true); return; }
+      else if (nested && (k === outward || k === 'Escape')) { e.preventDefault(); e.stopPropagation(); closeSub(menu, true); return; }
+      else if (k === 'Escape') { if (menu.ugOpened) { e.preventDefault(); e.stopPropagation(); } close(menu, true); return; }
+      else if (k === 'Tab') { var t = top(menu); if (t.ugOpened) close(t, false); else shutSubs(t); return; }
+      else if ((k === 'Enter' || k === ' ') && at > -1 && !/^(BUTTON|A)$/.test(list[at].tagName)) { e.preventDefault(); choose(menu, list[at]); return; }
       else if (k.length === 1 && /\S/.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        for (var n = 1; n <= list.length; n++) {
-          var c = list[(at + n) % list.length];
-          if (c.textContent.trim().toLowerCase().indexOf(k.toLowerCase()) === 0) { next = c; break; }
+        var now = Date.now(); typed = (now - typedAt < 600 ? typed : '') + k.toLowerCase(); typedAt = now;
+        for (var n = typed.length > 1 ? 0 : 1; n <= list.length; n++) {
+          var c = list[(at + n + list.length) % list.length];
+          if (c && c.textContent.trim().toLowerCase().indexOf(typed) === 0) { next = c; break; }
         }
       }
-      if (next) { e.preventDefault(); focus(m, next); }
+      if (next) { e.preventDefault(); rove(menu, next); }
     });
     m.addEventListener('click', function (e) {
-      var item = e.target.closest(ITEM);
-      if (item && items(m).indexOf(item) > -1) { focus(m, item); choose(m, item); }
+      var item = e.target.closest(ITEM); if (!item || !m.contains(item)) return;
+      var menu = item.closest('[role="menu"]'); rove(menu, item); choose(menu, item);
+    });
+    /* pointing at an item with a submenu opens it after a short delay; leaving closes it after a longer one,
+       so the pointer can cross the gap to the submenu */
+    Array.prototype.forEach.call(m.querySelectorAll(ITEM + '[aria-haspopup="menu"]'), function (p) {
+      var s = subOf(p), area = p.parentElement, timer; if (!s) return;
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = setTimeout(function () { openSub(p, false); }, 150); });
+      area.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && e.target === area) clearTimeout(timer); });
+      area.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return; clearTimeout(timer);
+        timer = setTimeout(function () { if (!s.hidden && !s.contains(document.activeElement)) closeSub(s, false); }, 300);
+      });
     });
     var t = trigger(m); if (!t) return;
     t.setAttribute('aria-expanded', String(!m.hidden));
@@ -63,7 +105,7 @@
     t.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(m, e.key === 'ArrowUp'); }
     });
-    document.addEventListener('pointerdown', function (e) { if (!m.contains(e.target) && !t.contains(e.target)) close(m, false); });
+    document.addEventListener('pointerdown', function (e) { if (m.ugOpened && !m.contains(e.target) && !t.contains(e.target)) close(m, false); });
   }
   function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-ug="menu"]'), wire); }
   window.UGMenu = { wire: wire, init: init };

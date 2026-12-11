@@ -29,7 +29,7 @@ SETS = [
      ("toggle", "pill", "dark", (58, 6, 38, 40)),
      ("badge", "status-trio", "dark", (4, 50, 42, 46)),
      ("avatar", "presence-set", "light", (50, 50, 46, 46))],
-    [("menu", "shortcut-hints", "dark", (4, 6, 48, 60)),
+    [("menu", "count-badges", "dark", (4, 6, 48, 60)),
      ("input", "outline", "light", (56, 6, 40, 34)),
      ("checkbox", "classic", "light", (56, 44, 40, 22)),
      ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
@@ -470,7 +470,7 @@ def render(comps, site, demo, ver):
           <h3>Handles the keyboard in menus and tabs</h3>
           <p>Arrow keys, Home, End and Escape follow the ARIA patterns. Each of the three scripts is one small file.</p>
           <div class="panel panel--flush">
-            <div class="stage stage--fade-b"><div class="at-rise" style="--ax:max(24px, 50% - 130px);--ay:36px" role="img" aria-label="A dropdown menu with keyboard shortcut hints">{spec("menu", "shortcut-hints")}</div></div>
+            <div class="stage stage--fade-b"><div class="at-rise" style="--ax:max(24px, 50% - 130px);--ay:36px" role="img" aria-label="A dropdown menu with item counts">{spec("menu", "count-badges")}</div></div>
           </div>
         </article>
         <article class="card card--row span-6 m-nolift">

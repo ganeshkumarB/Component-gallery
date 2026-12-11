@@ -21,7 +21,7 @@ BEHAVIOUR = {
     "checkbox": dict(keys="Native checkboxes and radios: Space toggles, arrow keys move between radios."),
     "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),
-    "menu": dict(js="menu.js", keys="↑ ↓ move, Home and End jump, typing a letter jumps to an item, Esc closes and returns focus to the trigger."),
+    "menu": dict(js="menu.js", keys="The button opens it; ↑ ↓ move, Home and End jump, typing jumps to an item, → and ← open and close submenus, Esc closes and returns focus to the button."),
     "pagination": dict(keys="Plain links and buttons: Tab and Enter. The current page carries aria-current."),
     "stepper": dict(keys="Static progress, read in order. Nothing to wire."),
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
@@ -134,6 +134,8 @@ def apply(comp, styles):
         html, css = s["html"], s["css"]
         if slug == "button":
             css = _disabled(css, _classes(html, r"<button\b[^>]*>"), "opacity: .5; pointer-events: none; box-shadow: none; transform: none;")
+        elif slug == "menu" and 'data-ug="menu"' in html:
+            pass  # complete looks wire their own menu and disabled items
         elif slug == "menu":
             html = html.replace('role="menu"', 'role="menu" data-ug="menu"', 1)
             css = _disabled(css, _classes(html, r'<\w+\b[^>]*\brole="menuitem[^"]*"[^>]*>'))

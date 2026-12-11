@@ -20,7 +20,7 @@
     rewire();
   }
   /* redrawn specimens are new elements: let the component's script (tabs.js) wire them as it does on load */
-  function rewire() { if (window.UGTabs) UGTabs.init(); }
+  function rewire() { if (window.UGTabs) UGTabs.init(); if (window.UGMenu) UGMenu.init(); }
 
   /* ---- grid first: a look card opens the Inspector in place */
   var grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), lastLook = "";

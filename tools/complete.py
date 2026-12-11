@@ -203,7 +203,8 @@ def page(comp, comps, B):
         def stack(L):
             return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
         tpls = "".join(f'<template data-look="{L["id"]}">{stack(L)}</template>' for L in looks)
-        edge_items.append(f'''<li class="edge" id="edge-{e["id"]}">
+        span = " edge--wide" if e.get("wide") else ""  # demos that need the full row, like an open submenu
+        edge_items.append(f'''<li class="edge{span}" id="edge-{e["id"]}">
   <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div>{tpls}</div>
   <div class="edge__body">
     <h3 class="edge__title">{esc(e["title"])}</h3>

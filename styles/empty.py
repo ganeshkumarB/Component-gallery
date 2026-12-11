@@ -1,16 +1,21 @@
-"""Empty states: 20 copy-paste styles. Plain HTML + CSS, every class scoped under empty-{id}.
+"""Empty states, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+styles/_empty_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of
+each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
+copied as they are."""
+import importlib.util as _u
+from pathlib import Path as _P
 
-An empty state is a small graphic or icon, an <h3> at 15px, one line of help and an optional
-action. Graphics are CSS shapes or inline SVG with at most three paths; the richer ones combine both.
-Most specimens are wide compositions; the single-column ones stay at or under 252px.
-"""
+_spec = _u.spec_from_file_location("_empty_model", _P(__file__).with_name("_empty_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="empty",
-    name="Empty states",
+    name='Empty states',
+    short='Empty states',
     prefix="empty",
-    blurb="What people see before there is data: a graphic, a heading, one line of help, one action.",
-    families=["Illustrated", "Minimal", "Action", "Error", "Search"],
+    blurb="Empty states covered end to end: seven looks, five situations each with its own words and way forward, centred or start-aligned, sized for panels, sections and pages, and actions that show they're working.",
+    families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 
 _PATHS = dict(
@@ -28,16 +33,12 @@ _PATHS = dict(
     filter='<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>',
 )
 
-
 def _ico(name, c="", s=20):
     """Inline SVG icon (at most three paths, aria-hidden). An empty class omits the attribute."""
     cls = f' class="{c}"' if c else ""
     return (f'<svg{cls} width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_PATHS[name]}</svg>')
-
-
 _FOCUS = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
-# Shared button recipes, inlined per style so each copies out complete.
 _BTN = "display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s;"
 _PRIMARY = f"{_BTN} border: 0; background: var(--fg, #111318); color: var(--bg, #fff);"
 _PRIMARY_HOVER = "background: var(--fg-hover, #2a2d36);"
@@ -46,12 +47,18 @@ _SECONDARY_HOVER = "background: var(--bg-2, #f4f5f7);"
 _H3 = "margin: 0; font-size: 15px; font-weight: 600; line-height: 20px;"
 _HELP = "margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280);"
 
-STYLES = [
-    # ---------------------------------------------------------- Illustrated
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "empty"],
+         html=MODEL.render(L, MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")]), L["id"]), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = [
     dict(
         id="inbox-tray",
         name="Inbox tray",
-        family="Illustrated",
+        family="Pattern",
         tags=["inbox", "done", "icon", "calm"],
         hero=True,
         html=f'''<div class="empty-inbox-tray">
@@ -68,7 +75,7 @@ STYLES = [
     dict(
         id="folder-shape",
         name="Folder shape",
-        family="Illustrated",
+        family="Pattern",
         tags=["folder", "files", "upload", "css-art"],
         html='''<div class="empty-folder-shape">
   <span class="empty-folder-shape__folder"></span>
@@ -91,7 +98,7 @@ STYLES = [
     dict(
         id="drop-zone",
         name="Drop zone",
-        family="Illustrated",
+        family="Pattern",
         tags=["upload", "dashed", "drag", "files"],
         wide=True,
         html=f'''<div class="empty-drop-zone">
@@ -114,7 +121,7 @@ STYLES = [
     dict(
         id="ghost-rows",
         name="Ghost rows",
-        family="Illustrated",
+        family="Pattern",
         tags=["placeholder", "list", "tasks", "skeleton"],
         wide=True,
         html='''<div class="empty-ghost-rows">
@@ -139,71 +146,9 @@ STYLES = [
         note="Three fading placeholder rows preview the shape of the list that will exist. Unlike a skeleton, nothing moves: this is not loading, it is empty.",
     ),
     dict(
-        id="window-frame",
-        name="Window frame",
-        family="Illustrated",
-        tags=["dashboard", "browser", "css-art", "horizontal"],
-        wide=True,
-        html='''<div class="empty-window-frame">
-  <span class="empty-window-frame__art"><span class="empty-window-frame__bar"></span><span class="empty-window-frame__bar empty-window-frame__bar--short"></span></span>
-  <div class="empty-window-frame__body">
-    <h3 class="empty-window-frame__title">No dashboards yet</h3>
-    <p class="empty-window-frame__help">Pin charts from any report and they appear here as one page.</p>
-    <button class="empty-window-frame__button" type="button">Create dashboard</button>
-  </div>
-</div>''',
-        css=f'''.empty-window-frame {{ box-sizing: border-box; display: flex; align-items: center; gap: 24px; width: 520px; padding: 20px 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; }}
-.empty-window-frame__art {{ position: relative; flex: none; display: flex; flex-direction: column; gap: 8px; width: 128px; height: 88px; padding: 28px 12px 0; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg-2, #f4f5f7); }}
-.empty-window-frame__art::before {{ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 18px; border-bottom: 1px solid var(--line, #e5e7eb); border-radius: 8px 8px 0 0; background: radial-gradient(circle at 11px 9px, var(--line, #e5e7eb) 3px, transparent 3.5px), radial-gradient(circle at 21px 9px, var(--line, #e5e7eb) 3px, transparent 3.5px), radial-gradient(circle at 31px 9px, var(--line, #e5e7eb) 3px, transparent 3.5px), var(--bg, #fff); }}
-.empty-window-frame__bar {{ display: block; height: 10px; border-radius: 5px; border: 1px dashed var(--muted, #6b7280); opacity: .5; }}
-.empty-window-frame__bar--short {{ width: 60%; }}
-.empty-window-frame__body {{ flex: 1; min-width: 0; }}
-.empty-window-frame__title {{ {_H3} }}
-.empty-window-frame__help {{ {_HELP} margin: 4px 0 12px; }}
-.empty-window-frame__button {{ {_PRIMARY} }}
-.empty-window-frame__button:hover {{ {_PRIMARY_HOVER} }}
-.empty-window-frame__button:active {{ transform: translateY(1px); }}
-.empty-window-frame__button:focus-visible {{ {_FOCUS} }}''',
-        note="A browser window drawn with one border and three radial-gradient dots; the dashed bars are the charts that do not exist yet. Horizontal layout for wide panels.",
-    ),
-    # ---------------------------------------------------------- Minimal
-    dict(
-        id="plain-text",
-        name="Plain text",
-        family="Minimal",
-        tags=["text-only", "calendar", "quiet", "no-action"],
-        html='''<div class="empty-plain-text">
-  <h3 class="empty-plain-text__title">Nothing scheduled today</h3>
-  <p class="empty-plain-text__help">Your next meeting is tomorrow at 09:30.</p>
-</div>''',
-        css=f'''.empty-plain-text {{ box-sizing: border-box; width: 240px; padding: 14px 0 0; border-top: 2px solid var(--line, #e5e7eb); color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-plain-text__title {{ {_H3} }}
-.empty-plain-text__help {{ {_HELP} margin-top: 4px; }}''',
-        note="No graphic, no button: a single rule and two lines. For states that recur daily, decoration becomes noise; the useful part is the next thing that will happen.",
-    ),
-    dict(
-        id="icon-mono",
-        name="Icon mono",
-        family="Minimal",
-        tags=["icon", "left-aligned", "activity", "no-action"],
-        html=f'''<div class="empty-icon-mono">
-  <span class="empty-icon-mono__icon">{_ico("activity", s=18)}</span>
-  <div class="empty-icon-mono__body">
-    <h3 class="empty-icon-mono__title">No activity yet</h3>
-    <p class="empty-icon-mono__help">Edits, comments and shares from the last 30 days show up here.</p>
-  </div>
-</div>''',
-        css=f'''.empty-icon-mono {{ box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 252px; padding: 4px 0; color: var(--fg, #111318); font: inherit; }}
-.empty-icon-mono__icon {{ display: grid; flex: none; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line, #e5e7eb); border-radius: 9px; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }}
-.empty-icon-mono__body {{ min-width: 0; }}
-.empty-icon-mono__title {{ {_H3} }}
-.empty-icon-mono__help {{ {_HELP} margin-top: 2px; }}''',
-        note="Left-aligned so it matches the list it replaces; centred empty states look odd inside a sidebar or panel column.",
-    ),
-    dict(
         id="dashed-tile",
         name="Dashed tile",
-        family="Minimal",
+        family="Pattern",
         tags=["create", "dashed", "tile", "first"],
         html=f'''<button class="empty-dashed-tile" type="button">
   <span class="empty-dashed-tile__plus">{_ico("plus", s=18)}</span>
@@ -223,7 +168,7 @@ STYLES = [
     dict(
         id="table-body",
         name="Table body",
-        family="Minimal",
+        family="Pattern",
         tags=["table", "inline", "invoices", "columns"],
         wide=True,
         html=f'''<div class="empty-table-body">
@@ -247,11 +192,10 @@ STYLES = [
 .empty-table-body__button:focus-visible {{ {_FOCUS} }}''',
         note="Keep the header row when a table is empty: the column names tell people what the data will look like, and the layout does not jump when rows arrive.",
     ),
-    # ---------------------------------------------------------- Action
     dict(
         id="first-run-steps",
         name="First-run steps",
-        family="Action",
+        family="Pattern",
         tags=["onboarding", "steps", "numbered", "setup"],
         wide=True,
         html='''<div class="empty-first-run-steps">
@@ -279,36 +223,9 @@ STYLES = [
         note="The button repeats step one's label, so the next click is never a guess. Move the --current modifier as steps complete rather than hiding finished ones.",
     ),
     dict(
-        id="two-actions",
-        name="Two actions",
-        family="Action",
-        tags=["contacts", "import", "primary", "secondary"],
-        html=f'''<div class="empty-two-actions">
-  <span class="empty-two-actions__icon">{_ico("users", s=20)}</span>
-  <h3 class="empty-two-actions__title">No contacts yet</h3>
-  <p class="empty-two-actions__help">Import a list or add people one at a time.</p>
-  <div class="empty-two-actions__row">
-    <button class="empty-two-actions__button empty-two-actions__button--primary" type="button">Import CSV</button>
-    <button class="empty-two-actions__button" type="button">Add manually</button>
-  </div>
-</div>''',
-        css=f'''.empty-two-actions {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 252px; padding: 8px 12px; color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-two-actions__icon {{ display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); color: var(--accent, #2f62e8); }}
-.empty-two-actions__title {{ {_H3} }}
-.empty-two-actions__help {{ {_HELP} margin: 4px 0 14px; }}
-.empty-two-actions__row {{ display: flex; gap: 8px; }}
-.empty-two-actions__button {{ {_SECONDARY} padding: 0 12px; }}
-.empty-two-actions__button:hover {{ {_SECONDARY_HOVER} }}
-.empty-two-actions__button--primary {{ border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }}
-.empty-two-actions__button--primary:hover {{ {_PRIMARY_HOVER} }}
-.empty-two-actions__button:active {{ transform: translateY(1px); }}
-.empty-two-actions__button:focus-visible {{ {_FOCUS} }}''',
-        note="Two actions only when both are real first steps for different people. The primary gets the fill; never two filled buttons side by side.",
-    ),
-    dict(
         id="invite-team",
         name="Invite team",
-        family="Action",
+        family="Pattern",
         tags=["team", "avatars", "invite", "horizontal"],
         wide=True,
         html='''<div class="empty-invite-team">
@@ -335,7 +252,7 @@ STYLES = [
     dict(
         id="integrations",
         name="Connect apps",
-        family="Action",
+        family="Pattern",
         tags=["integrations", "connect", "plug", "horizontal"],
         wide=True,
         html=f'''<div class="empty-integrations">
@@ -360,129 +277,10 @@ STYLES = [
 .empty-integrations__button:focus-visible {{ {_FOCUS} }}''',
         note="Two tiles and a dashed wire: the connection that is not made yet. The accent tile is the thing to plug in, which is also what the button does.",
     ),
-    # ---------------------------------------------------------- Error
-    dict(
-        id="offline-cloud",
-        name="Offline cloud",
-        family="Error",
-        tags=["offline", "network", "retry", "cloud"],
-        wide=True,
-        html=f'''<div class="empty-offline-cloud">
-  <span class="empty-offline-cloud__icon">{_ico("cloudoff", s=26)}</span>
-  <h3 class="empty-offline-cloud__title">You are offline</h3>
-  <p class="empty-offline-cloud__help">Showing the version saved at 14:02. We will reconnect automatically.</p>
-  <button class="empty-offline-cloud__button" type="button">Retry now</button>
-</div>''',
-        css=f'''.empty-offline-cloud {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; padding: 22px 24px 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-offline-cloud__icon {{ display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 50%; border: 1px dashed var(--muted, #6b7280); color: var(--muted, #6b7280); }}
-.empty-offline-cloud__title {{ {_H3} }}
-.empty-offline-cloud__help {{ {_HELP} margin: 4px 0 14px; }}
-.empty-offline-cloud__button {{ {_SECONDARY} }}
-.empty-offline-cloud__button:hover {{ {_SECONDARY_HOVER} }}
-.empty-offline-cloud__button:active {{ transform: translateY(1px); }}
-.empty-offline-cloud__button:focus-visible {{ {_FOCUS} }}''',
-        note="Says what is shown (the last saved version) and what happens next, so people know whether to wait. No red: being offline is a condition, not a failure.",
-    ),
-    dict(
-        id="no-access",
-        name="No access",
-        family="Error",
-        tags=["permission", "lock", "request", "403"],
-        html=f'''<div class="empty-no-access">
-  <span class="empty-no-access__icon">{_ico("lock", s=20)}</span>
-  <h3 class="empty-no-access__title">You do not have access</h3>
-  <p class="empty-no-access__help">Ask an owner of the Finance workspace to add you.</p>
-  <button class="empty-no-access__button" type="button">Request access</button>
-</div>''',
-        css=f'''.empty-no-access {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 240px; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-no-access__icon {{ display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 50%; background: #fef3c7; color: #92400e; }}
-.empty-no-access__title {{ {_H3} }}
-.empty-no-access__help {{ {_HELP} margin: 4px 0 14px; }}
-.empty-no-access__button {{ {_PRIMARY} }}
-.empty-no-access__button:hover {{ {_PRIMARY_HOVER} }}
-.empty-no-access__button:active {{ transform: translateY(1px); }}
-.empty-no-access__button:focus-visible {{ {_FOCUS} }}''',
-        note="Names who can fix it and offers the request in one click. The amber tile is a fixed pastel so it reads the same on both canvases.",
-    ),
-    dict(
-        id="not-found",
-        name="Not found 404",
-        family="Error",
-        tags=["404", "mono", "page", "horizontal"],
-        wide=True,
-        html='''<div class="empty-not-found">
-  <span class="empty-not-found__code">404</span>
-  <div class="empty-not-found__body">
-    <h3 class="empty-not-found__title">This page does not exist</h3>
-    <p class="empty-not-found__help">It may have been moved or deleted, or the link has a typo.</p>
-    <button class="empty-not-found__button" type="button">Go to dashboard</button>
-  </div>
-</div>''',
-        css=f'''.empty-not-found {{ box-sizing: border-box; display: flex; align-items: center; gap: 24px; width: 520px; padding: 8px 16px; color: var(--fg, #111318); font: inherit; }}
-.empty-not-found__code {{ flex: none; padding-right: 24px; border-right: 1px solid var(--line, #e5e7eb); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 56px; font-weight: 600; line-height: 1; letter-spacing: -.04em; color: var(--muted, #6b7280); }}
-.empty-not-found__body {{ flex: 1; min-width: 0; }}
-.empty-not-found__title {{ {_H3} font-size: 16px; }}
-.empty-not-found__help {{ {_HELP} margin: 4px 0 12px; }}
-.empty-not-found__button {{ {_SECONDARY} }}
-.empty-not-found__button:hover {{ {_SECONDARY_HOVER} }}
-.empty-not-found__button:active {{ transform: translateY(1px); }}
-.empty-not-found__button:focus-visible {{ {_FOCUS} }}''',
-        note="The code is set large in mono and muted, so it reads as a label rather than a shout. The way out goes to a place that always exists.",
-    ),
-    dict(
-        id="chart-failed",
-        name="Chart failed",
-        family="Error",
-        tags=["error", "chart", "retry", "css-art"],
-        html='''<div class="empty-chart-failed">
-  <span class="empty-chart-failed__bars"><span class="empty-chart-failed__bar"></span><span class="empty-chart-failed__bar"></span><span class="empty-chart-failed__bar"></span><span class="empty-chart-failed__bar empty-chart-failed__bar--missing"></span></span>
-  <h3 class="empty-chart-failed__title">Could not load this chart</h3>
-  <p class="empty-chart-failed__help">Error 502. Request id 8f3a-21c0.</p>
-  <button class="empty-chart-failed__button" type="button">Try again</button>
-</div>''',
-        css=f'''.empty-chart-failed {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 240px; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-chart-failed__bars {{ display: flex; align-items: flex-end; gap: 6px; height: 40px; margin-bottom: 14px; padding-bottom: 2px; border-bottom: 2px solid var(--line, #e5e7eb); }}
-.empty-chart-failed__bar {{ display: block; width: 12px; border-radius: 3px 3px 0 0; background: var(--line, #e5e7eb); }}
-.empty-chart-failed__bar:nth-child(1) {{ height: 16px; }}
-.empty-chart-failed__bar:nth-child(2) {{ height: 28px; }}
-.empty-chart-failed__bar:nth-child(3) {{ height: 22px; }}
-.empty-chart-failed__bar--missing {{ height: 36px; border: 2px dashed #dc2626; border-bottom: 0; background: transparent; }}
-.empty-chart-failed__title {{ {_H3} }}
-.empty-chart-failed__help {{ {_HELP} margin: 4px 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }}
-.empty-chart-failed__button {{ {_SECONDARY} }}
-.empty-chart-failed__button:hover {{ {_SECONDARY_HOVER} }}
-.empty-chart-failed__button:active {{ transform: translateY(1px); }}
-.empty-chart-failed__button:focus-visible {{ {_FOCUS} }}''',
-        note="Three grey bars and one dashed red outline: the data that did not arrive. The request id is in mono so support can copy it exactly.",
-    ),
-    # ---------------------------------------------------------- Search
-    dict(
-        id="no-results",
-        name="No results",
-        family="Search",
-        tags=["search", "magnifier", "results", "query"],
-        wide=True,
-        html=f'''<div class="empty-no-results">
-  <span class="empty-no-results__icon">{_ico("search", s=24)}</span>
-  <h3 class="empty-no-results__title">No results for "quarterly roadmap"</h3>
-  <p class="empty-no-results__help">Check the spelling, or try a shorter term like "roadmap".</p>
-  <button class="empty-no-results__button" type="button">Clear search</button>
-</div>''',
-        css=f'''.empty-no-results {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; padding: 16px 24px; color: var(--fg, #111318); font: inherit; text-align: center; }}
-.empty-no-results__icon {{ position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 50%; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }}
-.empty-no-results__icon::after {{ content: ""; position: absolute; inset: -6px; border: 1px dashed var(--line, #e5e7eb); border-radius: 50%; }}
-.empty-no-results__title {{ {_H3} }}
-.empty-no-results__help {{ {_HELP} margin: 4px 0 14px; }}
-.empty-no-results__button {{ {_SECONDARY} }}
-.empty-no-results__button:hover {{ {_SECONDARY_HOVER} }}
-.empty-no-results__button:active {{ transform: translateY(1px); }}
-.empty-no-results__button:focus-visible {{ {_FOCUS} }}''',
-        note="Echo the query in the heading so people see what was actually searched. The help gives one concrete alternative, not a list of tips.",
-    ),
     dict(
         id="clear-filters",
         name="Clear filters",
-        family="Search",
+        family="Pattern",
         tags=["filters", "chips", "none-match", "reset"],
         wide=True,
         html=f'''<div class="empty-clear-filters">
@@ -505,7 +303,7 @@ STYLES = [
     dict(
         id="did-you-mean",
         name="Did you mean",
-        family="Search",
+        family="Pattern",
         tags=["search", "typo", "suggestion", "field"],
         html=f'''<div class="empty-did-you-mean">
   <span class="empty-did-you-mean__field">{_ico("search", s=16)}<span class="empty-did-you-mean__query">invoce</span></span>
@@ -523,3 +321,5 @@ STYLES = [
         note="The suggestion is a button inside the sentence, 36px tall through negative margins so the line height stays normal. The wavy underline marks the typo in the echoed field.",
     ),
 ]
+
+STYLES = LOOK_STYLES + PATTERNS

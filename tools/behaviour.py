@@ -33,7 +33,7 @@ BEHAVIOUR = {
     "avatar": dict(keys="Images, skipped by Tab: one role=\"img\" with the name, presence and count in aria-label. Wrap one in a button to make it interactive."),
     "tooltip": dict(js="tooltip.js", keys="Shows after a short delay on hover and at once on focus, and stays while the pointer is over it. tooltip.js hides it on Esc and links it to its trigger when the markup doesn't."),
     "loader": dict(keys="Not focusable; Tab reaches Cancel when there is one. The status line announces slow, done and failed once. Set aria-busy on the region while it loads; animations stop under reduced motion."),
-    "empty": dict(keys="Static states. The buttons inside work as usual."),
+    "empty": dict(keys="Tab reaches the action, then the link. No results is a status, so it's announced when it appears; a working action keeps focus with aria-disabled."),
 }
 
 

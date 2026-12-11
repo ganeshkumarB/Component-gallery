@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "empty": dict(
+        states={"default", "hover", "focus", "pressed", "working"},
+        edges={"long-text", "translation", "rtl", "one-action", "nothing-to-do", "search", "filters", "error", "access", "not-while-loading",
+               "first-vs-later", "heading-level", "size", "working", "forced-colors"},
+    ),
     "loader": dict(
         states={"default", "slow", "done", "error"},
         edges={"determinate", "long-label", "translation", "rtl", "reduced-motion", "delay", "announce", "slow", "done", "error",

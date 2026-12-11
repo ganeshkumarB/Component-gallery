@@ -27,7 +27,7 @@ BEHAVIOUR = {
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
     "card": dict(keys="One link or one checkbox per card, stretched over it: Tab reaches it, then the card's buttons. Enter follows the link, Space selects."),
     "table": dict(keys="Real <table> markup, so screen readers announce rows and columns. Tab reaches the scrolling region, then each sort button, checkbox and row action."),
-    "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it."),
+    "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it; the form's method=\"dialog\" closes it from any button, and autofocus marks where focus starts."),
     "alert": dict(keys="Static messages. Add role=\"status\" or role=\"alert\" when you insert one after the page loads."),
     "badge": dict(keys="Static labels. Nothing to wire."),
     "avatar": dict(keys="Static images and initials. Give real photos alt text."),
@@ -106,7 +106,7 @@ def _modal(base, html, css):
             # a panel inside a stand-in page: as wide as that page until it is opened as a modal
             css += f"\n.{c}:not(:modal) {{ width: 100%; }}"
         if rule and re.search(r"(^|[;\s])display\s*:", rule.group(1)):
-            css += f"\n.{c}:not([open]) {{ display: none; }}"
+            css += f"\n.{c}:is(dialog):not([open]) {{ display: none; }}"  # dialogs only: look tiles draw the classes on spans
     if base.endswith("side-drawer"):
         css += f"\n.{base}__panel:modal {{ width: min(320px, 100vw); height: 100%; max-height: none; margin: 0 0 0 auto; border-radius: 0; }}"
     if base.endswith("bottom-sheet"):

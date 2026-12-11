@@ -163,6 +163,7 @@ def demo(html):
     """The specimen as drawn in the gallery: dialogs shown open in place (non-modal, so the page stays
     usable), and headings inside demos kept out of the page outline. Copied code keeps the original."""
     html = re.sub(r"<dialog\b", "<dialog open", html)
+    html = re.sub(r" autofocus(?=[\s>])", "", html)  # a specimen never takes the page's focus
     return re.sub(r"<h([1-6])\b", r'<h\1 role="presentation"', html)
 
 

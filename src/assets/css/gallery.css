@@ -319,7 +319,17 @@ code, pre, kbd { font-family: var(--ug-mono); }
 :where(.specimen:has(> [class^="table-"][role="region"])) { width: 100%; }
 :is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="table-"][role="region"]) { grid-template-columns: minmax(0, 1fr); }
 .card .canvas:has(> .specimen > [class^="table-"][role="region"]) { padding-inline: 16px; }
-.anat__demo .specimen > [class^="table-"][role="region"] { width: 100%; }  /* cards and edge demos: the whole width */
+.anat__demo .specimen > [class^="table-"][role="region"] { width: 100%; }
+/* a dialog keeps its own width, capped by the canvas */
+.insp__spec:has(> dialog[class^="modal-"][aria-describedby]) { width: auto; max-width: calc(100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> dialog[class^="modal-"][aria-describedby]) { width: 300px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> dialog[class^="modal-"][aria-describedby]) { width: calc(100% - 48px); }
+.insp__canvas[data-width="wide"] .insp__spec > dialog[class^="modal-"] { width: 100%; }
+:is(.card .canvas, .edge__demo):has(> .specimen > dialog[class^="modal-"][aria-describedby]) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.lk__pv--own [class^="modal-"] { gap: 6px; padding-bottom: 6px; }
+.lk__pv--own [class^="modal-"] > [class$="__header"] { padding: 6px 6px 0; }
+.lk__pv--own [class^="modal-"] > [class$="__footer"] { padding: 0 6px; gap: 4px; }
+.lk__pv--own [class^="modal-"] [class*="__btn"] { width: 22px; min-height: 0; height: 9px; padding: 0; border-radius: 3px; }  /* cards and edge demos: the whole width */
 .anat__demo .specimen > [class^="step-"] { width: 100%; }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="pager-"]) { width: 300px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="pager-"]) { width: calc(100% - 48px); }
@@ -414,6 +424,7 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix .specimen:has(> [class^="acc-"] > details) { width: 340px; }
 .matrix .specimen:has(> article[class^="card-"]) { width: 300px; }
 .matrix .specimen:has(> [class^="table-"][role="region"]) { width: 600px; }
+.matrix .specimen:has(> dialog[class^="modal-"][aria-describedby]) { width: max-content; }
 
 /* edge cases: picture first, then the rule */
 .edges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

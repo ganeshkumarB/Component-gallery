@@ -13,6 +13,11 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* as demo() in tools/build.py: dialogs drawn open in place, no autofocus, headings out of the page outline */
+  function asDemo(html) {
+    return html.replace(/<dialog\b/g, "<dialog open").replace(/ autofocus(?=[\s>])/g, "").replace(/<h([1-6])\b/g, '<h$1 role="presentation"');
+  }
+
   function show(canvas, tpl) {
     var spec = $(".specimen", canvas);
     spec.innerHTML = tpl.innerHTML;
@@ -98,7 +103,7 @@
       var st = I.states[state] || { m: {} }, ctl = {};
       Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
       var html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
-      spec.innerHTML = html;
+      spec.innerHTML = asDemo(html);
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
       $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });

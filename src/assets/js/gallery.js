@@ -105,4 +105,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "/" && search && !e.target.closest("input, textarea, [contenteditable]") && !(dlg && dlg.open)) { e.preventDefault(); search.focus(); }
   });
+
+  /* dialogs drawn open on the page: their method="dialog" buttons would close them, so the specimen stays put */
+  document.addEventListener("submit", function (e) { if (e.target.closest(".specimen")) e.preventDefault(); }, true);
 })();

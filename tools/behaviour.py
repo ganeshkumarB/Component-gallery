@@ -29,7 +29,7 @@ BEHAVIOUR = {
     "table": dict(keys="Real <table> markup, so screen readers announce rows and columns. Tab reaches the scrolling region, then each sort button, checkbox and row action."),
     "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it; the form's method=\"dialog\" closes it from any button, and autofocus marks where focus starts."),
     "alert": dict(keys="Static messages. Add role=\"status\" (or role=\"alert\" for a failure) only when you insert one after the page loads; Tab reaches its action, link and Dismiss."),
-    "badge": dict(keys="Static labels. Nothing to wire."),
+    "badge": dict(keys="Static labels, skipped by Tab. Chips that remove or filter are real buttons."),
     "avatar": dict(keys="Static images and initials. Give real photos alt text."),
     "tooltip": dict(js="tooltip.js", keys="Shows on hover and focus. tooltip.js links it to its trigger with aria-describedby and hides it on Esc."),
     "loader": dict(keys="Animated with CSS and still under reduced motion. Label the region with aria-busy while it loads."),

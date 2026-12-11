@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "badge": dict(
+        states={"default", "count", "overflow", "empty", "loading"},
+        edges={"long-label", "translation", "rtl", "not-colour", "contrast", "counts", "zero", "context", "not-a-button", "in-tables",
+               "inline-text", "few-tones", "empty", "loading", "forced-colors"},
+    ),
     "alert": dict(
         states={"default", "hover", "focus", "pressed", "working"},
         edges={"long-text", "translation", "rtl", "not-colour", "live-region", "placement", "banner", "dismiss", "timing", "focus",

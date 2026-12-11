@@ -30,7 +30,8 @@ def _split(sel):
 def forced_css(css, first=None):
     """Gallery-only copies of :hover / :focus rules, switched on by data-force on the specimen,
     so the state switcher and the matrix can show hover and focus without a pointer.
-    first = (item, inner), such as ("__option", "__input"): in a group, show the state on the first item only."""
+    first = (item, inner), such as ("__option", "__input"): in a group, show the state on the first item only.
+    A third entry picks another item, for every state (":nth-child(2)") or per state ({"hover": ":nth-child(2)"})."""
     out = []
     for line in css.splitlines():
         m = re.match(r"^([^@{][^{]*)\{(.*)\}\s*$", line)
@@ -46,13 +47,18 @@ def forced_css(css, first=None):
                 for p in pseudos:
                     s = s.replace(p, "")
                 if first:
-                    item, inner = first
+                    item, inner = first[:2]
+                    at = first[2] if len(first) > 2 else ":first-child"
+                    at = at.get(state, ":first-child") if isinstance(at, dict) else at
                     if re.search(re.escape(item) + r"(?![\w-])", s):
-                        s = re.sub(re.escape(item) + r"(?![\w-])", item + ":first-child", s, count=1)
+                        s = re.sub(re.escape(item) + r"(?![\w-])", item + at, s, count=1)
+                    elif not re.search(re.escape(inner) + r"(?![\w-])", s):
+                        continue  # a rule for another part (a tab panel's own focus ring): not this state's item
                     else:
-                        s = re.sub(r"(\.[\w-]+?)" + re.escape(inner) + r"(?![\w-])", r"\1" + item + r":first-child \1" + inner, s, count=1)
+                        s = re.sub(r"(\.[\w-]+?)" + re.escape(inner) + r"(?![\w-])", r"\1" + item + at + r" \1" + inner, s, count=1)
                 new.append(f'[data-force="{state}"] {s}')
-            out.append(f"{', '.join(new)} {{{body}}}")
+            if new:
+                out.append(f"{', '.join(new)} {{{body}}}")
     return "\n".join(out)
 
 
@@ -210,7 +216,8 @@ def page(comp, comps, B):
     use = "".join(f"<li>{esc(x)}</li>" for x in spec["use"])
     avoid = "".join(f'<li>{esc(a)} <span class="ov__alt">→ {esc(b)}</span></li>' for a, b in spec["avoid"])
     full = M.ANATOMY_DEMO
-    anat_attrs = f'data-box="{esc(getattr(M, "ANATOMY_BOX", "__control"))}" data-sides="{esc(json.dumps(getattr(M, "ANATOMY_SIDES", {})))}"'
+    anat_attrs = (f'data-box="{esc(getattr(M, "ANATOMY_BOX", "__control"))}" data-sides="{esc(json.dumps(getattr(M, "ANATOMY_SIDES", {})))}"'
+                  f' data-pick="{esc(json.dumps(getattr(M, "ANATOMY_PICK", {})))}"')
     def opt_tag(req):
         return "" if req == "Required" else '<span class="tag">Optional</span>'
     anat = "".join(
@@ -255,7 +262,7 @@ def page(comp, comps, B):
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
       <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li><li><b>{len(patterns)}</b> patterns</li>
-      <li class="facts__js">CSS only{f' · <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
+      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
     </ul>
   </section>
 

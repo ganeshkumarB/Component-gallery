@@ -35,7 +35,7 @@ SETS = [
      ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
      ("toggle", "outlined", "dark", (56, 70, 40, 26))],
     [("card", "stat-delta", "light", (4, 6, 46, 50)),
-     ("tabs", "underline-accent", "dark", (54, 6, 42, 30)),
+     ("tabs", "underline", "dark", (54, 6, 42, 30)),
      ("alert", "success-check", "dark", (4, 60, 46, 36)),
      ("loader", "ring", "light", (54, 40, 42, 22)),
      ("button", "split-action", "light", (54, 66, 42, 30))],

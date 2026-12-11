@@ -65,6 +65,8 @@ def _text(inner):
 
 
 def _tabs(base, html, css):
+    if 'data-ug="tabs"' in html or 'role="tab"' not in html:  # complete looks carry their own panels; segmented radios have none
+        return html, css
     tabs = re.findall(r'<(\w+)\b([^>]*\brole="tab"[^>]*)>(.*?)</\1>', html, flags=re.S)
     labels = []
     for _, attrs, inner in tabs:

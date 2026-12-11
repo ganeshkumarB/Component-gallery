@@ -17,7 +17,10 @@
     var spec = $(".specimen", canvas);
     spec.innerHTML = tpl.innerHTML;
     if (tpl.dataset.force) spec.dataset.force = tpl.dataset.force; else delete spec.dataset.force;
+    rewire();
   }
+  /* redrawn specimens are new elements: let the component's script (tabs.js) wire them as it does on load */
+  function rewire() { if (window.UGTabs) UGTabs.init(); }
 
   /* ---- grid first: a look card opens the Inspector in place */
   var grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), lastLook = "";
@@ -109,7 +112,8 @@
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
       var note = $("[data-insp-note]", insp);
       /* the note shows only when a part that needs the script is on and the code really uses it (Select all draws nothing for radios) */
-      if (note) note.hidden = !((I.jsParts || []).some(function (p) { return parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
+      if (note) note.hidden = !((I.jsParts || []).some(function (p) { return p === "*" || parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
+      rewire();
       showCode();
     };
     /* live code under the canvas: always exactly what the copy buttons copy */
@@ -193,13 +197,16 @@
     /* numbered pins on the demo, so the list and the field read together without hovering.
        Parts inside the box get a pin above it; the rest sit beside their part. */
     var pins = $(".anat__pins", demo), lis = $$(".anat__list li");
-    var SIDE = JSON.parse(demo.dataset.sides || "{}"), BOX = demo.dataset.box || "";
+    var SIDE = JSON.parse(demo.dataset.sides || "{}"), PICK = JSON.parse(demo.dataset.pick || "{}"), BOX = demo.dataset.box || "";
     var place = function () {
       var a = demo.getBoundingClientRect(); if (!a.width) return;
       pins.textContent = "";
       lis.forEach(function (li) {
         var n = $(".anat__n", li).textContent, side = SIDE[li.dataset.part] || "top";
-        $$("." + pre + li.dataset.part, demo).forEach(function (part) {
+        /* every visible match gets a pin, or only the one the model picks (one tab of four, not all four) */
+        var parts = $$("." + pre + li.dataset.part, demo).filter(function (p) { return p.getClientRects().length; });
+        if (PICK[li.dataset.part] !== undefined) parts = parts.slice(PICK[li.dataset.part], PICK[li.dataset.part] + 1);
+        parts.forEach(function (part) {
           var b = part.getBoundingClientRect(), box = part.closest("." + pre + BOX) || part, c = box.getBoundingClientRect();
           var x = side === "left" ? b.left - 22 : side === "right" ? b.right + 6 : b.left + b.width / 2 - 8;
           var y = side === "top" ? c.top - 22 : b.top + b.height / 2 - 8;

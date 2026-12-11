@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "tabs": dict(
+        states={"default", "hover", "focus", "pressed", "disabled", "loading"},
+        edges={"long-label", "translation", "rtl", "many-tabs", "keyboard", "activation", "tabs-or-links", "tabs-or-segmented",
+               "disabled-tab", "loading", "deep-link", "not-colour", "touch", "forced-colors", "reduced-motion"},
+    ),
     "toggle": dict(
         states={"default", "off", "hover", "focus", "pressed", "disabled", "saving", "error"},
         edges={"long-label", "translation", "rtl", "switch-or-checkbox", "announce", "not-colour", "autosave", "save-failed",

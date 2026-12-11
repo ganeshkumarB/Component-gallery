@@ -23,8 +23,6 @@ def _svg(cls, body, size=14):
             f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
 _CHECK = '<path d="m5 12 4 4L19 7"/>'
 _CROSS = '<path d="M18 6 6 18M6 6l12 12"/>'
-_LIST = '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
-_GRID = '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>'
 
 def _hide(base):
     return f".{base}__input {{ position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }}"
@@ -157,66 +155,6 @@ PATTERNS = [
 .toggle-neon-glow__input:focus-visible + .toggle-neon-glow__track {{ outline: 2px solid #22d3ee; outline-offset: 2px; }}
 .toggle-neon-glow__input:disabled + .toggle-neon-glow__track {{ opacity: .5; cursor: not-allowed; }}''',
         note="Always-dark track with a cyan glow when on; its own palette, so it works on either canvas but belongs in dark, media or developer UIs.",
-    ),
-    dict(
-        id="slide-segment",
-        name="Sliding segment",
-        family="Pattern",
-        tags=["segmented", "radio", "motion"],
-        html='''<div class="toggle-slide-segment" role="radiogroup" aria-label="Billing period">
-  <label class="toggle-slide-segment__opt"><input class="toggle-slide-segment__input" type="radio" name="toggle-slide-segment" checked><span class="toggle-slide-segment__text">Monthly</span></label>
-  <label class="toggle-slide-segment__opt"><input class="toggle-slide-segment__input" type="radio" name="toggle-slide-segment"><span class="toggle-slide-segment__text">Yearly</span></label>
-</div>''',
-        css=f'''.toggle-slide-segment {{ position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 8px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); color: var(--fg, #111318); font-size: 13px; font-weight: 500; line-height: 1; user-select: none; }}
-.toggle-slide-segment::before {{ content: ""; position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 0 0 1px var(--line, #e5e7eb); transition: transform .2s ease-out; }}
-.toggle-slide-segment:has(.toggle-slide-segment__opt:last-child .toggle-slide-segment__input:checked)::before {{ transform: translateX(100%); }}
-.toggle-slide-segment__opt {{ position: relative; display: block; cursor: pointer; }}
-{_hide("toggle-slide-segment")}
-.toggle-slide-segment__text {{ position: relative; display: block; width: 88px; padding: 9px 0; border-radius: 6px; text-align: center; color: var(--muted, #6b7280); transition: color .15s; }}
-.toggle-slide-segment__opt:hover .toggle-slide-segment__text {{ color: var(--fg, #111318); }}
-.toggle-slide-segment__input:checked + .toggle-slide-segment__text {{ color: var(--fg, #111318); }}
-.toggle-slide-segment__input:focus-visible + .toggle-slide-segment__text {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}
-@media (prefers-reduced-motion: reduce) {{ .toggle-slide-segment::before {{ transition: none; }} }}''',
-        note="Two radios, one sliding card. The indicator is a pseudo-element on the group moved with :has(); the radios keep arrow-key switching for free.",
-    ),
-    dict(
-        id="icon-segment",
-        name="Icon segment",
-        family="Pattern",
-        tags=["segmented", "icon", "view"],
-        html='''<div class="toggle-icon-segment" role="radiogroup" aria-label="View">
-  <label class="toggle-icon-segment__opt"><input class="toggle-icon-segment__input" type="radio" name="toggle-icon-segment" aria-label="List view" checked><span class="toggle-icon-segment__btn">''' + _svg("toggle-icon-segment__icon", _LIST, 16) + '''</span></label>
-  <label class="toggle-icon-segment__opt"><input class="toggle-icon-segment__input" type="radio" name="toggle-icon-segment" aria-label="Grid view"><span class="toggle-icon-segment__btn">''' + _svg("toggle-icon-segment__icon", _GRID, 16) + '''</span></label>
-</div>''',
-        css=f'''.toggle-icon-segment {{ display: inline-flex; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; }}
-.toggle-icon-segment__opt {{ position: relative; display: block; cursor: pointer; }}
-.toggle-icon-segment__opt + .toggle-icon-segment__opt {{ border-left: 1px solid var(--line, #e5e7eb); }}
-{_hide("toggle-icon-segment")}
-.toggle-icon-segment__btn {{ display: grid; place-items: center; width: 40px; height: 36px; color: var(--muted, #6b7280); transition: background-color .15s, color .15s; }}
-.toggle-icon-segment__opt:hover .toggle-icon-segment__btn {{ color: var(--fg, #111318); }}
-.toggle-icon-segment__opt:active .toggle-icon-segment__btn {{ background: var(--bg-2, #f4f5f7); }}
-.toggle-icon-segment__input:checked + .toggle-icon-segment__btn {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }}
-.toggle-icon-segment__input:focus-visible + .toggle-icon-segment__btn {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}''',
-        note="Icon-only, so each radio carries an aria-label. The selected segment gets a fill and a 2px accent base line, not colour alone.",
-    ),
-    dict(
-        id="pill-pair",
-        name="Pill pair",
-        family="Pattern",
-        tags=["segmented", "pill", "accent"],
-        html='''<div class="toggle-pill-pair" role="radiogroup" aria-label="Visibility">
-  <label class="toggle-pill-pair__opt"><input class="toggle-pill-pair__input" type="radio" name="toggle-pill-pair"><span class="toggle-pill-pair__text">Public</span></label>
-  <label class="toggle-pill-pair__opt"><input class="toggle-pill-pair__input" type="radio" name="toggle-pill-pair" checked><span class="toggle-pill-pair__text">Private</span></label>
-</div>''',
-        css=f'''.toggle-pill-pair {{ display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; font-weight: 500; line-height: 1; }}
-.toggle-pill-pair__opt {{ position: relative; display: block; cursor: pointer; }}
-{_hide("toggle-pill-pair")}
-.toggle-pill-pair__text {{ display: block; padding: 9px 16px; border-radius: 999px; color: var(--muted, #6b7280); transition: background-color .15s, color .15s; }}
-.toggle-pill-pair__opt:hover .toggle-pill-pair__text {{ color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }}
-.toggle-pill-pair__input:checked + .toggle-pill-pair__text {{ background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }}
-.toggle-pill-pair__opt:hover .toggle-pill-pair__input:checked + .toggle-pill-pair__text {{ background: var(--accent, #2f62e8); }}
-.toggle-pill-pair__input:focus-visible + .toggle-pill-pair__text {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}''',
-        note="A two-choice switch where both options are named, for decisions that are not on/off (Public / Private, Buyer / Seller).",
     ),
 ]
 

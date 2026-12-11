@@ -374,7 +374,7 @@ def main(argv):
         (d / "styles.css").write_text(component_css(c))
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
-                                          + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if L.get("look")) + "\n")
+                                          + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
     page, css = home.render(comps_all, SITE, demo, VER)
     (OUT / "index.html").write_text(page)
     (OUT / "assets/css/home-specimens.css").write_text(css)

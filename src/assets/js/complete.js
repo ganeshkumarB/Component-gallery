@@ -70,7 +70,8 @@
       $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
       var note = $("[data-insp-note]", insp);
-      if (note) note.hidden = !(I.jsParts || []).some(function (p) { return parts.indexOf(p) > -1; });
+      /* the note shows only when a part that needs the script is on and the code really uses it (Select all draws nothing for radios) */
+      if (note) note.hidden = !((I.jsParts || []).some(function (p) { return parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
       showCode();
     };
     /* live code under the canvas: always exactly what the copy buttons copy */
@@ -106,7 +107,7 @@
         if (e.key === "Enter") { /* Enter takes the first match */
           e.preventDefault();
           var first = $$(".lk", lookList).filter(function (r) { return !r.hidden; })[0];
-          if (first) { var r = $("input", first); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); r.focus(); }
+          if (first) { var r = $("input[name=insp-look]", first); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); r.focus(); }
         }
       });
     }

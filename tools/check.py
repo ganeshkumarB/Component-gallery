@@ -34,6 +34,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "icon-only", "loading-width", "double-submit", "disabled-why",
                "destructive", "link-vs-button", "form-submit", "hierarchy", "touch", "full-width", "forced-colors", "reduced-motion"},
     ),
+    "checkbox": dict(
+        states={"default", "hover", "focus", "pressed", "disabled", "error"},
+        edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
+               "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

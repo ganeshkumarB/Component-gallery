@@ -27,9 +27,10 @@ def _split(sel):
     return out + [cur.strip()] if cur.strip() else out
 
 
-def forced_css(css):
+def forced_css(css, first=None):
     """Gallery-only copies of :hover / :focus rules, switched on by data-force on the specimen,
-    so the state switcher and the matrix can show hover and focus without a pointer."""
+    so the state switcher and the matrix can show hover and focus without a pointer.
+    first = (item, inner), such as ("__option", "__input"): in a group, show the state on the first item only."""
     out = []
     for line in css.splitlines():
         m = re.match(r"^([^@{][^{]*)\{(.*)\}\s*$", line)
@@ -44,6 +45,12 @@ def forced_css(css):
             for s in hit:
                 for p in pseudos:
                     s = s.replace(p, "")
+                if first:
+                    item, inner = first
+                    if re.search(re.escape(item) + r"(?![\w-])", s):
+                        s = re.sub(re.escape(item) + r"(?![\w-])", item + ":first-child", s, count=1)
+                    else:
+                        s = re.sub(r"(\.[\w-]+?)" + re.escape(inner) + r"(?![\w-])", r"\1" + item + r":first-child \1" + inner, s, count=1)
                 new.append(f'[data-force="{state}"] {s}')
             out.append(f"{', '.join(new)} {{{body}}}")
     return "\n".join(out)
@@ -84,6 +91,7 @@ def page(comp, comps, B):
     controls = getattr(M, "CONTROLS", [])
     js = getattr(M, "JS", None)
     tile_box = getattr(M, "TILE_BOX", "__control")
+    own_tile = getattr(M, "tile", None)
     locked_name, locked_note = getattr(M, "LOCKED", ("Label", "always on"))
 
     def radios(name, items, checked, label=lambda x: esc(x["name"])):
@@ -96,11 +104,14 @@ def page(comp, comps, B):
         choice rather than a field, and the name underneath in the panel's own type."""
         c = f"{prefix}-{L['id']}"
         bar = '<span class="lk__bar"></span>'
-        box = f'<span class="{c}">' + (f'<span class="{c}{tile_box}">{bar}</span>' if tile_box else bar) + "</span>"
+        if own_tile:  # the model draws its own tile (groups: one checked option); inert keeps it out of focus and the a11y tree
+            pv = f'<span class="lk__pv lk__pv--own" aria-hidden="true" inert>{own_tile(L)}</span>'
+        else:
+            box = f'<span class="{c}">' + (f'<span class="{c}{tile_box}">{bar}</span>' if tile_box else bar) + "</span>"
+            pv = f'<span class="lk__pv{"" if tile_box else " lk__pv--root"}" aria-hidden="true">{box}</span>'
         return (f'<label class="lk" data-q="{esc((L["name"] + " " + L["family"]).lower())}">'
                 f'<input type="radio" name="insp-look" value="{L["id"]}"{" checked" if L is outline else ""}>'
-                f'<span class="lk__pv{"" if tile_box else " lk__pv--root"}" aria-hidden="true">{box}</span>'
-                f'<span class="lk__name">{esc(L["name"])}</span></label>')
+                f'{pv}<span class="lk__name">{esc(L["name"])}</span></label>')
     look_rows = "".join(look_row(L) for L in looks)
 
     def switch(p):

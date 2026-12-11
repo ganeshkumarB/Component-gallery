@@ -31,7 +31,7 @@ SETS = [
      ("avatar", "presence-set", "light", (50, 50, 46, 46))],
     [("menu", "shortcut-hints", "dark", (4, 6, 48, 60)),
      ("input", "outline", "light", (56, 6, 40, 34)),
-     ("checkbox", "classic-square", "light", (56, 44, 40, 22)),
+     ("checkbox", "classic", "light", (56, 44, 40, 22)),
      ("pagination", "numbered-ellipsis", "light", (4, 70, 48, 26)),
      ("toggle", "setting-row", "dark", (56, 70, 40, 26))],
     [("card", "stat-delta", "light", (4, 6, 46, 50)),

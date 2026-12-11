@@ -25,7 +25,7 @@ BEHAVIOUR = {
     "pagination": dict(keys="Plain links: Tab and Enter. The current page carries aria-current, and ends that can't be followed have no href."),
     "stepper": dict(keys="Read in order. Done steps can be links back (Tab, Enter); current and future steps are not stops."),
     "accordion": dict(keys="Built on <details> and <summary>: Enter or Space opens and closes a section."),
-    "card": dict(keys="Static surfaces. Links and buttons inside work as usual."),
+    "card": dict(keys="One link or one checkbox per card, stretched over it: Tab reaches it, then the card's buttons. Enter follows the link, Space selects."),
     "table": dict(keys="Real <table> markup, so screen readers announce rows and columns."),
     "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it."),
     "alert": dict(keys="Static messages. Add role=\"status\" or role=\"alert\" when you insert one after the page loads."),

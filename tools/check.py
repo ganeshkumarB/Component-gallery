@@ -39,6 +39,11 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "select-all", "single", "required-error", "disabled-option", "choose-control",
                "no-default", "many-options", "touch", "hit-area", "radio-keys", "forced-colors", "reduced-motion"},
     ),
+    "card": dict(
+        states={"default", "hover", "focus", "pressed", "selected", "disabled", "loading", "error"},
+        edges={"long-title", "translation", "rtl", "missing-data", "one-link", "nested-actions", "selectable", "disabled", "loading",
+               "error", "equal-height", "media-alt", "narrow", "forced-colors", "reduced-motion"},
+    ),
     "accordion": dict(
         states={"default", "closed", "all-open", "hover", "focus", "pressed", "disabled", "loading"},
         edges={"long-label", "translation", "rtl", "headings", "exclusive", "find-in-page", "deep-link", "locked", "loading",

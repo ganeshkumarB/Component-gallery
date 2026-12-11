@@ -1,77 +1,37 @@
-"""Cards: twenty small, realistic product cards. See styles/SCHEMA.md for the rules."""
+"""Cards, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+styles/_card_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of
+each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
+copied as they are."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_card_model", _P(__file__).with_name("_card_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="card",
-    name="Cards",
+    name='Cards',
+    short='Cards',
     prefix="card",
-    blurb="Surfaces that group one thing: a stat, a task, a file, a person, a plan.",
-    families=["Surface", "Outline", "Elevated", "Media", "Stat", "List", "Interactive"],
+    blurb='Cards covered end to end: seven looks, static, link or selectable, vertical or horizontal, unavailable, loading and failed cards, and the edge cases real data hits.',
+    families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 
-STYLES = [
-    # ---------------------------------------------------------------- Surface
-    dict(
-        id="soft-surface",
-        name="Soft surface",
-        family="Surface",
-        tags=["plain", "minimal", "tinted"],
-        html='''<div class="card-soft-surface">
-  <h3 class="card-soft-surface__title">Weekly digest</h3>
-  <p class="card-soft-surface__text">Sent every Monday at 9:00 to 14 people.</p>
-</div>''',
-        css='''.card-soft-surface { box-sizing: border-box; width: 256px; padding: 16px; border-radius: 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
-.card-soft-surface__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-soft-surface__text { margin: 0; font-size: 13px; line-height: 18px; color: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); }''',
-        note="No border or shadow: the tint alone separates it. Muted text is darkened slightly because grey-on-grey drops below 4.5:1.",
-    ),
-    dict(
-        id="status-bar",
-        name="Status bar",
-        family="Surface",
-        tags=["accent", "status", "incident"],
-        html='''<div class="card-status-bar">
-  <div class="card-status-bar__head">
-    <h3 class="card-status-bar__title">Incident #4821</h3>
-    <span class="card-status-bar__chip">Monitoring</span>
-  </div>
-  <p class="card-status-bar__text">Checkout latency back to normal. Watching for 30 min before closing.</p>
-</div>''',
-        css='''.card-status-bar { position: relative; box-sizing: border-box; width: 272px; padding: 14px 16px 14px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); }
-.card-status-bar::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--accent, #2f62e8); }
-.card-status-bar__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.card-status-bar__title { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-status-bar__chip { flex: none; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 600; line-height: 16px; }
-.card-status-bar__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }''',
-        note="The accent bar is a pseudo-element inset from the edge so it keeps the card's radius; swap its colour per status.",
-    ),
-    dict(
-        id="skeleton-loading",
-        name="Skeleton loading",
-        family="Surface",
-        tags=["loading", "placeholder", "motion"],
-        html='''<div class="card-skeleton-loading" role="status" aria-busy="true" aria-label="Loading card">
-  <div class="card-skeleton-loading__row">
-    <span class="card-skeleton-loading__block card-skeleton-loading__block--avatar"></span>
-    <span class="card-skeleton-loading__block card-skeleton-loading__block--title"></span>
-  </div>
-  <span class="card-skeleton-loading__block card-skeleton-loading__block--line"></span>
-  <span class="card-skeleton-loading__block card-skeleton-loading__block--line card-skeleton-loading__block--short"></span>
-</div>''',
-        css='''.card-skeleton-loading { box-sizing: border-box; width: 256px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); }
-.card-skeleton-loading__row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.card-skeleton-loading__block { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--bg-2, #f4f5f7) 25%, var(--line, #e5e7eb) 50%, var(--bg-2, #f4f5f7) 75%); background-size: 200% 100%; animation: card-skeleton-loading-shimmer 1.4s ease-in-out infinite; }
-.card-skeleton-loading__block--avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; }
-.card-skeleton-loading__block--title { width: 60%; height: 14px; }
-.card-skeleton-loading__block--line { height: 10px; margin-top: 8px; }
-.card-skeleton-loading__block--short { width: 70%; }
-@keyframes card-skeleton-loading-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .card-skeleton-loading__block { animation: none; background: var(--bg-2, #f4f5f7); } }''',
-        note="role=status with aria-busy announces loading once; the shimmer becomes a still grey under reduced motion.",
-    ),
+
+
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "card"],
+         html=(MODEL.render(L, {}, L["id"]) if "uid" in MODEL.render.__code__.co_varnames else MODEL.render(L, {})), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = [
     dict(
         id="empty-state",
         name="Empty state",
-        family="Surface",
+        family="Pattern",
         tags=["empty", "dashed", "cta"],
         html='''<div class="card-empty-state">
   <span class="card-empty-state__icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
@@ -89,88 +49,10 @@ STYLES = [
 .card-empty-state__button:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Dashed border signals 'nothing here yet'. One action only; a second would compete with the message.",
     ),
-    # ---------------------------------------------------------------- Outline
-    dict(
-        id="hairline-outline",
-        name="Hairline outline",
-        family="Outline",
-        tags=["outline", "minimal", "meta"],
-        html='''<div class="card-hairline-outline">
-  <h3 class="card-hairline-outline__title">Billing redesign</h3>
-  <p class="card-hairline-outline__text">Invoice list, payment methods and the new receipts page.</p>
-  <p class="card-hairline-outline__meta"><span>Draft</span><span>Updated 2h ago</span><span>6 screens</span></p>
-</div>''',
-        css='''.card-hairline-outline { box-sizing: border-box; width: 256px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); }
-.card-hairline-outline__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-hairline-outline__text { margin: 0 0 10px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }
-.card-hairline-outline__meta { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
-.card-hairline-outline__meta span + span::before { content: "·"; margin: 0 6px; }''',
-    ),
-    dict(
-        id="brutalist-offset",
-        name="Brutalist offset",
-        family="Outline",
-        tags=["brutalist", "bold", "mono"],
-        html='''<div class="card-brutalist-offset">
-  <span class="card-brutalist-offset__tag">New</span>
-  <h3 class="card-brutalist-offset__title">Design tokens v2</h3>
-  <p class="card-brutalist-offset__text">Semantic colour, spacing and type scales. Breaking change.</p>
-</div>''',
-        css='''.card-brutalist-offset { box-sizing: border-box; width: 248px; padding: 16px; border: 2px solid var(--fg, #111318); background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 6px 6px 0 var(--fg, #111318); }
-.card-brutalist-offset__tag { display: inline-block; margin-bottom: 10px; padding: 1px 6px; border: 2px solid var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; line-height: 16px; text-transform: uppercase; letter-spacing: .06em; }
-.card-brutalist-offset__title { margin: 0 0 4px; font-size: 16px; font-weight: 700; line-height: 20px; letter-spacing: -.01em; }
-.card-brutalist-offset__text { margin: 0; font-size: 13px; line-height: 18px; }''',
-        note="Hard offset shadow, no radius, body text in full ink. Leave 8px of room on the right and bottom for the shadow.",
-    ),
-    dict(
-        id="footer-actions",
-        name="Footer actions",
-        family="Outline",
-        tags=["actions", "footer", "approve"],
-        html='''<div class="card-footer-actions">
-  <div class="card-footer-actions__body">
-    <h3 class="card-footer-actions__title">Access request</h3>
-    <p class="card-footer-actions__text">Jonas Weber asked for edit access to the Q3 workspace.</p>
-  </div>
-  <div class="card-footer-actions__footer">
-    <button class="card-footer-actions__button" type="button">Decline</button>
-    <button class="card-footer-actions__button card-footer-actions__button--primary" type="button">Approve</button>
-  </div>
-</div>''',
-        css='''.card-footer-actions { box-sizing: border-box; width: 272px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; }
-.card-footer-actions__body { padding: 14px 16px; }
-.card-footer-actions__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-footer-actions__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }
-.card-footer-actions__footer { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); }
-.card-footer-actions__button { height: 30px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
-.card-footer-actions__button:hover { background: var(--bg-2, #f4f5f7); }
-.card-footer-actions__button--primary { border-color: transparent; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.card-footer-actions__button--primary:hover { filter: brightness(.94); background: var(--accent, #2f62e8); }
-.card-footer-actions__button:active { transform: translateY(1px); }
-.card-footer-actions__button:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
-        note="The tinted footer separates the decision from the content. Primary action sits last, reading order matches the usual confirm position.",
-    ),
-    # ---------------------------------------------------------------- Elevated
-    dict(
-        id="layered-shadow",
-        name="Layered shadow",
-        family="Elevated",
-        tags=["shadow", "depth", "release"],
-        html='''<div class="card-layered-shadow">
-  <span class="card-layered-shadow__icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M12 22V12M3.3 7l8.7 5 8.7-5"/></svg></span>
-  <h3 class="card-layered-shadow__title">Release 4.2 shipped</h3>
-  <p class="card-layered-shadow__text">Rolled out to 100% of workspaces. No regressions in the first hour.</p>
-</div>''',
-        css='''.card-layered-shadow { box-sizing: border-box; width: 256px; padding: 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .08), 0 16px 32px -12px rgba(16, 24, 40, .16); }
-.card-layered-shadow__icon { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: 8px; background: var(--bg-2, #f4f5f7); color: var(--accent, #2f62e8); }
-.card-layered-shadow__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-layered-shadow__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }''',
-        note="Three shadows at increasing blur read as one soft lift; the 1px ring keeps the edge visible on dark canvases where shadows disappear.",
-    ),
     dict(
         id="pricing-plan",
         name="Pricing plan",
-        family="Elevated",
+        family="Pattern",
         tags=["pricing", "features", "cta"],
         html='''<div class="card-pricing-plan">
   <p class="card-pricing-plan__plan">Team</p>
@@ -199,7 +81,7 @@ STYLES = [
     dict(
         id="glass-on-gradient",
         name="Glass on gradient",
-        family="Elevated",
+        family="Pattern",
         tags=["glass", "blur", "gradient"],
         html='''<div class="card-glass-on-gradient">
   <div class="card-glass-on-gradient__panel">
@@ -215,32 +97,10 @@ STYLES = [
 .card-glass-on-gradient__text { margin: 0; font-size: 12px; line-height: 16px; color: rgba(255, 255, 255, .85); }''',
         note="Smoked glass, not frosted white: white text stays above 7:1 wherever the gradient sits behind it. The gradient backdrop ships with the card so it is self-contained.",
     ),
-    # ---------------------------------------------------------------- Media
-    dict(
-        id="gradient-cover",
-        name="Gradient cover",
-        family="Media",
-        tags=["cover", "gradient", "project"],
-        html='''<div class="card-gradient-cover">
-  <div class="card-gradient-cover__cover"><span class="card-gradient-cover__chip">Prototype</span></div>
-  <div class="card-gradient-cover__body">
-    <h3 class="card-gradient-cover__title">Onboarding flow v3</h3>
-    <p class="card-gradient-cover__meta">Edited yesterday · 8 frames</p>
-  </div>
-</div>''',
-        css='''.card-gradient-cover { box-sizing: border-box; width: 256px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; }
-.card-gradient-cover__cover { position: relative; height: 72px; background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%); }
-.card-gradient-cover__cover::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .08) 0 2px, transparent 2px 12px); }
-.card-gradient-cover__chip { position: absolute; left: 10px; bottom: 10px; z-index: 1; padding: 2px 8px; border-radius: 999px; background: rgba(15, 17, 21, .55); color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; }
-.card-gradient-cover__body { padding: 12px 14px 14px; }
-.card-gradient-cover__title { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-gradient-cover__meta { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
-        note="The cover is pure CSS: a two-stop gradient plus a faint diagonal stripe so it reads as a thumbnail, not a colour block.",
-    ),
     dict(
         id="profile-initials",
         name="Profile initials",
-        family="Media",
+        family="Pattern",
         tags=["profile", "person", "actions"],
         html='''<div class="card-profile-initials">
   <div class="card-profile-initials__row">
@@ -272,7 +132,7 @@ STYLES = [
     dict(
         id="file-tile",
         name="File tile",
-        family="Media",
+        family="Pattern",
         tags=["file", "document", "size"],
         html='''<div class="card-file-tile">
   <span class="card-file-tile__type" aria-hidden="true">PDF</span>
@@ -292,7 +152,7 @@ STYLES = [
     dict(
         id="testimonial-quote",
         name="Testimonial quote",
-        family="Media",
+        family="Pattern",
         tags=["quote", "testimonial", "person"],
         html='''<figure class="card-testimonial-quote">
   <blockquote class="card-testimonial-quote__text">We replaced four spreadsheets with one board. Handoffs stopped slipping.</blockquote>
@@ -309,11 +169,10 @@ STYLES = [
 .card-testimonial-quote__who { display: flex; flex-direction: column; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
 .card-testimonial-quote__who strong { font-weight: 600; color: var(--fg, #111318); }''',
     ),
-    # ---------------------------------------------------------------- Stat
     dict(
         id="stat-delta",
         name="Stat delta",
-        family="Stat",
+        family="Pattern",
         tags=["kpi", "number", "trend"],
         html='''<div class="card-stat-delta">
   <p class="card-stat-delta__label">Active users</p>
@@ -330,7 +189,7 @@ STYLES = [
     dict(
         id="progress-bar",
         name="Progress bar",
-        family="Stat",
+        family="Pattern",
         tags=["progress", "storage", "meter"],
         html='''<div class="card-progress-bar">
   <div class="card-progress-bar__head">
@@ -349,11 +208,10 @@ STYLES = [
 .card-progress-bar__meta { margin: 8px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
         note="Set the fill width and aria-valuenow together; the percentage text is the visible value, the role carries it for assistive tech.",
     ),
-    # ---------------------------------------------------------------- List
     dict(
         id="list-row",
         name="List row",
-        family="List",
+        family="Pattern",
         tags=["horizontal", "row", "chevron"],
         wide=True,
         html='''<div class="card-list-row">
@@ -375,7 +233,7 @@ STYLES = [
     dict(
         id="notification",
         name="Notification",
-        family="List",
+        family="Pattern",
         tags=["toast", "dismiss", "comment"],
         html='''<div class="card-notification" role="status">
   <span class="card-notification__icon"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
@@ -397,55 +255,6 @@ STYLES = [
 .card-notification__dismiss:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Names and object are emphasised, the verb is muted: scanning a stack of these, the eye lands on who and what.",
     ),
-    # ---------------------------------------------------------------- Interactive
-    dict(
-        id="task-checkbox",
-        name="Task checkbox",
-        family="Interactive",
-        tags=["task", "checkbox", "todo"],
-        html='''<label class="card-task-checkbox">
-  <input class="card-task-checkbox__input" type="checkbox">
-  <span class="card-task-checkbox__box"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-  <span class="card-task-checkbox__body">
-    <span class="card-task-checkbox__title">Review Q3 roadmap draft</span>
-    <span class="card-task-checkbox__meta">Due Friday · Design</span>
-  </span>
-</label>''',
-        css='''.card-task-checkbox { box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 256px; padding: 14px 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); cursor: pointer; transition: background-color .15s, border-color .15s; }
-.card-task-checkbox:hover { background: var(--bg-2, #f4f5f7); }
-.card-task-checkbox__input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.card-task-checkbox__box { display: grid; flex: none; place-items: center; width: 18px; height: 18px; margin-top: 1px; border: 2px solid var(--muted, #6b7280); border-radius: 5px; color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
-.card-task-checkbox__box svg { opacity: 0; }
-.card-task-checkbox__input:checked + .card-task-checkbox__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
-.card-task-checkbox__input:checked + .card-task-checkbox__box svg { opacity: 1; }
-.card-task-checkbox__input:focus-visible + .card-task-checkbox__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.card-task-checkbox__body { display: flex; flex-direction: column; min-width: 0; }
-.card-task-checkbox__title { font-size: 14px; font-weight: 600; line-height: 20px; transition: color .15s; }
-.card-task-checkbox__meta { font-size: 12px; line-height: 16px; color: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); }
-.card-task-checkbox:has(.card-task-checkbox__input:checked) { border-color: var(--line, #e5e7eb); }
-.card-task-checkbox:has(.card-task-checkbox__input:checked) .card-task-checkbox__title { color: var(--muted, #6b7280); text-decoration: line-through; }''',
-        note="The whole card is the label, so the click target is the card. The real input stays in the DOM (visually hidden) for keyboard and screen readers.",
-    ),
-    dict(
-        id="hover-lift",
-        name="Hover lift",
-        family="Interactive",
-        tags=["link", "hover", "lift"],
-        html='''<a class="card-hover-lift" href="#">
-  <h3 class="card-hover-lift__title">Component library</h3>
-  <p class="card-hover-lift__text">142 components, 18 updated this week.</p>
-  <span class="card-hover-lift__cta">Open library <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-</a>''',
-        css='''.card-hover-lift { box-sizing: border-box; display: block; width: 256px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-.card-hover-lift:hover { transform: translateY(-2px); border-color: transparent; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 12px 24px -10px rgba(16, 24, 40, .25); }
-.card-hover-lift:active { transform: translateY(0); }
-.card-hover-lift:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.card-hover-lift__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-hover-lift__text { margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }
-.card-hover-lift__cta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--accent, #2f62e8); }
-.card-hover-lift__cta svg { transition: transform .18s ease; }
-.card-hover-lift:hover .card-hover-lift__cta svg { transform: translateX(2px); }
-@media (prefers-reduced-motion: reduce) { .card-hover-lift, .card-hover-lift__cta svg { transition: none; } .card-hover-lift:hover { transform: none; } }''',
-        note="One link wraps the card, so the whole surface is the target and the focus ring follows the card edge. The arrow nudges 2px on hover to confirm it is live.",
-    ),
 ]
+
+STYLES = LOOK_STYLES + PATTERNS

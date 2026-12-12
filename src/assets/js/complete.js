@@ -31,8 +31,8 @@
   var grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), lastLook = "";
   var openLook = function (id) {
     if (!view) return;
-    var r = $('input[name="insp-look"][value="' + id + '"]');
-    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    var r = $('input[name="insp-look"]');
+    if (r && r.value !== id) { r.value = id; r.dispatchEvent(new Event("change", { bubbles: true })); }
     var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
     if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } var bar = $(".ctabs"); if (bar) window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY); }
   };
@@ -49,14 +49,12 @@
       var back = e.target.closest("[data-insp-back]");
       if (back) { e.preventDefault(); history.pushState(null, "", "#styles"); closeLook(); }
     });
-    /* Esc returns to the grid, unless it belongs to a field (the look filter clears itself first) */
+    /* Esc returns to the grid, unless it belongs to a field */
     view.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || e.defaultPrevented) return;
       if (e.target.matches('input[type="search"], input[type="text"], select, textarea')) return;
       e.preventDefault(); history.pushState(null, "", "#styles"); closeLook();
     });
-    /* picking another look in the panel keeps the URL in step, without adding history */
-    view.addEventListener("change", function (e) { if (e.target.name === "insp-look") { lastLook = e.target.value; history.replaceState(null, "", "#look-" + e.target.value); } });
   }
 
   /* ---- tabs */
@@ -96,7 +94,7 @@
     R = R(I.model);
     var spec = $(".insp__spec", insp), canvas = $(".insp__canvas", insp);
     var looks = {}; I.model.looks.forEach(function (L) { looks[L.id] = L; });
-    var val = function (name) { var r = $('input[name="' + name + '"]:checked', insp); return r ? r.value : ""; };
+    var val = function (name) { var r = $('input[name="' + name + '"]:is(:checked, [type="hidden"])', insp); return r ? r.value : ""; };
     var draw = function () {
       var look = val("insp-look"), state = val("insp-state"), content = $("#insp-content", insp).value;
       var parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; });
@@ -138,26 +136,6 @@
       });
     });
     insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel, .insp__dock")) draw(); });
-    /* look list: keep the chosen look in view; past a few looks, a filter narrows the rows */
-    var lookList = $(".insp__looks", insp), filter = $("[data-look-filter]", insp), none = $("[data-look-none]", insp);
-    var keepInView = function () { var r = $('input[name="insp-look"]:checked', insp); if (r) { var row = r.closest(".lk"); if (row.offsetTop < lookList.scrollTop || row.offsetTop + row.offsetHeight > lookList.scrollTop + lookList.clientHeight) lookList.scrollTop = row.offsetTop - lookList.clientHeight / 2 + row.offsetHeight / 2; } };
-    insp.addEventListener("change", function (e) { if (e.target.name === "insp-look") keepInView(); });
-    if (filter) {
-      var narrow = function () {
-        var q = filter.value.trim().toLowerCase(), n = 0;
-        $$(".lk", lookList).forEach(function (row) { var ok = !q || row.dataset.q.indexOf(q) > -1; row.hidden = !ok; if (ok) n++; });
-        none.hidden = n > 0;
-      };
-      filter.addEventListener("input", narrow);
-      filter.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && filter.value) { e.preventDefault(); filter.value = ""; narrow(); }
-        if (e.key === "Enter") { /* Enter takes the first match */
-          e.preventDefault();
-          var first = $$(".lk", lookList).filter(function (r) { return !r.hidden; })[0];
-          if (first) { var r = $("input[name=insp-look]", first); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); r.focus(); }
-        }
-      });
-    }
     /* canvas only: preview the field on the other theme, or at another width, without touching the page */
     var setSeg = function (attr, v) { $$("[" + attr + "]", insp).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); };
     var siteTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";

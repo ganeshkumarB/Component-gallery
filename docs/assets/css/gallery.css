@@ -335,13 +335,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .specimen:has(> [class^="badge-"] + [class^="badge-"]) { flex-wrap: wrap; gap: 8px 8px; }
 /* complete empty states: take the specimen's width */
 .specimen:has(> [class^="empty-"]:is([class*="--first"], [class*="--done"], [class*="--search"], [class*="--error"], [class*="--access"])) { align-self: stretch; box-sizing: border-box; width: 100%; flex-direction: column; align-items: center; gap: 16px; }
-.lk__pv--own > .lk__em { width: 80%; margin: 0 auto; padding: 8px; gap: 6px; }
-.lk__pv--own > .lk__em [class$="__icon"] { margin-bottom: 4px; }
-.lk__pv--own > .lk__em .lk__bar { width: 60%; }
-.lk__pv--own > .lk__em .lk__bar + .lk__bar { width: 40%; }
 /* complete loaders: bars take the specimen's width */
 .specimen:has(> [class^="loader-"][class*="--bar"]) { align-self: stretch; box-sizing: border-box; width: 100%; flex-direction: column; align-items: center; gap: 18px; }
-.lk__pv--own > .lk__ld { width: 70%; margin: 0 auto; }
 /* complete tooltips: shown in the gallery (in a page they open on hover and focus), with room for the bubble */
 .specimen [class^="tip-"]:is([class*="--top"], [class*="--bottom"], [class*="--start"], [class*="--end"]) > [role="tooltip"] { opacity: 1; visibility: visible; }
 .specimen:has(> [class^="tip-"][class*="--top"]) { padding-top: 76px; }
@@ -350,19 +345,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .specimen:has(> [class^="tip-"]:is([class*="--start"], [class*="--end"])) { align-self: stretch; box-sizing: border-box; width: 100%; }
 .specimen > [class^="tip-"]:is([class*="--end"]:not([dir="rtl"]), [class*="--start"][dir="rtl"]) { margin-right: auto; }
 .specimen > [class^="tip-"]:is([class*="--start"]:not([dir="rtl"]), [class*="--end"][dir="rtl"]) { margin-left: auto; }
-.lk__pv--own > .lk__tip { display: flex; justify-content: center; width: 100%; }
-.lk__pv--own > .lk__tip > [class$="__bubble"] { position: relative; inset: auto; width: 64%; transform: none; opacity: 1; visibility: visible; }
-.lk__pv--own > .lk__tip .lk__bar { width: 100%; background: currentColor; opacity: .5; }
 .specimen:has(> [class^="avatar-"][role="img"] + [class^="avatar-"]) { flex-wrap: wrap; align-items: center; gap: 14px; }
-.lk__pv--own > [class^="avatar-"] { width: 28px !important; margin: 0 auto; }
-.lk__pv--own > [class^="badge-"] { display: flex; justify-content: center; }
-.lk__pv--own > [class^="badge-"] .lk__bar { width: 40%; }
-.lk__pv--own > [class^="alert-"] { display: flex; align-items: center; padding: 8px 10px; }
-.lk__pv--own > [class^="alert-"] > [class$="__content"] { display: grid; flex: 1; gap: 5px; }
-.lk__pv--own [class^="modal-"] { gap: 6px; padding-bottom: 6px; }
-.lk__pv--own [class^="modal-"] > [class$="__header"] { padding: 6px 6px 0; }
-.lk__pv--own [class^="modal-"] > [class$="__footer"] { padding: 0 6px; gap: 4px; }
-.lk__pv--own [class^="modal-"] [class*="__btn"] { width: 22px; min-height: 0; height: 9px; padding: 0; border-radius: 3px; }  /* cards and edge demos: the whole width */
+/* cards and edge demos: the whole width */
 .anat__demo .specimen > [class^="step-"] { width: 100%; }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="pager-"]) { width: 300px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="pager-"]) { width: calc(100% - 48px); }
@@ -370,51 +354,14 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__sec { min-width: 0; margin: 0; padding: 12px 14px 14px; border: 0; border-bottom: 1px solid var(--line); }
 .insp__sec legend, .insp__h { display: block; float: left; width: 100%; margin: 0 0 8px; padding: 0; font: 500 10.5px/1 var(--ug-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .insp__sec legend + * { clear: both; }
-.insp__count { margin-left: 4px; color: var(--muted); opacity: .8; }
-.insp__filter { box-sizing: border-box; width: 100%; height: 30px; margin: 0 0 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: 400 12.5px var(--ug-sans); }
-.insp__filter:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 1px; }
-/* looks as tiles, two per row: the look's real box with a grey bar standing in for text, name underneath.
-   Up to 8 looks show whole; from 9 (when the filter appears) the list scrolls and the cut row says there is more */
-.insp__looks { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 334px; margin-inline: -2px; padding: 2px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.lk { position: relative; display: grid; gap: 8px; padding: 12px 10px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s; }
-.lk > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.lk:hover { border-color: var(--muted); color: var(--fg); }
-.lk:has(> input:checked) { border-color: var(--fg); box-shadow: 0 0 0 1px var(--fg); color: var(--fg); }
-.lk:has(> input:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
-.lk__pv { display: block; pointer-events: none; }
-.lk__pv > * { width: 100% !important; max-width: none !important; }
-.lk__pv [class$="__control"] { box-sizing: border-box; height: 26px; min-height: 0; padding-block: 0; }
-/* components whose root is the box (buttons): the tile draws the root, without its shadow or lift */
-.lk__pv--root { padding: 0 4px 4px 0; }
-.lk__pv--root > * { box-sizing: border-box; height: 26px; min-height: 0; padding-block: 0; transform: none !important; }
-/* models that draw their own tile (groups): one option, no hover or motion */
-.lk__pv--own > * { display: block; pointer-events: none; }
-.lk__pv--own [class$="__option"] { align-items: center; margin: 0; }
-/* menu tiles: the panel in the flow, three rows */
-.lk__pv--own [class^="menu-"] { display: block; }
-.lk__pv--own [class^="menu-"] > [class$="__menu"] { position: static; display: grid; min-width: 0; width: 100%; padding: 3px; animation: none; }
-.lk__pv--own [class^="menu-"] [class$="__item"] { min-height: 16px; padding-inline: 6px; }
-.lk__pv--own [class^="menu-"] [class$="__item"]:first-child { background: var(--bg-2); }
-/* tab tiles: three tabs share the tile, whatever the look's own minimum widths */
-.lk__pv--own [class$="__list"]:has(> [aria-selected]) { display: flex; width: 100%; max-width: 100%; margin-block-end: 0; overflow: hidden; }
-.lk__pv--own [aria-selected][class$="__tab"] { flex: 1 1 0; min-width: 0; min-height: 26px; padding-inline: 6px; }
-.lk__pv--own [aria-selected][class$="__tab"] .lk__bar { width: 70%; }
-.lk__pv--own [class^="table-"] { overflow: hidden; }
-.lk__pv--own [class^="table-"] .lk__tr { display: grid; grid-template-columns: 1.4fr 1fr 1fr; }
-.lk__pv--own [class^="table-"] .lk__tr > * { padding-block: 5px; }
-.lk__bar { display: block; width: 42%; height: 4px; border-radius: 2px; background: currentColor; opacity: .3; }
-.lk__name { overflow: hidden; font-size: 12px; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
-.lk:has(> input:checked) .lk__name { font-weight: 600; }
 /* states live in the work area: a dock at the foot of the canvas that stays in view */
 .insp__dock { align-self: end; justify-self: center; display: flex; gap: 2px; min-width: 0; max-width: calc(100% - 24px); margin: 0 0 16px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: var(--ug-shadow); overflow-x: auto; scrollbar-width: none; }
 .insp__dock .pick span { height: 28px; padding: 0 9px; font-size: 12.5px; white-space: nowrap; }
-.insp__none { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .insp__panel .pick span { height: 28px; padding: 0 8px; font-size: 12.5px; }
 /* panel choices such as tone and size: one segmented row */
 .insp__picks { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; }
 .insp__picks .pick { flex: 1; }
 .insp__picks .pick span { justify-content: center; width: 100%; padding: 0 6px; }
-/* components whose root is the box: centred at its own width; Full width fills the container */
 .insp--inline .insp__canvas[data-width="wide"] .insp__spec > * { width: auto; }
 .insp--inline .insp__canvas[data-width="wide"] .insp__spec > [class*="--block"] { width: 100%; }
 .insp__select { width: 100%; height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: 500 12.5px var(--ug-sans); }

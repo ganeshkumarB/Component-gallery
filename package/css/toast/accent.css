@@ -1,0 +1,36 @@
+/* UI Gallery · Toasts · Accent bar · https://ganeshkumarb.github.io/Component-gallery/toast/#look-accent */
+.toast-accent { --_w: 360px; --_fy: 8px; position: fixed; z-index: 1000; inset-block: auto max(16px, env(safe-area-inset-bottom)); inset-inline: auto 16px; box-sizing: border-box; width: var(--_w); max-width: calc(100vw - 32px); margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; text-align: start; pointer-events: none; }
+.toast-accent--top { --_fy: -8px; inset-block: max(16px, env(safe-area-inset-top)) auto; }
+.toast-accent--center { inset-inline: 0; margin-inline: auto; }
+.toast-accent__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-accent--top .toast-accent__stack { flex-direction: column-reverse; }
+.toast-accent__toast { --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 6px; box-sizing: border-box; width: 100%; padding-block: 8px; padding-inline: 14px 8px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: toast-accent-in .2s ease-out; }
+@keyframes toast-accent-in { from { opacity: 0; transform: translateY(var(--_fy)); } }
+.toast-accent__toast--neutral { --_tl: #5d6679; --_ti: #c3c8d2; }
+.toast-accent__toast--info { --_tl: #2f62e8; --_ti: #8fb0ff; }
+.toast-accent__toast--success { --_tl: #067647; --_ti: #75e0a7; }
+.toast-accent__toast--warning { --_tl: #b54708; --_ti: #fec84b; }
+.toast-accent__toast--danger { --_tl: #b42318; --_ti: #fda29b; }
+.toast-accent__icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-block: 8px; margin-inline-end: 4px; color: color-mix(in srgb, var(--_t) 75%, var(--fg, #111318)); }
+.toast-accent__content { flex: 1; min-width: 0; padding-block: 8px; }
+.toast-accent__text { margin: 0; font-weight: 500; }
+.toast-accent__detail { margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.toast-accent__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-accent__action:hover { background: var(--bg-2, #f4f5f7); }
+.toast-accent__action:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-accent__action[aria-disabled="true"] { cursor: progress; }
+.toast-accent__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-accent__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-accent__close:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-accent :is(.toast-accent__action, .toast-accent__close):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-accent__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-accent__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: toast-accent-spin .7s linear infinite; }
+@keyframes toast-accent-spin { to { transform: rotate(1turn); } }
+.toast-accent__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--_t) 70%, transparent); transform-origin: left; animation: toast-accent-drain 6s linear forwards; }
+.toast-accent__timer:dir(rtl) { transform-origin: right; }
+.toast-accent__toast:hover .toast-accent__timer, .toast-accent__toast:focus-within .toast-accent__timer { animation-play-state: paused; }
+@keyframes toast-accent-drain { to { transform: scaleX(0); } }
+@media (max-width: 480px) { .toast-accent { inset-inline: 8px; width: auto; max-width: none; margin-inline: 0; } }
+.toast-accent__toast { border: 1px solid var(--line, #e5e7eb); border-inline-start: 4px solid var(--_t); border-radius: 8px; background: var(--bg, #fff); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
+@media (prefers-reduced-motion: reduce) { .toast-accent__toast { animation: none; } .toast-accent__timer { animation: none; } .toast-accent__spin { animation-duration: 2.4s; } .toast-accent :is(.toast-accent__action, .toast-accent__close) { transition: none; } }
+@media (forced-colors: active) { .toast-accent__toast { border: 1px solid CanvasText; } .toast-accent__icon { color: CanvasText; } .toast-accent :is(.toast-accent__action, .toast-accent__close):focus-visible { outline-color: Highlight; } .toast-accent__timer { background: CanvasText; forced-color-adjust: none; } }

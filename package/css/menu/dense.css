@@ -1,0 +1,38 @@
+/* UI Gallery · Dropdown menus · Dense · https://ganeshkumarb.github.io/Component-gallery/menu/#look-dense */
+.menu-dense { --_rh: 28px; --_px: 8px; --_fs: 13px; --_k: var(--density, 1); --_fk: 1; position: relative; display: inline-grid; justify-items: start; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.menu-dense__trigger { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(10px * var(--_k)) 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .12s, border-color .12s; }
+.menu-dense__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.menu-dense__trigger[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); }
+.menu-dense__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.menu-dense__caret { flex: none; color: var(--muted, #666e7b); transition: transform .15s; }
+.menu-dense__trigger[aria-expanded="true"] .menu-dense__caret { transform: rotate(180deg); }
+.menu-dense__menu { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 1px; width: max-content; min-width: 200px; max-width: min(320px, 100vw - 16px); padding: 4px; border-radius: 8px; animation: menu-dense-in .12s ease-out; }
+.menu-dense__menu[hidden] { display: none; }
+@keyframes menu-dense-in { from { opacity: 0; transform: translateY(-4px); } }
+.menu-dense__item { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: calc(var(--_rh) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; border-radius: 4px; background: none; color: var(--fg, #111318); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); line-height: 1.25; text-align: start; cursor: pointer; transition: background-color .1s, color .1s; }
+.menu-dense__item:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.menu-dense__item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.menu-dense__item--danger { color: var(--danger, #b42318); }
+.menu-dense__item--danger:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--danger, #b42318) 10%, transparent); }
+.menu-dense__text { display: grid; flex: 1; gap: 1px; min-width: 0; padding-block: 5px; }
+.menu-dense__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.menu-dense__icon { flex: none; color: var(--muted, #666e7b); }
+.menu-dense__kbd { flex: none; margin-inline-start: 12px; color: var(--muted, #666e7b); font: inherit; font-size: 12px; letter-spacing: .02em; }
+.menu-dense__chev { flex: none; margin-inline-start: 12px; color: var(--muted, #666e7b); }
+.menu-dense:dir(rtl) .menu-dense__chev { transform: scaleX(-1); }
+.menu-dense__group { display: grid; gap: 1px; }
+.menu-dense__heading { padding: 6px calc(var(--_px) * var(--_k)) 4px; color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 14px; text-transform: uppercase; }
+.menu-dense__sep { height: 1px; margin: 4px -4px; background: var(--line, #e5e7eb); }
+.menu-dense__has-sub { position: relative; }
+.menu-dense__has-sub > .menu-dense__item[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); }
+.menu-dense__menu--sub { top: -4px; inset-inline-start: calc(100% + 8px); min-width: 180px; }
+.menu-dense--end { justify-items: end; }
+.menu-dense--end > .menu-dense__menu { inset-inline: auto 0; }
+.menu-dense--s { --_k: calc(.875 * var(--density, 1)); --_fk: .93; }
+.menu-dense--l { --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }
+.menu-dense--l .menu-dense__item, .menu-dense--l .menu-dense__trigger { min-height: max(44px, calc(var(--_rh) * var(--_k))); }
+.menu-dense__menu { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .3); }
+.menu-dense__item:hover:not([aria-disabled="true"]) { background: var(--bg-2, #f4f5f7); }
+.menu-dense__item:active:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+@media (prefers-reduced-motion: reduce) { .menu-dense__menu { animation: none; } .menu-dense__caret, .menu-dense__item { transition: none; } }
+@media (forced-colors: active) { .menu-dense__menu { border: 1px solid CanvasText; } .menu-dense__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .menu-dense__item:focus-visible { outline-color: Highlight; } .menu-dense__item[aria-disabled="true"] { color: GrayText; } .menu-dense__sep { background: CanvasText; } }

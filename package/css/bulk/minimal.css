@@ -1,0 +1,28 @@
+/* UI Gallery · Bulk action bars · Minimal · https://ganeshkumarb.github.io/Component-gallery/bulk/#look-minimal */
+.bulk-minimal { --_k: var(--density, 1); --_fk: 1; --_r: 7px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_btn: var(--bg, #fff); --_line: var(--line, #e5e7eb); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_danger: color-mix(in srgb, #d92d20 75%, var(--fg, #111318)); --_link: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; padding: calc(8px * var(--_k)) calc(10px * var(--_k)) calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 10px; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 1.4; }
+.bulk-minimal__count { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bulk-minimal__all { box-sizing: border-box; min-height: calc(32px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--_link); font: inherit; font-weight: 500; cursor: pointer; }
+.bulk-minimal__all:hover { background: var(--_hover); }
+.bulk-minimal__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.bulk-minimal__action { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_line); border-radius: var(--_r); background: var(--_btn); color: var(--_fg); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.bulk-minimal__action:hover:not(:disabled) { background: var(--_hover); }
+.bulk-minimal__action:active:not(:disabled) { transform: translateY(1px); }
+.bulk-minimal__action:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.bulk-minimal__action:disabled { cursor: progress; opacity: .75; }
+.bulk-minimal__action[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.bulk-minimal__icon { flex: none; width: 16px; height: 16px; }
+.bulk-minimal__danger { color: var(--_danger); }
+.bulk-minimal__danger:hover:not(:disabled) { background: color-mix(in srgb, #d92d20 12%, transparent); }
+.bulk-minimal__sep { width: 1px; height: 20px; margin-inline: 4px; background: var(--_line); }
+.bulk-minimal__why { flex-basis: 100%; color: var(--_muted); font-size: calc(12.5px * var(--_fk)); }
+.bulk-minimal__clear { display: grid; flex: none; place-items: center; width: calc(32px * var(--_k)); height: calc(32px * var(--_k)); margin-inline-start: auto; padding: 0; border: 1px solid transparent; border-radius: var(--_r); background: none; color: var(--_muted); cursor: pointer; }
+.bulk-minimal__clear:hover { background: var(--_hover); color: var(--_fg); }
+.bulk-minimal :is(.bulk-minimal__all, .bulk-minimal__clear):focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.bulk-minimal__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: bulk-minimal-spin .7s linear infinite; }
+@keyframes bulk-minimal-spin { to { transform: rotate(1turn); } }
+.bulk-minimal--floating { position: sticky; bottom: 16px; z-index: 2; width: fit-content; max-width: 100%; margin-inline: auto; border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .35); }
+.bulk-minimal--s { --_k: calc(.88 * var(--density, 1)); --_fk: .93; }
+.bulk-minimal--l { --_k: calc(1.375 * var(--density, 1)); --_fk: 1.07; }
+.bulk-minimal { --_line: transparent; --_btn: transparent; padding-inline: 0; border-block: 1px solid var(--line, #e5e7eb); border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .bulk-minimal__action { transition: none; } .bulk-minimal__action:active:not(:disabled) { transform: none; } .bulk-minimal__spin { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .bulk-minimal { border: 1px solid CanvasText; } .bulk-minimal :is(.bulk-minimal__action, .bulk-minimal__clear) { border: 1px solid ButtonText; } .bulk-minimal__sep { background: CanvasText; } .bulk-minimal :is(.bulk-minimal__action, .bulk-minimal__all, .bulk-minimal__clear):focus-visible { outline-color: Highlight; } }

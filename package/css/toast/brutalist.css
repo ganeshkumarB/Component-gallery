@@ -1,0 +1,43 @@
+/* UI Gallery · Toasts · Brutalist · https://ganeshkumarb.github.io/Component-gallery/toast/#look-brutalist */
+.toast-brutalist { --_w: 360px; --_fy: 8px; position: fixed; z-index: 1000; inset-block: auto max(16px, env(safe-area-inset-bottom)); inset-inline: auto 16px; box-sizing: border-box; width: var(--_w); max-width: calc(100vw - 32px); margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; text-align: start; pointer-events: none; }
+.toast-brutalist--top { --_fy: -8px; inset-block: max(16px, env(safe-area-inset-top)) auto; }
+.toast-brutalist--center { inset-inline: 0; margin-inline: auto; }
+.toast-brutalist__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-brutalist--top .toast-brutalist__stack { flex-direction: column-reverse; }
+.toast-brutalist__toast { --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 6px; box-sizing: border-box; width: 100%; padding-block: 8px; padding-inline: 14px 8px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: toast-brutalist-in .2s ease-out; }
+@keyframes toast-brutalist-in { from { opacity: 0; transform: translateY(var(--_fy)); } }
+.toast-brutalist__toast--neutral { --_tl: #5d6679; --_ti: #c3c8d2; }
+.toast-brutalist__toast--info { --_tl: #2f62e8; --_ti: #8fb0ff; }
+.toast-brutalist__toast--success { --_tl: #067647; --_ti: #75e0a7; }
+.toast-brutalist__toast--warning { --_tl: #b54708; --_ti: #fec84b; }
+.toast-brutalist__toast--danger { --_tl: #b42318; --_ti: #fda29b; }
+.toast-brutalist__icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-block: 8px; margin-inline-end: 4px; color: color-mix(in srgb, var(--_t) 75%, var(--fg, #111318)); }
+.toast-brutalist__content { flex: 1; min-width: 0; padding-block: 8px; }
+.toast-brutalist__text { margin: 0; font-weight: 500; }
+.toast-brutalist__detail { margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.toast-brutalist__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-brutalist__action:hover { background: var(--bg-2, #f4f5f7); }
+.toast-brutalist__action:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-brutalist__action[aria-disabled="true"] { cursor: progress; }
+.toast-brutalist__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-brutalist__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-brutalist__close:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-brutalist :is(.toast-brutalist__action, .toast-brutalist__close):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-brutalist__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-brutalist__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: toast-brutalist-spin .7s linear infinite; }
+@keyframes toast-brutalist-spin { to { transform: rotate(1turn); } }
+.toast-brutalist__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--_t) 70%, transparent); transform-origin: left; animation: toast-brutalist-drain 6s linear forwards; }
+.toast-brutalist__timer:dir(rtl) { transform-origin: right; }
+.toast-brutalist__toast:hover .toast-brutalist__timer, .toast-brutalist__toast:focus-within .toast-brutalist__timer { animation-play-state: paused; }
+@keyframes toast-brutalist-drain { to { transform: scaleX(0); } }
+@media (max-width: 480px) { .toast-brutalist { inset-inline: 8px; width: auto; max-width: none; margin-inline: 0; } }
+.toast-brutalist__toast { border: 2px solid #111; border-radius: 0; background: #fffdf5; color: #111; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.toast-brutalist :is(.toast-brutalist__detail, .toast-brutalist__close) { color: #333; }
+.toast-brutalist__icon { color: #111; }
+.toast-brutalist__action { border: 2px solid #111; border-radius: 0; background: #111; color: #fffdf5; }
+.toast-brutalist__action:hover { background: #333; color: #fffdf5; }
+.toast-brutalist__action:active { transform: translate(2px, 2px); }
+.toast-brutalist__close { border-radius: 0; }
+.toast-brutalist__timer { background: #111; }
+@media (prefers-reduced-motion: reduce) { .toast-brutalist__toast { animation: none; } .toast-brutalist__timer { animation: none; } .toast-brutalist__spin { animation-duration: 2.4s; } .toast-brutalist :is(.toast-brutalist__action, .toast-brutalist__close) { transition: none; } }
+@media (forced-colors: active) { .toast-brutalist__toast { border: 1px solid CanvasText; } .toast-brutalist__icon { color: CanvasText; } .toast-brutalist :is(.toast-brutalist__action, .toast-brutalist__close):focus-visible { outline-color: Highlight; } .toast-brutalist__timer { background: CanvasText; forced-color-adjust: none; } }

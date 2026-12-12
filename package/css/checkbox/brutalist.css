@@ -1,0 +1,41 @@
+/* UI Gallery · Checkboxes & radios · Brutalist · https://ganeshkumarb.github.io/Component-gallery/checkbox/#look-brutalist */
+.check-brutalist { --_tick: var(--on-accent, #fff); --_tick: #111318; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.check-brutalist__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.check-brutalist__legend + * { clear: both; }
+.check-brutalist__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-brutalist__list { display: grid; gap: 2px; }
+.check-brutalist__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
+.check-brutalist__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 0; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s; border: 2px solid var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }
+.check-brutalist__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
+.check-brutalist__input:checked { border-color: var(--fg, #111318); background: #ffd60a; }
+.check-brutalist__input:checked::before { transform: rotate(45deg) scale(1); }
+.check-brutalist__input[type="checkbox"]:indeterminate, .check-brutalist__input[data-mixed] { border-color: var(--fg, #111318); background: #ffd60a; }
+.check-brutalist__input[type="checkbox"]:indeterminate::before, .check-brutalist__input[data-mixed]::before { width: 8px; height: 0; margin: 0; border-width: 0 0 2px; transform: none; }
+.check-brutalist--radio .check-brutalist__input { border-radius: 50%; }
+.check-brutalist--radio .check-brutalist__input::before { width: 8px; height: 8px; margin: 0; border: 0; border-radius: 50%; background: var(--_tick); transform: scale(0); }
+.check-brutalist--radio .check-brutalist__input:checked::before { transform: scale(1); }
+.check-brutalist__option:hover .check-brutalist__input:not(:disabled) { box-shadow: 3px 3px 0 var(--fg, #111318); }
+.check-brutalist__option:active .check-brutalist__input:not(:disabled) { transform: scale(.9); }
+.check-brutalist__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-brutalist__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.check-brutalist__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-brutalist__list:has(.check-brutalist__option--all) > .check-brutalist__option:not(.check-brutalist__option--all) { padding-inline-start: 28px; }
+.check-brutalist--end .check-brutalist__option { flex-direction: row-reverse; justify-content: space-between; }
+.check-brutalist--cols .check-brutalist__list { display: block; columns: 2; column-gap: 16px; }
+.check-brutalist--cols .check-brutalist__option { break-inside: avoid; }
+.check-brutalist--s .check-brutalist__option { gap: 8px; font-size: 13px; }
+.check-brutalist--s .check-brutalist__input { width: 16px; height: 16px; margin-top: 2px; }
+.check-brutalist--s .check-brutalist__input::before { width: 5px; height: 9px; }
+.check-brutalist--l .check-brutalist__option { align-items: center; min-height: 44px; gap: 12px; padding-block: 8px; font-size: 16px; }
+.check-brutalist--l .check-brutalist__input { width: 24px; height: 24px; margin: 0; }
+.check-brutalist--l .check-brutalist__input::before { width: 7px; height: 13px; border-width: 0 2.5px 2.5px 0; }
+.check-brutalist--s.check-brutalist--radio .check-brutalist__input::before { width: 7px; height: 7px; }
+.check-brutalist--l.check-brutalist--radio .check-brutalist__input::before { width: 10px; height: 10px; }
+.check-brutalist__option:has(.check-brutalist__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-brutalist__input:disabled { border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.check-brutalist__input:disabled:checked { --_tick: var(--bg, #fff); border-color: var(--muted, #666e7b); background: var(--muted, #666e7b); }
+.check-brutalist__input[aria-invalid="true"] { border-color: #e5484d; }
+.check-brutalist__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.check-brutalist__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .check-brutalist__input, .check-brutalist__input::before, .check-brutalist__option { transition: none; } .check-brutalist__option:active .check-brutalist__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .check-brutalist__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-brutalist__input:checked, .check-brutalist__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-brutalist__input:disabled { border-color: GrayText; } .check-brutalist__input:focus-visible { outline-color: Highlight; } }

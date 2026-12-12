@@ -1,0 +1,55 @@
+/* UI Gallery · Dialogs & modals · Divided · https://ganeshkumarb.github.io/Component-gallery/modal/#look-divided */
+.modal-divided { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; }
+.modal-divided { --_k: var(--density, 1); --_fk: 1; --_w: 440px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; padding: 0; overflow: hidden; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.modal-divided:modal { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); animation: modal-divided-in .18s ease-out; }
+@keyframes modal-divided-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.modal-divided__form { display: contents; }
+.modal-divided__header { display: flex; align-items: flex-start; gap: 12px; padding: calc(20px * var(--_k)) calc(20px * var(--_k)) 0; }
+.modal-divided__icon { display: grid; flex: none; place-items: center; color: var(--accent, #2f62e8); }
+.modal-divided--danger .modal-divided__icon { color: var(--danger, #b42318); }
+.modal-divided__title { flex: 1; min-width: 0; margin: 0; color: var(--fg, #111318); font-size: calc(17px * var(--_fk)); font-weight: 600; line-height: 1.35; }
+.modal-divided__close { display: grid; flex: none; place-items: center; width: 32px; height: 32px; margin: -6px -8px 0 0; margin-inline: 0 -8px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.modal-divided__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.modal-divided__body { display: grid; flex: 1 1 auto; gap: 14px; min-height: 0; padding: calc(8px * var(--_k)) calc(20px * var(--_k)) calc(20px * var(--_k)); overflow-y: auto; }
+.modal-divided__text { margin: 0; color: var(--muted, #666e7b); }
+.modal-divided__field { display: grid; gap: 6px; }
+.modal-divided__label { color: var(--fg, #111318); font-size: calc(13px * var(--_fk)); font-weight: 500; }
+.modal-divided__input { box-sizing: border-box; width: 100%; height: calc(38px * var(--_k)); padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; }
+.modal-divided__input[aria-invalid="true"] { border-color: var(--danger, #b42318); }
+.modal-divided__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--danger, #b42318); font-size: calc(13px * var(--_fk)); }
+.modal-divided__error svg { flex: none; margin-top: 2px; }
+.modal-divided__alert { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--danger, #b42318) 9%, var(--bg, #fff)); color: var(--danger, #b42318); font-size: calc(13px * var(--_fk)); }
+.modal-divided__alert svg { flex: none; margin-top: 2px; }
+.modal-divided__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 calc(20px * var(--_k)) calc(20px * var(--_k)); }
+.modal-divided__option { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: auto; color: var(--fg, #111318); font-size: calc(13px * var(--_fk)); cursor: pointer; }
+.modal-divided__option input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); }
+.modal-divided__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s, transform .1s; }
+.modal-divided__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
+.modal-divided__btn:active:not(:disabled) { transform: translateY(1px); }
+.modal-divided__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.modal-divided__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.modal-divided__btn--primary:active:not(:disabled) { transform: translateY(1px); background: color-mix(in srgb, var(--accent, #2f62e8) 76%, #000); }
+.modal-divided--danger .modal-divided__btn--primary { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); }
+.modal-divided--danger .modal-divided__btn--primary:hover { background: color-mix(in srgb, var(--danger, #b42318) 84%, var(--fg, #111318)); }
+.modal-divided__btn:disabled { opacity: .6; cursor: not-allowed; }
+.modal-divided__btn:focus-visible, .modal-divided__close:focus-visible, .modal-divided__input:focus-visible, .modal-divided__option input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.modal-divided__btn--primary:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.modal-divided__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: modal-divided-spin .7s linear infinite; }
+@keyframes modal-divided-spin { to { transform: rotate(1turn); } }
+.modal-divided__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.modal-divided--busy .modal-divided__btn--primary:disabled { opacity: 1; cursor: progress; }
+.modal-divided--s { --_w: 360px; --_k: calc(.85 * var(--density, 1)); --_fk: .95; }
+.modal-divided--l { --_w: 560px; --_k: calc(1.2 * var(--density, 1)); }
+.modal-divided--l :is(.modal-divided__btn, .modal-divided__close) { min-height: 44px; min-width: 44px; }
+.modal-divided--stack .modal-divided__footer { flex-direction: column-reverse; align-items: stretch; }
+.modal-divided--stack .modal-divided__footer .modal-divided__btn { flex: none; width: 100%; }
+.modal-divided--stack .modal-divided__option { margin-inline-end: 0; }
+@media (max-width: 480px) { .modal-divided:modal { width: 100%; max-width: none; margin: auto 0 0; border-end-start-radius: 0; border-end-end-radius: 0; } }
+.modal-divided { border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 24px 48px -16px rgba(16, 24, 40, .3); }
+.modal-divided__header { padding-bottom: calc(16px * var(--_k)); border-bottom: 1px solid var(--line, #e5e7eb); }
+.modal-divided__body { padding-top: calc(16px * var(--_k)); }
+.modal-divided__footer { padding-block: calc(12px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); border-end-start-radius: inherit; border-end-end-radius: inherit; background: var(--bg-2, #f4f5f7); }
+@media (prefers-reduced-motion: reduce) { .modal-divided:modal { animation: none; } .modal-divided__spin { animation-duration: 2.4s; } .modal-divided__btn { transition: none; } .modal-divided__btn:active:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .modal-divided { border: 1px solid CanvasText; } .modal-divided__btn--primary { border: 2px solid ButtonText; } :is(.modal-divided__btn, .modal-divided__close, .modal-divided__input):focus-visible { outline-color: Highlight; } .modal-divided__alert { border: 1px solid CanvasText; } }
+.modal-divided::backdrop { background: rgba(15, 17, 21, .5); }
+.modal-divided:is(dialog):not([open]) { display: none; }

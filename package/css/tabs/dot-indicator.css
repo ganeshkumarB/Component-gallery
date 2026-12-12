@@ -1,0 +1,12 @@
+/* UI Gallery · Tabs & segmented controls · Dot indicator · https://ganeshkumarb.github.io/Component-gallery/tabs/#look-dot-indicator */
+.tabs-dot-indicator { display: flex; gap: 12px; }
+.tabs-dot-indicator__tab { position: relative; padding: 8px 6px 18px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
+.tabs-dot-indicator__tab::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, #2f62e8); transform: translate(-50%, 4px); opacity: 0; transition: opacity .15s, transform .15s; }
+.tabs-dot-indicator__tab:hover { color: var(--fg, #111318); }
+.tabs-dot-indicator__tab[aria-selected="true"] { color: var(--fg, #111318); }
+.tabs-dot-indicator__tab[aria-selected="true"]::after { opacity: 1; transform: translate(-50%, 0); }
+.tabs-dot-indicator__tab:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .tabs-dot-indicator__tab::after { transition: none; transform: translate(-50%, 0); } }
+.tabs-dot-indicator__panel { padding: 12px 4px 0; font-size: 13px; line-height: 20px; color: var(--muted, #666e7b); }
+.tabs-dot-indicator__panel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }
+.tabs-dot-indicator__tab:disabled, .tabs-dot-indicator__tab[aria-disabled="true"] { opacity: .45; pointer-events: none; }

@@ -1,0 +1,41 @@
+/* UI Gallery · Steppers & progress steps · Brutalist · https://ganeshkumarb.github.io/Component-gallery/stepper/#look-brutalist */
+.step-brutalist { --_m: 30px; --_k: var(--density, 1); --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.step-brutalist__count { margin: 0 0 12px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }
+.step-brutalist__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.step-brutalist__item { position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #666e7b); }
+.step-brutalist__item:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--_m) * var(--_k) / 2 - 1.0px); inset-inline: calc(var(--_m) * var(--_k) + 8px) 8px; height: 2px; background: var(--line, #e5e7eb); }
+.step-brutalist__step { display: grid; grid-template-columns: calc(var(--_m) * var(--_k)) minmax(0, 1fr); row-gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.step-brutalist__step--link { border-radius: 6px; cursor: pointer; }
+.step-brutalist__step--link:hover .step-brutalist__label { text-decoration: underline; text-underline-offset: 3px; }
+.step-brutalist__step--link:active { opacity: .75; }
+.step-brutalist__step--link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; }
+.step-brutalist__marker { display: grid; place-items: center; box-sizing: border-box; width: calc(var(--_m) * var(--_k)); height: calc(var(--_m) * var(--_k)); border-radius: 0px; font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.step-brutalist__text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; grid-column: 1 / -1; min-width: 0; padding-inline-end: 12px; overflow-wrap: break-word; }
+.step-brutalist__label { font-size: calc(14px * var(--_fk)); font-weight: 500; }
+.step-brutalist__item--current, .step-brutalist__item--done { color: var(--fg, #111318); }
+.step-brutalist__item--current .step-brutalist__label { font-weight: 600; }
+.step-brutalist__optional { color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }
+.step-brutalist__desc, .step-brutalist__error { flex-basis: 100%; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }
+.step-brutalist__error { color: var(--danger, #b42318); }
+.step-brutalist__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.step-brutalist__spinner { box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: step-brutalist-spin .7s linear infinite; }
+@keyframes step-brutalist-spin { to { transform: rotate(1turn); } }
+.step-brutalist--vertical .step-brutalist__list { flex-direction: column; }
+.step-brutalist--vertical .step-brutalist__item:not(:last-child) { padding-bottom: 20px; }
+.step-brutalist--vertical .step-brutalist__item:not(:last-child)::after { top: calc(var(--_m) * var(--_k) + 4px); bottom: 4px; inset-inline: calc(var(--_m) * var(--_k) / 2 - 1.0px) auto; width: 2px; height: auto; }
+.step-brutalist--vertical .step-brutalist__step { column-gap: 12px; }
+.step-brutalist--vertical .step-brutalist__text { grid-column: 2; padding-block-start: max(0px, (var(--_m) * var(--_k) - 20px) / 2); }
+.step-brutalist--dots { --_m: 12px; }
+.step-brutalist--dots .step-brutalist__marker > * { display: none; }
+.step-brutalist--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; }
+.step-brutalist--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }
+.step-brutalist--l .step-brutalist__step--link { min-height: 44px; }
+.step-brutalist { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.step-brutalist__marker { border: 2px solid #111; background: #fffdf5; color: #111; box-shadow: 2px 2px 0 #111; }
+.step-brutalist__item--current .step-brutalist__marker { background: #ffd23f; }
+.step-brutalist__item--done .step-brutalist__marker { background: #111; color: #fffdf5; }
+.step-brutalist__item::after { background: #111; }
+.step-brutalist__label { text-transform: uppercase; letter-spacing: .06em; font-size: calc(12px * var(--_fk)); }
+.step-brutalist__item--error .step-brutalist__marker { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .step-brutalist__spinner { animation-duration: 2s; } }
+@media (forced-colors: active) { .step-brutalist__marker { border: 1px solid CanvasText; } .step-brutalist__item--current .step-brutalist__marker { background: Highlight; color: HighlightText; forced-color-adjust: none; } .step-brutalist__item--done::after { background: CanvasText; } .step-brutalist__step--link:focus-visible { outline-color: Highlight; } }

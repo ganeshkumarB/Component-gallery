@@ -1,0 +1,31 @@
+/* UI Gallery · Tree views · Classic · https://ganeshkumarb.github.io/Component-gallery/tree/#look-classic */
+.tree-classic { --_k: var(--density, 1); --_fs: 14px; --_r: 6px; --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }
+.tree-classic__tree, .tree-classic__group { margin: 0; padding: 0; list-style: none; }
+.tree-classic__item { display: block; }
+.tree-classic__item:focus-visible { outline: none; }
+.tree-classic__item:focus-visible > .tree-classic__row { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.tree-classic__row { display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px) 8px; border-radius: var(--_r); cursor: default; user-select: none; }
+.tree-classic__item:not([aria-disabled="true"]) > .tree-classic__row:hover { background: var(--bg-2, #f4f5f7); }
+.tree-classic__item:not([aria-disabled="true"]) > .tree-classic__row:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.tree-classic__toggle { display: inline-grid; flex: none; place-items: center; width: calc(18px * var(--_k)); height: calc(18px * var(--_k)); color: var(--muted, #666e7b); }
+.tree-classic__toggle svg { transition: transform .15s ease; }
+.tree-classic__toggle:dir(rtl) svg { transform: scaleX(-1); }
+.tree-classic__item[aria-expanded="true"] > .tree-classic__row .tree-classic__toggle svg { transform: rotate(90deg); }
+.tree-classic__icon { flex: none; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); color: var(--muted, #666e7b); }
+.tree-classic__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-classic__count { flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .86em; font-variant-numeric: tabular-nums; }
+.tree-classic__sr, .tree-classic__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tree-classic__item[aria-selected="true"] > .tree-classic__row { font-weight: 600; }
+.tree-classic__item[aria-disabled="true"] > .tree-classic__row { color: var(--muted, #666e7b); cursor: not-allowed; }
+.tree-classic__item--note > .tree-classic__row { font-style: italic; }
+.tree-classic__check { display: inline-grid; flex: none; place-items: center; box-sizing: border-box; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); border: 1.5px solid var(--muted, #666e7b); border-radius: 4px; background: var(--bg, #fff); color: var(--on-accent, #fff); }
+.tree-classic__item[aria-checked]:not([aria-checked="false"]) > .tree-classic__row .tree-classic__check { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.tree-classic__spin { flex: none; box-sizing: border-box; width: calc(14px * var(--_k)); height: calc(14px * var(--_k)); border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: tree-classic-spin .8s linear infinite; }
+@keyframes tree-classic-spin { to { transform: rotate(360deg); } }
+.tree-classic--lines .tree-classic__group { background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) 0; }
+.tree-classic--lines .tree-classic__group:dir(rtl) { background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) top 0; }
+.tree-classic--s { --_k: calc(.875 * var(--density, 1)); --_fs: 13px; }
+.tree-classic--l { --_k: calc(1.125 * var(--density, 1)); --_fs: 15px; }
+.tree-classic__item[aria-selected="true"] > .tree-classic__row { background: color-mix(in srgb, var(--accent, #2f62e8) 13%, var(--bg, #fff)); }
+@media (prefers-reduced-motion: reduce) { .tree-classic__toggle svg { transition: none; } .tree-classic__spin { animation: none; } }
+@media (forced-colors: active) { .tree-classic__item[aria-selected="true"] > .tree-classic__row { outline: 2px solid Highlight; outline-offset: -2px; } .tree-classic__item:focus-visible > .tree-classic__row { outline: 2px dashed CanvasText; } .tree-classic__check { border-color: CanvasText; forced-color-adjust: none; } }

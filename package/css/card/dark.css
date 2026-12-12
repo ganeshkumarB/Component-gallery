@@ -1,0 +1,62 @@
+/* UI Gallery · Cards · Dark · https://ganeshkumarb.github.io/Component-gallery/card/#look-dark */
+.card-dark { --_k: var(--density, 1); --_fk: 1; --_r: 14px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: 320px; border-radius: var(--_r); color: var(--fg, #111318); font-size: 14px; line-height: 20px; overflow-wrap: break-word; }
+.card-dark__media { aspect-ratio: 2 / 1; border-start-start-radius: inherit; border-start-end-radius: inherit; background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #2f62e8) 80%, #000), color-mix(in srgb, var(--accent, #2f62e8) 30%, #fff)); }
+.card-dark__body { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; padding: calc(16px * var(--_k)); }
+.card-dark__header { display: flex; align-items: flex-start; gap: 10px; }
+.card-dark__title { flex: 1; min-width: 0; margin: 0; color: var(--fg, #111318); font-size: calc(15px * var(--_fk)); font-weight: 600; line-height: 1.35; }
+.card-dark__link, .card-dark__pick { color: inherit; text-decoration: none; cursor: pointer; }
+.card-dark__link::after, .card-dark__pick::after { content: ""; position: absolute; inset: 0; border-radius: var(--_r); }
+.card-dark--link:hover .card-dark__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.card-dark__link:focus-visible { outline: none; }
+.card-dark__link:focus-visible::after { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-dark__check { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent, #2f62e8); cursor: pointer; }
+.card-dark__check:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-dark--select:has(.card-dark__check:checked) { outline: 2px solid var(--accent, #2f62e8); outline-offset: -1px; }
+.card-dark__menu { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.card-dark__menu:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.card-dark__menu:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.card-dark__meta { margin: 0; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }
+.card-dark__text { display: -webkit-box; margin: 0; overflow: hidden; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); line-height: 1.5; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.card-dark__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.card-dark__tag { padding: 1px 8px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; line-height: 18px; }
+.card-dark__footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: auto; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); }
+.card-dark__btn { box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; }
+.card-dark__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
+.card-dark__btn:active:not(:disabled) { transform: translateY(1px); }
+.card-dark__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-dark__btn:disabled, .card-dark__menu:disabled { opacity: .5; cursor: not-allowed; }
+.card-dark__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.card-dark__btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.card-dark__reason { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }
+.card-dark__reason svg { flex: none; }
+.card-dark--disabled :is(.card-dark__title, .card-dark__text, .card-dark__meta, .card-dark__media, .card-dark__tags) { opacity: .55; }
+.card-dark__alert { flex: none; margin-top: 1px; color: var(--danger, #b42318); }
+.card-dark--error .card-dark__footer { justify-content: flex-start; border-top: 0; padding-top: 0; }
+.card-dark__skel { display: block; height: 10px; border-radius: 4px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 6%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: card-dark-shimmer 1.4s ease-in-out infinite; }
+.card-dark__skel--title { width: 60%; height: 14px; margin-bottom: 4px; }
+.card-dark__skel--short { width: 40%; }
+.card-dark__media--skel { background: var(--bg-2, #f4f5f7); }
+.card-dark--loading .card-dark__body { gap: 10px; }
+@keyframes card-dark-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.card-dark__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.card-dark--horizontal { display: grid; grid-template-columns: auto minmax(0, 1fr); max-width: 520px; }
+.card-dark--horizontal .card-dark__media { grid-row: span 2; width: calc(120px * var(--_k)); aspect-ratio: auto; border-start-end-radius: 0; border-end-start-radius: inherit; }
+.card-dark--horizontal :is(.card-dark__body, .card-dark__footer) { grid-column: -2; }
+.card-dark--s { --_k: calc(.8 * var(--density, 1)); --_fk: .93; }
+.card-dark--l { --_k: calc(1.25 * var(--density, 1)); --_fk: 1.07; }
+.card-dark--l .card-dark__btn { min-height: 44px; }
+.card-dark { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); background: #14161c; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px -12px rgba(0, 0, 0, .5); transition: box-shadow .15s; }
+.card-dark :is(.card-dark__title, .card-dark__menu:hover) { color: var(--_fg); }
+.card-dark :is(.card-dark__meta, .card-dark__text, .card-dark__reason, .card-dark__menu) { color: var(--_muted); }
+.card-dark__tag { background: rgba(255, 255, 255, .08); color: var(--_muted); }
+.card-dark__footer { border-top-color: var(--_line); }
+.card-dark__btn { border-color: rgba(255, 255, 255, .16); background: transparent; color: var(--_fg); }
+.card-dark__btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); }
+.card-dark__btn--primary { border-color: #8fb0ff; background: #8fb0ff; color: #0b1020; }
+.card-dark__btn--primary:hover:not(:disabled) { background: #a9c1ff; }
+.card-dark__menu:hover { background: rgba(255, 255, 255, .08); }
+.card-dark__skel { background-color: rgba(255, 255, 255, .08); background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent); }
+.card-dark--link:hover, .card-dark--select:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 16px 36px -12px rgba(0, 0, 0, .6); }
+.card-dark--link:active, .card-dark--select:active { background: #1b1e26; }
+@media (prefers-reduced-motion: reduce) { .card-dark { transition: none; } .card-dark--link:hover, .card-dark--select:hover, .card-dark--link:active, .card-dark--select:active { transform: none; } .card-dark__skel { animation: none; } }
+@media (forced-colors: active) { .card-dark { border: 1px solid CanvasText; } .card-dark__link:focus-visible::after { outline-color: Highlight; } .card-dark--select:has(.card-dark__check:checked) { outline-color: Highlight; } .card-dark__btn--primary { border-color: ButtonText; } }

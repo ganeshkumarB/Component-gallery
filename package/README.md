@@ -1,0 +1,71 @@
+# ui-gallery-css
+
+The looks from [UI Gallery](https://ganeshkumarb.github.io/Component-gallery/) as plain CSS files. Version 0.6.0; see the [changelog](https://ganeshkumarb.github.io/Component-gallery/changelog/).
+
+```sh
+npm install ui-gallery-css
+```
+
+## Use
+
+Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React or Vue tab).
+
+```js
+import "ui-gallery-css/tokens.css";              // light and dark, optional: every look has fallbacks
+import "ui-gallery-css/css/button/solid.css";    // one look
+import "ui-gallery-css/css/input.css";           // or every look of a component
+```
+
+Dark mode follows the system, or set `data-theme="dark"` on `<html>`. `--density` (default 1) scales the spacing of most looks.
+
+Some components need a small script for their behaviour (opening a list, arrow keys). Load it once per page:
+
+```html
+<script src="node_modules/ui-gallery-css/js/select.js" defer></script>
+```
+
+## Tailwind
+
+v4: `@import "tailwindcss"; @import "ui-gallery-css/tokens.css"; @import "ui-gallery-css/tailwind.css";`
+
+v3: `presets: [require("ui-gallery-css/tailwind.preset.js")]`, with tokens.css loaded.
+
+Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as utilities.
+
+## What's inside
+
+| Component | All styles | Styles | Script |
+|---|---|---|---|
+| Buttons | `css/button.css` | 15 | – |
+| Text inputs | `css/input.css` | 12 | `js/input.js` |
+| Selects & comboboxes | `css/select.css` | 6 | `js/select.js` |
+| Date pickers | `css/datepicker.css` | 6 | `js/datepicker.js` |
+| Checkboxes & radios | `css/checkbox.css` | 12 | `js/checkbox.js` |
+| Toggles & switches | `css/toggle.css` | 12 | – |
+| Sliders | `css/slider.css` | 6 | `js/slider.js` |
+| File uploads | `css/upload.css` | 6 | – |
+| Tabs & segmented controls | `css/tabs.css` | 15 | `js/tabs.js` |
+| Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
+| Pagination | `css/pagination.css` | 16 | – |
+| Steppers & progress steps | `css/stepper.css` | 17 | – |
+| Accordions | `css/accordion.css` | 15 | – |
+| Side navigation | `css/sidenav.css` | 7 | – |
+| Breadcrumbs | `css/breadcrumb.css` | 6 | – |
+| Command palettes | `css/palette.css` | 6 | `js/palette.js` |
+| Cards | `css/card.css` | 17 | – |
+| Tables | `css/table.css` | 13 | – |
+| Dialogs & modals | `css/modal.css` | 15 | – |
+| Drawers & side sheets | `css/drawer.css` | 6 | – |
+| Alerts & toasts | `css/alert.css` | 15 | – |
+| Toasts | `css/toast.css` | 6 | – |
+| Badges & chips | `css/badge.css` | 18 | – |
+| Avatars | `css/avatar.css` | 17 | – |
+| Tooltips & popovers | `css/tooltip.css` | 15 | `js/tooltip.js` |
+| Loaders & progress | `css/loader.css` | 18 | – |
+| Empty states | `css/empty.css` | 18 | – |
+| Filter bars | `css/filter.css` | 6 | – |
+| Bulk action bars | `css/bulk.css` | 6 | – |
+| Tree views | `css/tree.css` | 6 | `js/tree.js` |
+| Description lists | `css/description.css` | 6 | – |
+
+MIT licensed.

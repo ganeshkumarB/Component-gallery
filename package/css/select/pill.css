@@ -1,0 +1,56 @@
+/* UI Gallery · Selects & comboboxes · Pill · https://ganeshkumarb.github.io/Component-gallery/select/#look-pill */
+.select-pill { --_h: 40px; position: relative; display: grid; gap: 6px; width: 280px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.select-pill--s { --_h: 32px; }
+.select-pill--l { --_h: 48px; }
+.select-pill__label { font-family: inherit; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.select-pill__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.select-pill__anchor { position: relative; }
+.select-pill__control { box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: var(--_h); padding-inline: 16px; border-radius: 999px; border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: pointer; }
+.select-pill__control:hover { border-color: var(--fg, #111318); }
+.select-pill:has(.select-pill__field[aria-expanded="true"]) .select-pill__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); }
+.select-pill:has(.select-pill__field:focus-visible) .select-pill__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8); }
+.select-pill__entry { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; padding-block: 3px; }
+.select-pill__field { flex: 1 1 64px; box-sizing: border-box; min-width: 0; height: calc(var(--_h) - 8px); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: inherit; }
+.select-pill__field:focus-visible { outline: none; }
+.select-pill__field::placeholder { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); opacity: 1; }
+.select-pill__value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-pill__value--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); }
+.select-pill__caret { flex: none; color: var(--muted, #666e7b); transition: transform .15s; pointer-events: none; }
+.select-pill:has(.select-pill__field[aria-expanded="true"]) .select-pill__caret { transform: rotate(180deg); }
+.select-pill__clear, .select-pill__chip-x { flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.select-pill__clear { width: 28px; height: 28px; border-radius: 6px; }
+.select-pill__clear[hidden] { display: none; }
+.select-pill__chip-x { width: 20px; height: 20px; border-radius: 4px; }
+.select-pill__clear:hover, .select-pill__chip-x:hover { background: color-mix(in srgb, var(--fg, #111318) 9%, transparent); color: var(--fg, #111318); }
+.select-pill__clear:focus-visible, .select-pill__chip-x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.select-pill__chip { display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 26px; padding-inline: 8px 2px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); font-size: 13px; }
+.select-pill__chip-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-pill__more { padding-inline: 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; white-space: nowrap; }
+.select-pill__pop { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 20; box-sizing: border-box; padding: 4px; border-radius: 18px; border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); }
+.select-pill__pop[hidden] { display: none; }
+.select-pill__list { max-height: 264px; overflow-y: auto; overscroll-behavior: contain; }
+.select-pill__group + .select-pill__group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e5e7eb); }
+.select-pill__heading { padding: 6px 8px 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 600; }
+.select-pill__option { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 8px; border-radius: 999px; cursor: pointer; }
+.select-pill__option:hover, .select-pill__option--active { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }
+.select-pill__option[aria-selected="true"] { font-weight: 600; }
+.select-pill__check { flex: none; color: var(--accent, #2f62e8); visibility: hidden; }
+.select-pill__option[aria-selected="true"] .select-pill__check { visibility: visible; }
+.select-pill__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.select-pill__meta { flex: none; max-width: 45%; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; text-align: end; }
+.select-pill__option[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.select-pill__option[aria-disabled="true"]:hover { background: transparent; }
+.select-pill__note { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 8px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; }
+.select-pill__spin { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: select-pill-spin .8s linear infinite; }
+@keyframes select-pill-spin { to { transform: rotate(360deg); } }
+.select-pill__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.select-pill__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.select-pill:has(.select-pill__field[aria-invalid="true"]) .select-pill__control { border-color: #e5484d; background: var(--bg, #fff); }
+.select-pill:has(.select-pill__field[aria-invalid="true"]:focus-visible) .select-pill__control { outline-color: #e5484d; }
+.select-pill:has(.select-pill__field[aria-invalid="true"]) .select-pill__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.select-pill:has(.select-pill__field:disabled) { color: var(--muted, #666e7b); }
+.select-pill:has(.select-pill__field:disabled) .select-pill__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.select-pill__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.select-pill__chip-x:disabled { display: none; }
+@media (prefers-reduced-motion: reduce) { .select-pill__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-pill__control, .select-pill__caret, .select-pill__clear, .select-pill__chip-x { transition: none; } }
+@media (forced-colors: active) { .select-pill__control, .select-pill__chip { border: 1px solid CanvasText; } .select-pill:has(.select-pill__field:focus-visible) .select-pill__control { outline: 2px solid Highlight; } .select-pill__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-pill__option[aria-selected="true"] .select-pill__check { color: Highlight; } }

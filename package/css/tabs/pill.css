@@ -1,0 +1,33 @@
+/* UI Gallery · Tabs & segmented controls · Pill · https://ganeshkumarb.github.io/Component-gallery/tabs/#look-pill */
+.tabs-pill { --_h: 32px; --_px: 14px; --_fs: 14px; --_k: var(--density, 1); --_fk: 1; --_fade: 48px; box-sizing: border-box; width: 100%; max-width: 640px; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tabs-pill__list { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.tabs-pill__tab { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }
+.tabs-pill__tab:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }
+.tabs-pill__tab[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.tabs-pill__icon { flex: none; width: 16px; height: 16px; }
+.tabs-pill__count { box-sizing: border-box; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 16px; font-variant-numeric: tabular-nums; text-align: center; }
+.tabs-pill__panel { padding: 16px 2px 4px; color: var(--muted, #666e7b); font-size: 14px; line-height: 20px; }
+.tabs-pill__panel[hidden] { display: none; }
+.tabs-pill__panel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }
+.tabs-pill__text { margin: 0; }
+.tabs-pill__panel[aria-busy="true"] { cursor: progress; }
+.tabs-pill__loading { display: flex; align-items: center; gap: 8px; margin: 0; }
+.tabs-pill__spinner { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tabs-pill-spin .8s linear infinite; }
+@keyframes tabs-pill-spin { to { transform: rotate(1turn); } }
+.tabs-pill__why { display: flex; gap: 6px; margin: 8px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.tabs-pill__why svg { flex: none; margin-top: 2px; }
+.tabs-pill--fill .tabs-pill__list { display: flex; width: 100%; }
+.tabs-pill--fill .tabs-pill__tab { flex: 1 1 0; min-width: max-content; }
+.tabs-pill--s { --_k: calc(.8 * var(--density, 1)); --_fk: .93; }
+.tabs-pill--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }
+.tabs-pill--l .tabs-pill__tab { min-height: max(44px, calc(var(--_h) * var(--_k))); }
+.tabs-pill--many .tabs-pill__list { padding-inline-end: var(--_fade); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); }
+.tabs-pill--many:dir(rtl) .tabs-pill__list { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); }
+.tabs-pill__list { display: inline-flex; max-width: 100%; box-sizing: border-box; gap: 2px; padding: 4px; border-radius: 999px; background: var(--bg-2, #f4f5f7); vertical-align: top; }
+.tabs-pill__tab { border-radius: 999px; color: var(--fg, #111318); }
+.tabs-pill__tab[aria-selected="true"] { background: var(--fg, #111318); color: var(--bg, #fff); }
+.tabs-pill__tab:hover:not([aria-selected="true"]):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }
+.tabs-pill__tab:active:not([aria-selected="true"]):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 13%, transparent); }
+.tabs-pill__tab:focus-visible { outline-offset: 2px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .tabs-pill__tab, .tabs-pill__tab::after { transition: none; } .tabs-pill__spinner { animation: none; } }
+@media (forced-colors: active) { .tabs-pill__tab[aria-selected="true"] { color: Highlight; text-decoration: underline 2px; text-underline-offset: 6px; } .tabs-pill__tab[aria-selected="true"]::after { background: Highlight; } .tabs-pill__tab[aria-disabled="true"] { color: GrayText; } .tabs-pill__tab:focus-visible, .tabs-pill__panel:focus-visible { outline-color: Highlight; } }

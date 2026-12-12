@@ -1,0 +1,34 @@
+/* UI Gallery · Tabs & segmented controls · Boxed · https://ganeshkumarb.github.io/Component-gallery/tabs/#look-boxed */
+.tabs-boxed { --_h: 38px; --_px: 14px; --_fs: 13px; --_k: var(--density, 1); --_fk: 1; --_fade: 48px; box-sizing: border-box; width: 100%; max-width: 640px; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tabs-boxed__list { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.tabs-boxed__tab { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }
+.tabs-boxed__tab:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }
+.tabs-boxed__tab[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.tabs-boxed__icon { flex: none; width: 16px; height: 16px; }
+.tabs-boxed__count { box-sizing: border-box; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 16px; font-variant-numeric: tabular-nums; text-align: center; }
+.tabs-boxed__panel { padding: 16px 2px 4px; color: var(--muted, #666e7b); font-size: 14px; line-height: 20px; }
+.tabs-boxed__panel[hidden] { display: none; }
+.tabs-boxed__panel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }
+.tabs-boxed__text { margin: 0; }
+.tabs-boxed__panel[aria-busy="true"] { cursor: progress; }
+.tabs-boxed__loading { display: flex; align-items: center; gap: 8px; margin: 0; }
+.tabs-boxed__spinner { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: tabs-boxed-spin .8s linear infinite; }
+@keyframes tabs-boxed-spin { to { transform: rotate(1turn); } }
+.tabs-boxed__why { display: flex; gap: 6px; margin: 8px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.tabs-boxed__why svg { flex: none; margin-top: 2px; }
+.tabs-boxed--fill .tabs-boxed__list { display: flex; width: 100%; }
+.tabs-boxed--fill .tabs-boxed__tab { flex: 1 1 0; min-width: max-content; }
+.tabs-boxed--s { --_k: calc(.8 * var(--density, 1)); --_fk: .93; }
+.tabs-boxed--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }
+.tabs-boxed--l .tabs-boxed__tab { min-height: max(44px, calc(var(--_h) * var(--_k))); }
+.tabs-boxed--many .tabs-boxed__list { padding-inline-end: var(--_fade); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); }
+.tabs-boxed--many:dir(rtl) .tabs-boxed__list { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); }
+.tabs-boxed__list { gap: 2px; padding-inline: 8px; box-shadow: inset 0 -1px 0 var(--line, #e5e7eb); }
+.tabs-boxed__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.tabs-boxed__tab[aria-selected="true"] { border-color: var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--fg, #111318); }
+.tabs-boxed__tab:hover:not([aria-selected="true"]):not([aria-disabled="true"]) { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.tabs-boxed__tab:active:not([aria-selected="true"]):not([aria-disabled="true"]) { background: var(--line, #e5e7eb); }
+.tabs-boxed__panel { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg, #fff); }
+.tabs-boxed__why { margin: 0; padding: 12px 16px 0; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }
+@media (prefers-reduced-motion: reduce) { .tabs-boxed__tab, .tabs-boxed__tab::after { transition: none; } .tabs-boxed__spinner { animation: none; } }
+@media (forced-colors: active) { .tabs-boxed__tab[aria-selected="true"] { color: Highlight; text-decoration: underline 2px; text-underline-offset: 6px; } .tabs-boxed__tab[aria-selected="true"]::after { background: Highlight; } .tabs-boxed__tab[aria-disabled="true"] { color: GrayText; } .tabs-boxed__tab:focus-visible, .tabs-boxed__panel:focus-visible { outline-color: Highlight; } }

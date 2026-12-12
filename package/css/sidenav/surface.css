@@ -1,0 +1,46 @@
+/* UI Gallery · Side navigation · Soft surface · https://ganeshkumarb.github.io/Component-gallery/sidenav/#look-surface */
+.sidenav-surface { --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.sidenav-surface__head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.sidenav-surface__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.sidenav-surface__ws { display: grid; min-width: 0; }
+.sidenav-surface__ws .sidenav-surface__text { font-weight: 600; }
+.sidenav-surface__sub { overflow: hidden; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-surface__body { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; }
+.sidenav-surface__label { margin: 16px 8px 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; }
+.sidenav-surface__sep { height: 1px; margin: 8px; border: 0; background: var(--line, #e5e7eb); }
+.sidenav-surface__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-surface__list--sub { margin: 2px 0 4px; }
+.sidenav-surface__list--foot { margin-top: auto; padding: 8px 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.sidenav-surface__link { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 10px; border-radius: 6px; color: var(--fg, #111318); font-weight: 500; text-decoration: none; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
+.sidenav-surface__link::-webkit-details-marker { display: none; }
+.sidenav-surface__link--sub { padding-inline-start: 40px; font-weight: 400; }
+.sidenav-surface__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.sidenav-surface__link[aria-current] { font-weight: 600; }
+.sidenav-surface__icon { flex: none; width: 20px; height: 20px; color: var(--muted, #666e7b); }
+.sidenav-surface__link[aria-current] .sidenav-surface__icon { color: currentColor; }
+.sidenav-surface__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-surface__count { flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-surface__chev { flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); transition: transform .15s; }
+.sidenav-surface__section[open] > .sidenav-surface__link .sidenav-surface__chev { transform: rotate(90deg); }
+.sidenav-surface:dir(rtl) .sidenav-surface__chev { scale: -1 1; }
+.sidenav-surface:dir(rtl) .sidenav-surface__section[open] > .sidenav-surface__link .sidenav-surface__chev { transform: rotate(-90deg); }
+.sidenav-surface__link--holds .sidenav-surface__text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }
+.sidenav-surface__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-surface--s { --_k: calc(.89 * var(--density, 1)); font-size: 13px; }
+.sidenav-surface--l { --_k: calc(1.22 * var(--density, 1)); }
+.sidenav-surface--rail { --_w: 64px; }
+.sidenav-surface--rail .sidenav-surface__head { justify-content: center; padding-inline: 0; }
+.sidenav-surface--rail :is(.sidenav-surface__ws, .sidenav-surface__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-surface--rail .sidenav-surface__body { overflow: visible; }
+.sidenav-surface--rail .sidenav-surface__label { height: 1px; margin: 8px; overflow: hidden; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
+.sidenav-surface--rail .sidenav-surface__link { justify-content: center; padding: 0; }
+.sidenav-surface--rail .sidenav-surface__count { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
+.sidenav-surface--rail .sidenav-surface__link:hover > .sidenav-surface__text, .sidenav-surface--rail .sidenav-surface__link:focus-visible > .sidenav-surface__text { z-index: 2; top: 50%; inset-inline-start: calc(100% + 8px); width: auto; height: auto; padding: 4px 8px; overflow: visible; clip-path: none; border-radius: 6px; background: #111318; color: #fff; font-size: 12px; font-weight: 500; line-height: 16px; transform: translateY(-50%); }
+.sidenav-surface { border-radius: 12px; background: var(--bg-2, #f4f5f7); }
+.sidenav-surface :is(.sidenav-surface__label, .sidenav-surface__sub, .sidenav-surface__icon) { color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); }
+.sidenav-surface__count { background: var(--bg, #fff); }
+.sidenav-surface__link:hover:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); }
+.sidenav-surface__link:active:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg-2, #f4f5f7)); }
+.sidenav-surface__link[aria-current] { background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(16 24 40 / .08), 0 0 0 1px var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .sidenav-surface__link, .sidenav-surface__chev { transition: none; } }
+@media (forced-colors: active) { .sidenav-surface__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-surface__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-surface__link:focus-visible { outline: 2px solid Highlight; } .sidenav-surface__count { border: 1px solid CanvasText; } }

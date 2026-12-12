@@ -1,0 +1,33 @@
+/* UI Gallery · Description lists · Panel · https://ganeshkumarb.github.io/Component-gallery/description/#look-panel */
+.desc-panel { --_k: var(--density, 1); --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }
+.desc-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(4px * var(--_k)); }
+.desc-panel__title { margin: 0; font-size: 1.07em; font-weight: 600; line-height: 1.3; }
+.desc-panel__list { margin: 0; }
+.desc-panel__pair { display: grid; gap: 2px 16px; padding-block: calc(9px * var(--_k)); }
+.desc-panel--columns .desc-panel__pair { grid-template-columns: minmax(0, 10em) minmax(0, 1fr); align-items: baseline; }
+.desc-panel--stacked .desc-panel__pair { grid-template-columns: minmax(0, 1fr); }
+.desc-panel--grid .desc-panel__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.desc-panel__term { margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .93em; overflow-wrap: anywhere; }
+.desc-panel__value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; min-height: calc(24px * var(--_k)); margin: 0; }
+.desc-panel__text { min-width: 0; overflow-wrap: anywhere; }
+.desc-panel__text--mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .93em; }
+.desc-panel__text--num { font-variant-numeric: tabular-nums; }
+.desc-panel__text--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-style: italic; }
+.desc-panel__badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 13%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 500; white-space: nowrap; }
+.desc-panel__dot { width: 6px; height: 6px; border-radius: 50%; background: #067647; }
+.desc-panel__copy, .desc-panel__edit, .desc-panel__reveal { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(28px * var(--_k)); height: calc(28px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }
+.desc-panel__copy:hover, .desc-panel__edit:hover, .desc-panel__reveal:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.desc-panel__copy:active, .desc-panel__edit:active, .desc-panel__reveal:active { background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #fff)); }
+.desc-panel__copy:focus-visible, .desc-panel__edit:focus-visible, .desc-panel__reveal:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.desc-panel__edit { margin-inline-start: auto; }
+.desc-panel__copy--done { color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); }
+.desc-panel__skeleton { display: block; width: 60%; height: .9em; border-radius: 4px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 8%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: desc-panel-shimmer 1.4s ease-in-out infinite; }
+@keyframes desc-panel-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.desc-panel__sr, .desc-panel__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 400px) { .desc-panel--columns .desc-panel__pair { grid-template-columns: minmax(0, 1fr); } .desc-panel--grid .desc-panel__list { grid-template-columns: minmax(0, 1fr); } }
+.desc-panel--s { --_k: calc(.8 * var(--density, 1)); --_fs: 13px; }
+.desc-panel--l { --_k: calc(1.2 * var(--density, 1)); --_fs: 15px; }
+.desc-panel { padding: calc(14px * var(--_k)) calc(18px * var(--_k)); border-radius: 10px; background: var(--bg-2, #f4f5f7); }
+.desc-panel__pair + .desc-panel__pair { border-top: 1px solid var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .desc-panel__skeleton { animation: none; } }
+@media (forced-colors: active) { .desc-panel__badge { border: 1px solid CanvasText; } .desc-panel__dot { background: CanvasText; forced-color-adjust: none; } .desc-panel__copy, .desc-panel__edit, .desc-panel__reveal { border: 1px solid ButtonText; } .desc-panel__skeleton { background: GrayText; } }

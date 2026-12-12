@@ -1,0 +1,34 @@
+/* UI Gallery · Description lists · Brutalist · https://ganeshkumarb.github.io/Component-gallery/description/#look-brutalist */
+.desc-brutalist { --_k: var(--density, 1); --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }
+.desc-brutalist__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(4px * var(--_k)); }
+.desc-brutalist__title { margin: 0; font-size: 1.07em; font-weight: 600; line-height: 1.3; }
+.desc-brutalist__list { margin: 0; }
+.desc-brutalist__pair { display: grid; gap: 2px 16px; padding-block: calc(9px * var(--_k)); }
+.desc-brutalist--columns .desc-brutalist__pair { grid-template-columns: minmax(0, 10em) minmax(0, 1fr); align-items: baseline; }
+.desc-brutalist--stacked .desc-brutalist__pair { grid-template-columns: minmax(0, 1fr); }
+.desc-brutalist--grid .desc-brutalist__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.desc-brutalist__term { margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .93em; overflow-wrap: anywhere; }
+.desc-brutalist__value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; min-height: calc(24px * var(--_k)); margin: 0; }
+.desc-brutalist__text { min-width: 0; overflow-wrap: anywhere; }
+.desc-brutalist__text--mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .93em; }
+.desc-brutalist__text--num { font-variant-numeric: tabular-nums; }
+.desc-brutalist__text--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-style: italic; }
+.desc-brutalist__badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 13%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 500; white-space: nowrap; }
+.desc-brutalist__dot { width: 6px; height: 6px; border-radius: 50%; background: #067647; }
+.desc-brutalist__copy, .desc-brutalist__edit, .desc-brutalist__reveal { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(28px * var(--_k)); height: calc(28px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }
+.desc-brutalist__copy:hover, .desc-brutalist__edit:hover, .desc-brutalist__reveal:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.desc-brutalist__copy:active, .desc-brutalist__edit:active, .desc-brutalist__reveal:active { background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #fff)); }
+.desc-brutalist__copy:focus-visible, .desc-brutalist__edit:focus-visible, .desc-brutalist__reveal:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.desc-brutalist__edit { margin-inline-start: auto; }
+.desc-brutalist__copy--done { color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); }
+.desc-brutalist__skeleton { display: block; width: 60%; height: .9em; border-radius: 4px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 8%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: desc-brutalist-shimmer 1.4s ease-in-out infinite; }
+@keyframes desc-brutalist-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.desc-brutalist__sr, .desc-brutalist__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 400px) { .desc-brutalist--columns .desc-brutalist__pair { grid-template-columns: minmax(0, 1fr); } .desc-brutalist--grid .desc-brutalist__list { grid-template-columns: minmax(0, 1fr); } }
+.desc-brutalist--s { --_k: calc(.8 * var(--density, 1)); --_fs: 13px; }
+.desc-brutalist--l { --_k: calc(1.2 * var(--density, 1)); --_fs: 15px; }
+.desc-brutalist { --bg: #fff; --bg-2: #efefef; --fg: #111; --muted: #4a4a4a; --line: #111; --accent: #2f62e8; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 2px solid #111; background: #fff; box-shadow: 4px 4px 0 #111; color: #111; }
+.desc-brutalist__pair + .desc-brutalist__pair { border-top: 1.5px solid #111; }
+.desc-brutalist__title { font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .desc-brutalist__skeleton { animation: none; } }
+@media (forced-colors: active) { .desc-brutalist__badge { border: 1px solid CanvasText; } .desc-brutalist__dot { background: CanvasText; forced-color-adjust: none; } .desc-brutalist__copy, .desc-brutalist__edit, .desc-brutalist__reveal { border: 1px solid ButtonText; } .desc-brutalist__skeleton { background: GrayText; } }

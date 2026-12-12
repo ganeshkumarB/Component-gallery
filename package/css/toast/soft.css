@@ -1,0 +1,39 @@
+/* UI Gallery · Toasts · Soft · https://ganeshkumarb.github.io/Component-gallery/toast/#look-soft */
+.toast-soft { --_w: 360px; --_fy: 8px; position: fixed; z-index: 1000; inset-block: auto max(16px, env(safe-area-inset-bottom)); inset-inline: auto 16px; box-sizing: border-box; width: var(--_w); max-width: calc(100vw - 32px); margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; text-align: start; pointer-events: none; }
+.toast-soft--top { --_fy: -8px; inset-block: max(16px, env(safe-area-inset-top)) auto; }
+.toast-soft--center { inset-inline: 0; margin-inline: auto; }
+.toast-soft__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-soft--top .toast-soft__stack { flex-direction: column-reverse; }
+.toast-soft__toast { --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 6px; box-sizing: border-box; width: 100%; padding-block: 8px; padding-inline: 14px 8px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: toast-soft-in .2s ease-out; }
+@keyframes toast-soft-in { from { opacity: 0; transform: translateY(var(--_fy)); } }
+.toast-soft__toast--neutral { --_tl: #5d6679; --_ti: #c3c8d2; }
+.toast-soft__toast--info { --_tl: #2f62e8; --_ti: #8fb0ff; }
+.toast-soft__toast--success { --_tl: #067647; --_ti: #75e0a7; }
+.toast-soft__toast--warning { --_tl: #b54708; --_ti: #fec84b; }
+.toast-soft__toast--danger { --_tl: #b42318; --_ti: #fda29b; }
+.toast-soft__icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-block: 8px; margin-inline-end: 4px; color: color-mix(in srgb, var(--_t) 75%, var(--fg, #111318)); }
+.toast-soft__content { flex: 1; min-width: 0; padding-block: 8px; }
+.toast-soft__text { margin: 0; font-weight: 500; }
+.toast-soft__detail { margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.toast-soft__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-soft__action:hover { background: var(--bg-2, #f4f5f7); }
+.toast-soft__action:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-soft__action[aria-disabled="true"] { cursor: progress; }
+.toast-soft__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-soft__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-soft__close:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-soft :is(.toast-soft__action, .toast-soft__close):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-soft__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-soft__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: toast-soft-spin .7s linear infinite; }
+@keyframes toast-soft-spin { to { transform: rotate(1turn); } }
+.toast-soft__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--_t) 70%, transparent); transform-origin: left; animation: toast-soft-drain 6s linear forwards; }
+.toast-soft__timer:dir(rtl) { transform-origin: right; }
+.toast-soft__toast:hover .toast-soft__timer, .toast-soft__toast:focus-within .toast-soft__timer { animation-play-state: paused; }
+@keyframes toast-soft-drain { to { transform: scaleX(0); } }
+@media (max-width: 480px) { .toast-soft { inset-inline: 8px; width: auto; max-width: none; margin-inline: 0; } }
+.toast-soft__toast { border: 1px solid color-mix(in srgb, var(--_t) 30%, var(--bg, #fff)); border-radius: 10px; background: color-mix(in srgb, var(--_t) 9%, var(--bg, #fff)); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
+.toast-soft__detail { color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); }
+.toast-soft__action { color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); }
+.toast-soft__action:hover { background: color-mix(in srgb, var(--_t) 14%, transparent); }
+@media (prefers-reduced-motion: reduce) { .toast-soft__toast { animation: none; } .toast-soft__timer { animation: none; } .toast-soft__spin { animation-duration: 2.4s; } .toast-soft :is(.toast-soft__action, .toast-soft__close) { transition: none; } }
+@media (forced-colors: active) { .toast-soft__toast { border: 1px solid CanvasText; } .toast-soft__icon { color: CanvasText; } .toast-soft :is(.toast-soft__action, .toast-soft__close):focus-visible { outline-color: Highlight; } .toast-soft__timer { background: CanvasText; forced-color-adjust: none; } }

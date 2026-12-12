@@ -1,0 +1,56 @@
+/* UI Gallery · Selects & comboboxes · Soft fill · https://ganeshkumarb.github.io/Component-gallery/select/#look-soft */
+.select-soft { --_h: 40px; position: relative; display: grid; gap: 6px; width: 280px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.select-soft--s { --_h: 32px; }
+.select-soft--l { --_h: 48px; }
+.select-soft__label { font-family: inherit; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.select-soft__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.select-soft__anchor { position: relative; }
+.select-soft__control { box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: var(--_h); padding-inline: 12px; border-radius: 8px; border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: pointer; }
+.select-soft__control:hover { border-bottom-color: var(--fg, #111318); }
+.select-soft:has(.select-soft__field[aria-expanded="true"]) .select-soft__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); }
+.select-soft:has(.select-soft__field:focus-visible) .select-soft__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.select-soft__entry { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; padding-block: 3px; }
+.select-soft__field { flex: 1 1 64px; box-sizing: border-box; min-width: 0; height: calc(var(--_h) - 8px); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: inherit; }
+.select-soft__field:focus-visible { outline: none; }
+.select-soft__field::placeholder { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); opacity: 1; }
+.select-soft__value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-soft__value--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); }
+.select-soft__caret { flex: none; color: var(--muted, #666e7b); transition: transform .15s; pointer-events: none; }
+.select-soft:has(.select-soft__field[aria-expanded="true"]) .select-soft__caret { transform: rotate(180deg); }
+.select-soft__clear, .select-soft__chip-x { flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.select-soft__clear { width: 28px; height: 28px; border-radius: 6px; }
+.select-soft__clear[hidden] { display: none; }
+.select-soft__chip-x { width: 20px; height: 20px; border-radius: 4px; }
+.select-soft__clear:hover, .select-soft__chip-x:hover { background: color-mix(in srgb, var(--fg, #111318) 9%, transparent); color: var(--fg, #111318); }
+.select-soft__clear:focus-visible, .select-soft__chip-x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.select-soft__chip { display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 26px; padding-inline: 8px 2px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); font-size: 13px; }
+.select-soft__chip-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-soft__more { padding-inline: 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; white-space: nowrap; }
+.select-soft__pop { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 20; box-sizing: border-box; padding: 4px; border-radius: 10px; border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); }
+.select-soft__pop[hidden] { display: none; }
+.select-soft__list { max-height: 264px; overflow-y: auto; overscroll-behavior: contain; }
+.select-soft__group + .select-soft__group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e5e7eb); }
+.select-soft__heading { padding: 6px 8px 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 600; }
+.select-soft__option { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.select-soft__option:hover, .select-soft__option--active { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }
+.select-soft__option[aria-selected="true"] { font-weight: 600; }
+.select-soft__check { flex: none; color: var(--accent, #2f62e8); visibility: hidden; }
+.select-soft__option[aria-selected="true"] .select-soft__check { visibility: visible; }
+.select-soft__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.select-soft__meta { flex: none; max-width: 45%; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; text-align: end; }
+.select-soft__option[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.select-soft__option[aria-disabled="true"]:hover { background: transparent; }
+.select-soft__note { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 8px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; }
+.select-soft__spin { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: select-soft-spin .8s linear infinite; }
+@keyframes select-soft-spin { to { transform: rotate(360deg); } }
+.select-soft__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.select-soft__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.select-soft:has(.select-soft__field[aria-invalid="true"]) .select-soft__control { border-color: #e5484d; background: color-mix(in srgb, #e5484d 6%, var(--bg, #fff)); }
+.select-soft:has(.select-soft__field[aria-invalid="true"]:focus-visible) .select-soft__control { outline-color: #e5484d; }
+.select-soft:has(.select-soft__field[aria-invalid="true"]) .select-soft__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.select-soft:has(.select-soft__field:disabled) { color: var(--muted, #666e7b); }
+.select-soft:has(.select-soft__field:disabled) .select-soft__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.select-soft__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.select-soft__chip-x:disabled { display: none; }
+@media (prefers-reduced-motion: reduce) { .select-soft__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-soft__control, .select-soft__caret, .select-soft__clear, .select-soft__chip-x { transition: none; } }
+@media (forced-colors: active) { .select-soft__control, .select-soft__chip { border: 1px solid CanvasText; } .select-soft:has(.select-soft__field:focus-visible) .select-soft__control { outline: 2px solid Highlight; } .select-soft__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-soft__option[aria-selected="true"] .select-soft__check { color: Highlight; } }

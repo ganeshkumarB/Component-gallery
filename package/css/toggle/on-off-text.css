@@ -1,0 +1,15 @@
+/* UI Gallery · Toggles & switches · ON / OFF text · https://ganeshkumarb.github.io/Component-gallery/toggle/#look-on-off-text */
+.toggle-on-off-text { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none; }
+.toggle-on-off-text__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.toggle-on-off-text__track { position: relative; flex: none; width: 60px; height: 28px; border-radius: 14px; background: var(--muted, #666e7b); color: var(--bg, #fff); font-size: 11px; font-weight: 600; letter-spacing: .04em; transition: background-color .2s; }
+.toggle-on-off-text__track::before, .toggle-on-off-text__track::after { position: absolute; top: 0; line-height: 28px; }
+.toggle-on-off-text__track::before { content: "ON"; left: 10px; opacity: 0; transition: opacity .15s; }
+.toggle-on-off-text__track::after { content: "OFF"; right: 8px; transition: opacity .15s; }
+.toggle-on-off-text__thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .2s; }
+.toggle-on-off-text:hover .toggle-on-off-text__thumb { box-shadow: 0 2px 5px rgba(0, 0, 0, .35); }
+.toggle-on-off-text__input:checked + .toggle-on-off-text__track { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.toggle-on-off-text__input:checked + .toggle-on-off-text__track::before { opacity: 1; }
+.toggle-on-off-text__input:checked + .toggle-on-off-text__track::after { opacity: 0; }
+.toggle-on-off-text__input:checked + .toggle-on-off-text__track .toggle-on-off-text__thumb { transform: translateX(32px); }
+.toggle-on-off-text__input:focus-visible + .toggle-on-off-text__track { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toggle-on-off-text__input:disabled + .toggle-on-off-text__track { opacity: .5; cursor: not-allowed; }

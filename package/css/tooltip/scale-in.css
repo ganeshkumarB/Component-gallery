@@ -1,0 +1,9 @@
+/* UI Gallery · Tooltips & popovers · Scale from arrow · https://ganeshkumarb.github.io/Component-gallery/tooltip/#look-scale-in */
+.tip-scale-in { position: relative; display: inline-flex; }
+.tip-scale-in__trigger { height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: 500 14px/1 inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.tip-scale-in__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.tip-scale-in__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tip-scale-in__bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) scale(.85); transform-origin: 50% calc(100% + 5px); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, transform .15s cubic-bezier(.2, .8, .2, 1); }
+.tip-scale-in__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }
+.tip-scale-in:hover .tip-scale-in__bubble, .tip-scale-in:focus-within .tip-scale-in__bubble, .tip-scale-in--open .tip-scale-in__bubble { opacity: 1; visibility: visible; transform: translateX(-50%) scale(1); }
+@media (prefers-reduced-motion: reduce) { .tip-scale-in__bubble { transform: translateX(-50%); transition: opacity .15s, visibility .15s; } }

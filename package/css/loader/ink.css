@@ -1,0 +1,35 @@
+/* UI Gallery · Loaders & progress · Ink · https://ganeshkumarb.github.io/Component-gallery/loader/#look-ink */
+.loader-ink { --_fill: #2f62e8; --_track: #e5e7eb; --_h: 6px; --_w: 3px; --_d: 24px; --_r: 999px; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-ink--bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text text" "track cancel" "status status"; align-items: center; gap: 6px 12px; box-sizing: border-box; width: 100%; max-width: 420px; }
+.loader-ink--bar .loader-ink__text { grid-area: text; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; min-width: 0; }
+.loader-ink--bar .loader-ink__track { grid-area: track; position: relative; display: block; height: calc(var(--_h) * var(--_k, 1)); overflow: hidden; border-radius: var(--_r); background: var(--_track); }
+.loader-ink__fill { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--_fill); transition: width .3s ease; }
+.loader-ink--bar .loader-ink__cancel { grid-area: cancel; }
+.loader-ink--bar .loader-ink__status { grid-area: status; }
+.loader-ink--spinner { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-width: 100%; }
+.loader-ink--spinner .loader-ink__track { order: -1; flex: none; width: calc(var(--_d) * var(--_k, 1)); height: calc(var(--_d) * var(--_k, 1)); border-radius: 50%; background: conic-gradient(var(--_fill) calc(var(--_v, 0) * 1%), var(--_track) 0); -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - var(--_w) - .5px), #000 calc(100% - var(--_w))); mask: radial-gradient(farthest-side, #0000 calc(100% - var(--_w) - .5px), #000 calc(100% - var(--_w))); }
+.loader-ink--spinner .loader-ink__text { display: inline-flex; gap: 8px; min-width: 0; }
+.loader-ink--spinner .loader-ink__status { flex-basis: 100%; }
+.loader-ink--spinner .loader-ink__status:empty { display: contents; }
+.loader-ink__label { min-width: 0; overflow-wrap: anywhere; }
+.loader-ink__value { flex: none; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+.loader-ink__status { color: var(--muted, #666e7b); font-size: 12px; }
+.loader-ink__cancel { height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: 500 13px/1 inherit; cursor: pointer; }
+.loader-ink__cancel:hover { background: var(--bg-2, #f4f5f7); }
+.loader-ink__cancel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.loader-ink--bar.loader-ink--indeterminate .loader-ink__fill { width: 35%; animation: loader-ink-slide 1.3s ease-in-out infinite; }
+@keyframes loader-ink-slide { from { margin-inline-start: -35%; } to { margin-inline-start: 100%; } }
+.loader-ink--spinner.loader-ink--indeterminate .loader-ink__track { --_v: 28; animation: loader-ink-spin .8s linear infinite; }
+@keyframes loader-ink-spin { to { transform: rotate(360deg); } }
+.loader-ink--quiet .loader-ink__label, .loader-ink--quiet .loader-ink__value { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.loader-ink--quiet.loader-ink--bar { row-gap: 0; }
+.loader-ink--slow .loader-ink__status { color: var(--fg, #111318); }
+.loader-ink--done { --_fill: #067647; }
+.loader-ink--done .loader-ink__status { color: color-mix(in srgb, #067647 70%, var(--fg, #111318)); font-weight: 500; }
+.loader-ink--error { --_fill: #b42318; }
+.loader-ink--error .loader-ink__status { color: color-mix(in srgb, #b42318 75%, var(--fg, #111318)); font-weight: 500; }
+.loader-ink--s { --_k: calc(.67 * var(--density, 1)); font-size: 12px; }
+.loader-ink--l { --_k: calc(1.5 * var(--density, 1)); font-size: 14px; }
+.loader-ink { --_fill: var(--fg, #111318); --_track: var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .loader-ink__fill { transition: none; } .loader-ink--bar.loader-ink--indeterminate .loader-ink__fill { width: 100%; margin: 0; opacity: .45; animation: none; } .loader-ink--spinner.loader-ink--indeterminate .loader-ink__track { animation: none; } }
+@media (forced-colors: active) { .loader-ink__track { forced-color-adjust: none; background: Canvas; box-shadow: inset 0 0 0 1px CanvasText; } .loader-ink__fill { background: Highlight; } .loader-ink--spinner .loader-ink__track { background: conic-gradient(Highlight calc(var(--_v, 0) * 1%), CanvasText 0); } }

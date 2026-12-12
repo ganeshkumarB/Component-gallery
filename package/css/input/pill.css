@@ -1,0 +1,41 @@
+/* UI Gallery · Text inputs · Pill · https://ganeshkumarb.github.io/Component-gallery/input/#look-pill */
+.input-pill { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.input-pill__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.input-pill__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.input-pill__control { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 16px; border-radius: 999px; border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: text; }
+.input-pill__control:hover { border-color: var(--fg, #111318); }
+.input-pill:has(.input-pill__field:focus-visible) .input-pill__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8); }
+.input-pill__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: 38px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.input-pill__field:focus-visible { outline: none; }
+.input-pill__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.input-pill__field:is(textarea) { height: auto; min-height: 76px; padding-block: 9px; line-height: 20px; resize: vertical; }
+.input-pill__control:has(textarea) { align-items: flex-start; }
+.input-pill__field:-webkit-autofill { -webkit-text-fill-color: var(--fg, #111318); transition: background-color 9999s; }
+.input-pill__control:has(.input-pill__field:autofill) { background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); }
+.input-pill__icon, .input-pill__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); }
+.input-pill__affix { flex: none; color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }
+.input-pill__action { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.input-pill__action:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.input-pill__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.input-pill__action[aria-pressed="true"] { color: var(--accent, #2f62e8); }
+.input-pill__foot { display: flex; align-items: flex-start; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
+.input-pill__msg { display: flex; gap: 6px; margin: 0; overflow-wrap: anywhere; }
+.input-pill__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.input-pill[data-ug="field"]:not(.input-pill--success):not(:has(.input-pill__field[aria-invalid="true"])) .input-pill__msg svg { display: none; }
+.input-pill__count { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.input-pill:has(.input-pill__field[aria-invalid="true"]) .input-pill__control { border-color: #e5484d; background: var(--bg, #fff); }
+.input-pill:has(.input-pill__field[aria-invalid="true"]:focus-visible) .input-pill__control { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px #e5484d; }
+.input-pill:has(.input-pill__field[aria-invalid="true"]) :is(.input-pill__msg, .input-pill__count) { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.input-pill:has(.input-pill__field[aria-invalid="true"]) .input-pill__status { color: #e5484d; }
+.input-pill--success .input-pill__control { border-color: #22a06b; }
+.input-pill--success .input-pill__msg { color: color-mix(in srgb, #22a06b 72%, var(--fg, #111318)); font-weight: 500; }
+.input-pill--success .input-pill__status { color: #22a06b; }
+.input-pill__spin { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: input-pill-spin .8s linear infinite; }
+@keyframes input-pill-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .input-pill__spin { animation: none; border-top-color: var(--muted, #666e7b); } .input-pill__control, .input-pill__label { transition: none; } }
+.input-pill:has(.input-pill__field:disabled) { color: var(--muted, #666e7b); }
+.input-pill:has(.input-pill__field:disabled) .input-pill__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.input-pill__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.input-pill:has(.input-pill__field[readonly]) .input-pill__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.input-pill:has(.input-pill__field[readonly]:focus-visible) .input-pill__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+@media (forced-colors: active) { .input-pill__control { border: 1px solid CanvasText; } .input-pill:has(.input-pill__field:focus-visible) .input-pill__control { outline: 2px solid Highlight; } }

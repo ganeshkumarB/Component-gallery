@@ -1,0 +1,28 @@
+/* UI Gallery · Buttons · Brutalist · https://ganeshkumarb.github.io/Component-gallery/button/#look-brutalist */
+.btn-brutalist { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318)); --_t: #ffd60a; --_on: #111318; --_ink: #111318; position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 0; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; border: 2px solid var(--fg, #111318); background: var(--_t); color: var(--_on); box-shadow: 4px 4px 0 var(--fg, #111318); font-weight: 700; }
+.btn-brutalist--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
+.btn-brutalist--danger { --_t: #b42318; --_on: #fff; --_ink: color-mix(in srgb, #b42318 65%, var(--fg, #111318)); }
+.btn-brutalist:hover:not(:disabled):not([aria-disabled="true"]) { box-shadow: 2px 2px 0 var(--fg, #111318); transform: translate(2px, 2px); }
+.btn-brutalist:active:not(:disabled):not([aria-disabled="true"]) { box-shadow: 0 0 0 var(--fg, #111318); transform: translate(4px, 4px); }
+.btn-brutalist:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; outline-offset: 4px; }
+.btn-brutalist--s { min-height: 32px; padding: 6px 12px; gap: 6px; font-size: 13px; }
+.btn-brutalist--l { min-height: 48px; padding: 12px 20px; gap: 10px; font-size: 16px; }
+.btn-brutalist--block { display: flex; width: 100%; }
+.btn-brutalist--icon-only { width: 40px; padding: 0; }
+.btn-brutalist--icon-only.btn-brutalist--s { width: 32px; }
+.btn-brutalist--icon-only.btn-brutalist--l { width: 48px; }
+.btn-brutalist__icon, .btn-brutalist__arrow { flex: none; display: grid; place-items: center; }
+.btn-brutalist__arrow { transition: translate .15s; }
+.btn-brutalist:hover:not(:disabled):not([aria-disabled="true"]) .btn-brutalist__arrow { translate: 2px 0; }
+.btn-brutalist:dir(rtl) .btn-brutalist__arrow svg { transform: scaleX(-1); }
+.btn-brutalist:dir(rtl):hover:not(:disabled):not([aria-disabled="true"]) .btn-brutalist__arrow { translate: -2px 0; }
+.btn-brutalist__count { flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.btn-brutalist__wrap { display: inline-grid; justify-items: start; gap: 8px; }
+.btn-brutalist__why { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+.btn-brutalist:disabled, .btn-brutalist[aria-disabled="true"]:not(.btn-brutalist--loading) { opacity: .45; cursor: not-allowed; }
+.btn-brutalist--loading { cursor: progress; }
+.btn-brutalist--loading > :not(.btn-brutalist__spin) { opacity: 0; }
+.btn-brutalist__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-brutalist-spin .8s linear infinite; }
+@keyframes btn-brutalist-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-brutalist, .btn-brutalist__arrow { transition: none; } .btn-brutalist:hover:not(:disabled):not([aria-disabled="true"]), .btn-brutalist:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-brutalist:hover:not(:disabled):not([aria-disabled="true"]) .btn-brutalist__arrow { translate: none; } .btn-brutalist__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
+@media (forced-colors: active) { .btn-brutalist { border: 1px solid ButtonText; } .btn-brutalist:focus-visible { outline: 2px solid Highlight; } .btn-brutalist:disabled, .btn-brutalist[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }

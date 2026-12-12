@@ -1,0 +1,41 @@
+/* UI Gallery · File uploads · Soft · https://ganeshkumarb.github.io/Component-gallery/upload/#look-soft */
+.upload-soft { --_acc: var(--accent, #2f62e8); --_err: color-mix(in srgb, #d92d20 72%, var(--fg, #111318)); --_ok: color-mix(in srgb, #067647 80%, var(--fg, #111318)); display: grid; gap: 8px; box-sizing: border-box; width: min(100%, 440px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.upload-soft__label { font-weight: 600; }
+.upload-soft__zone { position: relative; display: grid; justify-items: center; gap: 4px; padding: 24px 16px; border: 1.5px solid transparent; border-radius: 10px; text-align: center; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.upload-soft__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.upload-soft__zone:has(.upload-soft__input:focus-visible) { outline: 2px solid var(--_acc); outline-offset: 2px; }
+.upload-soft__zone:has(.upload-soft__input[aria-invalid="true"]) { border-color: var(--_err); }
+.upload-soft__zone:has(.upload-soft__input:disabled), .upload-soft__input:disabled { cursor: not-allowed; }
+.upload-soft__zone:has(.upload-soft__input:disabled) { opacity: .55; }
+.upload-soft__icon { width: 20px; height: 20px; margin-bottom: 2px; color: var(--muted, #666e7b); }
+.upload-soft__cta { font-weight: 500; }
+.upload-soft__link { color: color-mix(in srgb, var(--_acc) 85%, var(--fg, #111318)); text-decoration: underline; text-underline-offset: 2px; }
+.upload-soft__hint { color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: 13px; }
+.upload-soft__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--_err); font-size: 13px; }
+.upload-soft__error svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.upload-soft__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.upload-soft__file { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: center; padding: 8px 6px 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); }
+.upload-soft__file--failed { border-color: color-mix(in srgb, var(--_err) 50%, var(--bg, #fff)); }
+.upload-soft__ficon { grid-row: 1 / span 3; align-self: start; width: 20px; height: 20px; color: var(--muted, #666e7b); }
+.upload-soft__name { grid-column: 2; grid-row: 1; display: flex; min-width: 0; font-weight: 500; }
+.upload-soft__base { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-soft__ext { flex: none; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.upload-soft__meta { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 4px; min-width: 0; color: var(--muted, #666e7b); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.upload-soft__state { flex: none; width: 14px; height: 14px; }
+.upload-soft__file--done .upload-soft__state { color: var(--_ok); }
+.upload-soft__file--failed .upload-soft__meta { color: var(--_err); }
+.upload-soft__bar { grid-column: 2; grid-row: 3; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--line, #e5e7eb); overflow: hidden; }
+.upload-soft__fill { display: block; width: calc(var(--_v, 0) * 1%); height: 100%; border-radius: inherit; background: var(--_acc); transition: width .3s ease; }
+.upload-soft__acts { grid-column: 3; grid-row: 1 / span 3; display: flex; align-items: center; gap: 2px; }
+.upload-soft__btn { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); font: inherit; cursor: pointer; }
+.upload-soft__btn svg { width: 16px; height: 16px; }
+.upload-soft__btn--text { padding: 0 8px; color: var(--_acc); font-size: 13px; font-weight: 600; }
+.upload-soft__btn:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.upload-soft__btn:focus-visible { outline: 2px solid var(--_acc); outline-offset: 2px; }
+.upload-soft__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.upload-soft__zone { background: var(--bg-2, #f4f5f7); }
+.upload-soft__zone:not(:has(:disabled)):hover { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); }
+.upload-soft--dragover .upload-soft__zone { border-color: var(--_acc); background: color-mix(in srgb, var(--_acc) 12%, var(--bg, #fff)); }
+@media (hover: none) and (pointer: coarse) { .upload-soft__or { display: none; } }
+@media (prefers-reduced-motion: reduce) { .upload-soft__zone, .upload-soft__fill { transition: none; } }
+@media (forced-colors: active) { .upload-soft__zone { border: 1px dashed CanvasText; } .upload-soft--dragover .upload-soft__zone { border-style: solid; border-color: Highlight; } .upload-soft__file { border: 1px solid CanvasText; } .upload-soft__bar { border: 1px solid CanvasText; } .upload-soft__fill { background: Highlight; forced-color-adjust: none; } }

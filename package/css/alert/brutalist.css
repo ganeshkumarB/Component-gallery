@@ -1,0 +1,39 @@
+/* UI Gallery · Alerts & toasts · Brutalist · https://ganeshkumarb.github.io/Component-gallery/alert/#look-brutalist */
+.alert-brutalist { --_k: var(--density, 1); --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }
+.alert-brutalist--info { --_t: var(--accent, #2f62e8); --_s: #2f62e8; --_on: #fff; --_tl: #8fb0ff; --_p: #dbeafe; }
+.alert-brutalist--success { --_t: var(--success, #067647); --_s: #067647; --_on: #fff; --_tl: #6ce9a6; --_p: #dcfce7; }
+.alert-brutalist--warning { --_t: var(--warning, #b54708); --_s: #b54708; --_on: #fff; --_tl: #fdb022; --_p: #fef0c7; }
+.alert-brutalist--danger { --_t: var(--danger, #b42318); --_s: #b42318; --_on: #fff; --_tl: #fda29b; --_p: #fee4e2; }
+.alert-brutalist__icon { display: grid; flex: none; place-items: center; height: calc(20px * var(--_fk)); color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); }
+.alert-brutalist__content { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.alert-brutalist__title { margin: 0; color: var(--fg, #111318); font-weight: 600; }
+.alert-brutalist__text { margin: 0; color: color-mix(in srgb, var(--fg, #111318) 78%, var(--bg, #fff)); }
+.alert-brutalist__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: calc(8px * var(--_k)); }
+.alert-brutalist__action { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(30px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_t) 35%, var(--line, #e5e7eb)); border-radius: 7px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s; }
+.alert-brutalist__action:hover:not(:disabled) { background: color-mix(in srgb, var(--_t) 10%, var(--bg, #fff)); }
+.alert-brutalist__action:active:not(:disabled) { transform: translateY(1px); }
+.alert-brutalist__action:disabled { cursor: progress; }
+.alert-brutalist__link { color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.alert-brutalist__link:hover { text-decoration-thickness: 2px; }
+.alert-brutalist__close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.alert-brutalist__close:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.alert-brutalist :is(.alert-brutalist__action, .alert-brutalist__close, .alert-brutalist__link):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.alert-brutalist__action:first-child:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.alert-brutalist__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: alert-brutalist-spin .7s linear infinite; }
+@keyframes alert-brutalist-spin { to { transform: rotate(1turn); } }
+.alert-brutalist--inline { align-items: center; max-width: none; }
+.alert-brutalist--inline .alert-brutalist__content { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.alert-brutalist--inline .alert-brutalist__text { flex: 1 1 220px; }
+.alert-brutalist--inline .alert-brutalist__actions { margin: 0; }
+.alert-brutalist--inline .alert-brutalist__icon { align-self: center; }
+.alert-brutalist--s { --_k: calc(.8 * var(--density, 1)); --_fk: .93; }
+.alert-brutalist--l { --_k: calc(1.2 * var(--density, 1)); --_fk: 1.05; }
+.alert-brutalist--l :is(.alert-brutalist__action, .alert-brutalist__close) { min-height: 44px; min-width: 44px; }
+.alert-brutalist { border: 2px solid #111; background: var(--_p); color: #111; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.alert-brutalist :is(.alert-brutalist__title, .alert-brutalist__text, .alert-brutalist__icon, .alert-brutalist__link, .alert-brutalist__close) { color: #111; }
+.alert-brutalist__action { border: 2px solid #111; border-radius: 0; background: #fffdf5; color: #111; }
+.alert-brutalist__action:hover:not(:disabled) { background: #111; color: #fffdf5; }
+.alert-brutalist__close { border-radius: 0; }
+.alert-brutalist__close:hover { background: rgba(0, 0, 0, .1); }
+@media (prefers-reduced-motion: reduce) { .alert-brutalist__action { transition: none; } .alert-brutalist__action:active:not(:disabled) { transform: none; } .alert-brutalist__spin { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .alert-brutalist { border: 1px solid CanvasText; } .alert-brutalist__icon { color: CanvasText; } :is(.alert-brutalist__action, .alert-brutalist__close, .alert-brutalist__link):focus-visible { outline-color: Highlight; } }

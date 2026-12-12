@@ -1,0 +1,28 @@
+/* UI Gallery · Buttons · Pill · https://ganeshkumarb.github.io/Component-gallery/button/#look-pill */
+.btn-pill { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318));  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 20px; border: 0; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; background: var(--_t); color: var(--_on); }
+.btn-pill--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
+.btn-pill--danger { --_t: #b42318; --_on: #fff; --_ink: color-mix(in srgb, #b42318 65%, var(--fg, #111318)); }
+.btn-pill:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 88%, var(--bg, #fff)); box-shadow: 0 6px 14px -8px var(--_t); transform: translateY(-1px); }
+.btn-pill:active:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 78%, var(--bg, #fff)); box-shadow: none; transform: none; }
+.btn-pill:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;  }
+.btn-pill--s { min-height: 32px; padding: 6px 16px; gap: 6px; font-size: 13px; }
+.btn-pill--l { min-height: 48px; padding: 12px 24px; gap: 10px; font-size: 16px; }
+.btn-pill--block { display: flex; width: 100%; }
+.btn-pill--icon-only { width: 40px; padding: 0; }
+.btn-pill--icon-only.btn-pill--s { width: 32px; }
+.btn-pill--icon-only.btn-pill--l { width: 48px; }
+.btn-pill__icon, .btn-pill__arrow { flex: none; display: grid; place-items: center; }
+.btn-pill__arrow { transition: translate .15s; }
+.btn-pill:hover:not(:disabled):not([aria-disabled="true"]) .btn-pill__arrow { translate: 2px 0; }
+.btn-pill:dir(rtl) .btn-pill__arrow svg { transform: scaleX(-1); }
+.btn-pill:dir(rtl):hover:not(:disabled):not([aria-disabled="true"]) .btn-pill__arrow { translate: -2px 0; }
+.btn-pill__count { flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.btn-pill__wrap { display: inline-grid; justify-items: start; gap: 8px; }
+.btn-pill__why { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+.btn-pill:disabled, .btn-pill[aria-disabled="true"]:not(.btn-pill--loading) { opacity: .45; cursor: not-allowed; }
+.btn-pill--loading { cursor: progress; }
+.btn-pill--loading > :not(.btn-pill__spin) { opacity: 0; }
+.btn-pill__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-pill-spin .8s linear infinite; }
+@keyframes btn-pill-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-pill, .btn-pill__arrow { transition: none; } .btn-pill:hover:not(:disabled):not([aria-disabled="true"]), .btn-pill:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-pill:hover:not(:disabled):not([aria-disabled="true"]) .btn-pill__arrow { translate: none; } .btn-pill__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
+@media (forced-colors: active) { .btn-pill { border: 1px solid ButtonText; } .btn-pill:focus-visible { outline: 2px solid Highlight; } .btn-pill:disabled, .btn-pill[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }

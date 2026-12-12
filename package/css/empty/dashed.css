@@ -1,0 +1,28 @@
+/* UI Gallery · Empty states · Dashed · https://ganeshkumarb.github.io/Component-gallery/empty/#look-dashed */
+.empty-dashed { --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: var(--density, 1); --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }
+.empty-dashed--start { align-items: flex-start; max-width: none; text-align: start; }
+.empty-dashed--done { --_tone: #067647; }
+.empty-dashed--error { --_tone: #b42318; }
+.empty-dashed--access { --_tone: #b54708; }
+.empty-dashed__icon { display: grid; flex: none; place-items: center; width: calc(44px * var(--_k)); height: calc(44px * var(--_k)); margin-bottom: calc(14px * var(--_k)); border-radius: 50%; background: color-mix(in srgb, var(--_tone) 12%, var(--_panel)); color: color-mix(in srgb, var(--_tone) 75%, var(--_ink)); }
+.empty-dashed__icon svg { width: 48%; height: 48%; }
+.empty-dashed__title { max-width: 36ch; margin: 0; font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 1.3; text-wrap: balance; overflow-wrap: break-word; }
+.empty-dashed__help { max-width: 46ch; margin: 6px 0 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }
+.empty-dashed__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: calc(18px * var(--_k)); }
+.empty-dashed--start .empty-dashed__actions { justify-content: flex-start; }
+.empty-dashed__action { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: 500 13px/1 inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.empty-dashed__action:hover { background: color-mix(in srgb, var(--_ac) 84%, #000); }
+.empty-dashed__action:active { transform: translateY(1px); }
+.empty-dashed__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.empty-dashed__action[aria-disabled="true"] { cursor: progress; opacity: .75; transform: none; }
+.empty-dashed__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: empty-dashed-spin .8s linear infinite; }
+@keyframes empty-dashed-spin { to { transform: rotate(360deg); } }
+.empty-dashed__link { color: color-mix(in srgb, var(--_ac) 72%, var(--_ink)); font-weight: 500; text-underline-offset: 3px; }
+.empty-dashed__link:hover { text-decoration-thickness: 2px; }
+.empty-dashed__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 2px; }
+.empty-dashed--s { --_k: calc(.7 * var(--density, 1)); --_fk: .92; }
+.empty-dashed--l { --_k: calc(1.35 * var(--density, 1)); --_fk: 1.2; }
+.empty-dashed { border: 1.5px dashed var(--line, #e5e7eb); border-radius: 12px; }
+.empty-dashed__icon { background: var(--_panel); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .empty-dashed__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
+@media (forced-colors: active) { .empty-dashed__icon { border: 1px solid CanvasText; } .empty-dashed__action { border: 1px solid ButtonText; } }

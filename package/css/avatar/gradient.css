@@ -1,0 +1,30 @@
+/* UI Gallery · Avatars · Gradient · https://ganeshkumarb.github.io/Component-gallery/avatar/#look-gradient */
+.avatar-gradient { --_s: 40px; position: relative; display: inline-grid; flex: none; width: var(--_s); height: var(--_s); vertical-align: middle; }
+.avatar-gradient--c0 { --_bg: #dbe4ff; --_ink: #1d3a8a; }
+.avatar-gradient--c1 { --_bg: #d3f5e3; --_ink: #0b5a35; }
+.avatar-gradient--c2 { --_bg: #fde9c8; --_ink: #7a3b05; }
+.avatar-gradient--c3 { --_bg: #fde0e4; --_ink: #8a1538; }
+.avatar-gradient--c4 { --_bg: #e9e1ff; --_ink: #4c2a9c; }
+.avatar-gradient--c5 { --_bg: #ccf2f0; --_ink: #0d5452; }
+.avatar-gradient__face { display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-size: calc(var(--_s) * .38); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; user-select: none; }
+.avatar-gradient--square .avatar-gradient__face { border-radius: 25%; }
+.avatar-gradient__status { position: absolute; inset-inline-end: 0; bottom: 0; box-sizing: border-box; width: max(8px, calc(var(--_s) * .28)); height: max(8px, calc(var(--_s) * .28)); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-gradient--square .avatar-gradient__status { inset-inline-end: -2px; bottom: -2px; }
+.avatar-gradient__status--online { background: #12b76a; }
+.avatar-gradient__status--away { background: radial-gradient(circle at 28% 28%, var(--bg, #fff) 0 34%, #f79009 35%); }
+.avatar-gradient__status--busy { background: #d92d20; }
+.avatar-gradient__status--busy::after { content: ""; position: absolute; inset: 42% 22%; border-radius: 1px; background: #fff; }
+.avatar-gradient__status--offline { background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), inset 0 0 0 2px #98a2b3; }
+.avatar-gradient__count { position: absolute; top: -4px; inset-inline-end: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #b42318; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-gradient--unnamed .avatar-gradient__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.avatar-gradient--off .avatar-gradient__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1.5px var(--line, #e5e7eb); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.avatar-gradient--loading .avatar-gradient__face { background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: avatar-gradient-shimmer 1.4s ease-in-out infinite; }
+@keyframes avatar-gradient-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.avatar-gradient--s { --_s: 28px; }
+.avatar-gradient--s .avatar-gradient__count { top: -6px; }
+.avatar-gradient--l { --_s: 56px; }
+.avatar-gradient--xl { --_s: 80px; }
+.avatar-gradient--xl .avatar-gradient__face { font-size: 28px; }
+.avatar-gradient__face { background: linear-gradient(135deg, color-mix(in srgb, var(--_ink) 78%, #fff), var(--_ink)); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .avatar-gradient--loading .avatar-gradient__face { animation: none; } }
+@media (forced-colors: active) { .avatar-gradient__face { border: 1px solid CanvasText; } .avatar-gradient__status, .avatar-gradient__count { forced-color-adjust: none; } }

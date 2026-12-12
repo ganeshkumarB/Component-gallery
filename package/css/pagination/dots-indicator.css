@@ -1,0 +1,9 @@
+/* UI Gallery · Pagination · Dots indicator · https://ganeshkumarb.github.io/Component-gallery/pagination/#look-dots-indicator */
+.pager-dots-indicator { display: inline-flex; align-items: center; gap: 4px; padding: 4px; }
+.pager-dots-indicator__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pager-dots-indicator__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: var(--muted, #666e7b); opacity: .4; transform: translate(-50%, -50%); transition: width .2s ease-out, opacity .15s, background-color .15s; }
+.pager-dots-indicator__dot:hover::before { opacity: .8; }
+.pager-dots-indicator__dot:active::before { transform: translate(-50%, -50%) scale(.85); }
+.pager-dots-indicator__dot[aria-current="page"]::before { width: 20px; background: var(--fg, #111318); opacity: 1; }
+.pager-dots-indicator__dot:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .pager-dots-indicator__dot::before { transition: none; } }

@@ -1,0 +1,44 @@
+/* UI Gallery · Text inputs · Underline · https://ganeshkumarb.github.io/Component-gallery/input/#look-underline */
+.input-underline { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.input-underline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.input-underline__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.input-underline__control { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 0px; border-radius: 0; border: 0; border-bottom: 1px solid var(--muted, #666e7b); background: transparent; transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: text; }
+.input-underline__control:hover { border-bottom-color: var(--fg, #111318); }
+.input-underline:has(.input-underline__field:focus-visible) .input-underline__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
+.input-underline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: 38px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.input-underline__field:focus-visible { outline: none; }
+.input-underline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.input-underline__field:is(textarea) { height: auto; min-height: 76px; padding-block: 9px; line-height: 20px; resize: vertical; }
+.input-underline__control:has(textarea) { align-items: flex-start; }
+.input-underline__field:-webkit-autofill { -webkit-text-fill-color: var(--fg, #111318); transition: background-color 9999s; }
+.input-underline__control:has(.input-underline__field:autofill) { background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); }
+.input-underline__icon, .input-underline__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); }
+.input-underline__affix { flex: none; color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }
+.input-underline__action { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.input-underline__action:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.input-underline__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.input-underline__action[aria-pressed="true"] { color: var(--accent, #2f62e8); }
+.input-underline__foot { display: flex; align-items: flex-start; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
+.input-underline__msg { display: flex; gap: 6px; margin: 0; overflow-wrap: anywhere; }
+.input-underline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.input-underline[data-ug="field"]:not(.input-underline--success):not(:has(.input-underline__field[aria-invalid="true"])) .input-underline__msg svg { display: none; }
+.input-underline__count { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.input-underline:has(.input-underline__field[aria-invalid="true"]) .input-underline__control { border-bottom-color: #e5484d; box-shadow: inset 0 -2px 0 #e5484d; }
+.input-underline:has(.input-underline__field[aria-invalid="true"]:focus-visible) .input-underline__control { border-bottom-color: #e5484d; box-shadow: inset 0 -2px 0 #e5484d; }
+.input-underline:has(.input-underline__field[aria-invalid="true"]) :is(.input-underline__msg, .input-underline__count) { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.input-underline:has(.input-underline__field[aria-invalid="true"]) .input-underline__status { color: #e5484d; }
+.input-underline--success .input-underline__control { border-bottom-color: #22a06b; }
+.input-underline--success .input-underline__msg { color: color-mix(in srgb, #22a06b 72%, var(--fg, #111318)); font-weight: 500; }
+.input-underline--success .input-underline__status { color: #22a06b; }
+.input-underline__spin { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: input-underline-spin .8s linear infinite; }
+@keyframes input-underline-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .input-underline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .input-underline__control, .input-underline__label { transition: none; } }
+.input-underline:has(.input-underline__field:disabled) { color: var(--muted, #666e7b); }
+.input-underline:has(.input-underline__field:disabled) .input-underline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.input-underline__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.input-underline:has(.input-underline__field[readonly]) .input-underline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.input-underline:has(.input-underline__field[readonly]:focus-visible) .input-underline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+@media (forced-colors: active) { .input-underline__control { border: 1px solid CanvasText; } .input-underline:has(.input-underline__field:focus-visible) .input-underline__control { outline: 2px solid Highlight; } }
+.input-underline__action { margin-inline-end: 0; }
+.input-underline:has(.input-underline__field[readonly]) .input-underline__control { background: transparent; border-bottom: 1px dashed var(--muted, #666e7b); }
+.input-underline:has(.input-underline__field:disabled) .input-underline__control { background: transparent; border-bottom: 1px dotted var(--muted, #666e7b); }

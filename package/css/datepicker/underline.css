@@ -1,0 +1,65 @@
+/* UI Gallery · Date pickers · Underline · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-underline */
+.date-underline { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: var(--fg, #111318); --_on: var(--bg, #fff); --_band: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-underline--range { width: 320px; }
+.date-underline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.date-underline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.date-underline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.date-underline__field:focus-visible { outline: none; }
+.date-underline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-underline__dash { flex: none; color: var(--muted, #666e7b); }
+.date-underline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-underline__toggle:hover, .date-underline__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.date-underline__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-underline__toggle:disabled { cursor: not-allowed; }
+.date-underline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-underline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.date-underline:has(.date-underline__field[aria-invalid="true"]) .date-underline__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
+.date-underline:has(.date-underline__field[aria-invalid="true"]) .date-underline__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.date-underline:has(.date-underline__field:disabled) { color: var(--muted, #666e7b); }
+.date-underline:has(.date-underline__field:disabled) .date-underline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.date-underline:has(.date-underline__field[readonly]) .date-underline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.date-underline:has(.date-underline__field[readonly]:focus-visible) .date-underline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.date-underline__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-underline-in .14s ease-out; }
+.date-underline__pop[hidden] { display: none; }
+@keyframes date-underline-in { from { opacity: 0; transform: translateY(-4px); } }
+.date-underline__head { display: flex; align-items: center; gap: 8px; }
+.date-underline__month { flex: 1; font-size: calc(14px * var(--_k)); font-weight: 600; text-align: center; }
+.date-underline__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.date-underline__nav:hover { background: var(--bg-2, #f4f5f7); }
+.date-underline__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-underline:dir(rtl) .date-underline__nav svg { transform: scaleX(-1); }
+.date-underline__grid { border-collapse: collapse; table-layout: fixed; }
+.date-underline__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
+.date-underline__cell { padding: 1px 0; text-align: center; }
+.date-underline__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
+.date-underline__cell:not(.date-underline__cell--sel):not(.date-underline__cell--start):not(.date-underline__cell--end) > .date-underline__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
+.date-underline__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-underline__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-underline__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-underline__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-underline__cell--sel .date-underline__day, .date-underline__cell--start .date-underline__day, .date-underline__cell--end .date-underline__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
+.date-underline__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
+.date-underline__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-underline__cell--end { background: linear-gradient(to left, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-underline__cell--start.date-underline__cell--end { background: none; }
+.date-underline:dir(rtl) .date-underline__cell--start { background: linear-gradient(to left, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-underline:dir(rtl) .date-underline__cell--end { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-underline__presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.date-underline__preset { min-height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 12px; cursor: pointer; }
+.date-underline__foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line, #e5e7eb); }
+.date-underline__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.date-underline__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+:is(.date-underline__preset, .date-underline__btn):hover { background: var(--bg-2, #f4f5f7); }
+.date-underline__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+:is(.date-underline__preset, .date-underline__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+:is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: translateY(1px); }
+.date-underline--s { --_k: calc(.89 * var(--density, 1)); }
+.date-underline--l { --_k: calc(1.22 * var(--density, 1)); }
+.date-underline__control { padding-inline: 0; border-bottom: 1px solid var(--muted, #666e7b); }
+.date-underline__control:hover { border-bottom-color: var(--fg, #111318); }
+.date-underline:has(.date-underline__field:focus-visible) .date-underline__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
+.date-underline:has(.date-underline__field[readonly]) .date-underline__control, .date-underline:has(.date-underline__field:disabled) .date-underline__control { background: transparent; border-bottom: 1px dashed var(--muted, #666e7b); }
+.date-underline__pop { border-top: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 0 14px 30px -10px rgba(16, 24, 40, .22); }
+.date-underline__month { font-size: calc(15px * var(--_k)); letter-spacing: -.01em; }
+@media (prefers-reduced-motion: reduce) { .date-underline__pop { animation: none; } .date-underline__control, .date-underline__toggle, .date-underline__day { transition: none; } :is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: none; } }
+@media (forced-colors: active) { .date-underline__control, .date-underline__pop { border: 1px solid CanvasText; } .date-underline__cell--sel .date-underline__day, .date-underline__cell--start .date-underline__day, .date-underline__cell--end .date-underline__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-underline__cell--in, .date-underline__cell--start, .date-underline__cell--end { background: none; } .date-underline__cell--in .date-underline__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-underline__day[aria-current="date"] { border: 1px solid CanvasText; } }

@@ -1,0 +1,42 @@
+/* UI Gallery · Toggles & switches · Outlined · https://ganeshkumarb.github.io/Component-gallery/toggle/#look-outlined */
+.toggle-outlined { --_w: 44px; --_h: 26px; --_t: 14px; --_i: 4px; --_b: 2px; --_r: 26px; --_k: var(--density, 1); --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }
+.toggle-outlined:dir(rtl) { --_dir: -1; }
+.toggle-outlined__control { position: relative; display: inline-flex; align-items: flex-start; gap: var(--_gap); max-width: 100%; padding-block: 6px; cursor: pointer; user-select: none; }
+.toggle-outlined__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.toggle-outlined__track { position: relative; flex: none; box-sizing: border-box; width: calc(var(--_w) * var(--_k)); height: calc(var(--_h) * var(--_k)); margin-block-start: calc((var(--_r) - var(--_h)) * var(--_k) / 2); border-radius: 13px; transition: background-color .2s, border-color .2s, box-shadow .2s, opacity .2s; border: 2px solid var(--muted, #666e7b); background: transparent; }
+.toggle-outlined__thumb { position: absolute; top: 50%; inset-inline-start: calc(var(--_i) * var(--_k)); display: grid; place-items: center; width: calc(var(--_t) * var(--_k)); height: calc(var(--_t) * var(--_k)); margin-top: calc(var(--_t) * var(--_k) / -2); border-radius: 50%; color: var(--bg, #fff); transform: translateX(calc(var(--_x, 0px) * var(--_dir))); transition: transform .2s, background-color .2s, box-shadow .15s, scale .12s; background: var(--muted, #666e7b); }
+.toggle-outlined__input:checked + .toggle-outlined__track { border-color: var(--accent, #2f62e8); }
+.toggle-outlined__input:checked + .toggle-outlined__track .toggle-outlined__thumb { --_x: calc((var(--_w) - 2 * var(--_b) - var(--_t) - 2 * var(--_i)) * var(--_k)); color: var(--on-accent, #fff); background: var(--accent, #2f62e8); }
+.toggle-outlined__thumb svg { width: calc(var(--_t) * var(--_k) * .62); height: calc(var(--_t) * var(--_k) * .62); }
+.toggle-outlined__on { display: none; }
+.toggle-outlined__input:checked + .toggle-outlined__track .toggle-outlined__on { display: block; }
+.toggle-outlined__input:checked + .toggle-outlined__track .toggle-outlined__off { display: none; }
+.toggle-outlined__control:hover .toggle-outlined__input:not(:checked):not(:disabled):not([aria-disabled="true"]) + .toggle-outlined__track { border-color: var(--fg, #111318); }
+.toggle-outlined__control:hover .toggle-outlined__input:not(:disabled):not([aria-disabled="true"]) + .toggle-outlined__track .toggle-outlined__thumb {  }
+.toggle-outlined__control:active .toggle-outlined__input:not(:disabled):not([aria-disabled="true"]) + .toggle-outlined__track .toggle-outlined__thumb { scale: .88; }
+.toggle-outlined__input:focus-visible + .toggle-outlined__track { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toggle-outlined__text { display: grid; gap: 2px; min-width: 0; padding-block-start: max(0px, calc((var(--_r) * var(--_k) - var(--_lh)) / 2)); overflow-wrap: anywhere; }
+.toggle-outlined__label { font-weight: 500; }
+.toggle-outlined__state { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.toggle-outlined__state-on { display: none; color: var(--fg, #111318); }
+.toggle-outlined__input:checked ~ .toggle-outlined__text .toggle-outlined__state-on { display: inline; }
+.toggle-outlined__input:checked ~ .toggle-outlined__text .toggle-outlined__state-off { display: none; }
+.toggle-outlined__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.toggle-outlined__desc svg { margin-inline-end: 4px; vertical-align: -2px; }
+.toggle-outlined--row .toggle-outlined__control { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 16px; width: 100%; }
+.toggle-outlined--s { --_k: calc(.75 * var(--density, 1)); --_lh: 18px; --_gap: 8px; font-size: 13px; }
+.toggle-outlined--s .toggle-outlined__control { padding-block: 8px; }
+.toggle-outlined--l { --_k: calc(1.2 * var(--density, 1)); --_lh: 24px; --_gap: 12px; font-size: 16px; }
+.toggle-outlined--l .toggle-outlined__control { min-height: 44px; box-sizing: border-box; padding-block: 8px; }
+.toggle-outlined__control:has(.toggle-outlined__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.toggle-outlined__input:disabled + .toggle-outlined__track { opacity: .5; }
+.toggle-outlined__control:has(.toggle-outlined__input[aria-busy="true"]) { cursor: progress; }
+.toggle-outlined__input[aria-busy="true"] + .toggle-outlined__track { opacity: .7; }
+.toggle-outlined__msg { display: flex; gap: 6px; margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }
+.toggle-outlined:not(.toggle-outlined--row) .toggle-outlined__msg { padding-inline-start: calc(var(--_w) * var(--_k) + var(--_gap)); }
+.toggle-outlined__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.toggle-outlined__msg--error { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); }
+.toggle-outlined__spinner { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: 2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: toggle-outlined-spin .8s linear infinite; }
+@keyframes toggle-outlined-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .toggle-outlined__track, .toggle-outlined__thumb { transition: none; } .toggle-outlined__control:active .toggle-outlined__input:not(:disabled):not([aria-disabled="true"]) + .toggle-outlined__track .toggle-outlined__thumb { scale: none; } .toggle-outlined__spinner { animation: none; } }
+@media (forced-colors: active) { .toggle-outlined__track { forced-color-adjust: none; border-color: ButtonText; background: Canvas; box-shadow: inset 0 0 0 1px ButtonText; } .toggle-outlined__thumb { forced-color-adjust: none; background: ButtonText; color: Canvas; } .toggle-outlined__input:checked + .toggle-outlined__track { border-color: Highlight; background: Highlight; box-shadow: none; } .toggle-outlined__input:checked + .toggle-outlined__track .toggle-outlined__thumb { background: HighlightText; color: Highlight; } .toggle-outlined__input:disabled + .toggle-outlined__track { border-color: GrayText; box-shadow: inset 0 0 0 1px GrayText; } .toggle-outlined__input:focus-visible + .toggle-outlined__track { outline-color: Highlight; } }

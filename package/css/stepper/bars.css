@@ -1,0 +1,49 @@
+/* UI Gallery · Steppers & progress steps · Bars · https://ganeshkumarb.github.io/Component-gallery/stepper/#look-bars */
+.step-bars { --_m: 4px; --_k: var(--density, 1); --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.step-bars__count { margin: 0 0 12px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }
+.step-bars__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.step-bars__item { position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #666e7b); }
+.step-bars__item:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--_m) * var(--_k) / 2 - 0.0px); inset-inline: calc(var(--_m) * var(--_k) + 8px) 8px; height: 0px; background: var(--line, #e5e7eb); }
+.step-bars__step { display: grid; grid-template-columns: calc(var(--_m) * var(--_k)) minmax(0, 1fr); row-gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.step-bars__step--link { border-radius: 6px; cursor: pointer; }
+.step-bars__step--link:hover .step-bars__label { text-decoration: underline; text-underline-offset: 3px; }
+.step-bars__step--link:active { opacity: .75; }
+.step-bars__step--link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; }
+.step-bars__marker { display: grid; place-items: center; box-sizing: border-box; width: calc(var(--_m) * var(--_k)); height: calc(var(--_m) * var(--_k)); border-radius: 2px; font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.step-bars__text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; grid-column: 1 / -1; min-width: 0; padding-inline-end: 12px; overflow-wrap: break-word; }
+.step-bars__label { font-size: calc(14px * var(--_fk)); font-weight: 500; }
+.step-bars__item--current, .step-bars__item--done { color: var(--fg, #111318); }
+.step-bars__item--current .step-bars__label { font-weight: 600; }
+.step-bars__optional { color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }
+.step-bars__desc, .step-bars__error { flex-basis: 100%; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }
+.step-bars__error { color: var(--danger, #b42318); }
+.step-bars__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.step-bars__spinner { box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: step-bars-spin .7s linear infinite; }
+@keyframes step-bars-spin { to { transform: rotate(1turn); } }
+.step-bars--vertical .step-bars__list { flex-direction: column; }
+.step-bars--vertical .step-bars__item:not(:last-child) { padding-bottom: 20px; }
+.step-bars--vertical .step-bars__item:not(:last-child)::after { top: calc(var(--_m) * var(--_k) + 4px); bottom: 4px; inset-inline: calc(var(--_m) * var(--_k) / 2 - 0.0px) auto; width: 0px; height: auto; }
+.step-bars--vertical .step-bars__step { column-gap: 12px; }
+.step-bars--vertical .step-bars__text { grid-column: 2; padding-block-start: max(0px, (var(--_m) * var(--_k) - 20px) / 2); }
+.step-bars--dots { --_m: 12px; }
+.step-bars--dots .step-bars__marker > * { display: none; }
+.step-bars--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; }
+.step-bars--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }
+.step-bars--l .step-bars__step--link { min-height: 44px; }
+.step-bars__item:not(:last-child)::after { display: none; }
+.step-bars__list { gap: 4px; }
+.step-bars__step { grid-template-columns: minmax(0, 1fr); }
+.step-bars__marker { width: 100%; height: 4px; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
+.step-bars__marker > * { display: none; }
+.step-bars__item--done .step-bars__marker { background: var(--accent, #2f62e8); }
+.step-bars__item--current .step-bars__marker { background: linear-gradient(to right, var(--accent, #2f62e8) 50%, var(--line, #e5e7eb) 0); }
+.step-bars:dir(rtl) .step-bars__item--current .step-bars__marker { background: linear-gradient(to left, var(--accent, #2f62e8) 50%, var(--line, #e5e7eb) 0); }
+.step-bars__item--error .step-bars__marker { background: var(--danger, #b42318); }
+.step-bars__text { grid-column: 1; }
+.step-bars--vertical .step-bars__step { grid-template-columns: 4px minmax(0, 1fr); }
+.step-bars--vertical .step-bars__marker { width: 4px; height: auto; align-self: stretch; }
+.step-bars--vertical .step-bars__item--current .step-bars__marker { background: linear-gradient(to bottom, var(--accent, #2f62e8) 50%, var(--line, #e5e7eb) 0); }
+.step-bars--vertical .step-bars__text { grid-column: 2; padding-block: 0 4px; }
+.step-bars__item--error .step-bars__marker { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .step-bars__spinner { animation-duration: 2s; } }
+@media (forced-colors: active) { .step-bars__marker { border: 1px solid CanvasText; } .step-bars__item--current .step-bars__marker { background: Highlight; color: HighlightText; forced-color-adjust: none; } .step-bars__item--done::after { background: CanvasText; } .step-bars__step--link:focus-visible { outline-color: Highlight; } }

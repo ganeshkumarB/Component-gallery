@@ -1,0 +1,45 @@
+/* UI Gallery · Sliders · Notch · https://ganeshkumarb.github.io/Component-gallery/slider/#look-notch */
+.slider-notch { --_k: 20px; --_kw: var(--_k); --_h: 28px; --_th: 4px; --_r: 0; --_a: 0; --_b: 0; --_to: to right; --_fill: var(--accent, #2f62e8); --_rail: color-mix(in srgb, var(--muted, #666e7b) 30%, var(--bg, #fff)); --_err: color-mix(in srgb, #d92d20 72%, var(--fg, #111318)); display: grid; gap: 8px; box-sizing: border-box; width: min(100%, 360px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.slider-notch:dir(rtl) { --_to: to left; }
+.slider-notch--range { --_r: 1; }
+.slider-notch__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.slider-notch__label { font-weight: 600; }
+.slider-notch__value { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider-notch__row { display: flex; align-items: center; gap: 12px; }
+.slider-notch__control { position: relative; flex: 1; min-width: 0; height: var(--_h); }
+.slider-notch__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: var(--_th); margin-top: calc(var(--_th) / -2); box-sizing: border-box; border-radius: 999px; background: linear-gradient(var(--_to), var(--_rail) calc((var(--_k) / 2 + (100% - var(--_k)) * var(--_a) / 100) * var(--_r)), var(--_fill) 0, var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-notch__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
+.slider-notch--range .slider-notch__input { pointer-events: none; }
+.slider-notch__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-notch__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-notch__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-top: calc((var(--_h) - var(--_k)) / 2); }
+.slider-notch__input::-webkit-slider-thumb { box-sizing: border-box; width: var(--_kw); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(0 0 0 / .2); pointer-events: auto; cursor: grab; transition: transform .15s, box-shadow .15s; }
+.slider-notch__input::-moz-range-thumb { box-sizing: border-box; width: var(--_kw); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(0 0 0 / .2); pointer-events: auto; cursor: grab; transition: transform .15s, box-shadow .15s; }
+.slider-notch__input:hover::-webkit-slider-thumb { box-shadow: 0 0 0 6px color-mix(in srgb, var(--_fill) 18%, transparent); }
+.slider-notch__input:hover::-moz-range-thumb { box-shadow: 0 0 0 6px color-mix(in srgb, var(--_fill) 18%, transparent); }
+.slider-notch__input:focus-visible { outline: none; }
+.slider-notch__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8); }
+.slider-notch__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8); }
+.slider-notch__input:active::-webkit-slider-thumb { transform: scale(1.12); cursor: grabbing; }
+.slider-notch__input:active::-moz-range-thumb { transform: scale(1.12); cursor: grabbing; }
+.slider-notch__input:disabled { cursor: not-allowed; }
+.slider-notch:has(.slider-notch__input:disabled) { opacity: .5; }
+.slider-notch:has(.slider-notch__input[aria-invalid="true"]) { --_fill: var(--_err); }
+.slider-notch__ticks { position: absolute; inset-inline: calc(var(--_k) / 2); top: calc(50% + var(--_th) / 2 + 3px); display: flex; justify-content: space-between; pointer-events: none; }
+.slider-notch__ticks i { width: 1px; height: 5px; background: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); }
+.slider-notch--ticks .slider-notch__control { height: calc(var(--_h) + 8px); }
+.slider-notch__nums { display: flex; flex: none; gap: 6px; }
+.slider-notch__num { box-sizing: border-box; width: 76px; height: 32px; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-variant-numeric: tabular-nums; text-align: end; }
+.slider-notch__num:hover { border-color: var(--muted, #666e7b); }
+.slider-notch__num:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.slider-notch__num:disabled { cursor: not-allowed; }
+.slider-notch__scale { display: flex; justify-content: space-between; gap: 12px; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.slider-notch__hint { margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: 13px; }
+.slider-notch__msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--_err); font-size: 13px; }
+.slider-notch__msg svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.slider-notch { --_th: 6px; --_kw: 10px; }
+.slider-notch__input::-webkit-slider-thumb { width: var(--_kw); height: 24px; border-radius: 5px; background: var(--_fill); border: 2px solid var(--bg, #fff); box-shadow: 0 0 0 1px var(--_fill); }
+.slider-notch__input::-moz-range-thumb { width: var(--_kw); height: 24px; border-radius: 5px; background: var(--_fill); border: 2px solid var(--bg, #fff); box-shadow: 0 0 0 1px var(--_fill); }
+@media (pointer: coarse) { .slider-notch { --_h: 44px; --_k: 28px; } }
+@media (prefers-reduced-motion: reduce) { .slider-notch__input::-webkit-slider-thumb { transition: none; } .slider-notch__input::-moz-range-thumb { transition: none; } }
+@media (forced-colors: active) { .slider-notch { --_rail: GrayText; --_fill: Highlight; } .slider-notch__control::before, .slider-notch__input { forced-color-adjust: none; } .slider-notch__input::-webkit-slider-thumb { background: Canvas; border-color: CanvasText; } .slider-notch__input::-moz-range-thumb { background: Canvas; border-color: CanvasText; } }

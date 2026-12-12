@@ -1,0 +1,32 @@
+/* UI Gallery · Description lists · Plain · https://ganeshkumarb.github.io/Component-gallery/description/#look-plain */
+.desc-plain { --_k: var(--density, 1); --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }
+.desc-plain__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(4px * var(--_k)); }
+.desc-plain__title { margin: 0; font-size: 1.07em; font-weight: 600; line-height: 1.3; }
+.desc-plain__list { margin: 0; }
+.desc-plain__pair { display: grid; gap: 2px 16px; padding-block: calc(9px * var(--_k)); }
+.desc-plain--columns .desc-plain__pair { grid-template-columns: minmax(0, 10em) minmax(0, 1fr); align-items: baseline; }
+.desc-plain--stacked .desc-plain__pair { grid-template-columns: minmax(0, 1fr); }
+.desc-plain--grid .desc-plain__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.desc-plain__term { margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .93em; overflow-wrap: anywhere; }
+.desc-plain__value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; min-height: calc(24px * var(--_k)); margin: 0; }
+.desc-plain__text { min-width: 0; overflow-wrap: anywhere; }
+.desc-plain__text--mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .93em; }
+.desc-plain__text--num { font-variant-numeric: tabular-nums; }
+.desc-plain__text--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-style: italic; }
+.desc-plain__badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 13%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 500; white-space: nowrap; }
+.desc-plain__dot { width: 6px; height: 6px; border-radius: 50%; background: #067647; }
+.desc-plain__copy, .desc-plain__edit, .desc-plain__reveal { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(28px * var(--_k)); height: calc(28px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }
+.desc-plain__copy:hover, .desc-plain__edit:hover, .desc-plain__reveal:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.desc-plain__copy:active, .desc-plain__edit:active, .desc-plain__reveal:active { background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #fff)); }
+.desc-plain__copy:focus-visible, .desc-plain__edit:focus-visible, .desc-plain__reveal:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.desc-plain__edit { margin-inline-start: auto; }
+.desc-plain__copy--done { color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); }
+.desc-plain__skeleton { display: block; width: 60%; height: .9em; border-radius: 4px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 8%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: desc-plain-shimmer 1.4s ease-in-out infinite; }
+@keyframes desc-plain-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.desc-plain__sr, .desc-plain__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (max-width: 400px) { .desc-plain--columns .desc-plain__pair { grid-template-columns: minmax(0, 1fr); } .desc-plain--grid .desc-plain__list { grid-template-columns: minmax(0, 1fr); } }
+.desc-plain--s { --_k: calc(.8 * var(--density, 1)); --_fs: 13px; }
+.desc-plain--l { --_k: calc(1.2 * var(--density, 1)); --_fs: 15px; }
+.desc-plain__pair + .desc-plain__pair { border-top: 1px solid var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .desc-plain__skeleton { animation: none; } }
+@media (forced-colors: active) { .desc-plain__badge { border: 1px solid CanvasText; } .desc-plain__dot { background: CanvasText; forced-color-adjust: none; } .desc-plain__copy, .desc-plain__edit, .desc-plain__reveal { border: 1px solid ButtonText; } .desc-plain__skeleton { background: GrayText; } }

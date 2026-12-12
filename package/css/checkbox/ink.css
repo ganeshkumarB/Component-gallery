@@ -1,0 +1,41 @@
+/* UI Gallery · Checkboxes & radios · Ink · https://ganeshkumarb.github.io/Component-gallery/checkbox/#look-ink */
+.check-ink { --_tick: var(--on-accent, #fff); --_tick: var(--bg, #fff); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.check-ink__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.check-ink__legend + * { clear: both; }
+.check-ink__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-ink__list { display: grid; gap: 2px; }
+.check-ink__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
+.check-ink__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 4px; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s;  }
+.check-ink__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
+.check-ink__input:checked { border-color: var(--fg, #111318); background: var(--fg, #111318); }
+.check-ink__input:checked::before { transform: rotate(45deg) scale(1); }
+.check-ink__input[type="checkbox"]:indeterminate, .check-ink__input[data-mixed] { border-color: var(--fg, #111318); background: var(--fg, #111318); }
+.check-ink__input[type="checkbox"]:indeterminate::before, .check-ink__input[data-mixed]::before { width: 8px; height: 0; margin: 0; border-width: 0 0 2px; transform: none; }
+.check-ink--radio .check-ink__input { border-radius: 50%; }
+.check-ink--radio .check-ink__input::before { width: 8px; height: 8px; margin: 0; border: 0; border-radius: 50%; background: var(--_tick); transform: scale(0); }
+.check-ink--radio .check-ink__input:checked::before { transform: scale(1); }
+.check-ink__option:hover .check-ink__input:not(:disabled) { border-color: var(--fg, #111318); }
+.check-ink__option:active .check-ink__input:not(:disabled) { transform: scale(.9); }
+.check-ink__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-ink__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.check-ink__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-ink__list:has(.check-ink__option--all) > .check-ink__option:not(.check-ink__option--all) { padding-inline-start: 28px; }
+.check-ink--end .check-ink__option { flex-direction: row-reverse; justify-content: space-between; }
+.check-ink--cols .check-ink__list { display: block; columns: 2; column-gap: 16px; }
+.check-ink--cols .check-ink__option { break-inside: avoid; }
+.check-ink--s .check-ink__option { gap: 8px; font-size: 13px; }
+.check-ink--s .check-ink__input { width: 16px; height: 16px; margin-top: 2px; }
+.check-ink--s .check-ink__input::before { width: 5px; height: 9px; }
+.check-ink--l .check-ink__option { align-items: center; min-height: 44px; gap: 12px; padding-block: 8px; font-size: 16px; }
+.check-ink--l .check-ink__input { width: 24px; height: 24px; margin: 0; }
+.check-ink--l .check-ink__input::before { width: 7px; height: 13px; border-width: 0 2.5px 2.5px 0; }
+.check-ink--s.check-ink--radio .check-ink__input::before { width: 7px; height: 7px; }
+.check-ink--l.check-ink--radio .check-ink__input::before { width: 10px; height: 10px; }
+.check-ink__option:has(.check-ink__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-ink__input:disabled { border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.check-ink__input:disabled:checked { --_tick: var(--bg, #fff); border-color: var(--muted, #666e7b); background: var(--muted, #666e7b); }
+.check-ink__input[aria-invalid="true"] { border-color: #e5484d; }
+.check-ink__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.check-ink__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .check-ink__input, .check-ink__input::before, .check-ink__option { transition: none; } .check-ink__option:active .check-ink__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .check-ink__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-ink__input:checked, .check-ink__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-ink__input:disabled { border-color: GrayText; } .check-ink__input:focus-visible { outline-color: Highlight; } }

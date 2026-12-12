@@ -1,0 +1,40 @@
+/* UI Gallery · Filter bars · Pill · https://ganeshkumarb.github.io/Component-gallery/filter/#look-pill */
+.filter-pill { --_k: var(--density, 1); --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--line, #e5e7eb); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }
+.filter-pill__row { display: flex; flex: 1 1 420px; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.filter-pill__search { display: flex; flex: 1 1 200px; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; max-width: 360px; height: calc(36px * var(--_k)); padding: 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--_muted); cursor: text; }
+.filter-pill__search:hover { border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }
+.filter-pill__search:focus-within { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-pill__icon { flex: none; width: 16px; height: 16px; }
+.filter-pill__input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--fg, #111318); font: inherit; outline: none; }
+.filter-pill__input::placeholder { color: var(--_muted); opacity: 1; }
+.filter-pill__select { box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding: 0 6px 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }
+.filter-pill__select:hover { border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }
+.filter-pill__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-pill__add { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.filter-pill__add:hover { background: var(--bg-2, #f4f5f7); }
+.filter-pill__add:active { transform: translateY(1px); }
+.filter-pill__add:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-pill__n { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.filter-pill__chips { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; order: 3; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.filter-pill__chip { --_chip: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); --_chipline: color-mix(in srgb, var(--accent, #2f62e8) 32%, var(--line, #e5e7eb)); --_chipfg: var(--fg, #111318); display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 0; height: calc(28px * var(--_k)); padding-inline: calc(10px * var(--_k)) 2px; border: 1px solid var(--_chipline); border-radius: var(--_cr); background: var(--_chip); color: var(--_chipfg); font-size: calc(13px * var(--_fk)); white-space: nowrap; }
+.filter-pill__field { font-weight: 500; }
+.filter-pill__value { min-width: 0; max-width: 28ch; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
+.filter-pill__remove { display: grid; flex: none; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--_cr); background: none; color: inherit; cursor: pointer; }
+.filter-pill__remove:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.filter-pill :is(.filter-pill__more, .filter-pill__clear) { box-sizing: border-box; height: calc(28px * var(--_k)); padding: 0 8px; border: 0; border-radius: 6px; background: none; color: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; }
+.filter-pill :is(.filter-pill__more, .filter-pill__clear):hover { background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); }
+.filter-pill :is(.filter-pill__remove, .filter-pill__more, .filter-pill__clear):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-pill__count { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; margin-inline: auto 0; color: var(--_muted); font-size: calc(13px * var(--_fk)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.filter-pill--empty .filter-pill__count { color: var(--fg, #111318); font-weight: 500; white-space: normal; }
+.filter-pill__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: filter-pill-spin .7s linear infinite; }
+@keyframes filter-pill-spin { to { transform: rotate(1turn); } }
+.filter-pill__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.filter-pill--compact .filter-pill__search { max-width: none; }
+.filter-pill--s { --_k: calc(.89 * var(--density, 1)); --_fk: .93; }
+.filter-pill--l { --_k: calc(1.22 * var(--density, 1)); --_fk: 1.07; }
+.filter-pill--l .filter-pill__remove { width: 32px; height: 32px; }
+.filter-pill { --_r: 999px; }
+.filter-pill__chip { --_chip: var(--accent, #2f62e8); --_chipline: var(--accent, #2f62e8); --_chipfg: var(--on-accent, #fff); }
+.filter-pill__select { padding-inline: 14px 10px; }
+@media (prefers-reduced-motion: reduce) { .filter-pill__add { transition: none; } .filter-pill__add:active { transform: none; } .filter-pill__spin { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .filter-pill :is(.filter-pill__search, .filter-pill__select, .filter-pill__add, .filter-pill__chip) { border: 1px solid CanvasText; } .filter-pill__n { border: 1px solid CanvasText; } .filter-pill :is(.filter-pill__search:focus-within, .filter-pill__add:focus-visible, .filter-pill__remove:focus-visible, .filter-pill__clear:focus-visible) { outline-color: Highlight; } }

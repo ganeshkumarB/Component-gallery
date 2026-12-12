@@ -1,0 +1,56 @@
+/* UI Gallery · Selects & comboboxes · Mono · https://ganeshkumarb.github.io/Component-gallery/select/#look-mono */
+.select-mono { --_h: 36px; position: relative; display: grid; gap: 6px; width: 280px; max-width: 100%; color: var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.select-mono--s { --_h: 28px; }
+.select-mono--l { --_h: 44px; }
+.select-mono__label { font-family: inherit; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.select-mono__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.select-mono__anchor { position: relative; }
+.select-mono__control { box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: var(--_h); padding-inline: 10px; border-radius: 6px; border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: pointer; }
+.select-mono__control:hover { border-color: var(--fg, #111318); }
+.select-mono:has(.select-mono__field[aria-expanded="true"]) .select-mono__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); }
+.select-mono:has(.select-mono__field:focus-visible) .select-mono__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.select-mono__entry { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; padding-block: 3px; }
+.select-mono__field { flex: 1 1 64px; box-sizing: border-box; min-width: 0; height: calc(var(--_h) - 8px); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: inherit; }
+.select-mono__field:focus-visible { outline: none; }
+.select-mono__field::placeholder { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); opacity: 1; }
+.select-mono__value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-mono__value--empty { color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); }
+.select-mono__caret { flex: none; color: var(--muted, #666e7b); transition: transform .15s; pointer-events: none; }
+.select-mono:has(.select-mono__field[aria-expanded="true"]) .select-mono__caret { transform: rotate(180deg); }
+.select-mono__clear, .select-mono__chip-x { flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.select-mono__clear { width: 28px; height: 28px; border-radius: 6px; }
+.select-mono__clear[hidden] { display: none; }
+.select-mono__chip-x { width: 20px; height: 20px; border-radius: 4px; }
+.select-mono__clear:hover, .select-mono__chip-x:hover { background: color-mix(in srgb, var(--fg, #111318) 9%, transparent); color: var(--fg, #111318); }
+.select-mono__clear:focus-visible, .select-mono__chip-x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.select-mono__chip { display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 26px; padding-inline: 8px 2px; border: 1px solid var(--line, #e5e7eb); border-radius: 4px; background: var(--bg, #fff); font-size: 13px; }
+.select-mono__chip-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.select-mono__more { padding-inline: 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; white-space: nowrap; }
+.select-mono__pop { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 20; box-sizing: border-box; padding: 4px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); }
+.select-mono__pop[hidden] { display: none; }
+.select-mono__list { max-height: 264px; overflow-y: auto; overscroll-behavior: contain; }
+.select-mono__group + .select-mono__group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line, #e5e7eb); }
+.select-mono__heading { padding: 6px 8px 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 600; }
+.select-mono__option { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 8px; border-radius: 4px; cursor: pointer; }
+.select-mono__option:hover, .select-mono__option--active { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }
+.select-mono__option[aria-selected="true"] { font-weight: 600; }
+.select-mono__check { flex: none; color: var(--accent, #2f62e8); visibility: hidden; }
+.select-mono__option[aria-selected="true"] .select-mono__check { visibility: visible; }
+.select-mono__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.select-mono__meta { flex: none; max-width: 45%; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; text-align: end; }
+.select-mono__option[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.select-mono__option[aria-disabled="true"]:hover { background: transparent; }
+.select-mono__note { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 8px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; }
+.select-mono__spin { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: select-mono-spin .8s linear infinite; }
+@keyframes select-mono-spin { to { transform: rotate(360deg); } }
+.select-mono__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.select-mono__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.select-mono:has(.select-mono__field[aria-invalid="true"]) .select-mono__control { border-color: #e5484d; }
+.select-mono:has(.select-mono__field[aria-invalid="true"]:focus-visible) .select-mono__control { outline-color: #e5484d; }
+.select-mono:has(.select-mono__field[aria-invalid="true"]) .select-mono__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.select-mono:has(.select-mono__field:disabled) { color: var(--muted, #666e7b); }
+.select-mono:has(.select-mono__field:disabled) .select-mono__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.select-mono__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.select-mono__chip-x:disabled { display: none; }
+@media (prefers-reduced-motion: reduce) { .select-mono__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-mono__control, .select-mono__caret, .select-mono__clear, .select-mono__chip-x { transition: none; } }
+@media (forced-colors: active) { .select-mono__control, .select-mono__chip { border: 1px solid CanvasText; } .select-mono:has(.select-mono__field:focus-visible) .select-mono__control { outline: 2px solid Highlight; } .select-mono__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-mono__option[aria-selected="true"] .select-mono__check { color: Highlight; } }

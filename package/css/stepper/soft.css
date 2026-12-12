@@ -1,0 +1,39 @@
+/* UI Gallery · Steppers & progress steps · Soft · https://ganeshkumarb.github.io/Component-gallery/stepper/#look-soft */
+.step-soft { --_m: 28px; --_k: var(--density, 1); --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.step-soft__count { margin: 0 0 12px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }
+.step-soft__list { display: flex; margin: 0; padding: 0; list-style: none; }
+.step-soft__item { position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #666e7b); }
+.step-soft__item:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--_m) * var(--_k) / 2 - 1.0px); inset-inline: calc(var(--_m) * var(--_k) + 8px) 8px; height: 2px; background: var(--line, #e5e7eb); }
+.step-soft__step { display: grid; grid-template-columns: calc(var(--_m) * var(--_k)) minmax(0, 1fr); row-gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.step-soft__step--link { border-radius: 6px; cursor: pointer; }
+.step-soft__step--link:hover .step-soft__label { text-decoration: underline; text-underline-offset: 3px; }
+.step-soft__step--link:active { opacity: .75; }
+.step-soft__step--link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; }
+.step-soft__marker { display: grid; place-items: center; box-sizing: border-box; width: calc(var(--_m) * var(--_k)); height: calc(var(--_m) * var(--_k)); border-radius: 999px; font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.step-soft__text { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; grid-column: 1 / -1; min-width: 0; padding-inline-end: 12px; overflow-wrap: break-word; }
+.step-soft__label { font-size: calc(14px * var(--_fk)); font-weight: 500; }
+.step-soft__item--current, .step-soft__item--done { color: var(--fg, #111318); }
+.step-soft__item--current .step-soft__label { font-weight: 600; }
+.step-soft__optional { color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }
+.step-soft__desc, .step-soft__error { flex-basis: 100%; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }
+.step-soft__error { color: var(--danger, #b42318); }
+.step-soft__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.step-soft__spinner { box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: step-soft-spin .7s linear infinite; }
+@keyframes step-soft-spin { to { transform: rotate(1turn); } }
+.step-soft--vertical .step-soft__list { flex-direction: column; }
+.step-soft--vertical .step-soft__item:not(:last-child) { padding-bottom: 20px; }
+.step-soft--vertical .step-soft__item:not(:last-child)::after { top: calc(var(--_m) * var(--_k) + 4px); bottom: 4px; inset-inline: calc(var(--_m) * var(--_k) / 2 - 1.0px) auto; width: 2px; height: auto; }
+.step-soft--vertical .step-soft__step { column-gap: 12px; }
+.step-soft--vertical .step-soft__text { grid-column: 2; padding-block-start: max(0px, (var(--_m) * var(--_k) - 20px) / 2); }
+.step-soft--dots { --_m: 12px; }
+.step-soft--dots .step-soft__marker > * { display: none; }
+.step-soft--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; }
+.step-soft--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }
+.step-soft--l .step-soft__step--link { min-height: 44px; }
+.step-soft__marker { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }
+.step-soft__item--done .step-soft__marker { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); color: var(--accent, #2f62e8); }
+.step-soft__item--current .step-soft__marker { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2f62e8) 18%, transparent); }
+.step-soft__item--done::after { background: color-mix(in srgb, var(--accent, #2f62e8) 45%, var(--line, #e5e7eb)); }
+.step-soft__item--error .step-soft__marker { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .step-soft__spinner { animation-duration: 2s; } }
+@media (forced-colors: active) { .step-soft__marker { border: 1px solid CanvasText; } .step-soft__item--current .step-soft__marker { background: Highlight; color: HighlightText; forced-color-adjust: none; } .step-soft__item--done::after { background: CanvasText; } .step-soft__step--link:focus-visible { outline-color: Highlight; } }

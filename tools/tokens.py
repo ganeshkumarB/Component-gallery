@@ -92,6 +92,22 @@ def declarations(values, indent="  "):
     return "\n".join(f"{indent}--{n}: {v};" for n, v in values.items())
 
 
+def tailwind_preset(t):
+    """Tailwind v3 preset: the colour tokens as utilities (bg-accent, text-muted, border-line…), read from tokens.css."""
+    rows = [f'      {json.dumps(n)}: "var(--{n}, {t["light"][n]})",' for n in t["names"] if t["type"].get(n, "color") == "color"]
+    return ("/* UI Gallery tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.\n"
+            "   module.exports = { presets: [require(\"ui-gallery-css/tailwind.preset.js\")] } */\n"
+            "module.exports = {\n  theme: {\n    extend: {\n      colors: {\n" + "\n".join(rows) + "\n      },\n    },\n  },\n};\n")
+
+
+def tailwind_theme(t):
+    """Tailwind v4: the same tokens as @theme colours. @import it after tailwindcss and tokens.css."""
+    rows = [f"  --color-{n}: var(--{n}, {t['light'][n]});" for n in t["names"] if t["type"].get(n, "color") == "color"]
+    return ("/* UI Gallery tokens for Tailwind v4: @import \"tailwindcss\"; @import \"./tokens.css\"; @import \"./tailwind.css\";\n"
+            "   Gives bg-accent, text-muted, border-line and the rest; dark mode follows tokens.css. */\n"
+            "@theme inline {\n" + "\n".join(rows) + "\n}\n")
+
+
 def public_css(t):
     """tokens.css for people who copy the styles: light by default, dark from the OS or data-theme."""
     return f"""/* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.

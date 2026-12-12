@@ -1,0 +1,53 @@
+/* UI Gallery · Side navigation · Ink · https://ganeshkumarb.github.io/Component-gallery/sidenav/#look-ink */
+.sidenav-ink { --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.sidenav-ink__head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.sidenav-ink__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.sidenav-ink__ws { display: grid; min-width: 0; }
+.sidenav-ink__ws .sidenav-ink__text { font-weight: 600; }
+.sidenav-ink__sub { overflow: hidden; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-ink__body { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; }
+.sidenav-ink__label { margin: 16px 8px 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; }
+.sidenav-ink__sep { height: 1px; margin: 8px; border: 0; background: var(--line, #e5e7eb); }
+.sidenav-ink__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-ink__list--sub { margin: 2px 0 4px; }
+.sidenav-ink__list--foot { margin-top: auto; padding: 8px 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.sidenav-ink__link { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 10px; border-radius: 6px; color: var(--fg, #111318); font-weight: 500; text-decoration: none; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
+.sidenav-ink__link::-webkit-details-marker { display: none; }
+.sidenav-ink__link--sub { padding-inline-start: 40px; font-weight: 400; }
+.sidenav-ink__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.sidenav-ink__link[aria-current] { font-weight: 600; }
+.sidenav-ink__icon { flex: none; width: 20px; height: 20px; color: var(--muted, #666e7b); }
+.sidenav-ink__link[aria-current] .sidenav-ink__icon { color: currentColor; }
+.sidenav-ink__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-ink__count { flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-ink__chev { flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); transition: transform .15s; }
+.sidenav-ink__section[open] > .sidenav-ink__link .sidenav-ink__chev { transform: rotate(90deg); }
+.sidenav-ink:dir(rtl) .sidenav-ink__chev { scale: -1 1; }
+.sidenav-ink:dir(rtl) .sidenav-ink__section[open] > .sidenav-ink__link .sidenav-ink__chev { transform: rotate(-90deg); }
+.sidenav-ink__link--holds .sidenav-ink__text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }
+.sidenav-ink__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-ink--s { --_k: calc(.89 * var(--density, 1)); font-size: 13px; }
+.sidenav-ink--l { --_k: calc(1.22 * var(--density, 1)); }
+.sidenav-ink--rail { --_w: 64px; }
+.sidenav-ink--rail .sidenav-ink__head { justify-content: center; padding-inline: 0; }
+.sidenav-ink--rail :is(.sidenav-ink__ws, .sidenav-ink__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-ink--rail .sidenav-ink__body { overflow: visible; }
+.sidenav-ink--rail .sidenav-ink__label { height: 1px; margin: 8px; overflow: hidden; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
+.sidenav-ink--rail .sidenav-ink__link { justify-content: center; padding: 0; }
+.sidenav-ink--rail .sidenav-ink__count { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
+.sidenav-ink--rail .sidenav-ink__link:hover > .sidenav-ink__text, .sidenav-ink--rail .sidenav-ink__link:focus-visible > .sidenav-ink__text { z-index: 2; top: 50%; inset-inline-start: calc(100% + 8px); width: auto; height: auto; padding: 4px 8px; overflow: visible; clip-path: none; border-radius: 6px; background: #111318; color: #fff; font-size: 12px; font-weight: 500; line-height: 16px; transform: translateY(-50%); }
+.sidenav-ink { border-radius: 12px; background: #101828; color: #e4e7ec; }
+.sidenav-ink__link { color: #d0d5dd; }
+.sidenav-ink :is(.sidenav-ink__label, .sidenav-ink__sub, .sidenav-ink__icon, .sidenav-ink__chev) { color: #98a2b3; }
+.sidenav-ink__mark { background: #fff; color: #101828; }
+.sidenav-ink__count { background: rgb(255 255 255 / .1); color: #e4e7ec; }
+.sidenav-ink--rail .sidenav-ink__label { background: #344054; }
+.sidenav-ink :is(.sidenav-ink__sep, .sidenav-ink__list--foot) { border-color: #344054; background-color: #344054; }
+.sidenav-ink__list--foot { background-color: transparent; }
+.sidenav-ink__link:hover:not([aria-current]) { background: #1d2939; color: #fff; }
+.sidenav-ink__link:active:not([aria-current]) { background: #263244; }
+.sidenav-ink__link[aria-current] { background: #344054; color: #fff; }
+.sidenav-ink__link[aria-current] .sidenav-ink__icon { color: #fff; }
+.sidenav-ink__link:focus-visible { outline-color: #84a5ff; }
+@media (prefers-reduced-motion: reduce) { .sidenav-ink__link, .sidenav-ink__chev { transition: none; } }
+@media (forced-colors: active) { .sidenav-ink__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-ink__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-ink__link:focus-visible { outline: 2px solid Highlight; } .sidenav-ink__count { border: 1px solid CanvasText; } }

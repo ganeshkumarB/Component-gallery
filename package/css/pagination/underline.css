@@ -1,0 +1,33 @@
+/* UI Gallery · Pagination · Underline · https://ganeshkumarb.github.io/Component-gallery/pagination/#look-underline */
+.pager-underline { --_h: 32px; --_k: var(--density, 1); --_fk: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.pager-underline__list { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.pager-underline__item { display: flex; }
+.pager-underline__link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: calc(var(--_h) * var(--_k)); height: calc(var(--_h) * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: 4px; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s, box-shadow .12s; }
+.pager-underline__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pager-underline__link[aria-current="page"] { font-weight: 600; cursor: default; }
+.pager-underline__link[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.pager-underline__icon { flex: none; }
+.pager-underline:dir(rtl) .pager-underline__icon { transform: scaleX(-1); }
+.pager-underline__text { padding-inline: 2px; }
+.pager-underline__gap { display: inline-grid; place-items: center; min-width: calc(var(--_h) * var(--_k) * .75); height: calc(var(--_h) * var(--_k)); color: var(--muted, #666e7b); font-size: calc(14px * var(--_fk)); }
+.pager-underline__status { display: inline-flex; align-items: center; height: calc(var(--_h) * var(--_k)); padding: 0 calc(10px * var(--_k)); font-size: calc(14px * var(--_fk)); font-weight: 500; white-space: nowrap; }
+.pager-underline__range { margin: 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); white-space: nowrap; }
+.pager-underline__range b { color: var(--fg, #111318); font-weight: 600; }
+.pager-underline__per, .pager-underline__field { display: inline-flex; align-items: center; gap: 8px; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); white-space: nowrap; }
+.pager-underline__jump { margin: 0; }
+.pager-underline__select, .pager-underline__input { box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); }
+.pager-underline__input { width: calc(60px * var(--_k)); text-align: center; }
+.pager-underline__select:focus-visible, .pager-underline__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.pager-underline__spinner { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: pager-underline-spin .7s linear infinite; }
+@keyframes pager-underline-spin { to { transform: rotate(1turn); } }
+.pager-underline__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pager-underline--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; }
+.pager-underline--l { --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }
+.pager-underline--l .pager-underline__link { min-width: max(44px, calc(var(--_h) * var(--_k))); height: max(44px, calc(var(--_h) * var(--_k))); }
+.pager-underline__link { color: var(--muted, #666e7b); }
+.pager-underline__link--prev, .pager-underline__link--next, .pager-underline__link--first, .pager-underline__link--last { color: var(--fg, #111318); }
+.pager-underline__link:hover:not([aria-current="page"]):not([aria-disabled="true"]) { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.pager-underline__link:active:not([aria-current="page"]):not([aria-disabled="true"]) { background: var(--line, #e5e7eb); }
+.pager-underline__link[aria-current="page"] { color: var(--fg, #111318); font-weight: 700; background: linear-gradient(currentColor, currentColor) center bottom 3px / 14px 2px no-repeat; }
+@media (prefers-reduced-motion: reduce) { .pager-underline__link { transition: none; } .pager-underline__spinner { animation-duration: 2s; } }
+@media (forced-colors: active) { .pager-underline__link[aria-current="page"] { outline: 2px solid CanvasText; outline-offset: -2px; } .pager-underline__link:hover:not([aria-current="page"]):not([aria-disabled="true"]) { outline: 1px solid Highlight; outline-offset: -1px; } .pager-underline__link:focus-visible { outline: 2px solid Highlight; } .pager-underline__link[aria-disabled="true"] { color: GrayText; } }

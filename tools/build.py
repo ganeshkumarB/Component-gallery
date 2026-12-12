@@ -300,7 +300,7 @@ def search_index(comps):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>) set the colours every style reads.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -512,8 +512,91 @@ def write_tokens():
     d.mkdir()
     (d / "tokens.css").write_text(tokens.public_css(TOKENS))
     (d / "tokens.json").write_text(tokens.resolved_json(TOKENS))
+    (d / "tailwind.preset.js").write_text(tokens.tailwind_preset(TOKENS))
+    (d / "tailwind.css").write_text(tokens.tailwind_theme(TOKENS))
     for f in sorted(tokens.DIR.glob("*.json")):
         shutil.copyfile(f, d / f.name)
+
+
+PKG = ROOT / "package"
+PKG_NAME = "ui-gallery-css"  # not yet checked on npm; publishing needs the owner's account
+
+
+def write_package(comps):
+    """package/: what an npm package would ship. Tokens, Tailwind files, every look's CSS (alone and per
+    component) and the component scripts. Rebuilt from scratch each time; publish with `npm publish ./package`."""
+    if PKG.exists():
+        shutil.rmtree(PKG)
+    (PKG / "css").mkdir(parents=True)
+    (PKG / "js").mkdir()
+    for f in ("tokens.css", "tokens.json", "tailwind.preset.js", "tailwind.css"):
+        shutil.copyfile(OUT / "tokens" / f, PKG / f)
+    rows = []
+    for c in comps:
+        (PKG / "css" / f"{c['slug']}.css").write_text(component_css(c))
+        (PKG / "css" / c["slug"]).mkdir()
+        for s in c["styles"]:
+            (PKG / "css" / c["slug"] / f"{s['id']}.css").write_text(
+                f"/* {SITE['name']} · {c['name']} · {s['name']} · {SITE['url']}{c['slug']}/#look-{s['id']} */\n{s['css'].strip()}\n")
+        js = ((getattr(c.get("model"), "JS", None) or {}).get("file")) or _js_file(c)  # complete pages name it on the model
+        if js:
+            shutil.copyfile(SRC / "assets" / "js" / "patterns" / js, PKG / "js" / js)
+        rows.append(f"| {c['name']} | `css/{c['slug']}.css` | {len(c['styles'])} | {('`js/' + js + '`') if js else '–'} |")
+    shutil.copyfile(ROOT / "LICENSE", PKG / "LICENSE")
+    pkg = {
+        "name": PKG_NAME, "version": VERSION,
+        "description": "Copy-paste UI styles as plain CSS: " + str(sum(len(c["styles"]) for c in comps)) + " styles for " + str(len(comps)) + " components, design tokens with light and dark, and Tailwind presets.",
+        "license": "MIT", "author": SITE["author"], "homepage": SITE["url"],
+        "repository": {"type": "git", "url": "git+" + SITE["repo"] + ".git"},
+        "keywords": ["css", "ui", "components", "design-tokens", "tailwind", "dark-mode", "accessibility"],
+        "sideEffects": ["*.css"],
+        "exports": {
+            "./tokens.css": "./tokens.css", "./tokens.json": "./tokens.json",
+            "./tailwind.preset.js": "./tailwind.preset.js", "./tailwind.css": "./tailwind.css",
+            "./css/*": "./css/*", "./js/*": "./js/*", "./package.json": "./package.json",
+        },
+        "files": ["tokens.css", "tokens.json", "tailwind.preset.js", "tailwind.css", "css", "js", "README.md", "LICENSE"],
+    }
+    (PKG / "package.json").write_text(json.dumps(pkg, indent=2) + "\n")
+    (PKG / "README.md").write_text(f"""# {PKG_NAME}
+
+The looks from [{SITE['name']}]({SITE['url']}) as plain CSS files. Version {VERSION}; see the [changelog]({SITE['url']}changelog/).
+
+```sh
+npm install {PKG_NAME}
+```
+
+## Use
+
+Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React or Vue tab).
+
+```js
+import "{PKG_NAME}/tokens.css";              // light and dark, optional: every look has fallbacks
+import "{PKG_NAME}/css/button/solid.css";    // one look
+import "{PKG_NAME}/css/input.css";           // or every look of a component
+```
+
+Dark mode follows the system, or set `data-theme="dark"` on `<html>`. `--density` (default 1) scales the spacing of most looks.
+
+Some components need a small script for their behaviour (opening a list, arrow keys). Load it once per page:
+
+```html
+<script src="node_modules/{PKG_NAME}/js/select.js" defer></script>
+```
+
+## Tailwind
+
+v4: `@import "tailwindcss"; @import "{PKG_NAME}/tokens.css"; @import "{PKG_NAME}/tailwind.css";`
+
+v3: `presets: [require("{PKG_NAME}/tailwind.preset.js")]`, with tokens.css loaded.
+
+Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as utilities.
+
+## What's inside
+
+| Component | All styles | Styles | Script |
+|---|---|---|---|
+""" + "\n".join(rows) + "\n\nMIT licensed.\n")
 
 
 def main(argv):
@@ -544,6 +627,8 @@ def main(argv):
     if unknown:
         raise SystemExit(f"changelog.json names unknown components: {sorted(unknown)}")
     shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
+    if not only:
+        write_package(comps_all)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
 

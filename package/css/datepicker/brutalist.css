@@ -1,0 +1,64 @@
+/* UI Gallery · Date pickers · Brutalist · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-brutalist */
+.date-brutalist { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: #111; --_on: #fde047; --_band: #fef3c7; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-brutalist--range { width: 320px; }
+.date-brutalist__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.date-brutalist__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.date-brutalist__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.date-brutalist__field:focus-visible { outline: none; }
+.date-brutalist__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-brutalist__dash { flex: none; color: var(--muted, #666e7b); }
+.date-brutalist__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-brutalist__toggle:hover, .date-brutalist__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.date-brutalist__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-brutalist__toggle:disabled { cursor: not-allowed; }
+.date-brutalist__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-brutalist__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.date-brutalist:has(.date-brutalist__field[aria-invalid="true"]) .date-brutalist__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
+.date-brutalist:has(.date-brutalist__field[aria-invalid="true"]) .date-brutalist__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.date-brutalist:has(.date-brutalist__field:disabled) { color: var(--muted, #666e7b); }
+.date-brutalist:has(.date-brutalist__field:disabled) .date-brutalist__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.date-brutalist:has(.date-brutalist__field[readonly]) .date-brutalist__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.date-brutalist:has(.date-brutalist__field[readonly]:focus-visible) .date-brutalist__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.date-brutalist__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-brutalist-in .14s ease-out; }
+.date-brutalist__pop[hidden] { display: none; }
+@keyframes date-brutalist-in { from { opacity: 0; transform: translateY(-4px); } }
+.date-brutalist__head { display: flex; align-items: center; gap: 8px; }
+.date-brutalist__month { flex: 1; font-size: calc(14px * var(--_k)); font-weight: 600; text-align: center; }
+.date-brutalist__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.date-brutalist__nav:hover { background: var(--bg-2, #f4f5f7); }
+.date-brutalist__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-brutalist:dir(rtl) .date-brutalist__nav svg { transform: scaleX(-1); }
+.date-brutalist__grid { border-collapse: collapse; table-layout: fixed; }
+.date-brutalist__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
+.date-brutalist__cell { padding: 1px 0; text-align: center; }
+.date-brutalist__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
+.date-brutalist__cell:not(.date-brutalist__cell--sel):not(.date-brutalist__cell--start):not(.date-brutalist__cell--end) > .date-brutalist__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
+.date-brutalist__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-brutalist__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-brutalist__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-brutalist__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-brutalist__cell--sel .date-brutalist__day, .date-brutalist__cell--start .date-brutalist__day, .date-brutalist__cell--end .date-brutalist__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
+.date-brutalist__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
+.date-brutalist__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-brutalist__cell--end { background: linear-gradient(to left, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-brutalist__cell--start.date-brutalist__cell--end { background: none; }
+.date-brutalist:dir(rtl) .date-brutalist__cell--start { background: linear-gradient(to left, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-brutalist:dir(rtl) .date-brutalist__cell--end { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
+.date-brutalist__presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.date-brutalist__preset { min-height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 12px; cursor: pointer; }
+.date-brutalist__foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line, #e5e7eb); }
+.date-brutalist__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.date-brutalist__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+:is(.date-brutalist__preset, .date-brutalist__btn):hover { background: var(--bg-2, #f4f5f7); }
+.date-brutalist__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+:is(.date-brutalist__preset, .date-brutalist__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+:is(.date-brutalist__preset, .date-brutalist__btn, .date-brutalist__day, .date-brutalist__nav):active { transform: translateY(1px); }
+.date-brutalist--s { --_k: calc(.89 * var(--density, 1)); }
+.date-brutalist--l { --_k: calc(1.22 * var(--density, 1)); }
+.date-brutalist__control, .date-brutalist__pop { --fg: #111; --muted: #4b5563; --line: #111; --bg: #fff; --bg-2: #fef3c7; color: #111; }
+.date-brutalist__control { border: 2px solid #111; background: #fff; box-shadow: 3px 3px 0 #111; }
+.date-brutalist__control:hover { box-shadow: 4px 4px 0 #111; }
+.date-brutalist:has(.date-brutalist__field:focus-visible) .date-brutalist__control { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-brutalist__pop { border: 2px solid #111; background: #fff; box-shadow: 5px 5px 0 #111; font-family: ui-monospace, monospace; }
+@media (prefers-reduced-motion: reduce) { .date-brutalist__pop { animation: none; } .date-brutalist__control, .date-brutalist__toggle, .date-brutalist__day { transition: none; } :is(.date-brutalist__preset, .date-brutalist__btn, .date-brutalist__day, .date-brutalist__nav):active { transform: none; } }
+@media (forced-colors: active) { .date-brutalist__control, .date-brutalist__pop { border: 1px solid CanvasText; } .date-brutalist__cell--sel .date-brutalist__day, .date-brutalist__cell--start .date-brutalist__day, .date-brutalist__cell--end .date-brutalist__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-brutalist__cell--in, .date-brutalist__cell--start, .date-brutalist__cell--end { background: none; } .date-brutalist__cell--in .date-brutalist__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-brutalist__day[aria-current="date"] { border: 1px solid CanvasText; } }

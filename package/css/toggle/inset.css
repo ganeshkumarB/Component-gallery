@@ -1,0 +1,42 @@
+/* UI Gallery · Toggles & switches · Inset · https://ganeshkumarb.github.io/Component-gallery/toggle/#look-inset */
+.toggle-inset { --_w: 46px; --_h: 26px; --_t: 20px; --_i: 2px; --_b: 1px; --_r: 26px; --_k: var(--density, 1); --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }
+.toggle-inset:dir(rtl) { --_dir: -1; }
+.toggle-inset__control { position: relative; display: inline-flex; align-items: flex-start; gap: var(--_gap); max-width: 100%; padding-block: 6px; cursor: pointer; user-select: none; }
+.toggle-inset__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.toggle-inset__track { position: relative; flex: none; box-sizing: border-box; width: calc(var(--_w) * var(--_k)); height: calc(var(--_h) * var(--_k)); margin-block-start: calc((var(--_r) - var(--_h)) * var(--_k) / 2); border-radius: 13px; transition: background-color .2s, border-color .2s, box-shadow .2s, opacity .2s; border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .18); }
+.toggle-inset__thumb { position: absolute; top: 50%; inset-inline-start: calc(var(--_i) * var(--_k)); display: grid; place-items: center; width: calc(var(--_t) * var(--_k)); height: calc(var(--_t) * var(--_k)); margin-top: calc(var(--_t) * var(--_k) / -2); border-radius: 50%; color: var(--muted, #666e7b); transform: translateX(calc(var(--_x, 0px) * var(--_dir))); transition: transform .2s, background-color .2s, box-shadow .15s, scale .12s; background: linear-gradient(#fff, #e6e9ef); box-shadow: 0 1px 2px rgba(0, 0, 0, .35), inset 0 -1px 0 rgba(0, 0, 0, .08); }
+.toggle-inset__input:checked + .toggle-inset__track { border-color: color-mix(in srgb, var(--accent, #2f62e8) 70%, #000); background: var(--accent, #2f62e8); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3); }
+.toggle-inset__input:checked + .toggle-inset__track .toggle-inset__thumb { --_x: calc((var(--_w) - 2 * var(--_b) - var(--_t) - 2 * var(--_i)) * var(--_k)); color: var(--accent, #2f62e8);  }
+.toggle-inset__thumb svg { width: calc(var(--_t) * var(--_k) * .62); height: calc(var(--_t) * var(--_k) * .62); }
+.toggle-inset__on { display: none; }
+.toggle-inset__input:checked + .toggle-inset__track .toggle-inset__on { display: block; }
+.toggle-inset__input:checked + .toggle-inset__track .toggle-inset__off { display: none; }
+.toggle-inset__control:hover .toggle-inset__input:not(:checked):not(:disabled):not([aria-disabled="true"]) + .toggle-inset__track {  }
+.toggle-inset__control:hover .toggle-inset__input:not(:disabled):not([aria-disabled="true"]) + .toggle-inset__track .toggle-inset__thumb { background: #fff; }
+.toggle-inset__control:active .toggle-inset__input:not(:disabled):not([aria-disabled="true"]) + .toggle-inset__track .toggle-inset__thumb { scale: .88; }
+.toggle-inset__input:focus-visible + .toggle-inset__track { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toggle-inset__text { display: grid; gap: 2px; min-width: 0; padding-block-start: max(0px, calc((var(--_r) * var(--_k) - var(--_lh)) / 2)); overflow-wrap: anywhere; }
+.toggle-inset__label { font-weight: 500; }
+.toggle-inset__state { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.toggle-inset__state-on { display: none; color: var(--fg, #111318); }
+.toggle-inset__input:checked ~ .toggle-inset__text .toggle-inset__state-on { display: inline; }
+.toggle-inset__input:checked ~ .toggle-inset__text .toggle-inset__state-off { display: none; }
+.toggle-inset__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.toggle-inset__desc svg { margin-inline-end: 4px; vertical-align: -2px; }
+.toggle-inset--row .toggle-inset__control { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 16px; width: 100%; }
+.toggle-inset--s { --_k: calc(.75 * var(--density, 1)); --_lh: 18px; --_gap: 8px; font-size: 13px; }
+.toggle-inset--s .toggle-inset__control { padding-block: 8px; }
+.toggle-inset--l { --_k: calc(1.2 * var(--density, 1)); --_lh: 24px; --_gap: 12px; font-size: 16px; }
+.toggle-inset--l .toggle-inset__control { min-height: 44px; box-sizing: border-box; padding-block: 8px; }
+.toggle-inset__control:has(.toggle-inset__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.toggle-inset__input:disabled + .toggle-inset__track { opacity: .5; }
+.toggle-inset__control:has(.toggle-inset__input[aria-busy="true"]) { cursor: progress; }
+.toggle-inset__input[aria-busy="true"] + .toggle-inset__track { opacity: .7; }
+.toggle-inset__msg { display: flex; gap: 6px; margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }
+.toggle-inset:not(.toggle-inset--row) .toggle-inset__msg { padding-inline-start: calc(var(--_w) * var(--_k) + var(--_gap)); }
+.toggle-inset__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.toggle-inset__msg--error { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); }
+.toggle-inset__spinner { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: 2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: toggle-inset-spin .8s linear infinite; }
+@keyframes toggle-inset-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .toggle-inset__track, .toggle-inset__thumb { transition: none; } .toggle-inset__control:active .toggle-inset__input:not(:disabled):not([aria-disabled="true"]) + .toggle-inset__track .toggle-inset__thumb { scale: none; } .toggle-inset__spinner { animation: none; } }
+@media (forced-colors: active) { .toggle-inset__track { forced-color-adjust: none; border-color: ButtonText; background: Canvas; box-shadow: inset 0 0 0 1px ButtonText; } .toggle-inset__thumb { forced-color-adjust: none; background: ButtonText; color: Canvas; } .toggle-inset__input:checked + .toggle-inset__track { border-color: Highlight; background: Highlight; box-shadow: none; } .toggle-inset__input:checked + .toggle-inset__track .toggle-inset__thumb { background: HighlightText; color: Highlight; } .toggle-inset__input:disabled + .toggle-inset__track { border-color: GrayText; box-shadow: inset 0 0 0 1px GrayText; } .toggle-inset__input:focus-visible + .toggle-inset__track { outline-color: Highlight; } }

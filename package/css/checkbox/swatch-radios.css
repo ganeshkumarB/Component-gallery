@@ -1,0 +1,15 @@
+/* UI Gallery · Checkboxes & radios · Swatch radios · https://ganeshkumarb.github.io/Component-gallery/checkbox/#look-swatch-radios */
+.check-swatch-radios { display: inline-flex; gap: 10px; }
+.check-swatch-radios__item { position: relative; display: inline-flex; padding: 4px; cursor: pointer; }
+.check-swatch-radios__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-swatch-radios__swatch { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); transition: transform .15s, box-shadow .15s; }
+.check-swatch-radios__swatch--blue { background: #2f62e8; }
+.check-swatch-radios__swatch--green { background: #1f9d55; }
+.check-swatch-radios__swatch--amber { background: #d98a08; }
+.check-swatch-radios__swatch--rose { background: #d63d6b; }
+.check-swatch-radios__swatch::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: scale(0); transition: transform .15s; }
+.check-swatch-radios__item:hover .check-swatch-radios__swatch { transform: scale(1.08); }
+.check-swatch-radios__input:checked + .check-swatch-radios__swatch { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--fg, #111318); }
+.check-swatch-radios__input:checked + .check-swatch-radios__swatch::after { transform: scale(1); }
+.check-swatch-radios__input:focus-visible + .check-swatch-radios__swatch { outline: 2px solid var(--accent, #2f62e8); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .check-swatch-radios__swatch, .check-swatch-radios__swatch::after { transition: none; } .check-swatch-radios__item:hover .check-swatch-radios__swatch { transform: none; } }

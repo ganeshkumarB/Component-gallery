@@ -193,12 +193,6 @@ ANATOMY_SIDES = {"__label": "left", "__value": "right", "__track": "left", "__ca
 ANATOMY_PICK = {}
 
 
-def tile(L):
-    """The look tile: a bar at 60%, drawn inert."""
-    c = f"loader-{L['id']}"
-    return f'<div class="{c} {c}--bar lk__ld"><span class="{c}__track" style="--_v: 60"><span class="{c}__fill"></span></span></div>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-loader.js composes the same way; tools/check.py compares the two."""

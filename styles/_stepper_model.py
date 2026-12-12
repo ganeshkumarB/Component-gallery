@@ -283,14 +283,6 @@ ANATOMY_SIDES = {"__count": "top", "__marker": "top", "__label": "bottom", "__de
 ANATOMY_PICK = {"__marker": 1, "__label": 1, "__desc": 1, "__optional": 0}
 
 
-def tile(L):
-    """The look tile: three markers on a line, the middle one current, drawn inert."""
-    c = f"step-{L['id']}"
-    item = f'<span class="{c}__item {c}__item--{{s}}"><span class="{c}__step"><span class="{c}__marker">{{n}}</span></span></span>'
-    row = item.format(s="done", n=icon("check", 12)) + item.format(s="current", n="2") + item.format(s="todo", n="3")
-    return f'<span class="{c} {c}--s"><span class="{c}__list">{row}</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-stepper.js composes the same way; tools/check.py compares the two."""

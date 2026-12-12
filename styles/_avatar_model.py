@@ -188,12 +188,6 @@ ANATOMY_PICK = {}
 INLINE = True  # an avatar sizes to itself: centre it on the canvas
 
 
-def tile(L):
-    """The look tile: one small avatar, drawn inert."""
-    c = f"avatar-{L['id']}"
-    return f'<span class="{c} {c}--c0 {c}--s"><span class="{c}__face">PN</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-avatar.js composes the same way; tools/check.py compares the two."""

@@ -269,13 +269,6 @@ ANATOMY_BOX = "__list"
 ANATOMY_SIDES = {"": "top", "__legend": "right", "__hint": "right", "__option": "right", "__input": "left", "__label": "right", "__desc": "right"}
 
 
-def tile(L):
-    """The look tile: one checked option, drawn inert, with a grey bar for its label."""
-    c = f"check-{L['id']}"
-    return (f'<span class="{c}"><span class="{c}__option"><input class="{c}__input" type="checkbox" checked tabindex="-1">'
-            f'<span class="lk__bar"></span></span></span>')
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-checkbox.js composes the same way; tools/check.py compares the two."""

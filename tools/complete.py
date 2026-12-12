@@ -129,7 +129,7 @@ def page(comp, comps, B):
     <div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
-          <p class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span data-insp-fam hidden>{esc(outline["family"])}</span></p>
+          <h3 class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span class="insp__sr"> look</span><span data-insp-fam hidden>{esc(outline["family"])}</span></h3>
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>

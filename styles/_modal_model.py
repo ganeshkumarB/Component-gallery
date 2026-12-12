@@ -307,13 +307,6 @@ ANATOMY_PICK = {"__btn": 1}
 FORCE_FIRST = ("__btn--primary", "__btn--primary", "")
 
 
-def tile(L):
-    """The look tile: a small panel with a title bar and two buttons, drawn inert."""
-    c = f"modal-{L['id']}"
-    return (f'<span class="{c} {c}--s"><span class="{c}__header"><span class="lk__bar"></span></span>'
-            f'<span class="{c}__footer"><span class="{c}__btn"></span><span class="{c}__btn {c}__btn--primary"></span></span></span>')
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-modal.js composes the same way; tools/check.py compares the two."""

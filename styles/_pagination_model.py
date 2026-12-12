@@ -298,14 +298,6 @@ ANATOMY_SIDES = {"__range": "top", "__link": "bottom", "__gap": "top", "__per": 
 ANATOMY_PICK = {"__link": 4, "__gap": 0}
 
 
-def tile(L):
-    """The look tile: three cells, the middle one current, drawn inert."""
-    c = f"pager-{L['id']}"
-    cell = f'<span class="{c}__item"><span class="{c}__link">{{}}</span></span>'
-    cur = f'<span class="{c}__item"><span class="{c}__link" aria-current="page">2</span></span>'
-    return f'<span class="{c} {c}--s"><span class="{c}__list">{cell.format(1)}{cur}{cell.format(3)}</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-pagination.js composes the same way; tools/check.py compares the two."""

@@ -227,12 +227,6 @@ ANATOMY_SIDES = {"__icon": "left", "__title": "right", "__help": "left", "__acti
 ANATOMY_PICK = {}
 
 
-def tile(L):
-    """The look tile: an icon and two grey bars, drawn inert."""
-    c = f"empty-{L['id']}"
-    return f'<div class="{c} {c}--first {c}--s lk__em"><span class="{c}__icon"></span><span class="lk__bar"></span><span class="lk__bar"></span></div>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-empty.js composes the same way; tools/check.py compares the two."""

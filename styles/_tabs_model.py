@@ -293,14 +293,6 @@ ANATOMY_SIDES = {"__list": "left", "__tab": "top", "__icon": "top", "__label": "
 ANATOMY_PICK = {"__tab": 2, "__icon": 0, "__label": 1, "__count": 0}   # spread the pins over the row: icon on Overview, label and count on Activity, tab on Members
 
 
-def tile(L):
-    """The look tile: three tabs, the first selected, drawn inert, with grey bars for labels."""
-    c = f"tabs-{L['id']}"
-    tab = '<span class="{c}__tab" aria-selected="{s}"><span class="lk__bar"></span></span>'
-    return (f'<span class="{c} {c}--s"><span class="{c}__list">' + tab.format(c=c, s="true") + tab.format(c=c, s="false")
-            + tab.format(c=c, s="false") + "</span></span>")
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-tabs.js composes the same way; tools/check.py compares the two."""

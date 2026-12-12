@@ -272,13 +272,6 @@ ANATOMY_BOX = "__track"
 ANATOMY_SIDES = {"__input": "top", "__track": "left", "__thumb": "top", "__label": "right", "__state": "right", "__desc": "right", "__msg": "left"}
 
 
-def tile(L):
-    """The look tile: one switch, on, drawn inert, with a grey bar for its label."""
-    c = f"toggle-{L['id']}"
-    return (f'<span class="{c}"><span class="{c}__control"><input class="{c}__input" type="checkbox" role="switch" checked tabindex="-1">'
-            f'<span class="{c}__track"><span class="{c}__thumb"></span></span><span class="lk__bar"></span></span></span>')
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-toggle.js composes the same way; tools/check.py compares the two."""

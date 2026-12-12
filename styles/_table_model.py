@@ -378,16 +378,6 @@ ANATOMY_PICK = {"__th": 1, "__check": 1, "__sort": 2}
 FORCE_FIRST = ("__row", "__check", ":nth-child(2)")
 
 
-def tile(L):
-    """The look tile: a header row and two body rows of grey bars, drawn inert."""
-    c = f"table-{L['id']}"
-    bar = '<span class="lk__bar"></span>'
-    head = "".join(f'<span class="{c}__th">{bar}</span>' for _ in range(3))
-    row = "".join(f'<span class="{c}__td">{bar}</span>' for _ in range(3))
-    return (f'<span class="{c} {c}--s"><span class="lk__tr">{head}</span>'
-            f'<span class="lk__tr {c}__row">{row}</span><span class="lk__tr {c}__row">{row}</span></span>')
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-table.js composes the same way; tools/check.py compares the two."""

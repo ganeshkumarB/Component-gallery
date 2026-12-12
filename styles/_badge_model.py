@@ -189,12 +189,6 @@ ANATOMY_PICK = {}
 INLINE = True  # a badge sizes to its content: centre it on the canvas
 
 
-def tile(L):
-    """The look tile: a success badge with a grey bar for its word, drawn inert."""
-    c = f"badge-{L['id']}"
-    return f'<span class="{c} {c}--success"><span class="{c}__dot"></span><span class="lk__bar"></span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-badge.js composes the same way; tools/check.py compares the two."""

@@ -275,14 +275,6 @@ ANATOMY_SIDES = {"__item": "left", "__head": "left", "__icon": "top", "__label":
 ANATOMY_PICK = {"__item": 0, "__head": 0, "__icon": 0, "__label": 0, "__desc": 0, "__count": 0, "__marker": 0, "__body": 0}
 
 
-def tile(L):
-    """The look tile: one open section over a closed one, drawn inert, with grey bars for text."""
-    c = f"acc-{L['id']}"
-    bar = '<span class="lk__bar"></span>'
-    row = f'<span class="{c}__head">{bar}<span class="{c}__marker"></span></span>'
-    return f'<span class="{c} {c}--s"><span class="{c}__item">{row}</span><span class="{c}__item">{row}</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-accordion.js composes the same way; tools/check.py compares the two."""

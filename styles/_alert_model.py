@@ -246,14 +246,6 @@ ANATOMY_PICK = {}
 FORCE_FIRST = ("__action", "__action", ":first-child")
 
 
-def tile(L):
-    """The look tile: an icon dot and two grey bars in the info tone, drawn inert."""
-    c = f"alert-{L['id']}"
-    bar = '<span class="lk__bar"></span>'
-    return (f'<span class="{c} {c}--info {c}--s"><span class="{c}__icon">{SVG.format(cls="", s=14, p=ICONS["info"])}</span>'
-            f'<span class="{c}__content">{bar}{bar}</span></span>')
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-alert.js composes the same way; tools/check.py compares the two."""

@@ -318,13 +318,6 @@ ANATOMY_SIDES = {"__media": "left", "__title": "left", "__menu": "right", "__met
 ANATOMY_PICK = {}
 
 
-def tile(L):
-    """The look tile: a small card with a cover and two grey bars, drawn inert."""
-    c = f"card-{L['id']}"
-    bar = '<span class="lk__bar"></span>'
-    return f'<span class="{c} {c}--s"><span class="{c}__media"></span><span class="{c}__body">{bar}{bar}</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-card.js composes the same way; tools/check.py compares the two."""

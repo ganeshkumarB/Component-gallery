@@ -311,13 +311,6 @@ ANATOMY_SIDES = {"__trigger": "left", "__menu": "left", "__heading": "right", "_
 ANATOMY_PICK = {"__menu": 0, "__heading": 0, "__item": 1, "__icon": 0, "__kbd": 0, "__chev": 0, "__sep": 0}
 
 
-def tile(L):
-    """The look tile: a small panel of three rows, drawn inert, with grey bars for labels."""
-    c = f"menu-{L['id']}"
-    row = f'<span class="{c}__item"><span class="lk__bar"></span></span>'
-    return f'<span class="{c}"><span class="{c}__menu">{row}{row}{row}</span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-menu.js composes the same way; tools/check.py compares the two."""

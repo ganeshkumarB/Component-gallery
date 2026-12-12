@@ -49,10 +49,10 @@
       var back = e.target.closest("[data-insp-back]");
       if (back) { e.preventDefault(); history.pushState(null, "", "#styles"); closeLook(); }
     });
-    /* Esc returns to the grid, unless it belongs to a field */
+    /* Esc returns to the grid, unless it belongs to a field or to the live preview (tooltips, menus and dialogs close on Esc) */
     view.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (e.target.matches('input[type="search"], input[type="text"], select, textarea')) return;
+      if (e.target.matches('input[type="search"], input[type="text"], select, textarea') || e.target.closest(".insp__spec")) return;
       e.preventDefault(); history.pushState(null, "", "#styles"); closeLook();
     });
   }

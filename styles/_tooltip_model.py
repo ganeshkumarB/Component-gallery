@@ -180,12 +180,6 @@ ANATOMY_PICK = {}
 INLINE = True  # a tooltip sizes to its trigger: centre it on the canvas
 
 
-def tile(L):
-    """The look tile: a bubble with a grey bar and its arrow, drawn inert."""
-    c = f"tip-{L['id']}"
-    return f'<span class="{c} {c}--bottom {c}--arrow lk__tip"><span class="{c}__bubble"><span class="lk__bar"></span></span></span>'
-
-
 def compose(content=None, state=None, parts=(), controls=None):
     """The model the Inspector shows: content, then the panel controls, then state, then the parts switched on.
     The page's render-tooltip.js composes the same way; tools/check.py compares the two."""

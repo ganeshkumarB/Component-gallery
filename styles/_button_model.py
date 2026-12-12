@@ -222,7 +222,6 @@ PARTS = [
 
 # Page settings read by tools/complete.py
 INLINE = True                 # the root is the box: centre it on the canvas, don't stretch it
-TILE_BOX = ""                 # the look tile draws the root itself
 WIDTH_LABEL = "Container width"
 LOCKED = ("Label", "or aria-label")
 ANATOMY_DEMO = dict(icon="send", count=3, arrow=True)

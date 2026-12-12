@@ -69,6 +69,11 @@ COMPLETE = {
         edges={"count-format", "select-all", "destructive", "disabled-why", "many-actions", "narrow", "sticky", "keyboard",
                "announce", "working", "clear", "translation", "rtl", "forced-colors", "reduced-motion"},
     ),
+    "select": dict(
+        states={"default", "hover", "focus", "open", "filled", "disabled", "error", "loading"},
+        edges={"long-option", "translation", "rtl", "many-options", "no-results", "loading", "grouped", "disabled-option",
+               "multi-overflow", "clearing", "required", "keyboard", "native", "few-options", "forced-colors", "reduced-motion"},
+    ),
     "badge": dict(
         states={"default", "count", "overflow", "empty", "loading"},
         edges={"long-label", "translation", "rtl", "not-colour", "contrast", "counts", "zero", "context", "not-a-button", "in-tables",

@@ -18,6 +18,7 @@ import re
 BEHAVIOUR = {
     "button": dict(keys="Native <button>: Tab to reach, Enter or Space to press. Disabled styles cover :disabled and aria-disabled."),
     "input": dict(keys="Native form fields: the browser handles typing, focus and validation states."),
+    "select": dict(js="select.js", keys="↓, Enter or Space opens the list; ↑ ↓ move, Home and End jump, typing jumps to a name or filters a searchable list; Enter chooses (toggles in multiple mode), Esc closes and keeps focus on the field. Chips and Clear are real buttons."),
     "checkbox": dict(keys="Native checkboxes and radios: Space toggles, arrow keys move between radios."),
     "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),

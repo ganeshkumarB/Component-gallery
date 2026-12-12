@@ -309,7 +309,7 @@ def search_index(comps):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -695,6 +695,42 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 """ + "\n".join(rows) + "\n\nMIT licensed.\n")
 
 
+def write_kit(comps):
+    """docs/ui-gallery-kit.zip: everything in one download. The package folder (tokens, Tailwind, CSS, scripts),
+    the page templates and the Figma plugin with its tokens, with fixed dates so rebuilds don't churn."""
+    import zipfile
+    def put(z, arc, data):
+        info = zipfile.ZipInfo("ui-gallery-kit/" + arc, date_time=(2026, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        z.writestr(info, data)
+    with zipfile.ZipFile(OUT / "ui-gallery-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(PKG.rglob("*")):
+            if f.is_file() and f.name not in ("package.json", "README.md"):
+                rel = f.relative_to(PKG).as_posix()
+                put(z, ("tokens/" + rel) if f.parent == PKG and f.suffix in (".css", ".json", ".js") else rel, f.read_bytes())
+        for f in sorted(tokens.DIR.glob("*.json")):
+            put(z, "tokens/source/" + f.name, f.read_bytes())
+        for t in templates.TEMPLATES:
+            put(z, f"templates/{t['id']}.html", (OUT / "templates" / f"{t['id']}.html").read_bytes())
+        with zipfile.ZipFile(OUT / "figma-plugin.zip") as fz:
+            for n in sorted(fz.namelist()):
+                if not n.endswith("/"):
+                    put(z, "figma-plugin/" + n.split("/", 1)[1], fz.read(n))
+        put(z, "README.md", f"""# {SITE['name']} kit · {VERSION}
+
+Everything from {SITE['url']} in one folder. MIT licensed.
+
+- tokens/          tokens.css (light and dark), tokens.json, tailwind.css (v4), tailwind.preset.js (v3), source/ (W3C format)
+- css/             every style on its own (css/<component>/<style>.css) and per component (css/<component>.css)
+- js/              the scripts some components need for their behaviour; load once per page
+- templates/       whole pages built from the looks, one HTML file each: open them in a browser
+- figma-plugin/    in Figma desktop: Plugins > Development > Import plugin from manifest, pick manifest.json
+
+Start: link tokens/tokens.css, then the CSS of the looks you use, and copy their HTML from the gallery
+(HTML, React or Vue tab). What changed in each release: {SITE['url']}changelog/
+""".encode())
+
+
 def main(argv):
     only = set(argv) or None
     comps_all = load_components()
@@ -735,6 +771,7 @@ def main(argv):
     shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
     if not only:
         write_package(comps_all)
+        write_kit(comps_all)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
 

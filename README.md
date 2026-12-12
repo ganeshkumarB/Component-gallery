@@ -1,34 +1,41 @@
 # UI Gallery
 
-Copy-paste UI component styles in plain HTML and CSS. No framework, no build step for the visitor, no sign-up. Every style has hover, focus and reduced-motion handled, follows light and dark through a handful of CSS variables with fallbacks, and is scoped so it never collides with your code.
+Copy-paste UI component styles in plain HTML and CSS. No framework, no build step for the visitor, no sign-up. 31 components, each covered end to end: several looks, every state, the edge cases real products hit, and guidelines. Light and dark through a small set of design tokens with fallbacks, and scoped classes that never collide with your code.
 
 Live: https://ganeshkumarb.github.io/Component-gallery/
+
+## What you can take
+
+- **A look**: HTML, CSS, React or Vue from any card or the Inspector, where you can also change its state, parts and text first.
+- **Figma**: a look as auto layout frames, or with every state as a component set; the plugin also adds the tokens as variables.
+- **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
+- **Page templates**: settings, sign in and a records list, one HTML file each.
+- **The kit**: all of it in one zip, linked in the footer. `package/` is the same set as an npm package (not published yet).
+- **Your collection**: star looks from any component, see them together, share them as a link.
 
 ## Layout
 
 ```
-styles/      one Python module per component: COMPONENT + STYLES (see styles/SCHEMA.md)
-src/         the frame: assets/css/gallery.css, assets/js/gallery.js, fonts, favicon
-tools/       build.py (styles + src → docs/), check.py (validates style modules)
-docs/        the built site, served by GitHub Pages (main branch, /docs)
+styles/         one model per component (_<slug>_model.py: looks, states, parts, edge cases, guidelines) and its entry (<slug>.py)
+tokens/         design tokens in W3C format: primitives, light, dark
+src/            the gallery: assets/css, assets/js (patterns/ holds the scripts some components need)
+tools/          build.py (→ docs/ and package/), check.py, tokens.py, templates.py, complete.py (component pages)
+figma-plugin/   the Figma plugin; the build zips it with the tokens inside
+docs/           the built site, served by GitHub Pages (main branch, /docs)
+package/        the npm package folder, rebuilt by every full build
+changelog.json  releases; the build turns it into /changelog/ and the "Updated in" notes
 ```
 
 ## Work on it
 
 ```bash
-python3 tools/check.py                 # validate every style module
-python3 tools/build.py                 # build docs/ (or: tools/build.py button)
+python3 tools/check.py                 # validate every component
+python3 tools/build.py                 # build docs/ and package/ (or: tools/build.py button, for one page)
 python3 -m http.server 8795 -d docs    # preview at http://localhost:8795/
 ```
 
-Add a style: open the component's module in `styles/`, append a dict to `STYLES` following `styles/SCHEMA.md`, run the check, build, commit `styles/` and `docs/` together.
-
-Add a component: create `styles/<slug>.py` with `COMPONENT` and 18–24 `STYLES`, add the slug to `ORDER` in `tools/build.py`, build.
-
-## Rules in one breath
-
-Scoped classes (`{prefix}-{id}`, `__part`, `--mod`), no ids, no script, no external assets, labelled controls, visible focus, reduced-motion fallback for animation, contrast ≥ 4.5:1, theme via `--bg --bg-2 --fg --fg-hover --muted --line --accent --on-accent` with fallbacks.
+How to add a look, and what every look must do: [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests run the checker and the build.
 
 ## Licence
 
-MIT for the code and the styles. Fonts: Inter and JetBrains Mono under the SIL Open Font License.
+MIT for the code and the styles. The gallery's own type is Geist and Geist Mono (SIL Open Font License), loaded from Google Fonts; the styles themselves use your page's font.

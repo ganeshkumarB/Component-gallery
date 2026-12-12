@@ -115,6 +115,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
+<script src="{rel}assets/js/search.js?v={VER}" defer></script>
 {extra_css}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -143,6 +144,7 @@ def sidebar(rel, comps, current=None):
     return f'''<div class="shell">
 <aside class="side">
   <a class="side__brand" href="{rel}{entry(comps)}/">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
+  <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
@@ -150,7 +152,47 @@ def sidebar(rel, comps, current=None):
   </div>
 </aside>
 <div class="shell__main">
+{search_dialog(rel)}
 '''
+
+
+def search_dialog(rel):
+    return f'''<dialog class="gs" aria-label="Search the gallery" data-gs data-gs-index="{rel}assets/search.json?v={VER}" data-gs-root="{rel}">
+  <div class="gs__field">{ico("search")}
+    <input class="gs__input" type="text" role="combobox" aria-expanded="true" aria-controls="gs-list" aria-autocomplete="list" aria-label="Search components, looks, states and edge cases" placeholder="Search components, looks, states, edge cases" autocomplete="off" spellcheck="false">
+    <kbd class="gs__esc" aria-hidden="true">Esc</kbd>
+  </div>
+  <ul class="gs__list" id="gs-list" role="listbox" aria-label="Results"></ul>
+  <p class="gs__status" role="status" aria-live="polite"></p>
+</dialog>'''
+
+
+GUIDE_SECTIONS = [("overview", "When to use"), ("anatomy", "Anatomy"), ("dos", "Do and don't"),
+                  ("keyboard", "Keyboard and screen readers"), ("responsive", "Responsive and environment")]
+
+
+def search_index(comps):
+    """Everything a visitor might look for, each with the page and anchor it lives at. Read by search.js."""
+    group = {s: g for g, sl in GROUPS for s in sl}
+    out = []
+    def add(kind, title, comp, url, extra=""):
+        out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
+    for c in comps:
+        slug, M = c["slug"], c.get("model")
+        add("Component", c["name"], None, f"{slug}/", " ".join([short(c), group.get(slug, ""), c["blurb"]]))
+        for s in c["styles"]:
+            if s.get("look"):
+                add("Look", s["name"], c, f"{slug}/#look-{s['id']}", " ".join([s["family"], *s.get("tags", [])]))
+            else:
+                add("Pattern", s["name"], c, f"{slug}/#pattern-{s['id']}", " ".join([s["family"], *s.get("tags", [])]))
+        if M:
+            for st in M.STATES:
+                add("State", st["name"], c, f"{slug}/#states")
+            for e in M.EDGES:
+                add("Edge case", e["title"], c, f"{slug}/#edge-{e['id']}", e["rule"])
+            for gid, gname in GUIDE_SECTIONS:
+                add("Guideline", gname, c, f"{slug}/#{gid}")
+    return out
 
 
 def footer(rel):
@@ -183,7 +225,8 @@ def card(comp, s, open_href=""):
     wide = (" card--wide" if s.get("wide") else "") + (" card--open" if open_href else "")
     name = (f'<a class="card__open" href="{esc(open_href)}" data-open-look="{esc(s["id"])}">{esc(s["name"])}</a>' if open_href else esc(s["name"]))
     tags = " ".join(s.get("tags", []))
-    return f'''<li class="card{wide}" data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
+    anchor = "" if open_href else f' id="pattern-{esc(s["id"])}"'
+    return f'''<li class="card{wide}"{anchor} data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
   <div class="canvas"><div class="specimen">{demo(s["html"])}</div></div>
   <div class="card__foot">
     <div class="card__id"><h3 class="card__name">{name}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
@@ -373,6 +416,7 @@ def main(argv):
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
     (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
+    (OUT / "assets" / "search.json").write_text(json.dumps(search_index(comps_all), ensure_ascii=False, separators=(",", ":")))
     write_tokens()
     plugin_zip()
     for c in comps:

@@ -28,6 +28,37 @@ SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
 TOKENS = tokens.load()
 
+
+def load_changelog():
+    """changelog.json: releases newest first, each with dated entries typed Added / Changed / Fixed / Removed."""
+    data = json.loads((ROOT / "changelog.json").read_text())["releases"]
+    seen = []
+    for r in data:
+        v = r["version"]
+        if not re.fullmatch(r"\d+\.\d+\.\d+", v) or v in seen:
+            raise ValueError(f"changelog: bad or repeated version {v!r}")
+        if seen and tuple(map(int, v.split("."))) >= tuple(map(int, seen[-1].split("."))):
+            raise ValueError(f"changelog: {v} must be older than {seen[-1]} (newest first)")
+        seen.append(v)
+        for e in r["entries"]:
+            if e["type"] not in CHANGE_TYPES:
+                raise ValueError(f"changelog {v}: type {e['type']!r} not in {CHANGE_TYPES}")
+    return data
+
+
+CHANGE_TYPES = ("Added", "Changed", "Fixed", "Removed")
+CHANGES = load_changelog()
+VERSION = CHANGES[0]["version"]
+
+
+def vid(v):
+    return "v" + v.replace(".", "-")
+
+
+def updated_in(slug):
+    """The newest release that names this component, or None."""
+    return next((r for r in CHANGES if any(slug in e.get("components", []) or "*" in e.get("components", []) for e in r["entries"])), None)
+
 SITE = dict(
     name="UI Gallery",
     tagline="Copy-paste UI styles. Plain HTML and CSS, no framework.",
@@ -148,6 +179,7 @@ def sidebar(rel, comps, current=None):
   <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <a class="side__ver" href="{rel}changelog/" title="What changed in each release">v{VERSION}</a>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
   </div>
 </aside>
@@ -171,12 +203,46 @@ GUIDE_SECTIONS = [("a11y", "Accessibility at a glance"), ("overview", "When to u
                   ("keyboard", "Keyboard and screen readers"), ("responsive", "Responsive and environment")]
 
 
+def changelog_page(comps):
+    rel = "../"
+    by_slug = {c["slug"]: c for c in comps}
+    def entry_html(e):
+        links = ["Every component"] if "*" in e.get("components", []) else [f'<a href="{rel}{x}/">{esc(by_slug[x]["name"])}</a>' for x in e.get("components", []) if x in by_slug]
+        return f'<li>{esc(e["text"])}{(" <span class=" + chr(34) + "cl__comps" + chr(34) + ">" + ", ".join(links) + "</span>") if links else ""}</li>'
+    rels = []
+    for r in CHANGES:
+        when = (f'<time datetime="{r["date"]}">{time.strftime("%-d %B %Y", time.strptime(r["date"], "%Y-%m-%d"))}</time>' if r["date"]
+                else '<span class="cl__next">Not released yet</span>')
+        groups = "".join(
+            f'<h3 class="cl__type">{t}</h3><ul class="cl__list">{"".join(entry_html(e) for e in r["entries"] if e["type"] == t)}</ul>'
+            for t in CHANGE_TYPES if any(e["type"] == t for e in r["entries"]))
+        rels.append(f'''<section class="cl" id="{vid(r["version"])}" aria-labelledby="{vid(r["version"])}-h">
+    <header class="cl__head"><h2 class="cl__v" id="{vid(r["version"])}-h"><a href="#{vid(r["version"])}">{r["version"]}</a></h2>{when}<p class="cl__title">{esc(r["title"])}</p></header>
+    {groups}
+  </section>''')
+    desc = f"What changed in each release of {SITE['name']}."
+    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps) + f'''<main id="main" class="page page--doc">
+  <section class="head">
+    <h1 class="head__title">Changelog</h1>
+    <p class="head__blurb">What changed in each release. Copied styles don't update themselves: read Changed before you copy a style again. Versions follow semver: new components and features raise the middle number, fixes the last.</p>
+  </section>
+  {"".join(rels)}
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 def search_index(comps):
     """Everything a visitor might look for, each with the page and anchor it lives at. Read by search.js."""
     group = {s: g for g, sl in GROUPS for s in sl}
     out = []
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
+    add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
     for c in comps:
         slug, M = c["slug"], c.get("model")
         add("Component", c["name"], None, f"{slug}/", " ".join([short(c), group.get(slug, ""), c["blurb"]]))
@@ -428,6 +494,11 @@ def main(argv):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
     (OUT / "index.html").write_text(entry_page(comps_all))
+    (OUT / "changelog").mkdir(exist_ok=True)
+    (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
+    unknown = {x for r in CHANGES for e in r["entries"] for x in e.get("components", [])} - {c["slug"] for c in comps_all} - {"*"}
+    if unknown:
+        raise SystemExit(f"changelog.json names unknown components: {sorted(unknown)}")
     shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")

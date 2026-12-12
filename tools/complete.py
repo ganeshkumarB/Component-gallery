@@ -302,7 +302,7 @@ def page(comp, comps, B):
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
       <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}
-      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
+{(lambda r: f'      <li class="facts__upd"><a href="{rel}changelog/#{B.vid(r["version"])}">Updated in {r["version"]}</a></li>' + chr(10) if r else "")(B.updated_in(comp["slug"]))}      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
     </ul>
   </section>
 

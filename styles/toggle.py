@@ -47,7 +47,7 @@ PATTERNS = [
 </label>''',
         css=f'''.toggle-on-off-text {{ position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none; }}
 {_hide("toggle-on-off-text")}
-.toggle-on-off-text__track {{ position: relative; flex: none; width: 60px; height: 28px; border-radius: 14px; background: var(--muted, #6b7280); color: var(--bg, #fff); font-size: 11px; font-weight: 600; letter-spacing: .04em; transition: background-color .2s; }}
+.toggle-on-off-text__track {{ position: relative; flex: none; width: 60px; height: 28px; border-radius: 14px; background: var(--muted, #666e7b); color: var(--bg, #fff); font-size: 11px; font-weight: 600; letter-spacing: .04em; transition: background-color .2s; }}
 .toggle-on-off-text__track::before, .toggle-on-off-text__track::after {{ position: absolute; top: 0; line-height: 28px; }}
 .toggle-on-off-text__track::before {{ content: "ON"; left: 10px; opacity: 0; transition: opacity .15s; }}
 .toggle-on-off-text__track::after {{ content: "OFF"; right: 8px; transition: opacity .15s; }}
@@ -73,7 +73,7 @@ PATTERNS = [
 </label>''',
         css=f'''.toggle-track-icons {{ position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none; }}
 {_hide("toggle-track-icons")}
-.toggle-track-icons__track {{ position: relative; flex: none; width: 50px; height: 28px; border-radius: 14px; background: var(--muted, #6b7280); color: var(--bg, #fff); transition: background-color .2s; }}
+.toggle-track-icons__track {{ position: relative; flex: none; width: 50px; height: 28px; border-radius: 14px; background: var(--muted, #666e7b); color: var(--bg, #fff); transition: background-color .2s; }}
 .toggle-track-icons__track svg {{ position: absolute; top: 8px; stroke-width: 3; }}
 .toggle-track-icons__on {{ left: 8px; }}
 .toggle-track-icons__off {{ right: 8px; }}
@@ -122,7 +122,7 @@ PATTERNS = [
 </label>''',
         css=f'''.toggle-stretch-thumb {{ position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none; }}
 {_hide("toggle-stretch-thumb")}
-.toggle-stretch-thumb__track {{ position: relative; flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--muted, #6b7280); transition: background-color .2s; }}
+.toggle-stretch-thumb__track {{ position: relative; flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--muted, #666e7b); transition: background-color .2s; }}
 .toggle-stretch-thumb__track::after {{ content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform .2s, width .15s; }}
 .toggle-stretch-thumb:hover .toggle-stretch-thumb__track::after {{ box-shadow: 0 2px 5px rgba(0, 0, 0, .35); }}
 .toggle-stretch-thumb:active .toggle-stretch-thumb__track::after {{ width: 30px; }}

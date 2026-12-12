@@ -39,11 +39,11 @@ PATTERNS = [
   ''' + _PENCIL + '''
 </label>''',
         css='''.input-inline-edit { position: relative; display: grid; gap: 2px; width: 240px; color: var(--fg, #111318); }
-.input-inline-edit__text { font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #6b7280); }
+.input-inline-edit__text { font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #666e7b); }
 .input-inline-edit__field { box-sizing: border-box; width: 100%; height: 36px; margin-left: -8px; padding: 0 32px 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 17px; font-weight: 600; text-overflow: ellipsis; transition: background-color .15s, border-color .15s; }
 .input-inline-edit__field:hover { background: var(--bg-2, #f4f5f7); }
 .input-inline-edit__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; background: var(--bg, #fff); }
-.input-inline-edit svg { position: absolute; right: 8px; bottom: 10px; color: var(--muted, #6b7280); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.input-inline-edit svg { position: absolute; right: 8px; bottom: 10px; color: var(--muted, #666e7b); opacity: 0; pointer-events: none; transition: opacity .15s; }
 .input-inline-edit:hover svg { opacity: 1; }
 .input-inline-edit:focus-within svg { opacity: 0; }''',
         note="Looks like a heading until hovered; the pencil only hints at editability and hides once editing starts.",
@@ -76,8 +76,8 @@ PATTERNS = [
         css='''.input-mono-token { display: grid; gap: 6px; width: 240px; color: var(--fg, #111318); }
 .input-mono-token__text { font-size: 13px; font-weight: 500; line-height: 1.2; }
 .input-mono-token__field { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .01em; text-overflow: ellipsis; transition: border-color .15s, background-color .15s; }
-.input-mono-token__field::placeholder { color: var(--muted, #6b7280); }
-.input-mono-token__field:hover { border-color: var(--muted, #6b7280); }
+.input-mono-token__field::placeholder { color: var(--muted, #666e7b); }
+.input-mono-token__field:hover { border-color: var(--muted, #666e7b); }
 .input-mono-token__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-color: var(--accent, #2f62e8); background: var(--bg, #fff); }
 .input-mono-token__field::selection { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }''',
         note="Monospace keeps every character the same width so keys and hashes can be compared by eye; spellcheck is off so nothing gets red-underlined.",
@@ -118,15 +118,15 @@ PATTERNS = [
   <input class="input-pill-search__field" type="search" placeholder="Search anything…" aria-label="Search" autocomplete="off">
   <kbd class="input-pill-search__kbd">⌘K</kbd>
 </label>''',
-        css='''.input-pill-search { position: relative; display: flex; align-items: center; width: 240px; height: 40px; padding: 0 8px 0 14px; box-sizing: border-box; border: 1px solid transparent; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+        css='''.input-pill-search { position: relative; display: flex; align-items: center; width: 240px; height: 40px; padding: 0 8px 0 14px; box-sizing: border-box; border: 1px solid transparent; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .input-pill-search:hover { border-color: var(--line, #e5e7eb); }
 .input-pill-search:focus-within { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8); }
 .input-pill-search svg { flex: none; }
 .input-pill-search__field { flex: 1; min-width: 0; height: 100%; margin: 0 8px; padding: 0; border: 0; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 14px; -webkit-appearance: none; appearance: none; }
-.input-pill-search__field::placeholder { color: var(--muted, #6b7280); }
+.input-pill-search__field::placeholder { color: var(--muted, #666e7b); }
 .input-pill-search__field::-webkit-search-decoration, .input-pill-search__field::-webkit-search-cancel-button { -webkit-appearance: none; }
 .input-pill-search__field:focus-visible { outline: none; }
-.input-pill-search__kbd { flex: none; padding: 2px 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--muted, #6b7280); font: inherit; font-size: 11px; font-weight: 500; line-height: 1.2; }
+.input-pill-search__kbd { flex: none; padding: 2px 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--muted, #666e7b); font: inherit; font-size: 11px; font-weight: 500; line-height: 1.2; }
 .input-pill-search:focus-within .input-pill-search__kbd { visibility: hidden; }''',
         note="Global search for a nav bar: the name comes from aria-label, the shortcut badge hides once the field is active.",
     )

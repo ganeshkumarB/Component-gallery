@@ -74,8 +74,8 @@ PATTERNS = [
 .pager-progress-count__btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--fg, #111318); cursor: pointer; transition: background-color .15s; }
 .pager-progress-count__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
 .pager-progress-count__btn:active:not(:disabled) { transform: scale(.94); }
-.pager-progress-count__btn:disabled { color: var(--muted, #6b7280); opacity: .5; cursor: not-allowed; }
-.pager-progress-count__status { color: var(--muted, #6b7280); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pager-progress-count__btn:disabled { color: var(--muted, #666e7b); opacity: .5; cursor: not-allowed; }
+.pager-progress-count__status { color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }
 .pager-progress-count__n { color: var(--fg, #111318); font-weight: 600; font-size: 15px; }
 .pager-progress-count__bar { height: 3px; border-radius: 2px; background: var(--line, #e5e7eb); overflow: hidden; }
 .pager-progress-count__fill { display: block; width: 25%; height: 100%; border-radius: 2px; background: var(--accent, #2f62e8); transition: width .25s ease-out; }
@@ -96,7 +96,7 @@ PATTERNS = [
         ], "Slides"),
         css='''.pager-dots-indicator { display: inline-flex; align-items: center; gap: 4px; padding: 4px; }
 .pager-dots-indicator__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.pager-dots-indicator__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: var(--muted, #6b7280); opacity: .4; transform: translate(-50%, -50%); transition: width .2s ease-out, opacity .15s, background-color .15s; }
+.pager-dots-indicator__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: var(--muted, #666e7b); opacity: .4; transform: translate(-50%, -50%); transition: width .2s ease-out, opacity .15s, background-color .15s; }
 .pager-dots-indicator__dot:hover::before { opacity: .8; }
 .pager-dots-indicator__dot:active::before { transform: translate(-50%, -50%) scale(.85); }
 .pager-dots-indicator__dot[aria-current="page"]::before { width: 20px; background: var(--fg, #111318); opacity: 1; }
@@ -118,7 +118,7 @@ PATTERNS = [
 .pager-newer-older__btn + .pager-newer-older__btn { padding: 0 10px 0 14px; border-left: 1px solid var(--line, #e5e7eb); }
 .pager-newer-older__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
 .pager-newer-older__btn:active:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
-.pager-newer-older__btn:disabled { color: var(--muted, #6b7280); opacity: .5; cursor: not-allowed; }
+.pager-newer-older__btn:disabled { color: var(--muted, #666e7b); opacity: .5; cursor: not-allowed; }
 .pager-newer-older__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
         note="Keyset pagination has no page numbers, only a direction. 'Newer' is disabled on the first page: the control stays in the layout so the pair never jumps.",
     ),
@@ -132,12 +132,12 @@ PATTERNS = [
             f'<button class="pager-load-more__btn" type="button">Load 25 more{_DOWN}</button>',
         ]),
         css='''.pager-load-more { display: grid; justify-items: center; gap: 8px; }
-.pager-load-more__status { margin: 0; color: var(--muted, #6b7280); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pager-load-more__status { margin: 0; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
 .pager-load-more__n { color: var(--fg, #111318); font-weight: 600; }
 .pager-load-more__btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 18px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }
-.pager-load-more__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); border-color: var(--muted, #6b7280); }
+.pager-load-more__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); border-color: var(--muted, #666e7b); }
 .pager-load-more__btn:active:not(:disabled) { transform: translateY(1px); }
-.pager-load-more__btn:disabled { color: var(--muted, #6b7280); opacity: .5; cursor: not-allowed; }
+.pager-load-more__btn:disabled { color: var(--muted, #666e7b); opacity: .5; cursor: not-allowed; }
 .pager-load-more__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Tell people how much is loaded and how much the click adds. Disable the button and change its label when the last batch is in, instead of hiding it.",
     ),
@@ -151,10 +151,10 @@ PATTERNS = [
             '<button class="pager-infinite-sentinel__btn" type="button">Load manually</button>',
         ]),
         css='''.pager-infinite-sentinel { display: grid; justify-items: center; gap: 6px; width: 220px; padding: 10px 0; }
-.pager-infinite-sentinel__row { display: inline-flex; align-items: center; gap: 8px; color: var(--muted, #6b7280); font-size: 13px; }
+.pager-infinite-sentinel__row { display: inline-flex; align-items: center; gap: 8px; color: var(--muted, #666e7b); font-size: 13px; }
 .pager-infinite-sentinel__spin { width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: pager-infinite-sentinel-turn .8s linear infinite; }
 @keyframes pager-infinite-sentinel-turn { to { transform: rotate(360deg); } }
-.pager-infinite-sentinel__btn { height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .15s, background-color .15s; }
+.pager-infinite-sentinel__btn { height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .15s, background-color .15s; }
 .pager-infinite-sentinel__btn:hover { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
 .pager-infinite-sentinel__btn:active { opacity: .8; }
 .pager-infinite-sentinel__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
@@ -172,16 +172,16 @@ PATTERNS = [
             '<span class="pager-table-footer__range">1–25 of 300</span>',
             '<span class="pager-table-footer__arrows">', arrow("table-footer", "first", True), arrow("table-footer", "prev", True), arrow("table-footer", "next"), arrow("table-footer", "last"), "</span>",
         ]),
-        css='''.pager-table-footer { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: 560px; max-width: 100%; height: 44px; padding: 0 8px 0 16px; border-top: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 13px; }
+        css='''.pager-table-footer { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: 560px; max-width: 100%; height: 44px; padding: 0 8px 0 16px; border-top: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 13px; }
 .pager-table-footer__rows { display: inline-flex; align-items: center; gap: 8px; }
 .pager-table-footer__select { height: 28px; padding: 0 24px 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s; }
-.pager-table-footer__select:hover { border-color: var(--muted, #6b7280); }
+.pager-table-footer__select:hover { border-color: var(--muted, #666e7b); }
 .pager-table-footer__range { min-width: 84px; text-align: right; color: var(--fg, #111318); font-variant-numeric: tabular-nums; }
 .pager-table-footer__arrows { display: inline-flex; gap: 2px; }
 .pager-table-footer__btn { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--fg, #111318); cursor: pointer; transition: background-color .15s; }
 .pager-table-footer__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
 .pager-table-footer__btn:active:not(:disabled) { transform: translateY(1px); }
-.pager-table-footer__btn:disabled { color: var(--muted, #6b7280); opacity: .4; cursor: not-allowed; }
+.pager-table-footer__btn:disabled { color: var(--muted, #666e7b); opacity: .4; cursor: not-allowed; }
 .pager-table-footer__btn:focus-visible, .pager-table-footer__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="The data-grid standard: rows-per-page, a range in tabular figures, then first/prev/next/last. The range has a min-width so the arrows stay put when '1–25' becomes '276–300'.",
     ),
@@ -196,14 +196,14 @@ PATTERNS = [
             '<span class="pager-dense-footer__cells">', arrow("dense-footer", "prev"), *pages("dense-footer", [1, 2, 3, None, 50], 3), arrow("dense-footer", "next"), "</span>",
         ]),
         css=f'''.pager-dense-footer {{ box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 560px; max-width: 100%; height: 30px; padding: 0 2px 0 10px; border-top: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); }}
-.pager-dense-footer__range {{ color: var(--muted, #6b7280); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.pager-dense-footer__range {{ color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .pager-dense-footer__cells {{ display: inline-flex; align-items: center; gap: 1px; }}
 {_cell("dense-footer", 26, 4, 12)}
-.pager-dense-footer__gap {{ display: inline-grid; place-items: center; min-width: 18px; color: var(--muted, #6b7280); font-size: 12px; }}
+.pager-dense-footer__gap {{ display: inline-grid; place-items: center; min-width: 18px; color: var(--muted, #666e7b); font-size: 12px; }}
 .pager-dense-footer__btn:hover:not(:disabled) {{ background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg-2, #f4f5f7)); }}
 .pager-dense-footer__btn:active:not(:disabled) {{ background: color-mix(in srgb, var(--fg, #111318) 14%, var(--bg-2, #f4f5f7)); }}
 .pager-dense-footer__btn[aria-current="page"] {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 0 0 1px var(--line, #e5e7eb); font-weight: 600; }}
-.pager-dense-footer__btn:disabled {{ color: var(--muted, #6b7280); opacity: .45; cursor: not-allowed; }}
+.pager-dense-footer__btn:disabled {{ color: var(--muted, #666e7b); opacity: .45; cursor: not-allowed; }}
 .pager-dense-footer__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}''',
         note="A 30px bar for dense admin tables: 26px cells, 12px figures, the current page lifted on a white tile. The bar takes the raised surface colour so it separates from table rows.",
     ),
@@ -214,12 +214,12 @@ PATTERNS = [
         tags=["range", "compact", "inline"],
         html=nav("range-arrows", ['<span class="pager-range-arrows__range"><strong class="pager-range-arrows__n">1–25</strong> of 300</span>', arrow("range-arrows", "prev", True), arrow("range-arrows", "next")]),
         css='''.pager-range-arrows { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 2px 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); }
-.pager-range-arrows__range { margin-right: 6px; color: var(--muted, #6b7280); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pager-range-arrows__range { margin-right: 6px; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pager-range-arrows__n { color: var(--fg, #111318); font-weight: 600; }
 .pager-range-arrows__btn { display: inline-grid; place-items: center; width: 24px; height: 22px; border: 0; border-radius: 4px; background: none; color: var(--fg, #111318); cursor: pointer; transition: background-color .15s; }
 .pager-range-arrows__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
 .pager-range-arrows__btn:active:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
-.pager-range-arrows__btn:disabled { color: var(--muted, #6b7280); opacity: .4; cursor: not-allowed; }
+.pager-range-arrows__btn:disabled { color: var(--muted, #666e7b); opacity: .4; cursor: not-allowed; }
 .pager-range-arrows__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
         note="The smallest honest pager: range plus two arrows in a 28px chip, for toolbars and card headers where a full pager would not fit. Targets are 24px; keep it for pointer-first screens.",
     ),

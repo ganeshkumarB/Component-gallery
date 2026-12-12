@@ -59,7 +59,7 @@ PATTERNS = [
 <button class="tabs-vertical-rail__tab" role="tab" type="button" aria-selected="false">Billing</button>
 </div>''',
         css='''.tabs-vertical-rail { display: flex; flex-direction: column; gap: 2px; width: 180px; border-left: 1px solid var(--line, #e5e7eb); }
-.tabs-vertical-rail__tab { position: relative; height: 34px; margin-left: -1px; padding: 0 14px; border: 0; border-left: 2px solid transparent; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; text-align: left; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+.tabs-vertical-rail__tab { position: relative; height: 34px; margin-left: -1px; padding: 0 14px; border: 0; border-left: 2px solid transparent; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; text-align: left; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
 .tabs-vertical-rail__tab:hover { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
 .tabs-vertical-rail__tab[aria-selected="true"] { color: var(--fg, #111318); border-left-color: var(--accent, #2f62e8); }
 .tabs-vertical-rail__tab:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }''',
@@ -79,9 +79,9 @@ PATTERNS = [
 .tabs-closable-tabs__item { position: relative; display: inline-flex; align-items: center; border-radius: 7px; transition: background-color .15s; }
 .tabs-closable-tabs__item:hover { background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
 .tabs-closable-tabs__item:has(.tabs-closable-tabs__tab[aria-selected="true"]) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--line, #e5e7eb); }
-.tabs-closable-tabs__tab { height: 32px; padding: 0 6px 0 12px; border: 0; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; border-radius: 7px; }
+.tabs-closable-tabs__tab { height: 32px; padding: 0 6px 0 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; border-radius: 7px; }
 .tabs-closable-tabs__tab[aria-selected="true"] { color: var(--fg, #111318); }
-.tabs-closable-tabs__close { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 5px; border: 0; border-radius: 5px; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
+.tabs-closable-tabs__close { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 5px; border: 0; border-radius: 5px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
 .tabs-closable-tabs__close:hover { background: var(--line, #e5e7eb); color: var(--fg, #111318); }
 .tabs-closable-tabs__tab:focus-visible, .tabs-closable-tabs__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
         note="Close is a sibling button, not nested inside the tab (buttons cannot contain buttons). Both get their own focus ring; the × stays visible on every tab, not only on hover, so keyboard users can find it.",
@@ -97,7 +97,7 @@ PATTERNS = [
 <button class="tabs-icon-only__tab" role="tab" type="button" aria-selected="false" aria-label="Calendar view"><svg class="tabs-icon-only__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg></button>
 </div>''',
         css='''.tabs-icon-only { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); }
-.tabs-icon-only__tab { display: grid; place-items: center; width: 32px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.tabs-icon-only__tab { display: grid; place-items: center; width: 32px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .tabs-icon-only__icon { width: 16px; height: 16px; }
 .tabs-icon-only__tab:hover { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
 .tabs-icon-only__tab:active { transform: scale(.96); }
@@ -112,7 +112,7 @@ PATTERNS = [
         tags=["dot", "minimal", "quiet"],
         html=tabs("dot-indicator", ["Today", "This week", "This month", "All time"], 1, "Period"),
         css='''.tabs-dot-indicator { display: flex; gap: 12px; }
-.tabs-dot-indicator__tab { position: relative; padding: 8px 6px 18px; border: 0; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
+.tabs-dot-indicator__tab { position: relative; padding: 8px 6px 18px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
 .tabs-dot-indicator__tab::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, #2f62e8); transform: translate(-50%, 4px); opacity: 0; transition: opacity .15s, transform .15s; }
 .tabs-dot-indicator__tab:hover { color: var(--fg, #111318); }
 .tabs-dot-indicator__tab[aria-selected="true"] { color: var(--fg, #111318); }
@@ -128,7 +128,7 @@ PATTERNS = [
         tags=["gradient", "underline", "brand"],
         html=tabs("gradient-underline", ["Highlights", "Stats", "Media", "Sources"], 0, "Report"),
         css='''.tabs-gradient-underline { display: flex; gap: 6px; border-bottom: 1px solid var(--line, #e5e7eb); }
-.tabs-gradient-underline__tab { position: relative; padding: 10px 12px 12px; border: 0; background: none; color: var(--muted, #6b7280); font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
+.tabs-gradient-underline__tab { position: relative; padding: 10px 12px 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
 .tabs-gradient-underline__tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #2f62e8, #9b4de3 60%, #e8458b); opacity: 0; transition: opacity .15s; }
 .tabs-gradient-underline__tab:hover { color: var(--fg, #111318); }
 .tabs-gradient-underline__tab[aria-selected="true"] { color: var(--fg, #111318); }
@@ -150,7 +150,7 @@ PATTERNS = [
 .tabs-slide-segment:has(.tabs-slide-segment__opt:last-child .tabs-slide-segment__input:checked)::before {{ transform: translateX(100%); }}
 .tabs-slide-segment__opt {{ position: relative; display: block; cursor: pointer; }}
 {_hide("tabs-slide-segment")}
-.tabs-slide-segment__text {{ position: relative; display: block; width: 88px; padding: 9px 0; border-radius: 6px; text-align: center; color: var(--muted, #6b7280); transition: color .15s; }}
+.tabs-slide-segment__text {{ position: relative; display: block; width: 88px; padding: 9px 0; border-radius: 6px; text-align: center; color: var(--muted, #666e7b); transition: color .15s; }}
 .tabs-slide-segment__opt:hover .tabs-slide-segment__text {{ color: var(--fg, #111318); }}
 .tabs-slide-segment__input:checked + .tabs-slide-segment__text {{ color: var(--fg, #111318); }}
 .tabs-slide-segment__input:focus-visible + .tabs-slide-segment__text {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}
@@ -172,7 +172,7 @@ PATTERNS = [
 .tabs-icon-segment__opt {{ position: relative; display: block; cursor: pointer; }}
 .tabs-icon-segment__opt + .tabs-icon-segment__opt {{ border-left: 1px solid var(--line, #e5e7eb); }}
 {_hide("tabs-icon-segment")}
-.tabs-icon-segment__btn {{ display: grid; place-items: center; width: 40px; height: 36px; color: var(--muted, #6b7280); transition: background-color .15s, color .15s; }}
+.tabs-icon-segment__btn {{ display: grid; place-items: center; width: 40px; height: 36px; color: var(--muted, #666e7b); transition: background-color .15s, color .15s; }}
 .tabs-icon-segment__opt:hover .tabs-icon-segment__btn {{ color: var(--fg, #111318); }}
 .tabs-icon-segment__opt:active .tabs-icon-segment__btn {{ background: var(--bg-2, #f4f5f7); }}
 .tabs-icon-segment__input:checked + .tabs-icon-segment__btn {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }}
@@ -193,7 +193,7 @@ PATTERNS = [
         css=f'''.tabs-pill-pair {{ display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; font-weight: 500; line-height: 1; }}
 .tabs-pill-pair__opt {{ position: relative; display: block; cursor: pointer; }}
 {_hide("tabs-pill-pair")}
-.tabs-pill-pair__text {{ display: block; padding: 9px 16px; border-radius: 999px; color: var(--muted, #6b7280); transition: background-color .15s, color .15s; }}
+.tabs-pill-pair__text {{ display: block; padding: 9px 16px; border-radius: 999px; color: var(--muted, #666e7b); transition: background-color .15s, color .15s; }}
 .tabs-pill-pair__opt:hover .tabs-pill-pair__text {{ color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }}
 .tabs-pill-pair__input:checked + .tabs-pill-pair__text {{ background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }}
 .tabs-pill-pair__opt:hover .tabs-pill-pair__input:checked + .tabs-pill-pair__text {{ background: var(--accent, #2f62e8); }}

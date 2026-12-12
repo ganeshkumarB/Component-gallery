@@ -58,7 +58,7 @@ def look_css(L):
         f".{c}__trigger--icon {{ width: 36px; padding: 0; }}",
         f".{c}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
-        f'.{c}__trigger[aria-disabled="true"] {{ background: var(--bg, #fff); color: var(--muted, #6b7280); border-style: dashed; cursor: not-allowed; }}',
+        f'.{c}__trigger[aria-disabled="true"] {{ background: var(--bg, #fff); color: var(--muted, #666e7b); border-style: dashed; cursor: not-allowed; }}',
         f".{c}__bubble {{ position: absolute; z-index: 20; box-sizing: border-box; width: max-content; max-width: 240px; padding: 6px 10px; border: 1px solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font-size: 12px; font-weight: 400; line-height: 1.4; text-align: start; white-space: normal; overflow-wrap: break-word; opacity: 0; visibility: hidden; transition: opacity .12s, visibility .12s; }}",
         f'.{c}__bubble::before {{ content: ""; position: absolute; inset: -10px; }}',
         f".{c}:hover .{c}__bubble {{ opacity: 1; visibility: visible; transition-delay: .3s; }}",

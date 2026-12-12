@@ -96,7 +96,7 @@ def _tabs(base, html, css):
     wrap = f' class="{base}__layout"' if vertical else ""
     html = f'<div{wrap} data-ug="tabs">\n{html.strip()}\n{panels}\n</div>'
     css = css.rstrip() + (
-        f"\n.{base}__panel {{ padding: 12px 4px 0; font-size: 13px; line-height: 20px; color: var(--muted, #6b7280); }}"
+        f"\n.{base}__panel {{ padding: 12px 4px 0; font-size: 13px; line-height: 20px; color: var(--muted, #666e7b); }}"
         f"\n.{base}__panel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }}")
     if vertical:
         css += (f"\n.{base}__layout {{ display: flex; align-items: flex-start; gap: 16px; }}"

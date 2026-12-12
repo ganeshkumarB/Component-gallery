@@ -43,7 +43,7 @@ def footer_css(sid, radius=8, primary="var(--fg, #111318)", primary_hover="var(-
 
 def close_css(sid):
     b = f".modal-{sid}__close"
-    return f'''{b} {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }}
+    return f'''{b} {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }}
 {b}:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}
 {b}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}'''
 
@@ -52,8 +52,8 @@ def field_css(sid):
     return f'''{b}__field {{ display: block; }}
 {b}__label {{ display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--fg, #111318); }}
 {b}__input {{ box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }}
-{b}__input::placeholder {{ color: var(--muted, #6b7280); }}
-{b}__input:hover {{ border-color: var(--muted, #6b7280); }}
+{b}__input::placeholder {{ color: var(--muted, #666e7b); }}
+{b}__input:hover {{ border-color: var(--muted, #666e7b); }}
 {b}__input:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-color: transparent; }}'''
 SHADOW = "box-shadow: 0 20px 48px -16px rgba(16, 24, 40, .32), 0 0 0 1px var(--line, #e5e7eb);"
 
@@ -81,7 +81,7 @@ PATTERNS = [
 </dialog>''',
         css=f'''.modal-consent-choice {{ box-sizing: border-box; width: 400px; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
 .modal-consent-choice__title {{ margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }}
-.modal-consent-choice__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
+.modal-consent-choice__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }}
 .modal-consent-choice__footer {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
 {footer_css("consent-choice", radius=10)}''',
         note="Both choices have the same size and weight class except fill; refusing is one click, not buried behind a link. That is the line between consent and a dark pattern.",
@@ -105,12 +105,12 @@ PATTERNS = [
 .modal-share-link__head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }}
 .modal-share-link__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 {close_css("share-link")}
-.modal-share-link__text {{ margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
+.modal-share-link__text {{ margin: 0 0 12px; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }}
 .modal-share-link__row {{ display: flex; align-items: flex-end; gap: 8px; }}
 {field_css("share-link")}
 .modal-share-link__field {{ flex: 1; min-width: 0; }}
 .modal-share-link__input {{ background: var(--bg-2, #f4f5f7); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }}
-.modal-share-link__meta {{ margin: 10px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }}
+.modal-share-link__meta {{ margin: 10px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }}
 {footer_css("share-link", primary="var(--accent, #2f62e8)", primary_hover="color-mix(in srgb, var(--accent, #2f62e8) 85%, #000)", on_primary="var(--on-accent, #fff)")}''',
         note="The link is a real read-only input so keyboard users can select it even if Copy fails. Swap the button label to “Copied” for two seconds after the click.",
     ),
@@ -131,12 +131,12 @@ PATTERNS = [
   </div>
 </dialog>''',
         css=f'''.modal-wizard-step {{ box-sizing: border-box; width: 400px; padding: 18px 20px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
-.modal-wizard-step__kicker {{ margin: 0 0 8px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #6b7280); }}
+.modal-wizard-step__kicker {{ margin: 0 0 8px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #666e7b); }}
 .modal-wizard-step__track {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 16px; }}
 .modal-wizard-step__seg {{ height: 4px; border-radius: 2px; background: var(--line, #e5e7eb); }}
 .modal-wizard-step__seg--done {{ background: var(--accent, #2f62e8); }}
 .modal-wizard-step__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
-.modal-wizard-step__text {{ margin: 0 0 18px; font-size: 14px; line-height: 20px; color: var(--muted, #6b7280); }}
+.modal-wizard-step__text {{ margin: 0 0 18px; font-size: 14px; line-height: 20px; color: var(--muted, #666e7b); }}
 .modal-wizard-step__footer {{ display: flex; justify-content: space-between; gap: 8px; }}
 {footer_css("wizard-step")}''',
         note="Back is pushed to the far left so it never gets hit by a hand aiming for Next. The step count is in the text and in the dialog label, the bar is decoration.",
@@ -159,7 +159,7 @@ PATTERNS = [
         css='''.modal-bottom-sheet { box-sizing: border-box; width: 400px; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
 .modal-bottom-sheet__panel { box-sizing: border-box; padding: 8px 8px 12px; border-radius: 16px 16px 0 0; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 -8px 24px -12px rgba(16, 24, 40, .4); }
 .modal-bottom-sheet__handle { display: block; width: 36px; height: 4px; margin: 0 auto 10px; border-radius: 2px; background: var(--line, #e5e7eb); }
-.modal-bottom-sheet__title { margin: 0 12px 6px; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--muted, #6b7280); }
+.modal-bottom-sheet__title { margin: 0 12px 6px; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--muted, #666e7b); }
 .modal-bottom-sheet__option { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 15px; text-align: left; cursor: pointer; transition: background-color .15s; }
 .modal-bottom-sheet__option:hover { background: var(--bg-2, #f4f5f7); }
 .modal-bottom-sheet__option:active { background: var(--line, #e5e7eb); }
@@ -188,11 +188,11 @@ PATTERNS = [
 .modal-side-drawer__panel { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 14px 16px 16px; border-radius: 12px 0 0 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: -8px 0 24px -12px rgba(16, 24, 40, .4); }
 .modal-side-drawer__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .modal-side-drawer__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
-.modal-side-drawer__close { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.modal-side-drawer__close { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .modal-side-drawer__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .modal-side-drawer__list { margin: 0 0 14px; }
 .modal-side-drawer__row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line, #e5e7eb); font-size: 13px; line-height: 18px; }
-.modal-side-drawer__key { color: var(--muted, #6b7280); }
+.modal-side-drawer__key { color: var(--muted, #666e7b); }
 .modal-side-drawer__val { margin: 0; font-weight: 500; }
 .modal-side-drawer__apply { height: 36px; border: 0; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .modal-side-drawer__apply:hover { background: var(--fg-hover, #2a2d36); }
@@ -218,7 +218,7 @@ PATTERNS = [
 @keyframes modal-loading-wait-spin {{ to {{ transform: rotate(360deg); }} }}
 .modal-loading-wait__body {{ flex: 1; min-width: 0; }}
 .modal-loading-wait__title {{ margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }}
-.modal-loading-wait__text {{ margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }}
+.modal-loading-wait__text {{ margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }}
 {footer_css("loading-wait")}
 @media (prefers-reduced-motion: reduce) {{ .modal-loading-wait__spinner {{ animation: none; }} }}''',
         note="Cancel is the only control, so it is also the focus target. With reduced motion the ring stays still but the accent arc still signals activity.",
@@ -266,7 +266,7 @@ PATTERNS = [
 .modal-image-band__band {{ display: flex; align-items: flex-end; height: 84px; padding: 16px 20px; background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 55%, #6d28d9 100%); }}
 .modal-image-band__title {{ margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #fff; }}
 .modal-image-band__body {{ padding: 16px 20px 20px; }}
-.modal-image-band__text {{ margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--muted, #6b7280); }}
+.modal-image-band__text {{ margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--muted, #666e7b); }}
 .modal-image-band__footer {{ display: flex; justify-content: flex-end; gap: 8px; }}
 {footer_css("image-band", radius=10, primary="#4338ca", primary_hover="#3730a3", on_primary="#fff")}''',
         note="The band is a CSS gradient standing in for artwork; replace it with an image and keep the title on a darkened bottom edge. The primary picks up the band’s mid-tone.",

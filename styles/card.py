@@ -40,9 +40,9 @@ PATTERNS = [
   <button class="card-empty-state__button" type="button">New report</button>
 </div>''',
         css='''.card-empty-state { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 256px; padding: 14px 16px; border: 1px dashed var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); text-align: center; }
-.card-empty-state__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }
+.card-empty-state__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }
 .card-empty-state__title { margin: 8px 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-empty-state__text { margin: 0 0 10px; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
+.card-empty-state__text { margin: 0 0 10px; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
 .card-empty-state__button { height: 30px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .card-empty-state__button:hover { background: var(--bg-2, #f4f5f7); }
 .card-empty-state__button:active { background: var(--line, #e5e7eb); }
@@ -65,10 +65,10 @@ PATTERNS = [
   <button class="card-pricing-plan__button" type="button">Start free trial</button>
 </div>''',
         css='''.card-pricing-plan { box-sizing: border-box; width: 248px; padding: 14px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 8px 24px -8px rgba(16, 24, 40, .18); }
-.card-pricing-plan__plan { margin: 0; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #6b7280); }
+.card-pricing-plan__plan { margin: 0; font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #666e7b); }
 .card-pricing-plan__price { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 8px; }
 .card-pricing-plan__price strong { font-size: 26px; font-weight: 600; line-height: 30px; letter-spacing: -.02em; }
-.card-pricing-plan__price span { font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
+.card-pricing-plan__price span { font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
 .card-pricing-plan__list { margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; line-height: 20px; }
 .card-pricing-plan__list li { display: flex; align-items: center; gap: 8px; }
 .card-pricing-plan__list svg { flex: none; color: var(--accent, #2f62e8); }
@@ -120,7 +120,7 @@ PATTERNS = [
 .card-profile-initials__avatar { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e0e7ff; color: #3730a3; font-size: 14px; font-weight: 600; }
 .card-profile-initials__who { min-width: 0; }
 .card-profile-initials__name { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-profile-initials__role { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-profile-initials__role { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-profile-initials__actions { display: flex; gap: 8px; }
 .card-profile-initials__button { flex: 1; height: 30px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .card-profile-initials__button:hover { background: var(--bg-2, #f4f5f7); }
@@ -146,7 +146,7 @@ PATTERNS = [
 .card-file-tile__type::before { content: ""; position: absolute; top: 0; right: 0; width: 12px; height: 12px; background: linear-gradient(225deg, var(--bg, #fff) 50%, #fca5a5 50%); }
 .card-file-tile__body { min-width: 0; }
 .card-file-tile__name { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-file-tile__meta { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
+.card-file-tile__meta { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }''',
         note="The folded corner is a gradient on a pseudo-element; the file-type label is decorative because the extension is already in the name.",
     ),
     dict(
@@ -166,7 +166,7 @@ PATTERNS = [
 .card-testimonial-quote__text { margin: 0 0 12px; padding-right: 24px; font-size: 14px; line-height: 20px; }
 .card-testimonial-quote__author { display: flex; align-items: center; gap: 10px; }
 .card-testimonial-quote__avatar { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 11px; font-weight: 600; }
-.card-testimonial-quote__who { display: flex; flex-direction: column; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
+.card-testimonial-quote__who { display: flex; flex-direction: column; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
 .card-testimonial-quote__who strong { font-weight: 600; color: var(--fg, #111318); }''',
     ),
     dict(
@@ -180,9 +180,9 @@ PATTERNS = [
   <p class="card-stat-delta__delta"><span class="card-stat-delta__chip"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>12.4%</span> vs last 30 days</p>
 </div>''',
         css='''.card-stat-delta { box-sizing: border-box; width: 240px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); }
-.card-stat-delta__label { margin: 0 0 6px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #6b7280); }
+.card-stat-delta__label { margin: 0 0 6px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #666e7b); }
 .card-stat-delta__value { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.card-stat-delta__delta { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
+.card-stat-delta__delta { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
 .card-stat-delta__chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px 1px 4px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }''',
         note="The delta sits in a tinted chip so the green keeps 4.5:1 on both canvases; a bare green number fails on dark.",
     ),
@@ -205,7 +205,7 @@ PATTERNS = [
 .card-progress-bar__pct { font-size: 13px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; }
 .card-progress-bar__track { height: 6px; border-radius: 3px; background: var(--bg-2, #f4f5f7); overflow: hidden; }
 .card-progress-bar__fill { display: block; width: 68%; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); }
-.card-progress-bar__meta { margin: 8px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
+.card-progress-bar__meta { margin: 8px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }''',
         note="Set the fill width and aria-valuenow together; the percentage text is the visible value, the role carries it for assistive tech.",
     ),
     dict(
@@ -226,8 +226,8 @@ PATTERNS = [
 .card-list-row__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--accent, #2f62e8); }
 .card-list-row__body { flex: 1; min-width: 0; }
 .card-list-row__title { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.card-list-row__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-list-row__chevron { flex: none; color: var(--muted, #6b7280); }''',
+.card-list-row__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-list-row__chevron { flex: none; color: var(--muted, #666e7b); }''',
         note="Description truncates to one line so rows stay the same height in a list. Wrap the row in a link or button when it navigates.",
     ),
     dict(
@@ -246,10 +246,10 @@ PATTERNS = [
         css='''.card-notification { box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 272px; padding: 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 4px 12px -4px rgba(16, 24, 40, .12); }
 .card-notification__icon { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #e0e7ff; color: #3730a3; }
 .card-notification__body { flex: 1; min-width: 0; }
-.card-notification__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }
+.card-notification__text { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }
 .card-notification__text strong { font-weight: 600; color: var(--fg, #111318); }
-.card-notification__time { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }
-.card-notification__dismiss { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin: -4px -4px 0 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.card-notification__time { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
+.card-notification__dismiss { display: grid; flex: none; place-items: center; width: 24px; height: 24px; margin: -4px -4px 0 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .card-notification__dismiss:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .card-notification__dismiss:active { background: var(--line, #e5e7eb); }
 .card-notification__dismiss:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',

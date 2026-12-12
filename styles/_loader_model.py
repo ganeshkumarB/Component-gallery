@@ -29,14 +29,14 @@ LOOKS = [
      note="A tinted track and a thicker bar: friendlier for uploads and onboarding steps."),
     dict(id="hairline", name="Hairline", family="Neutral", rules=[
         ".{c} { --_fill: var(--accent, #2f62e8); --_track: var(--line, #e5e7eb); --_h: 2px; --_w: 2px; }",
-        ".{c}__label { font-size: 12px; color: var(--muted, #6b7280); }"],
+        ".{c}__label { font-size: 12px; color: var(--muted, #666e7b); }"],
      note="Two pixels and a small muted label: for page-top loaders and dense panels."),
     dict(id="chunky", name="Chunky", family="Colour", rules=[
         ".{c} { --_fill: var(--accent, #2f62e8); --_track: var(--bg-2, #f4f5f7); --_h: 14px; --_w: 5px; }",
         ".{c}__track { box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }"],
      note="A tall rounded bar on the second surface: for the one long task a screen is about."),
     dict(id="subtle", name="Subtle", family="Neutral", rules=[
-        ".{c} { --_fill: var(--muted, #6b7280); --_track: var(--bg-2, #f4f5f7); }"],
+        ".{c} { --_fill: var(--muted, #666e7b); --_track: var(--bg-2, #f4f5f7); }"],
      note="Grey on grey: for inline waits next to text, where an accent loader would shout."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
         ".{c} { --_fill: #111; --_track: #ffe14d; --_h: 14px; --_w: 6px; --_r: 0px; }",
@@ -67,8 +67,8 @@ def look_css(L):
         f".{c}--spinner .{c}__status {{ flex-basis: 100%; }}",
         f".{c}--spinner .{c}__status:empty {{ display: contents; }}",
         f".{c}__label {{ min-width: 0; overflow-wrap: anywhere; }}",
-        f".{c}__value {{ flex: none; color: var(--muted, #6b7280); font-variant-numeric: tabular-nums; }}",
-        f".{c}__status {{ color: var(--muted, #6b7280); font-size: 12px; }}",
+        f".{c}__value {{ flex: none; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }}",
+        f".{c}__status {{ color: var(--muted, #666e7b); font-size: 12px; }}",
         f".{c}__cancel {{ height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: 500 13px/1 inherit; cursor: pointer; }}",
         f".{c}__cancel:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__cancel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}",

@@ -52,7 +52,7 @@ PATTERNS = [
         css='''.loader-dual-ring { position: relative; display: inline-block; width: 40px; height: 40px; }
 .loader-dual-ring::before, .loader-dual-ring::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; border: 3px solid transparent; border-radius: 50%; }
 .loader-dual-ring::before { border-top-color: var(--accent, #2f62e8); border-bottom-color: var(--accent, #2f62e8); animation: loader-dual-ring-spin 1.2s linear infinite; }
-.loader-dual-ring::after { inset: 7px; border-left-color: var(--muted, #6b7280); border-right-color: var(--muted, #6b7280); animation: loader-dual-ring-spin .9s linear infinite reverse; }
+.loader-dual-ring::after { inset: 7px; border-left-color: var(--muted, #666e7b); border-right-color: var(--muted, #666e7b); animation: loader-dual-ring-spin .9s linear infinite reverse; }
 @keyframes loader-dual-ring-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loader-dual-ring::before, .loader-dual-ring::after { animation: none; } }''',
     ),
@@ -93,7 +93,7 @@ PATTERNS = [
   <span class="loader-typing-bubble__sr">Someone is typing</span>
 </span>''',
         css=f'''.loader-typing-bubble {{ position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 10px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 16px 16px 16px 4px; background: var(--bg-2, #f4f5f7); }}
-.loader-typing-bubble__dot {{ width: 6px; height: 6px; border-radius: 50%; background: var(--muted, #6b7280); animation: loader-typing-bubble-type 1.2s ease-in-out infinite; }}
+.loader-typing-bubble__dot {{ width: 6px; height: 6px; border-radius: 50%; background: var(--muted, #666e7b); animation: loader-typing-bubble-type 1.2s ease-in-out infinite; }}
 .loader-typing-bubble__dot:nth-child(2) {{ animation-delay: .15s; }}
 .loader-typing-bubble__dot:nth-child(3) {{ animation-delay: .3s; }}
 .loader-typing-bubble__sr {{ {SR} }}
@@ -175,7 +175,7 @@ PATTERNS = [
   <button class="loader-saving-button__btn" type="button" disabled aria-busy="true"><span class="loader-saving-button__spin" aria-hidden="true"></span>Saving…</button>
 </span>''',
         css='''.loader-saving-button { display: inline-flex; }
-.loader-saving-button__btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--muted, #6b7280); font: 500 14px/1 inherit; white-space: nowrap; cursor: progress; }
+.loader-saving-button__btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--muted, #666e7b); font: 500 14px/1 inherit; white-space: nowrap; cursor: progress; }
 .loader-saving-button__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: loader-saving-button-spin .8s linear infinite; }
 @keyframes loader-saving-button-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loader-saving-button__spin { animation: none; } }''',
@@ -187,7 +187,7 @@ PATTERNS = [
         family="Pattern",
         tags=["text", "ellipsis", "steps"],
         html='<p class="loader-ellipsis-text" role="status">Loading<span class="loader-ellipsis-text__dots" aria-hidden="true"></span></p>',
-        css='''.loader-ellipsis-text { margin: 0; font: 500 14px/1.4 inherit; color: var(--muted, #6b7280); }
+        css='''.loader-ellipsis-text { margin: 0; font: 500 14px/1.4 inherit; color: var(--muted, #666e7b); }
 .loader-ellipsis-text__dots { display: inline-block; width: 1.1em; text-align: left; }
 .loader-ellipsis-text__dots::after { content: "..."; animation: loader-ellipsis-text-step 1.6s steps(1, end) infinite; }
 @keyframes loader-ellipsis-text-step { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }

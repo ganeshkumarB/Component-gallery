@@ -77,7 +77,7 @@ PATTERNS = [
 .step-chevron-arrows__item { flex: 1; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 26px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-weight: 500; white-space: nowrap; overflow: hidden; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
 .step-chevron-arrows__item:first-child { padding-left: 16px; border-radius: 6px 0 0 6px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
 .step-chevron-arrows__item:last-child { border-radius: 0 6px 6px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); }
-.step-chevron-arrows__n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #6b7280); font-size: 11px; font-weight: 600; line-height: 1; }
+.step-chevron-arrows__n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; line-height: 1; }
 .step-chevron-arrows--done { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); }
 .step-chevron-arrows--done .step-chevron-arrows__n { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 .step-chevron-arrows--current { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
@@ -96,7 +96,7 @@ PATTERNS = [
 ''' + sr_steps("wizard-header", CHECKOUT, 1, "Checkout progress").replace('class="step-wizard-header"', 'class="step-wizard-header__bar"') + '''
 </div>''',
         css=f'''.step-wizard-header {{ display: grid; gap: 4px; width: 250px; max-width: 100%; }}
-.step-wizard-header__meta {{ margin: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; letter-spacing: .02em; }}
+.step-wizard-header__meta {{ margin: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; letter-spacing: .02em; }}
 .step-wizard-header__title {{ margin: 0 0 10px; color: var(--fg, #111318); font-size: 18px; font-weight: 600; line-height: 1.2; }}
 .step-wizard-header__bar {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }}
 .step-wizard-header__item {{ height: 4px; border-radius: 2px; background: var(--line, #e5e7eb); }}
@@ -117,10 +117,10 @@ PATTERNS = [
 <li class="step-icon-steps__item step-icon-steps--todo"><span class="step-icon-steps__badge"><svg class="step-icon-steps__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="step-icon-steps__label">Review</span></li>
 </ol>''',
         css='''.step-icon-steps { display: flex; width: 560px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-icon-steps__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted, #6b7280); text-align: center; }
+.step-icon-steps__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted, #666e7b); text-align: center; }
 .step-icon-steps__item:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: calc(50% + 26px); right: calc(-50% + 26px); height: 2px; background: var(--line, #e5e7eb); }
 .step-icon-steps--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
-.step-icon-steps__badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }
+.step-icon-steps__badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }
 .step-icon-steps__icon { width: 18px; height: 18px; }
 .step-icon-steps--done .step-icon-steps__badge { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); color: var(--accent, #2f62e8); }
 .step-icon-steps--current .step-icon-steps__badge { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent, #2f62e8) 35%, transparent); }
@@ -141,7 +141,7 @@ PATTERNS = [
 .step-ring-percent__ring { position: relative; display: grid; place-items: center; width: 56px; height: 56px; color: var(--fg, #111318); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .step-ring-percent__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--accent, #2f62e8) 0 50%, var(--line, #e5e7eb) 50% 100%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px)); }
 .step-ring-percent__text { display: grid; gap: 2px; }
-.step-ring-percent__label { color: var(--muted, #6b7280); font-size: 12px; }
+.step-ring-percent__label { color: var(--muted, #666e7b); font-size: 12px; }
 .step-ring-percent__title { color: var(--fg, #111318); font-size: 14px; font-weight: 600; }''',
         note="A conic gradient masked to a 6px ring; change the two 50% stops to move the fill. The ring is role=img with the count spelled out, so the number inside is not read twice.",
     ),
@@ -157,7 +157,7 @@ PATTERNS = [
         css='''.step-mobile-compact { display: grid; gap: 8px; width: 240px; max-width: 100%; font-size: 14px; }
 .step-mobile-compact__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .step-mobile-compact__title { color: var(--fg, #111318); font-weight: 600; }
-.step-mobile-compact__count { color: var(--muted, #6b7280); font-size: 12px; font-variant-numeric: tabular-nums; }
+.step-mobile-compact__count { color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
 .step-mobile-compact__bar { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent, #2f62e8) 0 50%, var(--line, #e5e7eb) 50%); }''',
         note="Title, count and a 3px bar: the smallest stepper that still answers 'where am I'. Fits under a mobile app bar.",
     ),
@@ -178,9 +178,9 @@ PATTERNS = [
 .step-rail-substeps__item::before { content: ""; position: absolute; left: -22px; top: 7px; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; background: var(--bg, #fff); }
 .step-rail-substeps__item.step-rail-substeps--done::before { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
 .step-rail-substeps__item.step-rail-substeps--current::before { border-color: var(--accent, #2f62e8); }
-.step-rail-substeps__item.step-rail-substeps--todo { color: var(--muted, #6b7280); font-weight: 500; }
+.step-rail-substeps__item.step-rail-substeps--todo { color: var(--muted, #666e7b); font-weight: 500; }
 .step-rail-substeps__sub { margin: 2px 0 0; padding: 0; list-style: none; font-size: 12px; font-weight: 400; }
-.step-rail-substeps__substep { position: relative; padding: 2px 0 2px 14px; color: var(--muted, #6b7280); }
+.step-rail-substeps__substep { position: relative; padding: 2px 0 2px 14px; color: var(--muted, #666e7b); }
 .step-rail-substeps__substep::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--line, #e5e7eb); }
 .step-rail-substeps__substep.step-rail-substeps--done::before { background: var(--accent, #2f62e8); }
 .step-rail-substeps__substep.step-rail-substeps--current { color: var(--fg, #111318); font-weight: 600; }
@@ -203,7 +203,7 @@ PATTERNS = [
 .step-status-badges__badge { padding: 3px 8px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 11px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
 .step-status-badges--done .step-status-badges__badge { background: #dcfce7; color: #166534; }
 .step-status-badges--current .step-status-badges__badge { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-status-badges--todo { color: var(--muted, #6b7280); }''',
+.step-status-badges--todo { color: var(--muted, #666e7b); }''',
         note="A checklist rather than a path: each row names its state in words, which suits onboarding where steps can be done out of order. Done is a fixed green (5.9:1) so the accent stays reserved for the active row.",
     ),
     dict(
@@ -216,9 +216,9 @@ PATTERNS = [
             for d, t in [("12 Jan", "Kickoff"), ("2 Feb", "Design review"), ("9 Mar", "Build"), ("1 Apr", "Launch")]
         ], 2, "Release timeline"),
         css='''.step-timeline-dates { display: grid; gap: 14px; width: 240px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-timeline-dates__item { position: relative; display: grid; grid-template-columns: 44px 12px 1fr; align-items: center; column-gap: 12px; color: var(--muted, #6b7280); }
+.step-timeline-dates__item { position: relative; display: grid; grid-template-columns: 44px 12px 1fr; align-items: center; column-gap: 12px; color: var(--muted, #666e7b); }
 .step-timeline-dates__date { grid-column: 1; font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.step-timeline-dates__item::before { content: ""; grid-column: 2; justify-self: center; z-index: 1; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--muted, #6b7280); border-radius: 50%; background: var(--bg, #fff); }
+.step-timeline-dates__item::before { content: ""; grid-column: 2; justify-self: center; z-index: 1; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
 .step-timeline-dates__item:not(:last-child)::after { content: ""; position: absolute; left: 61px; top: 50%; width: 2px; height: calc(100% + 14px); background: var(--line, #e5e7eb); }
 .step-timeline-dates__title { grid-column: 3; }
 .step-timeline-dates--done::before { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
@@ -239,7 +239,7 @@ PATTERNS = [
             for t, d in [("Ordered", "2 Mar"), ("Shipped", "4 Mar"), ("Delivered", "Expected 7 Mar")]
         ], 1, "Order status"),
         css='''.step-order-tracker { display: flex; width: 480px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-order-tracker__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted, #6b7280); text-align: center; }
+.step-order-tracker__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted, #666e7b); text-align: center; }
 .step-order-tracker__item:not(:last-child)::after { content: ""; position: absolute; top: 7px; left: calc(50% + 12px); right: calc(-50% + 12px); height: 2px; background: var(--line, #e5e7eb); }
 .step-order-tracker--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
 .step-order-tracker__dot { position: relative; width: 16px; height: 16px; box-sizing: border-box; margin-bottom: 6px; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; background: var(--bg, #fff); }
@@ -247,7 +247,7 @@ PATTERNS = [
 .step-order-tracker--current .step-order-tracker__dot { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); box-shadow: inset 0 0 0 3px var(--bg, #fff); }
 .step-order-tracker--current .step-order-tracker__dot::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; animation: step-order-tracker-pulse 1.6s ease-out infinite; }
 .step-order-tracker__label { color: var(--fg, #111318); font-weight: 600; }
-.step-order-tracker--todo .step-order-tracker__label { color: var(--muted, #6b7280); font-weight: 500; }
+.step-order-tracker--todo .step-order-tracker__label { color: var(--muted, #666e7b); font-weight: 500; }
 .step-order-tracker__date { font-size: 12px; }
 @keyframes step-order-tracker-pulse { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .step-order-tracker--current .step-order-tracker__dot::after { animation: none; inset: -5px; opacity: .4; } }''',
@@ -264,16 +264,16 @@ PATTERNS = [
             for d, t in [("12 Jan", "Kickoff"), ("2 Feb", "Design"), ("9 Mar", "Build"), ("1 Apr", "Launch")]
         ], 2, "Release timeline"),
         css='''.step-milestone-line { display: flex; width: 560px; max-width: 100%; margin: 0; padding: 0; list-style: none; font-size: 13px; }
-.step-milestone-line__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; color: var(--muted, #6b7280); text-align: center; }
+.step-milestone-line__item { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; color: var(--muted, #666e7b); text-align: center; }
 .step-milestone-line__date { margin-bottom: 8px; font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: .06em; line-height: 16px; text-transform: uppercase; }
-.step-milestone-line__item::before { content: ""; order: 1; position: relative; z-index: 1; width: 12px; height: 12px; box-sizing: border-box; margin-bottom: 8px; border: 2px solid var(--muted, #6b7280); border-radius: 50%; background: var(--bg, #fff); }
+.step-milestone-line__item::before { content: ""; order: 1; position: relative; z-index: 1; width: 12px; height: 12px; box-sizing: border-box; margin-bottom: 8px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
 .step-milestone-line__label { order: 2; color: var(--fg, #111318); font-weight: 500; }
 .step-milestone-line__item:not(:last-child)::after { content: ""; position: absolute; top: 29px; left: 50%; width: 100%; height: 2px; background: var(--line, #e5e7eb); }
 .step-milestone-line--done:not(:last-child)::after { background: var(--accent, #2f62e8); }
 .step-milestone-line--done::before { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
 .step-milestone-line--current::before { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2f62e8) 20%, transparent); }
 .step-milestone-line--current .step-milestone-line__label { color: var(--accent, #2f62e8); font-weight: 600; }
-.step-milestone-line--todo .step-milestone-line__label { color: var(--muted, #6b7280); }''',
+.step-milestone-line--todo .step-milestone-line__label { color: var(--muted, #666e7b); }''',
         note="Dates above, names below, dots on one line: a roadmap strip rather than a form stepper. The dot is the list item's ::before placed with flex order, so the markup is the same as every other stepper here.",
     ),
 ]

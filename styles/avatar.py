@@ -47,7 +47,7 @@ PATTERNS = [
 .avatar-presence-set__dot--away { background: #f59e0b; }
 .avatar-presence-set__dot--busy { background: #dc2626; }
 .avatar-presence-set__dot--busy::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4.5px; height: 2px; border-radius: 1px; background: #fff; }
-.avatar-presence-set__dot--offline { background: var(--bg, #fff); border: 2px solid var(--muted, #6b7280); }''',
+.avatar-presence-set__dot--offline { background: var(--bg, #fff); border: 2px solid var(--muted, #666e7b); }''',
         note="Busy carries a bar and offline is hollow, so the four states are not colour-only. Each dot has its own accessible name.",
     ),
     dict(
@@ -107,7 +107,7 @@ PATTERNS = [
 .avatar-name-row__face { display: inline-grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffedd5; color: #9a3412; font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: .02em; }
 .avatar-name-row__text { display: flex; flex-direction: column; min-width: 0; }
 .avatar-name-row__name { font-size: 14px; font-weight: 600; line-height: 18px; }
-.avatar-name-row__role { font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
+.avatar-name-row__role { font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }''',
         note="The initials are aria-hidden here because the visible name already carries the accessible label.",
     ),
     dict(

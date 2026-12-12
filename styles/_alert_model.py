@@ -91,7 +91,7 @@ def look_css(L):
         f".{c}__action:disabled {{ cursor: progress; }}",
         f".{c}__link {{ color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }}",
         f".{c}__link:hover {{ text-decoration-thickness: 2px; }}",
-        f".{c}__close {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #6b7280); cursor: pointer; }}",
+        f".{c}__close {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; }}",
         f".{c}__close:hover {{ background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }}",
         f".{c} :is(.{c}__action, .{c}__close, .{c}__link):focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f".{c}__action:first-child:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

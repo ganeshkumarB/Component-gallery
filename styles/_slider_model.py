@@ -45,7 +45,7 @@ LOOKS = [
         ".{c} { --_fill: var(--fg, #111318); }"],
      note="The page's ink as the fill, for products that keep the accent for actions; the thumb's ring holds 3:1 on both themes."),
     dict(id="hairline", name="Hairline", family="Neutral", rules=[
-        ".{c} { --_th: 2px; --_k: 16px; --_fill: var(--fg, #111318); --_rail: color-mix(in srgb, var(--muted, #6b7280) 60%, var(--bg, #fff)); }",
+        ".{c} { --_th: 2px; --_k: 16px; --_fill: var(--fg, #111318); --_rail: color-mix(in srgb, var(--muted, #666e7b) 60%, var(--bg, #fff)); }",
         *_thumb("{c}", "background: var(--fg, #111318); border: 0;")],
      note="A two-pixel line and a small solid thumb: for dense panels and filters. The whole row is still the hit area."),
     dict(id="notch", name="Notch", family="Shape", rules=[
@@ -60,7 +60,7 @@ LOOKS = [
 ]
 FAMILIES = ["Colour", "Neutral", "Shape", "Playful"]
 
-RAIL = "color-mix(in srgb, var(--muted, #6b7280) 30%, var(--bg, #fff))"
+RAIL = "color-mix(in srgb, var(--muted, #666e7b) 30%, var(--bg, #fff))"
 STOP = "calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_{x}) / 100)"
 
 
@@ -92,15 +92,15 @@ def look_css(L):
         f".{c}:has(.{c}__input:disabled) {{ opacity: .5; }}",
         f".{c}:has(.{c}__input[aria-invalid=\"true\"]) {{ --_fill: var(--_err); }}",
         f".{c}__ticks {{ position: absolute; inset-inline: calc(var(--_k) / 2); top: calc(50% + var(--_th) / 2 + 3px); display: flex; justify-content: space-between; pointer-events: none; }}",
-        f".{c}__ticks i {{ width: 1px; height: 5px; background: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--bg, #fff)); }}",
+        f".{c}__ticks i {{ width: 1px; height: 5px; background: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); }}",
         f".{c}--ticks .{c}__control {{ height: calc(var(--_h) + 8px); }}",
         f".{c}__nums {{ display: flex; flex: none; gap: 6px; }}",
-        f".{c}__num {{ box-sizing: border-box; width: 76px; height: 32px; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--muted, #6b7280) 80%, var(--bg, #fff)); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-variant-numeric: tabular-nums; text-align: end; }}",
-        f".{c}__num:hover {{ border-color: var(--muted, #6b7280); }}",
+        f".{c}__num {{ box-sizing: border-box; width: 76px; height: 32px; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-variant-numeric: tabular-nums; text-align: end; }}",
+        f".{c}__num:hover {{ border-color: var(--muted, #666e7b); }}",
         f".{c}__num:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f".{c}__num:disabled {{ cursor: not-allowed; }}",
-        f".{c}__scale {{ display: flex; justify-content: space-between; gap: 12px; color: color-mix(in srgb, var(--muted, #6b7280) 85%, var(--fg, #111318)); font-size: 12.5px; font-variant-numeric: tabular-nums; }}",
-        f".{c}__hint {{ margin: 0; color: color-mix(in srgb, var(--muted, #6b7280) 85%, var(--fg, #111318)); font-size: 13px; }}",
+        f".{c}__scale {{ display: flex; justify-content: space-between; gap: 12px; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: 12.5px; font-variant-numeric: tabular-nums; }}",
+        f".{c}__hint {{ margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: 13px; }}",
         f".{c}__msg {{ display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--_err); font-size: 13px; }}",
         f".{c}__msg svg {{ flex: none; width: 16px; height: 16px; margin-top: 1px; }}",
     ]

@@ -75,7 +75,7 @@ PATTERNS = [
 .acc-chevron-disc__item[open] > .acc-chevron-disc__head .acc-chevron-disc__disc { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }
 .acc-chevron-disc__item[open] > .acc-chevron-disc__head .acc-chevron-disc__icon { transform: rotate(180deg); }
 .acc-chevron-disc__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 6px; }
-.acc-chevron-disc__body { padding: 0 40px 16px 0; color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }
+.acc-chevron-disc__body { padding: 0 40px 16px 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-chevron-disc__icon { transition: none; } }''',
         note="The chevron rotates half a turn inside a 28px disc that fills with ink when open, so the state reads from across the room, not only from the arrow's direction.",
     ),
@@ -93,12 +93,12 @@ PATTERNS = [
 .acc-accent-bar__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px 0 16px; list-style: none; color: var(--fg, #111318); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s, box-shadow .2s; }
 .acc-accent-bar__head::-webkit-details-marker { display: none; }
 .acc-accent-bar__head:hover { background: var(--bg-2, #f4f5f7); }
-.acc-accent-bar__icon { flex: none; color: var(--muted, #6b7280); transition: transform .2s ease; }
+.acc-accent-bar__icon { flex: none; color: var(--muted, #666e7b); transition: transform .2s ease; }
 .acc-accent-bar__item[open] > .acc-accent-bar__head { font-weight: 600; }
 .acc-accent-bar__item[open] > .acc-accent-bar__head, .acc-accent-bar__item[open] > .acc-accent-bar__body { box-shadow: inset 3px 0 0 var(--accent, #2f62e8); }
 .acc-accent-bar__item[open] > .acc-accent-bar__head .acc-accent-bar__icon { transform: rotate(180deg); color: var(--accent, #2f62e8); }
 .acc-accent-bar__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
-.acc-accent-bar__body { padding: 0 14px 14px 16px; color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }
+.acc-accent-bar__body { padding: 0 14px 14px 16px; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-accent-bar__head, .acc-accent-bar__icon { transition: none; } }''',
         note="The 3px bar is an inset box-shadow on the head and the body, not a border, so it paints over the hover fill and never shifts the text.",
     ),
@@ -135,12 +135,12 @@ PATTERNS = [
         css='''.acc-text-only { display: grid; gap: 2px; width: 240px; max-width: 100%; }
 .acc-text-only__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 36px; padding: 8px 0; box-sizing: border-box; list-style: none; color: var(--fg, #111318); font-size: 14px; font-weight: 500; cursor: pointer; }
 .acc-text-only__head::-webkit-details-marker { display: none; }
-.acc-text-only__head::after { content: "Show"; content: "Show" / ""; flex: none; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; }
+.acc-text-only__head::after { content: "Show"; content: "Show" / ""; flex: none; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; }
 .acc-text-only__item[open] > .acc-text-only__head::after { content: "Hide"; content: "Hide" / ""; }
 .acc-text-only__head:hover .acc-text-only__label { text-decoration: underline; text-underline-offset: 3px; }
 .acc-text-only__head:hover::after { color: var(--fg, #111318); }
 .acc-text-only__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }
-.acc-text-only__body { padding: 0 0 12px; color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }''',
+.acc-text-only__body { padding: 0 0 12px; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }''',
         note="No lines, no icons: the words Show and Hide are the indicator. The second content declaration gives them empty alt text so screen readers hear only the question and the native expanded state.",
     ),
     dict(
@@ -161,10 +161,10 @@ PATTERNS = [
 .acc-nested-indent__head { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px 0 4px; border-radius: 6px; list-style: none; color: var(--fg, #111318); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .acc-nested-indent__head::-webkit-details-marker { display: none; }
 .acc-nested-indent__head:hover { background: var(--bg-2, #f4f5f7); }
-.acc-nested-indent__icon { flex: none; color: var(--muted, #6b7280); transition: transform .2s ease; }
+.acc-nested-indent__icon { flex: none; color: var(--muted, #666e7b); transition: transform .2s ease; }
 .acc-nested-indent__item[open] > .acc-nested-indent__head .acc-nested-indent__icon { transform: rotate(90deg); color: var(--fg, #111318); }
 .acc-nested-indent__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
-.acc-nested-indent__body { display: grid; gap: 2px; margin: 2px 0 6px 11px; padding: 4px 0 4px 11px; border-left: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }
+.acc-nested-indent__body { display: grid; gap: 2px; margin: 2px 0 6px 11px; padding: 4px 0 4px 11px; border-left: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-nested-indent__icon { transition: none; } }''',
         note="Details inside details, with one set of classes for every level: each body indents 22px and draws a guide line under the parent's caret. The child selector (> __head) keeps a closed child's caret from turning with its open parent.",
     ),
@@ -180,7 +180,7 @@ PATTERNS = [
              '<button class="acc-sidebar-nav__link" type="button">Usage</button><button class="acc-sidebar-nav__link" type="button">Revenue</button>'),
         ]),
         css='''.acc-sidebar-nav { display: grid; gap: 2px; width: 220px; max-width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); }
-.acc-sidebar-nav__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border-radius: 6px; list-style: none; color: var(--muted, #6b7280); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background-color .15s, color .15s; }
+.acc-sidebar-nav__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border-radius: 6px; list-style: none; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background-color .15s, color .15s; }
 .acc-sidebar-nav__head::-webkit-details-marker { display: none; }
 .acc-sidebar-nav__head:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .acc-sidebar-nav__icon { flex: none; transition: transform .2s ease; }
@@ -209,13 +209,13 @@ PATTERNS = [
 .acc-timeline-dots::before { content: ""; position: absolute; left: 6px; top: 20px; bottom: 20px; width: 2px; border-radius: 1px; background: var(--line, #e5e7eb); }
 .acc-timeline-dots__head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 40px; padding: 10px 0; box-sizing: border-box; list-style: none; color: var(--fg, #111318); font-size: 14px; font-weight: 600; line-height: 20px; cursor: pointer; transition: color .15s; }
 .acc-timeline-dots__head::-webkit-details-marker { display: none; }
-.acc-timeline-dots__head::before { content: ""; position: absolute; left: -20px; top: 15px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--muted, #6b7280); border-radius: 50%; background: var(--bg, #fff); transition: background-color .15s, border-color .15s; }
+.acc-timeline-dots__head::before { content: ""; position: absolute; left: -20px; top: 15px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); transition: background-color .15s, border-color .15s; }
 .acc-timeline-dots__head:hover { color: var(--accent, #2f62e8); }
 .acc-timeline-dots__head:hover::before { border-color: var(--accent, #2f62e8); }
 .acc-timeline-dots__item[open] > .acc-timeline-dots__head::before { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
-.acc-timeline-dots__date { flex: none; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.acc-timeline-dots__date { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .acc-timeline-dots__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }
-.acc-timeline-dots__body { padding: 0 0 12px; color: var(--muted, #6b7280); font-size: 13px; line-height: 1.5; }''',
+.acc-timeline-dots__body { padding: 0 0 12px; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }''',
         note="A changelog where each entry expands. The dot is the indicator: hollow when closed, filled with the accent when open. The rail runs from the first dot to the last whatever the content height.",
     ),
     dict(
@@ -234,10 +234,10 @@ PATTERNS = [
 .acc-numbered-faq__head::-webkit-details-marker { display: none; }
 .acc-numbered-faq__head::before { content: counter(acc-numbered-faq, decimal-leading-zero); content: counter(acc-numbered-faq, decimal-leading-zero) / ""; color: var(--accent, #2f62e8); font: 500 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .acc-numbered-faq__head:hover { color: var(--accent, #2f62e8); }
-.acc-numbered-faq__icon { color: var(--muted, #6b7280); transition: transform .2s ease; }
+.acc-numbered-faq__icon { color: var(--muted, #666e7b); transition: transform .2s ease; }
 .acc-numbered-faq__item[open] > .acc-numbered-faq__head .acc-numbered-faq__icon { transform: rotate(180deg); }
 .acc-numbered-faq__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }
-.acc-numbered-faq__body { max-width: 60ch; padding: 0 34px 18px 48px; color: var(--muted, #6b7280); font-size: 14px; line-height: 1.6; }
+.acc-numbered-faq__body { max-width: 60ch; padding: 0 34px 18px 48px; color: var(--muted, #666e7b); font-size: 14px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .acc-numbered-faq__icon { transition: none; } }''',
         note="Numbers come from a CSS counter, so reordering or adding questions renumbers them for free. The counter has empty alt text, so screen readers skip the 01, 02.",
     ),

@@ -52,7 +52,7 @@ PATTERNS = [
         family="Pattern",
         tags=["add", "placeholder", "dashed", "icon"],
         html='<button class="btn-dashed-add" type="button">' + _PLUS.format(c="btn-dashed-add__icon") + 'Add step</button>',
-        css='''.btn-dashed-add { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; border: 1px dashed var(--muted, #6b7280); border-radius: 8px; background: transparent; color: var(--muted, #6b7280); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
+        css='''.btn-dashed-add { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; border: 1px dashed var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
 .btn-dashed-add__icon { flex: none; }
 .btn-dashed-add:hover { color: var(--fg, #111318); border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
 .btn-dashed-add:active { background: var(--line, #e5e7eb); }

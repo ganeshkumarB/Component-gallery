@@ -85,10 +85,10 @@ PATTERNS = [
         wide=True,
         html=table("card-rows", ["Project", "Status", "Owner"], [["Billing redesign", "In review", "Amara Okafor"], ["Mobile onboarding", "In progress", "Jonas Lindqvist"], ["Reporting v2", "Planned", "Priya Raman"]]),
         css='''.table-card-rows { width: min(100%, 560px); border-collapse: separate; border-spacing: 0 8px; margin-top: -8px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.table-card-rows__th { padding: 0 14px; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: left; }
+.table-card-rows__th { padding: 0 14px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: left; }
 .table-card-rows__td { padding: 12px 14px; border-top: 1px solid var(--line, #e5e7eb); border-bottom: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }
 .table-card-rows__td:first-child { border-left: 1px solid var(--line, #e5e7eb); border-radius: 10px 0 0 10px; font-weight: 500; }
-.table-card-rows__td:last-child { border-right: 1px solid var(--line, #e5e7eb); border-radius: 0 10px 10px 0; color: var(--muted, #6b7280); }
+.table-card-rows__td:last-child { border-right: 1px solid var(--line, #e5e7eb); border-radius: 0 10px 10px 0; color: var(--muted, #666e7b); }
 .table-card-rows__row:hover .table-card-rows__td { background: var(--bg-2, #f4f5f7); }''',
         note="Still a table, so columns align and screen readers get headers, but each row is drawn as its own card via border-spacing and corner radii on the end cells.",
     ),
@@ -106,7 +106,7 @@ PATTERNS = [
 .table-pricing-compare__th--hi, .table-pricing-compare__td--hi { background: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #fff)); font-weight: 600; }
 .table-pricing-compare__th--hi { color: var(--accent, #2f62e8); }
 .table-pricing-compare__td--hi svg { vertical-align: -3px; color: var(--accent, #2f62e8); }
-.table-pricing-compare__dash { color: var(--muted, #6b7280); }''',
+.table-pricing-compare__dash { color: var(--muted, #666e7b); }''',
         note="The recommended column is tinted with 8% accent so the whole plan reads as one block. Dashes mark absence; checks get the accent and sit on the text baseline.",
     ),
     dict(
@@ -118,7 +118,7 @@ PATTERNS = [
         wide=True,
         html=table("status-pills", ["Invoice", "Due", "Status"], [["INV-2041", "12 Nov 2026", '<span class="table-status-pills__pill table-status-pills__pill--paid">Paid</span>'], ["INV-2042", "28 Nov 2026", '<span class="table-status-pills__pill table-status-pills__pill--overdue">Overdue</span>'], ["INV-2043", "15 Dec 2026", '<span class="table-status-pills__pill table-status-pills__pill--pending">Pending</span>']]),
         css='''.table-status-pills { width: min(100%, 540px); border-collapse: collapse; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.table-status-pills__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: left; }
+.table-status-pills__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: left; }
 .table-status-pills__td { padding: 9px 12px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .table-status-pills__pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 11px; font-size: 12px; font-weight: 600; line-height: 1; }
 .table-status-pills__pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -135,10 +135,10 @@ PATTERNS = [
         wide=True,
         html=table("avatar-names", ["Member", "Role", "Last active"], [['<span class="table-avatar-names__person"><span class="table-avatar-names__avatar" aria-hidden="true">AO</span>Amara Okafor</span>', "Owner", "2 min ago"], ['<span class="table-avatar-names__person"><span class="table-avatar-names__avatar table-avatar-names__avatar--b" aria-hidden="true">JL</span>Jonas Lindqvist</span>', "Editor", "Yesterday"], ['<span class="table-avatar-names__person"><span class="table-avatar-names__avatar table-avatar-names__avatar--c" aria-hidden="true">PR</span>Priya Raman</span>', "Viewer", "3 days ago"]]),
         css='''.table-avatar-names { width: min(100%, 560px); border-collapse: collapse; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.table-avatar-names__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: left; }
+.table-avatar-names__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: left; }
 .table-avatar-names__td { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .table-avatar-names__person { display: flex; align-items: center; gap: 10px; font-weight: 500; }
-.table-avatar-names__td:last-child { color: var(--muted, #6b7280); }
+.table-avatar-names__td:last-child { color: var(--muted, #666e7b); }
 .table-avatar-names__avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e0e7ff; color: #3730a3; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
 .table-avatar-names__avatar--b { background: #dcfce7; color: #166534; }
 .table-avatar-names__avatar--c { background: #fef3c7; color: #92400e; }''',
@@ -155,7 +155,7 @@ PATTERNS = [
                     ["Renewal reminders", ("8,210", "num"), '<span class="table-progress-bars__meter"><span class="table-progress-bars__track" role="progressbar" aria-label="Renewal reminders progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="table-progress-bars__fill table-progress-bars__fill--full"></span></span><span class="table-progress-bars__pct">100%</span></span>'],
                     ["Beta invites", ("1,050", "num"), '<span class="table-progress-bars__meter"><span class="table-progress-bars__track" role="progressbar" aria-label="Beta invites progress" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100"><span class="table-progress-bars__fill table-progress-bars__fill--low"></span></span><span class="table-progress-bars__pct">24%</span></span>']]),
         css='''.table-progress-bars { width: min(100%, 560px); border-collapse: collapse; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.table-progress-bars__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: left; }
+.table-progress-bars__th { padding: 8px 12px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: left; }
 .table-progress-bars__td { padding: 10px 12px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .table-progress-bars__th--num, .table-progress-bars__td--num { text-align: right; font-variant-numeric: tabular-nums; }
 .table-progress-bars__td:last-child { width: 200px; }
@@ -164,7 +164,7 @@ PATTERNS = [
 .table-progress-bars__fill { display: block; width: 68%; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); }
 .table-progress-bars__fill--full { width: 100%; background: #16a34a; }
 .table-progress-bars__fill--low { width: 24%; }
-.table-progress-bars__pct { width: 36px; font-size: 12px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted, #6b7280); }''',
+.table-progress-bars__pct { width: 36px; font-size: 12px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted, #666e7b); }''',
         note="Each bar carries role=progressbar with its value, and the percentage is printed beside it so the number is readable without hovering. Set width and aria-valuenow together.",
     ),
 ]

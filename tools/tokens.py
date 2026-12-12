@@ -1,0 +1,154 @@
+"""Design tokens: one source (tokens/*.json, W3C design-tokens format) for every shared colour.
+
+    tokens/primitives.json   raw values (color.gray.900 ...); never used by components directly
+    tokens/light.json        semantic names (bg, fg, accent ...) pointing at primitives, light mode
+    tokens/dark.json         the same names, dark mode
+
+The build turns them into CSS variables (--bg, --fg, --accent ...). Components read those variables
+with the light value as the fallback, so a copied style still works on a page without the tokens;
+check.py holds every fallback to the light value here.
+
+    python3 tools/tokens.py           print the resolved table
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIR = ROOT / "tokens"
+MODES = ("light", "dark")
+REF = re.compile(r"^\{([^{}]+)\}$")
+HEX = re.compile(r"^#(?:[0-9a-f]{3}|[0-9a-f]{6})$")
+
+
+def _flat(node, path=(), inherited=None, out=None):
+    """Flatten a token tree to {"a.b.c": {"value", "type", "description"}} (keys starting with $ are metadata)."""
+    out = {} if out is None else out
+    kind = node.get("$type", inherited)
+    if "$value" in node:
+        out[".".join(path)] = dict(value=node["$value"], type=kind, description=node.get("$description", ""))
+        return out
+    for k, v in node.items():
+        if not k.startswith("$") and isinstance(v, dict):
+            _flat(v, path + (k,), kind, out)
+    return out
+
+
+def _resolve(name, table, seen=()):
+    if name not in table:
+        raise ValueError(f"token '{seen[-1] if seen else name}' points at '{name}', which does not exist")
+    if name in seen:
+        raise ValueError("alias loop: " + " -> ".join(seen + (name,)))
+    v = table[name]["value"]
+    m = REF.match(v) if isinstance(v, str) else None
+    return _resolve(m.group(1), table, seen + (name,)) if m else v
+
+
+def norm(hex_):
+    h = hex_.lower()
+    return "#" + "".join(c * 2 for c in h[1:]) if len(h) == 4 else h
+
+
+def load():
+    """Return {"names": [...], "light": {name: "#rrggbb"}, "dark": {...}, "alias": {mode: {name: "color.x.y"}},
+    "description": {name: text}, "primitives": {"color.x.y": "#rrggbb"}}. Raises ValueError on a broken set."""
+    prim = _flat(json.loads((DIR / "primitives.json").read_text()))
+    data = dict(primitives={k: norm(v["value"]) for k, v in prim.items()}, alias={}, description={})
+    names = None
+    for mode in MODES:
+        sem = _flat(json.loads((DIR / f"{mode}.json").read_text()))
+        if names is None:
+            names = list(sem)
+        elif set(sem) != set(names):
+            raise ValueError(f"{mode}.json names differ from {MODES[0]}.json: {sorted(set(sem) ^ set(names))}")
+        table = {**prim, **sem}
+        data[mode], data["alias"][mode] = {}, {}
+        for n in names:
+            if sem[n]["type"] != "color":
+                raise ValueError(f"{mode}.{n}: only color tokens are supported so far")
+            v = _resolve(n, table)
+            if not (isinstance(v, str) and HEX.match(v.lower())):
+                raise ValueError(f"{mode}.{n}: '{v}' is not a #hex colour")
+            data[mode][n] = norm(v)
+            m = REF.match(sem[n]["value"])
+            data["alias"][mode][n] = m.group(1) if m else None
+            data["description"].setdefault(n, sem[n]["description"])
+    data["names"] = names
+    return data
+
+
+def declarations(values, indent="  "):
+    return "\n".join(f"{indent}--{n}: {v};" for n, v in values.items())
+
+
+def public_css(t):
+    """tokens.css for people who copy the styles: light by default, dark from the OS or data-theme."""
+    return f"""/* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
+   Light by default; dark follows the system, or set data-theme="light" | "dark" on <html>. */
+:root {{
+{declarations(t["light"])}
+  color-scheme: light;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root:not([data-theme="light"]) {{
+{declarations(t["dark"], "    ")}
+    color-scheme: dark;
+  }}
+}}
+:root[data-theme="dark"] {{
+{declarations(t["dark"])}
+  color-scheme: dark;
+}}
+"""
+
+
+def gallery_css(t):
+    """The gallery's own theme: the page follows its theme switch, the Inspector canvas its preview switch."""
+    one = lambda vals: " ".join(f"--{n}: {v};" for n, v in vals.items())
+    return f"""/* Generated from tokens/*.json by tools/tokens.py; edit those, not this. */
+:root {{ {one(t["light"])} }}
+:root[data-theme="dark"] {{ {one(t["dark"])} }}
+.insp__canvas[data-preview="light"] {{ {one(t["light"])} }}
+.insp__canvas[data-preview="dark"] {{ {one(t["dark"])} }}
+"""
+
+
+def resolved_json(t):
+    return json.dumps({mode: t[mode] for mode in MODES}, indent=2) + "\n"
+
+
+def _contrast(a, b):
+    def lum(h):
+        def ch(x):
+            x = int(x, 16) / 255
+            return x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (ch(h[i:i + 2]) for i in (1, 3, 5))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+# text token -> the backgrounds it must read on (4.5:1)
+PAIRS = {"fg": ("bg", "bg-2"), "muted": ("bg", "bg-2"), "accent": ("bg",), "danger": ("bg", "bg-2"),
+         "on-accent": ("accent",), "on-danger": ("danger",),
+         "success": ("bg", "bg-2"), "warning": ("bg", "bg-2")}
+
+
+def contrast_problems(t):
+    out = []
+    for mode in MODES:
+        for fg, bgs in PAIRS.items():
+            for bg in bgs:
+                if fg in t[mode] and bg in t[mode]:
+                    r = _contrast(t[mode][fg], t[mode][bg])
+                    if r < 4.5:
+                        out.append(f"{mode}: --{fg} on --{bg} is {r:.2f}:1 (needs 4.5)")
+    return out
+
+
+if __name__ == "__main__":
+    t = load()
+    for n in t["names"]:
+        print(f"--{n:<10} {t['light'][n]}  {t['dark'][n]}  {t['description'][n]}")
+    for p in contrast_problems(t) or ["contrast: every text pair reaches 4.5:1 in both modes"]:
+        print(p)

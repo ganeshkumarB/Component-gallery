@@ -34,7 +34,7 @@ LOOKS = [
         ".{c}__chip { --_chip: var(--bg-2, #f4f5f7); --_chipline: var(--line, #e5e7eb); }"],
      note="The reference bar: the controls sit straight on the page above the table, and the chips are quiet grey."),
     dict(id="toolbar", name="Toolbar", family="Bar", rules=[
-        ".{c} { --_muted: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
+        ".{c} { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__chip { --_chip: var(--bg, #fff); --_chipline: var(--line, #e5e7eb); }"],
      note="A framed strip in the raised surface: it groups the controls with the table it sits on, like a table's own header."),
     dict(id="soft", name="Soft", family="Tinted", rules=[
@@ -69,7 +69,7 @@ def look_css(L):
     c = f"filter-{L['id']}"
     ring = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--line, #e5e7eb); --_muted: var(--muted, #6b7280); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
+        f".{c} {{ --_k: 1; --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--line, #e5e7eb); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
         f".{c}__row {{ display: flex; flex: 1 1 420px; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }}",
         f".{c}__search {{ display: flex; flex: 1 1 200px; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; max-width: 360px; height: calc(36px * var(--_k)); padding: 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--_muted); cursor: text; }}",
         f".{c}__search:hover {{ border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }}",

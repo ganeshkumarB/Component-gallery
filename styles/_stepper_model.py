@@ -33,25 +33,25 @@ def icon(name, size=14, cls="", width=2.5):
 # rules: the look's own CSS, with {c} for its class.
 LOOKS = [
     dict(id="classic", name="Classic", family="Line", geo=(28, 999, 2), rules=[
-        ".{c}__marker { border: 2px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #6b7280); }",
+        ".{c}__marker { border: 2px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); }",
         ".{c}__item--done .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
         ".{c}__item--done::after { background: var(--accent, #2f62e8); }"],
      note="The reference stepper: round markers, a 2px line that fills as steps are done, and the current step in bold."),
     dict(id="ink", name="Ink", family="Line", geo=(28, 999, 1), rules=[
-        ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #6b7280); }",
+        ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border: 2px solid var(--fg, #111318); color: var(--fg, #111318); }",
         ".{c}__item--done .{c}__marker { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }",
         ".{c}__item--done::after { background: var(--fg, #111318); }"],
      note="Monochrome: done steps filled in ink, the current one ringed. For products where the accent is kept for actions."),
     dict(id="soft", name="Soft", family="Line", geo=(28, 999, 2), rules=[
-        ".{c}__marker { background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }",
+        ".{c}__marker { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }",
         ".{c}__item--done .{c}__marker { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); color: var(--accent, #2f62e8); }",
         ".{c}__item--current .{c}__marker { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2f62e8) 18%, transparent); }",
         ".{c}__item--done::after { background: color-mix(in srgb, var(--accent, #2f62e8) 45%, var(--line, #e5e7eb)); }"],
      note="Tinted markers with no borders; only the current step is solid, with a soft halo. Calm enough for long onboarding."),
     dict(id="tiles", name="Tiles", family="Line", geo=(32, 8, 2), rules=[
-        ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--muted, #6b7280); }",
+        ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
         ".{c}__item--done .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); color: var(--accent, #2f62e8); }",
         ".{c}__item:not(:last-child)::after { height: 0; background: none; border: 0 dashed var(--line, #e5e7eb); border-block-start-width: 2px; }",
@@ -67,7 +67,7 @@ LOOKS = [
         ".{c}__item--done .{c}__marker { background: var(--accent, #2f62e8); }",
         ".{c}__item--current .{c}__marker { background: linear-gradient(to right, var(--accent, #2f62e8) 50%, var(--line, #e5e7eb) 0); }",
         ".{c}:dir(rtl) .{c}__item--current .{c}__marker { background: linear-gradient(to left, var(--accent, #2f62e8) 50%, var(--line, #e5e7eb) 0); }",
-        ".{c}__item--error .{c}__marker { background: var(--danger, #d92d20); }",
+        ".{c}__item--error .{c}__marker { background: var(--danger, #b42318); }",
         ".{c}__text { grid-column: 1; }",
         ".{c}--vertical .{c}__step { grid-template-columns: 4px minmax(0, 1fr); }",
         ".{c}--vertical .{c}__marker { width: 4px; height: auto; align-self: stretch; }",
@@ -75,7 +75,7 @@ LOOKS = [
         ".{c}--vertical .{c}__text { grid-column: 2; padding-block: 0 4px; }"],
      note="No markers: one bar per step, the current one half filled so “in progress” shows before the label is read."),
     dict(id="editorial", name="Editorial", family="Minimal", geo=(20, 0, 1), rules=[
-        '.{c}__marker { justify-items: start; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--muted, #6b7280); }',
+        '.{c}__marker { justify-items: start; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--muted, #666e7b); }',
         ".{c}__item--current .{c}__marker, .{c}__item--done .{c}__marker { color: var(--fg, #111318); }",
         ".{c}__item--done::after { background: var(--fg, #111318); }",
         '.{c}__label { font-family: ui-serif, Georgia, serif; font-size: calc(15px * var(--_fk)); }'],
@@ -98,9 +98,9 @@ def look_css(L):
     I = f".{c}__item"
     lines = [
         f".{c} {{ --_m: {mk}px; --_k: 1; --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}__count {{ margin: 0 0 12px; color: var(--muted, #6b7280); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }}",
+        f".{c}__count {{ margin: 0 0 12px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }}",
         f".{c}__list {{ display: flex; margin: 0; padding: 0; list-style: none; }}",
-        f"{I} {{ position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #6b7280); }}",
+        f"{I} {{ position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #666e7b); }}",
         # each step draws the connector to the next one, from the end of its marker to the end of the step
         f"{I}:not(:last-child)::after {{ content: \"\"; position: absolute; top: calc(var(--_m) * var(--_k) / 2 - {line / 2}px); inset-inline: calc(var(--_m) * var(--_k) + 8px) 8px; height: {line}px; background: var(--line, #e5e7eb); }}",
         f".{c}__step {{ display: grid; grid-template-columns: calc(var(--_m) * var(--_k)) minmax(0, 1fr); row-gap: 8px; align-content: start; color: inherit; text-decoration: none; }}",
@@ -113,9 +113,9 @@ def look_css(L):
         f".{c}__label {{ font-size: calc(14px * var(--_fk)); font-weight: 500; }}",
         f"{I}--current, {I}--done {{ color: var(--fg, #111318); }}",
         f"{I}--current .{c}__label {{ font-weight: 600; }}",
-        f".{c}__optional {{ color: var(--muted, #6b7280); font-size: calc(12px * var(--_fk)); }}",
-        f".{c}__desc, .{c}__error {{ flex-basis: 100%; color: var(--muted, #6b7280); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
-        f".{c}__error {{ color: var(--danger, #d92d20); }}",
+        f".{c}__optional {{ color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }}",
+        f".{c}__desc, .{c}__error {{ flex-basis: 100%; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
+        f".{c}__error {{ color: var(--danger, #b42318); }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         f".{c}__spinner {{ box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
@@ -135,7 +135,7 @@ def look_css(L):
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [
         # after the look, so an error always wins over the current step's colours
-        f"{I}--error .{c}__marker {{ border-color: var(--danger, #d92d20); background: var(--danger, #d92d20); color: #fff; box-shadow: none; }}",
+        f"{I}--error .{c}__marker {{ border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); box-shadow: none; }}",
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__spinner {{ animation-duration: 2s; }} }}",
         f"@media (forced-colors: active) {{ .{c}__marker {{ border: 1px solid CanvasText; }} {I}--current .{c}__marker {{ background: Highlight; color: HighlightText; forced-color-adjust: none; }} {I}--done::after {{ background: CanvasText; }} .{c}__step--link:focus-visible {{ outline-color: Highlight; }} }}",
     ]

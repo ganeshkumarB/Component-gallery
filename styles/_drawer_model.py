@@ -41,7 +41,7 @@ LOOKS = [
     dict(id="tinted", name="Tinted", family="Standard", rules=[
         ".{c} { box-shadow: " + SHADOW + "; }",
         ".{c}__header, .{c}__footer { background: var(--bg-2, #f4f5f7); }",
-        ".{c} :is(.{c}__meta, .{c}__note) { color: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); }"],
+        ".{c} :is(.{c}__meta, .{c}__note) { color: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); }"],
      note="A tinted header and footer frame the scrolling body, so it's always clear what stays put. Long forms."),
     dict(id="floating", name="Floating", family="Floating", rules=[
         ".{c} { border-radius: 16px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--line, #e5e7eb) 70%, transparent), 0 32px 64px -24px rgba(16, 24, 40, .35); }",
@@ -95,7 +95,7 @@ def look_css(L):
     c = f"drawer-{L['id']}"
     A = "var(--accent, #2f62e8)"
     D = "var(--danger, #b42318)"
-    FIELD = "color-mix(in srgb, var(--muted, #6b7280) 85%, var(--bg, #fff))"
+    FIELD = "color-mix(in srgb, var(--muted, #666e7b) 85%, var(--bg, #fff))"
     lines = [
         f".{c} {{ --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
         f".{c}:not([open]) {{ display: none; }}",
@@ -113,9 +113,9 @@ def look_css(L):
         f".{c}__header {{ display: flex; flex: none; align-items: flex-start; gap: 4px; padding-block: calc(14px * var(--_k)); padding-inline: calc(20px * var(--_k)) calc(14px * var(--_k)); border-bottom: 1px solid var(--line, #e5e7eb); }}",
         f".{c}__heading {{ display: grid; flex: 1; gap: 2px; min-width: 0; padding-block: 6px; margin-inline-end: 8px; }}",
         f".{c}__title {{ margin: 0; color: var(--fg, #111318); font-size: calc(17px * var(--_fk)); font-weight: 600; line-height: 1.35; }}",
-        f".{c}__meta {{ margin: 0; color: var(--muted, #6b7280); font-size: calc(13px * var(--_fk)); }}",
+        f".{c}__meta {{ margin: 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); }}",
         f".{c}__nav {{ display: flex; flex: none; gap: 2px; padding-inline-end: 4px; margin-inline-end: 2px; border-inline-end: 1px solid var(--line, #e5e7eb); }}",
-        f".{c} :is(.{c}__close, .{c}__step) {{ display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }}",
+        f".{c} :is(.{c}__close, .{c}__step) {{ display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }}",
         f".{c} :is(.{c}__close, .{c}__step):hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c} :is(.{c}__close, .{c}__step):active {{ background: color-mix(in srgb, var(--fg, #111318) 12%, transparent); }}",
         f".{c}__body {{ display: grid; flex: 1 1 auto; align-content: start; gap: calc(16px * var(--_k)); min-height: 0; padding: calc(20px * var(--_k)); overflow-y: auto; overscroll-behavior: contain; }}",
@@ -128,14 +128,14 @@ def look_css(L):
         f".{c}__alert svg {{ flex: none; margin-top: 2px; }}",
         f".{c}__list {{ display: grid; margin: 0; }}",
         f".{c}__row {{ display: grid; grid-template-columns: minmax(88px, 1fr) 2fr; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line, #e5e7eb); }}",
-        f".{c}__row dt {{ color: var(--muted, #6b7280); }}",
+        f".{c}__row dt {{ color: var(--muted, #666e7b); }}",
         f".{c}__row dd {{ min-width: 0; margin: 0; color: var(--fg, #111318); }}",
         f".{c}__skeleton {{ display: grid; gap: 12px; }}",
         f".{c}__skeleton span {{ display: block; height: 38px; border-radius: 8px; background: var(--bg-2, #f4f5f7); animation: {c}-pulse 1.4s ease-in-out infinite; }}",
         f".{c}__skeleton span:first-child {{ width: 55%; height: 14px; }}",
         f"@keyframes {c}-pulse {{ 50% {{ opacity: .5; }} }}",
         f".{c}__footer {{ display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: calc(12px * var(--_k)) calc(20px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }}",
-        f".{c}__note {{ display: inline-flex; align-items: center; gap: 6px; margin: 0; margin-inline-end: auto; color: var(--muted, #6b7280); font-size: calc(13px * var(--_fk)); }}",
+        f".{c}__note {{ display: inline-flex; align-items: center; gap: 6px; margin: 0; margin-inline-end: auto; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); }}",
         f".{c}__dot {{ flex: none; width: 8px; height: 8px; border-radius: 50%; background: #b54708; }}",
         f".{c}__btn {{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }}",
         f".{c}__btn:hover:not(:disabled) {{ background: var(--bg-2, #f4f5f7); }}",

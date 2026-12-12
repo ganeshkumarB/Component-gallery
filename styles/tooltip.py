@@ -116,7 +116,7 @@ PATTERNS = [
 .tip-hover-card__avatar {{ display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: 600 12px/1 inherit; }}
 .tip-hover-card__meta {{ display: flex; flex-direction: column; gap: 1px; }}
 .tip-hover-card__name {{ font: 600 13px/1.3 inherit; }}
-.tip-hover-card__role {{ color: var(--muted, #6b7280); }}
+.tip-hover-card__role {{ color: var(--muted, #666e7b); }}
 {_show("tip-hover-card")}''',
         note=_note("tip-hover-card") + " A name as the trigger, the card below it; in a product the card often holds a Message action too.",
     ),
@@ -137,10 +137,10 @@ PATTERNS = [
 .tip-popover__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 6px 6px 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: 400 12px/1.4 inherit; text-align: left; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
 .tip-popover__head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
 .tip-popover__title {{ font: 600 13px/1.3 inherit; }}
-.tip-popover__close {{ display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted, #6b7280); font: 400 18px/1 inherit; cursor: pointer; transition: background-color .15s, color .15s; }}
+.tip-popover__close {{ display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: 400 18px/1 inherit; cursor: pointer; transition: background-color .15s, color .15s; }}
 .tip-popover__close:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}
 .tip-popover__close:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}
-.tip-popover__text {{ color: var(--muted, #6b7280); padding-right: 4px; }}
+.tip-popover__text {{ color: var(--muted, #666e7b); padding-right: 4px; }}
 {_show("tip-popover")}''',
         note=_note("tip-popover") + " Uses role=dialog, not tooltip, because it holds a button; wire the close to remove the open state.",
     ),

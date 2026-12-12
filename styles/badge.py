@@ -131,10 +131,10 @@ PATTERNS = [
         tags=["filter", "remove", "interactive", "token"],
         html='<span class="badge-removable-chip">Design<button class="badge-removable-chip__remove" type="button" aria-label="Remove Design">' + _X.format(c="badge-removable-chip__icon") + '</button></span>',
         css='''.badge-removable-chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; }
-.badge-removable-chip__remove { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.badge-removable-chip__remove { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .badge-removable-chip__icon { flex: none; }
 .badge-removable-chip__remove:hover { background: var(--line, #e5e7eb); color: var(--fg, #111318); }
-.badge-removable-chip__remove:active { background: var(--muted, #6b7280); color: var(--bg, #fff); }
+.badge-removable-chip__remove:active { background: var(--muted, #666e7b); color: var(--bg, #fff); }
 .badge-removable-chip__remove:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="The × is a real button with a label that names what it removes, so a screen reader hears 'Remove Design', not 'button'.",
     ),
@@ -168,7 +168,7 @@ PATTERNS = [
         tags=["metadata", "date", "icon", "neutral"],
         html='<span class="badge-icon-chip">' + _CALENDAR.format(c="badge-icon-chip__icon") + 'Due Fri 12 Dec</span>',
         css='''.badge-icon-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 8px; border-radius: 6px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.badge-icon-chip__icon { flex: none; color: var(--muted, #6b7280); }''',
+.badge-icon-chip__icon { flex: none; color: var(--muted, #666e7b); }''',
         note="Icon in the muted colour, text in the foreground: the icon classifies the chip, the text is what you read.",
     ),
 ]

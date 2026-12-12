@@ -131,7 +131,7 @@ PATTERNS = [
 .alert-toast-progress__icon {{ flex: none; color: var(--accent, #2f62e8); }}
 .alert-toast-progress__body {{ flex: 1; min-width: 0; }}
 .alert-toast-progress__title {{ margin: 0; font-size: 13px; font-weight: 600; line-height: 18px; }}
-.alert-toast-progress__text {{ margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.alert-toast-progress__text {{ margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .alert-toast-progress__action {{ flex: none; height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--accent, #2f62e8); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color .15s; }}
 .alert-toast-progress__action:hover {{ background: var(--bg-2, #f4f5f7); }}
 .alert-toast-progress__action:focus-visible {{ {_FOCUS} outline-offset: -2px; }}
@@ -158,8 +158,8 @@ PATTERNS = [
 .alert-toast-stack__ghost { position: absolute; left: 8px; right: 8px; top: 6px; bottom: 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); }
 .alert-toast-stack__ghost--back { left: 16px; right: 16px; top: 0; bottom: 12px; opacity: .6; }
 .alert-toast-stack__card { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 6px 18px -8px rgba(16, 24, 40, .25); }
-.alert-toast-stack__icon { flex: none; color: var(--muted, #6b7280); }
-.alert-toast-stack__text { flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #6b7280); }
+.alert-toast-stack__icon { flex: none; color: var(--muted, #666e7b); }
+.alert-toast-stack__text { flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }
 .alert-toast-stack__text strong { font-weight: 600; color: var(--fg, #111318); }
 .alert-toast-stack__count { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 11px; font-weight: 600; line-height: 16px; }''',
         note="Two ghost cards peek out above the live one, so people know more are waiting without reading them all. Only the front toast is a live region.",
@@ -181,7 +181,7 @@ PATTERNS = [
 .alert-toast-medallion__medal { position: absolute; left: -16px; top: 50%; display: grid; place-items: center; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: #dcfce7; color: #166534; box-shadow: 0 0 0 3px var(--bg, #fff), 0 2px 6px rgba(16, 24, 40, .18); }
 .alert-toast-medallion__body { min-width: 0; }
 .alert-toast-medallion__title { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.alert-toast-medallion__text { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #6b7280); }''',
+.alert-toast-medallion__text { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }''',
         note="The medallion hangs half outside the card, ringed in the canvas colour so it reads as a seal rather than a stuck-on icon. Leave 16px of room on the left for it.",
     ),
     dict(

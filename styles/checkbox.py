@@ -39,7 +39,7 @@ PATTERNS = [
         html='''<label class="check-draw-in-tick"><input class="check-draw-in-tick__input" type="checkbox" checked><span class="check-draw-in-tick__box"><svg class="check-draw-in-tick__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="check-draw-in-tick__path" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></span>Notify me when it ships</label>''',
         css='''.check-draw-in-tick { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; }
 .check-draw-in-tick__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.check-draw-in-tick__box { flex: 0 0 auto; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--muted, #6b7280); border-radius: 6px; background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.check-draw-in-tick__box { flex: 0 0 auto; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--muted, #666e7b); border-radius: 6px; background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
 .check-draw-in-tick__tick { width: 14px; height: 14px; }
 .check-draw-in-tick__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .18s ease-out; }
 .check-draw-in-tick:hover .check-draw-in-tick__box { border-color: var(--accent, #2f62e8); }
@@ -62,14 +62,14 @@ PATTERNS = [
         css='''.check-task-list { display: flex; flex-direction: column; gap: 8px; min-width: 220px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
 .check-task-list__item { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
 .check-task-list__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.check-task-list__box { flex: 0 0 auto; display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--muted, #6b7280); border-radius: 50%; background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.check-task-list__box { flex: 0 0 auto; display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
 .check-task-list__tick { width: 11px; height: 11px; opacity: 0; }
 .check-task-list__text { position: relative; transition: color .15s; }
-.check-task-list__text::after { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--muted, #6b7280); transition: width .2s ease-out; }
+.check-task-list__text::after { content: ""; position: absolute; left: 0; top: 50%; width: 0; height: 1px; background: var(--muted, #666e7b); transition: width .2s ease-out; }
 .check-task-list__item:hover .check-task-list__box { border-color: var(--fg, #111318); }
 .check-task-list__input:checked + .check-task-list__box { background: var(--fg, #111318); border-color: var(--fg, #111318); color: var(--bg, #fff); }
 .check-task-list__input:checked + .check-task-list__box .check-task-list__tick { opacity: 1; }
-.check-task-list__input:checked ~ .check-task-list__text { color: var(--muted, #6b7280); }
+.check-task-list__input:checked ~ .check-task-list__text { color: var(--muted, #666e7b); }
 .check-task-list__input:checked ~ .check-task-list__text::after { width: 100%; }
 .check-task-list__input:focus-visible + .check-task-list__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .check-task-list__text::after { transition: none; } }''',
@@ -91,7 +91,7 @@ PATTERNS = [
 .check-toggle-chips__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 .check-toggle-chips__text { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font-weight: 500; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; }
 .check-toggle-chips__text::before { content: ""; width: 0; height: 6px; border-radius: 50%; background: var(--on-accent, #fff); opacity: 0; transition: width .15s, opacity .15s; }
-.check-toggle-chips__chip:hover .check-toggle-chips__text { border-color: var(--muted, #6b7280); }
+.check-toggle-chips__chip:hover .check-toggle-chips__text { border-color: var(--muted, #666e7b); }
 .check-toggle-chips__chip:active .check-toggle-chips__text { transform: translateY(1px); }
 .check-toggle-chips__input:checked + .check-toggle-chips__text { background: var(--accent, #2f62e8); border-color: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 .check-toggle-chips__input:checked + .check-toggle-chips__text::before { width: 6px; opacity: 1; }
@@ -113,7 +113,7 @@ PATTERNS = [
         css='''.check-segmented-pills { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 14px; line-height: 1; }
 .check-segmented-pills__pill { position: relative; display: inline-flex; cursor: pointer; user-select: none; }
 .check-segmented-pills__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.check-segmented-pills__text { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; color: var(--muted, #6b7280); font-weight: 500; white-space: nowrap; transition: background-color .15s, color .15s; }
+.check-segmented-pills__text { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; color: var(--muted, #666e7b); font-weight: 500; white-space: nowrap; transition: background-color .15s, color .15s; }
 .check-segmented-pills__pill:hover .check-segmented-pills__text { color: var(--fg, #111318); }
 .check-segmented-pills__input:checked + .check-segmented-pills__text { background: var(--fg, #111318); color: var(--bg, #fff); }
 .check-segmented-pills__input:focus-visible + .check-segmented-pills__text { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',

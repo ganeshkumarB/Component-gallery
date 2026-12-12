@@ -106,7 +106,7 @@ def look_css(L):
         f".{c}:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__table {{ width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; }}",
         f".{c}__caption {{ padding: 0 var(--_px) 10px; color: var(--fg, #111318); font-size: 15px; font-weight: 600; text-align: start; }}",
-        f".{c}__th {{ padding: 8px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
+        f".{c}__th {{ padding: 8px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
         f".{c}__td {{ padding: var(--_py) var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); vertical-align: middle; overflow-wrap: break-word; transition: background-color .12s; }}",
         f".{c} :is(.{c}__th--num, .{c}__td--num) {{ text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
         f".{c} :is(.{c}__th--check, .{c}__td--check, .{c}__th--act, .{c}__td--act) {{ width: 1%; }}",
@@ -132,7 +132,7 @@ def look_css(L):
         f".{c}__status--due .{c}__dot {{ background: #f79009; }}",
         f".{c}__status--overdue {{ font-weight: 600; }}",
         f".{c}__status--overdue .{c}__dot {{ background: #d92d20; }}",
-        f".{c}__act {{ display: inline-grid; place-items: center; width: 28px; height: 28px; margin-block: -4px; border: 0; border-radius: 6px; background: none; color: var(--muted, #6b7280); vertical-align: middle; cursor: pointer; }}",
+        f".{c}__act {{ display: inline-grid; place-items: center; width: 28px; height: 28px; margin-block: -4px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); vertical-align: middle; cursor: pointer; }}",
         f".{c}__act:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__act:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); }}",
         f".{c}__act:focus-visible {{ outline: 2px solid {A}; outline-offset: 0; }}",
@@ -147,9 +147,9 @@ def look_css(L):
         f".{c}__btn--primary {{ border-color: {A}; background: {A}; color: var(--on-accent, #fff); }}",
         f".{c}__btn--primary:hover {{ background: color-mix(in srgb, {A} 88%, #000); }}",
         f".{c}__state {{ padding: 36px 16px; text-align: center; }}",
-        f".{c}__state svg {{ display: block; margin: 0 auto 8px; color: var(--danger, #d92d20); }}",
+        f".{c}__state svg {{ display: block; margin: 0 auto 8px; color: var(--danger, #b42318); }}",
         f".{c}__state-title {{ margin: 0 0 4px; color: var(--fg, #111318); font-weight: 600; }}",
-        f".{c}__state-text {{ margin: 0 0 12px; color: var(--muted, #6b7280); font-size: 13px; }}",
+        f".{c}__state-text {{ margin: 0 0 12px; color: var(--muted, #666e7b); font-size: 13px; }}",
         f".{c}__skel {{ display: block; width: 70%; height: 10px; margin-block: 5px; border-radius: 4px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 6%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: {c}-shimmer 1.4s ease-in-out infinite; }}",
         f".{c}__td--num .{c}__skel {{ width: 50%; margin-inline-start: auto; }}",
         f".{c}--loading .{c}__row:hover .{c}__td {{ background: none; }}",
@@ -166,7 +166,7 @@ def look_css(L):
         f".{c}--sticky .{c}__th {{ position: sticky; top: 0; z-index: 1; background: var(--_head, var(--bg, #fff)); }}",
         # stacked rows when the container is narrow: each row becomes a block, each cell a label and a value
         f".{c}--stack {{ container-type: inline-size; }}",
-        f"@container (max-width: 520px) {{ .{c}--stack .{c}__table {{ min-width: 0; }} .{c}--stack thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }} .{c}--stack .{c}__table, .{c}--stack tbody, .{c}--stack tfoot, .{c}--stack tr {{ display: block; }} .{c}--stack .{c}__row {{ display: flex; flex-wrap: wrap; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line, #e5e7eb); }} .{c}--stack .{c}__td {{ display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding-block: 3px; border: 0; text-align: start; background: none; }} .{c}--stack .{c}__td::before {{ content: attr(data-label); color: var(--muted, #6b7280); font-size: 12px; }} .{c}--stack .{c}__td {{ flex: 1 0 100%; box-sizing: border-box; }} .{c}--stack :is(.{c}__td--check, .{c}__td--act) {{ display: block; flex: none; width: auto; }} .{c}--stack .{c}__td--check {{ order: -3; padding-inline-end: 0; }} .{c}--stack :is(.{c}__td--check + .{c}__td, .{c}__row > .{c}__td[data-label]:first-child) {{ order: -2; display: block; flex: 1 1 0; min-width: 0; font-weight: 600; }} .{c}--stack :is(.{c}__td--check + .{c}__td, .{c}__row > .{c}__td[data-label]:first-child)::before {{ content: none; }} .{c}--stack .{c}__td--act {{ order: -1; }} .{c}--stack .{c}__foot tr {{ display: flex; justify-content: space-between; }} }}",
+        f"@container (max-width: 520px) {{ .{c}--stack .{c}__table {{ min-width: 0; }} .{c}--stack thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }} .{c}--stack .{c}__table, .{c}--stack tbody, .{c}--stack tfoot, .{c}--stack tr {{ display: block; }} .{c}--stack .{c}__row {{ display: flex; flex-wrap: wrap; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line, #e5e7eb); }} .{c}--stack .{c}__td {{ display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding-block: 3px; border: 0; text-align: start; background: none; }} .{c}--stack .{c}__td::before {{ content: attr(data-label); color: var(--muted, #666e7b); font-size: 12px; }} .{c}--stack .{c}__td {{ flex: 1 0 100%; box-sizing: border-box; }} .{c}--stack :is(.{c}__td--check, .{c}__td--act) {{ display: block; flex: none; width: auto; }} .{c}--stack .{c}__td--check {{ order: -3; padding-inline-end: 0; }} .{c}--stack :is(.{c}__td--check + .{c}__td, .{c}__row > .{c}__td[data-label]:first-child) {{ order: -2; display: block; flex: 1 1 0; min-width: 0; font-weight: 600; }} .{c}--stack :is(.{c}__td--check + .{c}__td, .{c}__row > .{c}__td[data-label]:first-child)::before {{ content: none; }} .{c}--stack .{c}__td--act {{ order: -1; }} .{c}--stack .{c}__foot tr {{ display: flex; justify-content: space-between; }} }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

@@ -45,22 +45,13 @@ STYLES = [
    - Table IDs like `INV-2041` and `--num` cells never wrap.
    `BEHAVIOUR` in the same file says per component whether it is CSS only or needs JS; every card shows it.
 
-## Canvas variables (theme awareness)
+## Design tokens (theme awareness)
 
-Specimens sit on a canvas that flips light/dark. Styles that should follow the theme read these variables **with fallbacks** so the copied CSS works anywhere:
+The shared colours are design tokens with one source: `tokens/primitives.json` (raw values), `tokens/light.json` and `tokens/dark.json` (semantic names in the W3C design-tokens format). The build turns them into CSS variables: the gallery's theme (`assets/css/theme.css`) and a public `tokens/tokens.css` people can link. Run `python3 tools/tokens.py` for the current table and a contrast check of every text pair.
 
-| var | light | dark | use |
-|---|---|---|---|
-| `--bg` | `#ffffff` | `#0f1115` | page / control background |
-| `--bg-2` | `#f4f5f7` | `#171a21` | raised or subtle surface |
-| `--fg` | `#111318` | `#f3f4f6` | primary text, solid fills |
-| `--fg-hover` | `#2a2d36` | `#ffffff` | hover of solid fills |
-| `--muted` | `#6b7280` | `#9aa3b2` | secondary text |
-| `--line` | `#e5e7eb` | `#2a2f3a` | hairlines, borders |
-| `--accent` | `#2f62e8` | `#6d8cff` | the one accent, focus ring |
-| `--on-accent` | `#ffffff` | `#0f1115` | text on the accent |
+Names: `--bg`, `--bg-2`, `--fg`, `--fg-hover`, `--muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--on-danger`, `--success`, `--warning`.
 
-Always write `var(--fg, #111318)` with the light fallback. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
+Styles that should follow the theme read these **with the light value as fallback**, e.g. `var(--fg, #111318)`, so copied CSS works anywhere. `check.py` enforces it: an unknown shared variable, a missing fallback or a fallback that differs from the token is an error. Variables private to one style start with `--_`. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
 
 ## Quality bar
 

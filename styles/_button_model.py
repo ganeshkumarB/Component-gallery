@@ -45,7 +45,7 @@ LOOKS = [
          active="background: color-mix(in srgb, var(--_t) 24%, transparent);",
          note="A tinted secondary action. The label carries the contrast (4.5:1 on light and dark); the tint only groups it."),
     dict(id="outline", name="Outline", family="Outline", radius="8px",
-         box="border: 1px solid color-mix(in srgb, var(--_t) 55%, var(--muted, #6b7280)); background: var(--bg, #fff); color: var(--_ink);",
+         box="border: 1px solid color-mix(in srgb, var(--_t) 55%, var(--muted, #666e7b)); background: var(--bg, #fff); color: var(--_ink);",
          hover="border-color: var(--_ink); background: color-mix(in srgb, var(--_t) 6%, var(--bg, #fff));",
          active="background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff));",
          note="The everyday secondary button: Cancel, Export, Edit. Sits beside a Solid button without competing with it."),
@@ -108,7 +108,7 @@ def look_css(L):
         f".{c}:dir(rtl):hover{NOT} .{c}__arrow {{ translate: -2px 0; }}",
         f".{c}__count {{ flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }}",
         f".{c}__wrap {{ display: inline-grid; justify-items: start; gap: 8px; }}",
-        f".{c}__why {{ margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }}",
+        f".{c}__why {{ margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }}",
         # disabled: unavailable for now. aria-disabled keeps it focusable, so a reason can be found
         f".{c}:disabled, .{c}[aria-disabled=\"true\"]:not(.{c}--loading) {{ opacity: .45; cursor: not-allowed; }}",
         # loading: same width, content hidden but still read (it keeps the name), spinner on top

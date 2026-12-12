@@ -5,6 +5,10 @@ import importlib.util, re, sys
 from pathlib import Path
 
 import behaviour
+import tokens
+
+TOKENS = tokens.load()
+VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?\)")
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
@@ -347,6 +351,16 @@ def check(path):
             warnings.append(f"{tag}: inline svg without aria-hidden=\"true\"")
         if re.search(r"<(input|textarea|select)\b", html) and "<label" not in html and "aria-label" not in html:
             errors.append(f"{tag}: form control without a <label> or aria-label")
+        # design tokens: shared variables come from tokens/*.json, always with the light value as fallback
+        for name, fb in VAR.findall(css):
+            if name.startswith("_"):
+                continue
+            if name not in TOKENS["light"]:
+                errors.append(f"{tag}: var(--{name}) is not a design token (tokens/*.json); use a private --_{name} or a token")
+            elif not fb:
+                errors.append(f"{tag}: var(--{name}) needs its light value as fallback: var(--{name}, {TOKENS['light'][name]})")
+            elif fb.strip().startswith("#") and tokens.norm(fb.strip()) != TOKENS["light"][name]:
+                errors.append(f"{tag}: var(--{name}, {fb.strip()}) falls back to a different colour than the token ({TOKENS['light'][name]})")
         # css rules
         if css.count("{") != css.count("}"):
             errors.append(f"{tag}: css braces unbalanced")

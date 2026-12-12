@@ -9,20 +9,20 @@
 .date-outline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-outline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-outline__field:focus-visible { outline: none; }
-.date-outline__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-outline__dash { flex: none; color: var(--muted, #6b7280); }
-.date-outline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-outline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-outline__dash { flex: none; color: var(--muted, #666e7b); }
+.date-outline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-outline__toggle:hover, .date-outline__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-outline__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-outline__toggle:disabled { cursor: not-allowed; }
-.date-outline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-outline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-outline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-outline:has(.date-outline__field[aria-invalid="true"]) .date-outline__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-outline:has(.date-outline__field[aria-invalid="true"]) .date-outline__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-outline:has(.date-outline__field:disabled) { color: var(--muted, #6b7280); }
+.date-outline:has(.date-outline__field:disabled) { color: var(--muted, #666e7b); }
 .date-outline:has(.date-outline__field:disabled) .date-outline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-outline:has(.date-outline__field[readonly]) .date-outline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-outline:has(.date-outline__field[readonly]:focus-visible) .date-outline__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-outline:has(.date-outline__field[readonly]:focus-visible) .date-outline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-outline__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-outline-in .14s ease-out; }
 .date-outline__pop[hidden] { display: none; }
 @keyframes date-outline-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -33,14 +33,14 @@
 .date-outline__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-outline:dir(rtl) .date-outline__nav svg { transform: scaleX(-1); }
 .date-outline__grid { border-collapse: collapse; table-layout: fixed; }
-.date-outline__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-outline__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-outline__cell { padding: 1px 0; text-align: center; }
 .date-outline__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-outline__cell:not(.date-outline__cell--sel):not(.date-outline__cell--start):not(.date-outline__cell--end) > .date-outline__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-outline__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-outline__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-outline__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-outline__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-outline__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-outline__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-outline__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-outline__cell--sel .date-outline__day, .date-outline__cell--start .date-outline__day, .date-outline__cell--end .date-outline__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-outline__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-outline__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
@@ -59,7 +59,7 @@
 :is(.date-outline__preset, .date-outline__btn, .date-outline__day, .date-outline__nav):active { transform: translateY(1px); }
 .date-outline--s { --_k: .89; }
 .date-outline--l { --_k: 1.22; }
-.date-outline__control { border: 1px solid var(--muted, #6b7280); background: var(--bg, #fff); }
+.date-outline__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }
 .date-outline__control:hover { border-color: var(--fg, #111318); }
 .date-outline:has(.date-outline__field:focus-visible) .date-outline__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-outline__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }
@@ -73,20 +73,20 @@
 .date-soft__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-soft__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-soft__field:focus-visible { outline: none; }
-.date-soft__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-soft__dash { flex: none; color: var(--muted, #6b7280); }
-.date-soft__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-soft__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-soft__dash { flex: none; color: var(--muted, #666e7b); }
+.date-soft__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-soft__toggle:hover, .date-soft__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-soft__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-soft__toggle:disabled { cursor: not-allowed; }
-.date-soft__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-soft__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-soft__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-soft:has(.date-soft__field[aria-invalid="true"]) .date-soft__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-soft:has(.date-soft__field[aria-invalid="true"]) .date-soft__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-soft:has(.date-soft__field:disabled) { color: var(--muted, #6b7280); }
+.date-soft:has(.date-soft__field:disabled) { color: var(--muted, #666e7b); }
 .date-soft:has(.date-soft__field:disabled) .date-soft__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-soft:has(.date-soft__field[readonly]) .date-soft__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-soft:has(.date-soft__field[readonly]:focus-visible) .date-soft__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-soft:has(.date-soft__field[readonly]:focus-visible) .date-soft__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-soft__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-soft-in .14s ease-out; }
 .date-soft__pop[hidden] { display: none; }
 @keyframes date-soft-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -97,14 +97,14 @@
 .date-soft__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-soft:dir(rtl) .date-soft__nav svg { transform: scaleX(-1); }
 .date-soft__grid { border-collapse: collapse; table-layout: fixed; }
-.date-soft__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-soft__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-soft__cell { padding: 1px 0; text-align: center; }
 .date-soft__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-soft__cell:not(.date-soft__cell--sel):not(.date-soft__cell--start):not(.date-soft__cell--end) > .date-soft__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-soft__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-soft__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-soft__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-soft__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-soft__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-soft__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-soft__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-soft__cell--sel .date-soft__day, .date-soft__cell--start .date-soft__day, .date-soft__cell--end .date-soft__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-soft__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-soft__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
@@ -123,7 +123,7 @@
 :is(.date-soft__preset, .date-soft__btn, .date-soft__day, .date-soft__nav):active { transform: translateY(1px); }
 .date-soft--s { --_k: .89; }
 .date-soft--l { --_k: 1.22; }
-.date-soft__control { border: 1px solid transparent; border-bottom-color: var(--muted, #6b7280); background: var(--bg-2, #f4f5f7); }
+.date-soft__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
 .date-soft__control:hover { border-bottom-color: var(--fg, #111318); }
 .date-soft:has(.date-soft__field:focus-visible) .date-soft__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-soft__pop { border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 18px 40px -12px rgba(16, 24, 40, .25); }
@@ -138,20 +138,20 @@
 .date-compact__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-compact__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-compact__field:focus-visible { outline: none; }
-.date-compact__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-compact__dash { flex: none; color: var(--muted, #6b7280); }
-.date-compact__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-compact__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-compact__dash { flex: none; color: var(--muted, #666e7b); }
+.date-compact__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-compact__toggle:hover, .date-compact__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-compact__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact__toggle:disabled { cursor: not-allowed; }
-.date-compact__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-compact__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-compact__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-compact:has(.date-compact__field[aria-invalid="true"]) .date-compact__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-compact:has(.date-compact__field[aria-invalid="true"]) .date-compact__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-compact:has(.date-compact__field:disabled) { color: var(--muted, #6b7280); }
+.date-compact:has(.date-compact__field:disabled) { color: var(--muted, #666e7b); }
 .date-compact:has(.date-compact__field:disabled) .date-compact__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-compact:has(.date-compact__field[readonly]) .date-compact__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-compact:has(.date-compact__field[readonly]:focus-visible) .date-compact__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-compact:has(.date-compact__field[readonly]:focus-visible) .date-compact__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-compact__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-compact-in .14s ease-out; }
 .date-compact__pop[hidden] { display: none; }
 @keyframes date-compact-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -162,14 +162,14 @@
 .date-compact__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact:dir(rtl) .date-compact__nav svg { transform: scaleX(-1); }
 .date-compact__grid { border-collapse: collapse; table-layout: fixed; }
-.date-compact__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-compact__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-compact__cell { padding: 1px 0; text-align: center; }
 .date-compact__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-compact__cell:not(.date-compact__cell--sel):not(.date-compact__cell--start):not(.date-compact__cell--end) > .date-compact__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-compact__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-compact__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-compact__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-compact__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-compact__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-compact__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-compact__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-compact__cell--sel .date-compact__day, .date-compact__cell--start .date-compact__day, .date-compact__cell--end .date-compact__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-compact__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-compact__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
@@ -189,7 +189,7 @@
 .date-compact--s { --_k: .89; }
 .date-compact--l { --_k: 1.22; }
 .date-compact { font-size: 13px; }
-.date-compact__control { padding-inline: 8px 2px; border: 1px solid var(--muted, #6b7280); background: var(--bg, #fff); }
+.date-compact__control { padding-inline: 8px 2px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }
 .date-compact__control:hover { border-color: var(--fg, #111318); }
 .date-compact:has(.date-compact__field:focus-visible) .date-compact__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact__toggle { width: 28px; height: 28px; }
@@ -204,20 +204,20 @@
 .date-underline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-underline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-underline__field:focus-visible { outline: none; }
-.date-underline__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-underline__dash { flex: none; color: var(--muted, #6b7280); }
-.date-underline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-underline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-underline__dash { flex: none; color: var(--muted, #666e7b); }
+.date-underline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-underline__toggle:hover, .date-underline__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-underline__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-underline__toggle:disabled { cursor: not-allowed; }
-.date-underline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-underline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-underline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-underline:has(.date-underline__field[aria-invalid="true"]) .date-underline__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-underline:has(.date-underline__field[aria-invalid="true"]) .date-underline__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-underline:has(.date-underline__field:disabled) { color: var(--muted, #6b7280); }
+.date-underline:has(.date-underline__field:disabled) { color: var(--muted, #666e7b); }
 .date-underline:has(.date-underline__field:disabled) .date-underline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-underline:has(.date-underline__field[readonly]) .date-underline__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-underline:has(.date-underline__field[readonly]:focus-visible) .date-underline__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-underline:has(.date-underline__field[readonly]:focus-visible) .date-underline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-underline__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-underline-in .14s ease-out; }
 .date-underline__pop[hidden] { display: none; }
 @keyframes date-underline-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -228,14 +228,14 @@
 .date-underline__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-underline:dir(rtl) .date-underline__nav svg { transform: scaleX(-1); }
 .date-underline__grid { border-collapse: collapse; table-layout: fixed; }
-.date-underline__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-underline__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-underline__cell { padding: 1px 0; text-align: center; }
 .date-underline__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-underline__cell:not(.date-underline__cell--sel):not(.date-underline__cell--start):not(.date-underline__cell--end) > .date-underline__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-underline__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-underline__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-underline__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-underline__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-underline__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-underline__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-underline__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-underline__cell--sel .date-underline__day, .date-underline__cell--start .date-underline__day, .date-underline__cell--end .date-underline__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-underline__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-underline__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
@@ -254,10 +254,10 @@
 :is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: translateY(1px); }
 .date-underline--s { --_k: .89; }
 .date-underline--l { --_k: 1.22; }
-.date-underline__control { padding-inline: 0; border-bottom: 1px solid var(--muted, #6b7280); }
+.date-underline__control { padding-inline: 0; border-bottom: 1px solid var(--muted, #666e7b); }
 .date-underline__control:hover { border-bottom-color: var(--fg, #111318); }
 .date-underline:has(.date-underline__field:focus-visible) .date-underline__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
-.date-underline:has(.date-underline__field[readonly]) .date-underline__control, .date-underline:has(.date-underline__field:disabled) .date-underline__control { background: transparent; border-bottom: 1px dashed var(--muted, #6b7280); }
+.date-underline:has(.date-underline__field[readonly]) .date-underline__control, .date-underline:has(.date-underline__field:disabled) .date-underline__control { background: transparent; border-bottom: 1px dashed var(--muted, #666e7b); }
 .date-underline__pop { border-top: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 0 14px 30px -10px rgba(16, 24, 40, .22); }
 .date-underline__month { font-size: calc(15px * var(--_k)); letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) { .date-underline__pop { animation: none; } .date-underline__control, .date-underline__toggle, .date-underline__day { transition: none; } :is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: none; } }
@@ -270,20 +270,20 @@
 .date-mono__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-mono__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-mono__field:focus-visible { outline: none; }
-.date-mono__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-mono__dash { flex: none; color: var(--muted, #6b7280); }
-.date-mono__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-mono__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-mono__dash { flex: none; color: var(--muted, #666e7b); }
+.date-mono__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-mono__toggle:hover, .date-mono__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-mono__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-mono__toggle:disabled { cursor: not-allowed; }
-.date-mono__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-mono__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-mono__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-mono:has(.date-mono__field[aria-invalid="true"]) .date-mono__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-mono:has(.date-mono__field[aria-invalid="true"]) .date-mono__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-mono:has(.date-mono__field:disabled) { color: var(--muted, #6b7280); }
+.date-mono:has(.date-mono__field:disabled) { color: var(--muted, #666e7b); }
 .date-mono:has(.date-mono__field:disabled) .date-mono__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-mono:has(.date-mono__field[readonly]) .date-mono__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-mono:has(.date-mono__field[readonly]:focus-visible) .date-mono__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-mono:has(.date-mono__field[readonly]:focus-visible) .date-mono__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-mono__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-mono-in .14s ease-out; }
 .date-mono__pop[hidden] { display: none; }
 @keyframes date-mono-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -294,14 +294,14 @@
 .date-mono__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-mono:dir(rtl) .date-mono__nav svg { transform: scaleX(-1); }
 .date-mono__grid { border-collapse: collapse; table-layout: fixed; }
-.date-mono__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-mono__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-mono__cell { padding: 1px 0; text-align: center; }
 .date-mono__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-mono__cell:not(.date-mono__cell--sel):not(.date-mono__cell--start):not(.date-mono__cell--end) > .date-mono__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-mono__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-mono__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-mono__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-mono__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-mono__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-mono__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-mono__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-mono__cell--sel .date-mono__day, .date-mono__cell--start .date-mono__day, .date-mono__cell--end .date-mono__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-mono__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-mono__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }
@@ -321,7 +321,7 @@
 .date-mono--s { --_k: .89; }
 .date-mono--l { --_k: 1.22; }
 .date-mono__field, .date-mono__grid, .date-mono__month { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-.date-mono__control { border: 1px solid var(--muted, #6b7280); background: var(--bg-2, #f4f5f7); }
+.date-mono__control { border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
 .date-mono__control:hover { border-color: var(--fg, #111318); }
 .date-mono:has(.date-mono__field:focus-visible) .date-mono__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-mono__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }
@@ -335,20 +335,20 @@
 .date-brutalist__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .date-brutalist__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
 .date-brutalist__field:focus-visible { outline: none; }
-.date-brutalist__field::placeholder { color: var(--muted, #6b7280); opacity: 1; }
-.date-brutalist__dash { flex: none; color: var(--muted, #6b7280); }
-.date-brutalist__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-brutalist__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.date-brutalist__dash { flex: none; color: var(--muted, #666e7b); }
+.date-brutalist__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-brutalist__toggle:hover, .date-brutalist__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-brutalist__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-brutalist__toggle:disabled { cursor: not-allowed; }
-.date-brutalist__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.date-brutalist__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .date-brutalist__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 .date-brutalist:has(.date-brutalist__field[aria-invalid="true"]) .date-brutalist__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
 .date-brutalist:has(.date-brutalist__field[aria-invalid="true"]) .date-brutalist__msg { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
-.date-brutalist:has(.date-brutalist__field:disabled) { color: var(--muted, #6b7280); }
+.date-brutalist:has(.date-brutalist__field:disabled) { color: var(--muted, #666e7b); }
 .date-brutalist:has(.date-brutalist__field:disabled) .date-brutalist__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
 .date-brutalist:has(.date-brutalist__field[readonly]) .date-brutalist__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
-.date-brutalist:has(.date-brutalist__field[readonly]:focus-visible) .date-brutalist__control { outline: 2px solid var(--muted, #6b7280); outline-offset: 2px; }
+.date-brutalist:has(.date-brutalist__field[readonly]:focus-visible) .date-brutalist__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
 .date-brutalist__pop { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 16px); padding: 12px; animation: date-brutalist-in .14s ease-out; }
 .date-brutalist__pop[hidden] { display: none; }
 @keyframes date-brutalist-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -359,14 +359,14 @@
 .date-brutalist__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-brutalist:dir(rtl) .date-brutalist__nav svg { transform: scaleX(-1); }
 .date-brutalist__grid { border-collapse: collapse; table-layout: fixed; }
-.date-brutalist__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #6b7280); font-size: 12px; font-weight: 500; text-align: center; }
+.date-brutalist__wd { width: calc(var(--_cell) * var(--_k)); height: 28px; padding: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: center; }
 .date-brutalist__cell { padding: 1px 0; text-align: center; }
 .date-brutalist__day { position: relative; box-sizing: border-box; display: inline-grid; place-items: center; width: calc(var(--_cell) * var(--_k)); height: calc(var(--_cell) * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: var(--_dr); background: transparent; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_k)); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s; }
 .date-brutalist__cell:not(.date-brutalist__cell--sel):not(.date-brutalist__cell--start):not(.date-brutalist__cell--end) > .date-brutalist__day:not([aria-hidden]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
 .date-brutalist__day:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-brutalist__day--out { color: var(--muted, #6b7280); cursor: default; }
-.date-brutalist__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #6b7280); font-weight: 700; }
-.date-brutalist__day[aria-disabled="true"] { color: var(--muted, #6b7280); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
+.date-brutalist__day--out { color: var(--muted, #666e7b); cursor: default; }
+.date-brutalist__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); font-weight: 700; }
+.date-brutalist__day[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }
 .date-brutalist__cell--sel .date-brutalist__day, .date-brutalist__cell--start .date-brutalist__day, .date-brutalist__cell--end .date-brutalist__day { background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }
 .date-brutalist__cell--in { background: var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))); }
 .date-brutalist__cell--start { background: linear-gradient(to right, transparent 50%, var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff))) 50%); }

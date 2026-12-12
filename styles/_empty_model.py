@@ -39,7 +39,7 @@ LOOKS = [
     dict(id="tinted", name="Tinted", family="Contained", rules=[
         ".{c} { --_tone: var(--_ac); border-radius: 12px; background: color-mix(in srgb, var(--_ac) 6%, var(--bg, #fff)); }",
         ".{c}__icon { background: color-mix(in srgb, var(--_tone) 14%, var(--bg, #fff)); }",
-        ".{c}__help { color: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); }"],
+        ".{c}__help { color: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); }"],
      note="A light tint of the accent: for first-run screens that should feel like an invitation."),
     dict(id="editorial", name="Editorial", family="Open", rules=[
         '.{c}__title { font-family: Georgia, "Times New Roman", serif; font-size: calc(21px * var(--_fk)); font-weight: 400; }',
@@ -71,7 +71,7 @@ FAMILIES = ["Open", "Contained", "Bold"]
 def look_css(L):
     c = f"empty-{L['id']}"
     lines = [
-        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #6b7280); --_k: 1; --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
+        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: 1; --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
         f".{c}--start {{ align-items: flex-start; max-width: none; text-align: start; }}",
     ]
     for k, col in TONES.items():
@@ -80,7 +80,7 @@ def look_css(L):
         f".{c}__icon {{ display: grid; flex: none; place-items: center; width: calc(44px * var(--_k)); height: calc(44px * var(--_k)); margin-bottom: calc(14px * var(--_k)); border-radius: 50%; background: color-mix(in srgb, var(--_tone) 12%, var(--_panel)); color: color-mix(in srgb, var(--_tone) 75%, var(--_ink)); }}",
         f".{c}__icon svg {{ width: 48%; height: 48%; }}",
         f".{c}__title {{ max-width: 36ch; margin: 0; font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 1.3; text-wrap: balance; overflow-wrap: break-word; }}",
-        f".{c}__help {{ max-width: 46ch; margin: 6px 0 0; color: var(--muted, #6b7280); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }}",
+        f".{c}__help {{ max-width: 46ch; margin: 6px 0 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }}",
         f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: calc(18px * var(--_k)); }}",
         f".{c}--start .{c}__actions {{ justify-content: flex-start; }}",
         f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: 500 13px/1 inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",

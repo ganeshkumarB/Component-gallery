@@ -22,7 +22,7 @@ ICONS = {"copy": '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 
          "done": '<path d="m5 12.5 4.5 4.5L19 7.5"/>'}
 
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
-INK = "color-mix(in srgb, var(--muted, #6b7280) 82%, var(--fg, #111318))"   # 4.5:1 on --bg and on --bg-2, light and dark
+INK = "color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318))"   # 4.5:1 on --bg and on --bg-2, light and dark
 LOOKS = [
     dict(id="plain", name="Plain", family="Minimal", rules=[
         ".{c}__pair + .{c}__pair { border-top: 1px solid var(--line, #e5e7eb); }"],

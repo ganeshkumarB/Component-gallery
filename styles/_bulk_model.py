@@ -29,7 +29,7 @@ ICONS = {"export": '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 LOOKS = [
     dict(id="soft", name="Soft", family="Tinted", rules=[
-        ".{c} { --_muted: color-mix(in srgb, var(--muted, #6b7280) 80%, var(--fg, #111318)); border: 1px solid color-mix(in srgb, var(--accent, #2f62e8) 30%, var(--line, #e5e7eb)); background: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #fff)); }"],
+        ".{c} { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); border: 1px solid color-mix(in srgb, var(--accent, #2f62e8) 30%, var(--line, #e5e7eb)); background: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #fff)); }"],
      note="The reference bar: a light tint of the accent, the same colour as the selected rows, so the bar reads as part of the selection."),
     dict(id="neutral", name="Neutral", family="Neutral", rules=[
         ".{c} { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .06); }"],
@@ -58,7 +58,7 @@ def look_css(L):
     c = f"bulk-{L['id']}"
     ring = "outline: 2px solid var(--_ring); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: 7px; --_fg: var(--fg, #111318); --_muted: var(--muted, #6b7280); --_btn: var(--bg, #fff); --_line: var(--line, #e5e7eb); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_danger: color-mix(in srgb, #d92d20 75%, var(--fg, #111318)); --_link: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; padding: calc(8px * var(--_k)) calc(10px * var(--_k)) calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 10px; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
+        f".{c} {{ --_k: 1; --_fk: 1; --_r: 7px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_btn: var(--bg, #fff); --_line: var(--line, #e5e7eb); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_danger: color-mix(in srgb, #d92d20 75%, var(--fg, #111318)); --_link: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; padding: calc(8px * var(--_k)) calc(10px * var(--_k)) calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 10px; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
         f".{c}__count {{ margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
         f".{c}__all {{ box-sizing: border-box; min-height: calc(32px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--_link); font: inherit; font-weight: 500; cursor: pointer; }}",
         f".{c}__all:hover {{ background: var(--_hover); }}",

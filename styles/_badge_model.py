@@ -67,7 +67,7 @@ def look_css(L):
         f".{c}__label {{ min-width: 0; overflow: hidden; text-overflow: ellipsis; }}",
         f".{c}__count {{ margin-inline-start: 2px; padding-inline-start: calc(6px * var(--_k)); border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent); font-variant-numeric: tabular-nums; font-weight: 600; }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
-        f".{c}--empty {{ box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); background: transparent; color: var(--muted, #6b7280); font-style: italic; }}",
+        f".{c}--empty {{ box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); background: transparent; color: var(--muted, #666e7b); font-style: italic; }}",
         f".{c}--empty .{c}__dot {{ background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }}",
         f".{c}--loading {{ width: 64px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: {c}-shimmer 1.4s ease-in-out infinite; }}",
         f"@keyframes {c}-shimmer {{ from {{ background-position: -100% 0; }} to {{ background-position: 200% 0; }} }}",

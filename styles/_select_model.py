@@ -32,7 +32,7 @@ import html as _h
 import re as _re
 
 ERR = "#e5484d"
-META = "color-mix(in srgb, var(--muted, #6b7280) 75%, var(--fg, #111318))"
+META = "color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318))"
 SVG = '<svg class="{cls}" aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"caret": '<path d="m6 9 6 6 6-6"/>',
          "check": '<path d="m5 12 4.5 4.5L19 7"/>',
@@ -51,35 +51,35 @@ POP = "border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-
 RING = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
 LOOKS = [
     dict(id="outline", name="Outline", family="Outline", h=40, pad=12, r="8px", chip="6px", opt="6px", pop="10px",
-         box="border: 1px solid var(--muted, #6b7280); background: var(--bg, #fff);",
+         box="border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff);",
          hover="border-color: var(--fg, #111318);",
          focus="border-color: var(--accent, #2f62e8); " + RING,
          open="border-color: var(--accent, #2f62e8);",
          error=f"border-color: {ERR}; box-shadow: inset 0 0 0 1px {ERR};",
          note="The default, matching the Outline text input. The resting border uses --muted, so the edge passes 3:1 on light and dark."),
     dict(id="soft", name="Soft fill", family="Filled", h=40, pad=12, r="8px", chip="6px", opt="6px", pop="10px",
-         box="border: 1px solid transparent; border-bottom-color: var(--muted, #6b7280); background: var(--bg-2, #f4f5f7);",
+         box="border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7);",
          hover="border-bottom-color: var(--fg, #111318);",
          focus="border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + RING,
          open="border-color: var(--accent, #2f62e8); background: var(--bg, #fff);",
          error=f"border-color: {ERR}; background: color-mix(in srgb, {ERR} 6%, var(--bg, #fff));",
          note="Quieter, for settings panels and cards. The fill alone is under 3:1, so a --muted baseline marks the field."),
     dict(id="underline", name="Underline", family="Underline", h=40, pad=0, r="0", chip="4px", opt="4px", pop="6px",
-         box="border: 0; border-bottom: 1px solid var(--muted, #6b7280); background: transparent;",
+         box="border: 0; border-bottom: 1px solid var(--muted, #666e7b); background: transparent;",
          hover="border-bottom-color: var(--fg, #111318);",
          focus="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
          open="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
          error=f"border-bottom-color: {ERR}; box-shadow: inset 0 -2px 0 {ERR};",
          note="Light and editorial, next to Underline inputs. Focus thickens the line to 2px; the popup keeps its own frame."),
     dict(id="pill", name="Pill", family="Rounded", h=40, pad=16, r="999px", chip="999px", opt="999px", pop="18px",
-         box="border: 1px solid var(--muted, #6b7280); background: var(--bg-2, #f4f5f7);",
+         box="border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7);",
          hover="border-color: var(--fg, #111318);",
          focus="border-color: var(--accent, #2f62e8); background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8);",
          open="border-color: var(--accent, #2f62e8); background: var(--bg, #fff);",
          error=f"border-color: {ERR}; background: var(--bg, #fff);",
          note="Round ends and pill options: for filters and toolbars beside Pill search fields. In long forms the ends look ragged."),
     dict(id="mono", name="Mono", family="Developer", h=36, pad=10, r="6px", chip="4px", opt="4px", pop="8px", mono=True,
-         box="border: 1px solid var(--muted, #6b7280); background: var(--bg-2, #f4f5f7);",
+         box="border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7);",
          hover="border-color: var(--fg, #111318);",
          focus="border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + RING,
          open="border-color: var(--accent, #2f62e8); background: var(--bg, #fff);",
@@ -89,7 +89,7 @@ LOOKS = [
          box="border: 1px solid transparent; background: transparent;",
          hover="background: var(--bg-2, #f4f5f7); border-color: var(--line, #e5e7eb);",
          focus="background: var(--bg, #fff); border-color: var(--accent, #2f62e8); " + RING,
-         open="background: var(--bg-2, #f4f5f7); border-color: var(--muted, #6b7280);",
+         open="background: var(--bg-2, #f4f5f7); border-color: var(--muted, #666e7b);",
          error=f"border-color: {ERR};",
          note="No box until it's pointed at, for table toolbars and inline filters where the label and caret say it's a control. Not for forms."),
 ]
@@ -105,7 +105,7 @@ def look_css(L):
         f".{c}--s {{ --_h: {h - 8}px; }}",
         f".{c}--l {{ --_h: {h + 8}px; }}",
         f".{c}__label {{ font-family: inherit; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
-        f".{c}__opt {{ font-weight: 400; color: var(--muted, #6b7280); }}",
+        f".{c}__opt {{ font-weight: 400; color: var(--muted, #666e7b); }}",
         f".{c}__anchor {{ position: relative; }}",
         f".{c}__control {{ box-sizing: border-box; display: flex; align-items: center; gap: 6px; min-height: var(--_h); padding-inline: {pad}px; border-radius: {L['r']}; {L['box']} transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: pointer; }}",
         f".{c}__control:hover {{ {L['hover']} }}",
@@ -114,12 +114,12 @@ def look_css(L):
         f".{c}__entry {{ display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; padding-block: 3px; }}",
         f".{c}__field {{ flex: 1 1 64px; box-sizing: border-box; min-width: 0; height: calc(var(--_h) - 8px); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: inherit; }}",
         f".{c}__field:focus-visible {{ outline: none; }}",
-        f".{c}__field::placeholder {{ color: color-mix(in srgb, var(--muted, #6b7280) 82%, var(--fg, #111318)); opacity: 1; }}",
+        f".{c}__field::placeholder {{ color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); opacity: 1; }}",
         f".{c}__value {{ display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }}",
-        f".{c}__value--empty {{ color: color-mix(in srgb, var(--muted, #6b7280) 82%, var(--fg, #111318)); }}",
-        f".{c}__caret {{ flex: none; color: var(--muted, #6b7280); transition: transform .15s; pointer-events: none; }}",
+        f".{c}__value--empty {{ color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); }}",
+        f".{c}__caret {{ flex: none; color: var(--muted, #666e7b); transition: transform .15s; pointer-events: none; }}",
         f".{c}:has(.{c}__field[aria-expanded=\"true\"]) .{c}__caret {{ transform: rotate(180deg); }}",
-        f".{c}__clear, .{c}__chip-x {{ flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted, #6b7280); cursor: pointer; transition: background-color .15s, color .15s; }}",
+        f".{c}__clear, .{c}__chip-x {{ flex: none; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }}",
         f".{c}__clear {{ width: 28px; height: 28px; border-radius: 6px; }}",
         f".{c}__clear[hidden] {{ display: none; }}",
         f".{c}__chip-x {{ width: 20px; height: 20px; border-radius: 4px; }}",
@@ -140,27 +140,27 @@ def look_css(L):
         f".{c}__option[aria-selected=\"true\"] .{c}__check {{ visibility: visible; }}",
         f".{c}__text {{ flex: 1; min-width: 0; overflow-wrap: anywhere; }}",
         f".{c}__meta {{ flex: none; max-width: 45%; color: {META}; font-size: 12px; font-weight: 400; text-align: end; }}",
-        f".{c}__option[aria-disabled=\"true\"] {{ color: var(--muted, #6b7280); cursor: not-allowed; }}",
+        f".{c}__option[aria-disabled=\"true\"] {{ color: var(--muted, #666e7b); cursor: not-allowed; }}",
         f".{c}__option[aria-disabled=\"true\"]:hover {{ background: transparent; }}",
         f".{c}__note {{ display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 8px; color: {META}; font-size: 13px; }}",
         f".{c}__spin {{ flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: {c}-spin .8s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(360deg); }} }}",
-        f".{c}__msg {{ display: flex; gap: 6px; margin: 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
+        f".{c}__msg {{ display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
         # error: border, icon and a message that says how to fix it (never colour alone)
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__control {{ {L['error']} }}",
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) .{c}__control {{ outline-color: {ERR}; }}",
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__msg {{ color: color-mix(in srgb, {ERR} 72%, var(--fg, #111318)); font-weight: 500; }}",
         # disabled: unavailable for now; the message says why
-        f".{c}:has(.{c}__field:disabled) {{ color: var(--muted, #6b7280); }}",
+        f".{c}:has(.{c}__field:disabled) {{ color: var(--muted, #666e7b); }}",
         f".{c}:has(.{c}__field:disabled) .{c}__control {{ border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }}",
         f".{c}__field:disabled {{ cursor: not-allowed; -webkit-text-fill-color: currentColor; }}",
         f".{c}__chip-x:disabled {{ display: none; }}",
-        f"@media (prefers-reduced-motion: reduce) {{ .{c}__spin {{ animation: none; border-top-color: var(--muted, #6b7280); }} .{c}__control, .{c}__caret, .{c}__clear, .{c}__chip-x {{ transition: none; }} }}",
+        f"@media (prefers-reduced-motion: reduce) {{ .{c}__spin {{ animation: none; border-top-color: var(--muted, #666e7b); }} .{c}__control, .{c}__caret, .{c}__clear, .{c}__chip-x {{ transition: none; }} }}",
         f"@media (forced-colors: active) {{ .{c}__control, .{c}__chip {{ border: 1px solid CanvasText; }} .{c}:has(.{c}__field:focus-visible) .{c}__control {{ outline: 2px solid Highlight; }} .{c}__option--active {{ outline: 2px solid Highlight; outline-offset: -2px; }} .{c}__option[aria-selected=\"true\"] .{c}__check {{ color: Highlight; }} }}",
     ]
     if pad == 0:
-        lines.append(f".{c}:has(.{c}__field:disabled) .{c}__control {{ background: transparent; border-bottom: 1px dotted var(--muted, #6b7280); }}")
+        lines.append(f".{c}:has(.{c}__field:disabled) .{c}__control {{ background: transparent; border-bottom: 1px dotted var(--muted, #666e7b); }}")
     return "\n".join(lines)
 
 

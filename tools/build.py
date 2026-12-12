@@ -21,10 +21,12 @@ from pathlib import Path
 
 import behaviour
 import complete
+import tokens
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
+TOKENS = tokens.load()
 
 SITE = dict(
     name="UI Gallery",
@@ -100,8 +102,8 @@ def head(title, description, rel, extra_css="", canonical=""):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{TOKENS["light"]["bg"]}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{TOKENS["dark"]["bg"]}" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -111,6 +113,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 {extra_css}</head>
 <body>
@@ -152,7 +155,7 @@ def sidebar(rel, comps, current=None):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>) set the colours every style reads.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -348,6 +351,18 @@ def plugin_zip():
 
 # ---------------------------------------------------------------- main
 
+def write_tokens():
+    """docs/tokens/: tokens.css (ready to link), tokens.json (resolved values) and the source files (W3C format)."""
+    d = OUT / "tokens"
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir()
+    (d / "tokens.css").write_text(tokens.public_css(TOKENS))
+    (d / "tokens.json").write_text(tokens.resolved_json(TOKENS))
+    for f in sorted(tokens.DIR.glob("*.json")):
+        shutil.copyfile(f, d / f.name)
+
+
 def main(argv):
     only = set(argv) or None
     comps_all = load_components()
@@ -357,6 +372,8 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
+    (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
+    write_tokens()
     plugin_zip()
     for c in comps:
         d = OUT / c["slug"]

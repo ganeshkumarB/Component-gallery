@@ -114,13 +114,13 @@ def look_css(L):
         f".{c} {{ --_h: {h}px; --_px: {px}px; --_fs: {fs}px; --_k: 1; --_fk: 1; --_fade: 48px; box-sizing: border-box; width: 100%; max-width: 640px; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         # one row that scrolls instead of wrapping, whatever the labels or the container do
         f".{c}__list {{ display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }}",
-        f"{T} {{ position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #6b7280); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }}",
+        f"{T} {{ position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }}",
         f"{T}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }}",
         f'{T}[aria-disabled="true"] {{ opacity: .45; cursor: not-allowed; }}',
         f".{c}__icon {{ flex: none; width: 16px; height: 16px; }}",
         f".{c}__count {{ box-sizing: border-box; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 16px; font-variant-numeric: tabular-nums; text-align: center; }}",
         # panels: reachable with Tab when they hold no focusable content, and truly gone when hidden
-        f".{c}__panel {{ padding: 16px 2px 4px; color: var(--muted, #6b7280); font-size: 14px; line-height: 20px; }}",
+        f".{c}__panel {{ padding: 16px 2px 4px; color: var(--muted, #666e7b); font-size: 14px; line-height: 20px; }}",
         f".{c}__panel[hidden] {{ display: none; }}",
         f".{c}__panel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }}",
         f".{c}__text {{ margin: 0; }}",
@@ -128,7 +128,7 @@ def look_css(L):
         f".{c}__loading {{ display: flex; align-items: center; gap: 8px; margin: 0; }}",
         f".{c}__spinner {{ flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: {c}-spin .8s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
-        f".{c}__why {{ display: flex; gap: 6px; margin: 8px 0 0; color: var(--muted, #6b7280); font-size: 12px; line-height: 16px; }}",
+        f".{c}__why {{ display: flex; gap: 6px; margin: 8px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
         f".{c}__why svg {{ flex: none; margin-top: 2px; }}",
         # widths and sizes
         f".{c}--fill .{c}__list {{ display: flex; width: 100%; }}",

@@ -217,6 +217,13 @@ def page(comp, comps, B):
         {"".join(control(k) for k in controls)}
         <div class="insp__sec"><label class="insp__h" for="insp-content">Content</label>
           <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
+        <fieldset class="insp__sec insp__play" data-insp-text><legend>Your text</legend>
+          <div class="insp__fields" data-insp-fields></div>
+          <div class="insp__fld" data-insp-iconrow hidden><label for="insp-icon">Main icon</label>
+            <select id="insp-icon" class="insp__select" data-insp-icon><option value="">As designed</option><option value="none">None</option><option value="plus">Plus</option><option value="check">Check</option><option value="arrow">Arrow</option><option value="download">Download</option><option value="trash">Trash</option><option value="star">Star</option></select></div>
+          <p class="insp__hint">HTML, CSS, React, Vue and Figma copy what you type.</p>
+          <button class="act" type="button" data-insp-reset hidden>Reset text and icon</button>
+        </fieldset>
         <fieldset class="insp__sec"><legend>Parts</legend>
           <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
           {"".join(switch(p) for p in M.PARTS)}

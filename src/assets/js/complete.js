@@ -95,12 +95,99 @@
     var spec = $(".insp__spec", insp), canvas = $(".insp__canvas", insp);
     var looks = {}; I.model.looks.forEach(function (L) { looks[L.id] = L; });
     var val = function (name) { var r = $('input[name="' + name + '"]:is(:checked, [type="hidden"])', insp); return r ? r.value : ""; };
+    /* playground: the look's own words, and its main icon, changed in place. Edits key on the text as designed,
+       so they hold across states and looks that use the same words; every copy reads the edited markup */
+    var play = (function () {
+      var sec = $("[data-insp-text]", insp); if (!sec) return null;
+      var box = $("[data-insp-fields]", sec), iconRow = $("[data-insp-iconrow]", sec), iconSel = $("[data-insp-icon]", sec), reset = $("[data-insp-reset]", sec);
+      var edits = {}, icon = "", sig = "", MAX = 8;
+      var ICONS = { plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="m5 12 5 5 9-10"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+        download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+        star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>' };
+      function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+      function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t; }
+      function role(el, fallback) {
+        var m = (el.getAttribute("class") || "").match(/__([a-z0-9-]+)/i), s = m ? m[1].replace(/-/g, " ") : fallback;
+        s = { msg: "message", desc: "description", lbl: "label", ttl: "title", txt: "text", sr: "screen reader text", th: "column", td: "cell",
+              btn: "button", glabel: "group label", kbd: "key", esc: "key", cta: "action", sub: "subtitle", mark: "logo" }[s] || s;
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      }
+      /* the words a person would change: text, and a field's value and placeholder */
+      function words(root) {
+        var out = [], seen = {};
+        function add(k, name) { if (!k || seen[k] || /^[\d\s.,:%$€£+\-–·/]*$/.test(k)) return; seen[k] = 1; out.push({ k: k, name: name }); }
+        (function walk(node) {
+          for (var c = node.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType === 3) { add(norm(c.nodeValue), c.parentNode.nodeType === 1 ? role(c.parentNode, "Text") : "Text"); continue; }
+            if (c.nodeType !== 1 || /^(svg|script|style|template|option)$/i.test(c.localName)) continue;
+            if (/^(input|textarea)$/i.test(c.localName)) {
+              if (!/^(checkbox|radio|range|color|file|hidden)$/i.test(c.getAttribute("type") || "")) {
+                add(norm(c.getAttribute("value") || (c.localName === "textarea" ? c.textContent : "")), "Value");
+                add(norm(c.getAttribute("placeholder") || ""), "Placeholder");
+              }
+              continue;
+            }
+            walk(c);
+          }
+        })(root);
+        return out;
+      }
+      function apply(html) {
+        var keys = Object.keys(edits).filter(function (k) { return edits[k] !== k; });
+        if (!keys.length && !icon) return html;
+        var t = frag(html), w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT);
+        for (var n = w.nextNode(); n; n = w.nextNode()) {
+          var k = norm(n.nodeValue); if (!(k in edits) || edits[k] === k) continue;
+          var m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/); n.nodeValue = m[1] + edits[k] + m[2];
+        }
+        $$("input, textarea", t.content).forEach(function (f) {
+          ["value", "placeholder"].forEach(function (a) { var v = f.getAttribute(a); if (v != null && norm(v) in edits) f.setAttribute(a, edits[norm(v)]); });
+        });
+        if (icon) {
+          var svg = $$("svg[aria-hidden='true']", t.content).filter(function (s) { return !s.closest("[class*='spin'], [class*='load']"); })[0];
+          if (svg && icon === "none") svg.remove();
+          else if (svg && ICONS[icon]) {
+            svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+            if (!svg.getAttribute("stroke-width")) svg.setAttribute("stroke-width", "2");
+            svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+            svg.innerHTML = ICONS[icon];
+          }
+        }
+        return t.innerHTML;
+      }
+      /* the field list follows the words of what's drawn; typing never rebuilds it, so focus stays put */
+      function fields(html) {
+        var t = frag(html), list = words(t.content).slice(0, MAX), s = list.map(function (x) { return x.k; }).join("\u0001");
+        var hasIcon = $$("svg[aria-hidden='true']", t.content).some(function (x) { return !x.closest("[class*='spin'], [class*='load']"); });
+        iconRow.hidden = !hasIcon && !icon;
+        if (s === sig) return; sig = s;
+        var count = {}; box.textContent = "";
+        list.forEach(function (x, i) {
+          count[x.name] = (count[x.name] || 0) + 1;
+          var lab = document.createElement("label"), sp = document.createElement("span"), inp = document.createElement("input");
+          lab.className = "insp__fld"; sp.textContent = x.name + (count[x.name] > 1 ? " " + count[x.name] : "");
+          inp.type = "text"; inp.className = "insp__select"; inp.value = x.k in edits ? edits[x.k] : x.k; inp.dataset.k = x.k; inp.spellcheck = false;
+          lab.appendChild(sp); lab.appendChild(inp); box.appendChild(lab);
+        });
+        sec.hidden = !list.length && !hasIcon;
+      }
+      function changed() { reset.hidden = !icon && !Object.keys(edits).some(function (k) { return edits[k] !== k; }); draw(); }
+      box.addEventListener("input", function (e) { var f = e.target.closest("input[data-k]"); if (!f) return; edits[f.dataset.k] = f.value; changed(); });
+      iconSel.addEventListener("change", function () { icon = iconSel.value; changed(); });
+      reset.addEventListener("click", function () {
+        edits = {}; icon = ""; iconSel.value = ""; sig = ""; reset.hidden = true; draw();
+        var first = $("input", box); if (first) first.focus();
+        if (window.UGCopy) UGCopy.say("Text and icon back to the design");
+      });
+      return { apply: apply, fields: fields };
+    })();
     var draw = function () {
       var look = val("insp-look"), state = val("insp-state"), content = $("#insp-content", insp).value;
       var parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; });
       var st = I.states[state] || { m: {} }, ctl = {};
       Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
       var html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
+      if (play) { play.fields(html); html = play.apply(html); }
       spec.innerHTML = asDemo(html);
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
@@ -168,7 +255,7 @@
       var s = UG.styles["insp-" + val("insp-look")]; if (!s || !window.UGCopy) return;
       UGCopy.copy(codeEl.textContent, function () { UGCopy.flash(codeCopy); UGCopy.say((window.UGFormats ? UGFormats.label[lang] : lang) + " copied · " + s.name); });
     });
-    insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel, .insp__dock")) draw(); });
+    insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel, .insp__dock") && !e.target.closest("[data-insp-text]")) draw(); });
     /* canvas only: preview the field on the other theme, or at another width, without touching the page */
     var setSeg = function (attr, v) { $$("[" + attr + "]", insp).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); };
     var siteTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";

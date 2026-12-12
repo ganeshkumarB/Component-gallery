@@ -2,10 +2,10 @@
 """Build UI Gallery into docs/ (GitHub Pages serves that folder).
 
     python3 tools/build.py            # all components
-    python3 tools/build.py button     # one component (plus the home page)
+    python3 tools/build.py button     # one component (plus the entry redirect)
 
 Reads styles/*.py (see styles/SCHEMA.md) and src/ (frame CSS, JS, fonts). Output:
-    docs/index.html                   home
+    docs/index.html                   redirect into the first component (there is no landing page)
     docs/<slug>/index.html            one page per component
     docs/<slug>/styles.css            every style of that component, copy-ready
     docs/assets/…                     frame assets
@@ -20,7 +20,6 @@ import time
 from pathlib import Path
 
 import behaviour
-import home
 import complete
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +35,7 @@ SITE = dict(
     author_url="https://ganeshuxcraft.in/",
     repo="https://github.com/ganeshkumarB/Component-gallery",
 )
-# Sidebar groups (label, slugs). ORDER below still decides sequence inside a group and on the home page.
+# Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
     ("Actions", ["button", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Forms", ["input", "checkbox", "toggle"]),
@@ -138,7 +137,7 @@ def sidebar(rel, comps, current=None):
     nav = "".join(f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 <aside class="side">
-  <a class="side__brand" href="{rel}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
+  <a class="side__brand" href="{rel}{entry(comps)}/">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
   <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
@@ -151,7 +150,7 @@ def sidebar(rel, comps, current=None):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -243,7 +242,6 @@ def component_page(comp, comps):
     desc = f'{comp["blurb"]} {len(comp["styles"])} copy-paste {comp["name"].lower()} styles in plain HTML and CSS.'
     return head(title, desc, rel, f'<link rel="stylesheet" href="styles.css?v={VER}">\n', SITE["url"] + comp["slug"] + "/") + sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page" data-component="{esc(comp["slug"])}">
   <section class="head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Gallery</a><span aria-hidden="true">/</span><span aria-current="page">{esc(comp["name"])}</span></nav>
     <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
 {behaviour_note(comp)}  </section>
@@ -298,47 +296,35 @@ def script_tag(comp, rel):
     return f'<script src="{rel}assets/js/patterns/{f}?v={VER}" defer></script>\n' if f else ""
 
 
-# ---------------------------------------------------------------- home
+# ---------------------------------------------------------------- entry
 
-def home_page(comps):
-    rel = "./"
-    total = sum(len(c["styles"]) for c in comps)
-    tiles = []
-    for c in comps:
-        hero = next((s for s in c["styles"] if s.get("hero")), None) or next((s for s in c["styles"] if not s.get("wide")), c["styles"][0])
-        fams = []
-        for s in c["styles"]:
-            if s["family"] not in fams:
-                fams.append(s["family"])
-        tiles.append(f'''<a class="tile" href="{rel}{c["slug"]}/">
-  <div class="tile__canvas canvas"><div class="specimen specimen--tile">{demo(hero["html"])}</div></div>
-  <div class="tile__foot"><span class="tile__name">{esc(c["name"])}</span><span class="tile__n">{len(c["styles"])} styles</span></div>
-  <p class="tile__fams">{esc(" · ".join(fams[:5]))}</p>
-</a>''')
-    css_links = "".join(f'<link rel="stylesheet" href="{c["slug"]}/styles.css?v={VER}">\n' for c in comps)
-    return head(f'{SITE["name"]} · {total} copy-paste UI styles', SITE["description"], rel, css_links, SITE["url"]) + sidebar(rel, comps) + f'''<main id="main" class="page page--home">
-  <section class="hero">
-    <p class="hero__kicker">{total} styles · {len(comps)} components · light and dark</p>
-    <h1 class="hero__title">UI styles you can copy, paste and ship.</h1>
-    <p class="hero__lead">Plain HTML and CSS. No framework, no build step, no sign-up. Every style has hover, focus and reduced-motion states. Most work with CSS alone; menus, tabs, tooltips and dialogs need a few lines of script for the keyboard, and every card says which.</p>
-    <div class="hero__act"><a class="btn btn--primary" href="{rel}button/">Browse buttons{ico("arrow")}</a><a class="btn" href="#how">How to use</a></div>
-  </section>
-  <section class="tiles" aria-label="Components">
-{"".join(tiles)}
-  </section>
-  <section class="how" id="how">
-    <h2 class="how__title">How to use</h2>
-    <ol class="how__steps">
-      <li><strong>Pick a style.</strong> Flip the theme to see it on light and dark.</li>
-      <li><strong>Copy HTML and CSS.</strong> Classes are scoped, so nothing collides with your code.</li>
-      <li><strong>Or paste it into Figma.</strong> The Figma button copies the style in the theme you are viewing. Paste on the canvas for layers, or into the <a href="{rel}figma-plugin.zip" download>UI Gallery plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</li>
-      <li><strong>Make it yours.</strong> Set <code>--accent</code>, <code>--fg</code>, <code>--bg</code> on any parent to retheme; every value has a fallback.</li>
-    </ol>
-  </section>
-</main>
-{footer(rel)}
-</div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+def entry(comps):
+    """The component the site opens on: the first in the sidebar order."""
+    slugs = {c["slug"] for c in comps}
+    return next((x for _, sl in GROUPS for x in sl if x in slugs), comps[0]["slug"])
+
+
+def entry_page(comps):
+    """docs/index.html: no landing page; the site opens straight into the first component.
+    Pages cannot redirect on the server, so a meta refresh does it, with a link as the fallback."""
+    to = f"{entry(comps)}/"
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{esc(SITE["name"])}</title>
+<meta name="description" content="{esc(SITE["description"])}">
+<meta property="og:title" content="{esc(SITE["name"])}">
+<meta property="og:description" content="{esc(SITE["description"])}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{SITE["url"]}share.jpg">
+<link rel="canonical" href="{SITE["url"]}{to}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace("{to}" + location.hash);</script>
+</head>
+<body>
+<p><a href="{to}">Open {esc(SITE["name"])}</a></p>
 </body>
 </html>
 '''
@@ -378,12 +364,10 @@ def main(argv):
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
-    page, css = home.render(comps_all, SITE, demo, VER)
-    (OUT / "index.html").write_text(page)
-    (OUT / "assets/css/home-specimens.css").write_text(css)
+    (OUT / "index.html").write_text(entry_page(comps_all))
     shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
     total = sum(len(c["styles"]) for c in comps_all)
-    print(f"docs/: home + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
+    print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
 
 
 if __name__ == "__main__":

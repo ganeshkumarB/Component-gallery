@@ -109,7 +109,7 @@ def look_css(L):
     c = f"sidenav-{L['id']}"
     A = f".{c}__link"
     lines = [
-        f".{c} {{ --_k: 1; --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }}",
+        f".{c} {{ --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }}",
         f".{c}__head {{ display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }}",
         f".{c}__mark {{ flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }}",
         f".{c}__ws {{ display: grid; min-width: 0; }}",
@@ -136,8 +136,8 @@ def look_css(L):
         f".{c}:dir(rtl) .{c}__section[open] > {A} .{c}__chev {{ transform: rotate(-90deg); }}",
         f'{A}--holds .{c}__text::after {{ content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }}',
         f".{c}__sr {{ {SR} }}",
-        f".{c}--s {{ --_k: .89; font-size: 13px; }}",
-        f".{c}--l {{ --_k: 1.22; }}",
+        f".{c}--s {{ --_k: calc(.89 * var(--density, 1)); font-size: 13px; }}",
+        f".{c}--l {{ --_k: calc(1.22 * var(--density, 1)); }}",
         f".{c}--rail {{ --_w: 64px; }}",
         f".{c}--rail .{c}__head {{ justify-content: center; padding-inline: 0; }}",
         f".{c}--rail :is(.{c}__ws, .{c}__text) {{ {SR} }}",

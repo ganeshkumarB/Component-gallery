@@ -97,7 +97,7 @@ def look_css(L):
     D = "var(--danger, #b42318)"
     FIELD = "color-mix(in srgb, var(--muted, #666e7b) 85%, var(--bg, #fff))"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
         f".{c}:not([open]) {{ display: none; }}",
         f".{c}::backdrop {{ background: rgba(15, 17, 21, .45); }}",
         # modal: docked to the inline-end edge, full height
@@ -151,7 +151,7 @@ def look_css(L):
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         # sizes
-        f".{c}--s {{ --_w: 320px; --_k: .88; --_fk: .95; }}",
+        f".{c}--s {{ --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }}",
         f".{c}--l {{ --_w: 560px; }}",
         f".{c}--l :is(.{c}__btn, .{c}__close, .{c}__step) {{ min-width: 44px; min-height: 44px; }}",
         # phones: a side drawer takes the whole width

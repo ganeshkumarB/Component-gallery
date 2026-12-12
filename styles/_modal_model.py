@@ -101,7 +101,7 @@ def look_css(L):
     A = "var(--accent, #2f62e8)"
     D = "var(--danger, #b42318)"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_w: 440px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; padding: 0; overflow: hidden; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_w: 440px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; padding: 0; overflow: hidden; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
         f".{c}:modal {{ max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); animation: {c}-in .18s ease-out; }}",
         f"@keyframes {c}-in {{ from {{ opacity: 0; transform: translateY(8px) scale(.98); }} }}",
         f".{c}__form {{ display: contents; }}",
@@ -140,8 +140,8 @@ def look_css(L):
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         f".{c}--busy .{c}__btn--primary:disabled {{ opacity: 1; cursor: progress; }}",
         # sizes and the stacked button layout
-        f".{c}--s {{ --_w: 360px; --_k: .85; --_fk: .95; }}",
-        f".{c}--l {{ --_w: 560px; --_k: 1.2; }}",
+        f".{c}--s {{ --_w: 360px; --_k: calc(.85 * var(--density, 1)); --_fk: .95; }}",
+        f".{c}--l {{ --_w: 560px; --_k: calc(1.2 * var(--density, 1)); }}",
         f".{c}--l :is(.{c}__btn, .{c}__close) {{ min-height: 44px; min-width: 44px; }}",
         f".{c}--stack .{c}__footer {{ flex-direction: column-reverse; align-items: stretch; }}",
         f".{c}--stack .{c}__footer .{c}__btn {{ flex: none; width: 100%; }}",

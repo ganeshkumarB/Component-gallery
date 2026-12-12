@@ -90,6 +90,7 @@ ICO = {
     "arrow": '<path d="M4 10h12"/><path d="m11 5 5 5-5 5"/>',
     "search": '<circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/>',
     "x": '<path d="m5 5 10 10M15 5 5 15"/>',
+    "sliders": '<path d="M3 6h9M16 6h1M3 14h2M9 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>',
     "check": '<path d="m4 10 4 4 8-8"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
@@ -147,6 +148,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 <script src="{rel}assets/js/search.js?v={VER}" defer></script>
+<script src="{rel}assets/js/theme.js?v={VER}" defer></script>
 {extra_css}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -179,13 +181,48 @@ def sidebar(rel, comps, current=None):
   <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <a class="side__ver" href="{rel}changelog/" title="What changed in each release">v{VERSION}</a>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
   </div>
 </aside>
 <div class="shell__main">
 {search_dialog(rel)}
+{theme_panel(rel, comps)}
 '''
+
+
+ACCENTS = [("blue", "Blue", "#2f62e8"), ("violet", "Violet", "#6e56cf"), ("teal", "Teal", "#0b7a75"), ("green", "Green", "#18794e"),
+           ("orange", "Orange", "#c2410c"), ("pink", "Pink", "#c2185b"), ("graphite", "Graphite", "#30333b")]
+FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif")]
+
+
+def theme_reach(comps):
+    """How many looks follow each theme setting: said in the panel so nobody expects every look to change."""
+    looks = [s for c in comps for s in c["styles"] if s.get("look")]
+    return dict(n=len(looks), accent=sum("var(--accent" in s["css"] for s in looks),
+                density=sum("var(--density" in s["css"] for s in looks),
+                font=sum(not re.search(r"font-family\s*:\s*(?!inherit)|font\s*:[^;]*(mono|serif|sans|Geist|ui-)", s["css"]) for s in looks))
+
+
+def theme_panel(rel, comps):
+    r = theme_reach(comps)
+    def picks(name, items, on):
+        return "".join(f'<label class="pick"><input type="radio" name="{name}" value="{v}"{" checked" if v == on else ""}><span>{esc(t)}</span></label>' for v, t in items)
+    sw = "".join(f'<label class="tp__sw" title="{esc(n)}"><input type="radio" name="tp-accent" value="{h}"{" checked" if i == "blue" else ""} aria-label="{esc(n)}"><span style="--sw: {h}"></span></label>' for i, n, h in ACCENTS)
+    return f'''<section class="tp" id="ug-theme" aria-labelledby="tp-title" hidden data-tp data-tp-tokens="{rel}tokens/tokens.json?v={VER}">
+  <div class="tp__head"><h2 class="tp__title" id="tp-title" tabindex="-1">Theme</h2><button class="side__btn" type="button" data-tp-close aria-label="Close theme panel">{ico("x")}</button></div>
+  <fieldset class="tp__sec"><legend>Accent</legend>
+    <div class="tp__sws">{sw}<label class="tp__sw tp__sw--custom" title="Custom colour"><input type="color" value="#2f62e8" data-tp-custom aria-label="Custom accent colour"><span aria-hidden="true">+</span></label></div>
+    <p class="tp__read" data-tp-read aria-live="polite"></p>
+  </fieldset>
+  <fieldset class="tp__sec"><legend>Mode</legend><div class="insp__picks">{picks("tp-mode", [("light", "Light"), ("dark", "Dark")], "")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Density</legend><div class="insp__picks">{picks("tp-density", [("0.9", "Compact"), ("1", "Default"), ("1.1", "Comfortable")], "1")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Font</legend><div class="insp__picks">{picks("tp-font", FONTS, "")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Direction</legend><div class="insp__picks">{picks("tp-dir", [("ltr", "Left to right"), ("rtl", "Right to left")], "ltr")}</div></fieldset>
+  <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density and {r["font"]} the font; the rest keep a palette, spacing or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
+  <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
+</section>'''
 
 
 def search_dialog(rel):

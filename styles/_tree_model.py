@@ -61,7 +61,7 @@ def look_css(L):
     c = f"tree-{L['id']}"
     sr = "position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;"
     lines = [
-        f".{c} {{ --_k: 1; --_fs: 14px; --_r: 6px; --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fs: 14px; --_r: 6px; --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }}",
         f".{c}__tree, .{c}__group {{ margin: 0; padding: 0; list-style: none; }}",
         f".{c}__item {{ display: block; }}",
         f".{c}__item:focus-visible {{ outline: none; }}",
@@ -86,8 +86,8 @@ def look_css(L):
         f"@keyframes {c}-spin {{ to {{ transform: rotate(360deg); }} }}",
         f".{c}--lines .{c}__group {{ background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) 0; }}",
         f".{c}--lines .{c}__group:dir(rtl) {{ background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) top 0; }}",
-        f".{c}--s {{ --_k: .875; --_fs: 13px; }}",
-        f".{c}--l {{ --_k: 1.125; --_fs: 15px; }}",
+        f".{c}--s {{ --_k: calc(.875 * var(--density, 1)); --_fs: 13px; }}",
+        f".{c}--l {{ --_k: calc(1.125 * var(--density, 1)); --_fs: 15px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

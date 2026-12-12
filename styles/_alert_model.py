@@ -74,7 +74,7 @@ TONE_TOKENS = {"info": "--accent", "success": "--success", "warning": "--warning
 def look_css(L):
     c = f"alert-{L['id']}"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }}",
     ]
     for t in TONES:
         col, on, light, pastel = TONE_VARS[t]
@@ -103,8 +103,8 @@ def look_css(L):
         f".{c}--inline .{c}__text {{ flex: 1 1 220px; }}",
         f".{c}--inline .{c}__actions {{ margin: 0; }}",
         f".{c}--inline .{c}__icon {{ align-self: center; }}",
-        f".{c}--s {{ --_k: .8; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.2; --_fk: 1.05; }}",
+        f".{c}--s {{ --_k: calc(.8 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fk: 1.05; }}",
         f".{c}--l :is(.{c}__action, .{c}__close) {{ min-height: 44px; min-width: 44px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

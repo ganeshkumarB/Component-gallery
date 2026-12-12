@@ -84,8 +84,8 @@ def look_css(L):
         f".{c}--done .{c}__status {{ color: color-mix(in srgb, #067647 70%, var(--fg, #111318)); font-weight: 500; }}",
         f".{c}--error {{ --_fill: #b42318; }}",
         f".{c}--error .{c}__status {{ color: color-mix(in srgb, #b42318 75%, var(--fg, #111318)); font-weight: 500; }}",
-        f".{c}--s {{ --_k: .67; font-size: 12px; }}",
-        f".{c}--l {{ --_k: 1.5; font-size: 14px; }}",
+        f".{c}--s {{ --_k: calc(.67 * var(--density, 1)); font-size: 12px; }}",
+        f".{c}--l {{ --_k: calc(1.5 * var(--density, 1)); font-size: 14px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

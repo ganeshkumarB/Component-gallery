@@ -97,7 +97,7 @@ def look_css(L):
     c = f"card-{L['id']}"
     pad, r = L["geo"]
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: {r}px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: 320px; border-radius: var(--_r); color: var(--fg, #111318); font-size: 14px; line-height: 20px; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: {r}px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: 320px; border-radius: var(--_r); color: var(--fg, #111318); font-size: 14px; line-height: 20px; overflow-wrap: break-word; }}",
         f".{c}__media {{ aspect-ratio: 2 / 1; border-start-start-radius: inherit; border-start-end-radius: inherit; background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #2f62e8) 80%, #000), color-mix(in srgb, var(--accent, #2f62e8) 30%, #fff)); }}",
         f".{c}__body {{ display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; padding: calc({pad}px * var(--_k)); }}",
         f".{c}__header {{ display: flex; align-items: flex-start; gap: 10px; }}",
@@ -142,8 +142,8 @@ def look_css(L):
         f".{c}--horizontal {{ display: grid; grid-template-columns: auto minmax(0, 1fr); max-width: 520px; }}",
         f".{c}--horizontal .{c}__media {{ grid-row: span 2; width: calc(120px * var(--_k)); aspect-ratio: auto; border-start-end-radius: 0; border-end-start-radius: inherit; }}",
         f".{c}--horizontal :is(.{c}__body, .{c}__footer) {{ grid-column: -2; }}",
-        f".{c}--s {{ --_k: .8; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.25; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.8 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.25 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l .{c}__btn {{ min-height: 44px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

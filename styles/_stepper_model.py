@@ -97,7 +97,7 @@ def look_css(L):
     mk, r, line = L["geo"]
     I = f".{c}__item"
     lines = [
-        f".{c} {{ --_m: {mk}px; --_k: 1; --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_m: {mk}px; --_k: var(--density, 1); --_fk: 1; box-sizing: border-box; width: 100%; max-width: 640px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}__count {{ margin: 0 0 12px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; }}",
         f".{c}__list {{ display: flex; margin: 0; padding: 0; list-style: none; }}",
         f"{I} {{ position: relative; flex: 1 1 0; min-width: 0; color: var(--muted, #666e7b); }}",
@@ -128,8 +128,8 @@ def look_css(L):
         # dots: small markers with nothing in them
         f".{c}--dots {{ --_m: 12px; }}",
         f".{c}--dots .{c}__marker > * {{ display: none; }}",
-        f".{c}--s {{ --_k: .85; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.15; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l .{c}__step--link {{ min-height: 44px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

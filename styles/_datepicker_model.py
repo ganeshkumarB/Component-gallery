@@ -95,7 +95,7 @@ def look_css(L):
     sel = SELECTED.replace("{c}", c)
     band = "var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)))"
     lines = [
-        f".{c} {{ --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; {L['vars']} position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; {L['vars']} position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}--range {{ width: 320px; }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__control {{ display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
@@ -153,8 +153,8 @@ def look_css(L):
         f".{c}__btn--primary:hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }}",
         f":is(.{c}__preset, .{c}__btn):focus-visible {{ {FOCUS} }}",
         f":is(.{c}__preset, .{c}__btn, .{c}__day, .{c}__nav):active {{ transform: translateY(1px); }}",
-        f".{c}--s {{ --_k: .89; }}",
-        f".{c}--l {{ --_k: 1.22; }}",
+        f".{c}--s {{ --_k: calc(.89 * var(--density, 1)); }}",
+        f".{c}--l {{ --_k: calc(1.22 * var(--density, 1)); }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

@@ -58,7 +58,7 @@ def look_css(L):
     c = f"bulk-{L['id']}"
     ring = "outline: 2px solid var(--_ring); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: 7px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_btn: var(--bg, #fff); --_line: var(--line, #e5e7eb); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_danger: color-mix(in srgb, #d92d20 75%, var(--fg, #111318)); --_link: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; padding: calc(8px * var(--_k)) calc(10px * var(--_k)) calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 10px; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 7px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_btn: var(--bg, #fff); --_line: var(--line, #e5e7eb); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_danger: color-mix(in srgb, #d92d20 75%, var(--fg, #111318)); --_link: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; padding: calc(8px * var(--_k)) calc(10px * var(--_k)) calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 10px; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
         f".{c}__count {{ margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
         f".{c}__all {{ box-sizing: border-box; min-height: calc(32px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: none; color: var(--_link); font: inherit; font-weight: 500; cursor: pointer; }}",
         f".{c}__all:hover {{ background: var(--_hover); }}",
@@ -80,8 +80,8 @@ def look_css(L):
         f".{c}__spin {{ width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         f".{c}--floating {{ position: sticky; bottom: 16px; z-index: 2; width: fit-content; max-width: 100%; margin-inline: auto; border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .35); }}",
-        f".{c}--s {{ --_k: .88; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.375; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.88 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.375 * var(--density, 1)); --_fk: 1.07; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

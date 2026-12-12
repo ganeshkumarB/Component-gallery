@@ -69,7 +69,7 @@ def look_css(L):
     c = f"filter-{L['id']}"
     ring = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--line, #e5e7eb); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--line, #e5e7eb); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
         f".{c}__row {{ display: flex; flex: 1 1 420px; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }}",
         f".{c}__search {{ display: flex; flex: 1 1 200px; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; max-width: 360px; height: calc(36px * var(--_k)); padding: 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--_muted); cursor: text; }}",
         f".{c}__search:hover {{ border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }}",
@@ -100,8 +100,8 @@ def look_css(L):
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         f".{c}--compact .{c}__search {{ max-width: none; }}",
-        f".{c}--s {{ --_k: .89; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.22; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.89 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.22 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l .{c}__remove {{ width: 32px; height: 32px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

@@ -64,17 +64,28 @@ def load():
         table = {**prim, **sem}
         data[mode], data["alias"][mode] = {}, {}
         for n in names:
-            if sem[n]["type"] != "color":
-                raise ValueError(f"{mode}.{n}: only color tokens are supported so far")
+            kind = sem[n]["type"]
             v = _resolve(n, table)
-            if not (isinstance(v, str) and HEX.match(v.lower())):
-                raise ValueError(f"{mode}.{n}: '{v}' is not a #hex colour")
-            data[mode][n] = norm(v)
-            m = REF.match(sem[n]["value"])
+            if kind == "color":
+                if not (isinstance(v, str) and HEX.match(v.lower())):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a #hex colour")
+                v = norm(v)
+            elif kind == "number":
+                if isinstance(v, bool) or not isinstance(v, (int, float)):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a number")
+            else:
+                raise ValueError(f"{mode}.{n}: type {kind!r} is not supported (color, number)")
+            data[mode][n] = v
+            data.setdefault("type", {})[n] = kind
+            m = REF.match(sem[n]["value"]) if isinstance(sem[n]["value"], str) else None
             data["alias"][mode][n] = m.group(1) if m else None
             data["description"].setdefault(n, sem[n]["description"])
     data["names"] = names
     return data
+
+
+def colours(t, mode):
+    return {n: v for n, v in t[mode].items() if t["type"][n] == "color"}
 
 
 def declarations(values, indent="  "):
@@ -139,7 +150,7 @@ def contrast_problems(t):
     for mode in MODES:
         for fg, bgs in PAIRS.items():
             for bg in bgs:
-                if fg in t[mode] and bg in t[mode]:
+                if fg in t[mode] and bg in t[mode] and t["type"][fg] == t["type"][bg] == "color":
                     r = _contrast(t[mode][fg], t[mode][bg])
                     if r < 4.5:
                         out.append(f"{mode}: --{fg} on --{bg} is {r:.2f}:1 (needs 4.5)")
@@ -149,6 +160,6 @@ def contrast_problems(t):
 if __name__ == "__main__":
     t = load()
     for n in t["names"]:
-        print(f"--{n:<10} {t['light'][n]}  {t['dark'][n]}  {t['description'][n]}")
+        print(f"--{n:<10} {str(t['light'][n]):<8} {str(t['dark'][n]):<8} {t['description'][n]}")
     for p in contrast_problems(t) or ["contrast: every text pair reaches 4.5:1 in both modes"]:
         print(p)

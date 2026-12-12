@@ -49,7 +49,7 @@ STYLES = [
 
 The shared colours are design tokens with one source: `tokens/primitives.json` (raw values), `tokens/light.json` and `tokens/dark.json` (semantic names in the W3C design-tokens format). The build turns them into CSS variables: the gallery's theme (`assets/css/theme.css`) and a public `tokens/tokens.css` people can link. Run `python3 tools/tokens.py` for the current table and a contrast check of every text pair.
 
-Names: `--bg`, `--bg-2`, `--fg`, `--fg-hover`, `--muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--on-danger`, `--success`, `--warning`.
+Names: `--bg`, `--bg-2`, `--fg`, `--fg-hover`, `--muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--on-danger`, `--success`, `--warning`. And one number, `--density` (default 1): a look's spacing scale is `--_k: var(--density, 1)`, and a size modifier multiplies it, e.g. `--_k: calc(.85 * var(--density, 1))`. Scale padding, gaps and heights with `--_k`, never text size.
 
 Styles that should follow the theme read these **with the light value as fallback**, e.g. `var(--fg, #111318)`, so copied CSS works anywhere. `check.py` enforces it: an unknown shared variable, a missing fallback or a fallback that differs from the token is an error. Variables private to one style start with `--_`. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
 

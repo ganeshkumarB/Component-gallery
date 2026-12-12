@@ -3,7 +3,7 @@
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
 /* Outline · .date-outline */
-.date-outline { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 50%; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-outline { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 50%; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-outline--range { width: 320px; }
 .date-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-outline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -57,8 +57,8 @@
 .date-outline__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-outline__preset, .date-outline__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-outline__preset, .date-outline__btn, .date-outline__day, .date-outline__nav):active { transform: translateY(1px); }
-.date-outline--s { --_k: .89; }
-.date-outline--l { --_k: 1.22; }
+.date-outline--s { --_k: calc(.89 * var(--density, 1)); }
+.date-outline--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-outline__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }
 .date-outline__control:hover { border-color: var(--fg, #111318); }
 .date-outline:has(.date-outline__field:focus-visible) .date-outline__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
@@ -67,7 +67,7 @@
 @media (forced-colors: active) { .date-outline__control, .date-outline__pop { border: 1px solid CanvasText; } .date-outline__cell--sel .date-outline__day, .date-outline__cell--start .date-outline__day, .date-outline__cell--end .date-outline__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-outline__cell--in, .date-outline__cell--start, .date-outline__cell--end { background: none; } .date-outline__cell--in .date-outline__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-outline__day[aria-current="date"] { border: 1px solid CanvasText; } }
 
 /* Soft · .date-soft */
-.date-soft { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 8px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-soft { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 8px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-soft--range { width: 320px; }
 .date-soft__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-soft__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -121,8 +121,8 @@
 .date-soft__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-soft__preset, .date-soft__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-soft__preset, .date-soft__btn, .date-soft__day, .date-soft__nav):active { transform: translateY(1px); }
-.date-soft--s { --_k: .89; }
-.date-soft--l { --_k: 1.22; }
+.date-soft--s { --_k: calc(.89 * var(--density, 1)); }
+.date-soft--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-soft__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
 .date-soft__control:hover { border-bottom-color: var(--fg, #111318); }
 .date-soft:has(.date-soft__field:focus-visible) .date-soft__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
@@ -132,7 +132,7 @@
 @media (forced-colors: active) { .date-soft__control, .date-soft__pop { border: 1px solid CanvasText; } .date-soft__cell--sel .date-soft__day, .date-soft__cell--start .date-soft__day, .date-soft__cell--end .date-soft__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-soft__cell--in, .date-soft__cell--start, .date-soft__cell--end { background: none; } .date-soft__cell--in .date-soft__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-soft__day[aria-current="date"] { border: 1px solid CanvasText; } }
 
 /* Compact · .date-compact */
-.date-compact { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_cell: 32px; --_h: 32px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-compact { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_cell: 32px; --_h: 32px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-compact--range { width: 320px; }
 .date-compact__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-compact__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -186,8 +186,8 @@
 .date-compact__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-compact__preset, .date-compact__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-compact__preset, .date-compact__btn, .date-compact__day, .date-compact__nav):active { transform: translateY(1px); }
-.date-compact--s { --_k: .89; }
-.date-compact--l { --_k: 1.22; }
+.date-compact--s { --_k: calc(.89 * var(--density, 1)); }
+.date-compact--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-compact { font-size: 13px; }
 .date-compact__control { padding-inline: 8px 2px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }
 .date-compact__control:hover { border-color: var(--fg, #111318); }
@@ -198,7 +198,7 @@
 @media (forced-colors: active) { .date-compact__control, .date-compact__pop { border: 1px solid CanvasText; } .date-compact__cell--sel .date-compact__day, .date-compact__cell--start .date-compact__day, .date-compact__cell--end .date-compact__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-compact__cell--in, .date-compact__cell--start, .date-compact__cell--end { background: none; } .date-compact__cell--in .date-compact__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-compact__day[aria-current="date"] { border: 1px solid CanvasText; } }
 
 /* Underline · .date-underline */
-.date-underline { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: var(--fg, #111318); --_on: var(--bg, #fff); --_band: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-underline { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: var(--fg, #111318); --_on: var(--bg, #fff); --_band: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-underline--range { width: 320px; }
 .date-underline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-underline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -252,8 +252,8 @@
 .date-underline__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-underline__preset, .date-underline__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: translateY(1px); }
-.date-underline--s { --_k: .89; }
-.date-underline--l { --_k: 1.22; }
+.date-underline--s { --_k: calc(.89 * var(--density, 1)); }
+.date-underline--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-underline__control { padding-inline: 0; border-bottom: 1px solid var(--muted, #666e7b); }
 .date-underline__control:hover { border-bottom-color: var(--fg, #111318); }
 .date-underline:has(.date-underline__field:focus-visible) .date-underline__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
@@ -264,7 +264,7 @@
 @media (forced-colors: active) { .date-underline__control, .date-underline__pop { border: 1px solid CanvasText; } .date-underline__cell--sel .date-underline__day, .date-underline__cell--start .date-underline__day, .date-underline__cell--end .date-underline__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-underline__cell--in, .date-underline__cell--start, .date-underline__cell--end { background: none; } .date-underline__cell--in .date-underline__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-underline__day[aria-current="date"] { border: 1px solid CanvasText; } }
 
 /* Mono · .date-mono */
-.date-mono { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_h: 36px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-mono { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_h: 36px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-mono--range { width: 320px; }
 .date-mono__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-mono__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -318,8 +318,8 @@
 .date-mono__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-mono__preset, .date-mono__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-mono__preset, .date-mono__btn, .date-mono__day, .date-mono__nav):active { transform: translateY(1px); }
-.date-mono--s { --_k: .89; }
-.date-mono--l { --_k: 1.22; }
+.date-mono--s { --_k: calc(.89 * var(--density, 1)); }
+.date-mono--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-mono__field, .date-mono__grid, .date-mono__month { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .date-mono__control { border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
 .date-mono__control:hover { border-color: var(--fg, #111318); }
@@ -329,7 +329,7 @@
 @media (forced-colors: active) { .date-mono__control, .date-mono__pop { border: 1px solid CanvasText; } .date-mono__cell--sel .date-mono__day, .date-mono__cell--start .date-mono__day, .date-mono__cell--end .date-mono__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-mono__cell--in, .date-mono__cell--start, .date-mono__cell--end { background: none; } .date-mono__cell--in .date-mono__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-mono__day[aria-current="date"] { border: 1px solid CanvasText; } }
 
 /* Brutalist · .date-brutalist */
-.date-brutalist { --_k: 1; --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: #111; --_on: #fde047; --_band: #fef3c7; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-brutalist { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 0px; --_sel: #111; --_on: #fde047; --_band: #fef3c7; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-brutalist--range { width: 320px; }
 .date-brutalist__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-brutalist__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -383,8 +383,8 @@
 .date-brutalist__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
 :is(.date-brutalist__preset, .date-brutalist__btn):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 :is(.date-brutalist__preset, .date-brutalist__btn, .date-brutalist__day, .date-brutalist__nav):active { transform: translateY(1px); }
-.date-brutalist--s { --_k: .89; }
-.date-brutalist--l { --_k: 1.22; }
+.date-brutalist--s { --_k: calc(.89 * var(--density, 1)); }
+.date-brutalist--l { --_k: calc(1.22 * var(--density, 1)); }
 .date-brutalist__control, .date-brutalist__pop { --fg: #111; --muted: #4b5563; --line: #111; --bg: #fff; --bg-2: #fef3c7; color: #111; }
 .date-brutalist__control { border: 2px solid #111; background: #fff; box-shadow: 3px 3px 0 #111; }
 .date-brutalist__control:hover { box-shadow: 4px 4px 0 #111; }

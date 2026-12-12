@@ -56,7 +56,7 @@ FAMILIES = ["Tinted", "Bold", "Outline", "Neutral", "Playful"]
 def look_css(L):
     c = f"badge-{L['id']}"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_r: 999px; display: inline-flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; max-width: 100%; height: calc(22px * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: var(--_r); font-size: calc(12px * var(--_fk)); font-weight: 500; line-height: 1; white-space: nowrap; vertical-align: middle; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 999px; display: inline-flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; max-width: 100%; height: calc(22px * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: var(--_r); font-size: calc(12px * var(--_fk)); font-weight: 500; line-height: 1; white-space: nowrap; vertical-align: middle; }}",
     ]
     for t in TONES:
         col, pastel = TONE_VARS[t]
@@ -71,8 +71,8 @@ def look_css(L):
         f".{c}--empty .{c}__dot {{ background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }}",
         f".{c}--loading {{ width: 64px; background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: {c}-shimmer 1.4s ease-in-out infinite; }}",
         f"@keyframes {c}-shimmer {{ from {{ background-position: -100% 0; }} to {{ background-position: 200% 0; }} }}",
-        f".{c}--s {{ --_k: .82; --_fk: .92; }}",
-        f".{c}--l {{ --_k: 1.27; --_fk: 1.08; }}",
+        f".{c}--s {{ --_k: calc(.82 * var(--density, 1)); --_fk: .92; }}",
+        f".{c}--l {{ --_k: calc(1.27 * var(--density, 1)); --_fk: 1.08; }}",
         f".{c}--rounded {{ --_r: calc(6px * var(--_k)); }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

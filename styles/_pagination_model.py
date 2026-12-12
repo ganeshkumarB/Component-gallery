@@ -95,7 +95,7 @@ def look_css(L):
     h, r, fs, gap = L["geo"]
     A = f".{c}__link"
     lines = [
-        f".{c} {{ --_h: {h}px; --_k: 1; --_fk: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }}",
+        f".{c} {{ --_h: {h}px; --_k: var(--density, 1); --_fk: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }}",
         f".{c}__list {{ display: flex; align-items: center; gap: {gap}px; margin: 0; padding: 0; list-style: none; }}",
         f".{c}__item {{ display: flex; }}",
         f"{A} {{ display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: calc(var(--_h) * var(--_k)); height: calc(var(--_h) * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: {r}px; color: var(--fg, #111318); font-size: calc({fs}px * var(--_fk)); font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s, box-shadow .12s; }}",
@@ -117,8 +117,8 @@ def look_css(L):
         f".{c}__spinner {{ box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
-        f".{c}--s {{ --_k: .85; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.2; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l {A} {{ min-width: max(44px, calc(var(--_h) * var(--_k))); height: max(44px, calc(var(--_h) * var(--_k))); }}",
     ]
     lines += [x.replace("{c}", c).replace("{L}", LIVE) for x in L["rules"]]

@@ -100,7 +100,7 @@ def look_css(L):
     M = f".{c}__marker"
     O = f".{c}__item[open] > {H}"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_in: 0px; --_in2: 0px; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_in: 0px; --_in2: 0px; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f"{H} {{ display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: calc({h}px * var(--_k)); padding: calc(8px * var(--_k)) calc({px}px * var(--_k)); border-radius: {r}px; list-style: none; color: var(--fg, #111318); font-size: calc({fs}px * var(--_fk)); font-weight: 500; line-height: 1.35; cursor: pointer; transition: background-color .12s, color .12s; }}",
         f"{H}::-webkit-details-marker {{ display: none; }}",
         f"{H}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}",
@@ -133,8 +133,8 @@ def look_css(L):
         f".{c}__lock {{ flex: none; color: var(--muted, #666e7b); }}",
         f".{c}--start {{ --_in: 28px; }}",
         f".{c}--icons {{ --_in2: 30px; }}",
-        f".{c}--s {{ --_k: .85; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.15; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l {H} {{ min-height: max(56px, calc({h}px * var(--_k))); }}",
     ]
     lines += [x.replace("{L}", LIVE).replace("{c}", c) for x in L["rules"]]

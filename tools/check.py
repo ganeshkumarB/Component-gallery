@@ -359,6 +359,9 @@ def check(path):
                 errors.append(f"{tag}: var(--{name}) is not a design token (tokens/*.json); use a private --_{name} or a token")
             elif not fb:
                 errors.append(f"{tag}: var(--{name}) needs its light value as fallback: var(--{name}, {TOKENS['light'][name]})")
+            elif TOKENS["type"][name] == "number":
+                if not re.fullmatch(r"-?\d*\.?\d+", fb.strip()) or float(fb) != float(TOKENS["light"][name]):
+                    errors.append(f"{tag}: var(--{name}, {fb.strip()}) must fall back to {TOKENS['light'][name]}")
             elif fb.strip().startswith("#") and tokens.norm(fb.strip()) != TOKENS["light"][name]:
                 errors.append(f"{tag}: var(--{name}, {fb.strip()}) falls back to a different colour than the token ({TOKENS['light'][name]})")
         # css rules

@@ -63,7 +63,7 @@ def look_css(L):
     act = ", ".join(f"{x.strip()}:active" for x in b.split(","))
     foc = ", ".join(f"{x.strip()}:focus-visible" for x in b.split(","))
     lines = [
-        f".{c} {{ --_k: 1; --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }}",
         f".{c}__head {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(4px * var(--_k)); }}",
         f".{c}__title {{ margin: 0; font-size: 1.07em; font-weight: 600; line-height: 1.3; }}",
         f".{c}__list {{ margin: 0; }}",
@@ -89,8 +89,8 @@ def look_css(L):
         f"@keyframes {c}-shimmer {{ from {{ background-position: -100% 0; }} to {{ background-position: 200% 0; }} }}",
         f".{c}__sr, .{c}__status {{ {sr} }}",
         f"@container (max-width: 400px) {{ .{c}--columns .{c}__pair {{ grid-template-columns: minmax(0, 1fr); }} .{c}--grid .{c}__list {{ grid-template-columns: minmax(0, 1fr); }} }}",
-        f".{c}--s {{ --_k: .8; --_fs: 13px; }}",
-        f".{c}--l {{ --_k: 1.2; --_fs: 15px; }}",
+        f".{c}--s {{ --_k: calc(.8 * var(--density, 1)); --_fs: 13px; }}",
+        f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fs: 15px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

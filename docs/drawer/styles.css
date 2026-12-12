@@ -3,7 +3,7 @@
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
 /* Classic · .drawer-classic */
-.drawer-classic { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-classic { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-classic:not([open]) { display: none; }
 .drawer-classic::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-classic:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-classic-in .2s ease-out; }
@@ -55,7 +55,7 @@
 .drawer-classic__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-classic-spin .7s linear infinite; }
 @keyframes drawer-classic-spin { to { transform: rotate(1turn); } }
 .drawer-classic__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-classic--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-classic--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-classic--l { --_w: 560px; }
 .drawer-classic--l :is(.drawer-classic__btn, .drawer-classic__close, .drawer-classic__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-classic:modal { width: 100%; max-width: none; } }
@@ -64,7 +64,7 @@
 @media (forced-colors: active) { .drawer-classic { border: 1px solid CanvasText; } .drawer-classic__btn--primary { border: 2px solid ButtonText; } .drawer-classic :is(.drawer-classic__btn, .drawer-classic__close, .drawer-classic__step, .drawer-classic__input):focus-visible { outline-color: Highlight; } .drawer-classic__alert { border: 1px solid CanvasText; } .drawer-classic__dot { background: CanvasText; forced-color-adjust: none; } }
 
 /* Tinted · .drawer-tinted */
-.drawer-tinted { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-tinted { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-tinted:not([open]) { display: none; }
 .drawer-tinted::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-tinted:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-tinted-in .2s ease-out; }
@@ -116,7 +116,7 @@
 .drawer-tinted__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-tinted-spin .7s linear infinite; }
 @keyframes drawer-tinted-spin { to { transform: rotate(1turn); } }
 .drawer-tinted__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-tinted--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-tinted--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-tinted--l { --_w: 560px; }
 .drawer-tinted--l :is(.drawer-tinted__btn, .drawer-tinted__close, .drawer-tinted__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-tinted:modal { width: 100%; max-width: none; } }
@@ -127,7 +127,7 @@
 @media (forced-colors: active) { .drawer-tinted { border: 1px solid CanvasText; } .drawer-tinted__btn--primary { border: 2px solid ButtonText; } .drawer-tinted :is(.drawer-tinted__btn, .drawer-tinted__close, .drawer-tinted__step, .drawer-tinted__input):focus-visible { outline-color: Highlight; } .drawer-tinted__alert { border: 1px solid CanvasText; } .drawer-tinted__dot { background: CanvasText; forced-color-adjust: none; } }
 
 /* Floating · .drawer-floating */
-.drawer-floating { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-floating { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-floating:not([open]) { display: none; }
 .drawer-floating::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-floating:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-floating-in .2s ease-out; }
@@ -179,7 +179,7 @@
 .drawer-floating__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-floating-spin .7s linear infinite; }
 @keyframes drawer-floating-spin { to { transform: rotate(1turn); } }
 .drawer-floating__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-floating--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-floating--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-floating--l { --_w: 560px; }
 .drawer-floating--l :is(.drawer-floating__btn, .drawer-floating__close, .drawer-floating__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-floating:modal { width: 100%; max-width: none; } }
@@ -193,7 +193,7 @@
 @media (forced-colors: active) { .drawer-floating { border: 1px solid CanvasText; } .drawer-floating__btn--primary { border: 2px solid ButtonText; } .drawer-floating :is(.drawer-floating__btn, .drawer-floating__close, .drawer-floating__step, .drawer-floating__input):focus-visible { outline-color: Highlight; } .drawer-floating__alert { border: 1px solid CanvasText; } .drawer-floating__dot { background: CanvasText; forced-color-adjust: none; } }
 
 /* Editorial · .drawer-editorial */
-.drawer-editorial { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-editorial { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-editorial:not([open]) { display: none; }
 .drawer-editorial::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-editorial:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-editorial-in .2s ease-out; }
@@ -245,7 +245,7 @@
 .drawer-editorial__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-editorial-spin .7s linear infinite; }
 @keyframes drawer-editorial-spin { to { transform: rotate(1turn); } }
 .drawer-editorial__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-editorial--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-editorial--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-editorial--l { --_w: 560px; }
 .drawer-editorial--l :is(.drawer-editorial__btn, .drawer-editorial__close, .drawer-editorial__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-editorial:modal { width: 100%; max-width: none; } }
@@ -257,7 +257,7 @@
 @media (forced-colors: active) { .drawer-editorial { border: 1px solid CanvasText; } .drawer-editorial__btn--primary { border: 2px solid ButtonText; } .drawer-editorial :is(.drawer-editorial__btn, .drawer-editorial__close, .drawer-editorial__step, .drawer-editorial__input):focus-visible { outline-color: Highlight; } .drawer-editorial__alert { border: 1px solid CanvasText; } .drawer-editorial__dot { background: CanvasText; forced-color-adjust: none; } }
 
 /* Dark · .drawer-dark */
-.drawer-dark { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-dark { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-dark:not([open]) { display: none; }
 .drawer-dark::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-dark:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-dark-in .2s ease-out; }
@@ -309,7 +309,7 @@
 .drawer-dark__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-dark-spin .7s linear infinite; }
 @keyframes drawer-dark-spin { to { transform: rotate(1turn); } }
 .drawer-dark__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-dark--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-dark--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-dark--l { --_w: 560px; }
 .drawer-dark--l :is(.drawer-dark__btn, .drawer-dark__close, .drawer-dark__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-dark:modal { width: 100%; max-width: none; } }
@@ -332,7 +332,7 @@
 @media (forced-colors: active) { .drawer-dark { border: 1px solid CanvasText; } .drawer-dark__btn--primary { border: 2px solid ButtonText; } .drawer-dark :is(.drawer-dark__btn, .drawer-dark__close, .drawer-dark__step, .drawer-dark__input):focus-visible { outline-color: Highlight; } .drawer-dark__alert { border: 1px solid CanvasText; } .drawer-dark__dot { background: CanvasText; forced-color-adjust: none; } }
 
 /* Brutalist · .drawer-brutalist */
-.drawer-brutalist { --_k: 1; --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.drawer-brutalist { --_k: var(--density, 1); --_fk: 1; --_w: 400px; --_fx: 24px; --_fy: 0px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
 .drawer-brutalist:not([open]) { display: none; }
 .drawer-brutalist::backdrop { background: rgba(15, 17, 21, .45); }
 .drawer-brutalist:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: drawer-brutalist-in .2s ease-out; }
@@ -384,7 +384,7 @@
 .drawer-brutalist__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: drawer-brutalist-spin .7s linear infinite; }
 @keyframes drawer-brutalist-spin { to { transform: rotate(1turn); } }
 .drawer-brutalist__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.drawer-brutalist--s { --_w: 320px; --_k: .88; --_fk: .95; }
+.drawer-brutalist--s { --_w: 320px; --_k: calc(.88 * var(--density, 1)); --_fk: .95; }
 .drawer-brutalist--l { --_w: 560px; }
 .drawer-brutalist--l :is(.drawer-brutalist__btn, .drawer-brutalist__close, .drawer-brutalist__step) { min-width: 44px; min-height: 44px; }
 @media (max-width: 480px) { .drawer-brutalist:modal { width: 100%; max-width: none; } }

@@ -105,7 +105,7 @@ def look_css(L):
     HOV = f".{c}__control:hover .{c}__input{LIVE} + .{c}__track"
     HOV_OFF = f".{c}__control:hover .{c}__input:not(:checked){LIVE} + .{c}__track"   # the track's hover never hides the on colour
     lines = [
-        f".{c} {{ --_w: {w}px; --_h: {h}px; --_t: {t}px; --_i: {i}px; --_b: {b}px; --_r: {r}px; --_k: 1; --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }}",
+        f".{c} {{ --_w: {w}px; --_h: {h}px; --_t: {t}px; --_i: {i}px; --_b: {b}px; --_r: {r}px; --_k: var(--density, 1); --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }}",
         f".{c}:dir(rtl) {{ --_dir: -1; }}",
         # the whole row is the label: no dead gap between switch and text
         f".{c}__control {{ position: relative; display: inline-flex; align-items: flex-start; gap: var(--_gap); max-width: 100%; padding-block: 6px; cursor: pointer; user-select: none; }}",
@@ -134,9 +134,9 @@ def look_css(L):
         f".{c}__desc svg {{ margin-inline-end: 4px; vertical-align: -2px; }}",
         # layouts and sizes
         f".{c}--row .{c}__control {{ display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 16px; width: 100%; }}",
-        f".{c}--s {{ --_k: .75; --_lh: 18px; --_gap: 8px; font-size: 13px; }}",
+        f".{c}--s {{ --_k: calc(.75 * var(--density, 1)); --_lh: 18px; --_gap: 8px; font-size: 13px; }}",
         f".{c}--s .{c}__control {{ padding-block: 8px; }}",
-        f".{c}--l {{ --_k: 1.2; --_lh: 24px; --_gap: 12px; font-size: 16px; }}",
+        f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_lh: 24px; --_gap: 12px; font-size: 16px; }}",
         f".{c}--l .{c}__control {{ min-height: 44px; box-sizing: border-box; padding-block: 8px; }}",
         # disabled and locked: the value still shows (the thumb keeps its side); only the control is off
         f".{c}__control:has(.{c}__input:disabled) {{ color: var(--muted, #666e7b); cursor: not-allowed; }}",

@@ -71,7 +71,7 @@ FAMILIES = ["Open", "Contained", "Bold"]
 def look_css(L):
     c = f"empty-{L['id']}"
     lines = [
-        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: 1; --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
+        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: var(--density, 1); --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
         f".{c}--start {{ align-items: flex-start; max-width: none; text-align: start; }}",
     ]
     for k, col in TONES.items():
@@ -93,8 +93,8 @@ def look_css(L):
         f".{c}__link {{ color: color-mix(in srgb, var(--_ac) 72%, var(--_ink)); font-weight: 500; text-underline-offset: 3px; }}",
         f".{c}__link:hover {{ text-decoration-thickness: 2px; }}",
         f".{c}__link:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 2px; }}",
-        f".{c}--s {{ --_k: .7; --_fk: .92; }}",
-        f".{c}--l {{ --_k: 1.35; --_fk: 1.2; }}",
+        f".{c}--s {{ --_k: calc(.7 * var(--density, 1)); --_fk: .92; }}",
+        f".{c}--l {{ --_k: calc(1.35 * var(--density, 1)); --_fk: 1.2; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

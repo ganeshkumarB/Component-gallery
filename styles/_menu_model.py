@@ -100,7 +100,7 @@ def look_css(L):
     rh, px, fs, pad, r, ir, w = L["geo"]
     I = f".{c}__item"
     lines = [
-        f".{c} {{ --_rh: {rh}px; --_px: {px}px; --_fs: {fs}px; --_k: 1; --_fk: 1; position: relative; display: inline-grid; justify-items: start; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_rh: {rh}px; --_px: {px}px; --_fs: {fs}px; --_k: var(--density, 1); --_fk: 1; position: relative; display: inline-grid; justify-items: start; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         # the button that opens it: a secondary button, pressed-looking while its menu is open
         f".{c}__trigger {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(10px * var(--_k)) 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .12s, border-color .12s; }}",
         f".{c}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}",
@@ -133,8 +133,8 @@ def look_css(L):
         # alignment and sizes
         f".{c}--end {{ justify-items: end; }}",
         f".{c}--end > .{c}__menu {{ inset-inline: auto 0; }}",
-        f".{c}--s {{ --_k: .875; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.2; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.875 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l {I}, .{c}--l .{c}__trigger {{ min-height: max(44px, calc(var(--_rh) * var(--_k))); }}",
     ]
     lines += [x.replace("{c}", c).replace("{L}", LIVE) for x in L["rules"]]

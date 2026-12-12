@@ -83,7 +83,7 @@ def look_css(L):
     c = f"palette-{L['id']}"
     hi = "color-mix(in srgb, var(--fg, #111318) 7%, var(--bg, #fff))"
     lines = [
-        f".{c} {{ --_k: 1; --_fk: 1; --_w: 560px; --_r: 12px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--_r); background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; text-align: start; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_w: 560px; --_r: 12px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--_r); background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; text-align: start; }}",
         f".{c}:not([open]) {{ display: none; }}",
         f".{c} [hidden] {{ display: none; }}",
         f".{c}:modal {{ max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 32px)); margin: 12vh auto auto; animation: {c}-in .14s ease-out; }}",
@@ -122,8 +122,8 @@ def look_css(L):
         f".{c}__foot {{ display: flex; flex: none; flex-wrap: wrap; gap: 4px 16px; padding: 10px calc(16px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }}",
         f".{c}__hint {{ display: inline-flex; align-items: center; gap: 4px; }}",
         f".{c}__status {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
-        f".{c}--s {{ --_k: .86; --_fk: .93; --_w: 480px; }}",
-        f".{c}--l {{ --_k: 1.12; --_fk: 1.07; --_w: 640px; }}",
+        f".{c}--s {{ --_k: calc(.86 * var(--density, 1)); --_fk: .93; --_w: 480px; }}",
+        f".{c}--l {{ --_k: calc(1.12 * var(--density, 1)); --_fk: 1.07; --_w: 640px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

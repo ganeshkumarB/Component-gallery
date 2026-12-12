@@ -111,7 +111,7 @@ def look_css(L):
     h, px, fs = L["geo"]
     T = f".{c}__tab"
     lines = [
-        f".{c} {{ --_h: {h}px; --_px: {px}px; --_fs: {fs}px; --_k: 1; --_fk: 1; --_fade: 48px; box-sizing: border-box; width: 100%; max-width: 640px; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_h: {h}px; --_px: {px}px; --_fs: {fs}px; --_k: var(--density, 1); --_fk: 1; --_fade: 48px; box-sizing: border-box; width: 100%; max-width: 640px; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         # one row that scrolls instead of wrapping, whatever the labels or the container do
         f".{c}__list {{ display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }}",
         f"{T} {{ position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }}",
@@ -133,8 +133,8 @@ def look_css(L):
         # widths and sizes
         f".{c}--fill .{c}__list {{ display: flex; width: 100%; }}",
         f".{c}--fill {T} {{ flex: 1 1 0; min-width: max-content; }}",
-        f".{c}--s {{ --_k: .8; --_fk: .93; }}",
-        f".{c}--l {{ --_k: 1.15; --_fk: 1.07; }}",
+        f".{c}--s {{ --_k: calc(.8 * var(--density, 1)); --_fk: .93; }}",
+        f".{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }}",
         f".{c}--l {T} {{ min-height: max(44px, calc(var(--_h) * var(--_k))); }}",
         # many tabs: the far edge fades, and room after the last tab lets it scroll clear of the fade
         f".{c}--many .{c}__list {{ padding-inline-end: var(--_fade); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); }}",

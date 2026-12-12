@@ -1,0 +1,29 @@
+"""Bulk action bars, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases
+live in styles/_bulk_model.py; tools/build.py renders them into the complete component page. STYLES keeps one bar
+per look (for counts and styles.css)."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_bulk_model", _P(__file__).with_name("_bulk_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
+
+COMPONENT = dict(
+    slug="bulk",
+    name="Bulk action bars",
+    short="Bulk actions",
+    prefix="bulk",
+    blurb="Bulk action bars covered end to end: six looks, a count that announces itself, select all across pages, Delete set apart, and inline or floating placement.",
+    families=MODEL.FAMILIES,
+)
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "bulk"],
+         html=MODEL.render(L, MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")]), L["id"]),
+         css=MODEL.look_css(L), note=L["note"], look=True, wide=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = []
+
+STYLES = LOOK_STYLES + PATTERNS

@@ -29,6 +29,8 @@ BEHAVIOUR = {
     "table": dict(keys="Real <table> markup, so screen readers announce rows and columns. Tab reaches the scrolling region, then each sort button, checkbox and row action."),
     "modal": dict(js="showModal()", keys="Built on <dialog>: open it with dialog.showModal(). The browser traps focus, closes on Esc and returns focus to the button that opened it; the form's method=\"dialog\" closes it from any button, and autofocus marks where focus starts."),
     "alert": dict(keys="Static messages. Add role=\"status\" (or role=\"alert\" for a failure) only when you insert one after the page loads; Tab reaches its action, link and Dismiss."),
+    "filter": dict(keys="Real inputs, selects and buttons: Tab goes search, saved view, Add filter, sort, each chip's Remove, then Clear all. Your script applies the filters, moves focus to the next chip after a remove and updates the role=\"status\" count, which is announced."),
+    "bulk": dict(keys="Real buttons: Tab reaches Select all, each action, More, Delete, then Clear selection. The count is a role=\"status\" line, so selection changes are announced; your table script shows the bar, runs the actions and returns focus to the table on clear."),
     "badge": dict(keys="Static labels, skipped by Tab. Chips that remove or filter are real buttons."),
     "avatar": dict(keys="Images, skipped by Tab: one role=\"img\" with the name, presence and count in aria-label. Wrap one in a button to make it interactive."),
     "tooltip": dict(js="tooltip.js", keys="Shows after a short delay on hover and at once on focus, and stays while the pointer is over it. tooltip.js hides it on Esc and links it to its trigger when the markup doesn't."),

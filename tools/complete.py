@@ -236,6 +236,11 @@ def page(comp, comps, B):
     tablist = "".join(
         f'<a class="ctab" href="#{t}" id="tab-{t}" data-tab="{t}">{esc(label)}{count(k)}</a>'
         for t, label, k in tabs)
+    pat_section = (f'''    <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
+    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
+{pat_cards}
+    </ul>
+''' if patterns else "")  # new components start with looks only
     title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
@@ -244,7 +249,7 @@ def page(comp, comps, B):
     <h1 class="head__title">{esc(comp["name"])}</h1>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
-      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li><li><b>{len(patterns)}</b> patterns</li>
+      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}
       <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
     </ul>
   </section>
@@ -261,11 +266,7 @@ def page(comp, comps, B):
     <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
 {look_cards}
     </ul>
-    <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
-    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
-{pat_cards}
-    </ul>
-    </div>
+{pat_section}    </div>
     <div class="insp-view" id="inspect" data-insp-view>
     {inspector}
     </div>

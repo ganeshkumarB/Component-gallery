@@ -59,6 +59,16 @@ COMPLETE = {
         edges={"long-name", "scripts", "rtl", "translation", "presence", "colour", "beside-name", "no-name", "photo", "teams",
                "sizes", "count", "deactivated", "loading", "forced-colors"},
     ),
+    "filter": dict(
+        states={"default", "hover", "focus", "pressed", "applied", "empty", "loading"},
+        edges={"long-values", "translation", "rtl", "many-filters", "remove-focus", "announce", "no-results", "url-state",
+               "narrow", "keyboard", "saved-views", "search-and-filters", "loading", "forced-colors", "reduced-motion"},
+    ),
+    "bulk": dict(
+        states={"default", "hover", "focus", "pressed", "working", "all"},
+        edges={"count-format", "select-all", "destructive", "disabled-why", "many-actions", "narrow", "sticky", "keyboard",
+               "announce", "working", "clear", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
     "badge": dict(
         states={"default", "count", "overflow", "empty", "loading"},
         edges={"long-label", "translation", "rtl", "not-colour", "contrast", "counts", "zero", "context", "not-a-button", "in-tables",

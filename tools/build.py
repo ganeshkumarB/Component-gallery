@@ -41,8 +41,9 @@ GROUPS = [
     ("Forms", ["input", "checkbox", "toggle"]),
     ("Surfaces", ["card", "table", "modal", "alert"]),
     ("Display", ["badge", "avatar", "tooltip", "loader", "empty"]),
+    ("Data", ["filter", "bulk"]),
 ]
-ORDER = ["button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "stepper", "accordion", "card", "table", "modal", "alert", "badge", "avatar", "tooltip", "loader", "empty"]
+ORDER = ["button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "stepper", "accordion", "card", "table", "modal", "alert", "badge", "avatar", "tooltip", "loader", "empty", "filter", "bulk"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {

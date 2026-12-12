@@ -1,0 +1,10 @@
+/* UI Gallery · Usage meters · Plan usage list · https://ganeshkumarb.github.io/Component-gallery/meter/#look-plan-usage */
+.meter-plan-usage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 2fr) auto; gap: 12px 16px; align-items: center; width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.meter-plan-usage__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.meter-plan-usage__name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.meter-plan-usage__flag { display: block; color: var(--warning, #b54708); font-size: 12px; font-weight: 600; }
+.meter-plan-usage__track { position: relative; height: 6px; overflow: hidden; border-radius: 999px; background: var(--line, #e5e7eb); }
+.meter-plan-usage__track::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--accent, #2f62e8); }
+.meter-plan-usage__row--near .meter-plan-usage__track::before { background: var(--warning, #b54708); }
+.meter-plan-usage__value { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+@media (forced-colors: active) { .meter-plan-usage__track { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; } .meter-plan-usage__track::before { background: Highlight; } }

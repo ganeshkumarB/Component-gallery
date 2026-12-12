@@ -66,12 +66,17 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Toasts | `css/toast.css` | 6 | – |
 | Badges & chips | `css/badge.css` | 18 | – |
 | Avatars | `css/avatar.css` | 17 | – |
+| Stat cards | `css/stat.css` | 8 | – |
 | Tooltips & popovers | `css/tooltip.css` | 15 | `js/tooltip.js` |
 | Loaders & progress | `css/loader.css` | 18 | – |
+| Usage meters | `css/meter.css` | 8 | – |
 | Empty states | `css/empty.css` | 18 | – |
 | Filter bars | `css/filter.css` | 6 | – |
 | Bulk action bars | `css/bulk.css` | 6 | – |
 | Tree views | `css/tree.css` | 6 | `js/tree.js` |
 | Description lists | `css/description.css` | 6 | – |
+| List rows | `css/list.css` | 8 | `js/list.js` |
+| Activity timelines | `css/timeline.css` | 9 | – |
+| Calendars | `css/calendar.css` | 6 | `js/calendar.js` |
 
 MIT licensed.

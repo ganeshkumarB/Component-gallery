@@ -1,0 +1,67 @@
+/* UI Gallery · List rows · Brutalist · https://ganeshkumarb.github.io/Component-gallery/list/#look-brutalist */
+.list-brutalist { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_bg: transparent; --_cardbg: var(--bg, #ffffff); --_hover: var(--bg-2, #f4f5f7); --_press: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #ffffff)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 16%, var(--bg, #ffffff)); --_ring: var(--accent, #2f62e8); --_r: 8px; --_rowr: 0px; --_px: calc(12px * var(--_k)); --_py: calc(10px * var(--_k)); --_gap: calc(12px * var(--_k)); --_av: calc(32px * var(--_k)); --_btn: max(24px, calc(28px * var(--_k))); --_box: max(24px, calc(28px * var(--_k))); --_fs: 14px; --_fs2: 13px; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; container-type: inline-size; background: var(--_bg); color: var(--_fg); font-size: var(--_fs); line-height: 20px; }
+.list-brutalist__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: calc(10px * var(--_k)) var(--_px); } .list-brutalist__title { min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; } .list-brutalist__total { flex: none; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; }
+.list-brutalist__list { margin: 0; padding: 0; list-style: none; }
+.list-brutalist__row { position: relative; display: flex; align-items: center; gap: var(--_gap); min-width: 0; padding: var(--_py) var(--_px); border-radius: var(--_rowr); transition: background-color .12s; }
+.list-brutalist:not(.list-brutalist--spacing) .list-brutalist__row + .list-brutalist__row { border-top: 1px solid var(--_line); }
+.list-brutalist--spacing { --_rowr: var(--_r); } .list-brutalist--spacing .list-brutalist__list { display: flex; flex-direction: column; gap: calc(8px * var(--_k)); } .list-brutalist--spacing .list-brutalist__row { border: 1px solid var(--_line); background: var(--_cardbg); }
+.list-brutalist__link, .list-brutalist__pick { color: inherit; text-decoration: none; cursor: pointer; } .list-brutalist__link::after, .list-brutalist__pick::after { content: ""; position: absolute; inset: 0; border-radius: var(--_rowr); }
+.list-brutalist__link:focus-visible { outline: none; }
+.list-brutalist__link:focus-visible::after { outline: 2px solid var(--_ring); outline-offset: -2px; }
+.list-brutalist__row:has(.list-brutalist__link, .list-brutalist__pick):hover { background: var(--_hover); }
+.list-brutalist__row:has(:is(.list-brutalist__link, .list-brutalist__pick):active) { background: var(--_press); }
+.list-brutalist__row:has(.list-brutalist__check:checked) { background: var(--_sel); }
+.list-brutalist__row:has(.list-brutalist__check:checked):hover { background: var(--_selhover); }
+.list-brutalist__box { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_box); height: var(--_box); margin-inline-start: calc((16px - var(--_box)) / 2); cursor: pointer; }
+.list-brutalist__check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); cursor: pointer; } .list-brutalist__check:disabled { opacity: .5; cursor: not-allowed; } .list-brutalist__box:has(.list-brutalist__check:disabled) { cursor: not-allowed; }
+.list-brutalist__check:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-brutalist__lead { display: grid; flex: none; place-items: center; width: var(--_av); height: var(--_av); border-radius: 50%; background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--accent, #2f62e8) 70%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 1; }
+.list-brutalist__lead--icon { border-radius: 8px; background: var(--bg-2, #f4f5f7); color: var(--_muted); }
+.list-brutalist__main { flex: 1; min-width: 0; } .list-brutalist :is(.list-brutalist__primary, .list-brutalist__secondary) { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-brutalist__primary { color: var(--_fg); font-weight: 500; } .list-brutalist__secondary { color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }
+.list-brutalist__row--unread .list-brutalist__primary { font-weight: 700; } .list-brutalist__dot { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: 1px; }
+.list-brutalist__reason { margin: 2px 0 0; color: var(--_muted); font-size: var(--_fs2); line-height: 18px; } .list-brutalist__reason svg { margin-inline-end: 6px; vertical-align: -2px; }
+.list-brutalist__row--off .list-brutalist__primary { color: var(--_muted); } .list-brutalist__row--off .list-brutalist__lead { opacity: .5; }
+.list-brutalist__meta { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; } .list-brutalist__flags { display: flex; align-items: center; gap: 6px; }
+.list-brutalist__time { color: var(--_muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list-brutalist__status { display: inline-flex; align-items: center; gap: 5px; color: var(--_muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.list-brutalist__sd { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--_muted); } .list-brutalist__status--open .list-brutalist__sd { background: var(--accent, #2f62e8); } .list-brutalist__status--waiting .list-brutalist__sd { background: var(--warning, #b54708); } .list-brutalist__status--done .list-brutalist__sd { background: var(--success, #067647); }
+.list-brutalist__count { box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.list-brutalist__menu { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); margin-inline-end: -4px; border: 0; border-radius: 6px; background: none; color: var(--_muted); cursor: pointer; }
+.list-brutalist__menu:hover:not(:disabled) { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); } .list-brutalist__menu:active:not(:disabled) { background: color-mix(in srgb, var(--_fg) 15%, transparent); }
+.list-brutalist__menu:focus-visible { outline: 2px solid var(--_ring); outline-offset: 0; } .list-brutalist__menu:disabled { opacity: .45; cursor: not-allowed; }
+.list-brutalist__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: calc(12px * var(--_k)) var(--_px); }
+.list-brutalist__shown { margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; } .list-brutalist__shown--error { display: flex; align-items: center; gap: 6px; color: var(--danger, #b42318); } .list-brutalist__shown--error svg { flex: none; }
+.list-brutalist__btn { box-sizing: border-box; height: max(32px, calc(32px * var(--_k))); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_line); border-radius: 8px; background: var(--_cardbg); color: var(--_fg); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .12s; }
+.list-brutalist__btn:hover:not(:disabled) { background: var(--_hover); } .list-brutalist__btn:active:not(:disabled) { background: var(--_press); } .list-brutalist__btn:disabled { opacity: .5; cursor: not-allowed; }
+.list-brutalist__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-brutalist__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); } .list-brutalist__btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.list-brutalist__empty { padding: calc(32px * var(--_k)) var(--_px); text-align: center; } .list-brutalist__empty svg { display: block; margin: 0 auto 8px; color: var(--danger, #b42318); }
+.list-brutalist__empty-title { margin: 0 0 4px; color: var(--_fg); font-weight: 600; } .list-brutalist__empty-text { max-width: 40ch; margin: 0 auto 12px; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.list-brutalist__skel { display: block; flex: none; height: 10px; margin: 4px 0; border-radius: 4px; background: var(--_hover) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 6%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: list-brutalist-shimmer 1.4s ease-in-out infinite; }
+.list-brutalist__skel--a { width: 45%; height: 12px; } .list-brutalist__skel--b { width: 75%; margin: 8px 0 4px; } .list-brutalist__skel--meta { width: 36px; } .list-brutalist__skel--lead { width: var(--_av); height: var(--_av); margin: 0; border-radius: 50%; } .list-brutalist__skel--box { width: 16px; height: 16px; margin: 0; margin-inline-end: calc((var(--_box) - 16px) / 2); }
+@keyframes list-brutalist-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.list-brutalist__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.list-brutalist--compact { --_k: calc(.7 * var(--density, 1)); --_fs: 13px; --_fs2: 12px; }
+.list-brutalist--comfortable { --_k: calc(1.3 * var(--density, 1)); --_btn: 44px; --_box: 44px; } .list-brutalist--comfortable .list-brutalist__btn { min-height: 44px; }
+@container (max-width: 360px) { .list-brutalist :is(.list-brutalist__lead, .list-brutalist__skel--lead) { display: none; } }
+.list-brutalist { --_fg: #111; --_muted: #333; --_line: #111; --_bg: #fffdf5; --_cardbg: #fffdf5; --_hover: #fff3c4; --_press: #ffe68a; --_sel: #ffd23f; --_selhover: #ffc61a; --_ring: #111; --_r: 0px; border: 2px solid #111; box-shadow: 5px 5px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.list-brutalist:not(.list-brutalist--spacing) .list-brutalist__row + .list-brutalist__row { border-top-width: 2px; }
+.list-brutalist--spacing { padding: 8px; }
+.list-brutalist--spacing .list-brutalist__row { border-width: 2px; box-shadow: 3px 3px 0 #111; }
+.list-brutalist__head { border-bottom: 2px solid #111; background: #111; }
+.list-brutalist__head :is(.list-brutalist__title, .list-brutalist__total) { color: #fffdf5; }
+.list-brutalist__foot { border-top: 2px solid #111; }
+.list-brutalist__lead { border: 2px solid #111; border-radius: 0; background: #ffd23f; color: #111; }
+.list-brutalist__lead--icon { background: #fffdf5; }
+.list-brutalist :is(.list-brutalist__dot, .list-brutalist__sd) { border-radius: 0; }
+.list-brutalist__dot { background: #111; }
+.list-brutalist__status--open .list-brutalist__sd { background: #1d4ed8; } .list-brutalist__status--waiting .list-brutalist__sd { background: #b54708; } .list-brutalist__status--done .list-brutalist__sd { background: #067647; }
+.list-brutalist__count { border-radius: 0; background: #111; color: #fffdf5; }
+.list-brutalist__check { accent-color: #111; color-scheme: light; }
+.list-brutalist__link:focus-visible::after { outline-width: 3px; outline-offset: -6px; }
+.list-brutalist__btn { border: 2px solid #111; border-radius: 0; }
+.list-brutalist__btn--primary { background: #111; color: #fffdf5; }
+.list-brutalist :is(.list-brutalist__shown--error, .list-brutalist__empty svg) { color: #b42318; }
+@media (prefers-reduced-motion: reduce) { .list-brutalist :is(.list-brutalist__row, .list-brutalist__btn), .list-brutalist__row::before { transition: none; } .list-brutalist__skel { animation: none; } }
+@media (forced-colors: active) { .list-brutalist:not(.list-brutalist--spacing) .list-brutalist__row + .list-brutalist__row, .list-brutalist--spacing .list-brutalist__row { border-color: CanvasText; } .list-brutalist__link:focus-visible::after, .list-brutalist :is(.list-brutalist__check, .list-brutalist__menu, .list-brutalist__btn):focus-visible { outline-color: Highlight; } .list-brutalist__row:has(.list-brutalist__check:checked) { outline: 2px solid Highlight; outline-offset: -2px; } .list-brutalist :is(.list-brutalist__dot, .list-brutalist__sd) { forced-color-adjust: none; background: CanvasText; } .list-brutalist__count { border: 1px solid CanvasText; } .list-brutalist__btn { border-color: ButtonText; } }

@@ -591,6 +591,22 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* a date picker's calendar is placed under its field; in the gallery it sits in the flow so the canvas fits it */
 .specimen [data-ug="datepicker"] > [role="dialog"] { position: relative; inset: auto; margin-top: 2px; }
 .specimen > [data-ug="datepicker"]:has(> [role="dialog"]:not([hidden])) { width: auto; }
+:where(.specimen:has(> [data-ug="calendar"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [data-ug="calendar"]) { grid-template-columns: minmax(0, 1fr); }
+.insp__spec:has(> [data-ug="calendar"]) { width: min(760px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [data-ug="calendar"]) { width: 340px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [data-ug="calendar"]) { width: calc(100% - 48px); }
+.matrix .specimen:has(> [data-ug="calendar"]) { width: 640px; }
+.anat:has(.anat__demo [data-ug="calendar"]) { grid-template-columns: minmax(0, 1fr); }
+.anat__demo .specimen > [data-ug="calendar"] { width: 100%; }
+:where(.specimen:has(> [class^="stat-"])) { width: 100%; }
+/* patterns that cap themselves with max-width: 100% need a specimen with a width to cap against */
+:where(.specimen:has(> .list-connect-rows, > .tl-field-history, > .tl-text-diff)) { width: 100%; }
+:is(.card .canvas, .insp__canvas):has(> .specimen > :is(.list-connect-rows, .tl-field-history, .tl-text-diff)) { grid-template-columns: minmax(0, 1fr); }
+.insp__spec:has(> article[class^="stat-"]) { width: min(300px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> article[class^="stat-"]) { width: 200px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> article[class^="stat-"]) { width: calc(100% - 48px); }
+.anat__demo .specimen > article[class^="stat-"] { width: 100%; }
 .specimen [class^="phone-"] [class$="__pop"] { position: relative; top: auto; inset: auto; margin-top: 4px; }
 .specimen [data-ug="time"] > [class$="__pop"] { position: relative; inset: auto; margin-top: 2px; }
 .specimen > [data-ug="time"]:has(> [class$="__pop"]:not([hidden])) { width: auto; }

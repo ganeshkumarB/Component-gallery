@@ -213,6 +213,31 @@ COMPLETE = {
         edges={"long-text", "translation", "rtl", "error-summary", "inline-errors", "required", "group", "unsaved", "saving",
                "save-failed", "permission", "disabled-why", "narrow", "sticky-bar", "forced-colors"},
     ),
+    "meter": dict(
+        states={"default", "near", "over", "zero", "hover", "focus", "pressed", "loading", "error"},
+        edges={"long-label", "translation", "rtl", "not-colour", "over", "unlimited", "zero", "large-numbers", "breakdown",
+               "reset", "permission", "meter-or-progress", "loading", "error", "forced-colors"},
+    ),
+    "stat": dict(
+        states={"default", "hover", "focus", "pressed", "loading", "empty", "error", "stale", "permission"},
+        edges={"long-label", "translation", "rtl", "not-colour", "polarity", "large", "negative-zero", "locale", "period",
+               "sparkline", "row", "one-link", "stale", "error", "permission"},
+    ),
+    "list": dict(
+        states={"default", "hover", "focus", "pressed", "selected", "unread", "disabled", "loading", "empty", "error"},
+        edges={"long-text", "translation", "rtl", "one-link", "nested-actions", "selection", "unread", "disabled", "density",
+               "separation", "narrow", "empty", "loading", "load-more", "forced-colors"},
+    ),
+    "timeline": dict(
+        states={"default", "hover", "focus", "pressed", "filtered", "expanded", "more", "end", "empty", "loading", "error"},
+        edges={"long-text", "translation", "rtl", "narrow", "day-groups", "exact-time", "not-colour", "system-actor", "before-after",
+               "restricted", "runs", "load-earlier", "filter", "empty", "forced-colors"},
+    ),
+    "calendar": dict(
+        states={"default", "hover", "focus", "pressed", "selected", "loading", "empty", "error", "readonly"},
+        edges={"overflow", "overlap", "multi-day", "all-day", "not-colour", "today", "week-start", "translation", "rtl",
+               "narrow", "empty", "loading", "keyboard", "event-names", "forced-colors"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

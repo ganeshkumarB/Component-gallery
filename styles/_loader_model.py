@@ -215,7 +215,7 @@ def render_data():
 
 def pair(L):
     """A bar and a spinner in the same look: what the look cards show."""
-    return render(L, dict(value_on=True), "upload") + "\n" + render(L, dict(kind="spinner", indeterminate=True, label="Syncing"), "sync")
+    return render(L, dict(value_on=True), f"upload-{L['id']}") + "\n" + render(L, dict(kind="spinner", indeterminate=True, label="Syncing"), f"sync-{L['id']}")
 
 
 # ------------------------------------------------------------------ edge cases (shown once, in any look)

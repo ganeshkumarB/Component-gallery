@@ -1,0 +1,57 @@
+/* UI Gallery · List rows · Inset dividers · https://ganeshkumarb.github.io/Component-gallery/list/#look-inset */
+.list-inset { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_bg: transparent; --_cardbg: var(--bg, #ffffff); --_hover: var(--bg-2, #f4f5f7); --_press: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #ffffff)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 16%, var(--bg, #ffffff)); --_ring: var(--accent, #2f62e8); --_r: 8px; --_rowr: 0px; --_px: calc(12px * var(--_k)); --_py: calc(10px * var(--_k)); --_gap: calc(12px * var(--_k)); --_av: calc(32px * var(--_k)); --_btn: max(24px, calc(28px * var(--_k))); --_box: max(24px, calc(28px * var(--_k))); --_fs: 14px; --_fs2: 13px; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; container-type: inline-size; background: var(--_bg); color: var(--_fg); font-size: var(--_fs); line-height: 20px; }
+.list-inset__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: calc(10px * var(--_k)) var(--_px); } .list-inset__title { min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; } .list-inset__total { flex: none; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; }
+.list-inset__list { margin: 0; padding: 0; list-style: none; }
+.list-inset__row { position: relative; display: flex; align-items: center; gap: var(--_gap); min-width: 0; padding: var(--_py) var(--_px); border-radius: var(--_rowr); transition: background-color .12s; }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row { border-top: 1px solid var(--_line); }
+.list-inset--spacing { --_rowr: var(--_r); } .list-inset--spacing .list-inset__list { display: flex; flex-direction: column; gap: calc(8px * var(--_k)); } .list-inset--spacing .list-inset__row { border: 1px solid var(--_line); background: var(--_cardbg); }
+.list-inset__link, .list-inset__pick { color: inherit; text-decoration: none; cursor: pointer; } .list-inset__link::after, .list-inset__pick::after { content: ""; position: absolute; inset: 0; border-radius: var(--_rowr); }
+.list-inset__link:focus-visible { outline: none; }
+.list-inset__link:focus-visible::after { outline: 2px solid var(--_ring); outline-offset: -2px; }
+.list-inset__row:has(.list-inset__link, .list-inset__pick):hover { background: var(--_hover); }
+.list-inset__row:has(:is(.list-inset__link, .list-inset__pick):active) { background: var(--_press); }
+.list-inset__row:has(.list-inset__check:checked) { background: var(--_sel); }
+.list-inset__row:has(.list-inset__check:checked):hover { background: var(--_selhover); }
+.list-inset__box { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_box); height: var(--_box); margin-inline-start: calc((16px - var(--_box)) / 2); cursor: pointer; }
+.list-inset__check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); cursor: pointer; } .list-inset__check:disabled { opacity: .5; cursor: not-allowed; } .list-inset__box:has(.list-inset__check:disabled) { cursor: not-allowed; }
+.list-inset__check:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-inset__lead { display: grid; flex: none; place-items: center; width: var(--_av); height: var(--_av); border-radius: 50%; background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--accent, #2f62e8) 70%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 1; }
+.list-inset__lead--icon { border-radius: 8px; background: var(--bg-2, #f4f5f7); color: var(--_muted); }
+.list-inset__main { flex: 1; min-width: 0; } .list-inset :is(.list-inset__primary, .list-inset__secondary) { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-inset__primary { color: var(--_fg); font-weight: 500; } .list-inset__secondary { color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }
+.list-inset__row--unread .list-inset__primary { font-weight: 700; } .list-inset__dot { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: 1px; }
+.list-inset__reason { margin: 2px 0 0; color: var(--_muted); font-size: var(--_fs2); line-height: 18px; } .list-inset__reason svg { margin-inline-end: 6px; vertical-align: -2px; }
+.list-inset__row--off .list-inset__primary { color: var(--_muted); } .list-inset__row--off .list-inset__lead { opacity: .5; }
+.list-inset__meta { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; } .list-inset__flags { display: flex; align-items: center; gap: 6px; }
+.list-inset__time { color: var(--_muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list-inset__status { display: inline-flex; align-items: center; gap: 5px; color: var(--_muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.list-inset__sd { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--_muted); } .list-inset__status--open .list-inset__sd { background: var(--accent, #2f62e8); } .list-inset__status--waiting .list-inset__sd { background: var(--warning, #b54708); } .list-inset__status--done .list-inset__sd { background: var(--success, #067647); }
+.list-inset__count { box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.list-inset__menu { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); margin-inline-end: -4px; border: 0; border-radius: 6px; background: none; color: var(--_muted); cursor: pointer; }
+.list-inset__menu:hover:not(:disabled) { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); } .list-inset__menu:active:not(:disabled) { background: color-mix(in srgb, var(--_fg) 15%, transparent); }
+.list-inset__menu:focus-visible { outline: 2px solid var(--_ring); outline-offset: 0; } .list-inset__menu:disabled { opacity: .45; cursor: not-allowed; }
+.list-inset__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: calc(12px * var(--_k)) var(--_px); }
+.list-inset__shown { margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; } .list-inset__shown--error { display: flex; align-items: center; gap: 6px; color: var(--danger, #b42318); } .list-inset__shown--error svg { flex: none; }
+.list-inset__btn { box-sizing: border-box; height: max(32px, calc(32px * var(--_k))); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_line); border-radius: 8px; background: var(--_cardbg); color: var(--_fg); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .12s; }
+.list-inset__btn:hover:not(:disabled) { background: var(--_hover); } .list-inset__btn:active:not(:disabled) { background: var(--_press); } .list-inset__btn:disabled { opacity: .5; cursor: not-allowed; }
+.list-inset__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-inset__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); } .list-inset__btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.list-inset__empty { padding: calc(32px * var(--_k)) var(--_px); text-align: center; } .list-inset__empty svg { display: block; margin: 0 auto 8px; color: var(--danger, #b42318); }
+.list-inset__empty-title { margin: 0 0 4px; color: var(--_fg); font-weight: 600; } .list-inset__empty-text { max-width: 40ch; margin: 0 auto 12px; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.list-inset__skel { display: block; flex: none; height: 10px; margin: 4px 0; border-radius: 4px; background: var(--_hover) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 6%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: list-inset-shimmer 1.4s ease-in-out infinite; }
+.list-inset__skel--a { width: 45%; height: 12px; } .list-inset__skel--b { width: 75%; margin: 8px 0 4px; } .list-inset__skel--meta { width: 36px; } .list-inset__skel--lead { width: var(--_av); height: var(--_av); margin: 0; border-radius: 50%; } .list-inset__skel--box { width: 16px; height: 16px; margin: 0; margin-inline-end: calc((var(--_box) - 16px) / 2); }
+@keyframes list-inset-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.list-inset__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.list-inset--compact { --_k: calc(.7 * var(--density, 1)); --_fs: 13px; --_fs2: 12px; }
+.list-inset--comfortable { --_k: calc(1.3 * var(--density, 1)); --_btn: 44px; --_box: 44px; } .list-inset--comfortable .list-inset__btn { min-height: 44px; }
+@container (max-width: 360px) { .list-inset :is(.list-inset__lead, .list-inset__skel--lead) { display: none; } }
+.list-inset { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); --_press: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg-2, #f4f5f7)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg-2, #f4f5f7)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 18%, var(--bg-2, #f4f5f7)); padding-block: 4px; border-radius: 12px; }
+.list-inset__row { --_i1: 0px; --_i2: 0px; }
+.list-inset__row:has(.list-inset__box) { --_i1: calc((var(--_box) + 16px) / 2 + var(--_gap)); }
+.list-inset__row:has(.list-inset__lead) { --_i2: calc(var(--_av) + var(--_gap)); }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row { border-top: 0; }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row::before { content: ""; position: absolute; top: 0; inset-inline: calc(var(--_px) + var(--_i1) + var(--_i2)) 0; border-top: 1px solid var(--_line); }
+.list-inset__title { color: var(--_muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.list-inset--spacing { padding: 8px; }
+@media (prefers-reduced-motion: reduce) { .list-inset :is(.list-inset__row, .list-inset__btn), .list-inset__row::before { transition: none; } .list-inset__skel { animation: none; } }
+@media (forced-colors: active) { .list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row, .list-inset--spacing .list-inset__row { border-color: CanvasText; } .list-inset__link:focus-visible::after, .list-inset :is(.list-inset__check, .list-inset__menu, .list-inset__btn):focus-visible { outline-color: Highlight; } .list-inset__row:has(.list-inset__check:checked) { outline: 2px solid Highlight; outline-offset: -2px; } .list-inset :is(.list-inset__dot, .list-inset__sd) { forced-color-adjust: none; background: CanvasText; } .list-inset__count { border: 1px solid CanvasText; } .list-inset__btn { border-color: ButtonText; } }

@@ -1,0 +1,51 @@
+/* UI Gallery · Usage meters · Big number · https://ganeshkumarb.github.io/Component-gallery/meter/#look-stat */
+.meter-stat { --_k: var(--density, 1); --_ink: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_track: var(--line, #e5e7eb); --_fill: var(--accent, #2f62e8); --_near: var(--warning, #b54708); --_over: var(--danger, #b42318); --_tone: var(--_muted); --_s1: var(--accent, #2f62e8); --_s2: color-mix(in srgb, var(--accent, #2f62e8) 50%, var(--fg, #111318)); --_s3: var(--muted, #666e7b); --_hatch: var(--bg, #ffffff); --_btn: var(--bg, #ffffff); --_edge: var(--line, #e5e7eb); --_ring: var(--accent, #2f62e8); --_link: var(--accent, #2f62e8); --_hover: var(--bg-2, #f4f5f7); --_h: 8px; --_r: 999px; display: flex; flex-direction: column; gap: calc(8px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 440px; color: var(--_ink); font-size: 13px; line-height: 1.4; }
+.meter-stat__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px calc(8px * var(--_k)); min-width: 0; }
+.meter-stat__label { flex: 1 1 auto; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.meter-stat__value { color: var(--_muted); font-variant-numeric: tabular-nums; }
+.meter-stat__used { color: var(--_ink); font-weight: 600; white-space: nowrap; }
+.meter-stat__pct { color: var(--_muted); font-variant-numeric: tabular-nums; }
+.meter-stat__flag { display: inline-flex; align-items: center; min-height: calc(20px * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: 999px; background: color-mix(in srgb, var(--_tone) 10%, transparent); color: color-mix(in srgb, var(--_tone) 80%, var(--_ink)); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.meter-stat__msg { margin: 0; color: var(--_muted); }
+.meter-stat__track { position: relative; display: flex; flex: none; height: calc(var(--_h) * var(--_k)); overflow: hidden; border-radius: var(--_r); background: var(--_track); }
+.meter-stat__fill { flex: none; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--_fill); transition: width .3s ease; }
+.meter-stat--segmented .meter-stat__track { gap: 2px; }
+.meter-stat__seg { flex: 0 1 auto; width: calc(var(--_s, 0) * 1%); background: var(--_s1); transition: width .3s ease; }
+.meter-stat__seg:nth-child(2) { background: var(--_s2); }
+.meter-stat__seg:nth-child(3) { background: var(--_s3); }
+.meter-stat__limit { position: absolute; inset-block: 0; inset-inline-start: calc(var(--_l, 100) * 1%); inset-inline-end: 0; border-inline-start: 2px solid var(--_ink); background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--_hatch) 55%, transparent) 3px 6px); }
+.meter-stat--full .meter-stat__used, .meter-stat--over .meter-stat__used { color: color-mix(in srgb, var(--_over) 80%, var(--_ink)); }
+.meter-stat--unlimited .meter-stat__flag { background: transparent; box-shadow: inset 0 0 0 1px var(--_edge); color: var(--_muted); }
+.meter-stat__legend { display: flex; flex-wrap: wrap; gap: calc(4px * var(--_k)) calc(14px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.meter-stat__key { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.meter-stat__swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--_s1); }
+.meter-stat__key:nth-child(2) .meter-stat__swatch { background: var(--_s2); }
+.meter-stat__key:nth-child(3) .meter-stat__swatch { background: var(--_s3); }
+.meter-stat__name { overflow-wrap: anywhere; }
+.meter-stat__amount { color: var(--_muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter-stat__foot { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--_k)) calc(12px * var(--_k)); }
+.meter-stat__reset, .meter-stat__ask { color: var(--_muted); font-size: 12px; }
+.meter-stat__action { display: inline-flex; align-items: center; min-height: 28px; margin-inline-start: auto; padding: 0 calc(10px * var(--_k)); border-radius: 6px; color: var(--_link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; transition: background-color .15s; }
+.meter-stat__action:hover { background: var(--_hover); }
+.meter-stat__action:active { transform: translateY(1px); }
+.meter-stat__action:focus-visible, .meter-stat__retry:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.meter-stat--near .meter-stat__action, .meter-stat--full .meter-stat__action, .meter-stat--over .meter-stat__action { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); text-decoration: none; }
+.meter-stat--near .meter-stat__action:hover, .meter-stat--full .meter-stat__action:hover, .meter-stat--over .meter-stat__action:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 85%, var(--fg, #111318)); }
+.meter-stat--loading .meter-stat__track { animation: meter-stat-pulse 1.4s ease-in-out infinite; }
+@keyframes meter-stat-pulse { 50% { opacity: .45; } }
+.meter-stat--error .meter-stat__msg { color: color-mix(in srgb, var(--_over) 80%, var(--_ink)); }
+.meter-stat__retry { min-height: 28px; margin-inline-start: 4px; padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: 6px; background: var(--_btn); color: var(--_ink); font: inherit; font-weight: 500; cursor: pointer; }
+.meter-stat__retry:hover { background: var(--_hover); }
+.meter-stat__retry:active { transform: translateY(1px); }
+.meter-stat--s { --_k: calc(.75 * var(--density, 1)); font-size: 12px; }
+.meter-stat--l { --_k: calc(1.3 * var(--density, 1)); font-size: 14px; }
+.meter-stat { --_h: 4px; gap: calc(10px * var(--_k)); }
+.meter-stat__value { flex-basis: 100%; order: -1; }
+.meter-stat__used { font-size: 28px; font-weight: 650; line-height: 1.15; letter-spacing: -.01em; }
+.meter-stat__label { color: var(--_muted); }
+.meter-stat--s .meter-stat__used { font-size: 22px; }
+.meter-stat--l .meter-stat__used { font-size: 34px; }
+.meter-stat--near { --_fill: var(--_near); --_tone: var(--_near); }
+.meter-stat--full, .meter-stat--over { --_fill: var(--_over); --_tone: var(--_over); }
+@media (prefers-reduced-motion: reduce) { .meter-stat__fill, .meter-stat__seg { transition: none; } .meter-stat--loading .meter-stat__track { animation: none; } }
+@media (forced-colors: active) { .meter-stat__track { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; } .meter-stat__fill, .meter-stat__seg, .meter-stat__swatch { forced-color-adjust: none; background: Highlight; } .meter-stat__limit { forced-color-adjust: none; border-color: CanvasText; background: none; } .meter-stat__flag { border: 1px solid CanvasText; } .meter-stat__action { border: 1px solid LinkText; } .meter-stat__action:focus-visible, .meter-stat__retry:focus-visible { outline-color: Highlight; } }

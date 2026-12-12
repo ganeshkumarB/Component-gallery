@@ -1,0 +1,45 @@
+/* UI Gallery · Usage meters · Accent · https://ganeshkumarb.github.io/Component-gallery/meter/#look-accent */
+.meter-accent { --_k: var(--density, 1); --_ink: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_track: var(--line, #e5e7eb); --_fill: var(--accent, #2f62e8); --_near: var(--warning, #b54708); --_over: var(--danger, #b42318); --_tone: var(--_muted); --_s1: var(--accent, #2f62e8); --_s2: color-mix(in srgb, var(--accent, #2f62e8) 50%, var(--fg, #111318)); --_s3: var(--muted, #666e7b); --_hatch: var(--bg, #ffffff); --_btn: var(--bg, #ffffff); --_edge: var(--line, #e5e7eb); --_ring: var(--accent, #2f62e8); --_link: var(--accent, #2f62e8); --_hover: var(--bg-2, #f4f5f7); --_h: 8px; --_r: 999px; display: flex; flex-direction: column; gap: calc(8px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 440px; color: var(--_ink); font-size: 13px; line-height: 1.4; }
+.meter-accent__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px calc(8px * var(--_k)); min-width: 0; }
+.meter-accent__label { flex: 1 1 auto; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.meter-accent__value { color: var(--_muted); font-variant-numeric: tabular-nums; }
+.meter-accent__used { color: var(--_ink); font-weight: 600; white-space: nowrap; }
+.meter-accent__pct { color: var(--_muted); font-variant-numeric: tabular-nums; }
+.meter-accent__flag { display: inline-flex; align-items: center; min-height: calc(20px * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: 999px; background: color-mix(in srgb, var(--_tone) 10%, transparent); color: color-mix(in srgb, var(--_tone) 80%, var(--_ink)); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.meter-accent__msg { margin: 0; color: var(--_muted); }
+.meter-accent__track { position: relative; display: flex; flex: none; height: calc(var(--_h) * var(--_k)); overflow: hidden; border-radius: var(--_r); background: var(--_track); }
+.meter-accent__fill { flex: none; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--_fill); transition: width .3s ease; }
+.meter-accent--segmented .meter-accent__track { gap: 2px; }
+.meter-accent__seg { flex: 0 1 auto; width: calc(var(--_s, 0) * 1%); background: var(--_s1); transition: width .3s ease; }
+.meter-accent__seg:nth-child(2) { background: var(--_s2); }
+.meter-accent__seg:nth-child(3) { background: var(--_s3); }
+.meter-accent__limit { position: absolute; inset-block: 0; inset-inline-start: calc(var(--_l, 100) * 1%); inset-inline-end: 0; border-inline-start: 2px solid var(--_ink); background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--_hatch) 55%, transparent) 3px 6px); }
+.meter-accent--full .meter-accent__used, .meter-accent--over .meter-accent__used { color: color-mix(in srgb, var(--_over) 80%, var(--_ink)); }
+.meter-accent--unlimited .meter-accent__flag { background: transparent; box-shadow: inset 0 0 0 1px var(--_edge); color: var(--_muted); }
+.meter-accent__legend { display: flex; flex-wrap: wrap; gap: calc(4px * var(--_k)) calc(14px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.meter-accent__key { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.meter-accent__swatch { flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--_s1); }
+.meter-accent__key:nth-child(2) .meter-accent__swatch { background: var(--_s2); }
+.meter-accent__key:nth-child(3) .meter-accent__swatch { background: var(--_s3); }
+.meter-accent__name { overflow-wrap: anywhere; }
+.meter-accent__amount { color: var(--_muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter-accent__foot { display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--_k)) calc(12px * var(--_k)); }
+.meter-accent__reset, .meter-accent__ask { color: var(--_muted); font-size: 12px; }
+.meter-accent__action { display: inline-flex; align-items: center; min-height: 28px; margin-inline-start: auto; padding: 0 calc(10px * var(--_k)); border-radius: 6px; color: var(--_link); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; transition: background-color .15s; }
+.meter-accent__action:hover { background: var(--_hover); }
+.meter-accent__action:active { transform: translateY(1px); }
+.meter-accent__action:focus-visible, .meter-accent__retry:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.meter-accent--near .meter-accent__action, .meter-accent--full .meter-accent__action, .meter-accent--over .meter-accent__action { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); text-decoration: none; }
+.meter-accent--near .meter-accent__action:hover, .meter-accent--full .meter-accent__action:hover, .meter-accent--over .meter-accent__action:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 85%, var(--fg, #111318)); }
+.meter-accent--loading .meter-accent__track { animation: meter-accent-pulse 1.4s ease-in-out infinite; }
+@keyframes meter-accent-pulse { 50% { opacity: .45; } }
+.meter-accent--error .meter-accent__msg { color: color-mix(in srgb, var(--_over) 80%, var(--_ink)); }
+.meter-accent__retry { min-height: 28px; margin-inline-start: 4px; padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: 6px; background: var(--_btn); color: var(--_ink); font: inherit; font-weight: 500; cursor: pointer; }
+.meter-accent__retry:hover { background: var(--_hover); }
+.meter-accent__retry:active { transform: translateY(1px); }
+.meter-accent--s { --_k: calc(.75 * var(--density, 1)); font-size: 12px; }
+.meter-accent--l { --_k: calc(1.3 * var(--density, 1)); font-size: 14px; }
+.meter-accent--near { --_fill: var(--_near); --_tone: var(--_near); }
+.meter-accent--full, .meter-accent--over { --_fill: var(--_over); --_tone: var(--_over); }
+@media (prefers-reduced-motion: reduce) { .meter-accent__fill, .meter-accent__seg { transition: none; } .meter-accent--loading .meter-accent__track { animation: none; } }
+@media (forced-colors: active) { .meter-accent__track { forced-color-adjust: none; background: Canvas; outline: 1px solid CanvasText; } .meter-accent__fill, .meter-accent__seg, .meter-accent__swatch { forced-color-adjust: none; background: Highlight; } .meter-accent__limit { forced-color-adjust: none; border-color: CanvasText; background: none; } .meter-accent__flag { border: 1px solid CanvasText; } .meter-accent__action { border: 1px solid LinkText; } .meter-accent__action:focus-visible, .meter-accent__retry:focus-visible { outline-color: Highlight; } }

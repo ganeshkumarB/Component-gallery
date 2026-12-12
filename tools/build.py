@@ -75,10 +75,10 @@ GROUPS = [
     ("Navigation", ["sidenav", "breadcrumb", "palette"]),
     ("Forms", ["input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form"]),
     ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
-    ("Display", ["badge", "avatar", "tooltip", "loader", "empty"]),
-    ("Data", ["filter", "bulk", "tree", "description"]),
+    ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
+    ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
 ]
-ORDER = ["button", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "tooltip", "loader", "empty", "filter", "bulk", "tree", "description"]
+ORDER = ["button", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {

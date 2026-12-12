@@ -74,6 +74,58 @@ class Ids:
 
 
 
+
+ANIMATES = re.compile(r"(animation|transition)\s*:\s*(?!none)")
+INTERACTIVE_TAG = re.compile(r"<(button|a\s[^>]*href|input|select|textarea|summary)\b|tabindex=\"0\"")
+ELEMENTS = ("button", "input", "select", "textarea", "dialog", "details", "table", "nav", "progress", "dl")
+
+
+def a11y_card(comp, B, tokens_ok):
+    """Accessibility at a glance: only what the build can see in every look, with its limits said plainly."""
+    esc = B.esc
+    looks = [s for s in comp["styles"] if s.get("look")]
+    n = len(looks)
+    html = " ".join(s["html"] for s in looks)
+    every = lambda f: sum(1 for s in looks if f(s))
+    interactive = bool(INTERACTIVE_TAG.search(html))
+    animated = [s for s in looks if ANIMATES.search(s["css"])]
+    rm = sum(1 for s in animated if "prefers-reduced-motion" in s["css"])
+    fv = every(lambda s: ":focus-visible" in s["css"])
+    fc = every(lambda s: "forced-colors" in s["css"])
+    themed = every(lambda s: not re.search(r"#[0-9a-fA-F]{3,8}\b", re.sub(r"var\(--[\w-]+, *#[0-9a-fA-F]+\)", "", s["css"])))
+    tags = [t for t in ELEMENTS if re.search(rf"<{t}\b", html)]
+    roles = sorted(set(re.findall(r'role="([\w-]+)"', html)) - {"presentation", "none", "list"})
+    b = B.behaviour.BEHAVIOUR.get(comp["slug"], {})
+    all_ = lambda k: "all" if k == n else f"{k} of"
+
+    def row(state, term, text):
+        return f'<div class="ax ax--{state}"><dt>{term}</dt><dd>{text}</dd></div>'
+
+    code = lambda xs, f: ", ".join(f(x) for x in xs)
+    sem = []
+    if tags:
+        sem.append("Built on " + code(tags, lambda t: f"<code>&lt;{t}&gt;</code>"))
+    if roles:
+        sem.append("ARIA roles " + code(roles, lambda r: f"<code>{esc(r)}</code>"))
+    rows = [
+        row("ok", "Keyboard", esc(b.get("keys", "")) + (f' Needs <code>{esc(b["js"])}</code>.' if b.get("js") else " Works without JavaScript.")),
+        row("ok" if sem else "na", "Semantics", ("; ".join(sem) + ".") if sem else "Plain text and images; nothing to operate."),
+        (row("ok" if fv == n else "part", "Focus", f"A visible focus ring in {all_(fv)} {n} looks.") if interactive
+         else row("na", "Focus", "Not interactive, so nothing takes focus.")),
+        (row("ok" if rm == len(animated) else "part", "Motion", f"{'Every look that moves' if rm == len(animated) else f'{rm} of {len(animated)} moving looks'} stops or shortens with reduced motion.") if animated
+         else row("na", "Motion", "Nothing animates.")),
+        row("ok" if fc == n else "part", "High contrast", f"Windows high contrast (forced colours) rules in {all_(fc)} {n} looks."),
+        row("ok" if tokens_ok and themed == n else "part", "Colour",
+            "The theme colours reach 4.5:1 for text in light and dark (checked at build)."
+            + (f" {n - themed} of {n} looks also use fixed colours, such as status reds and greens or a palette of their own; the build doesn't check those." if themed < n else " Every look uses only them.")),
+    ]
+    return f'''    <div class="gl" id="a11y">
+      <h3 class="sub">Accessibility at a glance <span class="sub__note">What the build checks in every look.</span></h3>
+      <dl class="rules rules--ax">{"".join(rows)}</dl>
+      <p class="ax__note">Not yet tested with a screen reader. <a href="#keyboard">Each key and what a screen reader says</a>.</p>
+    </div>
+'''
+
 def page(comp, comps, B):
     M = comp["model"]
     rel, esc, ico = "../", B.esc, B.ico
@@ -287,7 +339,7 @@ def page(comp, comps, B):
 
   <section class="panel" id="guidelines" aria-labelledby="tab-guidelines">
     <h2 class="panel__title">Guidelines</h2>
-    <div class="gl" id="overview">
+{a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
       <h3 class="sub">When to use</h3>
       <div class="ov">
         <ul class="ov__list">{use}</ul>

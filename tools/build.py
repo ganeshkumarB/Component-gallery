@@ -167,7 +167,7 @@ def search_dialog(rel):
 </dialog>'''
 
 
-GUIDE_SECTIONS = [("overview", "When to use"), ("anatomy", "Anatomy"), ("dos", "Do and don't"),
+GUIDE_SECTIONS = [("a11y", "Accessibility at a glance"), ("overview", "When to use"), ("anatomy", "Anatomy"), ("dos", "Do and don't"),
                   ("keyboard", "Keyboard and screen readers"), ("responsive", "Responsive and environment")]
 
 

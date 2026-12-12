@@ -92,6 +92,7 @@ ICO = {
     "x": '<path d="m5 5 10 10M15 5 5 15"/>',
     "sliders": '<path d="M3 6h9M16 6h1M3 14h2M9 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>',
     "check": '<path d="m4 10 4 4 8-8"/>',
+    "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
 }
@@ -181,6 +182,7 @@ def sidebar(rel, comps, current=None):
   <nav class="side__nav" aria-label="Components">{nav}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <a class="side__btn side__saved" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <a class="side__ver" href="{rel}changelog/" title="What changed in each release">v{VERSION}</a>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
@@ -280,6 +282,7 @@ def search_index(comps):
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
+    add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
     for c in comps:
         slug, M = c["slug"], c.get("model")
         add("Component", c["name"], None, f"{slug}/", " ".join([short(c), group.get(slug, ""), c["blurb"]]))
@@ -338,6 +341,7 @@ def card(comp, s, open_href=""):
       <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>
       <button class="act act--figma" type="button" data-figma="{esc(s["id"])}" aria-label="Copy {esc(s["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
       <button class="act act--code" type="button" data-code="{esc(s["id"])}" aria-label="View code of {esc(s["name"])}">{ico("code")}<span>Code</span></button>
+      <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{esc(s["id"])}" data-name="{esc(s["name"])}" aria-pressed="false" aria-label="Save {esc(s["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
     </div>
   </div>
 </li>'''
@@ -518,6 +522,56 @@ def write_tokens():
         shutil.copyfile(f, d / f.name)
 
 
+def styles_json(comp):
+    """<slug>/styles.json: what the collection page needs to draw and copy this component's styles."""
+    out = {}
+    for s in comp["styles"]:
+        d = {"name": s["name"], "family": s["family"], "html": s["html"], "css": s["css"]}
+        if s.get("note"):
+            d["note"] = s["note"]
+        if demo(s["html"]) != s["html"]:
+            d["demo"] = demo(s["html"])
+        d["look"] = bool(s.get("look"))
+        out[s["id"]] = d
+    js = ((getattr(comp.get("model"), "JS", None) or {}).get("file")) or _js_file(comp)
+    return json.dumps({"name": comp["name"], "script": js or None, "styles": out}, ensure_ascii=False, separators=(",", ":"))
+
+
+def collection_page(comps):
+    rel = "../"
+    desc = f"The styles you saved in {SITE['name']}, with their code. Kept in this browser; share it as a link."
+    return head(f"Your collection · {SITE['name']}", desc, rel, "", SITE["url"] + "collection/") + sidebar(rel, comps) + f'''<main id="main" class="page page--coll" data-coll data-root="{rel}">
+  <section class="head">
+    <h1 class="head__title">Your collection <span class="head__n" data-coll-n></span></h1>
+    <p class="head__blurb" data-coll-blurb>Styles you starred, from any component, side by side with their code. Kept in this browser only.</p>
+  </section>
+  <div class="coll__bar" data-coll-bar hidden>
+    <button class="act" type="button" data-coll-share>{ico("copy")}<span>Copy share link</span></button>
+    <button class="act" type="button" data-coll-css>{ico("download")}<span>Download CSS</span></button>
+    <button class="act" type="button" data-coll-keep hidden>{ico("star")}<span>Save all to my collection</span></button>
+    <button class="act act--quiet" type="button" data-coll-clear>{ico("x")}<span>Clear</span></button>
+    <p class="coll__undo" data-coll-undo hidden role="status"><span></span> <button class="act" type="button">Undo</button></p>
+  </div>
+  <p class="coll__note" data-coll-missing hidden></p>
+  <div class="empty coll__empty" data-coll-empty hidden>
+    <p>Nothing saved yet. Press {ico("star", "ico coll__ico")} on any style to keep it here.</p>
+    <p><a href="{rel}{entry(comps)}/">Browse the styles</a></p>
+  </div>
+  <ul class="grid" data-coll-grid aria-label="Saved styles"></ul>
+</main>
+{footer(rel)}
+</div></div>
+{code_dialog()}
+<script>window.UG = {{ styles: {{}}, collection: true }};</script>
+<script src="{rel}assets/js/figma.js?v={VER}" defer></script>
+<script src="{rel}assets/js/formats.js?v={VER}" defer></script>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/collection.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 PKG = ROOT / "package"
 PKG_NAME = "ui-gallery-css"  # not yet checked on npm; publishing needs the owner's account
 
@@ -617,12 +671,15 @@ def main(argv):
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(component_page(c, comps_all))
         (d / "styles.css").write_text(component_css(c))
+        (d / "styles.json").write_text(styles_json(c))
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
     (OUT / "index.html").write_text(entry_page(comps_all))
     (OUT / "changelog").mkdir(exist_ok=True)
     (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
+    (OUT / "collection").mkdir(exist_ok=True)
+    (OUT / "collection" / "index.html").write_text(collection_page(comps_all))
     unknown = {x for r in CHANGES for e in r["entries"] for x in e.get("components", [])} - {c["slug"] for c in comps_all} - {"*"}
     if unknown:
         raise SystemExit(f"changelog.json names unknown components: {sorted(unknown)}")

@@ -111,6 +111,7 @@
         ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = key; });
       });
       $("[data-insp-name]", insp).textContent = I.looks[look].name;
+      var sv = $("[data-save]", insp); if (sv) { sv.dataset.save = UG.component + ":" + look; sv.dataset.name = I.looks[look].name; if (window.UGSaved) UGSaved.sync(); }
       $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
       var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
       var note = $("[data-insp-note]", insp);

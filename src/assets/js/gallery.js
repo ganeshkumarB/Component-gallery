@@ -27,6 +27,33 @@
   function flash(btn) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1200); }
   window.UGCopy = { copy: copy, say: say, flash: flash };  /* shared with complete.js */
 
+  /* the collection: "slug:id" keys in this browser, shown as pressed stars and a count in the sidebar */
+  var SAVE_KEY = "ug-saved";
+  function savedList() { try { var v = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
+  function setSaved(list) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); } catch (e) {} syncSaved(); }
+  function syncSaved() {
+    var list = savedList();
+    $$("[data-save]").forEach(function (b) {
+      var on = list.indexOf(b.dataset.save) > -1, nm = b.dataset.name || "this style";
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", (on ? "Remove " + nm + " from" : "Save " + nm + " to") + " your collection");
+      b.title = on ? "Saved · press to remove" : "Save to your collection";
+    });
+    $$("[data-saved-count]").forEach(function (c) { c.textContent = list.length; c.hidden = !list.length; });
+    $$("[data-saved-link]").forEach(function (a) { a.setAttribute("aria-label", "Your collection" + (list.length ? ", " + list.length + " saved" : "")); });
+  }
+  window.UGSaved = { list: savedList, set: setSaved, sync: syncSaved };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-save]"); if (!b) return;
+    var list = savedList(), k = b.dataset.save, i = list.indexOf(k), nm = b.dataset.name || "Style";
+    if (i > -1) list.splice(i, 1); else list.push(k);
+    setSaved(list);
+    say(i > -1 ? "Removed " + nm + " from your collection" : "Saved " + nm + " · " + list.length + " in your collection");
+    document.dispatchEvent(new CustomEvent("ug:saved", { detail: { key: k, saved: i < 0 } }));
+  });
+  window.addEventListener("storage", function (e) { if (e.key === SAVE_KEY) syncSaved(); });
+  syncSaved();
+
   var UG = window.UG; if (!UG) return; /* home page stops here */
   var styles = UG.styles;
 

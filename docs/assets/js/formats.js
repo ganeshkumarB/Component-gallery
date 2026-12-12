@@ -16,7 +16,7 @@
   function pascal(s) { return String(s).replace(/&.*$/, "").replace(/[^A-Za-z0-9]+/g, " ").trim().split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(""); }
   function singular(w) { return /(x|ch|sh)es$/i.test(w) ? w.slice(0, -2) : /ies$/i.test(w) ? w.slice(0, -3) + "y" : /s$/i.test(w) && !/ss$/i.test(w) ? w.slice(0, -1) : w; }
   function names(s) {
-    var comp = pascal(singular((window.UG && UG.componentName || "").replace(/\s*&.*$/, "").trim())), look = pascal(s.name || "Look");
+    var comp = pascal(singular((s.componentName || window.UG && UG.componentName || "").replace(/\s*&.*$/, "").trim())), look = pascal(s.name || "Look");
     var fn = look + (comp && look.indexOf(comp) < 0 ? comp : "");
     if (!/^[A-Z]/.test(fn)) fn = "Ui" + fn;
     return { fn: fn, file: fn.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase() };
@@ -75,7 +75,7 @@
     var n = names(s), frag = parse(s.html), roots = Array.prototype.filter.call(frag.childNodes, function (c) { return c.nodeType === 1 || c.nodeType === 3 && /\S/.test(c.nodeValue); });
     var body = roots.length === 1 ? jsx(roots[0], "    ") : "    <>\n" + roots.map(function (c) { return jsx(c, "      "); }).filter(Boolean).join("\n") + "\n    </>";
     var lines = ['import "./' + n.file + '.css"; // the CSS tab, saved next to this file', ""];
-    if (s.html.indexOf("data-ug=") > -1) lines.push("// The data-ug parts get their behaviour from " + ((window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them as state.");
+    if (s.html.indexOf("data-ug=") > -1) lines.push("// The data-ug parts get their behaviour from " + (s.script || (window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them as state.");
     lines.push("export function " + n.fn + "() {", "  return (", body, "  );", "}", "");
     return lines.join("\n");
   }
@@ -84,7 +84,7 @@
   function vue(s) {
     var tpl = s.html.trim().split("\n").map(function (l) { return "  " + l; }).join("\n");
     var lines = ["<template>", tpl, "</template>", ""];
-    if (s.html.indexOf("data-ug=") > -1) lines.splice(0, 0, "<!-- The data-ug parts get their behaviour from " + ((window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them with refs. -->");
+    if (s.html.indexOf("data-ug=") > -1) lines.splice(0, 0, "<!-- The data-ug parts get their behaviour from " + (s.script || (window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them with refs. -->");
     lines.push("<style>", s.css.trim(), "</style>", "");
     return lines.join("\n");
   }

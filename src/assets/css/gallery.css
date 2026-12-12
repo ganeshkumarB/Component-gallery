@@ -472,3 +472,31 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat__demo .specimen > :is([class^="filter-"], [class^="bulk-"]) { width: 100%; }
 /* a select's list is placed under its field; in the gallery it sits in the flow so the canvas fits it */
 .specimen [class^="select-"] [class$="__pop"] { position: relative; top: auto; inset: auto; margin-top: 4px; }
+/* drawers: in flow at their own width, like dialogs; bottom sheets take the specimen's width */
+.insp__spec:has(> dialog[class^="drawer-"]) { width: auto; max-width: calc(100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> dialog[class^="drawer-"]) { width: 300px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> dialog[class^="drawer-"]) { width: calc(100% - 48px); }
+.insp__canvas[data-width="wide"] .insp__spec > dialog[class^="drawer-"] { width: 100%; }
+:is(.card .canvas, .edge__demo):has(> .specimen > dialog[class^="drawer-"]) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.specimen:has(> dialog[class^="drawer-"][class*="--bottom"]) { align-self: stretch; box-sizing: border-box; width: 100%; }
+.matrix .specimen:has(> dialog[class^="drawer-"]) { width: max-content; }
+/* toasts: the region is position: fixed in products; in the gallery it sits in place */
+:is(.card .canvas, .edge__demo, .canvas--cell):has(> .specimen > section[class^="toast-"]) { grid-template-columns: minmax(0, 1fr); }
+.specimen:has(> section[class^="toast-"]) { align-self: stretch; box-sizing: border-box; width: 100%; }
+.specimen > section[class^="toast-"] { position: relative; inset: auto; z-index: auto; max-width: 100%; margin: 0; }
+/* command palettes: in flow, like dialogs */
+:is(.card .canvas, .edge__demo):has(> .specimen > dialog[class^="palette-"]) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.insp__spec:has(> dialog[class^="palette-"]) { width: auto; max-width: calc(100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> dialog[class^="palette-"]) { width: 300px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> dialog[class^="palette-"]) { width: calc(100% - 48px); }
+.insp__canvas[data-width="wide"] .insp__spec > dialog[class^="palette-"] { width: 100%; }
+.matrix .specimen:has(> dialog[class^="palette-"]) { width: max-content; }
+/* a date picker's calendar is placed under its field; in the gallery it sits in the flow so the canvas fits it */
+.specimen [data-ug="datepicker"] > [role="dialog"] { position: relative; inset: auto; margin-top: 2px; }
+.specimen > [data-ug="datepicker"]:has(> [role="dialog"]:not([hidden])) { width: auto; }
+/* uploads, sliders, trees and description lists take the specimen's width */
+.specimen:has(> [class^="upload-"]), .specimen:has(> [class^="slider-"]), .specimen:has(> [class^="tree-"] > [role="tree"]), .specimen:has(> [class^="desc-"]) { align-self: stretch; box-sizing: border-box; width: 100%; }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="upload-"]), .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="slider-"]) { width: 280px; }
+/* do and don't cells are narrower than a palette */
+#dos .specimen:has(> dialog[class^="palette-"]) { width: 100%; }
+#dos .specimen > dialog[class^="palette-"] { width: 100%; max-width: 100%; }

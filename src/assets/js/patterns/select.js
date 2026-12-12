@@ -19,7 +19,8 @@
 
   function wire(r) {
     if (r.dataset.ugReady) return;
-    var f = r.querySelector('[role="combobox"]'), list = f && byId(f.getAttribute('aria-controls'));
+    /* the same markup can sit on a page more than once (galleries, templates): look for the list inside this select first */
+    var f = r.querySelector('[role="combobox"]'), lid = f && f.getAttribute('aria-controls'), list = lid && (r.querySelector('[id="' + lid + '"]') || byId(lid));
     if (!list) return;
     r.dataset.ugReady = '1';
     var c = r.classList[0], pop = list.parentElement, typing = f.tagName === 'INPUT';
@@ -134,7 +135,7 @@
       var o = e.target.closest('[role="option"]');
       if (o && list.contains(o)) { choose(o); return; }
       var x = e.target.closest('.' + c + '__chip-x');
-      if (x) { var opt = byId(x.getAttribute('data-option')); if (opt) opt.setAttribute('aria-selected', 'false'); chips(); f.focus(); return; }
+      if (x) { var oid = x.getAttribute('data-option'), opt = list.querySelector('[id="' + oid + '"]') || byId(oid); if (opt) opt.setAttribute('aria-selected', 'false'); chips(); f.focus(); return; }
       if (e.target.closest('.' + c + '__clear')) {
         all().forEach(function (o2) { o2.setAttribute('aria-selected', 'false'); });
         if (multi) chips(); else if (typing) f.value = ''; else show(null);

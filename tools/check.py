@@ -74,6 +74,56 @@ COMPLETE = {
         edges={"long-option", "translation", "rtl", "many-options", "no-results", "loading", "grouped", "disabled-option",
                "multi-overflow", "clearing", "required", "keyboard", "native", "few-options", "forced-colors", "reduced-motion"},
     ),
+    "sidenav": dict(
+        states={"default", "hover", "focus", "pressed", "current", "collapsed"},
+        edges={"long-name", "translation", "rtl", "many-items", "nesting", "rail-names", "counts", "current-page", "current-hidden",
+               "group-labels", "keyboard", "links-not-buttons", "mobile", "forced-colors", "reduced-motion"},
+    ),
+    "breadcrumb": dict(
+        states={"default", "hover", "focus", "pressed", "collapsed"},
+        edges={"long-label", "translation", "rtl", "deep-path", "current-page", "separators", "home-icon", "narrow", "hierarchy",
+               "top-level", "touch", "placement", "overflow-menu", "forced-colors", "reduced-motion"},
+    ),
+    "palette": dict(
+        states={"default", "hover", "focus", "active", "typed", "scoped", "empty", "loading"},
+        edges={"long-label", "translation", "rtl", "scroll", "grouping", "matching", "shortcuts", "escape", "focus-return",
+               "discoverability", "mobile", "announce", "empty", "loading", "scope", "forced-colors", "reduced-motion"},
+    ),
+    "datepicker": dict(
+        states={"default", "empty", "filled", "hover", "focus", "disabled", "readonly", "error"},
+        edges={"typing", "formats", "week-start", "translation", "rtl", "min-max", "unavailable", "range", "across-months",
+               "today", "keyboard", "time-zones", "mobile", "invalid", "empty", "forced-colors", "reduced-motion"},
+    ),
+    "upload": dict(
+        states={"default", "hover", "focus", "dragover", "uploading", "done", "error", "disabled"},
+        edges={"long-name", "many-files", "wrong-type", "too-large", "partial-failure", "retry", "cancel", "translation", "rtl",
+               "touch", "announce", "keyboard", "single", "disabled", "forced-colors", "reduced-motion"},
+    ),
+    "slider": dict(
+        states={"default", "hover", "focus", "pressed", "disabled", "error"},
+        edges={"formatted", "large-range", "steps", "range", "overlap", "typed", "touch", "translation", "rtl", "keyboard",
+               "visible-value", "error", "disabled", "forced-colors", "reduced-motion"},
+    ),
+    "drawer": dict(
+        states={"default", "hover", "focus", "pressed", "dirty", "loading", "saving", "error"},
+        edges={"long-title", "translation", "rtl", "modal-or-beside", "focus-start", "focus-return", "escape", "unsaved",
+               "sticky-footer", "narrow", "record-nav", "stacking", "loading", "error", "forced-colors", "reduced-motion"},
+    ),
+    "toast": dict(
+        states={"default", "hover", "focus", "pressed", "working", "stacked"},
+        edges={"long-text", "translation", "rtl", "live-region", "timing", "undo", "failures", "dismiss", "stacking",
+               "placement", "narrow", "working", "not-colour", "forced-colors", "reduced-motion"},
+    ),
+    "tree": dict(
+        states={"default", "collapsed", "hover", "focus", "pressed", "disabled", "loading", "empty"},
+        edges={"long-name", "translation", "rtl", "deep", "many-children", "keyboard", "type-ahead", "lazy", "empty-folder", "multi",
+               "disabled", "selection-focus", "tree-or-nav", "drag-drop", "forced-colors", "reduced-motion"},
+    ),
+    "description": dict(
+        states={"default", "hover", "focus", "pressed", "copied", "empty", "loading"},
+        edges={"long-label", "long-value", "translation", "rtl", "empty-values", "numbers", "dates", "narrow", "copy", "sensitive",
+               "status", "edit", "headings", "list-or-table", "loading", "forced-colors", "reduced-motion"},
+    ),
     "badge": dict(
         states={"default", "count", "overflow", "empty", "loading"},
         edges={"long-label", "translation", "rtl", "not-colour", "contrast", "counts", "zero", "context", "not-a-button", "in-tables",

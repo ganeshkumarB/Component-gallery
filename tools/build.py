@@ -38,12 +38,13 @@ SITE = dict(
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
     ("Actions", ["button", "menu", "pagination", "tabs", "stepper", "accordion"]),
-    ("Forms", ["input", "select", "checkbox", "toggle"]),
-    ("Surfaces", ["card", "table", "modal", "alert"]),
+    ("Navigation", ["sidenav", "breadcrumb", "palette"]),
+    ("Forms", ["input", "select", "datepicker", "checkbox", "toggle", "slider", "upload"]),
+    ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "tooltip", "loader", "empty"]),
-    ("Data", ["filter", "bulk"]),
+    ("Data", ["filter", "bulk", "tree", "description"]),
 ]
-ORDER = ["button", "input", "select", "checkbox", "toggle", "tabs", "menu", "pagination", "stepper", "accordion", "card", "table", "modal", "alert", "badge", "avatar", "tooltip", "loader", "empty", "filter", "bulk"]
+ORDER = ["button", "input", "select", "datepicker", "checkbox", "toggle", "slider", "upload", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "tooltip", "loader", "empty", "filter", "bulk", "tree", "description"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · UI Gallery template</title>
+<!-- UI Gallery template: Sign in. Built from Buttons, Checkboxes & radios, Text inputs. MIT licensed.
+     Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
+<style>
+/* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
+   Light by default; dark follows the system, or set data-theme="light" | "dark" on <html>. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f5f7;
+  --fg: #111318;
+  --fg-hover: #2a2d36;
+  --muted: #666e7b;
+  --line: #e5e7eb;
+  --accent: #2f62e8;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --success: #067647;
+  --warning: #b54708;
+  --density: 1;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0d14;
+    --bg-2: #131824;
+    --fg: #e9edf3;
+    --fg-hover: #ffffff;
+    --muted: #8891a1;
+    --line: #252c3a;
+    --accent: #6d8cff;
+    --on-accent: #0a0d14;
+    --danger: #f97066;
+    --on-danger: #0a0d14;
+    --success: #47cd89;
+    --warning: #fdb022;
+    --density: 1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0d14;
+  --bg-2: #131824;
+  --fg: #e9edf3;
+  --fg-hover: #ffffff;
+  --muted: #8891a1;
+  --line: #252c3a;
+  --accent: #6d8cff;
+  --on-accent: #0a0d14;
+  --danger: #f97066;
+  --on-danger: #0a0d14;
+  --success: #47cd89;
+  --warning: #fdb022;
+  --density: 1;
+  color-scheme: dark;
+}
+/* Text inputs · Outline */
+.input-outline { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.input-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.input-outline__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.input-outline__control { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 12px; border-radius: 8px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: text; }
+.input-outline__control:hover { border-color: var(--fg, #111318); }
+.input-outline:has(.input-outline__field:focus-visible) .input-outline__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.input-outline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: 38px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.input-outline__field:focus-visible { outline: none; }
+.input-outline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.input-outline__field:is(textarea) { height: auto; min-height: 76px; padding-block: 9px; line-height: 20px; resize: vertical; }
+.input-outline__control:has(textarea) { align-items: flex-start; }
+.input-outline__field:-webkit-autofill { -webkit-text-fill-color: var(--fg, #111318); transition: background-color 9999s; }
+.input-outline__control:has(.input-outline__field:autofill) { background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); }
+.input-outline__icon, .input-outline__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); }
+.input-outline__affix { flex: none; color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }
+.input-outline__action { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.input-outline__action:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.input-outline__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.input-outline__action[aria-pressed="true"] { color: var(--accent, #2f62e8); }
+.input-outline__foot { display: flex; align-items: flex-start; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
+.input-outline__msg { display: flex; gap: 6px; margin: 0; overflow-wrap: anywhere; }
+.input-outline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.input-outline[data-ug="field"]:not(.input-outline--success):not(:has(.input-outline__field[aria-invalid="true"])) .input-outline__msg svg { display: none; }
+.input-outline__count { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) .input-outline__control { border-color: #e5484d; box-shadow: inset 0 0 0 1px #e5484d; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]:focus-visible) .input-outline__control { outline-color: #e5484d; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) :is(.input-outline__msg, .input-outline__count) { color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-weight: 500; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) .input-outline__status { color: #e5484d; }
+.input-outline--success .input-outline__control { border-color: #22a06b; }
+.input-outline--success .input-outline__msg { color: color-mix(in srgb, #22a06b 72%, var(--fg, #111318)); font-weight: 500; }
+.input-outline--success .input-outline__status { color: #22a06b; }
+.input-outline__spin { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: input-outline-spin .8s linear infinite; }
+@keyframes input-outline-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .input-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .input-outline__control, .input-outline__label { transition: none; } }
+.input-outline:has(.input-outline__field:disabled) { color: var(--muted, #666e7b); }
+.input-outline:has(.input-outline__field:disabled) .input-outline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.input-outline__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.input-outline:has(.input-outline__field[readonly]) .input-outline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.input-outline:has(.input-outline__field[readonly]:focus-visible) .input-outline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+@media (forced-colors: active) { .input-outline__control { border: 1px solid CanvasText; } .input-outline:has(.input-outline__field:focus-visible) .input-outline__control { outline: 2px solid Highlight; } }
+/* Checkboxes & radios · Classic */
+.check-classic { --_tick: var(--on-accent, #fff);  min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.check-classic__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.check-classic__legend + * { clear: both; }
+.check-classic__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-classic__list { display: grid; gap: 2px; }
+.check-classic__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
+.check-classic__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 4px; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s;  }
+.check-classic__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
+.check-classic__input:checked { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.check-classic__input:checked::before { transform: rotate(45deg) scale(1); }
+.check-classic__input[type="checkbox"]:indeterminate, .check-classic__input[data-mixed] { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.check-classic__input[type="checkbox"]:indeterminate::before, .check-classic__input[data-mixed]::before { width: 8px; height: 0; margin: 0; border-width: 0 0 2px; transform: none; }
+.check-classic--radio .check-classic__input { border-radius: 50%; }
+.check-classic--radio .check-classic__input::before { width: 8px; height: 8px; margin: 0; border: 0; border-radius: 50%; background: var(--_tick); transform: scale(0); }
+.check-classic--radio .check-classic__input:checked::before { transform: scale(1); }
+.check-classic__option:hover .check-classic__input:not(:disabled) { border-color: var(--fg, #111318); }
+.check-classic__option:active .check-classic__input:not(:disabled) { transform: scale(.9); }
+.check-classic__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-classic__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.check-classic__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-classic__list:has(.check-classic__option--all) > .check-classic__option:not(.check-classic__option--all) { padding-inline-start: 28px; }
+.check-classic--end .check-classic__option { flex-direction: row-reverse; justify-content: space-between; }
+.check-classic--cols .check-classic__list { display: block; columns: 2; column-gap: 16px; }
+.check-classic--cols .check-classic__option { break-inside: avoid; }
+.check-classic--s .check-classic__option { gap: 8px; font-size: 13px; }
+.check-classic--s .check-classic__input { width: 16px; height: 16px; margin-top: 2px; }
+.check-classic--s .check-classic__input::before { width: 5px; height: 9px; }
+.check-classic--l .check-classic__option { align-items: center; min-height: 44px; gap: 12px; padding-block: 8px; font-size: 16px; }
+.check-classic--l .check-classic__input { width: 24px; height: 24px; margin: 0; }
+.check-classic--l .check-classic__input::before { width: 7px; height: 13px; border-width: 0 2.5px 2.5px 0; }
+.check-classic--s.check-classic--radio .check-classic__input::before { width: 7px; height: 7px; }
+.check-classic--l.check-classic--radio .check-classic__input::before { width: 10px; height: 10px; }
+.check-classic__option:has(.check-classic__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-classic__input:disabled { border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.check-classic__input:disabled:checked { --_tick: var(--bg, #fff); border-color: var(--muted, #666e7b); background: var(--muted, #666e7b); }
+.check-classic__input[aria-invalid="true"] { border-color: #e5484d; }
+.check-classic__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, #e5484d 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.check-classic__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .check-classic__input, .check-classic__input::before, .check-classic__option { transition: none; } .check-classic__option:active .check-classic__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .check-classic__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-classic__input:checked, .check-classic__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-classic__input:disabled { border-color: GrayText; } .check-classic__input:focus-visible { outline-color: Highlight; } }
+/* Buttons · Solid */
+.btn-solid { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318));  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; background: var(--_t); color: var(--_on); }
+.btn-solid--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
+.btn-solid--danger { --_t: #b42318; --_on: #fff; --_ink: color-mix(in srgb, #b42318 65%, var(--fg, #111318)); }
+.btn-solid:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 86%, var(--bg, #fff)); }
+.btn-solid:active:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 74%, var(--bg, #fff)); }
+.btn-solid:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;  }
+.btn-solid--s { min-height: 32px; padding: 6px 12px; gap: 6px; font-size: 13px; }
+.btn-solid--l { min-height: 48px; padding: 12px 20px; gap: 10px; font-size: 16px; }
+.btn-solid--block { display: flex; width: 100%; }
+.btn-solid--icon-only { width: 40px; padding: 0; }
+.btn-solid--icon-only.btn-solid--s { width: 32px; }
+.btn-solid--icon-only.btn-solid--l { width: 48px; }
+.btn-solid__icon, .btn-solid__arrow { flex: none; display: grid; place-items: center; }
+.btn-solid__arrow { transition: translate .15s; }
+.btn-solid:hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: 2px 0; }
+.btn-solid:dir(rtl) .btn-solid__arrow svg { transform: scaleX(-1); }
+.btn-solid:dir(rtl):hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: -2px 0; }
+.btn-solid__count { flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.btn-solid__wrap { display: inline-grid; justify-items: start; gap: 8px; }
+.btn-solid__why { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+.btn-solid:disabled, .btn-solid[aria-disabled="true"]:not(.btn-solid--loading) { opacity: .45; cursor: not-allowed; }
+.btn-solid--loading { cursor: progress; }
+.btn-solid--loading > :not(.btn-solid__spin) { opacity: 0; }
+.btn-solid__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-solid-spin .8s linear infinite; }
+@keyframes btn-solid-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-solid, .btn-solid__arrow { transition: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]), .btn-solid:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: none; } .btn-solid__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
+@media (forced-colors: active) { .btn-solid { border: 1px solid ButtonText; } .btn-solid:focus-visible { outline: 2px solid Highlight; } .btn-solid:disabled, .btn-solid[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }
+/* Page layout. The components above are the gallery's looks; only this part is the template's. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.tpl-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line, #e5e7eb); }
+.tpl-side > * { height: 100%; }
+.tpl-main { min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; }
+.tpl-wrap { max-width: 1040px; }
+.tpl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.tpl-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.tpl-sub { margin: 4px 0 0; color: var(--muted, #666e7b); }
+.tpl-sec { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-sec__h { margin: 0; font-size: 15px; font-weight: 600; }
+.tpl-sec__p { margin: 4px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-fields { display: grid; gap: 20px; max-width: 440px; }
+/* fields fill their column here; on their own the looks keep a fixed width */
+.tpl-fields > [class^="input-"], .tpl-fields > [class^="select-"], .tpl-card > [class^="input-"] { width: 100%; }
+.tpl-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-stack { display: grid; gap: 16px; }
+.tpl-auth { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: var(--bg-2, #f4f5f7); }
+.tpl-card { display: grid; gap: 20px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); }
+.tpl-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.tpl-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 700; }
+.tpl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tpl-link { color: var(--fg, #111318); font-size: 13px; text-underline-offset: 3px; }
+.tpl-foot { margin: 0; color: var(--muted, #666e7b); font-size: 13px; text-align: center; }
+.tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Narrow screens: the sidebar steps aside. Put your own menu button here. */
+@media (max-width: 860px) {
+  .tpl-app { grid-template-columns: minmax(0, 1fr); }
+  .tpl-side { display: none; }
+  .tpl-sec { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main class="tpl-auth">
+  <form class="tpl-card" action="#" method="post" novalidate>
+    <div class="tpl-brand"><span class="tpl-mark" aria-hidden="true">FO</span>Field Operations</div>
+    <div><h1 class="tpl-title">Sign in</h1><p class="tpl-sub">Use the email your workspace invited.</p></div>
+    <div class="input-outline">
+  <label class="input-outline__label" for="t9-input">Work email</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="t9-input" type="email" placeholder="you@company.com" autocomplete="email">
+  </div>
+</div>
+    <div class="input-outline">
+  <label class="input-outline__label" for="t10-input">Password</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="t10-input" type="password" autocomplete="current-password">
+    <button class="input-outline__action" type="button" data-ug="reveal" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+</div>
+    <div class="tpl-row"><div class="check-classic">
+  <div class="check-classic__list">
+    <label class="check-classic__option">
+      <input class="check-classic__input" type="checkbox" name="t11-checkbox" value="keep">
+      <span class="check-classic__text"><span class="check-classic__label">Keep me signed in</span></span>
+    </label>
+  </div>
+</div><a class="tpl-link" href="#">Forgot password?</a></div>
+    <button class="btn-solid btn-solid--accent btn-solid--block" type="button">
+  <span class="btn-solid__label">Sign in</span>
+</button>
+    <p class="tpl-foot">New here? <a class="tpl-link" href="#">Ask an admin for an invite</a></p>
+  </form>
+</main>
+<script>
+/* UI Gallery · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
+   Works by event delegation, so fields added later need no setup.
+   - <button data-ug="clear"> beside the field empties it, fires an input event and returns focus.
+     Esc in that field clears it too, and the button hides while the field is empty.
+   - <button data-ug="reveal" aria-pressed="false"> switches the field between password and text.
+   - A field with data-max inside data-ug="field": the "n / max" counter (the -count element it is
+     described by) updates as people type or paste. Over the limit, the field gets aria-invalid and
+     the message says how far over it is; back under, the helper text returns. */
+(function () {
+  function field(btn) { return btn.parentElement.querySelector("input, textarea"); }
+  function clearBtn(f) { return f.parentElement.querySelector('[data-ug="clear"]'); }
+  function byRef(f, end) {
+    var ids = (f.getAttribute("aria-describedby") || "").split(/\s+/);
+    for (var i = 0; i < ids.length; i++) if (ids[i].slice(-end.length) === end) return document.getElementById(ids[i]);
+    return null;
+  }
+  function sync(f) {
+    var c = clearBtn(f); if (c) c.hidden = !f.value;
+    var max = +f.dataset.max; if (!max) return;
+    var n = f.value.length, count = byRef(f, "-count"), msg = byRef(f, "-msg");
+    if (count) count.textContent = n + " / " + max;
+    if (!msg) return;
+    var text = msg.lastChild && msg.lastChild.nodeType === 3 ? msg.lastChild : msg.appendChild(document.createTextNode(""));
+    if (!("hint" in msg.dataset)) msg.dataset.hint = f.getAttribute("aria-invalid") === "true" ? "" : text.nodeValue;
+    if (n > max) {
+      f.setAttribute("aria-invalid", "true");
+      text.nodeValue = (n - max) + (n - max === 1 ? " character" : " characters") + " over the limit. Shorten it to save.";
+    } else {
+      f.removeAttribute("aria-invalid");
+      text.nodeValue = msg.dataset.hint;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-ug="clear"], [data-ug="reveal"]'); if (!b) return;
+    var f = field(b); if (!f) return;
+    if (b.dataset.ug === "clear") {
+      f.value = ""; f.dispatchEvent(new Event("input", { bubbles: true })); f.focus();
+    } else {
+      var on = f.type === "password"; f.type = on ? "text" : "password";
+      b.setAttribute("aria-pressed", String(on));
+    }
+  });
+  document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("input, textarea")) sync(e.target); });
+  document.addEventListener("keydown", function (e) {
+    var f = e.target;
+    if (e.key === "Escape" && f.matches && f.matches("input, textarea") && f.value && clearBtn(f)) {
+      f.value = ""; f.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ug="clear"]'), function (b) { var f = field(b); if (f) b.hidden = !f.value; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+<script>
+/* UI Gallery · checkbox.js · keeps a "Select all" checkbox in sync with its group. MIT, no dependencies.
+   Works by event delegation, so groups added later need no setup.
+   - The checkbox with data-ug="all" checks or unchecks every enabled box in its fieldset.
+   - When some of them are checked it shows the mixed state (input.indeterminate, announced as "mixed");
+     when all are, it is checked. data-mixed in the HTML is the same look before this script runs. */
+(function () {
+  function items(group) {
+    return Array.prototype.filter.call(group.querySelectorAll('input[type="checkbox"]:not([data-ug="all"])'), function (i) { return !i.disabled; });
+  }
+  function sync(group) {
+    var all = group && group.querySelector('input[data-ug="all"]'); if (!all) return;
+    var list = items(group), n = list.filter(function (i) { return i.checked; }).length;
+    all.removeAttribute("data-mixed");
+    all.checked = n > 0 && n === list.length;
+    all.indeterminate = n > 0 && n < list.length;
+  }
+  document.addEventListener("change", function (e) {
+    var t = e.target, group = t.closest && t.closest("fieldset"); if (!group) return;
+    if (t.matches('input[data-ug="all"]')) items(group).forEach(function (i) { i.checked = t.checked; });
+    sync(group);
+  });
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll('input[data-ug="all"]'), function (a) { sync(a.closest("fieldset")); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+  /* groups drawn later (a gallery redrawing its preview) */
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) if (list[i].addedNodes.length) { scan(); return; }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+</script>
+</body>
+</html>

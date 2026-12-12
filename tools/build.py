@@ -21,6 +21,7 @@ from pathlib import Path
 
 import behaviour
 import complete
+import templates
 import tokens
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -174,12 +175,14 @@ def sidebar(rel, comps, current=None):
     rest = [c for c in comps if not any(c["slug"] in sl for _, sl in GROUPS)]
     if rest:
         groups.append(("Other", rest))
+    tcur = ' aria-current="page"' if current == "templates" else ""
+    more = f'<p class="side__label">Start from</p><ul><li><a href="{rel}templates/"{tcur}><span>Page templates</span><span class="side__n">{len(templates.TEMPLATES)}</span></a></li></ul>'
     nav = "".join(f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 <aside class="side">
   <a class="side__brand" href="{rel}{entry(comps)}/">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
-  <nav class="side__nav" aria-label="Components">{nav}</nav>
+  <nav class="side__nav" aria-label="Components">{nav}{more}</nav>
   <div class="side__tools">
     <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
     <a class="side__btn side__saved" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
@@ -282,6 +285,9 @@ def search_index(comps):
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
+    add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
+    for t in templates.TEMPLATES:
+        add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
     for c in comps:
         slug, M = c["slug"], c.get("model")
@@ -572,6 +578,42 @@ def collection_page(comps):
 '''
 
 
+def templates_page(comps, made):
+    rel = "../"
+    by = {c["slug"]: c for c in comps}
+    items = []
+    for t, _doc in made:
+        uses = ", ".join(f'<a href="{rel}{s}/#look-{lid}">{esc(by[s]["name"])} · {esc(nm)}</a>' for s, lid, nm in t["uses"])
+        items.append(f'''<li class="tplv" id="{t["id"]}">
+    <div class="tplv__frame"><iframe src="{t["id"]}.html" title="{esc(t["name"])} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+    <div class="tplv__body">
+      <h2 class="tplv__name">{esc(t["name"])}</h2>
+      <p class="tplv__blurb">{esc(t["blurb"])}</p>
+      <p class="tplv__uses"><span>Built from</span> {uses}</p>
+      <div class="tplv__act">
+        <a class="act" href="{t["id"]}.html">{ico("arrow")}<span>Open</span></a>
+        <a class="act" href="{t["id"]}.html" download="{t["id"]}.html">{ico("download")}<span>Download HTML</span></a>
+      </div>
+    </div>
+  </li>''')
+    desc = f"Whole pages made from {SITE['name']} looks: settings, sign in and a records list. One HTML file each."
+    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates") + f'''<main id="main" class="page">
+  <section class="head">
+    <h1 class="head__title">Page templates <span class="head__n">{len(made)}</span></h1>
+    <p class="head__blurb">Whole screens put together from the looks in the gallery. Each is one HTML file with the tokens, the looks' CSS and their scripts inside: open it, or download it and start from there. Light and dark follow the system.</p>
+  </section>
+  <ul class="tplv__list" aria-label="Templates">
+  {"".join(items)}
+  </ul>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 PKG = ROOT / "package"
 PKG_NAME = "ui-gallery-css"  # not yet checked on npm; publishing needs the owner's account
 
@@ -678,6 +720,13 @@ def main(argv):
     (OUT / "index.html").write_text(entry_page(comps_all))
     (OUT / "changelog").mkdir(exist_ok=True)
     (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
+    tdir = OUT / "templates"
+    tdir.mkdir(exist_ok=True)
+    made = templates.make({c["slug"]: c for c in comps_all if c.get("model")}, tokens.public_css(TOKENS),
+                          lambda f: (SRC / "assets" / "js" / "patterns" / f).read_text())
+    for t, doc in made:
+        (tdir / f"{t['id']}.html").write_text(doc)
+    (tdir / "index.html").write_text(templates_page(comps_all, made))
     (OUT / "collection").mkdir(exist_ok=True)
     (OUT / "collection" / "index.html").write_text(collection_page(comps_all))
     unknown = {x for r in CHANGES for e in r["entries"] for x in e.get("components", [])} - {c["slug"] for c in comps_all} - {"*"}

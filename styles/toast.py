@@ -1,0 +1,28 @@
+"""Toasts, covered end to end. The anatomy, the looks, the panel controls, every state and the edge
+cases live in styles/_toast_model.py; tools/build.py renders them into the complete component page. STYLES keeps
+the default of each look (for counts and styles.css)."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_toast_model", _P(__file__).with_name("_toast_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
+
+COMPONENT = dict(
+    slug="toast",
+    name="Toasts",
+    short="Toasts",
+    prefix="toast",
+    blurb="Toasts covered end to end: a live region that announces without moving focus, six looks, five tones, Undo, a timer that pauses on hover and focus, stacking and failures that stay.",
+    families=MODEL.FAMILIES,
+)
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "toast"],
+         html=MODEL.render(L, MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")])), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = []
+
+STYLES = LOOK_STYLES + PATTERNS

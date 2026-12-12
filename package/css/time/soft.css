@@ -1,0 +1,50 @@
+/* UI Gallery · Time pickers · Soft · https://ganeshkumarb.github.io/Component-gallery/time/#look-soft */
+.time-soft { --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: 8px; --_or: 6px; --_or: 8px; position: relative; display: inline-grid; gap: 6px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.time-soft--range { width: 320px; }
+.time-soft__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.time-soft__control { display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: calc(12px * var(--_k)); border-radius: var(--_fr); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.time-soft__icon { flex: none; color: var(--muted, #666e7b); transition: color .15s; }
+.time-soft:has(.time-soft__field[aria-expanded="true"]) .time-soft__icon { color: var(--accent, #2f62e8); }
+.time-soft__field { flex: 1 1 0; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.time-soft__field:focus-visible { outline: none; }
+.time-soft__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.time-soft__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.time-soft__dash { flex: none; color: var(--muted, #666e7b); }
+.time-soft__zone { flex: none; padding: 1px 6px; border-radius: 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; line-height: 16px; white-space: nowrap; unicode-bidi: isolate; }
+.time-soft:dir(rtl) .time-soft__zone { direction: ltr; }
+.time-soft__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.time-soft__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.time-soft:has(.time-soft__field[aria-invalid="true"]) .time-soft__control { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.time-soft:has(.time-soft__field[aria-invalid="true"]) .time-soft__msg { color: var(--danger, #b42318); font-weight: 500; }
+.time-soft:has(.time-soft__field:disabled) { color: var(--muted, #666e7b); }
+.time-soft:has(.time-soft__field:disabled) .time-soft__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.time-soft:has(.time-soft__field[readonly]) .time-soft__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: default; }
+.time-soft:has(.time-soft__field[readonly]:focus-visible) .time-soft__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.time-soft__pop { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; min-width: 100%; width: max-content; max-width: calc(100vw - 16px); padding: calc(4px * var(--_k)); animation: time-soft-in .12s ease-out; }
+.time-soft__pop[hidden] { display: none; }
+@keyframes time-soft-in { from { opacity: 0; transform: translateY(-4px); } }
+.time-soft--range .time-soft__pop { min-width: 220px; }
+.time-soft--range:has(.time-soft__dash ~ .time-soft__field[aria-expanded="true"]) .time-soft__pop { inset-inline: auto 0; }
+.time-soft__list { position: relative; display: grid; gap: 1px; max-height: calc(var(--_row) * 6.5 * var(--_k)); margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.time-soft__option { display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_row) * var(--_k)); padding-inline: calc(8px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_or); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.time-soft__check { flex: none; visibility: hidden; }
+.time-soft__option:not([aria-selected="true"]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
+.time-soft__option:not([aria-disabled="true"]):active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.time-soft__option--active { outline: 2px solid var(--_ring, var(--accent, #2f62e8)); outline-offset: -2px; }
+.time-soft__option[aria-selected="true"] { background: var(--_sel, color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff))); color: var(--_on, var(--fg, #111318)); font-weight: 600; }
+.time-soft__option[aria-selected="true"] .time-soft__check { visibility: visible; }
+.time-soft__dur, .time-soft__meta { margin-inline-start: auto; padding-inline-start: 12px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; }
+.time-soft__dur + .time-soft__meta { margin-inline-start: 0; }
+.time-soft__option[aria-selected="true"] :is(.time-soft__dur, .time-soft__meta) { color: inherit; }
+.time-soft__option[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.time-soft__option[aria-disabled="true"] .time-soft__time { text-decoration: line-through; }
+.time-soft--s { --_k: calc(.89 * var(--density, 1)); }
+.time-soft--l { --_k: calc(1.22 * var(--density, 1)); }
+.time-soft__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
+.time-soft__control:hover { border-bottom-color: var(--fg, #111318); }
+.time-soft:has(.time-soft__field[aria-expanded="true"]) .time-soft__control { border-bottom-color: var(--accent, #2f62e8); }
+.time-soft:has(.time-soft__field:focus-visible) .time-soft__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.time-soft__zone { background: var(--bg, #fff); }
+.time-soft__pop { border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 18px 40px -12px rgba(16, 24, 40, .25); }
+@media (prefers-reduced-motion: reduce) { .time-soft__pop { animation: none; } .time-soft__control, .time-soft__icon { transition: none; } }
+@media (forced-colors: active) { .time-soft__control, .time-soft__pop { border: 1px solid CanvasText; } .time-soft:has(.time-soft__field:focus-visible) .time-soft__control { outline: 2px solid Highlight; } .time-soft__option--active { outline: 2px solid Highlight; } .time-soft__option[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } .time-soft__option[aria-selected="true"].time-soft__option--active { outline-color: CanvasText; } }

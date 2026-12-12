@@ -183,6 +183,36 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "switch-or-checkbox", "announce", "not-colour", "autosave", "save-failed",
                "locked", "hit-area", "dense", "high-impact", "label-wording", "forced-colors", "reduced-motion"},
     ),
+    "time": dict(
+        states={"default", "empty", "filled", "hover", "focus", "disabled", "readonly", "error"},
+        edges={"typing", "clock", "ambiguous", "time-zones", "dst", "min-max", "steps", "range", "overnight",
+               "conflicts", "keyboard", "translation", "rtl", "invalid", "forced-colors"},
+    ),
+    "tags": dict(
+        states={"default", "hover", "focus", "filled", "disabled", "readonly", "error", "loading", "full"},
+        edges={"long-value", "translation", "rtl", "paste", "duplicate", "invalid", "max", "overflow", "keyboard",
+               "announce", "pending", "required", "locked", "readonly-disabled", "narrow"},
+    ),
+    "phone": dict(
+        states={"default", "hover", "focus", "open", "filled", "disabled", "readonly", "error", "loading"},
+        edges={"paste", "trunk-zero", "shared-code", "formatting", "length", "e164", "extension", "many-countries",
+               "no-results", "translation", "rtl", "keyboard", "readonly-disabled", "mobile", "forced-colors"},
+    ),
+    "number": dict(
+        states={"default", "hover", "focus", "empty", "limit", "disabled", "readonly", "error"},
+        edges={"long-label", "translation", "rtl", "locale", "out-of-range", "not-a-number", "large", "negative",
+               "precision", "limit", "keyboard", "type-number", "permission", "touch", "empty-zero"},
+    ),
+    "code": dict(
+        states={"default", "hover", "focus", "partial", "complete", "verifying", "success", "error", "expired", "countdown", "locked"},
+        edges={"paste", "autofill", "one-field", "backup", "wrong-code", "expired", "cooldown", "locked", "verifying",
+               "auto-submit", "sent-to", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "form": dict(
+        states={"default", "hover", "focus", "dirty", "saving", "saved", "error", "disabled", "readonly"},
+        edges={"long-text", "translation", "rtl", "error-summary", "inline-errors", "required", "group", "unsaved", "saving",
+               "save-failed", "permission", "disabled-why", "narrow", "sticky-bar", "forced-colors"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

@@ -1,0 +1,72 @@
+/* UI Gallery · Form sections · Split · https://ganeshkumarb.github.io/Component-gallery/form/#look-split */
+.form-split { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: color-mix(in srgb, var(--_muted) 85%, var(--_bg)); --_ring: var(--_accent); --_r: 8px; --_max: 720px; --_col: 240px; box-sizing: border-box; display: grid; gap: calc(20px * var(--_k)); max-width: var(--_max); margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: anywhere; }
+.form-split__head { display: grid; gap: 4px; min-width: 0; }
+.form-split__title { margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; }
+.form-split__desc { max-width: 60ch; margin: 0; color: var(--_muted); }
+.form-split__body { display: grid; gap: calc(20px * var(--_k)); min-width: 0; }
+.form-split__grid { display: grid; gap: calc(16px * var(--_k)) calc(20px * var(--_k)); margin: 0; }
+.form-split--cols .form-split__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_col)), 1fr)); }
+.form-split__field { display: grid; align-content: start; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.form-split__field--wide { grid-column: 1 / -1; }
+.form-split__label { float: left; width: 100%; padding: 0; color: var(--_fg); font-weight: 500; }
+.form-split__mark { color: var(--_muted); font-weight: 400; }
+.form-split__control { display: grid; gap: 6px; min-width: 0; margin: 0; }
+.form-split__hint { margin: 0; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.form-split__input { box-sizing: border-box; width: 100%; min-height: calc(40px * var(--_k)); margin: 0; padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; transition: border-color .15s, box-shadow .15s; }
+.form-split__input:hover:not(:disabled) { border-color: var(--_fg); }
+.form-split__input:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-split__input[aria-invalid="true"] { border-color: var(--_danger); box-shadow: inset 0 0 0 1px var(--_danger); }
+.form-split__input:disabled { border-color: color-mix(in srgb, var(--_muted) 40%, transparent); background: var(--_bg2); color: var(--_muted); cursor: not-allowed; }
+.form-split__input[type="email"]:dir(rtl) { direction: ltr; text-align: right; }
+.form-split__pick { position: relative; display: grid; }
+.form-split__pick::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(15px * var(--_k)); width: 7px; height: 7px; margin-top: -6px; border: solid var(--_muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.form-split__pick .form-split__input { -webkit-appearance: none; appearance: none; padding-inline-end: calc(36px * var(--_k)); cursor: pointer; }
+.form-split__pick:has(.form-split__input:disabled)::after { opacity: .5; }
+.form-split__options { display: grid; gap: calc(8px * var(--_k)); }
+.form-split__option { display: flex; align-items: flex-start; gap: 10px; min-height: 24px; cursor: pointer; }
+.form-split__radio { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--_accent); cursor: inherit; }
+.form-split__radio:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-split__option:has(.form-split__radio:disabled) { color: var(--_muted); cursor: not-allowed; }
+.form-split__msg { display: flex; gap: 6px; margin: 0; color: var(--_danger); font-size: 13px; font-weight: 500; line-height: 18px; }
+.form-split__msg svg, .form-split__notice svg, .form-split__sumtitle svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.form-split__summary { display: grid; gap: 8px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_danger) 40%, var(--_bg)); border-inline-start: 4px solid var(--_danger); border-radius: var(--_r); background: color-mix(in srgb, var(--_danger) 6%, var(--_bg)); }
+.form-split__summary:focus { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-split__summary[hidden], .form-split__msg[hidden] { display: none; }
+.form-split__sumtitle { display: flex; gap: 8px; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.form-split__sumtitle svg { color: var(--_danger); }
+.form-split__sumlist { display: grid; gap: 4px; margin: 0; padding-inline-start: 44px; }
+.form-split__sumlink { color: var(--_danger); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.form-split__sumlink:hover { text-decoration-thickness: 2px; }
+.form-split__sumlink:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; border-radius: 2px; }
+.form-split__notice { display: flex; gap: 8px; margin: 0; padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_r); background: var(--_bg2); color: var(--_fg); font-size: 13px; line-height: 18px; }
+.form-split__notice svg { color: var(--_muted); }
+.form-split--ro .form-split__field { padding-bottom: calc(12px * var(--_k)); border-bottom: 1px solid var(--_line); }
+.form-split--ro .form-split__label { color: var(--_muted); font-size: 13px; font-weight: 400; line-height: 18px; }
+.form-split__value { color: var(--_fg); }
+.form-split__value--empty { color: var(--_muted); font-style: italic; }
+.form-split__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: calc(16px * var(--_k)); border-top: 1px solid var(--_line); }
+.form-split__status { display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-width: 0; margin: 0; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.form-split__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-inline-start: auto; }
+.form-split[data-state="dirty"] .form-split__status { color: var(--_fg); }
+.form-split[data-state="dirty"] .form-split__status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--_warn); }
+.form-split[data-state="saving"] .form-split__status::before { content: ""; flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: form-split-spin .7s linear infinite; }
+@keyframes form-split-spin { to { transform: rotate(1turn); } }
+.form-split[data-state="saved"] .form-split__status { color: var(--_success); }
+.form-split[data-state="saved"] .form-split__status::before { content: ""; flex: none; width: 5px; height: 10px; margin: -3px 3px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.form-split[data-state="error"] .form-split__status { color: var(--_danger); font-weight: 500; }
+.form-split[data-state="error"] .form-split__status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.form-split__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }
+.form-split__btn:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--_bg2); }
+.form-split__btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+.form-split__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-split__btn--primary { border-color: var(--_accent); background: var(--_accent); color: var(--_on); }
+.form-split__btn--primary:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_accent) 86%, var(--_fg)); }
+.form-split__btn:disabled { opacity: .55; cursor: not-allowed; }
+.form-split__btn[aria-disabled="true"] { cursor: progress; }
+.form-split:not([data-state="dirty"]):not([data-state="error"]) .form-split__btn--discard { display: none; }
+@media (pointer: coarse) { .form-split__input, .form-split__btn { min-height: 44px; } }
+.form-split { --_max: 1000px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(16px * var(--_k)) calc(40px * var(--_k)); padding-top: calc(24px * var(--_k)); border-top: 1px solid var(--_line); }
+.form-split__head { flex: 1 1 220px; }
+.form-split__body { flex: 999 1 0; min-width: min(100%, 420px); }
+@media (prefers-reduced-motion: reduce) { .form-split__input, .form-split__btn { transition: none; } .form-split__btn:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .form-split[data-state="saving"] .form-split__status::before { animation: none; } }
+@media (forced-colors: active) { .form-split__input, .form-split__btn { border: 1px solid ButtonText; } .form-split__btn--primary { border-width: 2px; } .form-split__input:disabled { border-color: GrayText; } .form-split__input[aria-invalid="true"] { border-width: 2px; } .form-split__summary, .form-split__notice { border: 1px solid CanvasText; } .form-split__input:focus-visible, .form-split__btn:focus-visible, .form-split__radio:focus-visible, .form-split__sumlink:focus-visible, .form-split__summary:focus { outline-color: Highlight; } .form-split[data-state="dirty"] .form-split__status::before, .form-split[data-state="error"] .form-split__status::before { forced-color-adjust: none; background: CanvasText; } }

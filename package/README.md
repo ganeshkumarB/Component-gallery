@@ -38,12 +38,18 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 |---|---|---|---|
 | Buttons | `css/button.css` | 15 | – |
 | Text inputs | `css/input.css` | 12 | `js/input.js` |
+| Number inputs | `css/number.css` | 7 | `js/number.js` |
 | Selects & comboboxes | `css/select.css` | 6 | `js/select.js` |
+| Tag inputs | `css/tags.css` | 7 | `js/tags.js` |
+| Phone inputs | `css/phone.css` | 6 | `js/phone.js` |
+| Code inputs | `css/code.css` | 8 | `js/code.js` |
 | Date pickers | `css/datepicker.css` | 6 | `js/datepicker.js` |
+| Time pickers | `css/time.css` | 6 | `js/time.js` |
 | Checkboxes & radios | `css/checkbox.css` | 12 | `js/checkbox.js` |
 | Toggles & switches | `css/toggle.css` | 12 | – |
 | Sliders | `css/slider.css` | 6 | `js/slider.js` |
 | File uploads | `css/upload.css` | 6 | – |
+| Form sections | `css/form.css` | 7 | `js/form.js` |
 | Tabs & segmented controls | `css/tabs.css` | 15 | `js/tabs.js` |
 | Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
 | Pagination | `css/pagination.css` | 16 | – |

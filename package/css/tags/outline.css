@@ -1,0 +1,55 @@
+/* UI Gallery · Tag inputs · Outline · https://ganeshkumarb.github.io/Component-gallery/tags/#look-outline */
+.tags-outline { --_k: var(--density, 1); --_h: 40px; --_r: 8px; --_tr: 6px; --_field: var(--bg, #ffffff); --_edge: var(--muted, #666e7b); --_ink: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_tag: var(--bg-2, #f4f5f7); --_tagline: var(--line, #e5e7eb); --_tagfg: var(--fg, #111318); --_danger: var(--danger, #b42318); --_ring: var(--accent, #2f62e8); --_off: var(--bg-2, #f4f5f7); --_offfg: var(--muted, #666e7b); --_ro: transparent; position: relative; display: grid; gap: 6px; box-sizing: border-box; width: 100%; max-width: 360px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tags-outline--s { --_k: calc(.85 * var(--density, 1)); }
+.tags-outline--l { --_k: calc(1.2 * var(--density, 1)); }
+.tags-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.tags-outline__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.tags-outline__control { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(6px * var(--_k)); min-width: 0; min-height: calc(var(--_h) * var(--_k)); padding: calc(5px * var(--_k)) calc(6px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_field); color: var(--_ink); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.tags-outline__control:hover { border-color: var(--_ink); }
+.tags-outline:has(.tags-outline__field:focus-visible) .tags-outline__control { border-color: var(--_ring); outline: 2px solid var(--_ring); outline-offset: 2px; }
+.tags-outline__list { display: flex; flex-wrap: wrap; gap: calc(4px * var(--_k)); min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.tags-outline__list[hidden], .tags-outline__tag[hidden], .tags-outline__msg[hidden] { display: none; }
+.tags-outline__tag { display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 0; min-height: calc(28px * var(--_k)); padding-block: 1px; padding-inline: calc(8px * var(--_k)) 2px; border: 1px solid var(--_tagline); border-radius: var(--_tr); background: var(--_tag); color: var(--_tagfg); font-size: 13px; line-height: 18px; }
+.tags-outline__tag:not(:has(.tags-outline__x)) { padding-inline-end: calc(8px * var(--_k)); }
+.tags-outline__text { min-width: 0; overflow-wrap: anywhere; }
+.tags-outline__icon { flex: none; }
+.tags-outline__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: max(2px, calc(var(--_tr) - 2px)); background: transparent; color: inherit; cursor: pointer; transition: background-color .15s; }
+.tags-outline__x:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.tags-outline__x:active { background: color-mix(in srgb, currentColor 26%, transparent); }
+.tags-outline__x:focus-visible { outline: 2px solid var(--_ring); outline-offset: 1px; }
+.tags-outline__tag--invalid { --_tag: color-mix(in srgb, var(--_danger) 8%, var(--_field)); --_tagline: var(--_danger); --_tagfg: var(--_ink); border-style: dashed; }
+.tags-outline__tag--invalid .tags-outline__icon { color: var(--_danger); }
+.tags-outline__tag--invalid .tags-outline__text { text-decoration: underline wavy var(--_danger) 1px; text-underline-offset: 3px; }
+.tags-outline__tag--locked .tags-outline__icon { opacity: .8; }
+.tags-outline__tag--dup { outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }
+.tags-outline__fold { display: flex; }
+.tags-outline__more { box-sizing: border-box; min-height: calc(28px * var(--_k)); padding: 0 calc(8px * var(--_k)); border: 1px dashed var(--_edge); border-radius: var(--_tr); background: transparent; color: var(--_ink); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.tags-outline__more:hover { background: color-mix(in srgb, var(--_ink) 8%, transparent); }
+.tags-outline__more:active { background: color-mix(in srgb, var(--_ink) 16%, transparent); }
+.tags-outline__more:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.tags-outline__field { flex: 1 1 8ch; box-sizing: border-box; min-width: 8ch; height: calc(28px * var(--_k)); margin: 0; padding: 0 calc(4px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; }
+.tags-outline__field:focus-visible { outline: none; }
+.tags-outline__field::placeholder { color: color-mix(in srgb, var(--_muted) 82%, var(--_ink)); opacity: 1; }
+.tags-outline__foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 12px; }
+.tags-outline__msg { display: flex; flex: 1 1 180px; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.tags-outline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.tags-outline__msg--notice { color: var(--fg, #111318); }
+.tags-outline__msg--notice svg { color: var(--warning, #b54708); }
+.tags-outline__count { margin-inline-start: auto; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tags-outline__count--full { color: var(--fg, #111318); font-weight: 600; }
+.tags-outline__spin { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: 2px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: tags-outline-spin .8s linear infinite; }
+@keyframes tags-outline-spin { to { transform: rotate(360deg); } }
+.tags-outline__sr, .tags-outline__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tags-outline--l .tags-outline__x { width: 32px; height: 32px; }
+@media (pointer: coarse) { .tags-outline__x { width: 32px; height: 32px; } }
+.tags-outline:has(.tags-outline__field[aria-invalid="true"]) .tags-outline__control { border-color: var(--_danger); box-shadow: inset 0 0 0 1px var(--_danger); }
+.tags-outline:has(.tags-outline__field[aria-invalid="true"]:focus-visible) .tags-outline__control { outline-color: var(--_danger); }
+.tags-outline:has(.tags-outline__field[aria-invalid="true"]) .tags-outline__msg { color: var(--danger, #b42318); font-weight: 500; }
+.tags-outline:has(.tags-outline__field[readonly]) .tags-outline__control { border-style: dashed; border-color: var(--_edge); background: var(--_ro); box-shadow: none; cursor: default; }
+.tags-outline__field[readonly] { flex: 0 1 0; min-width: 0; }
+.tags-outline:has(.tags-outline__field:disabled) { color: var(--muted, #666e7b); }
+.tags-outline:has(.tags-outline__field:disabled) .tags-outline__control { border-color: transparent; background: var(--_off); color: var(--_offfg); box-shadow: none; cursor: not-allowed; }
+.tags-outline:has(.tags-outline__field:disabled) .tags-outline__tag { border-color: color-mix(in srgb, var(--_offfg) 45%, transparent); background: transparent; color: var(--_offfg); }
+.tags-outline__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+@media (prefers-reduced-motion: reduce) { .tags-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .tags-outline__control, .tags-outline__x, .tags-outline__more { transition: none; } }
+@media (forced-colors: active) { .tags-outline__control, .tags-outline__tag, .tags-outline__more { border: 1px solid CanvasText; } .tags-outline__tag--invalid { border-style: dashed; } .tags-outline:has(.tags-outline__field:focus-visible) .tags-outline__control, .tags-outline__x:focus-visible, .tags-outline__more:focus-visible { outline: 2px solid Highlight; } .tags-outline__tag--dup { outline: 2px solid Highlight; } .tags-outline__spin { border-color: CanvasText; border-top-color: Highlight; } }

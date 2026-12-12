@@ -20,7 +20,7 @@ Floating looks put the label inside the control, after the icon, and need placeh
 """
 import html as _h
 
-ERR, OK = "#e5484d", "#22a06b"
+ERR, OK = "var(--danger, #b42318)", "var(--success, #067647)"
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {
     "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',

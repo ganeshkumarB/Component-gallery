@@ -15,7 +15,7 @@ forms and screen readers work with no script. The mixed state needs script: chec
 import html as _h
 import re as _re
 
-ERR = "#e5484d"
+ERR = "var(--danger, #b42318)"
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'}
 

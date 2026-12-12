@@ -1,0 +1,63 @@
+/* UI Gallery · Phone inputs · Outline · https://ganeshkumarb.github.io/Component-gallery/phone/#look-outline */
+.phone-outline { --_k: var(--density, 1); --_h: 40px; --_r: 8px; position: relative; display: grid; gap: calc(6px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.phone-outline--s { --_h: 32px; }
+.phone-outline--l { --_h: 48px; }
+.phone-outline__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(6px * var(--_k)) calc(8px * var(--_k)); }
+.phone-outline__main { flex: 1 1 200px; display: grid; gap: calc(6px * var(--_k)); min-width: 0; }
+.phone-outline__extbox { flex: 0 1 96px; display: grid; gap: calc(6px * var(--_k)); min-width: 80px; }
+.phone-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.phone-outline__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.phone-outline__anchor { position: relative; }
+.phone-outline__control { box-sizing: border-box; display: flex; align-items: stretch; min-height: calc(var(--_h) * var(--_k)); border-radius: var(--_r); border: 1px solid var(--muted, #666e7b); background: var(--bg, #ffffff); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.phone-outline__control:hover { border-color: var(--fg, #111318); }
+.phone-outline__control:has(.phone-outline__cc[aria-expanded="true"]) { border-color: var(--accent, #2f62e8); }
+.phone-outline__control:has(.phone-outline__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.phone-outline__cc { flex: none; display: inline-flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; margin: 0; padding: 0 calc(6px * var(--_k)) 0 calc(10px * var(--_k)); border: 0; border-inline-end: 1px solid var(--line, #e5e7eb); border-radius: var(--_r) 0 0 var(--_r); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.phone-outline__cc:hover { background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
+.phone-outline__cc:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.phone-outline__iso { color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.phone-outline__dial { font-weight: 500; }
+.phone-outline__caret { flex: none; color: var(--muted, #666e7b); transition: transform .15s; }
+.phone-outline__cc[aria-expanded="true"] .phone-outline__caret { transform: rotate(180deg); }
+.phone-outline__sr, .phone-outline__live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.phone-outline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0 calc(12px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.phone-outline__field:focus-visible { outline: none; }
+.phone-outline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.phone-outline__spin { flex: none; align-self: center; box-sizing: border-box; width: 14px; height: 14px; margin-inline: 4px calc(12px * var(--_k)); border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: phone-outline-spin .8s linear infinite; }
+@keyframes phone-outline-spin { to { transform: rotate(360deg); } }
+.phone-outline__pop { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 4px; width: max(100%, 280px); max-width: calc(100vw - 16px); padding: 4px; border-radius: 10px; border: 1px solid var(--line, #e5e7eb); background: var(--bg, #ffffff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); }
+.phone-outline__pop[hidden] { display: none; }
+.phone-outline__search { display: flex; align-items: center; gap: 8px; padding-inline: 8px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); }
+.phone-outline__search:has(.phone-outline__find:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 6px; }
+.phone-outline__glass { flex: none; }
+.phone-outline__find { flex: 1; box-sizing: border-box; min-width: 0; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--fg, #111318); font: inherit; }
+.phone-outline__find:focus-visible { outline: none; }
+.phone-outline__find::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.phone-outline__list { max-height: 252px; overflow-y: auto; overscroll-behavior: contain; }
+.phone-outline__option { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 36px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.phone-outline__option[hidden] { display: none; }
+.phone-outline__option:hover, .phone-outline__option--active { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #ffffff)); }
+.phone-outline__option[aria-selected="true"] { font-weight: 600; }
+.phone-outline__check { flex: none; color: var(--accent, #2f62e8); visibility: hidden; }
+.phone-outline__option[aria-selected="true"] .phone-outline__check { visibility: visible; }
+.phone-outline__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.phone-outline__meta { flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.phone-outline__note { margin: 0; padding: 10px 8px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 13px; }
+.phone-outline__msg { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.phone-outline__msg svg { width: 14px; height: 14px; margin-inline-end: 6px; vertical-align: -3px; }
+.phone-outline__e164 { display: block; }
+.phone-outline__num { color: var(--fg, #111318); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.phone-outline__ext { padding-inline: calc(10px * var(--_k)); }
+.phone-outline__control:has(.phone-outline__field[aria-invalid="true"]) { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.phone-outline__control:has(.phone-outline__field[aria-invalid="true"]:focus-visible) { outline-color: var(--danger, #b42318); }
+.phone-outline:has(.phone-outline__field[aria-invalid="true"]) .phone-outline__msg { color: var(--danger, #b42318); font-weight: 500; }
+.phone-outline:has(.phone-outline__field:disabled) .phone-outline__label { color: var(--muted, #666e7b); }
+.phone-outline__control:has(.phone-outline__field:disabled) { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; }
+.phone-outline__field:disabled, .phone-outline__cc:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.phone-outline__control:has(.phone-outline__field[readonly]) { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.phone-outline__control:has(.phone-outline__field[readonly]:focus-visible) { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.phone-outline__cc[aria-readonly="true"] { cursor: default; }
+.phone-outline__cc[aria-readonly="true"] .phone-outline__caret { display: none; }
+.phone-outline__cc:disabled:hover, .phone-outline__cc[aria-readonly="true"]:hover { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .phone-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .phone-outline__control, .phone-outline__cc, .phone-outline__caret { transition: none; } }
+@media (forced-colors: active) { .phone-outline__control, .phone-outline__pop { border: 1px solid CanvasText; } .phone-outline__control:has(.phone-outline__field:focus-visible), .phone-outline__cc:focus-visible, .phone-outline__search:has(.phone-outline__find:focus-visible) { outline: 2px solid Highlight; } .phone-outline__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .phone-outline__option[aria-selected="true"] .phone-outline__check { color: Highlight; } }

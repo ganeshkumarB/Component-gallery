@@ -1,0 +1,44 @@
+/* UI Gallery · Code inputs · Brutalist · https://ganeshkumarb.github.io/Component-gallery/code/#look-brutalist */
+.otp-brutalist { --_k: var(--density, 1); --_n: 6;  container-type: inline-size; display: grid; gap: calc(8px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.otp-brutalist--backup { --_n: 8; }
+.otp-brutalist__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.otp-brutalist__control { position: relative; display: flex; align-items: center; gap: calc(12px * var(--_k)); min-width: 0; }
+.otp-brutalist__field { box-sizing: border-box; min-width: 0; margin: 0; color: var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; caret-color: var(--accent, #2f62e8); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.otp-brutalist__field:focus-visible { outline: none; }
+.otp-brutalist__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.otp-brutalist__field[readonly] { cursor: default; }
+.otp-brutalist--verifying .otp-brutalist__field { cursor: progress; }
+.otp-brutalist__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); pointer-events: none; }
+.otp-brutalist--success .otp-brutalist__status { color: var(--success, #067647); }
+.otp-brutalist__spin { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: otp-brutalist-spin .8s linear infinite; }
+@keyframes otp-brutalist-spin { to { transform: rotate(360deg); } }
+.otp-brutalist__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.otp-brutalist__msg:empty { display: none; }
+.otp-brutalist__msg svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.otp-brutalist:has(.otp-brutalist__field[aria-invalid="true"]) .otp-brutalist__msg, .otp-brutalist:has(.otp-brutalist__field:disabled) .otp-brutalist__msg { color: var(--danger, #b42318); font-weight: 500; }
+.otp-brutalist--success .otp-brutalist__msg { color: var(--success, #067647); font-weight: 500; }
+.otp-brutalist__foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.otp-brutalist__alt { margin-inline-start: auto; }
+.otp-brutalist__resend, .otp-brutalist__alt { min-height: 32px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: 4px; background: transparent; color: var(--accent, #2f62e8); font: inherit; font-weight: 500; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.otp-brutalist__resend:hover, .otp-brutalist__alt:hover { text-decoration-thickness: 2px; }
+.otp-brutalist__resend:focus-visible, .otp-brutalist__alt:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.otp-brutalist__resend:active, .otp-brutalist__alt:active { color: var(--fg, #111318); }
+.otp-brutalist__resend[aria-disabled="true"], .otp-brutalist__resend:disabled { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; text-decoration: none; cursor: not-allowed; }
+.otp-brutalist__control { overflow: hidden; }
+.otp-brutalist__field { --_p: min(calc(2.2em * var(--_k)), calc((100cqi - 32px) / var(--_n))); --_w: calc(var(--_p) * .84); --_r: 4px; --_s: calc(var(--_n) * var(--_p) - var(--_p) + var(--_w)); --_sw: calc(var(--_s) + 2 * var(--_r)); --_edge: var(--muted, #666e7b); --_fill: transparent; --_bw: 1px; --_ring: transparent; flex: none; width: calc(var(--_r) + (var(--_w) - 1ch) / 2 + var(--_n) * var(--_p) + 2px); height: calc(max(36px, var(--_p)) + 2 * var(--_r)); margin-inline-end: calc(var(--_sw) - var(--_r) - (var(--_w) - 1ch) / 2 - var(--_n) * var(--_p) - 2px); padding: 0 0 0 calc(var(--_r) + (var(--_w) - 1ch) / 2); border: 0; border-radius: 0; background: linear-gradient(var(--_ring), var(--_ring)) 0 0 / var(--_sw) 2px no-repeat, linear-gradient(var(--_ring), var(--_ring)) 0 100% / var(--_sw) 2px no-repeat, linear-gradient(var(--_ring), var(--_ring)) 0 0 / 2px 100% no-repeat, linear-gradient(var(--_ring), var(--_ring)) calc(var(--_sw) - 2px) 0 / 2px 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 var(--_bw), var(--_fill) 0 calc(var(--_w) - var(--_bw)), transparent 0 var(--_p)) var(--_r) calc(var(--_r) + var(--_bw)) / var(--_s) calc(100% - 2 * var(--_r) - 2 * var(--_bw)) no-repeat, repeating-linear-gradient(90deg, var(--_edge) 0 var(--_w), transparent 0 var(--_p)) var(--_r) var(--_r) / var(--_s) calc(100% - 2 * var(--_r)) no-repeat, repeating-linear-gradient(90deg, var(--_shadow) 0 var(--_w), transparent 0 var(--_p)) calc(var(--_r) + 3px) calc(var(--_r) + 3px) / var(--_s) calc(100% - 2 * var(--_r)) no-repeat, linear-gradient(var(--_card), var(--_card)) 0 0 / var(--_sw) 100% no-repeat; font-size: 22px; letter-spacing: calc(var(--_p) - 1ch); }
+.otp-brutalist__field:hover { --_edge: var(--fg, #111318); }
+.otp-brutalist__field:focus-visible { --_edge: var(--accent, #2f62e8); --_ring: var(--accent, #2f62e8); }
+.otp-brutalist__field[aria-invalid="true"] { --_edge: var(--danger, #b42318); --_bw: 2px; }
+.otp-brutalist--success .otp-brutalist__field { --_edge: var(--success, #067647); }
+.otp-brutalist__field[readonly] { --_fill: var(--bg-2, #f4f5f7); }
+.otp-brutalist__field[readonly]:focus-visible { --_edge: var(--muted, #666e7b); --_ring: var(--muted, #666e7b); }
+.otp-brutalist__field:disabled { --_edge: var(--line, #e5e7eb); --_fill: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }
+.otp-brutalist__field { --_edge: #111111; --_fill: #fef3c7; --_shadow: #111111; --_card: #ffffff; --_bw: 2px; color: #111111; caret-color: #111111; }
+.otp-brutalist__field:hover { --_edge: #111111; --_fill: #fde68a; }
+.otp-brutalist__field:focus-visible { --_edge: #111111; --_fill: #fde047; }
+.otp-brutalist__field[aria-invalid="true"] { --_edge: #b42318; --_shadow: #b42318; }
+.otp-brutalist--success .otp-brutalist__field { --_edge: #067647; --_shadow: #067647; }
+.otp-brutalist__field[readonly] { --_fill: #f3f4f6; }
+.otp-brutalist__field:disabled { --_edge: #6b7280; --_fill: #e5e7eb; --_shadow: transparent; color: #4b5563; }
+@media (prefers-reduced-motion: reduce) { .otp-brutalist__spin { animation: none; border-top-color: var(--muted, #666e7b); } .otp-brutalist__field { transition: none; } }
+@media (forced-colors: active) { .otp-brutalist .otp-brutalist__field { forced-color-adjust: none; --_edge: CanvasText; --_fill: Canvas; --_card: Canvas; --_shadow: transparent; background-color: Canvas; color: CanvasText; caret-color: CanvasText; } .otp-brutalist .otp-brutalist__field:focus-visible { --_ring: Highlight; --_edge: Highlight; } .otp-brutalist .otp-brutalist__field[aria-invalid="true"] { --_edge: CanvasText; } .otp-brutalist .otp-brutalist__field:disabled { --_edge: GrayText; color: GrayText; } .otp-brutalist__resend[aria-disabled="true"] { color: GrayText; } }

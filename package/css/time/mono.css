@@ -1,0 +1,51 @@
+/* UI Gallery · Time pickers · Mono · https://ganeshkumarb.github.io/Component-gallery/time/#look-mono */
+.time-mono { --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: 8px; --_or: 6px; --_h: 36px; --_fr: 6px; --_or: 4px; position: relative; display: inline-grid; gap: 6px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.time-mono--range { width: 320px; }
+.time-mono__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.time-mono__control { display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: calc(12px * var(--_k)); border-radius: var(--_fr); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.time-mono__icon { flex: none; color: var(--muted, #666e7b); transition: color .15s; }
+.time-mono:has(.time-mono__field[aria-expanded="true"]) .time-mono__icon { color: var(--accent, #2f62e8); }
+.time-mono__field { flex: 1 1 0; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+.time-mono__field:focus-visible { outline: none; }
+.time-mono__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.time-mono__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.time-mono__dash { flex: none; color: var(--muted, #666e7b); }
+.time-mono__zone { flex: none; padding: 1px 6px; border-radius: 4px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; line-height: 16px; white-space: nowrap; unicode-bidi: isolate; }
+.time-mono:dir(rtl) .time-mono__zone { direction: ltr; }
+.time-mono__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.time-mono__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.time-mono:has(.time-mono__field[aria-invalid="true"]) .time-mono__control { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.time-mono:has(.time-mono__field[aria-invalid="true"]) .time-mono__msg { color: var(--danger, #b42318); font-weight: 500; }
+.time-mono:has(.time-mono__field:disabled) { color: var(--muted, #666e7b); }
+.time-mono:has(.time-mono__field:disabled) .time-mono__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; opacity: .7; cursor: not-allowed; }
+.time-mono:has(.time-mono__field[readonly]) .time-mono__control { border-color: transparent; background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: default; }
+.time-mono:has(.time-mono__field[readonly]:focus-visible) .time-mono__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.time-mono__pop { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; min-width: 100%; width: max-content; max-width: calc(100vw - 16px); padding: calc(4px * var(--_k)); animation: time-mono-in .12s ease-out; }
+.time-mono__pop[hidden] { display: none; }
+@keyframes time-mono-in { from { opacity: 0; transform: translateY(-4px); } }
+.time-mono--range .time-mono__pop { min-width: 220px; }
+.time-mono--range:has(.time-mono__dash ~ .time-mono__field[aria-expanded="true"]) .time-mono__pop { inset-inline: auto 0; }
+.time-mono__list { position: relative; display: grid; gap: 1px; max-height: calc(var(--_row) * 6.5 * var(--_k)); margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.time-mono__option { display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_row) * var(--_k)); padding-inline: calc(8px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_or); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.time-mono__check { flex: none; visibility: hidden; }
+.time-mono__option:not([aria-selected="true"]):not([aria-disabled="true"]):hover { background: var(--bg-2, #f4f5f7); }
+.time-mono__option:not([aria-disabled="true"]):active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.time-mono__option--active { outline: 2px solid var(--_ring, var(--accent, #2f62e8)); outline-offset: -2px; }
+.time-mono__option[aria-selected="true"] { background: var(--_sel, color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff))); color: var(--_on, var(--fg, #111318)); font-weight: 600; }
+.time-mono__option[aria-selected="true"] .time-mono__check { visibility: visible; }
+.time-mono__dur, .time-mono__meta { margin-inline-start: auto; padding-inline-start: 12px; color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); font-size: 12px; font-weight: 400; }
+.time-mono__dur + .time-mono__meta { margin-inline-start: 0; }
+.time-mono__option[aria-selected="true"] :is(.time-mono__dur, .time-mono__meta) { color: inherit; }
+.time-mono__option[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.time-mono__option[aria-disabled="true"] .time-mono__time { text-decoration: line-through; }
+.time-mono--s { --_k: calc(.89 * var(--density, 1)); }
+.time-mono--l { --_k: calc(1.22 * var(--density, 1)); }
+.time-mono__field, .time-mono__list, .time-mono__zone { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.time-mono__time { min-width: 8ch; text-align: end; }
+.time-mono__control { border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
+.time-mono__control:hover { border-color: var(--fg, #111318); }
+.time-mono:has(.time-mono__field[aria-expanded="true"]) .time-mono__control { border-color: var(--fg, #111318); }
+.time-mono:has(.time-mono__field:focus-visible) .time-mono__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.time-mono__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }
+@media (prefers-reduced-motion: reduce) { .time-mono__pop { animation: none; } .time-mono__control, .time-mono__icon { transition: none; } }
+@media (forced-colors: active) { .time-mono__control, .time-mono__pop { border: 1px solid CanvasText; } .time-mono:has(.time-mono__field:focus-visible) .time-mono__control { outline: 2px solid Highlight; } .time-mono__option--active { outline: 2px solid Highlight; } .time-mono__option[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } .time-mono__option[aria-selected="true"].time-mono__option--active { outline-color: CanvasText; } }

@@ -26,7 +26,7 @@ is fixed (March 2025, today the 12th) so every render is the same.
 import html as _h
 import re as _re
 
-ERR = "#e5484d"
+ERR = "var(--danger, #b42318)"
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
          "prev": '<path d="m15 6-6 6 6 6"/>',

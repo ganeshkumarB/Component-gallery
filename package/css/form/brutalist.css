@@ -1,0 +1,79 @@
+/* UI Gallery · Form sections · Brutalist · https://ganeshkumarb.github.io/Component-gallery/form/#look-brutalist */
+.form-brutalist { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: color-mix(in srgb, var(--_muted) 85%, var(--_bg)); --_ring: var(--_accent); --_r: 8px; --_max: 720px; --_col: 240px; box-sizing: border-box; display: grid; gap: calc(20px * var(--_k)); max-width: var(--_max); margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: anywhere; }
+.form-brutalist__head { display: grid; gap: 4px; min-width: 0; }
+.form-brutalist__title { margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; }
+.form-brutalist__desc { max-width: 60ch; margin: 0; color: var(--_muted); }
+.form-brutalist__body { display: grid; gap: calc(20px * var(--_k)); min-width: 0; }
+.form-brutalist__grid { display: grid; gap: calc(16px * var(--_k)) calc(20px * var(--_k)); margin: 0; }
+.form-brutalist--cols .form-brutalist__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_col)), 1fr)); }
+.form-brutalist__field { display: grid; align-content: start; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.form-brutalist__field--wide { grid-column: 1 / -1; }
+.form-brutalist__label { float: left; width: 100%; padding: 0; color: var(--_fg); font-weight: 500; }
+.form-brutalist__mark { color: var(--_muted); font-weight: 400; }
+.form-brutalist__control { display: grid; gap: 6px; min-width: 0; margin: 0; }
+.form-brutalist__hint { margin: 0; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.form-brutalist__input { box-sizing: border-box; width: 100%; min-height: calc(40px * var(--_k)); margin: 0; padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; transition: border-color .15s, box-shadow .15s; }
+.form-brutalist__input:hover:not(:disabled) { border-color: var(--_fg); }
+.form-brutalist__input:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-brutalist__input[aria-invalid="true"] { border-color: var(--_danger); box-shadow: inset 0 0 0 1px var(--_danger); }
+.form-brutalist__input:disabled { border-color: color-mix(in srgb, var(--_muted) 40%, transparent); background: var(--_bg2); color: var(--_muted); cursor: not-allowed; }
+.form-brutalist__input[type="email"]:dir(rtl) { direction: ltr; text-align: right; }
+.form-brutalist__pick { position: relative; display: grid; }
+.form-brutalist__pick::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(15px * var(--_k)); width: 7px; height: 7px; margin-top: -6px; border: solid var(--_muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.form-brutalist__pick .form-brutalist__input { -webkit-appearance: none; appearance: none; padding-inline-end: calc(36px * var(--_k)); cursor: pointer; }
+.form-brutalist__pick:has(.form-brutalist__input:disabled)::after { opacity: .5; }
+.form-brutalist__options { display: grid; gap: calc(8px * var(--_k)); }
+.form-brutalist__option { display: flex; align-items: flex-start; gap: 10px; min-height: 24px; cursor: pointer; }
+.form-brutalist__radio { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--_accent); cursor: inherit; }
+.form-brutalist__radio:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-brutalist__option:has(.form-brutalist__radio:disabled) { color: var(--_muted); cursor: not-allowed; }
+.form-brutalist__msg { display: flex; gap: 6px; margin: 0; color: var(--_danger); font-size: 13px; font-weight: 500; line-height: 18px; }
+.form-brutalist__msg svg, .form-brutalist__notice svg, .form-brutalist__sumtitle svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.form-brutalist__summary { display: grid; gap: 8px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_danger) 40%, var(--_bg)); border-inline-start: 4px solid var(--_danger); border-radius: var(--_r); background: color-mix(in srgb, var(--_danger) 6%, var(--_bg)); }
+.form-brutalist__summary:focus { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-brutalist__summary[hidden], .form-brutalist__msg[hidden] { display: none; }
+.form-brutalist__sumtitle { display: flex; gap: 8px; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.form-brutalist__sumtitle svg { color: var(--_danger); }
+.form-brutalist__sumlist { display: grid; gap: 4px; margin: 0; padding-inline-start: 44px; }
+.form-brutalist__sumlink { color: var(--_danger); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.form-brutalist__sumlink:hover { text-decoration-thickness: 2px; }
+.form-brutalist__sumlink:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; border-radius: 2px; }
+.form-brutalist__notice { display: flex; gap: 8px; margin: 0; padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_r); background: var(--_bg2); color: var(--_fg); font-size: 13px; line-height: 18px; }
+.form-brutalist__notice svg { color: var(--_muted); }
+.form-brutalist--ro .form-brutalist__field { padding-bottom: calc(12px * var(--_k)); border-bottom: 1px solid var(--_line); }
+.form-brutalist--ro .form-brutalist__label { color: var(--_muted); font-size: 13px; font-weight: 400; line-height: 18px; }
+.form-brutalist__value { color: var(--_fg); }
+.form-brutalist__value--empty { color: var(--_muted); font-style: italic; }
+.form-brutalist__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: calc(16px * var(--_k)); border-top: 1px solid var(--_line); }
+.form-brutalist__status { display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-width: 0; margin: 0; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.form-brutalist__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-inline-start: auto; }
+.form-brutalist[data-state="dirty"] .form-brutalist__status { color: var(--_fg); }
+.form-brutalist[data-state="dirty"] .form-brutalist__status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--_warn); }
+.form-brutalist[data-state="saving"] .form-brutalist__status::before { content: ""; flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: form-brutalist-spin .7s linear infinite; }
+@keyframes form-brutalist-spin { to { transform: rotate(1turn); } }
+.form-brutalist[data-state="saved"] .form-brutalist__status { color: var(--_success); }
+.form-brutalist[data-state="saved"] .form-brutalist__status::before { content: ""; flex: none; width: 5px; height: 10px; margin: -3px 3px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.form-brutalist[data-state="error"] .form-brutalist__status { color: var(--_danger); font-weight: 500; }
+.form-brutalist[data-state="error"] .form-brutalist__status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.form-brutalist__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }
+.form-brutalist__btn:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--_bg2); }
+.form-brutalist__btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+.form-brutalist__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.form-brutalist__btn--primary { border-color: var(--_accent); background: var(--_accent); color: var(--_on); }
+.form-brutalist__btn--primary:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_accent) 86%, var(--_fg)); }
+.form-brutalist__btn:disabled { opacity: .55; cursor: not-allowed; }
+.form-brutalist__btn[aria-disabled="true"] { cursor: progress; }
+.form-brutalist:not([data-state="dirty"]):not([data-state="error"]) .form-brutalist__btn--discard { display: none; }
+@media (pointer: coarse) { .form-brutalist__input, .form-brutalist__btn { min-height: 44px; } }
+.form-brutalist { --_bg: #fffdf5; --_bg2: #f1ead2; --_fg: #111111; --_muted: #4d4a42; --_line: #111111; --_accent: #111111; --_on: #fffdf5; --_danger: #b42318; --_success: #067647; --_warn: #b54708; --_edge: #111111; --_ring: #2f62e8; --_r: 0; color-scheme: light; padding: calc(20px * var(--_k)); border: 2px solid #111111; background: var(--_bg); box-shadow: 6px 6px 0 #111111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.form-brutalist__title { font-size: 18px; text-transform: uppercase; letter-spacing: .03em; }
+.form-brutalist__input { border-width: 2px; }
+.form-brutalist__input:hover:not(:disabled) { box-shadow: 3px 3px 0 #111111; }
+.form-brutalist__summary { border: 2px solid #111111; border-inline-start-width: 8px; border-inline-start-color: var(--_danger); background: #ffe8e1; }
+.form-brutalist__bar { border-top-width: 2px; }
+.form-brutalist__btn { border: 2px solid #111111; box-shadow: 3px 3px 0 #111111; }
+.form-brutalist__btn--primary { background: #ffd60a; color: #111111; }
+.form-brutalist__btn--primary:hover:not(:disabled):not([aria-disabled="true"]) { background: #ffe34d; }
+.form-brutalist__btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
+@media (prefers-reduced-motion: reduce) { .form-brutalist__input, .form-brutalist__btn { transition: none; } .form-brutalist__btn:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .form-brutalist[data-state="saving"] .form-brutalist__status::before { animation: none; } }
+@media (forced-colors: active) { .form-brutalist__input, .form-brutalist__btn { border: 1px solid ButtonText; } .form-brutalist__btn--primary { border-width: 2px; } .form-brutalist__input:disabled { border-color: GrayText; } .form-brutalist__input[aria-invalid="true"] { border-width: 2px; } .form-brutalist__summary, .form-brutalist__notice { border: 1px solid CanvasText; } .form-brutalist__input:focus-visible, .form-brutalist__btn:focus-visible, .form-brutalist__radio:focus-visible, .form-brutalist__sumlink:focus-visible, .form-brutalist__summary:focus { outline-color: Highlight; } .form-brutalist[data-state="dirty"] .form-brutalist__status::before, .form-brutalist[data-state="error"] .form-brutalist__status::before { forced-color-adjust: none; background: CanvasText; } }

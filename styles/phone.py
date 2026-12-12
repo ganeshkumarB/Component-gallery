@@ -1,0 +1,28 @@
+"""Phone inputs, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+styles/_phone_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of each
+look (for counts and styles.css); there are no hand-built patterns yet."""
+import importlib.util as _u
+from pathlib import Path as _P
+
+_spec = _u.spec_from_file_location("_phone_model", _P(__file__).with_name("_phone_model.py"))
+MODEL = _u.module_from_spec(_spec)
+_spec.loader.exec_module(MODEL)
+
+COMPONENT = dict(
+    slug="phone",
+    name="Phone inputs",
+    short="Phone",
+    prefix="phone",
+    blurb="Phone numbers covered end to end: a searchable country list, formatting as people type, paste that sets the country, length checks, extensions and E.164.",
+    families=MODEL.FAMILIES,
+)
+
+LOOK_STYLES = [
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "phone"],
+         html=MODEL.preview(L), css=MODEL.look_css(L), note=L["note"], look=True)
+    for L in MODEL.LOOKS
+]
+
+PATTERNS = []
+
+STYLES = LOOK_STYLES + PATTERNS

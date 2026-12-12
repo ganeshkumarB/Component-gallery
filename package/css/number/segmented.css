@@ -1,0 +1,40 @@
+/* UI Gallery · Number inputs · Segmented · https://ganeshkumarb.github.io/Component-gallery/number/#look-segmented */
+.num-segmented { --_k: var(--density, 1); display: grid; gap: 6px; box-sizing: border-box; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.num-segmented--s { --_k: calc(.8 * var(--density, 1)); }
+.num-segmented--l { --_k: calc(1.2 * var(--density, 1)); }
+.num-segmented--l .num-segmented__field { font-size: 16px; }
+.num-segmented__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.num-segmented__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.num-segmented__control { display: flex; align-items: stretch; box-sizing: border-box; min-height: calc(40px * var(--_k)); gap: calc(4px * var(--_k)); }
+.num-segmented__box { flex: 1; display: flex; align-items: center; box-sizing: border-box; min-width: 0; cursor: text; }
+.num-segmented__box { border-radius: 8px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #ffffff); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.num-segmented__field { flex: 1; align-self: stretch; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0 calc(12px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; text-align: start; }
+.num-segmented__field:focus-visible { outline: none; }
+.num-segmented__affix { flex: none; padding-inline: calc(12px * var(--_k)) calc(4px * var(--_k)); color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }
+.num-segmented__field + .num-segmented__affix { padding-inline: 0 calc(12px * var(--_k)); }
+.num-segmented__affix + .num-segmented__field { padding-inline-start: 0; }
+.num-segmented__field:has(+ .num-segmented__affix) { padding-inline-end: calc(4px * var(--_k)); }
+.num-segmented__step { flex: none; display: grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); min-width: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--fg, #111318); font: inherit; cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; width: calc(40px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: var(--bg-2, #f4f5f7); }
+.num-segmented__step svg { width: 16px; height: 16px; }
+.num-segmented__step:not(:disabled):hover { border-color: var(--fg, #111318); background: color-mix(in srgb, var(--bg-2, #f4f5f7) 85%, var(--fg, #111318)); }
+.num-segmented__step:not(:disabled):active { background: color-mix(in srgb, var(--bg-2, #f4f5f7) 70%, var(--fg, #111318)); }
+.num-segmented__step:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.num-segmented__step:disabled { color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); cursor: not-allowed; }
+.num-segmented--split .num-segmented__box:not(:has(.num-segmented__affix)) .num-segmented__field { text-align: center; }
+.num-segmented__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.num-segmented__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.num-segmented:not(:has(.num-segmented__field[aria-invalid="true"])) .num-segmented__msg svg { display: none; }
+.num-segmented:has(.num-segmented__box:hover) .num-segmented__box { border-color: var(--fg, #111318); }
+.num-segmented:has(.num-segmented__field:focus-visible) .num-segmented__box { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.num-segmented:has(.num-segmented__field[aria-invalid="true"]) .num-segmented__box { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.num-segmented:has(.num-segmented__field[aria-invalid="true"]:focus-visible) .num-segmented__box { outline-color: var(--danger, #b42318); }
+.num-segmented:has(.num-segmented__field[aria-invalid="true"]) .num-segmented__msg { color: var(--danger, #b42318); font-weight: 500; }
+.num-segmented:has(.num-segmented__field:disabled) { color: var(--muted, #666e7b); }
+.num-segmented:has(.num-segmented__field:disabled) .num-segmented__box { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.num-segmented__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.num-segmented:has(.num-segmented__field[readonly]) .num-segmented__box { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.num-segmented:has(.num-segmented__field[readonly]:focus-visible) .num-segmented__box { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+.num-segmented__step:disabled { border-color: var(--line, #e5e7eb); background: transparent; }
+@media (pointer: coarse) { .num-segmented { --_k: max(1.2, var(--density, 1)); } .num-segmented__control { min-height: max(44px, calc(40px * var(--_k))); } .num-segmented__field { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .num-segmented__box, .num-segmented__step { transition: none; } }
+@media (forced-colors: active) { .num-segmented__box { border: 1px solid CanvasText; } .num-segmented:has(.num-segmented__field:focus-visible) .num-segmented__box { outline: 2px solid Highlight; outline-offset: 2px; } .num-segmented__step { border-color: CanvasText; } .num-segmented__step:disabled { color: GrayText; } }

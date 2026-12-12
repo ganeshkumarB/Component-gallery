@@ -1,0 +1,42 @@
+/* UI Gallery · Number inputs · Ledger · https://ganeshkumarb.github.io/Component-gallery/number/#look-ledger */
+.num-ledger { --_k: var(--density, 1); display: grid; gap: 6px; box-sizing: border-box; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.num-ledger--s { --_k: calc(.8 * var(--density, 1)); }
+.num-ledger--l { --_k: calc(1.2 * var(--density, 1)); }
+.num-ledger--l .num-ledger__field { font-size: 16px; }
+.num-ledger__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.num-ledger__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.num-ledger__control { display: flex; align-items: stretch; box-sizing: border-box; min-height: calc(32px * var(--_k)); overflow: hidden;  }
+.num-ledger__box { flex: 1; display: flex; align-items: center; box-sizing: border-box; min-width: 0; cursor: text; }
+.num-ledger__control { border-radius: 4px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #ffffff); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.num-ledger__field { flex: 1; align-self: stretch; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 0 calc(8px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; text-align: end; }
+.num-ledger__field:focus-visible { outline: none; }
+.num-ledger__affix { flex: none; padding-inline: calc(8px * var(--_k)) calc(4px * var(--_k)); color: var(--muted, #666e7b); font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.num-ledger__field + .num-ledger__affix { padding-inline: 0 calc(8px * var(--_k)); }
+.num-ledger__affix + .num-ledger__field { padding-inline-start: 0; }
+.num-ledger__field:has(+ .num-ledger__affix) { padding-inline-end: calc(4px * var(--_k)); }
+.num-ledger__step { flex: none; display: grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); min-width: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--fg, #111318); font: inherit; cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; width: calc(28px * var(--_k)); }
+.num-ledger__step svg { width: 16px; height: 16px; }
+.num-ledger__step:not(:disabled):hover { background: var(--bg-2, #f4f5f7); }
+.num-ledger__step:not(:disabled):active { background: color-mix(in srgb, var(--bg-2, #f4f5f7) 80%, var(--fg, #111318)); }
+.num-ledger__step:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.num-ledger__step:disabled { color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); cursor: not-allowed; }
+.num-ledger--split .num-ledger__step--down { border-inline-end: 1px solid var(--line, #e5e7eb); }
+.num-ledger--split .num-ledger__step--up, .num-ledger--end .num-ledger__step { border-inline-start: 1px solid var(--line, #e5e7eb); }
+.num-ledger__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.num-ledger__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.num-ledger:not(:has(.num-ledger__field[aria-invalid="true"])) .num-ledger__msg svg { display: none; }
+.num-ledger:has(.num-ledger__box:hover) .num-ledger__control { border-color: var(--fg, #111318); }
+.num-ledger:has(.num-ledger__field:focus-visible) .num-ledger__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.num-ledger:has(.num-ledger__field[aria-invalid="true"]) .num-ledger__control { border-color: var(--danger, #b42318); background: color-mix(in srgb, var(--danger, #b42318) 6%, var(--bg, #ffffff)); }
+.num-ledger:has(.num-ledger__field[aria-invalid="true"]:focus-visible) .num-ledger__control { outline-color: var(--danger, #b42318); }
+.num-ledger:has(.num-ledger__field[aria-invalid="true"]) .num-ledger__msg { color: var(--danger, #b42318); font-weight: 500; }
+.num-ledger:has(.num-ledger__field:disabled) { color: var(--muted, #666e7b); }
+.num-ledger:has(.num-ledger__field:disabled) .num-ledger__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.num-ledger__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.num-ledger:has(.num-ledger__field[readonly]) .num-ledger__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.num-ledger:has(.num-ledger__field[readonly]:focus-visible) .num-ledger__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+@media (hover: hover) { .num-ledger__step { opacity: 0; } }
+.num-ledger:has(.num-ledger__box:hover, .num-ledger__step:hover, .num-ledger__field:focus) .num-ledger__step { opacity: 1; }
+@media (pointer: coarse) { .num-ledger { --_k: max(1.2, var(--density, 1)); } .num-ledger__control { min-height: max(44px, calc(32px * var(--_k))); } .num-ledger__field { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .num-ledger__control, .num-ledger__step { transition: none; } }
+@media (forced-colors: active) { .num-ledger__control { border: 1px solid CanvasText; } .num-ledger:has(.num-ledger__field:focus-visible) .num-ledger__control { outline: 2px solid Highlight; outline-offset: 2px; } .num-ledger__step { border-color: CanvasText; } .num-ledger__step:disabled { color: GrayText; } }

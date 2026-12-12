@@ -31,7 +31,7 @@ is placed under the field; the gallery shows it in the flow so the canvas fits i
 import html as _h
 import re as _re
 
-ERR = "#e5484d"
+ERR = "var(--danger, #b42318)"
 META = "color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318))"
 SVG = '<svg class="{cls}" aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"caret": '<path d="m6 9 6 6 6-6"/>',

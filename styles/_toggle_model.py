@@ -18,7 +18,7 @@ Geometry is in custom properties (--_w track width, --_h height, --_t thumb, --_
 import html as _h
 import re as _re
 
-ERR = "#e5484d"
+ERR = "var(--danger, #b42318)"
 SVG = '<svg{cls} aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
          "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',

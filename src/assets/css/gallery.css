@@ -172,6 +172,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .card__js { font: 500 10.5px/1.2 var(--ug-mono); color: var(--muted); letter-spacing: .02em; }
 .card__js::before { content: "·"; margin-right: 6px; }
 .card__js--needs { color: var(--fg); }
+.card__fam, .card__js { white-space: nowrap; }
+/* phones: five buttons leave no room for the name, so the buttons drop to their own row instead of squeezing it */
+@media (max-width: 600px) { .card__foot { flex-wrap: wrap; row-gap: 8px; } .card__id { flex: 1 1 auto; } }
 .card__act { display: flex; gap: 4px; flex: none; }
 .act { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s, border-color .15s; }
 .act:hover { color: var(--fg); border-color: color-mix(in srgb, var(--line) 40%, var(--muted)); }
@@ -588,6 +591,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* a date picker's calendar is placed under its field; in the gallery it sits in the flow so the canvas fits it */
 .specimen [data-ug="datepicker"] > [role="dialog"] { position: relative; inset: auto; margin-top: 2px; }
 .specimen > [data-ug="datepicker"]:has(> [role="dialog"]:not([hidden])) { width: auto; }
+.specimen [class^="phone-"] [class$="__pop"] { position: relative; top: auto; inset: auto; margin-top: 4px; }
+.specimen [data-ug="time"] > [class$="__pop"] { position: relative; inset: auto; margin-top: 2px; }
+.specimen > [data-ug="time"]:has(> [class$="__pop"]:not([hidden])) { width: auto; }
 /* uploads, sliders, trees and description lists take the specimen's width */
 .specimen:has(> [class^="upload-"]), .specimen:has(> [class^="slider-"]), .specimen:has(> [class^="tree-"] > [role="tree"]), .specimen:has(> [class^="desc-"]) { align-self: stretch; box-sizing: border-box; width: 100%; }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="upload-"]), .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="slider-"]) { width: 280px; }

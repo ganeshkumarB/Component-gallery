@@ -361,6 +361,8 @@ def code_dialog():
     <div class="code__tabs" role="tablist" aria-label="Language">
       <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="react">React</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="vue">Vue</button>
     </div>
     <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
     <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
@@ -414,6 +416,7 @@ def component_page(comp, comps):
 {code_dialog()}
 <script>window.UG = {{ component: "{esc(comp["slug"])}", styles: {payload} }};</script>
 <script src="{rel}assets/js/figma.js?v={VER}" defer></script>
+<script src="{rel}assets/js/formats.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
 {script_tag(comp, rel)}</body>
 </html>

@@ -148,7 +148,7 @@
     var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html";
     var showCode = function () {
       var s = UG.styles["insp-" + val("insp-look")]; if (!s) return;
-      codeEl.textContent = lang === "css" ? s.css : s.html;
+      codeEl.textContent = window.UGFormats ? UGFormats.get(s, lang) : (lang === "css" ? s.css : s.html);
       ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);
     };
@@ -156,9 +156,16 @@
       t.addEventListener("click", function () { lang = t.dataset.lang; showCode(); });
       t.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        e.preventDefault(); lang = lang === "html" ? "css" : "html"; showCode();
+        e.preventDefault();
+        var i = ctabs.map(function (x) { return x.dataset.lang; }).indexOf(lang), n = ctabs.length;
+        lang = ctabs[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].dataset.lang; showCode();
         ctabs.filter(function (x) { return x.dataset.lang === lang; })[0].focus();
       });
+    });
+    var codeCopy = $("[data-insp-copy]", insp);
+    if (codeCopy) codeCopy.addEventListener("click", function () {
+      var s = UG.styles["insp-" + val("insp-look")]; if (!s || !window.UGCopy) return;
+      UGCopy.copy(codeEl.textContent, function () { UGCopy.flash(codeCopy); UGCopy.say((window.UGFormats ? UGFormats.label[lang] : lang) + " copied · " + s.name); });
     });
     insp.addEventListener("change", function (e) { if (e.target.closest(".insp__panel, .insp__dock")) draw(); });
     /* canvas only: preview the field on the other theme, or at another width, without touching the page */

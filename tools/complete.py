@@ -202,8 +202,11 @@ def page(comp, comps, B):
             <div class="insp__tabs" role="tablist" aria-label="Code">
               <button type="button" role="tab" id="insp-tab-html" aria-selected="true" aria-controls="insp-code" data-lang="html">HTML</button>
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
+              <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
+              <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>
             </div>
             {js_note}
+            <button class="act" type="button" data-insp-copy aria-label="Copy the code shown">{ico("copy")}<span>Copy</span></button>
           </div>
           <pre class="insp__pre" id="insp-code" role="tabpanel" aria-labelledby="insp-tab-html" tabindex="0"><code data-insp-code>{esc(first)}</code></pre>
         </div>
@@ -374,8 +377,9 @@ def page(comp, comps, B):
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}
-<script>window.UG = Object.assign({{ component: "{esc(comp["slug"])}", componentName: {json.dumps(comp["name"])}, componentBlurb: {json.dumps(comp["blurb"])} }}, {payload});</script>
+<script>window.UG = Object.assign({{ component: "{esc(comp["slug"])}", componentName: {json.dumps(comp["name"])}, componentBlurb: {json.dumps(comp["blurb"])}, script: {json.dumps(js["file"] if js else None)} }}, {payload});</script>
 <script src="{rel}assets/js/figma.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/formats.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>

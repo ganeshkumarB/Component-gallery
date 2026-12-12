@@ -75,7 +75,7 @@
   var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";
   function render() {
     if (!current) return;
-    code.textContent = current[lang];
+    code.textContent = window.UGFormats ? UGFormats.get(current, lang) : current[lang];
     tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.lang === lang)); });
   }
   function open(id, from) {
@@ -94,9 +94,14 @@
     tabs.forEach(function (t) { t.addEventListener("click", function () { lang = t.dataset.lang; render(); }); });
     dlg.addEventListener("keydown", function (e) {
       if (e.target.getAttribute("role") !== "tab") return;
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); lang = lang === "html" ? "css" : "html"; render(); tabs.filter(function (t) { return t.dataset.lang === lang; })[0].focus(); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var i = tabs.map(function (t) { return t.dataset.lang; }).indexOf(lang), n = tabs.length;
+        lang = tabs[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].dataset.lang; render();
+        tabs.filter(function (t) { return t.dataset.lang === lang; })[0].focus();
+      }
     });
-    copyBtn.addEventListener("click", function () { if (!current) return; copy(current[lang], function () { flash(copyBtn); say(lang.toUpperCase() + " copied · " + current.name); }); });
+    copyBtn.addEventListener("click", function () { if (!current) return; copy(window.UGFormats ? UGFormats.get(current, lang) : current[lang], function () { flash(copyBtn); say((window.UGFormats ? UGFormats.label[lang] : lang.toUpperCase()) + " copied · " + current.name); }); });
     $("[data-close]", dlg).addEventListener("click", close);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); }); /* click on the backdrop */
     dlg.addEventListener("close", function () { if (opener && document.contains(opener)) opener.focus(); });

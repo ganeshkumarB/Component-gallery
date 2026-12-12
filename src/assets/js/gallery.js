@@ -25,6 +25,7 @@
     try { document.execCommand("copy"); } catch (e) {} ta.remove();
   }
   function flash(btn) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1200); }
+  window.UGCopy = { copy: copy, say: say, flash: flash };  /* shared with complete.js */
 
   var UG = window.UG; if (!UG) return; /* home page stops here */
   var styles = UG.styles;

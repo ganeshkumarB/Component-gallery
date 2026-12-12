@@ -1,8 +1,13 @@
-/* UI Gallery for Figma: builds a copied UI Gallery style as auto layout frames.
+/* UI Gallery for Figma: builds a copied UI Gallery style as auto layout frames, or a look with every state as a
+   component set (variants, text and icon properties, usage notes), and adds the design tokens as variables.
    The site's Figma button copies SVG with a layout tree inside <metadata id="ug-layout">;
    ui.html reads that tree and sends it here. Schema: see src/assets/js/figma.js (toTree). */
 
-figma.showUI(__html__, { width: 300, height: 196, themeColors: true });
+figma.showUI(__html__, { width: 320, height: 300, themeColors: true });
+
+/* the design tokens, written in by tools/build.py when it zips the plugin: primitives, and per mode each
+   semantic name with its value and the primitive it points at */
+var TOKENS = /*@TOKENS*/null;
 
 var WEIGHTS = {
   100: ["Thin", "Hairline"], 200: ["ExtraLight", "Extra Light", "UltraLight"], 300: ["Light"], 400: ["Regular", "Normal", "Book"],
@@ -56,7 +61,14 @@ function paint(p) {
   if (!type) return null;
   return { type: type, gradientTransform: p.m, gradientStops: p.st.map(function (s) { return { position: Math.min(1, Math.max(0, s.p)), color: { r: s.c.r, g: s.c.g, b: s.c.b, a: s.c.a == null ? 1 : s.c.a } }; }) };
 }
-function paints(list) { return (list || []).map(paint).filter(Boolean); }
+var BIND = null; /* hex → variable, for the mode the style was copied in; null when the file has no UI Gallery variables */
+function hexOf(c) { return "#" + [c.r, c.g, c.b].map(function (v) { return ("0" + Math.round(v * 255).toString(16)).slice(-2); }).join(""); }
+function bound(p) {
+  if (!BIND || !p || p.type !== "SOLID") return p;
+  var v = BIND[hexOf(p.color)];
+  return v ? figma.variables.setBoundVariableForPaint(p, "color", v) : p;
+}
+function paints(list) { return (list || []).map(paint).filter(Boolean).map(bound); }
 function effects(list) {
   return (list || []).map(function (e) {
     if (e.k === "D" || e.k === "I") return { type: e.k === "D" ? "DROP_SHADOW" : "INNER_SHADOW", color: { r: e.c.r, g: e.c.g, b: e.c.b, a: e.c.a == null ? 1 : e.c.a }, offset: { x: e.x || 0, y: e.y || 0 }, radius: Math.max(0, e.b || 0), spread: e.s || 0, visible: true, blendMode: "NORMAL" };
@@ -75,7 +87,7 @@ function base(node, n) {
 function decorate(f, n) {
   f.fills = paints(n.fills);
   if (n.stroke) {
-    var sp = n.stroke.p ? paint(n.stroke.p) : paint({ k: "S", c: n.stroke.c });
+    var sp = bound(n.stroke.p ? paint(n.stroke.p) : paint({ k: "S", c: n.stroke.c }));
     if (sp) {
       f.strokes = [sp]; f.strokeAlign = "INSIDE";
       var w = n.stroke.w || [1, 1, 1, 1];
@@ -124,7 +136,7 @@ async function buildText(n) {
     var a = Math.max(0, Math.min(len, r.a)), b = Math.max(a, Math.min(len, r.b)); if (b <= a) return;
     t.setRangeFontName(a, b, r._font);
     if (r.s) t.setRangeFontSize(a, b, r.s);
-    if (r.c) t.setRangeFills(a, b, [{ type: "SOLID", color: rgb(r.c), opacity: r.c.a == null ? 1 : r.c.a }]);
+    if (r.c) t.setRangeFills(a, b, [bound({ type: "SOLID", color: rgb(r.c), opacity: r.c.a == null ? 1 : r.c.a })]);
     t.setRangeTextDecoration(a, b, r.d === "U" ? "UNDERLINE" : r.d === "S" ? "STRIKETHROUGH" : "NONE");
     if (r.ls) t.setRangeLetterSpacing(a, b, { value: r.ls, unit: "PIXELS" });
     t.setRangeLineHeight(a, b, r.lh ? { value: r.lh, unit: "PIXELS" } : { unit: "AUTO" });
@@ -174,21 +186,147 @@ function settle(node, n) {
   if (sz.v === "HUG") try { node.layoutSizingVertical = "HUG"; } catch (e) {}
 }
 
+/* ---- variables: "UI Gallery primitives" (raw colours) and "UI Gallery theme" (semantic names, Light and Dark
+   modes, pointing at the primitives). Running it again updates the values instead of adding copies. */
+var PRIM = "UI Gallery primitives", THEME = "UI Gallery theme";
+function rgbHex(h) { return { r: parseInt(h.substr(1, 2), 16) / 255, g: parseInt(h.substr(3, 2), 16) / 255, b: parseInt(h.substr(5, 2), 16) / 255, a: 1 }; }
+async function findTheme() {
+  var cols = await figma.variables.getLocalVariableCollectionsAsync();
+  var theme = cols.filter(function (c) { return c.name === THEME; })[0];
+  if (!theme) return null;
+  var vars = await figma.variables.getLocalVariablesAsync();
+  var byName = {}; vars.forEach(function (v) { if (v.variableCollectionId === theme.id) byName[v.name] = v; });
+  var mode = function (name) { var m = theme.modes.filter(function (x) { return x.name === name; })[0]; return m ? m.modeId : null; };
+  return { collection: theme, vars: byName, light: mode("Light") || theme.modes[0].modeId, dark: mode("Dark") };
+}
+async function makeVariables() {
+  if (!TOKENS) throw new Error("this copy of the plugin has no tokens; download it again from UI Gallery");
+  var cols = await figma.variables.getLocalVariableCollectionsAsync(), vars = await figma.variables.getLocalVariablesAsync();
+  function coll(name) { return cols.filter(function (c) { return c.name === name; })[0] || figma.variables.createVariableCollection(name); }
+  function variable(c, name, type) {
+    return vars.filter(function (v) { return v.variableCollectionId === c.id && v.name === name; })[0] || figma.variables.createVariable(name, c, type);
+  }
+  var prim = coll(PRIM), theme = coll(THEME), note = "", made = 0;
+  prim.renameMode(prim.modes[0].modeId, "Value");
+  var light = (theme.modes.filter(function (m) { return m.name === "Light"; })[0] || theme.modes[0]).modeId;
+  theme.renameMode(light, "Light");
+  var dm = theme.modes.filter(function (m) { return m.name === "Dark"; })[0], dark = dm ? dm.modeId : null;
+  if (!dark) { try { dark = theme.addMode("Dark"); } catch (e) { note = " This plan allows one mode, so only Light was added."; } }
+  var P = {};
+  Object.keys(TOKENS.primitives).forEach(function (k) {
+    var v = variable(prim, k.replace(/^color\./, "").replace(/\./g, "/"), "COLOR");
+    v.setValueForMode(prim.modes[0].modeId, rgbHex(TOKENS.primitives[k])); v.hiddenFromPublishing = true; P[k] = v; made++;
+  });
+  TOKENS.names.forEach(function (n) {
+    var num = TOKENS.type[n] === "number", v = variable(theme, n, num ? "FLOAT" : "COLOR");
+    v.description = TOKENS.description[n] || "";
+    [["light", light], ["dark", dark]].forEach(function (pair) {
+      if (!pair[1]) return;
+      var alias = TOKENS.alias[pair[0]][n], val = TOKENS[pair[0]][n];
+      v.setValueForMode(pair[1], alias && P[alias] ? figma.variables.createVariableAlias(P[alias]) : (num ? val : rgbHex(val)));
+    });
+    made++;
+  });
+  return { count: made, note: note };
+}
+/* colours that are exactly one semantic token in the copied mode get bound to it; white and the dark
+   background stand for several tokens (bg, on-accent, on-danger), so they stay plain */
+async function binder(mode) {
+  var th = await findTheme(); if (!th || !TOKENS) return null;
+  var vals = TOKENS[mode === "dark" ? "dark" : "light"], seen = {}, map = {};
+  TOKENS.names.forEach(function (n) { if (TOKENS.type[n] === "color") seen[vals[n]] = (seen[vals[n]] || 0) + 1; });
+  TOKENS.names.forEach(function (n) { if (TOKENS.type[n] === "color" && seen[vals[n]] === 1 && th.vars[n]) map[vals[n]] = th.vars[n]; });
+  return { map: map, theme: th };
+}
+
+/* ---- one tree → a frame on the page, sized */
+async function place1(tree) {
+  var root = await build(tree);
+  figma.currentPage.appendChild(root);
+  settle(root, tree);
+  if (root.layoutSizingHorizontal === "FILL") root.layoutSizingHorizontal = "FIXED";
+  if (root.layoutSizingVertical === "FILL") root.layoutSizingVertical = "FIXED";
+  return root;
+}
+function walk(node, fn) { fn(node); if ("children" in node) node.children.forEach(function (c) { walk(c, fn); }); }
+var WORDS = { msg: "Message", desc: "Description", lbl: "Label", val: "Value", btn: "Button", txt: "Text", ttl: "Title", sub: "Subtitle", ph: "Placeholder" };
+function label(name) {
+  var s = String(name || "").replace(/^.*__/, "").replace(/[-_]+/g, " ").trim().toLowerCase();
+  s = s.split(" ").map(function (w) { return WORDS[w] ? WORDS[w].toLowerCase() : w; }).join(" ");
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "Text";
+}
+/* text layers become text properties and icons a show/hide property, matched across variants by name and order */
+function addProperties(set) {
+  var first = set.children[0], texts = [], icons = [], props = 0;
+  walk(first, function (n) { if (n.type === "TEXT" && texts.length < 4) texts.push(n.name); });
+  walk(first, function (n) { if (n !== first && /icon|glyph/i.test(n.name) && icons.length < 1) icons.push(n.name); });
+  var used = {};
+  function unique(nm) { var k = nm, i = 2; while (used[k]) k = nm + " " + i++; used[k] = 1; return k; }
+  texts.forEach(function (nm, idx) {
+    var occ = texts.slice(0, idx).filter(function (x) { return x === nm; }).length, sample = null;
+    walk(first, function (n) { if (n.type === "TEXT" && n.name === nm && sample === null) { if (occ === 0) sample = n; else occ--; } });
+    if (!sample || !sample.characters) return;
+    var id = set.addComponentProperty(unique(label(nm)), "TEXT", sample.characters); props++;
+    set.children.forEach(function (variant) {
+      var k = texts.slice(0, idx).filter(function (x) { return x === nm; }).length, hit = null;
+      walk(variant, function (n) { if (n.type === "TEXT" && n.name === nm && hit === null) { if (k === 0) hit = n; else k--; } });
+      if (hit) try { hit.componentPropertyReferences = { characters: id }; } catch (e) {}
+    });
+  });
+  icons.forEach(function (nm) {
+    var id = set.addComponentProperty(unique("Show " + label(nm).toLowerCase()), "BOOLEAN", true); props++;
+    set.children.forEach(function (variant) {
+      var hit = null; walk(variant, function (n) { if (n !== variant && n.name === nm && hit === null) hit = n; });
+      if (hit) try { hit.componentPropertyReferences = { visible: id }; } catch (e) {}
+    });
+  });
+  return props;
+}
+async function buildSet(data) {
+  var comps = [];
+  for (var i = 0; i < data.variants.length; i++) {
+    var v = data.variants[i], f = await place1(v.tree), c = figma.createComponentFromNode(f);
+    c.name = Object.keys(v.props).map(function (k) { return k + "=" + v.props[k]; }).join(", ");
+    comps.push(c);
+  }
+  var set = figma.combineAsVariants(comps, figma.currentPage);
+  set.name = data.name || "UI Gallery component";
+  set.description = data.description || "";
+  if (data.url) try { set.documentationLinks = [{ uri: data.url }]; } catch (e) {}
+  set.layoutMode = "HORIZONTAL"; set.layoutWrap = "WRAP"; set.itemSpacing = 24; set.counterAxisSpacing = 24;
+  set.paddingTop = set.paddingRight = set.paddingBottom = set.paddingLeft = 24;
+  set.counterAxisAlignItems = "CENTER";
+  set.primaryAxisSizingMode = "AUTO"; set.counterAxisSizingMode = "AUTO";
+  return { node: set, props: addProperties(set) };
+}
+
 figma.ui.onmessage = async function (msg) {
-  if (!msg || msg.type !== "build") return;
+  if (!msg) return;
+  if (msg.type === "variables") {
+    try { var r = await makeVariables(); figma.ui.postMessage({ type: "done", text: "Added or updated " + r.count + " variables in " + PRIM + " and " + THEME + "." + r.note }); }
+    catch (e) { figma.ui.postMessage({ type: "error", message: e && e.message ? e.message : String(e) }); }
+    return;
+  }
+  if (msg.type !== "build") return;
   try {
     count = 0;
-    var tree = msg.tree, root = await build(tree);
-    figma.currentPage.appendChild(root);
-    settle(root, tree);
-    if (root.layoutSizingHorizontal === "FILL") root.layoutSizingHorizontal = "FIXED";
-    if (root.layoutSizingVertical === "FILL") root.layoutSizingVertical = "FIXED";
+    var b = await binder(msg.data.mode); BIND = b && b.map;
+    var root, text;
+    if (msg.data.kind === "set" && msg.data.variants && msg.data.variants.length) {
+      var made = await buildSet(msg.data); root = made.node;
+      text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties.";
+    } else {
+      root = await place1(msg.data.tree);
+      text = "Added " + root.name + " · " + count + " auto layout frames.";
+    }
+    if (b && msg.data.mode === "dark" && b.theme.dark) try { root.setExplicitVariableModeForCollection(b.theme.collection, b.theme.dark); } catch (e) {}
+    text += b ? " Colours that match a token are bound to it." : " Add the variables first to bind colours to tokens.";
     var c = figma.viewport.center;
     root.x = Math.round(c.x - root.width / 2); root.y = Math.round(c.y - root.height / 2);
     figma.currentPage.selection = [root];
     figma.viewport.scrollAndZoomIntoView([root]);
-    figma.ui.postMessage({ type: "done", name: root.name, frames: count });
+    figma.ui.postMessage({ type: "done", text: text });
   } catch (e) {
     figma.ui.postMessage({ type: "error", message: e && e.message ? e.message : String(e) });
-  }
+  } finally { BIND = null; }
 };

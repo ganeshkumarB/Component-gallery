@@ -300,7 +300,7 @@ def search_index(comps):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>) set the colours every style reads.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>) set the colours every style reads.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -492,7 +492,11 @@ def plugin_zip():
             if f.is_file() and not f.name.startswith("."):
                 info = zipfile.ZipInfo("ui-gallery-figma/" + f.name, date_time=(2026, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(info, f.read_bytes())
+                data = f.read_bytes()
+                if f.name == "code.js":  # the tokens go in at build time, so the plugin needs no network
+                    t = {k: TOKENS[k] for k in ("names", "light", "dark", "alias", "description", "primitives", "type")}
+                    data = data.replace(b"/*@TOKENS*/null", json.dumps(t, separators=(",", ":")).encode())
+                z.writestr(info, data)
 
 
 # ---------------------------------------------------------------- main

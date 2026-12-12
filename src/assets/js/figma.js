@@ -857,6 +857,16 @@
     node._r = node._r || box; node._el = el;
     node._cs = { position: cs.position, zIndex: cs.zIndex, display: cs.display, flexGrow: cs.flexGrow, alignSelf: cs.alignSelf, marginLeft: cs.marginLeft, marginRight: cs.marginRight, marginTop: cs.marginTop, marginBottom: cs.marginBottom };
     if (isAbs(cs)) node.abs = 1;
+    /* an outline (the focus ring) is drawn outside the box: a stroked layer over it, grown by offset + width */
+    var ow = px(cs.outlineWidth), oc = cs.outlineStyle !== "none" && ow > 0 && colA(cs.outlineColor);
+    if (oc && oc.a > 0 && node.t === "F") {
+      var grow = Math.max(-ow, px(cs.outlineOffset)) + ow, rr = radii(cs, box.w, box.h);
+      node.kids = (node.kids || []).concat([{ t: "F", n: "focus ring", kids: [], fills: [], abs: 1,
+        stroke: { c: rgba(oc), w: [ow, ow, ow, ow], dash: cs.outlineStyle === "dashed" ? [ow * 2, ow * 2] : cs.outlineStyle === "dotted" ? [ow, ow] : undefined },
+        r: rr.some(function (v) { return v > 0; }) ? rr.map(function (v) { return r2(v > 0 ? v + grow : 0); }) : undefined,
+        L: { m: "H", sp: 0, pad: [0, 0, 0, 0], pa: "MIN", ca: "MIN" }, sz: { h: "FIXED", v: "FIXED" },
+        _r: { x: box.x - grow, y: box.y - grow, w: box.w + 2 * grow, h: box.h + 2 * grow } }]);
+    }
     return node;
   };
   Tree.prototype.textBlock = function (el, cs, box) {
@@ -1174,5 +1184,12 @@
     return svg.replace(/^(<svg[^>]*>)/, '$1<metadata id="ug-layout">' + b64 + "</metadata>");
   }
 
-  window.UGFigma = { toSVG: toSVG, toTree: toTree, toClipboard: toClipboard };
+  /* a component set: one tree per variant, read only by the plugin; the SVG shows the first variant for a plain paste */
+  function toClipboardSet(spec, set) {
+    var svg = toSVG(spec, set.name); if (!svg) return "";
+    var json = JSON.stringify(Object.assign({ v: 2, src: "ui-gallery", kind: "set" }, set)), b64 = btoa(unescape(encodeURIComponent(json)));
+    return svg.replace(/^(<svg[^>]*>)/, '$1<metadata id="ug-layout">' + b64 + "</metadata>");
+  }
+
+  window.UGFigma = { toSVG: toSVG, toTree: toTree, toClipboard: toClipboard, toClipboardSet: toClipboardSet };
 })();

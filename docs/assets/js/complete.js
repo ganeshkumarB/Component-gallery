@@ -119,6 +119,31 @@
       rewire();
       showCode();
     };
+    /* Figma component: every state of the look as it's set up now, one variant each, for the UI Gallery plugin */
+    var setBtn = $("[data-figma-set]", insp);
+    if (setBtn) setBtn.addEventListener("click", function () {
+      if (!window.UGFigma || !window.UGCopy) return;
+      var look = val("insp-look"), radios = $$('input[name="insp-state"]', insp), was = radios.filter(function (r) { return r.checked; })[0];
+      var L = I.looks[look], name = (UG.componentName ? UG.componentName + "/" : "") + L.name, variants = [];
+      try {
+        radios.forEach(function (r) {
+          r.checked = true; draw();
+          var label = r.nextElementSibling ? r.nextElementSibling.textContent.trim() : r.value;
+          var tree = UGFigma.toTree(spec, "State=" + label);
+          if (tree) variants.push({ props: { State: label }, tree: tree });
+        });
+      } finally { if (was) { was.checked = true; draw(); } }
+      if (!variants.length) { UGCopy.say("Could not draw " + L.name + " for Figma"); return; }
+      var dark = (canvas.dataset.preview || document.documentElement.dataset.theme) === "dark";
+      var note = (UG.styles[look] && UG.styles[look].note) || "";
+      var svg = UGFigma.toClipboardSet(spec, {
+        name: name, mode: dark ? "dark" : "light",
+        description: [note, UG.componentBlurb || ""].filter(Boolean).join(" "),
+        url: location.origin + location.pathname + "#look-" + look, variants: variants
+      });
+      if (!svg) { UGCopy.say("Could not draw " + L.name + " for Figma"); return; }
+      UGCopy.copy(svg, function () { UGCopy.flash(setBtn); UGCopy.say("Copied " + L.name + " with " + variants.length + " states · paste into the UI Gallery plugin"); });
+    });
     /* live code under the canvas: always exactly what the copy buttons copy */
     var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html";
     var showCode = function () {

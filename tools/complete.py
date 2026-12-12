@@ -190,6 +190,7 @@ def page(comp, comps, B):
             <button class="act" type="button" data-copy="html" data-for="insp-{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
             <button class="act" type="button" data-copy="css" data-for="insp-{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
             <button class="act act--figma" type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
+            <button class="act act--figma" type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Component</span></button>
           </div>
         </div>
         <div class="insp__canvas canvas" data-width="default">
@@ -373,7 +374,7 @@ def page(comp, comps, B):
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}
-<script>window.UG = Object.assign({{ component: "{esc(comp["slug"])}" }}, {payload});</script>
+<script>window.UG = Object.assign({{ component: "{esc(comp["slug"])}", componentName: {json.dumps(comp["name"])}, componentBlurb: {json.dumps(comp["blurb"])} }}, {payload});</script>
 <script src="{rel}assets/js/figma.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>

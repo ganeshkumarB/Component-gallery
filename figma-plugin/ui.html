@@ -9,6 +9,10 @@
   .drop span { color: var(--figma-color-text-secondary, #666); }
   kbd { font: inherit; padding: 0 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 3px; }
   textarea { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; resize: none; border: 0; cursor: text; }
+  .vars { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--figma-color-border, #e6e6e6); }
+  .vars span { color: var(--figma-color-text-secondary, #666); }
+  button { flex: none; height: 28px; padding: 0 10px; border: 1px solid var(--figma-color-border-strong, #b3b3b3); border-radius: 5px; background: transparent; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--figma-color-border-brand-strong, #0d99ff); outline-offset: 1px; }
   .status { min-height: 34px; margin: 10px 0 0; color: var(--figma-color-text-secondary, #666); }
   .status[data-tone="ok"] { color: var(--figma-color-text-success, #14ae5c); }
   .status[data-tone="error"] { color: var(--figma-color-text-danger, #f24822); }
@@ -16,11 +20,12 @@
 <div class="drop">
   <div aria-hidden="true">
     <strong>Paste a UI Gallery style</strong>
-    <span>Click Figma on a card, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
+    <span>Click Figma or Component in UI Gallery, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
   </div>
   <textarea id="paste" aria-label="Paste the copied style here" autofocus spellcheck="false"></textarea>
 </div>
-<p class="status" id="status" role="status" aria-live="polite">Builds the style as auto layout frames you can edit.</p>
+<div class="vars"><span>Tokens as Light and Dark variables</span><button type="button" id="vars">Add variables</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Builds a style as auto layout frames, or a look with every state as a component set.</p>
 <script>
   var box = document.getElementById("paste"), note = document.getElementById("status"); /* not "status": that is window.status, a string */
   function say(text, tone) { note.textContent = text; note.dataset.tone = tone || ""; }
@@ -32,18 +37,19 @@
     }
     try {
       var data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, "")))));
-      if (!data || data.src !== "ui-gallery" || !data.tree) throw new Error("not a UI Gallery layout");
-      say("Building…");
-      parent.postMessage({ pluginMessage: { type: "build", tree: data.tree } }, "*");
+      if (!data || data.src !== "ui-gallery" || !(data.tree || (data.kind === "set" && data.variants))) throw new Error("not a UI Gallery layout");
+      say(data.kind === "set" ? "Building " + data.variants.length + " variants…" : "Building…");
+      parent.postMessage({ pluginMessage: { type: "build", data: data } }, "*");
     } catch (e) { say("Could not read this paste: " + e.message, "error"); }
   }
   box.addEventListener("paste", function (e) { e.preventDefault(); read(e.clipboardData && e.clipboardData.getData("text/plain")); });
   box.addEventListener("input", function () { if (box.value) { read(box.value); box.value = ""; } });
   window.onmessage = function (e) {
     var m = e.data && e.data.pluginMessage; if (!m) return;
-    if (m.type === "done") say("Added " + m.name + " · " + m.frames + " auto layout frames. Paste another any time.", "ok");
+    if (m.type === "done") say(m.text, "ok");
     if (m.type === "error") say("Could not build it: " + m.message, "error");
     box.focus();
   };
-  window.addEventListener("focus", function () { box.focus(); });
+  document.getElementById("vars").addEventListener("click", function () { say("Adding variables…"); parent.postMessage({ pluginMessage: { type: "variables" } }, "*"); });
+  window.addEventListener("focus", function () { if (document.activeElement !== document.getElementById("vars")) box.focus(); });
 </script>

@@ -8,3 +8,9 @@
 .acc-nested-indent__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
 .acc-nested-indent__body { display: grid; gap: 2px; margin: 2px 0 6px 11px; padding: 4px 0 4px 11px; border-left: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-nested-indent__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-nested-indent__item { interpolate-size: allow-keywords; }
+  .acc-nested-indent__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-nested-indent__item[open]::details-content { block-size: auto; }
+}

@@ -11,3 +11,9 @@
 .acc-chevron-disc__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(6px * var(--rounding, 1)); }
 .acc-chevron-disc__body { padding: 0 40px 16px 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-chevron-disc__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-chevron-disc__item { interpolate-size: allow-keywords; }
+  .acc-chevron-disc__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-chevron-disc__item[open]::details-content { block-size: auto; }
+}

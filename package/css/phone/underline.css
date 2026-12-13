@@ -65,3 +65,9 @@
 .phone-underline__field { padding-inline: calc(8px * var(--_k)) 0; }
 .phone-underline__ext { padding-inline: 0; }
 .phone-underline__control:has(.phone-underline__field:disabled), .phone-underline__control:has(.phone-underline__field[readonly]) { background: transparent; border-bottom: 1px dotted var(--muted, #666e7b); }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-underline__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-underline__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-underline__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

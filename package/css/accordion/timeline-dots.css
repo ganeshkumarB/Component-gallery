@@ -10,3 +10,9 @@
 .acc-timeline-dots__date { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .acc-timeline-dots__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(4px * var(--rounding, 1)); }
 .acc-timeline-dots__body { padding: 0 0 12px; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-timeline-dots__item { interpolate-size: allow-keywords; }
+  .acc-timeline-dots__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-timeline-dots__item[open]::details-content { block-size: auto; }
+}

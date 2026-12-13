@@ -17,3 +17,12 @@
 .modal-side-drawer__panel:not(:modal) { width: 100%; }
 .modal-side-drawer__panel:is(dialog):not([open]) { display: none; }
 .modal-side-drawer__panel:modal { width: min(320px, 100vw); height: 100%; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-side-drawer__panel:is(dialog) { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-side-drawer__panel:is(dialog):not([open]) { opacity: 0; translate: 24px 0; }
+  @starting-style { .modal-side-drawer__panel:is(dialog)[open] { opacity: 0; translate: 24px 0; } }
+  .modal-side-drawer__panel:is(dialog)::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-side-drawer__panel:is(dialog):not([open])::backdrop { opacity: 0; }
+  @starting-style { .modal-side-drawer__panel:is(dialog)[open]::backdrop { opacity: 0; } }
+}

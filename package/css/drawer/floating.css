@@ -63,3 +63,12 @@
 .drawer-floating :is(.drawer-floating__btn, .drawer-floating__input) { border-radius: calc(10px * var(--rounding, 1)); }
 @media (prefers-reduced-motion: reduce) { .drawer-floating:modal { animation: none; } .drawer-floating__skeleton span { animation: none; } .drawer-floating__spin { animation-duration: 2.4s; } .drawer-floating :is(.drawer-floating__btn, .drawer-floating__close, .drawer-floating__step) { transition: none; } .drawer-floating__btn:active:not(:disabled) { transform: none; } }
 @media (forced-colors: active) { .drawer-floating { border: 1px solid CanvasText; } .drawer-floating__btn--primary { border: 2px solid ButtonText; } .drawer-floating :is(.drawer-floating__btn, .drawer-floating__close, .drawer-floating__step, .drawer-floating__input):focus-visible { outline-color: Highlight; } .drawer-floating__alert { border: 1px solid CanvasText; } .drawer-floating__dot { background: CanvasText; forced-color-adjust: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-floating { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-floating:not([open]) { opacity: 0; translate: 24px 0; }
+  @starting-style { .drawer-floating[open] { opacity: 0; translate: 24px 0; } }
+  .drawer-floating::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-floating:not([open])::backdrop { opacity: 0; }
+  @starting-style { .drawer-floating[open]::backdrop { opacity: 0; } }
+}

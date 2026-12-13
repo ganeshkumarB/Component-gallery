@@ -75,3 +75,9 @@
 .tl-compact__chip { min-height: 24px; padding-inline: calc(8px * var(--_k)); font-size: calc(12px * var(--_fk)); }
 @media (prefers-reduced-motion: reduce) { .tl-compact__bone::after { animation: none; } .tl-compact__spinner { animation-duration: 2s; } :is(.tl-compact__chip, .tl-compact__button):active { transform: none; } .tl-compact__more svg { transition: none; } }
 @media (forced-colors: active) { .tl-compact__icon { border: 1px solid CanvasText; } .tl-compact__list > .tl-compact__entry::before { background: CanvasText; } :is(.tl-compact__chip, .tl-compact__button, .tl-compact__file, .tl-compact__error, .tl-compact__tag) { border-color: CanvasText; } .tl-compact__chip:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .tl-compact :is(.tl-compact__when--link, .tl-compact__more, .tl-compact__button, .tl-compact__file):focus-visible, .tl-compact__chip:has(:focus-visible) { outline-color: Highlight; } .tl-compact__bone::before, .tl-compact__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-compact__run { interpolate-size: allow-keywords; }
+  .tl-compact__run::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .tl-compact__run[open]::details-content { block-size: auto; }
+}

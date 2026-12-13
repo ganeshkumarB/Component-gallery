@@ -78,3 +78,9 @@
 .tl-ledger__list > .tl-ledger__entry::before { display: none; }
 @media (prefers-reduced-motion: reduce) { .tl-ledger__bone::after { animation: none; } .tl-ledger__spinner { animation-duration: 2s; } :is(.tl-ledger__chip, .tl-ledger__button):active { transform: none; } .tl-ledger__more svg { transition: none; } }
 @media (forced-colors: active) { .tl-ledger__icon { border: 1px solid CanvasText; } .tl-ledger__list > .tl-ledger__entry::before { background: CanvasText; } :is(.tl-ledger__chip, .tl-ledger__button, .tl-ledger__file, .tl-ledger__error, .tl-ledger__tag) { border-color: CanvasText; } .tl-ledger__chip:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .tl-ledger :is(.tl-ledger__when--link, .tl-ledger__more, .tl-ledger__button, .tl-ledger__file):focus-visible, .tl-ledger__chip:has(:focus-visible) { outline-color: Highlight; } .tl-ledger__bone::before, .tl-ledger__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-ledger__run { interpolate-size: allow-keywords; }
+  .tl-ledger__run::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .tl-ledger__run[open]::details-content { block-size: auto; }
+}

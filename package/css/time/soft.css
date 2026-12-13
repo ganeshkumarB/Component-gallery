@@ -48,3 +48,9 @@
 .time-soft__pop { border-radius: calc(14px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 18px 40px -12px rgba(16, 24, 40, .25); }
 @media (prefers-reduced-motion: reduce) { .time-soft__pop { animation: none; } .time-soft__control, .time-soft__icon { transition: none; } }
 @media (forced-colors: active) { .time-soft__control, .time-soft__pop { border: 1px solid CanvasText; } .time-soft:has(.time-soft__field:focus-visible) .time-soft__control { outline: 2px solid Highlight; } .time-soft__option--active { outline: 2px solid Highlight; } .time-soft__option[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } .time-soft__option[aria-selected="true"].time-soft__option--active { outline-color: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .time-soft__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .time-soft__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .time-soft__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

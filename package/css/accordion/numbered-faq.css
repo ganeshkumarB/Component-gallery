@@ -10,3 +10,9 @@
 .acc-numbered-faq__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: calc(4px * var(--rounding, 1)); }
 .acc-numbered-faq__body { max-width: 60ch; padding: 0 34px 18px 48px; color: var(--muted, #666e7b); font-size: 14px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .acc-numbered-faq__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-numbered-faq__item { interpolate-size: allow-keywords; }
+  .acc-numbered-faq__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-numbered-faq__item[open]::details-content { block-size: auto; }
+}

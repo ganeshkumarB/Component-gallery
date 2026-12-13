@@ -151,6 +151,12 @@
 .sidenav-bordered__link[aria-current] { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .sidenav-bordered__link, .sidenav-bordered__chev { transition: none; } }
 @media (forced-colors: active) { .sidenav-bordered__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-bordered__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-bordered__link:focus-visible { outline: 2px solid Highlight; } .sidenav-bordered__count { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .sidenav-bordered__section { interpolate-size: allow-keywords; }
+  .sidenav-bordered__section::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .sidenav-bordered__section[open]::details-content { block-size: auto; }
+}
 /* Text inputs · Outline */
 .input-outline { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
 .input-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
@@ -248,6 +254,12 @@
 .select-outline__chip-x:disabled { display: none; }
 @media (prefers-reduced-motion: reduce) { .select-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-outline__control, .select-outline__caret, .select-outline__clear, .select-outline__chip-x { transition: none; } }
 @media (forced-colors: active) { .select-outline__control, .select-outline__chip { border: 1px solid CanvasText; } .select-outline:has(.select-outline__field:focus-visible) .select-outline__control { outline: 2px solid Highlight; } .select-outline__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-outline__option[aria-selected="true"] .select-outline__check { color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .select-outline__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .select-outline__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .select-outline__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}
 /* Toggles & switches · Pill */
 .toggle-pill { --_w: 44px; --_h: 26px; --_t: 22px; --_i: 2px; --_b: 0px; --_r: calc(26px * var(--rounding, 1)); --_k: var(--density, 1); --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }
 .toggle-pill:dir(rtl) { --_dir: -1; }

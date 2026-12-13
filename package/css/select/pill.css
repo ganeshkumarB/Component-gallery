@@ -54,3 +54,9 @@
 .select-pill__chip-x:disabled { display: none; }
 @media (prefers-reduced-motion: reduce) { .select-pill__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-pill__control, .select-pill__caret, .select-pill__clear, .select-pill__chip-x { transition: none; } }
 @media (forced-colors: active) { .select-pill__control, .select-pill__chip { border: 1px solid CanvasText; } .select-pill:has(.select-pill__field:focus-visible) .select-pill__control { outline: 2px solid Highlight; } .select-pill__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-pill__option[aria-selected="true"] .select-pill__check { color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .select-pill__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .select-pill__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .select-pill__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

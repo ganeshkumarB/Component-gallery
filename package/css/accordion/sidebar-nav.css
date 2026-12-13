@@ -12,3 +12,9 @@
 .acc-sidebar-nav__link:active { background: var(--line, #e5e7eb); }
 .acc-sidebar-nav__link[aria-current="page"] { background: var(--bg-2, #f4f5f7); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent, #2f62e8); }
 @media (prefers-reduced-motion: reduce) { .acc-sidebar-nav__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-sidebar-nav__item { interpolate-size: allow-keywords; }
+  .acc-sidebar-nav__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-sidebar-nav__item[open]::details-content { block-size: auto; }
+}

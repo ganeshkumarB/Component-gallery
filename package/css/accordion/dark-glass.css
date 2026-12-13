@@ -9,3 +9,9 @@
 .acc-dark-glass__head:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .acc-dark-glass__body { padding: 0 14px 14px; color: rgba(255, 255, 255, .82); font-size: 13px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .acc-dark-glass__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-dark-glass__item { interpolate-size: allow-keywords; }
+  .acc-dark-glass__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-dark-glass__item[open]::details-content { block-size: auto; }
+}

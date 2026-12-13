@@ -63,3 +63,9 @@
 .date-underline__month { font-size: calc(15px * var(--_k)); letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) { .date-underline__pop { animation: none; } .date-underline__control, .date-underline__toggle, .date-underline__day { transition: none; } :is(.date-underline__preset, .date-underline__btn, .date-underline__day, .date-underline__nav):active { transform: none; } }
 @media (forced-colors: active) { .date-underline__control, .date-underline__pop { border: 1px solid CanvasText; } .date-underline__cell--sel .date-underline__day, .date-underline__cell--start .date-underline__day, .date-underline__cell--end .date-underline__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-underline__cell--in, .date-underline__cell--start, .date-underline__cell--end { background: none; } .date-underline__cell--in .date-underline__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-underline__day[aria-current="date"] { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .date-underline__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .date-underline__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .date-underline__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

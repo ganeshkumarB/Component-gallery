@@ -71,3 +71,9 @@
 .cmt-cards__composer:not(.cmt-cards__composer--reply) { padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); box-shadow: var(--lift, 0 0 #0000); }
 @media (prefers-reduced-motion: reduce) { .cmt-cards__bone::after { animation: none; } .cmt-cards__spinner { animation-duration: 2s; } :is(.cmt-cards__act, .cmt-cards__button, .cmt-cards__opt):active { transform: none; } .cmt-cards__chev, .cmt-cards__act, .cmt-cards__opt, .cmt-cards__button { transition: none; } }
 @media (forced-colors: active) { :is(.cmt-cards__avatar, .cmt-cards__badge, .cmt-cards__new, .cmt-cards__field, .cmt-cards__button, .cmt-cards__opt, .cmt-cards__menu, .cmt-cards__locked, .cmt-cards__empty, .cmt-cards__summary) { border: 1px solid CanvasText; } .cmt-cards__replies, .cmt-cards__comment--failed .cmt-cards__main, .cmt-cards__comment--internal { border-color: CanvasText; } .cmt-cards__opt:has(:checked), .cmt-cards__button--primary { background: Highlight; color: HighlightText; forced-color-adjust: none; } .cmt-cards :is(.cmt-cards__act, .cmt-cards__item, .cmt-cards__button, .cmt-cards__field, .cmt-cards__when--link, .cmt-cards__mention, .cmt-cards__link, .cmt-cards__summary):focus-visible, .cmt-cards__opt:has(:focus-visible) { outline-color: Highlight; } .cmt-cards__bone::before, .cmt-cards__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .cmt-cards__fold { interpolate-size: allow-keywords; }
+  .cmt-cards__fold::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .cmt-cards__fold[open]::details-content { block-size: auto; }
+}

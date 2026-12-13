@@ -36,3 +36,9 @@
 .menu-dense__item:active:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
 @media (prefers-reduced-motion: reduce) { .menu-dense__menu { animation: none; } .menu-dense__caret, .menu-dense__item { transition: none; } }
 @media (forced-colors: active) { .menu-dense__menu { border: 1px solid CanvasText; } .menu-dense__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .menu-dense__item:focus-visible { outline-color: Highlight; } .menu-dense__item[aria-disabled="true"] { color: GrayText; } .menu-dense__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-dense__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .menu-dense__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .menu-dense__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

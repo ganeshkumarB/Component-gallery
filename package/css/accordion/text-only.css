@@ -8,3 +8,9 @@
 .acc-text-only__head:hover::after { color: var(--fg, #111318); }
 .acc-text-only__head:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(4px * var(--rounding, 1)); }
 .acc-text-only__body { padding: 0 0 12px; color: var(--muted, #666e7b); font-size: 13px; line-height: 1.5; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-text-only__item { interpolate-size: allow-keywords; }
+  .acc-text-only__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-text-only__item[open]::details-content { block-size: auto; }
+}

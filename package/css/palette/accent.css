@@ -49,3 +49,12 @@
 @media (max-width: 600px) { .palette-accent:modal { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; } .palette-accent:modal .palette-accent__list { max-height: none; } }
 @media (prefers-reduced-motion: reduce) { .palette-accent:modal { animation: none; } .palette-accent__spin { animation: none; border-inline-end-color: currentColor; opacity: .5; } }
 @media (forced-colors: active) { .palette-accent { border: 1px solid CanvasText; } .palette-accent__option[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } .palette-accent__search:focus-within { outline: 2px solid Highlight; outline-offset: -2px; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .palette-accent { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .palette-accent:not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .palette-accent[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .palette-accent::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .palette-accent:not([open])::backdrop { opacity: 0; }
+  @starting-style { .palette-accent[open]::backdrop { opacity: 0; } }
+}

@@ -48,3 +48,9 @@
 .split-two-tone__toggle:active:not(:disabled):not([aria-disabled="true"]), .split-two-tone__toggle[aria-expanded="true"] { background: color-mix(in srgb, var(--_bg2) 72%, var(--fg, #111318)); }
 @media (prefers-reduced-motion: reduce) { .split-two-tone__menu, .split-two-tone__spin { animation: none; } .split-two-tone__spin { border-right-color: currentColor; opacity: .6; } .split-two-tone__main, .split-two-tone__toggle, .split-two-tone__caret, .split-two-tone__item { transition: none; } }
 @media (forced-colors: active) { .split-two-tone__main, .split-two-tone__toggle { border: 1px solid ButtonText; } .split-two-tone__main:focus-visible, .split-two-tone__toggle:focus-visible, .split-two-tone__item:focus-visible { outline: 2px solid Highlight; } .split-two-tone__main[aria-disabled="true"], .split-two-tone__toggle:disabled, .split-two-tone__toggle[aria-disabled="true"], .split-two-tone__item[aria-disabled="true"] { color: GrayText; border-color: GrayText; opacity: 1; } .split-two-tone__menu { border: 1px solid CanvasText; } .split-two-tone__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .split-two-tone__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .split-two-tone__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .split-two-tone__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .split-two-tone__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

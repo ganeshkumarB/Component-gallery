@@ -39,3 +39,9 @@
 .acc-minimal__item:not([open]) > .acc-minimal__head { color: var(--muted, #666e7b); }
 @media (prefers-reduced-motion: reduce) { .acc-minimal__marker::before, .acc-minimal__marker::after, .acc-minimal__head { transition: none; } .acc-minimal__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-minimal__head:focus-visible { outline-color: Highlight; } .acc-minimal__head:hover:not(.acc-minimal__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-minimal__item { border-color: CanvasText; } .acc-minimal__head--locked .acc-minimal__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-minimal__item { interpolate-size: allow-keywords; }
+  .acc-minimal__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-minimal__item[open]::details-content { block-size: auto; }
+}

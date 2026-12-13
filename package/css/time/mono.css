@@ -49,3 +49,9 @@
 .time-mono__pop { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 6px 16px -6px rgba(16, 24, 40, .2); }
 @media (prefers-reduced-motion: reduce) { .time-mono__pop { animation: none; } .time-mono__control, .time-mono__icon { transition: none; } }
 @media (forced-colors: active) { .time-mono__control, .time-mono__pop { border: 1px solid CanvasText; } .time-mono:has(.time-mono__field:focus-visible) .time-mono__control { outline: 2px solid Highlight; } .time-mono__option--active { outline: 2px solid Highlight; } .time-mono__option[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } .time-mono__option[aria-selected="true"].time-mono__option--active { outline-color: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .time-mono__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .time-mono__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .time-mono__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

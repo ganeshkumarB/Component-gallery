@@ -50,3 +50,9 @@
 .sidenav-brutalist__link[aria-current] .sidenav-brutalist__icon { color: #111; }
 @media (prefers-reduced-motion: reduce) { .sidenav-brutalist__link, .sidenav-brutalist__chev { transition: none; } }
 @media (forced-colors: active) { .sidenav-brutalist__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-brutalist__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-brutalist__link:focus-visible { outline: 2px solid Highlight; } .sidenav-brutalist__count { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .sidenav-brutalist__section { interpolate-size: allow-keywords; }
+  .sidenav-brutalist__section::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .sidenav-brutalist__section[open]::details-content { block-size: auto; }
+}

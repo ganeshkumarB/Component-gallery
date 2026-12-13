@@ -36,3 +36,9 @@
 .menu-classic__item:active:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
 @media (prefers-reduced-motion: reduce) { .menu-classic__menu { animation: none; } .menu-classic__caret, .menu-classic__item { transition: none; } }
 @media (forced-colors: active) { .menu-classic__menu { border: 1px solid CanvasText; } .menu-classic__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .menu-classic__item:focus-visible { outline-color: Highlight; } .menu-classic__item[aria-disabled="true"] { color: GrayText; } .menu-classic__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-classic__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .menu-classic__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .menu-classic__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

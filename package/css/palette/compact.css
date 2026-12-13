@@ -48,3 +48,12 @@
 @media (max-width: 600px) { .palette-compact:modal { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border-radius: 0; } .palette-compact:modal .palette-compact__list { max-height: none; } }
 @media (prefers-reduced-motion: reduce) { .palette-compact:modal { animation: none; } .palette-compact__spin { animation: none; border-inline-end-color: currentColor; opacity: .5; } }
 @media (forced-colors: active) { .palette-compact { border: 1px solid CanvasText; } .palette-compact__option[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; } .palette-compact__search:focus-within { outline: 2px solid Highlight; outline-offset: -2px; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .palette-compact { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .palette-compact:not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .palette-compact[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .palette-compact::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .palette-compact:not([open])::backdrop { opacity: 0; }
+  @starting-style { .palette-compact[open]::backdrop { opacity: 0; } }
+}

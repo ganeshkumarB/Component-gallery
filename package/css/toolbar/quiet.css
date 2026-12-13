@@ -43,3 +43,9 @@
 .tb-quiet__btn[aria-pressed="true"]:hover:not([aria-disabled="true"]), .tb-quiet__btn[aria-checked="true"]:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 15%, transparent); }
 @media (prefers-reduced-motion: reduce) { .tb-quiet__btn, .tb-quiet__mi { transition: none; } .tb-quiet__spinner { animation: none; } .tb-quiet__btn:hover + .tb-quiet__tip, .tb-quiet__tip:hover { animation-duration: 1ms; } }
 @media (forced-colors: active) { .tb-quiet__bar, .tb-quiet__tip, .tb-quiet__menu { border: 1px solid CanvasText; } .tb-quiet__btn { border-color: ButtonText; } .tb-quiet__btn[aria-pressed="true"], .tb-quiet__btn[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .tb-quiet__btn[aria-disabled="true"], .tb-quiet__mi[aria-disabled="true"] { color: GrayText; } .tb-quiet__btn:focus-visible, .tb-quiet__select:focus-visible, .tb-quiet__input:focus-visible, .tb-quiet__mi:focus-visible { outline-color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tb-quiet__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .tb-quiet__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .tb-quiet__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

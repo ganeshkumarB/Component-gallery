@@ -40,3 +40,9 @@
 .acc-card__head:active:not(.acc-card__head--locked) { background: var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .acc-card__marker::before, .acc-card__marker::after, .acc-card__head { transition: none; } .acc-card__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-card__head:focus-visible { outline-color: Highlight; } .acc-card__head:hover:not(.acc-card__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-card__item { border-color: CanvasText; } .acc-card__head--locked .acc-card__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-card__item { interpolate-size: allow-keywords; }
+  .acc-card__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-card__item[open]::details-content { block-size: auto; }
+}

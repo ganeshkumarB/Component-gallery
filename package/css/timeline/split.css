@@ -75,3 +75,9 @@
 .tl-split__icon { background: var(--bg-2, #f4f5f7); box-shadow: 0 0 0 3px var(--_surface); }
 @media (prefers-reduced-motion: reduce) { .tl-split__bone::after { animation: none; } .tl-split__spinner { animation-duration: 2s; } :is(.tl-split__chip, .tl-split__button):active { transform: none; } .tl-split__more svg { transition: none; } }
 @media (forced-colors: active) { .tl-split__icon { border: 1px solid CanvasText; } .tl-split__list > .tl-split__entry::before { background: CanvasText; } :is(.tl-split__chip, .tl-split__button, .tl-split__file, .tl-split__error, .tl-split__tag) { border-color: CanvasText; } .tl-split__chip:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .tl-split :is(.tl-split__when--link, .tl-split__more, .tl-split__button, .tl-split__file):focus-visible, .tl-split__chip:has(:focus-visible) { outline-color: Highlight; } .tl-split__bone::before, .tl-split__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-split__run { interpolate-size: allow-keywords; }
+  .tl-split__run::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .tl-split__run[open]::details-content { block-size: auto; }
+}

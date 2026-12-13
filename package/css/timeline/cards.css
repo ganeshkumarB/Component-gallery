@@ -76,3 +76,9 @@
 .tl-cards__comment { margin-block-start: 8px; padding: 0; border-radius: 0; background: none; }
 @media (prefers-reduced-motion: reduce) { .tl-cards__bone::after { animation: none; } .tl-cards__spinner { animation-duration: 2s; } :is(.tl-cards__chip, .tl-cards__button):active { transform: none; } .tl-cards__more svg { transition: none; } }
 @media (forced-colors: active) { .tl-cards__icon { border: 1px solid CanvasText; } .tl-cards__list > .tl-cards__entry::before { background: CanvasText; } :is(.tl-cards__chip, .tl-cards__button, .tl-cards__file, .tl-cards__error, .tl-cards__tag) { border-color: CanvasText; } .tl-cards__chip:has(:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .tl-cards :is(.tl-cards__when--link, .tl-cards__more, .tl-cards__button, .tl-cards__file):focus-visible, .tl-cards__chip:has(:focus-visible) { outline-color: Highlight; } .tl-cards__bone::before, .tl-cards__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tl-cards__run { interpolate-size: allow-keywords; }
+  .tl-cards__run::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .tl-cards__run[open]::details-content { block-size: auto; }
+}

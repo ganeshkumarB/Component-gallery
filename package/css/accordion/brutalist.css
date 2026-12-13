@@ -44,3 +44,9 @@
 .acc-brutalist__count { background: #111; color: #fffdf5; }
 @media (prefers-reduced-motion: reduce) { .acc-brutalist__marker::before, .acc-brutalist__marker::after, .acc-brutalist__head { transition: none; } .acc-brutalist__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-brutalist__head:focus-visible { outline-color: Highlight; } .acc-brutalist__head:hover:not(.acc-brutalist__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-brutalist__item { border-color: CanvasText; } .acc-brutalist__head--locked .acc-brutalist__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-brutalist__item { interpolate-size: allow-keywords; }
+  .acc-brutalist__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-brutalist__item[open]::details-content { block-size: auto; }
+}

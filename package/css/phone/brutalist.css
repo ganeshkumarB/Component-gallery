@@ -66,3 +66,9 @@
 .phone-brutalist__cc:hover { background: #facc15; }
 .phone-brutalist__pop { border: 2px solid #111111; box-shadow: 5px 5px 0 #111111; }
 .phone-brutalist__control:has(.phone-brutalist__field:disabled) .phone-brutalist__cc { background: #f4f4f5; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-brutalist__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-brutalist__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-brutalist__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

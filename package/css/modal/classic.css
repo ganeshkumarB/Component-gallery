@@ -50,3 +50,12 @@
 @media (forced-colors: active) { .modal-classic { border: 1px solid CanvasText; } .modal-classic__btn--primary { border: 2px solid ButtonText; } :is(.modal-classic__btn, .modal-classic__close, .modal-classic__input):focus-visible { outline-color: Highlight; } .modal-classic__alert { border: 1px solid CanvasText; } }
 .modal-classic::backdrop { background: rgba(15, 17, 21, .5); }
 .modal-classic:is(dialog):not([open]) { display: none; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-classic:is(dialog) { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-classic:is(dialog):not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .modal-classic:is(dialog)[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .modal-classic:is(dialog)::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-classic:is(dialog):not([open])::backdrop { opacity: 0; }
+  @starting-style { .modal-classic:is(dialog)[open]::backdrop { opacity: 0; } }
+}

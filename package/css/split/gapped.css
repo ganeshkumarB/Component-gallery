@@ -44,3 +44,9 @@
 .split-gapped__menu { box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .3); }
 @media (prefers-reduced-motion: reduce) { .split-gapped__menu, .split-gapped__spin { animation: none; } .split-gapped__spin { border-right-color: currentColor; opacity: .6; } .split-gapped__main, .split-gapped__toggle, .split-gapped__caret, .split-gapped__item { transition: none; } }
 @media (forced-colors: active) { .split-gapped__main, .split-gapped__toggle { border: 1px solid ButtonText; } .split-gapped__main:focus-visible, .split-gapped__toggle:focus-visible, .split-gapped__item:focus-visible { outline: 2px solid Highlight; } .split-gapped__main[aria-disabled="true"], .split-gapped__toggle:disabled, .split-gapped__toggle[aria-disabled="true"], .split-gapped__item[aria-disabled="true"] { color: GrayText; border-color: GrayText; opacity: 1; } .split-gapped__menu { border: 1px solid CanvasText; } .split-gapped__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .split-gapped__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .split-gapped__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .split-gapped__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .split-gapped__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

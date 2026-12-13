@@ -61,3 +61,9 @@
 .phone-outline__cc:disabled:hover, .phone-outline__cc[aria-readonly="true"]:hover { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .phone-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .phone-outline__control, .phone-outline__cc, .phone-outline__caret { transition: none; } }
 @media (forced-colors: active) { .phone-outline__control, .phone-outline__pop { border: 1px solid CanvasText; } .phone-outline__control:has(.phone-outline__field:focus-visible), .phone-outline__cc:focus-visible, .phone-outline__search:has(.phone-outline__find:focus-visible) { outline: 2px solid Highlight; } .phone-outline__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .phone-outline__option[aria-selected="true"] .phone-outline__check { color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-outline__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-outline__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-outline__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

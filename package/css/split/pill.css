@@ -47,3 +47,9 @@
 .split-pill__menu { box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .28), 0 2px 6px -2px rgba(0, 0, 0, .08); }
 @media (prefers-reduced-motion: reduce) { .split-pill__menu, .split-pill__spin { animation: none; } .split-pill__spin { border-right-color: currentColor; opacity: .6; } .split-pill__main, .split-pill__toggle, .split-pill__caret, .split-pill__item { transition: none; } }
 @media (forced-colors: active) { .split-pill__main, .split-pill__toggle { border: 1px solid ButtonText; } .split-pill__main:focus-visible, .split-pill__toggle:focus-visible, .split-pill__item:focus-visible { outline: 2px solid Highlight; } .split-pill__main[aria-disabled="true"], .split-pill__toggle:disabled, .split-pill__toggle[aria-disabled="true"], .split-pill__item[aria-disabled="true"] { color: GrayText; border-color: GrayText; opacity: 1; } .split-pill__menu { border: 1px solid CanvasText; } .split-pill__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .split-pill__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .split-pill__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .split-pill__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .split-pill__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

@@ -62,3 +62,9 @@
 .date-mono__pop { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 6px 16px -6px rgba(16, 24, 40, .2); }
 @media (prefers-reduced-motion: reduce) { .date-mono__pop { animation: none; } .date-mono__control, .date-mono__toggle, .date-mono__day { transition: none; } :is(.date-mono__preset, .date-mono__btn, .date-mono__day, .date-mono__nav):active { transform: none; } }
 @media (forced-colors: active) { .date-mono__control, .date-mono__pop { border: 1px solid CanvasText; } .date-mono__cell--sel .date-mono__day, .date-mono__cell--start .date-mono__day, .date-mono__cell--end .date-mono__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-mono__cell--in, .date-mono__cell--start, .date-mono__cell--end { background: none; } .date-mono__cell--in .date-mono__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-mono__day[aria-current="date"] { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .date-mono__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .date-mono__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .date-mono__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

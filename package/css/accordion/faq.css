@@ -42,3 +42,9 @@
 .acc-faq__head:active:not(.acc-faq__head--locked) { opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .acc-faq__marker::before, .acc-faq__marker::after, .acc-faq__head { transition: none; } .acc-faq__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-faq__head:focus-visible { outline-color: Highlight; } .acc-faq__head:hover:not(.acc-faq__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-faq__item { border-color: CanvasText; } .acc-faq__head--locked .acc-faq__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-faq__item { interpolate-size: allow-keywords; }
+  .acc-faq__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-faq__item[open]::details-content { block-size: auto; }
+}

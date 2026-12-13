@@ -70,3 +70,9 @@
 .cmt-desk__composer:has(.cmt-desk__radio[value="internal"]:checked) .cmt-desk__field { border-inline-start: 3px solid var(--warning, #b54708); background: color-mix(in srgb, var(--warning, #b54708) 6%, var(--bg, #ffffff)); }
 @media (prefers-reduced-motion: reduce) { .cmt-desk__bone::after { animation: none; } .cmt-desk__spinner { animation-duration: 2s; } :is(.cmt-desk__act, .cmt-desk__button, .cmt-desk__opt):active { transform: none; } .cmt-desk__chev, .cmt-desk__act, .cmt-desk__opt, .cmt-desk__button { transition: none; } }
 @media (forced-colors: active) { :is(.cmt-desk__avatar, .cmt-desk__badge, .cmt-desk__new, .cmt-desk__field, .cmt-desk__button, .cmt-desk__opt, .cmt-desk__menu, .cmt-desk__locked, .cmt-desk__empty, .cmt-desk__summary) { border: 1px solid CanvasText; } .cmt-desk__replies, .cmt-desk__comment--failed .cmt-desk__main, .cmt-desk__comment--internal { border-color: CanvasText; } .cmt-desk__opt:has(:checked), .cmt-desk__button--primary { background: Highlight; color: HighlightText; forced-color-adjust: none; } .cmt-desk :is(.cmt-desk__act, .cmt-desk__item, .cmt-desk__button, .cmt-desk__field, .cmt-desk__when--link, .cmt-desk__mention, .cmt-desk__link, .cmt-desk__summary):focus-visible, .cmt-desk__opt:has(:focus-visible) { outline-color: Highlight; } .cmt-desk__bone::before, .cmt-desk__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .cmt-desk__fold { interpolate-size: allow-keywords; }
+  .cmt-desk__fold::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .cmt-desk__fold[open]::details-content { block-size: auto; }
+}

@@ -485,9 +485,34 @@
   }
   /* a look's demo frame: a card's canvas on a component page, a tile's canvas on the overview */
   function frameOf(box) { return box && box.querySelector(box.classList.contains("ov") ? ".ov__canvas" : ".canvas"); }
+  /* where a state shows: switch it on with transitions off, and see which elements change. The cursor aims at the first
+     of them, so the pointer always lands where the highlight appears (forced styles can mark a part, not the first button) */
+  var PROPS = ["backgroundColor", "backgroundImage", "color", "borderTopColor", "borderBottomColor", "boxShadow", "outlineStyle", "outlineColor", "transform", "translate", "textDecorationLine", "opacity"];
+  var calmSheet = null;
+  function shows(sp, force, frame) {
+    var box = frame.getBoundingClientRect();
+    function seen(r) { var x = r.left + r.width / 2, y = r.top + r.height / 2; return r.width > 2 && r.height > 2 && x > box.left + 4 && x < box.right - 4 && y > box.top + 4 && y < box.bottom - 4; }
+    if (!calmSheet) { calmSheet = document.createElement("style"); calmSheet.textContent = ".ug-measure, .ug-measure * { transition: none !important; animation: none !important; }"; document.head.appendChild(calmSheet); }
+    var els = Array.prototype.slice.call(sp.querySelectorAll("*")), keep = sp.dataset.force;
+    sp.classList.add("ug-measure"); delete sp.dataset.force;
+    var before = els.map(function (e) { var c = getComputedStyle(e); return PROPS.map(function (k) { return c[k]; }).join("|"); });
+    sp.dataset.force = force;
+    var hit = null;
+    for (var i = 0; i < els.length && !hit; i++) {
+      var c = getComputedStyle(els[i]);
+      if (PROPS.map(function (k) { return c[k]; }).join("|") !== before[i] && seen(els[i].getBoundingClientRect())) hit = els[i];
+    }
+    if (keep) sp.dataset.force = keep; else delete sp.dataset.force;
+    sp.classList.remove("ug-measure");
+    if (!hit) return null;
+    /* aim at the control the changed part belongs to (an icon inside a button: the button) */
+    var ctl = hit.closest('button, a[href], input, select, textarea, summary, label, [role="tab"], [role="switch"], [role="option"], [role="menuitem"], [role="radio"], [tabindex]');
+    return ctl && sp.contains(ctl) && seen(ctl.getBoundingClientRect()) ? ctl : hit;
+  }
   function play(card) {
     var canvas = frameOf(card), sp = canvas && canvas.querySelector(".specimen"); if (!sp) return null;
-    var el = targetIn(sp); if (!el) return null;
+    /* a look whose hover and press change nothing in view gets no cursor: pressing empty air would look broken */
+    var el = shows(sp, "hover", canvas) || shows(sp, "active", canvas); if (!el) return null;
     var loading = loadingCell(card), stop = false, timers = [], away = null;
     function show() { if (!loading || away) return; away = document.createDocumentFragment(); while (sp.firstChild) away.appendChild(sp.firstChild); sp.innerHTML = loading; }
     function back() { if (!away) return; sp.innerHTML = ""; sp.appendChild(away); away = null; }
@@ -495,7 +520,8 @@
     cur.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#111318" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     if (getComputedStyle(canvas).position === "static") canvas.style.position = "relative"; canvas.appendChild(cur);
     function at(ms, fn) { timers.push(setTimeout(function () { if (!stop) fn(); }, ms)); }
-    function place() { var c = canvas.getBoundingClientRect(), r = (targetIn(sp) || el).getBoundingClientRect(); return { x: r.left - c.left + r.width * .55, y: r.top - c.top + r.height * .6 }; }
+    /* the arrow's tip sits 4px right and 2px down of the cursor box: put the tip on the middle of the target */
+    function place() { var c = canvas.getBoundingClientRect(), r = (el.isConnected ? el : targetIn(sp) || el).getBoundingClientRect(); return { x: r.left - c.left + r.width / 2 - 4 - canvas.clientLeft, y: r.top - c.top + r.height / 2 - 2 - canvas.clientTop }; }
     function loop() {
       var c = canvas.getBoundingClientRect(), p = place();
       cur.style.transition = "none"; cur.style.transform = "translate(" + (c.width - 28) + "px," + (c.height - 24) + "px)"; cur.style.opacity = "0";

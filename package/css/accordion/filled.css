@@ -42,3 +42,9 @@
 .acc-filled__body { padding-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .acc-filled__marker::before, .acc-filled__marker::after, .acc-filled__head { transition: none; } .acc-filled__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-filled__head:focus-visible { outline-color: Highlight; } .acc-filled__head:hover:not(.acc-filled__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-filled__item { border-color: CanvasText; } .acc-filled__head--locked .acc-filled__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-filled__item { interpolate-size: allow-keywords; }
+  .acc-filled__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-filled__item[open]::details-content { block-size: auto; }
+}

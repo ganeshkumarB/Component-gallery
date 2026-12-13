@@ -63,3 +63,9 @@
 @media (forced-colors: active) { .phone-mono__control, .phone-mono__pop { border: 1px solid CanvasText; } .phone-mono__control:has(.phone-mono__field:focus-visible), .phone-mono__cc:focus-visible, .phone-mono__search:has(.phone-mono__find:focus-visible) { outline: 2px solid Highlight; } .phone-mono__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .phone-mono__option[aria-selected="true"] .phone-mono__check { color: Highlight; } }
 .phone-mono__field, .phone-mono__dial, .phone-mono__meta, .phone-mono__num, .phone-mono__iso { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 .phone-mono__iso { letter-spacing: 0; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-mono__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-mono__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-mono__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

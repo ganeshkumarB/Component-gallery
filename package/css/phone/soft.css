@@ -61,3 +61,9 @@
 .phone-soft__cc:disabled:hover, .phone-soft__cc[aria-readonly="true"]:hover { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .phone-soft__spin { animation: none; border-top-color: var(--muted, #666e7b); } .phone-soft__control, .phone-soft__cc, .phone-soft__caret { transition: none; } }
 @media (forced-colors: active) { .phone-soft__control, .phone-soft__pop { border: 1px solid CanvasText; } .phone-soft__control:has(.phone-soft__field:focus-visible), .phone-soft__cc:focus-visible, .phone-soft__search:has(.phone-soft__find:focus-visible) { outline: 2px solid Highlight; } .phone-soft__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .phone-soft__option[aria-selected="true"] .phone-soft__check { color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-soft__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-soft__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-soft__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

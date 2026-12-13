@@ -46,3 +46,9 @@
 .tb-framed__btn[aria-pressed="true"]:hover:not([aria-disabled="true"]), .tb-framed__btn[aria-checked="true"]:hover:not([aria-disabled="true"]) { background: var(--fg-hover, #2a2d36); }
 @media (prefers-reduced-motion: reduce) { .tb-framed__btn, .tb-framed__mi { transition: none; } .tb-framed__spinner { animation: none; } .tb-framed__btn:hover + .tb-framed__tip, .tb-framed__tip:hover { animation-duration: 1ms; } }
 @media (forced-colors: active) { .tb-framed__bar, .tb-framed__tip, .tb-framed__menu { border: 1px solid CanvasText; } .tb-framed__btn { border-color: ButtonText; } .tb-framed__btn[aria-pressed="true"], .tb-framed__btn[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .tb-framed__btn[aria-disabled="true"], .tb-framed__mi[aria-disabled="true"] { color: GrayText; } .tb-framed__btn:focus-visible, .tb-framed__select:focus-visible, .tb-framed__input:focus-visible, .tb-framed__mi:focus-visible { outline-color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tb-framed__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .tb-framed__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .tb-framed__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

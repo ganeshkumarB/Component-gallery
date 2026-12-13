@@ -40,3 +40,9 @@
 .acc-hairline__head:active:not(.acc-hairline__head--locked) { opacity: .75; }
 @media (prefers-reduced-motion: reduce) { .acc-hairline__marker::before, .acc-hairline__marker::after, .acc-hairline__head { transition: none; } .acc-hairline__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-hairline__head:focus-visible { outline-color: Highlight; } .acc-hairline__head:hover:not(.acc-hairline__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-hairline__item { border-color: CanvasText; } .acc-hairline__head--locked .acc-hairline__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-hairline__item { interpolate-size: allow-keywords; }
+  .acc-hairline__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-hairline__item[open]::details-content { block-size: auto; }
+}

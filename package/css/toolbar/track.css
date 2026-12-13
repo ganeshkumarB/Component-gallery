@@ -45,3 +45,9 @@
 .tb-track__select, .tb-track__input { border-color: transparent; box-shadow: 0 0 0 1px var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .tb-track__btn, .tb-track__mi { transition: none; } .tb-track__spinner { animation: none; } .tb-track__btn:hover + .tb-track__tip, .tb-track__tip:hover { animation-duration: 1ms; } }
 @media (forced-colors: active) { .tb-track__bar, .tb-track__tip, .tb-track__menu { border: 1px solid CanvasText; } .tb-track__btn { border-color: ButtonText; } .tb-track__btn[aria-pressed="true"], .tb-track__btn[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .tb-track__btn[aria-disabled="true"], .tb-track__mi[aria-disabled="true"] { color: GrayText; } .tb-track__btn:focus-visible, .tb-track__select:focus-visible, .tb-track__input:focus-visible, .tb-track__mi:focus-visible { outline-color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .tb-track__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .tb-track__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .tb-track__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

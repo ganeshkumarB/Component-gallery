@@ -46,3 +46,9 @@
 .split-ink__item:active:not([aria-disabled="true"]) { background: var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .split-ink__menu, .split-ink__spin { animation: none; } .split-ink__spin { border-right-color: currentColor; opacity: .6; } .split-ink__main, .split-ink__toggle, .split-ink__caret, .split-ink__item { transition: none; } }
 @media (forced-colors: active) { .split-ink__main, .split-ink__toggle { border: 1px solid ButtonText; } .split-ink__main:focus-visible, .split-ink__toggle:focus-visible, .split-ink__item:focus-visible { outline: 2px solid Highlight; } .split-ink__main[aria-disabled="true"], .split-ink__toggle:disabled, .split-ink__toggle[aria-disabled="true"], .split-ink__item[aria-disabled="true"] { color: GrayText; border-color: GrayText; opacity: 1; } .split-ink__menu { border: 1px solid CanvasText; } .split-ink__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .split-ink__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .split-ink__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .split-ink__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .split-ink__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

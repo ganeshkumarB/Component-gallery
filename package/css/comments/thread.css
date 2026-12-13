@@ -67,3 +67,9 @@
 .cmt-thread--l :is(.cmt-thread__act, .cmt-thread__item, .cmt-thread__button, .cmt-thread__opt, .cmt-thread__summary) { min-height: 44px; } .cmt-thread--l .cmt-thread__act { min-width: 44px; }
 @media (prefers-reduced-motion: reduce) { .cmt-thread__bone::after { animation: none; } .cmt-thread__spinner { animation-duration: 2s; } :is(.cmt-thread__act, .cmt-thread__button, .cmt-thread__opt):active { transform: none; } .cmt-thread__chev, .cmt-thread__act, .cmt-thread__opt, .cmt-thread__button { transition: none; } }
 @media (forced-colors: active) { :is(.cmt-thread__avatar, .cmt-thread__badge, .cmt-thread__new, .cmt-thread__field, .cmt-thread__button, .cmt-thread__opt, .cmt-thread__menu, .cmt-thread__locked, .cmt-thread__empty, .cmt-thread__summary) { border: 1px solid CanvasText; } .cmt-thread__replies, .cmt-thread__comment--failed .cmt-thread__main, .cmt-thread__comment--internal { border-color: CanvasText; } .cmt-thread__opt:has(:checked), .cmt-thread__button--primary { background: Highlight; color: HighlightText; forced-color-adjust: none; } .cmt-thread :is(.cmt-thread__act, .cmt-thread__item, .cmt-thread__button, .cmt-thread__field, .cmt-thread__when--link, .cmt-thread__mention, .cmt-thread__link, .cmt-thread__summary):focus-visible, .cmt-thread__opt:has(:focus-visible) { outline-color: Highlight; } .cmt-thread__bone::before, .cmt-thread__bone::after { background: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .cmt-thread__fold { interpolate-size: allow-keywords; }
+  .cmt-thread__fold::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .cmt-thread__fold[open]::details-content { block-size: auto; }
+}

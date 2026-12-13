@@ -41,3 +41,9 @@
 .acc-boxes__head:active:not(.acc-boxes__head--locked) { background: var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .acc-boxes__marker::before, .acc-boxes__marker::after, .acc-boxes__head { transition: none; } .acc-boxes__spinner { animation-duration: 2s; } }
 @media (forced-colors: active) { .acc-boxes__head:focus-visible { outline-color: Highlight; } .acc-boxes__head:hover:not(.acc-boxes__head--locked) { outline: 1px solid Highlight; outline-offset: -1px; } .acc-boxes__item { border-color: CanvasText; } .acc-boxes__head--locked .acc-boxes__label { color: GrayText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-boxes__item { interpolate-size: allow-keywords; }
+  .acc-boxes__item::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .acc-boxes__item[open]::details-content { block-size: auto; }
+}

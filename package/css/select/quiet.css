@@ -54,3 +54,9 @@
 .select-quiet__chip-x:disabled { display: none; }
 @media (prefers-reduced-motion: reduce) { .select-quiet__spin { animation: none; border-top-color: var(--muted, #666e7b); } .select-quiet__control, .select-quiet__caret, .select-quiet__clear, .select-quiet__chip-x { transition: none; } }
 @media (forced-colors: active) { .select-quiet__control, .select-quiet__chip { border: 1px solid CanvasText; } .select-quiet:has(.select-quiet__field:focus-visible) .select-quiet__control { outline: 2px solid Highlight; } .select-quiet__option--active { outline: 2px solid Highlight; outline-offset: -2px; } .select-quiet__option[aria-selected="true"] .select-quiet__check { color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .select-quiet__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .select-quiet__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .select-quiet__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

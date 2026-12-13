@@ -65,3 +65,9 @@
 .phone-addon__cc:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg-2, #f4f5f7)); }
 .phone-addon__iso { color: var(--fg, #111318); }
 .phone-addon__control:has(.phone-addon__cc[aria-expanded="true"]) .phone-addon__cc { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .phone-addon__pop { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .phone-addon__pop[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .phone-addon__pop:not([hidden]) { opacity: 0; scale: .97; } }
+}

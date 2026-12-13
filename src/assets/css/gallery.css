@@ -626,6 +626,12 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat:has(.anat__demo [data-ug="calendar"]) { grid-template-columns: minmax(0, 1fr); }
 .anat__demo .specimen > [data-ug="calendar"] { width: 100%; }
 :where(.specimen:has(> [class^="stat-"])) { width: 100%; }
+/* list rows measure themselves (container query), so their specimen needs a width or it collapses to 0 */
+:where(.specimen:has(> [class^="list-"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [class^="list-"]) { grid-template-columns: minmax(0, 1fr); }
+.insp__spec:has(> [class^="list-"]) { width: min(560px, 100% - 48px); }
+.anat__demo .specimen > [class^="list-"] { width: 100%; }
+.matrix .specimen:has(> [class^="list-"]) { width: 360px; }
 /* patterns that cap themselves with max-width: 100% need a specimen with a width to cap against */
 :where(.specimen:has(> .list-connect-rows, > .tl-field-history, > .tl-text-diff)) { width: 100%; }
 :is(.card .canvas, .insp__canvas):has(> .specimen > :is(.list-connect-rows, .tl-field-history, .tl-text-diff)) { grid-template-columns: minmax(0, 1fr); }

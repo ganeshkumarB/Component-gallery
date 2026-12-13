@@ -1,0 +1,26 @@
+/* UI Gallery · Side navigation · Cascade · https://ganeshkumarb.github.io/Component-gallery/sidenav/#look-cascade */
+.sidenav-cascade { box-sizing: border-box; width: 240px; padding: 8px; color: var(--fg, #111318); font-size: 14px; }
+.sidenav-cascade__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-cascade__link { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 36px; padding: 0 10px; border-radius: calc(8px * var(--rounding, 1)); color: var(--muted, #666e7b); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, color .15s; }
+.sidenav-cascade__icon { position: relative; flex: none; }
+.sidenav-cascade__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-cascade__count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-cascade__link:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.sidenav-cascade__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.sidenav-cascade__link[aria-current="page"] { color: var(--fg, #111318); font-weight: 600; }
+.sidenav-cascade__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-cascade__group > .sidenav-cascade__link { list-style: none; }
+.sidenav-cascade__group > .sidenav-cascade__link::-webkit-details-marker { display: none; }
+.sidenav-cascade__chev { flex: none; transition: rotate .4s cubic-bezier(.34, 1.8, .64, 1); }
+.sidenav-cascade:dir(rtl) .sidenav-cascade__chev { scale: -1 1; }
+.sidenav-cascade__group[open] .sidenav-cascade__chev { rotate: 90deg; }
+.sidenav-cascade:dir(rtl) .sidenav-cascade__group[open] .sidenav-cascade__chev { rotate: -90deg; }
+.sidenav-cascade__list--sub { position: relative; margin-top: 2px; padding-inline-start: 30px; }
+.sidenav-cascade__list--sub::before { content: ""; position: absolute; inset-inline-start: 19px; top: 4px; bottom: 4px; width: 1px; background: var(--line, #e5e7eb); }
+.sidenav-cascade__link--sub { min-height: 32px; }
+.sidenav-cascade__link--sub[aria-current="page"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); }
+.sidenav-cascade__group[open] .sidenav-cascade__link--sub { animation: sidenav-cascade-drop .3s cubic-bezier(.2, .8, .2, 1) both; }
+.sidenav-cascade__group[open] .sidenav-cascade__item:nth-child(2) .sidenav-cascade__link--sub { animation-delay: .05s; }
+.sidenav-cascade__group[open] .sidenav-cascade__item:nth-child(3) .sidenav-cascade__link--sub { animation-delay: .1s; }
+@keyframes sidenav-cascade-drop { from { opacity: 0; translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .sidenav-cascade__chev, .sidenav-cascade__link { transition: none; } .sidenav-cascade__group[open] .sidenav-cascade__link--sub { animation: none; } }

@@ -1,0 +1,23 @@
+/* UI Gallery · Stat cards · Liquid goal · https://ganeshkumarb.github.io/Component-gallery/stat/#look-liquid-goal */
+.stat-liquid-goal { box-sizing: border-box; width: 100%; max-width: 320px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.stat-liquid-goal__label { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.stat-liquid-goal__period { display: inline-flex; padding: 2px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.stat-liquid-goal__opt { position: relative; padding: 2px 8px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }
+.stat-liquid-goal__opt:hover { color: var(--fg, #111318); }
+.stat-liquid-goal__opt:has(:checked) { background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }
+.stat-liquid-goal__opt:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.stat-liquid-goal__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.stat-liquid-goal__body { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.stat-liquid-goal__flask { --_f: .72; position: relative; flex: none; box-sizing: border-box; width: 76px; height: 76px; overflow: hidden; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; background: var(--bg, #fff); }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__flask { --_f: .94; }
+.stat-liquid-goal__liquid { position: absolute; left: -25%; right: -25%; top: 0; height: 100%; border-radius: 40% 40% 0 0 / calc(8px * var(--rounding, 1)) calc(8px * var(--rounding, 1)) 0 0; background: var(--accent, #2f62e8); translate: 0 calc((1 - var(--_f)) * 100%); transition: translate .7s cubic-bezier(.3, 1.2, .5, 1); animation: stat-liquid-goal-rise .7s cubic-bezier(.2, .8, .2, 1) backwards, stat-liquid-goal-slosh-a .7s .1s ease-out; }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__liquid { animation: stat-liquid-goal-slosh-b .7s .1s ease-out; }
+.stat-liquid-goal__value { display: grid; margin: 0; }
+.stat-liquid-goal__pct { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-liquid-goal__of { color: var(--muted, #666e7b); }
+.stat-liquid-goal__p--q3, .stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__p--q4 { display: none; }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__p--q3 { display: block; }
+@keyframes stat-liquid-goal-rise { from { translate: 0 100%; } }
+@keyframes stat-liquid-goal-slosh-a { 0% { rotate: 0deg; } 30% { rotate: -7deg; } 60% { rotate: 4deg; } 85% { rotate: -1.5deg; } 100% { rotate: 0deg; } }
+@keyframes stat-liquid-goal-slosh-b { 0% { rotate: 0deg; } 30% { rotate: -7deg; } 60% { rotate: 4deg; } 85% { rotate: -1.5deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .stat-liquid-goal__liquid, .stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__liquid { transition: none; animation: none; } }

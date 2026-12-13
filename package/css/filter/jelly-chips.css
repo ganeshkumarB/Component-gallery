@@ -1,0 +1,21 @@
+/* UI Gallery · Filter bars · Jelly chips · https://ganeshkumarb.github.io/Component-gallery/filter/#look-jelly-chips */
+.filter-jelly-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--fg, #111318); font-size: 13px; line-height: 1.3; }
+.filter-jelly-chips__chip { position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.filter-jelly-chips__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.filter-jelly-chips__face { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 8px; box-sizing: border-box; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg, #fff); font-weight: 500; white-space: nowrap; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.filter-jelly-chips__chip:hover .filter-jelly-chips__face { border-color: var(--muted, #666e7b); }
+.filter-jelly-chips__glyph { display: grid; flex: none; width: 16px; height: 16px; place-items: center; color: var(--muted, #666e7b); }
+.filter-jelly-chips__glyph svg { grid-area: 1 / 1; transition: scale .15s, rotate .15s; }
+.filter-jelly-chips__check { scale: 0; }
+.filter-jelly-chips__input:checked + .filter-jelly-chips__face { border-color: var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); animation: filter-jelly-chips-jelly .55s; }
+.filter-jelly-chips__input:checked + .filter-jelly-chips__face .filter-jelly-chips__glyph { color: var(--accent, #2f62e8); }
+.filter-jelly-chips__input:checked + .filter-jelly-chips__face .filter-jelly-chips__plus { scale: 0; rotate: 90deg; }
+.filter-jelly-chips__input:checked + .filter-jelly-chips__face .filter-jelly-chips__check { scale: 1; transition: scale .4s .08s cubic-bezier(.34, 1.8, .64, 1); }
+.filter-jelly-chips__input:focus-visible + .filter-jelly-chips__face { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-jelly-chips__input:disabled + .filter-jelly-chips__face { opacity: .45; cursor: not-allowed; }
+.filter-jelly-chips__clear { min-height: 32px; padding: 0 8px; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 500; cursor: pointer; }
+.filter-jelly-chips__clear:hover { text-decoration: underline; text-underline-offset: 3px; }
+.filter-jelly-chips__clear:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.filter-jelly-chips__clear:disabled { opacity: .45; cursor: not-allowed; }
+@keyframes filter-jelly-chips-jelly { 0% { scale: 1; } 22% { scale: 1.18 .84; } 40% { scale: .9 1.1; } 58% { scale: 1.06 .95; } 76% { scale: .98 1.02; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .filter-jelly-chips__input:checked + .filter-jelly-chips__face { animation: none; } .filter-jelly-chips__face, .filter-jelly-chips__glyph svg, .filter-jelly-chips__input:checked + .filter-jelly-chips__face .filter-jelly-chips__check { transition: none; } }

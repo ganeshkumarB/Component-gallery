@@ -1,0 +1,25 @@
+/* UI Gallery · Description lists · Jelly reveal · https://ganeshkumarb.github.io/Component-gallery/description/#look-jelly-reveal */
+.desc-jelly-reveal { container-type: inline-size; width: 100%; max-width: 440px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.desc-jelly-reveal__title { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.desc-jelly-reveal__list { display: grid; isolation: isolate; margin: 0; }
+.desc-jelly-reveal__pair { position: relative; display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.desc-jelly-reveal__term { color: var(--muted, #666e7b); }
+.desc-jelly-reveal__value { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.desc-jelly-reveal__mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+@container (max-width: 300px) { .desc-jelly-reveal__pair { grid-template-columns: minmax(0, 1fr); } }
+.desc-jelly-reveal__pair--secret .desc-jelly-reveal__value { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.desc-jelly-reveal__secret { display: grid; min-width: 0; }
+.desc-jelly-reveal__mask, .desc-jelly-reveal__key { grid-area: 1 / 1; min-width: 0; transform-origin: 0 50%; }
+.desc-jelly-reveal__mask { color: var(--muted, #666e7b); letter-spacing: .08em; transition: scale .15s, visibility 0s .15s; }
+.desc-jelly-reveal__key { visibility: hidden; user-select: all; }
+.desc-jelly-reveal__show { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 32px; padding: 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; box-shadow: var(--lift, 0 0 #0000); }
+.desc-jelly-reveal__show:hover { background: var(--bg-2, #f4f5f7); }
+.desc-jelly-reveal__show:has(:checked) { border-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
+.desc-jelly-reveal__show:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.desc-jelly-reveal__show:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.desc-jelly-reveal__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.desc-jelly-reveal__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.desc-jelly-reveal__value:has(:checked) .desc-jelly-reveal__mask { visibility: hidden; scale: 1 0; }
+.desc-jelly-reveal__value:has(:checked) .desc-jelly-reveal__key { visibility: visible; animation: desc-jelly-reveal-jelly .55s .1s both; }
+@keyframes desc-jelly-reveal-jelly { 0% { opacity: 0; scale: .7 1.4; translate: 0 4px; } 45% { opacity: 1; scale: 1.05 .9; translate: 0 0; } 70% { scale: .98 1.04; } 100% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .desc-jelly-reveal__mask { transition: none; } .desc-jelly-reveal__value:has(:checked) .desc-jelly-reveal__key { animation: none; } }

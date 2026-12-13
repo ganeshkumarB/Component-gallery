@@ -1,0 +1,29 @@
+/* UI Gallery · Permission matrices · Water drop cells · https://ganeshkumarb.github.io/Component-gallery/permissions/#look-water-cells */
+.perm-water-cells { width: 100%; max-width: 420px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.perm-water-cells__table { width: 100%; border-collapse: collapse; }
+.perm-water-cells__caption { padding-bottom: 8px; font-size: 15px; font-weight: 600; text-align: start; }
+.perm-water-cells__corner, .perm-water-cells__role { padding: 0 4px 8px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.perm-water-cells__corner { padding-inline-start: 0; text-align: start; }
+.perm-water-cells__row { border-top: 1px solid var(--line, #e5e7eb); }
+.perm-water-cells__perm { padding: 8px 12px 8px 0; font-weight: 500; text-align: start; }
+.perm-water-cells__needs { display: block; color: var(--muted, #666e7b); font-size: 12px; font-weight: 400; line-height: 16px; }
+.perm-water-cells__cell { padding: 0; text-align: center; }
+.perm-water-cells__hit { position: relative; display: grid; place-items: center; min-height: 44px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.perm-water-cells__hit:has(:disabled) { cursor: not-allowed; }
+.perm-water-cells__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.perm-water-cells__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.perm-water-cells__tick { position: relative; width: 13px; height: 13px; }
+.perm-water-cells__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.perm-water-cells__hit:hover .perm-water-cells__box { border-color: var(--accent, #2f62e8); }
+.perm-water-cells__input:checked + .perm-water-cells__box { border-color: var(--accent, #2f62e8); }
+.perm-water-cells__input:focus-visible + .perm-water-cells__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.perm-water-cells__input:disabled + .perm-water-cells__box { opacity: .45; }
+.perm-water-cells__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .15s ease-in; }
+.perm-water-cells__hit::before { content: ""; position: absolute; inset: 3px; border-radius: calc(8px * var(--rounding, 1)); background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); opacity: 0; scale: .3; transition: opacity .15s, scale .15s; }
+.perm-water-cells__drop { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); rotate: -45deg; opacity: 0; pointer-events: none; }
+.perm-water-cells__input:checked + .perm-water-cells__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .32s .26s cubic-bezier(.2, .8, .2, 1); }
+.perm-water-cells__input:checked + .perm-water-cells__box .perm-water-cells__drop { animation: perm-water-cells-fall .3s cubic-bezier(.5, 0, .9, .5); }
+.perm-water-cells__input:checked + .perm-water-cells__box .perm-water-cells__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .44s ease-out; }
+.perm-water-cells__hit:has(:checked)::before { opacity: 1; scale: 1; transition: opacity .3s .26s, scale .45s .26s cubic-bezier(.2, .8, .2, 1); }
+@keyframes perm-water-cells-fall { 0% { opacity: 0; translate: 0 -20px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@media (prefers-reduced-motion: reduce) { .perm-water-cells__drop { display: none; } .perm-water-cells__box, .perm-water-cells__box::before, .perm-water-cells__hit::before, .perm-water-cells__path, .perm-water-cells__input:checked + .perm-water-cells__box::before, .perm-water-cells__input:checked + .perm-water-cells__box .perm-water-cells__path, .perm-water-cells__hit:has(:checked)::before { transition: none; } }

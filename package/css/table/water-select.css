@@ -1,0 +1,35 @@
+/* UI Gallery · Tables · Water drop select · https://ganeshkumarb.github.io/Component-gallery/table/#look-water-select */
+.table-water-select { --_tint: color-mix(in srgb, var(--accent, #2f62e8) 11%, transparent); width: 100%; max-width: 640px; overflow-x: auto; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000); }
+.table-water-select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.table-water-select__table { width: 100%; border-collapse: collapse; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.table-water-select__th { padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+.table-water-select__td { padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); white-space: nowrap; background: linear-gradient(var(--_tint), var(--_tint)) no-repeat 0 0 / 0 100%; transition: background-size .12s; }
+.table-water-select__row:last-child .table-water-select__td { border-bottom: 0; }
+.table-water-select__th--pick, .table-water-select__td--pick { width: 18px; padding-right: 4px; }
+.table-water-select__th--num, .table-water-select__td--num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-water-select__id { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table-water-select__pick { position: relative; display: flex; cursor: pointer; }
+.table-water-select__pick:hover .table-water-select__box { border-color: var(--accent, #2f62e8); }
+.table-water-select__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.table-water-select__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.table-water-select__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: border-color .15s; }
+.table-water-select__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .16s ease-in; }
+.table-water-select__box::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.table-water-select__drop { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.table-water-select__tick { position: relative; width: 12px; height: 12px; }
+.table-water-select__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.table-water-select__input:checked + .table-water-select__box { border-color: var(--accent, #2f62e8); }
+.table-water-select__input:checked + .table-water-select__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .3s .26s cubic-bezier(.2, .8, .2, 1); }
+.table-water-select__input:checked + .table-water-select__box::after { animation: table-water-select-ripple .5s .26s ease-out; }
+.table-water-select__input:checked + .table-water-select__box .table-water-select__drop { animation: table-water-select-fall .3s cubic-bezier(.5, 0, .9, .5); }
+.table-water-select__input:checked + .table-water-select__box .table-water-select__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .44s ease-out; }
+.table-water-select__input:focus-visible + .table-water-select__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.table-water-select__input:disabled + .table-water-select__box { opacity: .45; }
+@keyframes table-water-select-fall { 0% { opacity: 0; translate: 0 -22px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes table-water-select-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.9; } }
+.table-water-select__row:has(.table-water-select__input:checked) .table-water-select__td { background-size: 100% 100%; transition: background-size .24s calc(.24s + var(--_i, 0) * 45ms) ease-out; }
+.table-water-select__td:nth-child(2) { --_i: 2s; }
+.table-water-select__td:nth-child(3) { --_i: 3s; }
+.table-water-select__td:nth-child(4) { --_i: 4s; }
+.table-water-select__td:nth-child(5) { --_i: 5s; }
+@media (prefers-reduced-motion: reduce) { .table-water-select__drop { display: none; } .table-water-select__box::before, .table-water-select__path, .table-water-select__input:checked + .table-water-select__box::before, .table-water-select__input:checked + .table-water-select__box .table-water-select__path { transition: none; } .table-water-select__input:checked + .table-water-select__box::after { animation: none; } .table-water-select__td, .table-water-select__row:has(.table-water-select__input:checked) .table-water-select__td { transition: none; } }

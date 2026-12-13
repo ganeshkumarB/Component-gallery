@@ -1,0 +1,20 @@
+/* UI Gallery · Code inputs · Jelly shake · https://ganeshkumarb.github.io/Component-gallery/code/#look-jelly-shake */
+.otp-jelly-shake { display: grid; gap: 8px; width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.otp-jelly-shake__wrap { display: grid; gap: 8px; }
+.otp-jelly-shake__label { font-size: 13px; font-weight: 500; line-height: 18px; }
+.otp-jelly-shake__control { position: relative; display: flex; align-items: center; box-sizing: border-box; height: 52px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.otp-jelly-shake__control:hover { border-color: var(--fg, #111318); }
+.otp-jelly-shake__control:has(.otp-jelly-shake__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.otp-jelly-shake__field { position: relative; box-sizing: border-box; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0 16px; border: 0; background: transparent; box-shadow: none; color: var(--fg, #111318); font: 600 22px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .4em; font-variant-numeric: tabular-nums; caret-color: var(--accent, #2f62e8); }
+.otp-jelly-shake__field:focus-visible { outline: none; }
+.otp-jelly-shake__field:disabled { color: var(--muted, #666e7b); cursor: not-allowed; }
+.otp-jelly-shake__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.otp-jelly-shake__msg svg { flex: none; margin-top: 2px; }
+.otp-jelly-shake__control:has(.otp-jelly-shake__field[aria-invalid="true"]) { border-color: var(--danger, #b42318); animation: otp-jelly-shake-shake .5s cubic-bezier(.2, .8, .2, 1); }
+.otp-jelly-shake__wrap:has(.otp-jelly-shake__field[aria-invalid="true"]) .otp-jelly-shake__msg { color: var(--danger, #b42318); font-weight: 500; }
+.otp-jelly-shake__resend { justify-self: start; min-height: 32px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: calc(4px * var(--rounding, 1)); background: transparent; color: var(--accent, #2f62e8); font: inherit; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.otp-jelly-shake__resend:hover { text-decoration-thickness: 2px; }
+.otp-jelly-shake__resend:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.otp-jelly-shake__resend:disabled, .otp-jelly-shake__resend[aria-disabled="true"] { color: var(--muted, #666e7b); text-decoration: none; cursor: not-allowed; }
+@keyframes otp-jelly-shake-shake { 0%, 100% { translate: 0; scale: 1; } 15% { translate: -7px 0; scale: 1.03 .95; } 35% { translate: 6px 0; scale: .98 1.03; } 55% { translate: -4px 0; scale: 1.01 .99; } 75% { translate: 2px 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .otp-jelly-shake__control { transition: none; } .otp-jelly-shake__control:has(.otp-jelly-shake__field[aria-invalid="true"]) { animation: none; } }

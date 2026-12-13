@@ -1,0 +1,18 @@
+/* UI Gallery · Pagination · Page flip · https://ganeshkumarb.github.io/Component-gallery/pagination/#look-page-flip */
+.pager-page-flip__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pager-page-flip__link { position: relative; display: grid; place-items: center; box-sizing: border-box; min-width: 36px; height: 36px; padding: 0 8px; border-radius: calc(8px * var(--rounding, 1)); color: var(--fg, #111318); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s, color .15s; }
+.pager-page-flip__link:hover { background: var(--bg-2, #f4f5f7); }
+.pager-page-flip__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pager-page-flip__link:not([href]), .pager-page-flip__link[aria-disabled="true"] { color: var(--muted, #666e7b); opacity: .45; pointer-events: none; }
+.pager-page-flip__gap { display: block; min-width: 20px; color: var(--muted, #666e7b); text-align: center; }
+.pager-page-flip:dir(rtl) .pager-page-flip__icon { scale: -1 1; }
+.pager-page-flip { --_n: 2px; }
+.pager-page-flip:dir(rtl) { --_n: -2px; }
+.pager-page-flip__link { border: 1px solid var(--edge, var(--line, #e5e7eb)); box-shadow: var(--lift, 0 0 #0000); }
+.pager-page-flip__link[aria-current="page"] { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-weight: 600; transform-origin: 50% 0; animation: pager-page-flip-flip .5s cubic-bezier(.2, .8, .2, 1) both; }
+.pager-page-flip__link[aria-current="page"]:hover { background: var(--accent, #2f62e8); }
+.pager-page-flip__icon { transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
+.pager-page-flip__link--next:hover .pager-page-flip__icon { translate: var(--_n) 0; }
+.pager-page-flip__link--prev:hover .pager-page-flip__icon { translate: calc(-1 * var(--_n)) 0; }
+@keyframes pager-page-flip-flip { 0% { opacity: 0; transform: perspective(160px) rotateX(80deg); } 60% { opacity: 1; transform: perspective(160px) rotateX(-14deg); } 100% { transform: perspective(160px) rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .pager-page-flip__link[aria-current="page"] { animation: none; } .pager-page-flip__icon, .pager-page-flip__link { transition: none; } .pager-page-flip__link--next:hover .pager-page-flip__icon, .pager-page-flip__link--prev:hover .pager-page-flip__icon { translate: none; } }

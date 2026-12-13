@@ -1,0 +1,27 @@
+/* UI Gallery · Stat cards · Odometer · https://ganeshkumarb.github.io/Component-gallery/stat/#look-odometer */
+.stat-odometer { box-sizing: border-box; width: 100%; max-width: 340px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.stat-odometer__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.stat-odometer__label { margin: 0; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.stat-odometer__period { display: inline-flex; padding: 2px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.stat-odometer__opt { position: relative; padding: 2px 8px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }
+.stat-odometer__opt:hover { color: var(--fg, #111318); }
+.stat-odometer__opt:has(:checked) { background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }
+.stat-odometer__opt:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.stat-odometer__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.stat-odometer__value { display: flex; margin: 10px 0 4px; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stat-odometer__digit { --_v: var(--_a); display: inline-block; height: 1em; overflow: hidden; }
+.stat-odometer__strip { display: block; width: 1ch; line-height: 1; word-break: break-all; translate: 0 calc(var(--_v) * -1em); transition: translate .6s cubic-bezier(.3, 1.3, .5, 1); animation: stat-odometer-roll .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.stat-odometer__digit:nth-child(3) .stat-odometer__strip { transition-delay: .04s; }
+.stat-odometer__digit:nth-child(4) .stat-odometer__strip { transition-delay: .08s; }
+.stat-odometer__digit:nth-child(5) .stat-odometer__strip { transition-delay: .12s; }
+.stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__digit { --_v: var(--_b); }
+.stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__digit { --_v: var(--_c); }
+.stat-odometer__foot { margin: 0; color: var(--muted, #666e7b); }
+.stat-odometer__p--30d, .stat-odometer__p--90d, .stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__p--7d, .stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__p--7d { display: none; }
+.stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__p--30d, .stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__p--90d { display: inline; }
+.stat-odometer__delta { font-weight: 600; }
+.stat-odometer__delta--good { color: var(--success, #067647); }
+.stat-odometer__delta--bad { color: var(--danger, #b42318); }
+.stat-odometer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes stat-odometer-roll { from { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .stat-odometer__strip { transition: none; animation: none; } }

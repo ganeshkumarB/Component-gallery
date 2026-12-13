@@ -1,0 +1,14 @@
+/* UI Gallery · Notification centres · Bell swing · https://ganeshkumarb.github.io/Component-gallery/notifications/#look-bell-swing */
+.notif-bell-swing { position: relative; display: inline-grid; place-items: center; box-sizing: border-box; width: 44px; height: 44px; padding: 0; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); cursor: pointer; vertical-align: middle; -webkit-tap-highlight-color: transparent; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.notif-bell-swing + .notif-bell-swing { margin-inline-start: 16px; }
+.notif-bell-swing:hover { background: var(--bg-2, #f4f5f7); }
+.notif-bell-swing:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.notif-bell-swing:disabled { opacity: .45; cursor: not-allowed; }
+.notif-bell-swing__bell { transform-origin: 50% 2px; transition: scale .5s cubic-bezier(.34, 1.8, .64, 1); }
+.notif-bell-swing:active:not(:disabled) .notif-bell-swing__bell { scale: .82 .9; transition: scale .1s; }
+.notif-bell-swing--new .notif-bell-swing__bell { animation: notif-bell-swing-swing .7s ease-out; }
+.notif-bell-swing__count { position: absolute; top: -7px; inset-inline-end: -7px; display: grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; border: 2px solid var(--bg, #fff); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #fff); font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.notif-bell-swing--new .notif-bell-swing__count { animation: notif-bell-swing-pop .5s .15s cubic-bezier(.34, 1.8, .64, 1) backwards; }
+@keyframes notif-bell-swing-swing { 0% { rotate: 0deg; } 15% { rotate: 16deg; } 32% { rotate: -13deg; } 48% { rotate: 9deg; } 64% { rotate: -5deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes notif-bell-swing-pop { from { scale: 0; } }
+@media (prefers-reduced-motion: reduce) { .notif-bell-swing--new .notif-bell-swing__bell, .notif-bell-swing--new .notif-bell-swing__count { animation: none; } .notif-bell-swing__bell, .notif-bell-swing:active:not(:disabled) .notif-bell-swing__bell { scale: 1; transition: none; } }

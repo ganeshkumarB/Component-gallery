@@ -1,0 +1,29 @@
+/* UI Gallery · Activity timelines · Water drop · https://ganeshkumarb.github.io/Component-gallery/timeline/#look-water-drop */
+.tl-water-drop { box-sizing: border-box; width: 100%; max-width: 520px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tl-water-drop__filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; border: 0; }
+.tl-water-drop__legend { float: left; margin-right: 6px; padding: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 30px; }
+.tl-water-drop__chip { position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tl-water-drop__chip:hover { background: var(--bg-2, #f4f5f7); }
+.tl-water-drop__chip:has(:checked) { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }
+.tl-water-drop__chip:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tl-water-drop__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.tl-water-drop__list { position: relative; margin: 0; padding: 0; list-style: none; }
+.tl-water-drop__list::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 26px; width: 2px; border-radius: calc(1px * var(--rounding, 1)); background: var(--line, #e5e7eb); transform-origin: top; }
+.tl-water-drop__entry { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 0 10px; padding-bottom: 16px; }
+.tl-water-drop__dot { position: relative; box-sizing: border-box; width: 12px; height: 12px; margin: 4px 0 0 8px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
+.tl-water-drop__line { margin: 0; }
+.tl-water-drop__actor { font-weight: 600; }
+.tl-water-drop__when { color: var(--muted, #666e7b); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-water-drop__quote { grid-column: 2 / -1; margin: 6px 0 0; padding: 8px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-size: 13px; line-height: 18px; }
+.tl-water-drop__entry--comment .tl-water-drop__dot { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.tl-water-drop:has(.tl-water-drop__input[value="comment"]:checked) .tl-water-drop__entry:not(.tl-water-drop__entry--comment), .tl-water-drop:has(.tl-water-drop__input[value="change"]:checked) .tl-water-drop__entry:not(.tl-water-drop__entry--change) { display: none; }
+.tl-water-drop__dot { animation: tl-water-drop-fall .3s cubic-bezier(.5, 0, .9, .5) both; animation-delay: var(--_t, 0s); }
+.tl-water-drop__dot::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; animation: tl-water-drop-ripple .5s ease-out; animation-delay: calc(var(--_t, 0s) + .28s); }
+.tl-water-drop__line, .tl-water-drop__when, .tl-water-drop__quote { animation: tl-water-drop-in .35s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--_t, 0s) + .2s); }
+.tl-water-drop__entry:nth-child(2) { --_t: 0.08s; }
+.tl-water-drop__entry:nth-child(3) { --_t: 0.16s; }
+.tl-water-drop__entry:nth-child(4) { --_t: 0.24s; }
+@keyframes tl-water-drop-fall { 0% { opacity: 0; translate: 0 -18px; } 30% { opacity: 1; } 85% { translate: 0 0; scale: 1; } 92% { scale: 1.25 .8; } 100% { scale: 1; } }
+@keyframes tl-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 2.4; } }
+@keyframes tl-water-drop-in { from { opacity: 0; translate: 6px 0; } }
+@media (prefers-reduced-motion: reduce) { .tl-water-drop__chip { transition: none; } .tl-water-drop__dot, .tl-water-drop__dot::after, .tl-water-drop__line, .tl-water-drop__when, .tl-water-drop__quote { animation: none; } }

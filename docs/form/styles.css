@@ -1,4 +1,4 @@
-/* UI Gallery · Form sections · 7 styles · https://ganeshkumarb.github.io/Component-gallery/form/
+/* UI Gallery · Form sections · 10 styles · https://ganeshkumarb.github.io/Component-gallery/form/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -468,3 +468,82 @@
 @media (pointer: coarse) { .form-danger-zone__btn { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .form-danger-zone__btn { transition: none; } .form-danger-zone__btn:active { transform: none; } }
 @media (forced-colors: active) { .form-danger-zone__btn { border: 1px solid ButtonText; } .form-danger-zone__btn:focus-visible { outline-color: Highlight; } }
+
+/* Water drop fields · .form-water-drop */
+.form-water-drop { display: grid; gap: 16px; box-sizing: border-box; width: 360px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; counter-reset: form-water-drop-done; }
+.form-water-drop__field { display: grid; gap: 6px; }
+.form-water-drop__field:has(.form-water-drop__input:valid) { counter-increment: form-water-drop-done; }
+.form-water-drop__label { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; }
+.form-water-drop__mark { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--line, #e5e7eb); border-radius: 50%; color: var(--bg, #fff); transition: border-color .2s; }
+.form-water-drop__mark::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: var(--success, #067647); clip-path: circle(0 at 50% 62%); transition: clip-path .18s ease-in; }
+.form-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--success, #067647); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.form-water-drop__tick { position: relative; width: 11px; height: 11px; }
+.form-water-drop__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__mark { border-color: var(--success, #067647); transition-delay: .3s; }
+.form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__mark::before { clip-path: circle(75% at 50% 62%); transition: clip-path .32s .3s cubic-bezier(.2, .8, .2, 1); }
+.form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__drop { animation: form-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .5s ease-out; }
+.form-water-drop__input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.form-water-drop__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.form-water-drop__input:hover { border-color: var(--fg, #111318); }
+.form-water-drop__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.form-water-drop__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.form-water-drop__count { color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }
+.form-water-drop__count::before { content: counter(form-water-drop-done) " of 3 done"; }
+.form-water-drop__submit { min-height: 40px; padding: 0 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.form-water-drop__submit:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.form-water-drop__submit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.form-water-drop__submit:disabled { opacity: .45; cursor: not-allowed; }
+@keyframes form-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@media (prefers-reduced-motion: reduce) { .form-water-drop__drop { display: none; } .form-water-drop__mark, .form-water-drop__mark::before, .form-water-drop__path, .form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__mark, .form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__mark::before, .form-water-drop__field:has(.form-water-drop__input:valid) .form-water-drop__path { transition: none; } }
+
+/* Jelly save bar · .form-jelly-bar */
+.form-jelly-bar { display: grid; gap: 14px; box-sizing: border-box; width: 380px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.form-jelly-bar__field { display: grid; gap: 6px; }
+.form-jelly-bar__label { font-size: 13px; font-weight: 500; }
+.form-jelly-bar__input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.form-jelly-bar__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.form-jelly-bar__input:hover { border-color: var(--fg, #111318); }
+.form-jelly-bar__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.form-jelly-bar__bar { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 8px 8px 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); transform-origin: 50% 100%; transition: background-color .2s, border-color .2s; box-shadow: var(--lift, 0 0 #0000); }
+.form-jelly-bar__status { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 20px; margin: 0; color: var(--fg, #111318); font-size: 13px; font-weight: 500; }
+.form-jelly-bar[data-state="dirty"] .form-jelly-bar__status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warning, #b54708); }
+.form-jelly-bar__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.form-jelly-bar__btn:hover { background: var(--bg-2, #f4f5f7); }
+.form-jelly-bar__btn:active { background: var(--line, #e5e7eb); }
+.form-jelly-bar__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.form-jelly-bar__btn--primary:hover, .form-jelly-bar__btn--primary:active { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.form-jelly-bar__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.form-jelly-bar__btn:disabled { opacity: .45; cursor: not-allowed; }
+.form-jelly-bar__btn--discard { visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s, background-color .15s; }
+.form-jelly-bar[data-state="dirty"] .form-jelly-bar__bar { border-color: var(--warning, #b54708); background: var(--bg, #fff); animation: form-jelly-bar-jelly .6s; }
+.form-jelly-bar[data-state="dirty"] .form-jelly-bar__btn--discard { visibility: visible; opacity: 1; }
+.form-jelly-bar[data-state="dirty"] .form-jelly-bar__btn--save { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.form-jelly-bar[data-state="dirty"] .form-jelly-bar__btn--save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+@keyframes form-jelly-bar-jelly { 0% { scale: 1; } 25% { scale: 1.04 .9; } 45% { scale: .98 1.06; } 65% { scale: 1.01 .98; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .form-jelly-bar[data-state="dirty"] .form-jelly-bar__bar { animation: none; } .form-jelly-bar__bar, .form-jelly-bar__btn--discard { transition: none; } }
+
+/* Head shake · .form-head-shake */
+.form-head-shake { display: grid; gap: 14px; box-sizing: border-box; width: 360px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.form-head-shake__field { display: grid; gap: 6px; }
+.form-head-shake__label { font-size: 13px; font-weight: 500; }
+.form-head-shake__control { position: relative; display: block; }
+.form-head-shake__input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.form-head-shake__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.form-head-shake__input:hover { border-color: var(--fg, #111318); }
+.form-head-shake__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.form-head-shake__control .form-head-shake__input { padding-inline-end: 38px; }
+.form-head-shake__input:user-invalid { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); animation: form-head-shake-shake .42s cubic-bezier(.2, .8, .2, 1); }
+.form-head-shake__control .form-head-shake__input:user-valid { border-color: var(--success, #067647); }
+.form-head-shake__tick { position: absolute; inset-inline-end: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--success, #067647); pointer-events: none; }
+.form-head-shake__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.form-head-shake__input:user-valid + .form-head-shake__tick .form-head-shake__path { stroke-dashoffset: 0; transition: stroke-dashoffset .28s ease-out; }
+.form-head-shake__error { display: none; color: var(--danger, #b42318); font-size: 13px; }
+.form-head-shake__field:has(.form-head-shake__input:user-invalid) .form-head-shake__error { display: block; animation: form-head-shake-in .2s ease-out; }
+.form-head-shake__submit { justify-self: start; min-height: 40px; padding: 0 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.form-head-shake__submit:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.form-head-shake__submit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.form-head-shake__submit:disabled { opacity: .45; cursor: not-allowed; }
+@keyframes form-head-shake-shake { 0%, 100% { translate: 0; } 18% { translate: -6px 0; } 36% { translate: 5px 0; } 54% { translate: -3px 0; } 72% { translate: 2px 0; } }
+@keyframes form-head-shake-in { from { opacity: 0; translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce) { .form-head-shake__input:user-invalid, .form-head-shake__field:has(.form-head-shake__input:user-invalid) .form-head-shake__error { animation: none; } .form-head-shake__input:user-valid + .form-head-shake__tick .form-head-shake__path { transition: none; } }

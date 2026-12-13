@@ -1,0 +1,13 @@
+/* UI Gallery · Description lists · Staggered arrival · https://ganeshkumarb.github.io/Component-gallery/description/#look-stagger */
+.desc-stagger { container-type: inline-size; width: 100%; max-width: 440px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.desc-stagger__title { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.desc-stagger__list { display: grid; isolation: isolate; margin: 0; }
+.desc-stagger__pair { position: relative; display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.desc-stagger__term { color: var(--muted, #666e7b); }
+.desc-stagger__value { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.desc-stagger__mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+@container (max-width: 300px) { .desc-stagger__pair { grid-template-columns: minmax(0, 1fr); } }
+.desc-stagger__title, .desc-stagger__pair { animation: desc-stagger-rise .35s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--_i, 0) * 45ms); }
+.desc-stagger__badge { display: inline-block; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--warning, #b54708) 12%, var(--bg, #fff)); color: var(--warning, #b54708); font-size: 12px; font-weight: 600; line-height: 20px; }
+@keyframes desc-stagger-rise { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .desc-stagger__title, .desc-stagger__pair { animation: none; } }

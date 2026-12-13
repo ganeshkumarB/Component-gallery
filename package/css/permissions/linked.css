@@ -1,0 +1,34 @@
+/* UI Gallery · Permission matrices · Linked ticks · https://ganeshkumarb.github.io/Component-gallery/permissions/#look-linked */
+.perm-linked { width: 100%; max-width: 420px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.perm-linked__table { width: 100%; border-collapse: collapse; }
+.perm-linked__caption { padding-bottom: 8px; font-size: 15px; font-weight: 600; text-align: start; }
+.perm-linked__corner, .perm-linked__role { padding: 0 4px 8px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.perm-linked__corner { padding-inline-start: 0; text-align: start; }
+.perm-linked__row { border-top: 1px solid var(--line, #e5e7eb); }
+.perm-linked__perm { padding: 8px 12px 8px 0; font-weight: 500; text-align: start; }
+.perm-linked__needs { display: block; color: var(--muted, #666e7b); font-size: 12px; font-weight: 400; line-height: 16px; }
+.perm-linked__cell { padding: 0; text-align: center; }
+.perm-linked__hit { position: relative; display: grid; place-items: center; min-height: 44px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.perm-linked__hit:has(:disabled) { cursor: not-allowed; }
+.perm-linked__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.perm-linked__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.perm-linked__tick { position: relative; width: 13px; height: 13px; }
+.perm-linked__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.perm-linked__hit:hover .perm-linked__box { border-color: var(--accent, #2f62e8); }
+.perm-linked__input:checked + .perm-linked__box { border-color: var(--accent, #2f62e8); }
+.perm-linked__input:focus-visible + .perm-linked__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.perm-linked__input:disabled + .perm-linked__box { opacity: .45; }
+.perm-linked__input:checked + .perm-linked__box { background: var(--accent, #2f62e8); }
+.perm-linked__input:checked + .perm-linked__box .perm-linked__path { stroke-dashoffset: 0; transition: stroke-dashoffset .18s .08s ease-out; }
+.perm-linked__input[data-by]:checked + .perm-linked__box { animation: perm-linked-jelly .6s .15s; }
+.perm-linked__input[data-by]:checked + .perm-linked__box::after { content: ""; position: absolute; inset: -7px; border: 2px dashed var(--accent, #2f62e8); border-radius: calc(10px * var(--rounding, 1)); animation: perm-linked-link .45s .15s cubic-bezier(.34, 1.8, .64, 1) both; }
+.perm-linked__note { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.perm-linked__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; margin-top: 10px; }
+.perm-linked__status { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.perm-linked__btn { height: 32px; padding: 0 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.perm-linked__btn:hover { background: var(--bg-2, #f4f5f7); }
+.perm-linked__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.perm-linked__btn:disabled { opacity: .5; cursor: not-allowed; }
+@keyframes perm-linked-jelly { 0%, 100% { scale: 1; } 22% { scale: 1.28 .74; } 40% { scale: .82 1.18; } 58% { scale: 1.1 .92; } 78% { scale: .97 1.03; } }
+@keyframes perm-linked-link { from { opacity: 0; scale: .4; } }
+@media (prefers-reduced-motion: reduce) { .perm-linked__box, .perm-linked__path, .perm-linked__input:checked + .perm-linked__box .perm-linked__path { transition: none; } .perm-linked__input[data-by]:checked + .perm-linked__box, .perm-linked__input[data-by]:checked + .perm-linked__box::after { animation: none; } }

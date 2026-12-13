@@ -1,0 +1,23 @@
+/* UI Gallery · Date pickers · Water drop day · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-water-drop */
+.date-water-drop { display: inline-grid; gap: 8px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.date-water-drop__month { margin: 0 0 2px 6px; font-size: 15px; font-weight: 600; }
+.date-water-drop__grid { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px; }
+.date-water-drop__wd { display: grid; place-items: center; height: 28px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; }
+.date-water-drop__day { position: relative; display: grid; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.date-water-drop__day:has(:disabled) { cursor: not-allowed; }
+.date-water-drop__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.date-water-drop__num { position: relative; isolation: isolate; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-variant-numeric: tabular-nums; transition: background-color .15s, color .15s; }
+.date-water-drop__num::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .18s ease-in; }
+.date-water-drop__num::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.date-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.date-water-drop__day:not(:has(:disabled)):hover .date-water-drop__num { background: var(--bg-2, #f4f5f7); }
+.date-water-drop__input:checked + .date-water-drop__num { color: var(--on-accent, #fff); font-weight: 600; transition: color .2s .3s; }
+.date-water-drop__input:checked + .date-water-drop__num::before { clip-path: circle(72% at 50% 62%); transition: clip-path .34s .3s cubic-bezier(.2, .8, .2, 1); }
+.date-water-drop__input:checked + .date-water-drop__num::after { animation: date-water-drop-ripple .5s .3s ease-out; }
+.date-water-drop__input:checked + .date-water-drop__num .date-water-drop__drop { animation: date-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.date-water-drop__input:focus-visible + .date-water-drop__num { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-water-drop__input:disabled + .date-water-drop__num { color: var(--muted, #666e7b); text-decoration: line-through; }
+.date-water-drop__hint { margin: 0 0 0 6px; color: var(--muted, #666e7b); font-size: 12px; }
+@keyframes date-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes date-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.6; } }
+@media (prefers-reduced-motion: reduce) { .date-water-drop__drop { display: none; } .date-water-drop__num, .date-water-drop__num::before, .date-water-drop__input:checked + .date-water-drop__num, .date-water-drop__input:checked + .date-water-drop__num::before { transition: none; } .date-water-drop__input:checked + .date-water-drop__num::after { animation: none; } }

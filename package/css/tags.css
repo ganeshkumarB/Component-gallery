@@ -1,4 +1,4 @@
-/* UI Gallery · Tag inputs · 7 styles · https://ganeshkumarb.github.io/Component-gallery/tags/
+/* UI Gallery · Tag inputs · 10 styles · https://ganeshkumarb.github.io/Component-gallery/tags/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -424,3 +424,88 @@
 .tags-brutalist__more { border-width: 2px; background: #ffffff; }
 @media (prefers-reduced-motion: reduce) { .tags-brutalist__spin { animation: none; border-top-color: var(--muted, #666e7b); } .tags-brutalist__control, .tags-brutalist__x, .tags-brutalist__more { transition: none; } }
 @media (forced-colors: active) { .tags-brutalist__control, .tags-brutalist__tag, .tags-brutalist__more { border: 1px solid CanvasText; } .tags-brutalist__tag--invalid { border-style: dashed; } .tags-brutalist:has(.tags-brutalist__field:focus-visible) .tags-brutalist__control, .tags-brutalist__x:focus-visible, .tags-brutalist__more:focus-visible { outline: 2px solid Highlight; } .tags-brutalist__tag--dup { outline: 2px solid Highlight; } .tags-brutalist__spin { border-color: CanvasText; border-top-color: Highlight; } }
+
+/* Drop in · .tags-drop-in */
+.tags-drop-in { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 380px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.tags-drop-in__label { font-weight: 600; }
+.tags-drop-in__control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 6px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: text; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tags-drop-in__control:hover { border-color: var(--fg, #111318); }
+.tags-drop-in__control:has(.tags-drop-in__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tags-drop-in__list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.tags-drop-in__list[hidden], .tags-drop-in__msg[hidden] { display: none; }
+.tags-drop-in__tag { position: relative; display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 28px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 13px; box-shadow: var(--lift, 0 0 #0000); }
+.tags-drop-in__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags-drop-in__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.tags-drop-in__x:hover { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.tags-drop-in__x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.tags-drop-in__tag--dup { outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }
+.tags-drop-in__field { flex: 1 1 10ch; min-width: 10ch; height: 28px; margin: 0; padding: 0 6px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.tags-drop-in__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.tags-drop-in__msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tags-drop-in__msg--notice { color: var(--fg, #111318); }
+.tags-drop-in__msg svg { flex: none; margin-top: 2px; color: var(--warning, #b54708); }
+.tags-drop-in__sr, .tags-drop-in__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tags-drop-in:has(.tags-drop-in__field:disabled) .tags-drop-in__control { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+.tags-drop-in__tag:not(.tags-drop-in__tag--saved) { transform-origin: 50% 100%; animation: tags-drop-in-land .5s cubic-bezier(.5, 0, .9, .5); }
+.tags-drop-in__tag:not(.tags-drop-in__tag--saved)::after { content: ""; position: absolute; inset: auto 10% -3px; height: 6px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; animation: tags-drop-in-ripple .45s .3s ease-out; }
+@keyframes tags-drop-in-land { 0% { opacity: 0; translate: 0 -16px; } 50% { opacity: 1; translate: 0 0; scale: 1; } 65% { scale: 1.08 .86; } 82% { scale: .97 1.04; } 100% { scale: 1; } }
+@keyframes tags-drop-in-ripple { from { opacity: .7; scale: .5 1; } to { opacity: 0; scale: 1.25 1.6; } }
+@media (prefers-reduced-motion: reduce) { .tags-drop-in__tag:not(.tags-drop-in__tag--saved), .tags-drop-in__tag:not(.tags-drop-in__tag--saved)::after { animation: none; } }
+
+/* Jelly · .tags-jelly */
+.tags-jelly { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 380px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.tags-jelly__label { font-weight: 600; }
+.tags-jelly__control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 6px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: text; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tags-jelly__control:hover { border-color: var(--fg, #111318); }
+.tags-jelly__control:has(.tags-jelly__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tags-jelly__list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.tags-jelly__list[hidden], .tags-jelly__msg[hidden] { display: none; }
+.tags-jelly__tag { position: relative; display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 28px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 13px; box-shadow: var(--lift, 0 0 #0000); }
+.tags-jelly__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags-jelly__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.tags-jelly__x:hover { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.tags-jelly__x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.tags-jelly__tag--dup { outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }
+.tags-jelly__field { flex: 1 1 10ch; min-width: 10ch; height: 28px; margin: 0; padding: 0 6px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.tags-jelly__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.tags-jelly__msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tags-jelly__msg--notice { color: var(--fg, #111318); }
+.tags-jelly__msg svg { flex: none; margin-top: 2px; color: var(--warning, #b54708); }
+.tags-jelly__sr, .tags-jelly__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tags-jelly:has(.tags-jelly__field:disabled) .tags-jelly__control { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+.tags-jelly__tag:not(.tags-jelly__tag--saved) { animation: tags-jelly-in .55s cubic-bezier(.34, 1.8, .64, 1); }
+.tags-jelly__tag--dup { background: color-mix(in srgb, var(--warning, #b54708) 12%, var(--bg, #fff)); animation: tags-jelly-wobble .6s; }
+@keyframes tags-jelly-in { from { opacity: 0; scale: .4; } 40% { opacity: 1; } to { scale: 1; } }
+@keyframes tags-jelly-wobble { 0% { scale: 1; } 20% { scale: 1.22 .8; } 38% { scale: .86 1.14; } 56% { scale: 1.08 .94; } 74% { scale: .97 1.03; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .tags-jelly__tag:not(.tags-jelly__tag--saved), .tags-jelly__tag--dup { animation: none; } }
+
+/* Slide from field · .tags-slide-from-field */
+.tags-slide-from-field { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 380px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.tags-slide-from-field__label { font-weight: 600; }
+.tags-slide-from-field__control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 6px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: text; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tags-slide-from-field__control:hover { border-color: var(--fg, #111318); }
+.tags-slide-from-field__control:has(.tags-slide-from-field__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tags-slide-from-field__list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.tags-slide-from-field__list[hidden], .tags-slide-from-field__msg[hidden] { display: none; }
+.tags-slide-from-field__tag { position: relative; display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 28px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 13px; box-shadow: var(--lift, 0 0 #0000); }
+.tags-slide-from-field__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags-slide-from-field__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.tags-slide-from-field__x:hover { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.tags-slide-from-field__x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.tags-slide-from-field__tag--dup { outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }
+.tags-slide-from-field__field { flex: 1 1 10ch; min-width: 10ch; height: 28px; margin: 0; padding: 0 6px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.tags-slide-from-field__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.tags-slide-from-field__msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tags-slide-from-field__msg--notice { color: var(--fg, #111318); }
+.tags-slide-from-field__msg svg { flex: none; margin-top: 2px; color: var(--warning, #b54708); }
+.tags-slide-from-field__sr, .tags-slide-from-field__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tags-slide-from-field:has(.tags-slide-from-field__field:disabled) .tags-slide-from-field__control { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+.tags-slide-from-field { --_from: 24px; }
+.tags-slide-from-field:dir(rtl) { --_from: -24px; }
+.tags-slide-from-field__tag:not(.tags-slide-from-field__tag--saved) { animation: tags-slide-from-field-slide .35s cubic-bezier(.2, .8, .2, 1); }
+.tags-slide-from-field__tag--invalid { gap: 4px; padding-inline-start: 6px; border: 1px dashed var(--danger, #b42318); background: color-mix(in srgb, var(--danger, #b42318) 8%, var(--bg, #fff)); }
+.tags-slide-from-field__icon { flex: none; color: var(--danger, #b42318); }
+.tags-slide-from-field:has(.tags-slide-from-field__field[aria-invalid="true"]) .tags-slide-from-field__msg { color: var(--danger, #b42318); font-weight: 500; }
+.tags-slide-from-field:has(.tags-slide-from-field__field[aria-invalid="true"]) .tags-slide-from-field__msg svg { color: currentColor; }
+@keyframes tags-slide-from-field-slide { from { opacity: 0; translate: var(--_from) 0; scale: .9; } }
+@media (prefers-reduced-motion: reduce) { .tags-slide-from-field__tag:not(.tags-slide-from-field__tag--saved) { animation: none; } }

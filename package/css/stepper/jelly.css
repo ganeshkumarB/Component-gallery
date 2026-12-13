@@ -1,0 +1,27 @@
+/* UI Gallery · Steppers & progress steps · Jelly · https://ganeshkumarb.github.io/Component-gallery/stepper/#look-jelly */
+.step-jelly { width: 100%; max-width: 340px; margin: 0; padding: 0; list-style: none; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.step-jelly__step { position: relative; padding-bottom: 18px; }
+.step-jelly__step:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; border-radius: calc(1px * var(--rounding, 1)); background: var(--line, #e5e7eb); transition: background-color .3s; }
+.step-jelly__row { display: flex; gap: 12px; cursor: pointer; }
+.step-jelly__marker { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-size: 13px; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
+.step-jelly__tick { display: none; width: 14px; height: 14px; }
+.step-jelly__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.step-jelly__text { display: grid; padding-top: 4px; }
+.step-jelly__label { font-weight: 500; }
+.step-jelly__desc { color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.step-jelly__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.step-jelly__sr { display: none; }
+.step-jelly__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.step-jelly__row:hover .step-jelly__marker { border-color: var(--accent, #2f62e8); }
+.step-jelly__row:has(:focus-visible) .step-jelly__marker { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.step-jelly__row:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked)::before { background: var(--accent, #2f62e8); }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__n { display: none; }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__tick { display: block; }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__path { stroke-dashoffset: 0; transition: stroke-dashoffset .25s .1s ease-out; }
+.step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__sr { display: inline; }
+.step-jelly__step:has(.step-jelly__input:checked) .step-jelly__marker { border-color: var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); color: var(--accent, #2f62e8); animation: step-jelly-jelly .6s; }
+.step-jelly__step:has(.step-jelly__input:checked) .step-jelly__label { font-weight: 600; }
+@keyframes step-jelly-jelly { 0% { scale: 1; } 20% { scale: 1.3 .72; } 38% { scale: .82 1.2; } 56% { scale: 1.1 .92; } 74% { scale: .96 1.04; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .step-jelly__step::before, .step-jelly__marker, .step-jelly__step:has(~ .step-jelly__step .step-jelly__input:checked) .step-jelly__path { transition: none; } .step-jelly__step:has(.step-jelly__input:checked) .step-jelly__marker { animation: none; } }

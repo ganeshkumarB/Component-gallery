@@ -1,0 +1,19 @@
+/* UI Gallery · Bulk action bars · Done burst · https://ganeshkumarb.github.io/Component-gallery/bulk/#look-done-burst */
+.bulk-done-burst { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; max-width: 420px; padding: 6px 6px 6px 12px; border-radius: calc(12px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); box-shadow: var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)); font-size: 14px; line-height: 20px; }
+.bulk-done-burst__check { position: relative; display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg, #fff); color: var(--success, #067647); animation: bulk-done-burst-pop .45s cubic-bezier(.34, 1.8, .64, 1) both; }
+.bulk-done-burst__check::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.bulk-done-burst__check::after { animation: bulk-done-burst-spark .55s .1s ease-out; }
+.bulk-done-burst__tick { width: 14px; height: 14px; }
+.bulk-done-burst__path { stroke-dasharray: 1; animation: bulk-done-burst-draw .22s .22s ease-out both; }
+.bulk-done-burst__count { flex: 1; min-width: 0; margin: 0; font-weight: 600; animation: bulk-done-burst-in .35s .08s cubic-bezier(.2, .8, .2, 1) both; }
+.bulk-done-burst__action { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: color-mix(in srgb, var(--bg, #fff) 12%, transparent); color: inherit; font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.bulk-done-burst__action:hover { background: color-mix(in srgb, var(--bg, #fff) 22%, transparent); }
+.bulk-done-burst__action:active { translate: 0 1px; }
+.bulk-done-burst__action:focus-visible { outline: 2px solid var(--bg, #fff); outline-offset: 2px; }
+.bulk-done-burst__action:disabled, .bulk-done-burst__action[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.bulk-done-burst__action--icon { width: 32px; padding: 0; justify-content: center; background: transparent; }
+@keyframes bulk-done-burst-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes bulk-done-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px #47cd89, 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px #47cd89, 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px #47cd89, 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px #47cd89, 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 #47cd89, 14px -14px 0 0 #f59e0b, 20px 0px 0 0 #47cd89, 14px 14px 0 0 #f59e0b, 0px 20px 0 0 #47cd89, -14px 14px 0 0 #f59e0b, -20px 0px 0 0 #47cd89, -14px -14px 0 0 #f59e0b; } }
+@keyframes bulk-done-burst-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bulk-done-burst-in { from { opacity: 0; translate: 6px 0; } }
+@media (prefers-reduced-motion: reduce) { .bulk-done-burst__check, .bulk-done-burst__check::after, .bulk-done-burst__path, .bulk-done-burst__count { animation: none; } .bulk-done-burst__path { stroke-dashoffset: 0; } .bulk-done-burst__action { transition: none; } .bulk-done-burst__action:active { translate: none; } }

@@ -1,0 +1,39 @@
+/* UI Gallery · Dialogs & modals · Jelly confirm · https://ganeshkumarb.github.io/Component-gallery/modal/#look-jelly-confirm */
+.modal-jelly-confirm { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; }
+.modal-jelly-confirm { position: relative; display: grid; gap: 14px; box-sizing: border-box; width: 420px; max-width: 100%; padding: 20px; border-radius: calc(14px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.45; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 20px 48px -16px rgba(16, 24, 40, .32); }
+.modal-jelly-confirm:modal { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); }
+.modal-jelly-confirm__form { display: contents; }
+.modal-jelly-confirm__title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.modal-jelly-confirm__text { margin: -8px 0 0; color: var(--muted, #666e7b); }
+.modal-jelly-confirm__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.modal-jelly-confirm__field { display: grid; gap: 6px; }
+.modal-jelly-confirm__label { font-size: 13px; }
+.modal-jelly-confirm__name { font-weight: 600; }
+.modal-jelly-confirm__input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.modal-jelly-confirm__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.modal-jelly-confirm__input:hover { border-color: var(--fg, #111318); }
+.modal-jelly-confirm__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.modal-jelly-confirm__input:valid { border-color: var(--danger, #b42318); }
+.modal-jelly-confirm__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.modal-jelly-confirm__btn:hover { background: var(--bg-2, #f4f5f7); }
+.modal-jelly-confirm__btn:active { background: var(--line, #e5e7eb); }
+.modal-jelly-confirm__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.modal-jelly-confirm__btn--primary:hover, .modal-jelly-confirm__btn--primary:active { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.modal-jelly-confirm__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.modal-jelly-confirm__btn:disabled { opacity: .45; cursor: not-allowed; }
+.modal-jelly-confirm__btn--danger { border-color: color-mix(in srgb, var(--danger, #b42318) 50%, var(--bg, #fff)); color: var(--danger, #b42318); }
+.modal-jelly-confirm:has(.modal-jelly-confirm__input:valid) .modal-jelly-confirm__btn--danger { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); animation: modal-jelly-confirm-arm .6s; }
+.modal-jelly-confirm:has(.modal-jelly-confirm__input:valid) .modal-jelly-confirm__btn--danger:hover { background: color-mix(in srgb, var(--danger, #b42318) 86%, #000); }
+@keyframes modal-jelly-confirm-arm { 0% { scale: 1; } 22% { scale: 1.14 .84; } 40% { scale: .92 1.08; } 58% { scale: 1.05 .96; } 78% { scale: .99 1.01; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .modal-jelly-confirm:has(.modal-jelly-confirm__input:valid) .modal-jelly-confirm__btn--danger { animation: none; } .modal-jelly-confirm__btn, .modal-jelly-confirm__input { transition: none; } }
+.modal-jelly-confirm::backdrop { background: rgba(15, 17, 21, .5); }
+.modal-jelly-confirm:is(dialog):not([open]) { display: none; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-jelly-confirm:is(dialog) { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-jelly-confirm:is(dialog):not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .modal-jelly-confirm:is(dialog)[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .modal-jelly-confirm:is(dialog)::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-jelly-confirm:is(dialog):not([open])::backdrop { opacity: 0; }
+  @starting-style { .modal-jelly-confirm:is(dialog)[open]::backdrop { opacity: 0; } }
+}

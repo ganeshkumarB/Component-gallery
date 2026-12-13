@@ -1,0 +1,20 @@
+/* UI Gallery · Alerts & toasts · Burst · https://ganeshkumarb.github.io/Component-gallery/alert/#look-burst */
+.alert-burst { position: relative; display: flex; align-items: flex-start; gap: 12px; box-sizing: border-box; width: 100%; max-width: 560px; padding: 14px 8px 14px 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.alert-burst__content { display: grid; flex: 1; gap: 2px; min-width: 0; padding-top: 4px; }
+.alert-burst__title { margin: 0; font-weight: 600; }
+.alert-burst__text { margin: 0; color: var(--muted, #666e7b); }
+.alert-burst__action { justify-self: start; min-height: 28px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; cursor: pointer; text-underline-offset: 3px; }
+.alert-burst__action:hover { text-decoration: underline; }
+.alert-burst__close { display: grid; flex: none; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.alert-burst__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.alert-burst__action:focus-visible, .alert-burst__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(6px * var(--rounding, 1)); }
+.alert-burst__action:disabled, .alert-burst__close:disabled { opacity: .45; cursor: not-allowed; }
+.alert-burst__icon { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--success, #067647); color: var(--bg, #fff); animation: alert-burst-pop .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+.alert-burst__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.alert-burst__icon::after { animation: alert-burst-spark .6s .12s ease-out; }
+.alert-burst__tick { width: 16px; height: 16px; }
+.alert-burst__path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: alert-burst-draw .3s .22s ease-out backwards; }
+@keyframes alert-burst-pop { 0% { scale: 0; } 60% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes alert-burst-draw { from { stroke-dashoffset: 1; } }
+@keyframes alert-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -26px 0 0 var(--success, #067647), 18px -18px 0 0 #f59e0b, 26px 0px 0 0 var(--success, #067647), 18px 18px 0 0 #f59e0b, 0px 26px 0 0 var(--success, #067647), -18px 18px 0 0 #f59e0b, -26px 0px 0 0 var(--success, #067647), -18px -18px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .alert-burst__icon, .alert-burst__icon::after, .alert-burst__path { animation: none; } }

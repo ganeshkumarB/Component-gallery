@@ -1,0 +1,28 @@
+/* UI Gallery · List rows · Finish line · https://ganeshkumarb.github.io/Component-gallery/list/#look-finish-line */
+.list-finish-line { box-sizing: border-box; width: 100%; max-width: 480px; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.list-finish-line__row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.list-finish-line__row + .list-finish-line__row { border-top: 1px solid var(--line, #e5e7eb); }
+.list-finish-line__main { flex: 1; min-width: 0; }
+.list-finish-line__name { margin: 0; font-weight: 600; }
+.list-finish-line__text { margin: 0; overflow: hidden; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.list-finish-line__time { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.list-finish-line__row { padding: 0; }
+.list-finish-line__task { display: flex; flex: 1; align-items: flex-start; gap: 12px; padding: 12px 14px; cursor: pointer; }
+.list-finish-line__task:hover { background: var(--bg-2, #f4f5f7); }
+.list-finish-line__task:hover .list-finish-line__box { border-color: var(--accent, #2f62e8); }
+.list-finish-line__box { margin-top: 1px; }
+.list-finish-line__main { display: grid; gap: 2px; }
+.list-finish-line__title { justify-self: start; font-weight: 500; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .15s, color .15s; }
+.list-finish-line__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.list-finish-line__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.list-finish-line__tick { position: relative; width: 12px; height: 12px; }
+.list-finish-line__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.list-finish-line__input:checked + .list-finish-line__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.list-finish-line__input:checked + .list-finish-line__box .list-finish-line__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .1s ease-out; }
+.list-finish-line__input:focus-visible + .list-finish-line__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.list-finish-line__input:disabled + .list-finish-line__box { opacity: .45; }
+.list-finish-line__input:checked + .list-finish-line__box { animation: list-finish-line-wobble .55s; }
+.list-finish-line__input:checked ~ .list-finish-line__main .list-finish-line__title { color: var(--muted, #666e7b); background-size: 100% 1.5px; transition: background-size .34s .12s ease-out, color .2s .3s; }
+.list-finish-line__task:has(:disabled) { cursor: not-allowed; }
+@keyframes list-finish-line-wobble { 0% { scale: 1; } 22% { scale: 1.28 .74; } 40% { scale: .82 1.18; } 58% { scale: 1.1 .92; } 76% { scale: .96 1.04; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .list-finish-line__input:checked + .list-finish-line__box { animation: none; } .list-finish-line__title, .list-finish-line__box, .list-finish-line__path, .list-finish-line__input:checked + .list-finish-line__box .list-finish-line__path, .list-finish-line__input:checked ~ .list-finish-line__main .list-finish-line__title { transition: none; } }

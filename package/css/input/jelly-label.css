@@ -1,0 +1,12 @@
+/* UI Gallery · Text inputs · Jelly label · https://ganeshkumarb.github.io/Component-gallery/input/#look-jelly-label */
+.input-jelly-label { position: relative; display: block; box-sizing: border-box; width: min(100%, 320px); padding-top: 8px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.input-jelly-label__field { box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); color: inherit; font: inherit; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.input-jelly-label__field:hover { border-color: var(--fg, #111318); }
+.input-jelly-label__field:focus-visible { outline: none; border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8); }
+.input-jelly-label__text { position: absolute; left: 8px; top: 20px; padding: 0 4px; background: var(--bg, #fff); color: var(--muted, #666e7b); transform-origin: 0 50%; pointer-events: none; transition: translate .45s cubic-bezier(.34, 1.3, .64, 1), scale .45s cubic-bezier(.34, 1.3, .64, 1), color .15s; }
+.input-jelly-label__field:focus + .input-jelly-label__text, .input-jelly-label__field:not(:placeholder-shown) + .input-jelly-label__text { translate: 0 -22px; scale: .82; color: var(--fg, #111318); font-weight: 600; animation: input-jelly-label-squash .5s .12s; }
+.input-jelly-label__field:focus-visible + .input-jelly-label__text { color: var(--accent, #2f62e8); }
+.input-jelly-label__field:disabled { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+.input-jelly-label__field:disabled + .input-jelly-label__text { color: var(--muted, #666e7b); }
+@keyframes input-jelly-label-squash { 0% { transform: none; } 30% { transform: scale(1.16, .8); } 55% { transform: scale(.94, 1.08); } 80% { transform: scale(1.03, .98); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .input-jelly-label__text { transition: none; } .input-jelly-label__field:focus + .input-jelly-label__text, .input-jelly-label__field:not(:placeholder-shown) + .input-jelly-label__text { animation: none; } }

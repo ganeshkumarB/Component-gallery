@@ -267,3 +267,23 @@ CREATIVE = {
     "toggle": [_toggle_water(), _toggle_jelly(), _toggle_burst()],
     "button": [_btn_water(), _btn_jelly(), _btn_burst()],
 }
+
+
+# more of the set lives in styles/_creative_*.py, one file per group of components, each with its own CREATIVE dict
+def _more():
+    import importlib.util
+    from pathlib import Path
+    for p in sorted(Path(__file__).parent.glob("_creative_*.py")):
+        spec = importlib.util.spec_from_file_location(p.stem, p)
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except Exception as e:  # one broken group must not hide the rest; the build log says which
+            import sys
+            print(f"styles/{p.name}: failed to load: {e!r}", file=sys.stderr)
+            continue
+        for slug, items in getattr(mod, "CREATIVE", {}).items():
+            CREATIVE.setdefault(slug, []).extend(items)
+
+
+_more()

@@ -1,0 +1,24 @@
+/* UI Gallery · Toasts · Water drop · https://ganeshkumarb.github.io/Component-gallery/toast/#look-water-drop */
+.toast-water-drop { box-sizing: border-box; width: 100%; max-width: 360px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.toast-water-drop__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-water-drop__toast { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 52px; padding: 8px; padding-inline-start: 14px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
+.toast-water-drop__toast[hidden] { display: none; }
+.toast-water-drop__icon { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+.toast-water-drop__text { flex: 1; min-width: 0; margin: 0; font-weight: 500; overflow-wrap: break-word; }
+.toast-water-drop__action, .toast-water-drop__link { display: inline-flex; flex: none; align-items: center; min-height: 36px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-water-drop__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-water-drop__action:hover, .toast-water-drop__link:hover, .toast-water-drop__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-water-drop__action:focus-visible, .toast-water-drop__link:focus-visible, .toast-water-drop__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-water-drop__action:disabled, .toast-water-drop__close:disabled { opacity: .45; cursor: not-allowed; }
+.toast-water-drop__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--accent, #2f62e8) 70%, transparent); transform-origin: left; animation: toast-water-drop-drain 6s linear forwards; }
+.toast-water-drop__timer:dir(rtl) { transform-origin: right; }
+.toast-water-drop__toast:hover .toast-water-drop__timer, .toast-water-drop__toast:focus-within .toast-water-drop__timer { animation-play-state: paused; }
+@keyframes toast-water-drop-drain { to { transform: scaleX(0); } }
+.toast-water-drop__toast { animation: toast-water-drop-in .7s; }
+.toast-water-drop__icon { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); animation: toast-water-drop-land .36s .26s ease-out; }
+.toast-water-drop__icon::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.toast-water-drop__icon::after { animation: toast-water-drop-ripple .55s .28s ease-out; }
+@keyframes toast-water-drop-in { 0% { opacity: 0; translate: 0 -28px; clip-path: circle(14px at 28px 50%); animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 12% { opacity: 1; } 40% { translate: 0 0; clip-path: circle(14px at 28px 50%); animation-timing-function: cubic-bezier(.2, .8, .2, 1); } 100% { clip-path: circle(420px at 28px 50%); } }
+@keyframes toast-water-drop-land { 0% { scale: 1; } 40% { scale: 1.25 .78; } 100% { scale: 1; } }
+@keyframes toast-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 2.2; } }
+@media (prefers-reduced-motion: reduce) { .toast-water-drop__toast, .toast-water-drop__icon, .toast-water-drop__icon::after, .toast-water-drop__timer { animation: none; } .toast-water-drop__action, .toast-water-drop__link, .toast-water-drop__close { transition: none; } }

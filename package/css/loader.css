@@ -1,4 +1,4 @@
-/* UI Gallery · Loaders & progress · 18 styles · https://ganeshkumarb.github.io/Component-gallery/loader/
+/* UI Gallery · Loaders & progress · 21 styles · https://ganeshkumarb.github.io/Component-gallery/loader/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -343,3 +343,47 @@
 .loader-ellipsis-text__dots::after { content: "..."; animation: loader-ellipsis-text-step 1.6s steps(1, end) infinite; }
 @keyframes loader-ellipsis-text-step { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75%, 100% { content: "..."; } }
 @media (prefers-reduced-motion: reduce) { .loader-ellipsis-text__dots::after { animation: none; } }
+
+/* Water tank · .loader-water-tank */
+.loader-water-tank { --_v: 0; display: inline-flex; align-items: center; gap: 12px; max-width: 100%; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-water-tank__tank { position: relative; flex: none; width: 44px; height: 44px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; overflow: hidden; background: var(--bg, #fff); }
+.loader-water-tank__tank::before, .loader-water-tank__wave { content: ""; position: absolute; left: -50%; top: calc(100% - var(--_v) * 1%); width: 200%; height: 200%; border-radius: 42%; transition: top .6s cubic-bezier(.2, .8, .2, 1); }
+.loader-water-tank__tank::before { margin-top: -3px; background: color-mix(in srgb, var(--accent, #2f62e8) 35%, transparent); animation: loader-water-tank-turn 6s linear infinite reverse; }
+.loader-water-tank__wave { background: var(--accent, #2f62e8); animation: loader-water-tank-turn 4s linear infinite; }
+.loader-water-tank__text { display: grid; gap: 2px; min-width: 0; }
+.loader-water-tank__label { font-weight: 600; overflow-wrap: anywhere; }
+.loader-water-tank__value { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+@keyframes loader-water-tank-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .loader-water-tank__tank::before, .loader-water-tank__wave { animation: none; transition: none; } }
+
+/* Drop and ripple · .loader-drop-ripple */
+.loader-drop-ripple { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-drop-ripple__pool { position: relative; flex: none; width: 40px; height: 40px; }
+.loader-drop-ripple__pool::before, .loader-drop-ripple__pool::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 6px; height: 12px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; scale: .2; animation: loader-drop-ripple-ring 1.6s ease-out infinite; }
+.loader-drop-ripple__pool::after { animation-delay: .22s; }
+.loader-drop-ripple__drop { position: absolute; left: 50%; top: 4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); rotate: -45deg; opacity: 0; animation: loader-drop-ripple-fall 1.6s cubic-bezier(.5, 0, .9, .5) infinite; }
+.loader-drop-ripple__text { display: grid; gap: 2px; min-width: 0; }
+.loader-drop-ripple__label { font-weight: 600; overflow-wrap: anywhere; }
+.loader-drop-ripple__hint { color: var(--muted, #666e7b); }
+@keyframes loader-drop-ripple-fall { 0% { opacity: 0; translate: 0 -6px; } 10% { opacity: 1; } 38% { opacity: 1; translate: 0 18px; scale: 1; } 44%, 100% { opacity: 0; translate: 0 20px; scale: 1.6 .4; } }
+@keyframes loader-drop-ripple-ring { 0%, 40% { opacity: 0; scale: .2; } 44% { opacity: .9; } 100% { opacity: 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .loader-drop-ripple__drop { animation: none; opacity: 1; translate: 0 8px; } .loader-drop-ripple__pool::before { animation: none; opacity: .6; scale: 1; } .loader-drop-ripple__pool::after { animation: none; } }
+
+/* Finish burst · .loader-done-burst */
+.loader-done-burst { display: grid; grid-template-columns: minmax(0, 1fr) minmax(56px, 1.3fr) max-content; gap: 12px; width: 100%; max-width: 420px; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-done-burst__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.loader-done-burst__name { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.loader-done-burst__track { position: relative; height: 6px; overflow: hidden; border-radius: 999px; background: var(--line, #e5e7eb); }
+.loader-done-burst__fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--accent, #2f62e8); transition: width .3s ease, background-color .2s; }
+.loader-done-burst__end { display: inline-flex; align-items: center; gap: 6px; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+.loader-done-burst__row--done .loader-done-burst__fill { background: var(--success, #067647); }
+.loader-done-burst__row--done .loader-done-burst__end { color: var(--success, #067647); font-weight: 600; }
+.loader-done-burst__check { position: relative; display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--success, #067647); color: var(--bg, #fff); animation: loader-done-burst-pop .45s cubic-bezier(.34, 1.8, .64, 1) both; }
+.loader-done-burst__check::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.loader-done-burst__check::after { animation: loader-done-burst-spark .55s .1s ease-out; }
+.loader-done-burst__tick { width: 12px; height: 12px; }
+.loader-done-burst__path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: loader-done-burst-draw .25s .2s ease-out both; }
+@keyframes loader-done-burst-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes loader-done-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -16px 0 0 var(--success, #067647), 11px -11px 0 0 #f59e0b, 16px 0px 0 0 var(--success, #067647), 11px 11px 0 0 #f59e0b, 0px 16px 0 0 var(--success, #067647), -11px 11px 0 0 #f59e0b, -16px 0px 0 0 var(--success, #067647), -11px -11px 0 0 #f59e0b; } }
+@keyframes loader-done-burst-draw { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .loader-done-burst__fill { transition: none; } .loader-done-burst__check, .loader-done-burst__check::after, .loader-done-burst__path { animation: none; } }

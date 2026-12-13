@@ -1,0 +1,18 @@
+/* UI Gallery · Bottom navigation · Jelly · https://ganeshkumarb.github.io/Component-gallery/bottomnav/#look-jelly */
+.bnav-jelly { box-sizing: border-box; width: 100%; max-width: 420px; padding: 6px 8px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }
+.bnav-jelly__list { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+.bnav-jelly__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; border-radius: calc(12px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .15s; }
+.bnav-jelly__pill { position: relative; isolation: isolate; display: grid; place-items: center; width: 56px; height: 30px; border-radius: 999px; }
+.bnav-jelly__icon { position: relative; }
+.bnav-jelly__text { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bnav-jelly__link:hover { color: var(--fg, #111318); }
+.bnav-jelly__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.bnav-jelly__link[aria-current="page"] { color: var(--fg, #111318); font-weight: 600; }
+.bnav-jelly__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bnav-jelly__pill { transition: scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.bnav-jelly__link:active .bnav-jelly__pill { scale: .88 1.06; transition: scale .1s ease-out; }
+.bnav-jelly__pill::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--accent, #2f62e8) 16%, var(--bg, #fff)); scale: 0 1; opacity: 0; }
+.bnav-jelly__link[aria-current="page"] .bnav-jelly__pill::before { scale: 1; opacity: 1; animation: bnav-jelly-jelly .6s .05s both; }
+.bnav-jelly__link[aria-current="page"] .bnav-jelly__icon { color: var(--accent, #2f62e8); }
+@keyframes bnav-jelly-jelly { 0% { opacity: 0; scale: .3 1; } 30% { opacity: 1; scale: 1.16 .86; } 50% { scale: .92 1.08; } 70% { scale: 1.04 .97; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .bnav-jelly__pill, .bnav-jelly__link:active .bnav-jelly__pill { scale: 1; transition: none; } .bnav-jelly__link[aria-current="page"] .bnav-jelly__pill::before { animation: none; } }

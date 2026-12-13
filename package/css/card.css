@@ -1,4 +1,4 @@
-/* UI Gallery · Cards · 17 styles · https://ganeshkumarb.github.io/Component-gallery/card/
+/* UI Gallery · Cards · 20 styles · https://ganeshkumarb.github.io/Component-gallery/card/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -495,3 +495,66 @@
 .card-notification__dismiss:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .card-notification__dismiss:active { background: var(--line, #e5e7eb); }
 .card-notification__dismiss:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+
+/* Water drop · .card-water-drop */
+.card-water-drop { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.card-water-drop__card { position: relative; display: flex; align-items: flex-start; gap: 12px; box-sizing: border-box; padding: 16px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.card-water-drop__card:hover { border-color: var(--muted, #666e7b); }
+.card-water-drop__card:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-water-drop__card:has(:disabled) { opacity: .55; cursor: not-allowed; }
+.card-water-drop__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.card-water-drop__wash { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); clip-path: circle(0 at 27px 27px); transition: clip-path .2s ease-in; pointer-events: none; }
+.card-water-drop__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: border-color .15s; }
+.card-water-drop__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .18s ease-in; }
+.card-water-drop__box::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.card-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.card-water-drop__tick { position: relative; width: 14px; height: 14px; }
+.card-water-drop__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.card-water-drop__body { position: relative; display: grid; gap: 2px; min-width: 0; }
+.card-water-drop__title { font-weight: 600; text-decoration: line-through 1.5px transparent; transition: color .2s, text-decoration-color .2s; }
+.card-water-drop__meta { color: var(--muted, #666e7b); font-size: 13px; }
+.card-water-drop__input:checked + .card-water-drop__wash { clip-path: circle(150% at 27px 27px); transition: clip-path .6s .34s cubic-bezier(.2, .8, .2, 1); }
+.card-water-drop__input:checked ~ .card-water-drop__box { border-color: var(--accent, #2f62e8); }
+.card-water-drop__input:checked ~ .card-water-drop__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .34s .3s cubic-bezier(.2, .8, .2, 1); }
+.card-water-drop__input:checked ~ .card-water-drop__box::after { animation: card-water-drop-ripple .5s .3s ease-out; }
+.card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__drop { animation: card-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .48s ease-out; }
+.card-water-drop__input:checked ~ .card-water-drop__body .card-water-drop__title { color: var(--muted, #666e7b); text-decoration-color: currentColor; transition: color .2s .5s, text-decoration-color .2s .5s; }
+@keyframes card-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes card-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.8; } }
+@media (prefers-reduced-motion: reduce) { .card-water-drop__drop { display: none; } .card-water-drop__wash, .card-water-drop__box, .card-water-drop__box::before, .card-water-drop__path, .card-water-drop__title, .card-water-drop__input:checked + .card-water-drop__wash, .card-water-drop__input:checked ~ .card-water-drop__box::before, .card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__path, .card-water-drop__input:checked ~ .card-water-drop__body .card-water-drop__title { transition: none; } .card-water-drop__input:checked ~ .card-water-drop__box::after { animation: none; } }
+
+/* Jelly · .card-jelly */
+.card-jelly { position: relative; display: flex; gap: 14px; box-sizing: border-box; width: 100%; max-width: 340px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(14px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-decoration: none; -webkit-tap-highlight-color: transparent; transform-origin: 50% 100%; transition: scale .6s cubic-bezier(.34, 1.8, .64, 1), translate .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, border-color .2s; box-shadow: var(--lift, 0 0 #0000); }
+.card-jelly:hover { translate: 0 -2px; border-color: var(--muted, #666e7b); box-shadow: 0 10px 24px -12px rgba(16, 24, 40, .3); }
+.card-jelly:active { scale: 1.02 .95; transition: scale .1s ease-out, translate .2s, box-shadow .2s, border-color .2s; }
+.card-jelly:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-jelly[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.card-jelly__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: calc(12px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); transition: scale .6s .06s cubic-bezier(.34, 1.8, .64, 1); }
+.card-jelly:active .card-jelly__icon { scale: .8; transition: scale .1s; }
+.card-jelly__body { display: grid; gap: 4px; min-width: 0; }
+.card-jelly__title { font-weight: 600; }
+.card-jelly:hover .card-jelly__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.card-jelly__text { color: var(--muted, #666e7b); }
+.card-jelly__meta { color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .card-jelly, .card-jelly:hover, .card-jelly:active { scale: 1; translate: none; transition: border-color .2s, box-shadow .2s; } .card-jelly__icon, .card-jelly:active .card-jelly__icon { scale: 1; transition: none; } }
+
+/* Burst pick · .card-burst */
+.card-burst { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; box-sizing: border-box; width: 100%; max-width: 520px; }
+.card-burst__option { position: relative; display: grid; align-content: start; gap: 2px; box-sizing: border-box; padding: 14px; padding-inline-end: 44px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s, box-shadow .15s; box-shadow: var(--lift, 0 0 #0000); }
+.card-burst__option:hover { border-color: var(--muted, #666e7b); }
+.card-burst__option:has(:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
+.card-burst__option:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-burst__option:has(:disabled) { opacity: .55; cursor: not-allowed; }
+.card-burst__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.card-burst__mark { position: absolute; top: 14px; inset-inline-end: 14px; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.card-burst__mark::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.card-burst__tick { width: 12px; height: 12px; scale: 0; transition: scale .12s ease-in; }
+.card-burst__title { font-weight: 600; }
+.card-burst__meta { color: var(--muted, #666e7b); font-size: 13px; }
+.card-burst__input:checked + .card-burst__mark { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); animation: card-burst-pop .4s cubic-bezier(.2, .8, .2, 1); }
+.card-burst__input:checked + .card-burst__mark::after { animation: card-burst-spark .55s ease-out; }
+.card-burst__input:checked + .card-burst__mark .card-burst__tick { scale: 1; transition: scale .35s .1s cubic-bezier(.34, 1.8, .64, 1); }
+@keyframes card-burst-pop { 0% { scale: .7; } 55% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes card-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--accent, #2f62e8), 16px -16px 0 0 #f59e0b, 22px 0px 0 0 var(--accent, #2f62e8), 16px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--accent, #2f62e8), -16px 16px 0 0 #f59e0b, -22px 0px 0 0 var(--accent, #2f62e8), -16px -16px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .card-burst__input:checked + .card-burst__mark, .card-burst__input:checked + .card-burst__mark::after { animation: none; } .card-burst__tick, .card-burst__input:checked + .card-burst__mark .card-burst__tick { transition: none; } }

@@ -1,4 +1,4 @@
-/* UI Gallery · Phone inputs · 6 styles · https://ganeshkumarb.github.io/Component-gallery/phone/
+/* UI Gallery · Phone inputs · 9 styles · https://ganeshkumarb.github.io/Component-gallery/phone/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -436,3 +436,78 @@
   .phone-brutalist__pop[hidden] { opacity: 0; scale: .97; }
   @starting-style { .phone-brutalist__pop:not([hidden]) { opacity: 0; scale: .97; } }
 }
+
+/* Water seam · .phone-water-seam */
+.phone-water-seam { display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto 44px; row-gap: 6px; box-sizing: border-box; width: min(100%, 340px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.phone-water-seam__cc { grid-column: 1; grid-row: 2; z-index: 1; box-sizing: border-box; height: 44px; margin: 0; padding: 0 26px 0 14px; border: 0; border-radius: calc(10px * var(--rounding, 1)) 0 0 calc(10px * var(--rounding, 1)); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; appearance: none; cursor: pointer; }
+.phone-water-seam__cc option { color: var(--fg, #111318); background: var(--bg, #fff); }
+.phone-water-seam__cc:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -6px; border-radius: calc(12px * var(--rounding, 1)); }
+.phone-water-seam__caret { grid-column: 1; grid-row: 2; z-index: 1; align-self: center; justify-self: end; margin-right: 10px; color: var(--muted, #666e7b); pointer-events: none; }
+.phone-water-seam__label { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.phone-water-seam__name { grid-column: 1 / -1; font-weight: 600; }
+.phone-water-seam__box { grid-column: 1 / -1; position: relative; display: block; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.phone-water-seam:has(.phone-water-seam__cc:hover) .phone-water-seam__box, .phone-water-seam__box:hover { border-color: var(--fg, #111318); }
+.phone-water-seam__field { box-sizing: border-box; width: 100%; height: 100%; padding: 0 12px 0 104px; border: 0; border-radius: inherit; background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) 90px 50% / 1px 22px no-repeat; color: inherit; font: inherit; font-variant-numeric: tabular-nums; outline: none; }
+.phone-water-seam__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.phone-water-seam__hint { grid-column: 1 / -1; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.phone-water-seam:has(.phone-water-seam__field:disabled) { color: var(--muted, #666e7b); }
+.phone-water-seam:has(.phone-water-seam__field:disabled) .phone-water-seam__box { border-style: dashed; }
+.phone-water-seam__field:disabled, .phone-water-seam__cc:disabled { cursor: not-allowed; }
+.phone-water-seam__box::before { content: ""; position: absolute; inset: -1.5px; border: 2px solid var(--accent, #2f62e8); border-radius: calc(10px * var(--rounding, 1)); clip-path: inset(0 calc(100% - 90px) 0 90px); transition: clip-path .2s ease-in; pointer-events: none; }
+.phone-water-seam__box::after { content: ""; position: absolute; left: 80px; top: -5px; width: 20px; height: 8px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.phone-water-seam__drop { position: absolute; width: 7px; height: 7px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.phone-water-seam__drop { left: 86.5px; top: -3px; }
+.phone-water-seam:focus-within .phone-water-seam__box::before { clip-path: inset(0); transition: clip-path .45s .24s cubic-bezier(.2, .8, .2, 1); }
+.phone-water-seam:focus-within .phone-water-seam__box::after { animation: phone-water-seam-ripple .45s .24s ease-out; }
+.phone-water-seam:focus-within .phone-water-seam__box .phone-water-seam__drop { animation: phone-water-seam-fall .28s cubic-bezier(.5, 0, .9, .5); }
+@keyframes phone-water-seam-fall { 0% { opacity: 0; translate: 0 -20px; } 25% { opacity: 1; } 85% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.8 .45; } }
+@keyframes phone-water-seam-ripple { from { opacity: .7; scale: .4; } to { opacity: 0; scale: 2.2 1.3; } }
+@media (prefers-reduced-motion: reduce) { .phone-water-seam__drop { display: none; } .phone-water-seam__box::before, .phone-water-seam:focus-within .phone-water-seam__box::before { transition: none; } .phone-water-seam:focus-within .phone-water-seam__box::after { animation: none; } }
+
+/* Example lift · .phone-example-lift */
+.phone-example-lift { display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto 44px; row-gap: 6px; box-sizing: border-box; width: min(100%, 340px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.phone-example-lift__cc { grid-column: 1; grid-row: 2; z-index: 1; box-sizing: border-box; height: 44px; margin: 0; padding: 0 26px 0 14px; border: 0; border-radius: calc(10px * var(--rounding, 1)) 0 0 calc(10px * var(--rounding, 1)); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; appearance: none; cursor: pointer; }
+.phone-example-lift__cc option { color: var(--fg, #111318); background: var(--bg, #fff); }
+.phone-example-lift__cc:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -6px; border-radius: calc(12px * var(--rounding, 1)); }
+.phone-example-lift__caret { grid-column: 1; grid-row: 2; z-index: 1; align-self: center; justify-self: end; margin-right: 10px; color: var(--muted, #666e7b); pointer-events: none; }
+.phone-example-lift__label { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.phone-example-lift__name { grid-column: 1 / -1; font-weight: 600; }
+.phone-example-lift__box { grid-column: 1 / -1; position: relative; display: block; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.phone-example-lift:has(.phone-example-lift__cc:hover) .phone-example-lift__box, .phone-example-lift__box:hover { border-color: var(--fg, #111318); }
+.phone-example-lift__field { box-sizing: border-box; width: 100%; height: 100%; padding: 0 12px 0 104px; border: 0; border-radius: inherit; background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) 90px 50% / 1px 22px no-repeat; color: inherit; font: inherit; font-variant-numeric: tabular-nums; outline: none; }
+.phone-example-lift__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.phone-example-lift__hint { grid-column: 1 / -1; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.phone-example-lift:has(.phone-example-lift__field:disabled) { color: var(--muted, #666e7b); }
+.phone-example-lift:has(.phone-example-lift__field:disabled) .phone-example-lift__box { border-style: dashed; }
+.phone-example-lift__field:disabled, .phone-example-lift__cc:disabled { cursor: not-allowed; }
+.phone-example-lift__field::placeholder { color: transparent; }
+.phone-example-lift:has(.phone-example-lift__field:focus-visible) .phone-example-lift__box { border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8); }
+.phone-example-lift__ex { position: absolute; left: 100px; top: 50%; margin-top: -10px; padding: 0 4px; background: var(--bg, #fff); color: var(--muted, #666e7b); line-height: 20px; white-space: nowrap; transform-origin: 0 50%; pointer-events: none; transition: translate .4s cubic-bezier(.34, 1.3, .64, 1), scale .4s cubic-bezier(.34, 1.3, .64, 1); }
+.phone-example-lift__field:not(:placeholder-shown) + .phone-example-lift__ex { translate: 0 -22px; scale: .8; }
+@media (prefers-reduced-motion: reduce) { .phone-example-lift__ex { transition: none; } }
+
+/* Complete burst · .phone-complete-burst */
+.phone-complete-burst { display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto 44px; row-gap: 6px; box-sizing: border-box; width: min(100%, 340px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.phone-complete-burst__cc { grid-column: 1; grid-row: 2; z-index: 1; box-sizing: border-box; height: 44px; margin: 0; padding: 0 26px 0 14px; border: 0; border-radius: calc(10px * var(--rounding, 1)) 0 0 calc(10px * var(--rounding, 1)); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; appearance: none; cursor: pointer; }
+.phone-complete-burst__cc option { color: var(--fg, #111318); background: var(--bg, #fff); }
+.phone-complete-burst__cc:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -6px; border-radius: calc(12px * var(--rounding, 1)); }
+.phone-complete-burst__caret { grid-column: 1; grid-row: 2; z-index: 1; align-self: center; justify-self: end; margin-right: 10px; color: var(--muted, #666e7b); pointer-events: none; }
+.phone-complete-burst__label { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.phone-complete-burst__name { grid-column: 1 / -1; font-weight: 600; }
+.phone-complete-burst__box { grid-column: 1 / -1; position: relative; display: block; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.phone-complete-burst:has(.phone-complete-burst__cc:hover) .phone-complete-burst__box, .phone-complete-burst__box:hover { border-color: var(--fg, #111318); }
+.phone-complete-burst__field { box-sizing: border-box; width: 100%; height: 100%; padding: 0 12px 0 104px; border: 0; border-radius: inherit; background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) 90px 50% / 1px 22px no-repeat; color: inherit; font: inherit; font-variant-numeric: tabular-nums; outline: none; }
+.phone-complete-burst__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.phone-complete-burst__hint { grid-column: 1 / -1; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.phone-complete-burst:has(.phone-complete-burst__field:disabled) { color: var(--muted, #666e7b); }
+.phone-complete-burst:has(.phone-complete-burst__field:disabled) .phone-complete-burst__box { border-style: dashed; }
+.phone-complete-burst__field:disabled, .phone-complete-burst__cc:disabled { cursor: not-allowed; }
+.phone-complete-burst__field { padding-right: 42px; }
+.phone-complete-burst:has(.phone-complete-burst__field:focus-visible) .phone-complete-burst__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.phone-complete-burst:has(.phone-complete-burst__field:valid) .phone-complete-burst__box { border-color: var(--success, #067647); }
+.phone-complete-burst__ok { position: absolute; right: 10px; top: 50%; display: grid; place-items: center; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: var(--success, #067647); color: var(--bg, #fff); scale: 0; transition: scale .15s ease-in; pointer-events: none; }
+.phone-complete-burst__ok::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.phone-complete-burst__field:valid + .phone-complete-burst__ok { scale: 1; transition: scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.phone-complete-burst__field:valid + .phone-complete-burst__ok::after { animation: phone-complete-burst-spark .55s .08s ease-out; }
+@keyframes phone-complete-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 var(--success, #067647), 14px -14px 0 0 #f59e0b, 20px 0px 0 0 var(--success, #067647), 14px 14px 0 0 #f59e0b, 0px 20px 0 0 var(--success, #067647), -14px 14px 0 0 #f59e0b, -20px 0px 0 0 var(--success, #067647), -14px -14px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .phone-complete-burst__ok, .phone-complete-burst__field:valid + .phone-complete-burst__ok { transition: none; } .phone-complete-burst__field:valid + .phone-complete-burst__ok::after { animation: none; } }

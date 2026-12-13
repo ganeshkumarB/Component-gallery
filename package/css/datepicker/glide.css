@@ -1,0 +1,24 @@
+/* UI Gallery · Date pickers · Jelly glide · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-glide */
+.date-glide { --_i: 0; --_d: 1; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; }
+.date-glide:dir(rtl) { --_d: -1; }
+.date-glide__legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
+.date-glide__strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 44px; gap: 4px; }
+.date-glide__glide { position: absolute; top: 0; inset-inline-start: 0; width: 44px; height: 100%; border-radius: calc(12px * var(--rounding, 1)); background: var(--accent, #2f62e8); translate: calc(var(--_i) * 48px * var(--_d)) 0; transition: translate .5s cubic-bezier(.34, 1.4, .64, 1); }
+.date-glide:has(.date-glide__day:nth-of-type(2) .date-glide__input:checked) { --_i: 1; }
+.date-glide:has(.date-glide__day:nth-of-type(3) .date-glide__input:checked) { --_i: 2; }
+.date-glide:has(.date-glide__day:nth-of-type(4) .date-glide__input:checked) { --_i: 3; }
+.date-glide:has(.date-glide__day:nth-of-type(5) .date-glide__input:checked) { --_i: 4; }
+.date-glide:has(.date-glide__day:nth-of-type(6) .date-glide__input:checked) { --_i: 5; }
+.date-glide:has(.date-glide__day:nth-of-type(7) .date-glide__input:checked) { --_i: 6; }
+.date-glide__day { position: relative; display: grid; justify-items: center; gap: 2px; padding: 8px 0; border-radius: calc(12px * var(--rounding, 1)); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
+.date-glide__day:not(:has(:checked)):not(:has(:disabled)):hover { background: var(--bg-2, #f4f5f7); }
+.date-glide__day:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-glide__day:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.date-glide__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.date-glide__wd { color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; transition: color .2s; }
+.date-glide__num { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; transition: color .2s; }
+.date-glide__input:disabled ~ .date-glide__num { font-weight: 400; text-decoration: line-through; }
+.date-glide__input:checked ~ .date-glide__wd, .date-glide__input:checked ~ .date-glide__num { color: var(--on-accent, #fff); }
+.date-glide__input:checked ~ .date-glide__num { animation: date-glide-jelly .55s .12s; }
+@keyframes date-glide-jelly { 0% { scale: 1; } 22% { scale: 1.18 .84; } 40% { scale: .9 1.1; } 58% { scale: 1.06 .95; } 76% { scale: .98 1.02; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .date-glide__glide, .date-glide__wd, .date-glide__num { transition: none; } .date-glide__input:checked ~ .date-glide__num { animation: none; } }

@@ -1,4 +1,4 @@
-/* UI Gallery · Stat cards · 8 styles · https://ganeshkumarb.github.io/Component-gallery/stat/
+/* UI Gallery · Stat cards · 11 styles · https://ganeshkumarb.github.io/Component-gallery/stat/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -366,3 +366,87 @@
 .stat-two-periods__delta { display: inline-flex; align-items: center; gap: 3px; margin: 0; padding: 1px 6px 1px 4px; border-radius: 999px; background: color-mix(in srgb, var(--success, #067647) 8%, transparent); color: var(--success, #067647); font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; }
 .stat-two-periods__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (forced-colors: active) { .stat-two-periods { border-color: CanvasText; } .stat-two-periods__delta { border: 1px solid CanvasText; } }
+
+/* Odometer · .stat-odometer */
+.stat-odometer { box-sizing: border-box; width: 100%; max-width: 340px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.stat-odometer__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.stat-odometer__label { margin: 0; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.stat-odometer__period { display: inline-flex; padding: 2px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.stat-odometer__opt { position: relative; padding: 2px 8px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }
+.stat-odometer__opt:hover { color: var(--fg, #111318); }
+.stat-odometer__opt:has(:checked) { background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }
+.stat-odometer__opt:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.stat-odometer__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.stat-odometer__value { display: flex; margin: 10px 0 4px; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stat-odometer__digit { --_v: var(--_a); display: inline-block; height: 1em; overflow: hidden; }
+.stat-odometer__strip { display: block; width: 1ch; line-height: 1; word-break: break-all; translate: 0 calc(var(--_v) * -1em); transition: translate .6s cubic-bezier(.3, 1.3, .5, 1); animation: stat-odometer-roll .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.stat-odometer__digit:nth-child(3) .stat-odometer__strip { transition-delay: .04s; }
+.stat-odometer__digit:nth-child(4) .stat-odometer__strip { transition-delay: .08s; }
+.stat-odometer__digit:nth-child(5) .stat-odometer__strip { transition-delay: .12s; }
+.stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__digit { --_v: var(--_b); }
+.stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__digit { --_v: var(--_c); }
+.stat-odometer__foot { margin: 0; color: var(--muted, #666e7b); }
+.stat-odometer__p--30d, .stat-odometer__p--90d, .stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__p--7d, .stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__p--7d { display: none; }
+.stat-odometer:has(.stat-odometer__input[value="30d"]:checked) .stat-odometer__p--30d, .stat-odometer:has(.stat-odometer__input[value="90d"]:checked) .stat-odometer__p--90d { display: inline; }
+.stat-odometer__delta { font-weight: 600; }
+.stat-odometer__delta--good { color: var(--success, #067647); }
+.stat-odometer__delta--bad { color: var(--danger, #b42318); }
+.stat-odometer__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes stat-odometer-roll { from { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .stat-odometer__strip { transition: none; animation: none; } }
+
+/* Liquid goal · .stat-liquid-goal */
+.stat-liquid-goal { box-sizing: border-box; width: 100%; max-width: 320px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.stat-liquid-goal__label { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.stat-liquid-goal__period { display: inline-flex; padding: 2px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.stat-liquid-goal__opt { position: relative; padding: 2px 8px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }
+.stat-liquid-goal__opt:hover { color: var(--fg, #111318); }
+.stat-liquid-goal__opt:has(:checked) { background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }
+.stat-liquid-goal__opt:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.stat-liquid-goal__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.stat-liquid-goal__body { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.stat-liquid-goal__flask { --_f: .72; position: relative; flex: none; box-sizing: border-box; width: 76px; height: 76px; overflow: hidden; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; background: var(--bg, #fff); }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__flask { --_f: .94; }
+.stat-liquid-goal__liquid { position: absolute; left: -25%; right: -25%; top: 0; height: 100%; border-radius: 40% 40% 0 0 / calc(8px * var(--rounding, 1)) calc(8px * var(--rounding, 1)) 0 0; background: var(--accent, #2f62e8); translate: 0 calc((1 - var(--_f)) * 100%); transition: translate .7s cubic-bezier(.3, 1.2, .5, 1); animation: stat-liquid-goal-rise .7s cubic-bezier(.2, .8, .2, 1) backwards, stat-liquid-goal-slosh-a .7s .1s ease-out; }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__liquid { animation: stat-liquid-goal-slosh-b .7s .1s ease-out; }
+.stat-liquid-goal__value { display: grid; margin: 0; }
+.stat-liquid-goal__pct { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-liquid-goal__of { color: var(--muted, #666e7b); }
+.stat-liquid-goal__p--q3, .stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__p--q4 { display: none; }
+.stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__p--q3 { display: block; }
+@keyframes stat-liquid-goal-rise { from { translate: 0 100%; } }
+@keyframes stat-liquid-goal-slosh-a { 0% { rotate: 0deg; } 30% { rotate: -7deg; } 60% { rotate: 4deg; } 85% { rotate: -1.5deg; } 100% { rotate: 0deg; } }
+@keyframes stat-liquid-goal-slosh-b { 0% { rotate: 0deg; } 30% { rotate: -7deg; } 60% { rotate: 4deg; } 85% { rotate: -1.5deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .stat-liquid-goal__liquid, .stat-liquid-goal:has(.stat-liquid-goal__input[value="q3"]:checked) .stat-liquid-goal__liquid { transition: none; animation: none; } }
+
+/* Goal burst · .stat-goal-burst */
+.stat-goal-burst { box-sizing: border-box; width: 100%; max-width: 320px; padding: 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.stat-goal-burst__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+.stat-goal-burst__label { margin: 0; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.stat-goal-burst__badge { position: relative; display: none; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #fff)); color: var(--success, #067647); font-size: 12px; font-weight: 600; line-height: 22px; }
+.stat-goal-burst__badge::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.stat-goal-burst__value { margin: 8px 0 10px; font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; transform-origin: left; }
+.stat-goal-burst__of { display: block; margin-top: 2px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; }
+.stat-goal-burst__p--on { display: none; }
+.stat-goal-burst__track { display: block; height: 8px; overflow: hidden; border-radius: 999px; background: var(--line, #e5e7eb); }
+.stat-goal-burst__bar { display: block; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); transform-origin: left; scale: .92 1; transition: scale .45s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
+.stat-goal-burst__opt { position: relative; display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; cursor: pointer; }
+.stat-goal-burst__opt:hover .stat-goal-burst__box { border-color: var(--accent, #2f62e8); }
+.stat-goal-burst__opt:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.stat-goal-burst__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.stat-goal-burst__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.stat-goal-burst__tick { position: relative; width: 12px; height: 12px; }
+.stat-goal-burst__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.stat-goal-burst__input:checked + .stat-goal-burst__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.stat-goal-burst__input:checked + .stat-goal-burst__box .stat-goal-burst__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .1s ease-out; }
+.stat-goal-burst__input:focus-visible + .stat-goal-burst__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.stat-goal-burst__input:disabled + .stat-goal-burst__box { opacity: .45; }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__p--off { display: none; }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__p--on { display: inline; }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__value { animation: stat-goal-burst-pop .45s .3s cubic-bezier(.2, .8, .2, 1); }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__bar { scale: 1 1; background: var(--success, #067647); }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__badge { display: inline-block; animation: stat-goal-burst-pop .4s .4s cubic-bezier(.2, .8, .2, 1) both; }
+.stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__badge::after { animation: stat-goal-burst-spark .6s .45s ease-out; }
+@keyframes stat-goal-burst-pop { 0% { scale: .8; } 55% { scale: 1.08; } 100% { scale: 1; } }
+@keyframes stat-goal-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--success, #067647), 33px -16px 0 0 #f59e0b, 46px 0px 0 0 var(--success, #067647), 33px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--success, #067647), -33px 16px 0 0 #f59e0b, -46px 0px 0 0 var(--success, #067647), -33px -16px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .stat-goal-burst__bar, .stat-goal-burst__box, .stat-goal-burst__path, .stat-goal-burst__input:checked + .stat-goal-burst__box .stat-goal-burst__path { transition: none; } .stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__value, .stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__badge, .stat-goal-burst:has(.stat-goal-burst__input:checked) .stat-goal-burst__badge::after { animation: none; } }

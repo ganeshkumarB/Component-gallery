@@ -37,55 +37,55 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Component | All styles | Styles | Script |
 |---|---|---|---|
 | Buttons | `css/button.css` | 18 | – |
-| Split buttons | `css/split.css` | 7 | `js/menu.js` |
-| Toolbars | `css/toolbar.css` | 7 | `js/toolbar.js` |
-| Text inputs | `css/input.css` | 12 | `js/input.js` |
-| Number inputs | `css/number.css` | 7 | `js/number.js` |
-| Selects & comboboxes | `css/select.css` | 6 | `js/select.js` |
-| Tag inputs | `css/tags.css` | 7 | `js/tags.js` |
-| Phone inputs | `css/phone.css` | 6 | `js/phone.js` |
-| Code inputs | `css/code.css` | 8 | `js/code.js` |
-| Date pickers | `css/datepicker.css` | 6 | `js/datepicker.js` |
-| Time pickers | `css/time.css` | 6 | `js/time.js` |
+| Split buttons | `css/split.css` | 10 | `js/menu.js` |
+| Toolbars | `css/toolbar.css` | 10 | `js/toolbar.js` |
+| Text inputs | `css/input.css` | 15 | `js/input.js` |
+| Number inputs | `css/number.css` | 10 | `js/number.js` |
+| Selects & comboboxes | `css/select.css` | 9 | `js/select.js` |
+| Tag inputs | `css/tags.css` | 10 | `js/tags.js` |
+| Phone inputs | `css/phone.css` | 9 | `js/phone.js` |
+| Code inputs | `css/code.css` | 11 | `js/code.js` |
+| Date pickers | `css/datepicker.css` | 9 | `js/datepicker.js` |
+| Time pickers | `css/time.css` | 9 | `js/time.js` |
 | Checkboxes & radios | `css/checkbox.css` | 16 | `js/checkbox.js` |
 | Toggles & switches | `css/toggle.css` | 15 | – |
-| Sliders | `css/slider.css` | 6 | `js/slider.js` |
-| File uploads | `css/upload.css` | 6 | – |
-| Form sections | `css/form.css` | 7 | `js/form.js` |
-| Tabs & segmented controls | `css/tabs.css` | 15 | `js/tabs.js` |
-| Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
-| Pagination | `css/pagination.css` | 16 | – |
-| Steppers & progress steps | `css/stepper.css` | 17 | – |
-| Accordions | `css/accordion.css` | 15 | – |
-| Side navigation | `css/sidenav.css` | 7 | – |
-| Breadcrumbs | `css/breadcrumb.css` | 6 | – |
-| Bottom navigation | `css/bottomnav.css` | 6 | `js/bottomnav.js` |
-| Command palettes | `css/palette.css` | 6 | `js/palette.js` |
-| Cards | `css/card.css` | 17 | – |
-| Tables | `css/table.css` | 13 | – |
-| Dialogs & modals | `css/modal.css` | 15 | – |
-| Drawers & side sheets | `css/drawer.css` | 6 | – |
-| Alerts & toasts | `css/alert.css` | 15 | – |
-| Toasts | `css/toast.css` | 6 | – |
-| Badges & chips | `css/badge.css` | 18 | – |
-| Avatars | `css/avatar.css` | 17 | – |
-| Stat cards | `css/stat.css` | 8 | – |
-| Tooltips & popovers | `css/tooltip.css` | 15 | `js/tooltip.js` |
-| Loaders & progress | `css/loader.css` | 18 | – |
-| Usage meters | `css/meter.css` | 8 | – |
-| Empty states | `css/empty.css` | 18 | – |
-| Filter bars | `css/filter.css` | 6 | – |
-| Bulk action bars | `css/bulk.css` | 6 | – |
-| Tree views | `css/tree.css` | 6 | `js/tree.js` |
-| Description lists | `css/description.css` | 6 | – |
-| List rows | `css/list.css` | 8 | `js/list.js` |
-| Activity timelines | `css/timeline.css` | 9 | – |
-| Calendars | `css/calendar.css` | 6 | `js/calendar.js` |
-| Top app bars | `css/appbar.css` | 6 | `js/appbar.js` |
-| Inline edit | `css/inline.css` | 6 | `js/inline.js` |
-| Permission matrices | `css/permissions.css` | 7 | `js/permissions.js` |
-| Notification centres | `css/notifications.css` | 7 | – |
-| Comment threads | `css/comments.css` | 8 | `js/comments.js` |
-| Kanban boards | `css/kanban.css` | 6 | `js/kanban.js` |
+| Sliders | `css/slider.css` | 9 | `js/slider.js` |
+| File uploads | `css/upload.css` | 9 | – |
+| Form sections | `css/form.css` | 10 | `js/form.js` |
+| Tabs & segmented controls | `css/tabs.css` | 18 | `js/tabs.js` |
+| Dropdown menus | `css/menu.css` | 15 | `js/menu.js` |
+| Pagination | `css/pagination.css` | 19 | – |
+| Steppers & progress steps | `css/stepper.css` | 20 | – |
+| Accordions | `css/accordion.css` | 18 | – |
+| Side navigation | `css/sidenav.css` | 10 | – |
+| Breadcrumbs | `css/breadcrumb.css` | 9 | – |
+| Bottom navigation | `css/bottomnav.css` | 9 | `js/bottomnav.js` |
+| Command palettes | `css/palette.css` | 9 | `js/palette.js` |
+| Cards | `css/card.css` | 20 | – |
+| Tables | `css/table.css` | 16 | – |
+| Dialogs & modals | `css/modal.css` | 18 | – |
+| Drawers & side sheets | `css/drawer.css` | 9 | – |
+| Alerts & toasts | `css/alert.css` | 18 | – |
+| Toasts | `css/toast.css` | 9 | – |
+| Badges & chips | `css/badge.css` | 21 | – |
+| Avatars | `css/avatar.css` | 20 | – |
+| Stat cards | `css/stat.css` | 11 | – |
+| Tooltips & popovers | `css/tooltip.css` | 18 | `js/tooltip.js` |
+| Loaders & progress | `css/loader.css` | 21 | – |
+| Usage meters | `css/meter.css` | 11 | – |
+| Empty states | `css/empty.css` | 21 | – |
+| Filter bars | `css/filter.css` | 9 | – |
+| Bulk action bars | `css/bulk.css` | 9 | – |
+| Tree views | `css/tree.css` | 9 | `js/tree.js` |
+| Description lists | `css/description.css` | 9 | – |
+| List rows | `css/list.css` | 11 | `js/list.js` |
+| Activity timelines | `css/timeline.css` | 12 | – |
+| Calendars | `css/calendar.css` | 9 | `js/calendar.js` |
+| Top app bars | `css/appbar.css` | 9 | `js/appbar.js` |
+| Inline edit | `css/inline.css` | 9 | `js/inline.js` |
+| Permission matrices | `css/permissions.css` | 10 | `js/permissions.js` |
+| Notification centres | `css/notifications.css` | 10 | – |
+| Comment threads | `css/comments.css` | 11 | `js/comments.js` |
+| Kanban boards | `css/kanban.css` | 9 | `js/kanban.js` |
 
 MIT licensed.

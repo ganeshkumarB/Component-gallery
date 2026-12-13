@@ -1,0 +1,24 @@
+/* UI Gallery · Form sections · Head shake · https://ganeshkumarb.github.io/Component-gallery/form/#look-head-shake */
+.form-head-shake { display: grid; gap: 14px; box-sizing: border-box; width: 360px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.form-head-shake__field { display: grid; gap: 6px; }
+.form-head-shake__label { font-size: 13px; font-weight: 500; }
+.form-head-shake__control { position: relative; display: block; }
+.form-head-shake__input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.form-head-shake__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.form-head-shake__input:hover { border-color: var(--fg, #111318); }
+.form-head-shake__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.form-head-shake__control .form-head-shake__input { padding-inline-end: 38px; }
+.form-head-shake__input:user-invalid { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); animation: form-head-shake-shake .42s cubic-bezier(.2, .8, .2, 1); }
+.form-head-shake__control .form-head-shake__input:user-valid { border-color: var(--success, #067647); }
+.form-head-shake__tick { position: absolute; inset-inline-end: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--success, #067647); pointer-events: none; }
+.form-head-shake__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.form-head-shake__input:user-valid + .form-head-shake__tick .form-head-shake__path { stroke-dashoffset: 0; transition: stroke-dashoffset .28s ease-out; }
+.form-head-shake__error { display: none; color: var(--danger, #b42318); font-size: 13px; }
+.form-head-shake__field:has(.form-head-shake__input:user-invalid) .form-head-shake__error { display: block; animation: form-head-shake-in .2s ease-out; }
+.form-head-shake__submit { justify-self: start; min-height: 40px; padding: 0 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.form-head-shake__submit:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.form-head-shake__submit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.form-head-shake__submit:disabled { opacity: .45; cursor: not-allowed; }
+@keyframes form-head-shake-shake { 0%, 100% { translate: 0; } 18% { translate: -6px 0; } 36% { translate: 5px 0; } 54% { translate: -3px 0; } 72% { translate: 2px 0; } }
+@keyframes form-head-shake-in { from { opacity: 0; translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce) { .form-head-shake__input:user-invalid, .form-head-shake__field:has(.form-head-shake__input:user-invalid) .form-head-shake__error { animation: none; } .form-head-shake__input:user-valid + .form-head-shake__tick .form-head-shake__path { transition: none; } }

@@ -1,0 +1,12 @@
+/* UI Gallery · Badges & chips · Rolling count · https://ganeshkumarb.github.io/Component-gallery/badge/#look-rolling-count */
+.badge-rolling-count { --_t: var(--accent, #2f62e8); position: relative; display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 24px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff)); color: color-mix(in srgb, var(--_t) 80%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; vertical-align: middle; }
+.badge-rolling-count--danger { --_t: var(--danger, #b42318); }
+.badge-rolling-count + .badge-rolling-count { margin-inline-start: 8px; }
+.badge-rolling-count__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.badge-rolling-count__num { display: inline-flex; height: 16px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.badge-rolling-count__digit { display: block; animation: badge-rolling-count-roll .5s cubic-bezier(.34, 1.5, .64, 1) backwards; }
+.badge-rolling-count__digit:nth-child(2) { animation-delay: .07s; }
+.badge-rolling-count__digit:nth-child(3) { animation-delay: .14s; }
+.badge-rolling-count__digit:nth-child(4) { animation-delay: .21s; }
+@keyframes badge-rolling-count-roll { from { translate: 0 110%; } }
+@media (prefers-reduced-motion: reduce) { .badge-rolling-count__digit { animation: none; } }

@@ -1,0 +1,20 @@
+/* UI Gallery · Kanban boards · Jelly lift · https://ganeshkumarb.github.io/Component-gallery/kanban/#look-jelly-lift */
+.kb-jelly-lift { box-sizing: border-box; width: 100%; max-width: 300px; padding: 10px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.kb-jelly-lift__head { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 10px; font-size: 13px; font-weight: 600; }
+.kb-jelly-lift__tally { color: var(--muted, #666e7b); font-weight: 500; }
+.kb-jelly-lift__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kb-jelly-lift__card { position: relative; padding: 10px 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); transition: translate .5s cubic-bezier(.34, 1.8, .64, 1), rotate .5s cubic-bezier(.34, 1.8, .64, 1), box-shadow .2s, border-color .2s; }
+.kb-jelly-lift__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kb-jelly-lift__id { color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kb-jelly-lift__title { margin: 4px 0 0; font-size: 14px; font-weight: 500; }
+.kb-jelly-lift__meta { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; }
+.kb-jelly-lift__hint { margin: 10px 4px 2px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.kb-jelly-lift__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.kb-jelly-lift__grip { position: relative; display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); cursor: grab; }
+.kb-jelly-lift__grip:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.kb-jelly-lift__grip:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.kb-jelly-lift__grip:has(:checked) { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); cursor: grabbing; }
+.kb-jelly-lift__grip:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.kb-jelly-lift__card:has(.kb-jelly-lift__input:checked) { z-index: 1; border-color: var(--accent, #2f62e8); translate: 0 -4px; rotate: -1.5deg; box-shadow: var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)); animation: kb-jelly-lift-pick .5s; transition: translate .25s cubic-bezier(.2, .8, .2, 1), rotate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, border-color .2s; }
+@keyframes kb-jelly-lift-pick { 0% { scale: 1; } 25% { scale: 1.05 .92; } 50% { scale: .98 1.04; } 75% { scale: 1.01 .99; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .kb-jelly-lift__card, .kb-jelly-lift__card:has(.kb-jelly-lift__input:checked) { transition: none; animation: none; rotate: none; } }

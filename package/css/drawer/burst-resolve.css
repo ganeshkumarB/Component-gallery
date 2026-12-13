@@ -1,0 +1,49 @@
+/* UI Gallery · Drawers & side sheets · Burst resolve · https://ganeshkumarb.github.io/Component-gallery/drawer/#look-burst-resolve */
+.drawer-burst-resolve { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 380px; max-width: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.45; text-align: start; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 16px 40px -16px rgba(16, 24, 40, .28); }
+.drawer-burst-resolve:not([open]) { display: none; }
+.drawer-burst-resolve:not(:modal) { border-radius: calc(12px * var(--rounding, 1)); }
+.drawer-burst-resolve:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; }
+.drawer-burst-resolve::backdrop { background: rgba(15, 17, 21, .45); }
+.drawer-burst-resolve__form { display: contents; }
+.drawer-burst-resolve__head { display: flex; flex: none; align-items: center; gap: 10px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.drawer-burst-resolve__title { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.drawer-burst-resolve__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.drawer-burst-resolve__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.drawer-burst-resolve__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.drawer-burst-resolve__body { display: grid; flex: 1 1 auto; align-content: start; gap: 14px; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.drawer-burst-resolve__foot { display: flex; flex: none; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line, #e5e7eb); }
+.drawer-burst-resolve__state { display: inline-grid; flex: none; font-size: 12px; font-weight: 600; }
+.drawer-burst-resolve__state > span { grid-area: 1 / 1; padding: 2px 8px; border-radius: 999px; transition: opacity .2s, scale .35s cubic-bezier(.34, 1.8, .64, 1), visibility .2s; }
+.drawer-burst-resolve__open { background: color-mix(in srgb, var(--warning, #b54708) 12%, var(--bg, #fff)); color: color-mix(in srgb, var(--warning, #b54708) 80%, var(--fg, #111318)); }
+.drawer-burst-resolve__shut { background: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #fff)); color: color-mix(in srgb, var(--success, #067647) 80%, var(--fg, #111318)); opacity: 0; scale: .6; visibility: hidden; }
+.drawer-burst-resolve:has(.drawer-burst-resolve__check:checked) .drawer-burst-resolve__open { opacity: 0; scale: .6; visibility: hidden; }
+.drawer-burst-resolve:has(.drawer-burst-resolve__check:checked) .drawer-burst-resolve__shut { opacity: 1; scale: 1; visibility: visible; }
+.drawer-burst-resolve__meta { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.drawer-burst-resolve__msg { max-width: 85%; padding: 10px 12px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.drawer-burst-resolve__msg--us { justify-self: end; background: color-mix(in srgb, var(--accent, #2f62e8) 9%, var(--bg, #fff)); }
+.drawer-burst-resolve__who { margin: 0 0 2px; font-size: 12px; font-weight: 600; }
+.drawer-burst-resolve__line { margin: 0; }
+.drawer-burst-resolve__resolve { position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.drawer-burst-resolve__check { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.drawer-burst-resolve__face { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); font-weight: 500; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.drawer-burst-resolve__resolve:hover .drawer-burst-resolve__face { background: var(--bg-2, #f4f5f7); }
+.drawer-burst-resolve__icon { position: relative; display: grid; place-items: center; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--muted, #666e7b); border-radius: 50%; color: transparent; transition: background-color .2s, border-color .2s, color .2s; }
+.drawer-burst-resolve__icon svg { width: 12px; height: 12px; stroke-width: 3; }
+.drawer-burst-resolve__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.drawer-burst-resolve__check:checked + .drawer-burst-resolve__face { border-color: var(--success, #067647); color: var(--success, #067647); }
+.drawer-burst-resolve__check:checked + .drawer-burst-resolve__face .drawer-burst-resolve__icon { border-color: var(--success, #067647); background: var(--success, #067647); color: var(--bg, #fff); animation: drawer-burst-resolve-pop .4s cubic-bezier(.2, .8, .2, 1); }
+.drawer-burst-resolve__check:checked + .drawer-burst-resolve__face .drawer-burst-resolve__icon::after { animation: drawer-burst-resolve-spark .55s ease-out; }
+.drawer-burst-resolve__check:focus-visible + .drawer-burst-resolve__face { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.drawer-burst-resolve__check:disabled + .drawer-burst-resolve__face { opacity: .45; cursor: not-allowed; }
+@keyframes drawer-burst-resolve-pop { 0% { scale: .7; } 55% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes drawer-burst-resolve-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 var(--success, #067647), 14px -14px 0 0 #f59e0b, 20px 0px 0 0 var(--success, #067647), 14px 14px 0 0 #f59e0b, 0px 20px 0 0 var(--success, #067647), -14px 14px 0 0 #f59e0b, -20px 0px 0 0 var(--success, #067647), -14px -14px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .drawer-burst-resolve__check:checked + .drawer-burst-resolve__face .drawer-burst-resolve__icon, .drawer-burst-resolve__check:checked + .drawer-burst-resolve__face .drawer-burst-resolve__icon::after { animation: none; } .drawer-burst-resolve__state > span, .drawer-burst-resolve__face, .drawer-burst-resolve__icon { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-burst-resolve { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-burst-resolve:not([open]) { opacity: 0; translate: 24px 0; }
+  @starting-style { .drawer-burst-resolve[open] { opacity: 0; translate: 24px 0; } }
+  .drawer-burst-resolve::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-burst-resolve:not([open])::backdrop { opacity: 0; }
+  @starting-style { .drawer-burst-resolve[open]::backdrop { opacity: 0; } }
+}

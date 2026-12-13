@@ -1,0 +1,16 @@
+/* UI Gallery · Usage meters · Spring fill · https://ganeshkumarb.github.io/Component-gallery/meter/#look-spring-fill */
+.meter-spring-fill { display: grid; gap: 18px; box-sizing: border-box; width: 100%; max-width: 420px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.meter-spring-fill__row { --_c: var(--accent, #2f62e8); display: grid; gap: 8px; }
+.meter-spring-fill__row--near { --_c: var(--warning, #b54708); }
+.meter-spring-fill__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.meter-spring-fill__label { font-weight: 500; }
+.meter-spring-fill__value { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter-spring-fill__used { color: var(--fg, #111318); font-weight: 600; }
+.meter-spring-fill__row--near .meter-spring-fill__value::after { content: " · Almost full"; color: var(--warning, #b54708); font-weight: 600; }
+.meter-spring-fill__track { position: relative; height: 10px; border-radius: 999px; background: var(--line, #e5e7eb); }
+.meter-spring-fill__bar { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--_v) * 1%); border-radius: inherit; background: var(--_c); transform-origin: left center; animation: meter-spring-fill-grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.meter-spring-fill__bar:dir(rtl) { transform-origin: right center; }
+.meter-spring-fill__row:nth-child(2) .meter-spring-fill__bar { animation-delay: .08s; }
+.meter-spring-fill__row:nth-child(3) .meter-spring-fill__bar { animation-delay: .16s; }
+@keyframes meter-spring-fill-grow { 0% { scale: 0 1; } 52% { scale: 1.06 1; } 68% { scale: .98 1.5; } 82% { scale: 1.01 .8; } 92% { scale: 1 1.1; } 100% { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) { .meter-spring-fill__bar { animation: none; } }

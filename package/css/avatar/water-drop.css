@@ -1,0 +1,18 @@
+/* UI Gallery · Avatars · Online drop · https://ganeshkumarb.github.io/Component-gallery/avatar/#look-water-drop */
+.avatar-water-drop { position: relative; display: inline-grid; width: 44px; height: 44px; vertical-align: middle; }
+.avatar-water-drop + .avatar-water-drop { margin-inline-start: 14px; }
+.avatar-water-drop--c0 { --_bg: #dbe4ff; --_ink: #1d3a8a; }
+.avatar-water-drop--c1 { --_bg: #d3f5e3; --_ink: #0b5a35; }
+.avatar-water-drop--c2 { --_bg: #fde9c8; --_ink: #7a3b05; }
+.avatar-water-drop--c3 { --_bg: #fde0e4; --_ink: #8a1538; }
+.avatar-water-drop__face { display: grid; place-items: center; border-radius: 50%; background: var(--_bg); color: var(--_ink); font-size: 16px; font-weight: 600; line-height: 1; user-select: none; }
+.avatar-water-drop__status { position: absolute; inset-inline-end: 0; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: #079455; box-shadow: 0 0 0 2px var(--bg, #fff); animation: avatar-water-drop-fall .5s backwards; }
+.avatar-water-drop__status::after { content: ""; position: absolute; inset: 0; border: 2px solid #079455; border-radius: 50%; opacity: 0; pointer-events: none; }
+.avatar-water-drop__status::after { animation: avatar-water-drop-ripple .55s .36s ease-out; }
+.avatar-water-drop:nth-of-type(2) .avatar-water-drop__status { animation-delay: .15s; }
+.avatar-water-drop:nth-of-type(2) .avatar-water-drop__status::after { animation-delay: .51s; }
+.avatar-water-drop:nth-of-type(3) .avatar-water-drop__status { animation-delay: .3s; }
+.avatar-water-drop:nth-of-type(3) .avatar-water-drop__status::after { animation-delay: .66s; }
+@keyframes avatar-water-drop-fall { 0% { opacity: 0; translate: 0 -28px; scale: .7 1.2; animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 15% { opacity: 1; } 70% { translate: 0 0; scale: .8 1.2; animation-timing-function: ease-out; } 85% { scale: 1.35 .7; } 100% { translate: 0 0; scale: 1; } }
+@keyframes avatar-water-drop-ripple { from { opacity: .7; scale: 1; } to { opacity: 0; scale: 2.4; } }
+@media (prefers-reduced-motion: reduce) { .avatar-water-drop__status, .avatar-water-drop__status::after { animation: none; } }

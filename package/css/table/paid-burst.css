@@ -1,0 +1,27 @@
+/* UI Gallery · Tables · Paid burst · https://ganeshkumarb.github.io/Component-gallery/table/#look-paid-burst */
+.table-paid-burst { width: 100%; max-width: 640px; overflow-x: auto; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000); }
+.table-paid-burst:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.table-paid-burst__table { width: 100%; border-collapse: collapse; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.table-paid-burst__th { padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+.table-paid-burst__td { padding: 8px 14px; border-bottom: 1px solid var(--line, #e5e7eb); white-space: nowrap; }
+.table-paid-burst__row:last-child .table-paid-burst__td { border-bottom: 0; }
+.table-paid-burst__th--num, .table-paid-burst__td--num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-paid-burst__id { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table-paid-burst__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.table-paid-burst__mark { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: 96px; height: 28px; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; color: var(--fg, #111318); font-weight: 500; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.table-paid-burst__mark:hover { background: var(--bg-2, #f4f5f7); }
+.table-paid-burst__mark:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.table-paid-burst__mark:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.table-paid-burst__mark::after { content: ""; position: absolute; left: 17px; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.table-paid-burst__tick { display: none; width: 14px; height: 14px; }
+.table-paid-burst__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.table-paid-burst__on { display: none; }
+.table-paid-burst__mark:has(:checked) { border-color: var(--success, #067647); background: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #fff)); color: var(--success, #067647); animation: table-paid-burst-pop .4s cubic-bezier(.2, .8, .2, 1); }
+.table-paid-burst__mark:has(:checked)::after { animation: table-paid-burst-spark .55s .05s ease-out; }
+.table-paid-burst__mark:has(:checked) .table-paid-burst__tick { display: block; }
+.table-paid-burst__mark:has(:checked) .table-paid-burst__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .08s ease-out; }
+.table-paid-burst__mark:has(:checked) .table-paid-burst__off { display: none; }
+.table-paid-burst__mark:has(:checked) .table-paid-burst__on { display: inline; }
+@keyframes table-paid-burst-pop { 0% { scale: .86; } 55% { scale: 1.08; } 100% { scale: 1; } }
+@keyframes table-paid-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 var(--success, #067647), 14px -14px 0 0 #f59e0b, 20px 0px 0 0 var(--success, #067647), 14px 14px 0 0 #f59e0b, 0px 20px 0 0 var(--success, #067647), -14px 14px 0 0 #f59e0b, -20px 0px 0 0 var(--success, #067647), -14px -14px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .table-paid-burst__mark { transition: none; } .table-paid-burst__mark:has(:checked), .table-paid-burst__mark:has(:checked)::after { animation: none; } .table-paid-burst__mark:has(:checked) .table-paid-burst__path { transition: none; } }

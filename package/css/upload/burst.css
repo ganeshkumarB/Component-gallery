@@ -1,0 +1,21 @@
+/* UI Gallery · File uploads · Burst · https://ganeshkumarb.github.io/Component-gallery/upload/#look-burst */
+.upload-burst { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 360px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.upload-burst__label { font-weight: 600; }
+.upload-burst__zone { position: relative; display: block; border-radius: calc(12px * var(--rounding, 1)); }
+.upload-burst__input { position: relative; box-sizing: border-box; width: 100%; border: 1.5px dashed var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s; }
+.upload-burst__input::file-selector-button { margin-inline-end: 10px; padding: 7px 14px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; cursor: pointer; }
+.upload-burst__input:hover { border-color: var(--accent, #2f62e8); }
+.upload-burst__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.upload-burst__input:valid { border-style: solid; border-color: var(--accent, #2f62e8); color: var(--fg, #111318); }
+.upload-burst__input:disabled { opacity: .55; cursor: not-allowed; }
+.upload-burst__hint { color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; }
+.upload-burst__input { padding: 5px 44px 5px 5px; border-style: solid; border-radius: 999px; }
+.upload-burst__input::file-selector-button { border-radius: 999px; }
+.upload-burst__badge { position: absolute; right: 8px; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); scale: 0; transition: scale .15s ease-in; pointer-events: none; }
+.upload-burst__badge::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.upload-burst__input:valid + .upload-burst__badge { scale: 1; transition: scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.upload-burst__input:valid + .upload-burst__badge::after { animation: upload-burst-spark .55s .1s ease-out; }
+.upload-burst__hint--ready, .upload-burst:has(.upload-burst__input:valid) .upload-burst__hint { display: none; }
+.upload-burst:has(.upload-burst__input:valid) .upload-burst__hint--ready { display: block; color: var(--fg, #111318); }
+@keyframes upload-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--accent, #2f62e8), 16px -16px 0 0 #f59e0b, 22px 0px 0 0 var(--accent, #2f62e8), 16px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--accent, #2f62e8), -16px 16px 0 0 #f59e0b, -22px 0px 0 0 var(--accent, #2f62e8), -16px -16px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .upload-burst__badge, .upload-burst__input:valid + .upload-burst__badge { transition: none; } .upload-burst__input:valid + .upload-burst__badge::after { animation: none; } }

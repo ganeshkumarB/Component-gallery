@@ -1,0 +1,27 @@
+/* UI Gallery · Cards · Water drop · https://ganeshkumarb.github.io/Component-gallery/card/#look-water-drop */
+.card-water-drop { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+.card-water-drop__card { position: relative; display: flex; align-items: flex-start; gap: 12px; box-sizing: border-box; padding: 16px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.card-water-drop__card:hover { border-color: var(--muted, #666e7b); }
+.card-water-drop__card:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.card-water-drop__card:has(:disabled) { opacity: .55; cursor: not-allowed; }
+.card-water-drop__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.card-water-drop__wash { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); clip-path: circle(0 at 27px 27px); transition: clip-path .2s ease-in; pointer-events: none; }
+.card-water-drop__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: border-color .15s; }
+.card-water-drop__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .18s ease-in; }
+.card-water-drop__box::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.card-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.card-water-drop__tick { position: relative; width: 14px; height: 14px; }
+.card-water-drop__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.card-water-drop__body { position: relative; display: grid; gap: 2px; min-width: 0; }
+.card-water-drop__title { font-weight: 600; text-decoration: line-through 1.5px transparent; transition: color .2s, text-decoration-color .2s; }
+.card-water-drop__meta { color: var(--muted, #666e7b); font-size: 13px; }
+.card-water-drop__input:checked + .card-water-drop__wash { clip-path: circle(150% at 27px 27px); transition: clip-path .6s .34s cubic-bezier(.2, .8, .2, 1); }
+.card-water-drop__input:checked ~ .card-water-drop__box { border-color: var(--accent, #2f62e8); }
+.card-water-drop__input:checked ~ .card-water-drop__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .34s .3s cubic-bezier(.2, .8, .2, 1); }
+.card-water-drop__input:checked ~ .card-water-drop__box::after { animation: card-water-drop-ripple .5s .3s ease-out; }
+.card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__drop { animation: card-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .48s ease-out; }
+.card-water-drop__input:checked ~ .card-water-drop__body .card-water-drop__title { color: var(--muted, #666e7b); text-decoration-color: currentColor; transition: color .2s .5s, text-decoration-color .2s .5s; }
+@keyframes card-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes card-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.8; } }
+@media (prefers-reduced-motion: reduce) { .card-water-drop__drop { display: none; } .card-water-drop__wash, .card-water-drop__box, .card-water-drop__box::before, .card-water-drop__path, .card-water-drop__title, .card-water-drop__input:checked + .card-water-drop__wash, .card-water-drop__input:checked ~ .card-water-drop__box::before, .card-water-drop__input:checked ~ .card-water-drop__box .card-water-drop__path, .card-water-drop__input:checked ~ .card-water-drop__body .card-water-drop__title { transition: none; } .card-water-drop__input:checked ~ .card-water-drop__box::after { animation: none; } }

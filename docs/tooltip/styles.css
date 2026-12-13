@@ -1,4 +1,4 @@
-/* UI Gallery · Tooltips & popovers · 15 styles · https://ganeshkumarb.github.io/Component-gallery/tooltip/
+/* UI Gallery · Tooltips & popovers · 18 styles · https://ganeshkumarb.github.io/Component-gallery/tooltip/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -286,3 +286,52 @@
 .tip-definition__bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: calc(6px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }
 .tip-definition__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }
 .tip-definition__term:hover .tip-definition__bubble, .tip-definition__term:focus-within .tip-definition__bubble, .tip-definition--open .tip-definition__bubble { opacity: 1; visibility: visible; }
+
+/* Drip · .tip-water-drop */
+.tip-water-drop { position: relative; display: inline-flex; }
+.tip-water-drop__trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tip-water-drop__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.tip-water-drop__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tip-water-drop__trigger:disabled { opacity: .45; cursor: not-allowed; }
+.tip-water-drop__bubble { position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }
+.tip-water-drop:hover .tip-water-drop__bubble, .tip-water-drop:focus-within .tip-water-drop__bubble { opacity: 1; visibility: visible; }
+.tip-water-drop__bubble { top: calc(100% + 12px); max-width: 220px; clip-path: circle(0 at 50% 0); transition: opacity .15s, visibility .15s, clip-path .15s ease-in; }
+.tip-water-drop__bubble::before { content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-bottom-color: var(--fg, #111318); }
+.tip-water-drop::after { content: ""; position: absolute; top: 100%; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 0 50% 50% 50%; background: var(--fg, #111318); rotate: 45deg; opacity: 0; pointer-events: none; }
+.tip-water-drop:hover .tip-water-drop__bubble, .tip-water-drop:focus-within .tip-water-drop__bubble { clip-path: circle(150% at 50% 0); transition: opacity .1s .14s, visibility 0s, clip-path .38s .14s cubic-bezier(.2, .8, .2, 1); }
+.tip-water-drop:hover::after, .tip-water-drop:focus-within::after { animation: tip-water-drop-drip .2s cubic-bezier(.5, 0, .9, .5); }
+@keyframes tip-water-drop-drip { 0% { opacity: 0; translate: 0 -8px; } 30% { opacity: 1; } 100% { opacity: 1; translate: 0 8px; scale: 1.4 .6; } }
+@media (prefers-reduced-motion: reduce) { .tip-water-drop::after { display: none; } .tip-water-drop__bubble, .tip-water-drop:hover .tip-water-drop__bubble, .tip-water-drop:focus-within .tip-water-drop__bubble { clip-path: none; transition: opacity .15s, visibility .15s; } }
+
+/* Jelly bubble · .tip-jelly */
+.tip-jelly { position: relative; display: inline-flex; }
+.tip-jelly__trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tip-jelly__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.tip-jelly__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tip-jelly__trigger:disabled { opacity: .45; cursor: not-allowed; }
+.tip-jelly__bubble { position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }
+.tip-jelly:hover .tip-jelly__bubble, .tip-jelly:focus-within .tip-jelly__bubble { opacity: 1; visibility: visible; }
+.tip-jelly__trigger { padding: 0; }
+.tip-jelly__bubble { bottom: calc(100% + 10px); transform-origin: 50% calc(100% + 6px); }
+.tip-jelly__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }
+.tip-jelly:hover .tip-jelly__bubble, .tip-jelly:focus-within .tip-jelly__bubble { animation: tip-jelly-pop .5s; }
+@keyframes tip-jelly-pop { 0% { scale: .4; } 30% { scale: 1.12 .9; } 50% { scale: .94 1.06; } 70% { scale: 1.03 .98; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .tip-jelly:hover .tip-jelly__bubble, .tip-jelly:focus-within .tip-jelly__bubble { animation: none; } }
+
+/* Pressed keys · .tip-pressed-keys */
+.tip-pressed-keys { position: relative; display: inline-flex; }
+.tip-pressed-keys__trigger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tip-pressed-keys__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.tip-pressed-keys__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tip-pressed-keys__trigger:disabled { opacity: .45; cursor: not-allowed; }
+.tip-pressed-keys__bubble { position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }
+.tip-pressed-keys:hover .tip-pressed-keys__bubble, .tip-pressed-keys:focus-within .tip-pressed-keys__bubble { opacity: 1; visibility: visible; }
+.tip-pressed-keys__bubble { bottom: calc(100% + 10px); display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; }
+.tip-pressed-keys__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }
+.tip-pressed-keys__keys { display: inline-flex; gap: 3px; }
+.tip-pressed-keys__key { display: inline-grid; place-items: center; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: calc(4px * var(--rounding, 1)); background: color-mix(in srgb, var(--bg, #fff) 18%, var(--fg, #111318)); color: var(--bg, #fff); box-shadow: 0 2px 0 color-mix(in srgb, var(--bg, #fff) 8%, var(--fg, #111318)); font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.tip-pressed-keys__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tip-pressed-keys:hover .tip-pressed-keys__key, .tip-pressed-keys:focus-within .tip-pressed-keys__key { animation: tip-pressed-keys-press .3s .2s cubic-bezier(.2, .8, .2, 1) both; }
+.tip-pressed-keys:hover .tip-pressed-keys__key + .tip-pressed-keys__key, .tip-pressed-keys:focus-within .tip-pressed-keys__key + .tip-pressed-keys__key { animation-delay: .34s; }
+@keyframes tip-pressed-keys-press { 0%, 100% { translate: 0 0; } 45% { translate: 0 2px; box-shadow: 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .tip-pressed-keys:hover .tip-pressed-keys__key, .tip-pressed-keys:focus-within .tip-pressed-keys__key { animation: none; } }

@@ -1,0 +1,26 @@
+/* UI Gallery · Tag inputs · Drop in · https://ganeshkumarb.github.io/Component-gallery/tags/#look-drop-in */
+.tags-drop-in { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 380px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.tags-drop-in__label { font-weight: 600; }
+.tags-drop-in__control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; box-sizing: border-box; min-height: 44px; padding: 6px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: text; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tags-drop-in__control:hover { border-color: var(--fg, #111318); }
+.tags-drop-in__control:has(.tags-drop-in__field:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tags-drop-in__list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.tags-drop-in__list[hidden], .tags-drop-in__msg[hidden] { display: none; }
+.tags-drop-in__tag { position: relative; display: inline-flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: 100%; height: 28px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 13px; box-shadow: var(--lift, 0 0 #0000); }
+.tags-drop-in__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags-drop-in__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.tags-drop-in__x:hover { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.tags-drop-in__x:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.tags-drop-in__tag--dup { outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }
+.tags-drop-in__field { flex: 1 1 10ch; min-width: 10ch; height: 28px; margin: 0; padding: 0 6px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.tags-drop-in__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.tags-drop-in__msg { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tags-drop-in__msg--notice { color: var(--fg, #111318); }
+.tags-drop-in__msg svg { flex: none; margin-top: 2px; color: var(--warning, #b54708); }
+.tags-drop-in__sr, .tags-drop-in__live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tags-drop-in:has(.tags-drop-in__field:disabled) .tags-drop-in__control { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+.tags-drop-in__tag:not(.tags-drop-in__tag--saved) { transform-origin: 50% 100%; animation: tags-drop-in-land .5s cubic-bezier(.5, 0, .9, .5); }
+.tags-drop-in__tag:not(.tags-drop-in__tag--saved)::after { content: ""; position: absolute; inset: auto 10% -3px; height: 6px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; animation: tags-drop-in-ripple .45s .3s ease-out; }
+@keyframes tags-drop-in-land { 0% { opacity: 0; translate: 0 -16px; } 50% { opacity: 1; translate: 0 0; scale: 1; } 65% { scale: 1.08 .86; } 82% { scale: .97 1.04; } 100% { scale: 1; } }
+@keyframes tags-drop-in-ripple { from { opacity: .7; scale: .5 1; } to { opacity: 0; scale: 1.25 1.6; } }
+@media (prefers-reduced-motion: reduce) { .tags-drop-in__tag:not(.tags-drop-in__tag--saved), .tags-drop-in__tag:not(.tags-drop-in__tag--saved)::after { animation: none; } }

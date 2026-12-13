@@ -28,3 +28,14 @@ LOOK_STYLES = [
 PATTERNS = []
 
 STYLES = LOOK_STYLES + PATTERNS
+
+
+# Creative set: styles/_creative.py and styles/_creative_*.py
+import importlib.util as _cu
+from pathlib import Path as _CP
+_cs = _cu.spec_from_file_location("_creative", _CP(__file__).with_name("_creative.py"))
+_creative = _cu.module_from_spec(_cs)
+_cs.loader.exec_module(_creative)
+if _creative.CREATIVE.get("sidenav"):
+    STYLES = list(STYLES) + _creative.CREATIVE["sidenav"]
+    COMPONENT["families"] = list(COMPONENT["families"]) + ["Creative"]

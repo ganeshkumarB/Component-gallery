@@ -1,0 +1,12 @@
+/* UI Gallery · Loaders & progress · Drop and ripple · https://ganeshkumarb.github.io/Component-gallery/loader/#look-drop-ripple */
+.loader-drop-ripple { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-drop-ripple__pool { position: relative; flex: none; width: 40px; height: 40px; }
+.loader-drop-ripple__pool::before, .loader-drop-ripple__pool::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 6px; height: 12px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; scale: .2; animation: loader-drop-ripple-ring 1.6s ease-out infinite; }
+.loader-drop-ripple__pool::after { animation-delay: .22s; }
+.loader-drop-ripple__drop { position: absolute; left: 50%; top: 4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); rotate: -45deg; opacity: 0; animation: loader-drop-ripple-fall 1.6s cubic-bezier(.5, 0, .9, .5) infinite; }
+.loader-drop-ripple__text { display: grid; gap: 2px; min-width: 0; }
+.loader-drop-ripple__label { font-weight: 600; overflow-wrap: anywhere; }
+.loader-drop-ripple__hint { color: var(--muted, #666e7b); }
+@keyframes loader-drop-ripple-fall { 0% { opacity: 0; translate: 0 -6px; } 10% { opacity: 1; } 38% { opacity: 1; translate: 0 18px; scale: 1; } 44%, 100% { opacity: 0; translate: 0 20px; scale: 1.6 .4; } }
+@keyframes loader-drop-ripple-ring { 0%, 40% { opacity: 0; scale: .2; } 44% { opacity: .9; } 100% { opacity: 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .loader-drop-ripple__drop { animation: none; opacity: 1; translate: 0 8px; } .loader-drop-ripple__pool::before { animation: none; opacity: .6; scale: 1; } .loader-drop-ripple__pool::after { animation: none; } }

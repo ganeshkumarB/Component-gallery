@@ -1,0 +1,27 @@
+/* UI Gallery · Breadcrumbs · Trail · https://ganeshkumarb.github.io/Component-gallery/breadcrumb/#look-trail */
+.crumb-trail { color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.crumb-trail__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; margin: 0; padding: 0; list-style: none; }
+.crumb-trail__item { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.crumb-trail__sep { flex: none; color: var(--muted, #666e7b); }
+.crumb-trail:dir(rtl) .crumb-trail__sep { scale: -1 1; }
+.crumb-trail__link { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 32px; padding: 0 6px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); text-decoration: none; text-underline-offset: 3px; white-space: nowrap; transition: color .12s; }
+.crumb-trail__link:hover { color: var(--fg, #111318); text-decoration: underline; }
+.crumb-trail__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.crumb-trail__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.crumb-trail { --_d: -6px; }
+.crumb-trail:dir(rtl) { --_d: 6px; }
+.crumb-trail__item { animation: crumb-trail-step .32s cubic-bezier(.2, .8, .2, 1) both; }
+.crumb-trail__item:nth-child(2) { animation-delay: .08s; }
+.crumb-trail__item:nth-child(3) { animation-delay: .16s; }
+.crumb-trail__item:nth-child(4) { animation-delay: .24s; }
+.crumb-trail__chev { stroke-dasharray: 1; animation: crumb-trail-draw .25s ease-out both; }
+.crumb-trail__item:nth-child(2) .crumb-trail__chev { animation-delay: .1s; }
+.crumb-trail__item:nth-child(3) .crumb-trail__chev { animation-delay: .18s; }
+.crumb-trail__item:nth-child(4) .crumb-trail__chev { animation-delay: .26s; }
+.crumb-trail__current { position: relative; display: block; overflow: hidden; max-width: 24ch; padding: 0 6px 2px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.crumb-trail__current::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; border-radius: calc(2px * var(--rounding, 1)); background: var(--accent, #2f62e8); transform-origin: 0 50%; animation: crumb-trail-mark .3s .42s cubic-bezier(.2, .8, .2, 1) both; }
+.crumb-trail:dir(rtl) .crumb-trail__current::after { transform-origin: 100% 50%; }
+@keyframes crumb-trail-step { from { opacity: 0; translate: var(--_d) 0; } }
+@keyframes crumb-trail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes crumb-trail-mark { from { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .crumb-trail__item, .crumb-trail__chev, .crumb-trail__current::after { animation: none; } .crumb-trail__link { transition: none; } }

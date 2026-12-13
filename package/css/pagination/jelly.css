@@ -1,0 +1,13 @@
+/* UI Gallery · Pagination · Jelly · https://ganeshkumarb.github.io/Component-gallery/pagination/#look-jelly */
+.pager-jelly__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pager-jelly__link { position: relative; display: grid; place-items: center; box-sizing: border-box; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 999px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .15s, color .15s; }
+.pager-jelly__link:hover { background: var(--bg-2, #f4f5f7); }
+.pager-jelly__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pager-jelly__link:not([href]), .pager-jelly__link[aria-disabled="true"] { color: var(--muted, #666e7b); opacity: .45; pointer-events: none; }
+.pager-jelly__gap { display: block; min-width: 20px; color: var(--muted, #666e7b); text-align: center; }
+.pager-jelly:dir(rtl) .pager-jelly__icon { scale: -1 1; }
+.pager-jelly__link { transition: background-color .15s, color .15s, scale .5s cubic-bezier(.34, 1.8, .64, 1); }
+.pager-jelly__link:active { scale: .84 1.1; transition: background-color .15s, color .15s, scale .1s ease-out; }
+.pager-jelly__link[aria-current="page"] { background: var(--fg, #111318); color: var(--bg, #fff); font-weight: 600; animation: pager-jelly-wobble .6s; }
+@keyframes pager-jelly-wobble { 0% { scale: .6; } 25% { scale: 1.2 .8; } 45% { scale: .9 1.1; } 65% { scale: 1.05 .96; } 82% { scale: .98 1.02; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .pager-jelly__link, .pager-jelly__link:active { scale: 1; transition: background-color .15s, color .15s; } .pager-jelly__link[aria-current="page"] { animation: none; } }

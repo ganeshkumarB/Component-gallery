@@ -1,0 +1,27 @@
+/* UI Gallery · Alerts & toasts · Water drop · https://ganeshkumarb.github.io/Component-gallery/alert/#look-water-drop */
+.alert-water-drop { position: relative; display: flex; align-items: flex-start; gap: 12px; box-sizing: border-box; width: 100%; max-width: 560px; padding: 14px 8px 14px 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.alert-water-drop__content { display: grid; flex: 1; gap: 2px; min-width: 0; padding-top: 4px; }
+.alert-water-drop__title { margin: 0; font-weight: 600; }
+.alert-water-drop__text { margin: 0; color: var(--muted, #666e7b); }
+.alert-water-drop__action { justify-self: start; min-height: 28px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; cursor: pointer; text-underline-offset: 3px; }
+.alert-water-drop__action:hover { text-decoration: underline; }
+.alert-water-drop__close { display: grid; flex: none; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.alert-water-drop__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.alert-water-drop__action:focus-visible, .alert-water-drop__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(6px * var(--rounding, 1)); }
+.alert-water-drop__action:disabled, .alert-water-drop__close:disabled { opacity: .45; cursor: not-allowed; }
+.alert-water-drop { animation: alert-water-drop-in .2s ease-out; }
+.alert-water-drop__icon { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--on-accent, #fff); }
+.alert-water-drop__icon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent, #2f62e8); animation: alert-water-drop-fill .4s .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+.alert-water-drop__icon::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.alert-water-drop__icon::after { animation: alert-water-drop-ripple .55s .3s ease-out; }
+.alert-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.alert-water-drop__drop { animation: alert-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.alert-water-drop__glyph { position: relative; animation: alert-water-drop-show .25s .55s ease-out backwards; }
+.alert-water-drop__content { animation: alert-water-drop-rise .35s .1s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes alert-water-drop-in { from { opacity: 0; } }
+@keyframes alert-water-drop-fill { from { clip-path: circle(0 at 50% 62%); } to { clip-path: circle(75% at 50% 62%); } }
+@keyframes alert-water-drop-show { from { opacity: 0; scale: .5; } }
+@keyframes alert-water-drop-rise { from { opacity: 0; translate: 0 4px; } }
+@keyframes alert-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes alert-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 2; } }
+@media (prefers-reduced-motion: reduce) { .alert-water-drop__drop { display: none; } .alert-water-drop, .alert-water-drop__icon::before, .alert-water-drop__icon::after, .alert-water-drop__glyph, .alert-water-drop__content { animation: none; } }

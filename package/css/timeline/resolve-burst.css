@@ -1,0 +1,32 @@
+/* UI Gallery · Activity timelines · Resolve burst · https://ganeshkumarb.github.io/Component-gallery/timeline/#look-resolve-burst */
+.tl-resolve-burst { box-sizing: border-box; width: 100%; max-width: 520px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tl-resolve-burst__list { position: relative; margin: 0; padding: 0; list-style: none; }
+.tl-resolve-burst__list::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 26px; width: 2px; border-radius: calc(1px * var(--rounding, 1)); background: var(--line, #e5e7eb); transform-origin: top; }
+.tl-resolve-burst__entry { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 0 10px; padding-bottom: 16px; }
+.tl-resolve-burst__dot { position: relative; box-sizing: border-box; width: 12px; height: 12px; margin: 4px 0 0 8px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
+.tl-resolve-burst__line { margin: 0; }
+.tl-resolve-burst__actor { font-weight: 600; }
+.tl-resolve-burst__when { color: var(--muted, #666e7b); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-resolve-burst__quote { grid-column: 2 / -1; margin: 6px 0 0; padding: 8px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-size: 13px; line-height: 18px; }
+.tl-resolve-burst__entry--done { display: none; }
+.tl-resolve-burst__entry--done .tl-resolve-burst__dot { display: grid; place-items: center; width: 20px; height: 20px; margin: 0 0 0 4px; border-color: var(--success, #067647); background: var(--success, #067647); color: var(--bg, #fff); }
+.tl-resolve-burst__entry--done .tl-resolve-burst__dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.tl-resolve-burst__entry--done .tl-resolve-burst__tick { width: 12px; height: 12px; }
+.tl-resolve-burst__entry--done .tl-resolve-burst__line { color: var(--success, #067647); }
+.tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done { display: grid; animation: tl-resolve-burst-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done .tl-resolve-burst__dot { animation: tl-resolve-burst-pop .45s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done .tl-resolve-burst__dot::after { animation: tl-resolve-burst-spark .6s .2s ease-out; }
+.tl-resolve-burst__resolve { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 36px; margin-left: 30px; padding: 0 14px 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.tl-resolve-burst__resolve:hover { background: var(--bg-2, #f4f5f7); }
+.tl-resolve-burst__resolve:has(:checked) { border-color: var(--success, #067647); color: var(--success, #067647); }
+.tl-resolve-burst__resolve:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tl-resolve-burst__resolve:has(:disabled) { opacity: .45; cursor: not-allowed; }
+.tl-resolve-burst__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.tl-resolve-burst__box { display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); color: var(--bg, #fff); }
+.tl-resolve-burst__box .tl-resolve-burst__tick { width: 12px; height: 12px; opacity: 0; }
+.tl-resolve-burst__input:checked + .tl-resolve-burst__box { border-color: var(--success, #067647); background: var(--success, #067647); }
+.tl-resolve-burst__input:checked + .tl-resolve-burst__box .tl-resolve-burst__tick { opacity: 1; }
+@keyframes tl-resolve-burst-in { from { opacity: 0; translate: 0 -8px; } }
+@keyframes tl-resolve-burst-pop { 0% { scale: 0; } 60% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes tl-resolve-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--success, #067647), 16px -16px 0 0 #f59e0b, 22px 0px 0 0 var(--success, #067647), 16px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--success, #067647), -16px 16px 0 0 #f59e0b, -22px 0px 0 0 var(--success, #067647), -16px -16px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .tl-resolve-burst__resolve { transition: none; } .tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done, .tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done .tl-resolve-burst__dot, .tl-resolve-burst:has(.tl-resolve-burst__input:checked) .tl-resolve-burst__entry--done .tl-resolve-burst__dot::after { animation: none; } }

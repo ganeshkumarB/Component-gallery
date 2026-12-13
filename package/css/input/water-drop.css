@@ -1,0 +1,21 @@
+/* UI Gallery · Text inputs · Water drop · https://ganeshkumarb.github.io/Component-gallery/input/#look-water-drop */
+.input-water-drop { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.input-water-drop__label { font-weight: 600; }
+.input-water-drop__box { position: relative; display: block; border-radius: calc(8px * var(--rounding, 1)) calc(8px * var(--rounding, 1)) 0 0; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 -1px 0 var(--muted, #666e7b); transition: background-color .2s; }
+.input-water-drop__box::before { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent, #2f62e8); scale: 0 1; transition: scale .2s ease-in; }
+.input-water-drop__box::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 24px; height: 8px; margin-left: -12px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.input-water-drop__field { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; border: 0; background: transparent; color: inherit; font: inherit; outline: none; }
+.input-water-drop__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.input-water-drop__drop { position: absolute; width: 7px; height: 7px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.input-water-drop__drop { left: 50%; bottom: 4px; margin-left: -3.5px; }
+.input-water-drop__box:hover { box-shadow: inset 0 -1px 0 var(--fg, #111318); }
+.input-water-drop__box:has(.input-water-drop__field:focus-visible) { background: color-mix(in srgb, var(--accent, #2f62e8) 6%, var(--bg, #fff)); }
+.input-water-drop__box:has(.input-water-drop__field:focus-visible)::before { scale: 1 1; transition: scale .42s .26s cubic-bezier(.2, .8, .2, 1); }
+.input-water-drop__box:has(.input-water-drop__field:focus-visible)::after { animation: input-water-drop-ripple .5s .26s ease-out; }
+.input-water-drop__box:has(.input-water-drop__field:focus-visible) .input-water-drop__drop { animation: input-water-drop-fall .3s cubic-bezier(.5, 0, .9, .5); }
+.input-water-drop:has(.input-water-drop__field:disabled) { color: var(--muted, #666e7b); }
+.input-water-drop__box:has(.input-water-drop__field:disabled) { box-shadow: inset 0 -1px 0 var(--line, #e5e7eb); }
+.input-water-drop__field:disabled { cursor: not-allowed; }
+@keyframes input-water-drop-fall { 0% { opacity: 0; translate: 0 -30px; } 25% { opacity: 1; } 85% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.8 .45; } }
+@keyframes input-water-drop-ripple { from { opacity: .7; scale: .4; } to { opacity: 0; scale: 2.6 1.4; } }
+@media (prefers-reduced-motion: reduce) { .input-water-drop__drop { display: none; } .input-water-drop__box, .input-water-drop__box::before, .input-water-drop__box:has(.input-water-drop__field:focus-visible)::before { transition: none; } .input-water-drop__box:has(.input-water-drop__field:focus-visible)::after { animation: none; } }

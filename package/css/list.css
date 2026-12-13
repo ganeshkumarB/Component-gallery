@@ -1,4 +1,4 @@
-/* UI Gallery · List rows · 8 styles · https://ganeshkumarb.github.io/Component-gallery/list/
+/* UI Gallery · List rows · 11 styles · https://ganeshkumarb.github.io/Component-gallery/list/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -428,3 +428,91 @@
 .list-connect-rows__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
 @media (prefers-reduced-motion: reduce) { .list-connect-rows__btn { transition: none; } }
 @media (forced-colors: active) { .list-connect-rows__btn { border-color: ButtonText; } .list-connect-rows__btn:focus-visible { outline-color: Highlight; } }
+
+/* Water drop select · .list-water-select */
+.list-water-select { box-sizing: border-box; width: 100%; max-width: 480px; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.list-water-select__row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.list-water-select__row + .list-water-select__row { border-top: 1px solid var(--line, #e5e7eb); }
+.list-water-select__main { flex: 1; min-width: 0; }
+.list-water-select__name { margin: 0; font-weight: 600; }
+.list-water-select__text { margin: 0; overflow: hidden; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.list-water-select__time { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.list-water-select__row { isolation: isolate; }
+.list-water-select__row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--accent, #2f62e8) 11%, transparent); clip-path: circle(0 at 23px 50%); transition: clip-path .15s ease-in; }
+.list-water-select__row:has(.list-water-select__input:checked)::before { clip-path: circle(140% at 23px 50%); transition: clip-path .4s .26s cubic-bezier(.2, .8, .2, 1); }
+.list-water-select__pick { position: relative; display: flex; padding: 4px; margin: -4px; cursor: pointer; }
+.list-water-select__pick:hover .list-water-select__box { border-color: var(--accent, #2f62e8); }
+.list-water-select__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.list-water-select__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: border-color .15s; }
+.list-water-select__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .16s ease-in; }
+.list-water-select__box::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.list-water-select__drop { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.list-water-select__tick { position: relative; width: 12px; height: 12px; }
+.list-water-select__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.list-water-select__input:checked + .list-water-select__box { border-color: var(--accent, #2f62e8); }
+.list-water-select__input:checked + .list-water-select__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .3s .26s cubic-bezier(.2, .8, .2, 1); }
+.list-water-select__input:checked + .list-water-select__box::after { animation: list-water-select-ripple .5s .26s ease-out; }
+.list-water-select__input:checked + .list-water-select__box .list-water-select__drop { animation: list-water-select-fall .3s cubic-bezier(.5, 0, .9, .5); }
+.list-water-select__input:checked + .list-water-select__box .list-water-select__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .44s ease-out; }
+.list-water-select__input:focus-visible + .list-water-select__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.list-water-select__input:disabled + .list-water-select__box { opacity: .45; }
+@keyframes list-water-select-fall { 0% { opacity: 0; translate: 0 -22px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes list-water-select-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .list-water-select__drop { display: none; } .list-water-select__box::before, .list-water-select__path, .list-water-select__input:checked + .list-water-select__box::before, .list-water-select__input:checked + .list-water-select__box .list-water-select__path { transition: none; } .list-water-select__input:checked + .list-water-select__box::after { animation: none; } .list-water-select__row::before, .list-water-select__row:has(.list-water-select__input:checked)::before { transition: none; } }
+
+/* Finish line · .list-finish-line */
+.list-finish-line { box-sizing: border-box; width: 100%; max-width: 480px; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.list-finish-line__row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.list-finish-line__row + .list-finish-line__row { border-top: 1px solid var(--line, #e5e7eb); }
+.list-finish-line__main { flex: 1; min-width: 0; }
+.list-finish-line__name { margin: 0; font-weight: 600; }
+.list-finish-line__text { margin: 0; overflow: hidden; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.list-finish-line__time { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.list-finish-line__row { padding: 0; }
+.list-finish-line__task { display: flex; flex: 1; align-items: flex-start; gap: 12px; padding: 12px 14px; cursor: pointer; }
+.list-finish-line__task:hover { background: var(--bg-2, #f4f5f7); }
+.list-finish-line__task:hover .list-finish-line__box { border-color: var(--accent, #2f62e8); }
+.list-finish-line__box { margin-top: 1px; }
+.list-finish-line__main { display: grid; gap: 2px; }
+.list-finish-line__title { justify-self: start; font-weight: 500; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px; transition: background-size .15s, color .15s; }
+.list-finish-line__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.list-finish-line__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--muted, #666e7b); border-radius: calc(5px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.list-finish-line__tick { position: relative; width: 12px; height: 12px; }
+.list-finish-line__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.list-finish-line__input:checked + .list-finish-line__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.list-finish-line__input:checked + .list-finish-line__box .list-finish-line__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .1s ease-out; }
+.list-finish-line__input:focus-visible + .list-finish-line__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.list-finish-line__input:disabled + .list-finish-line__box { opacity: .45; }
+.list-finish-line__input:checked + .list-finish-line__box { animation: list-finish-line-wobble .55s; }
+.list-finish-line__input:checked ~ .list-finish-line__main .list-finish-line__title { color: var(--muted, #666e7b); background-size: 100% 1.5px; transition: background-size .34s .12s ease-out, color .2s .3s; }
+.list-finish-line__task:has(:disabled) { cursor: not-allowed; }
+@keyframes list-finish-line-wobble { 0% { scale: 1; } 22% { scale: 1.28 .74; } 40% { scale: .82 1.18; } 58% { scale: 1.1 .92; } 76% { scale: .96 1.04; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .list-finish-line__input:checked + .list-finish-line__box { animation: none; } .list-finish-line__title, .list-finish-line__box, .list-finish-line__path, .list-finish-line__input:checked + .list-finish-line__box .list-finish-line__path, .list-finish-line__input:checked ~ .list-finish-line__main .list-finish-line__title { transition: none; } }
+
+/* New arrivals · .list-new-arrivals */
+.list-new-arrivals { box-sizing: border-box; width: 100%; max-width: 480px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.list-new-arrivals__list { margin: 0; padding: 0; list-style: none; }
+.list-new-arrivals__row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 30px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.list-new-arrivals > .list-new-arrivals__list > .list-new-arrivals__row:last-child { border-bottom: 0; }
+.list-new-arrivals__main { flex: 1; min-width: 0; }
+.list-new-arrivals__name { margin: 0; font-weight: 600; }
+.list-new-arrivals__text { margin: 0; overflow: hidden; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.list-new-arrivals__time { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.list-new-arrivals__dot { position: absolute; left: 12px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent, #2f62e8); }
+.list-new-arrivals__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.list-new-arrivals__more { border-bottom: 1px solid var(--line, #e5e7eb); }
+.list-new-arrivals__pill { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; height: 28px; margin: 8px auto; padding: 0 12px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-size: 13px; font-weight: 600; list-style: none; cursor: pointer; transition: background-color .15s; }
+.list-new-arrivals__pill::-webkit-details-marker { display: none; }
+.list-new-arrivals__pill:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.list-new-arrivals__pill:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.list-new-arrivals__icon { transition: rotate .3s cubic-bezier(.2, .8, .2, 1); }
+.list-new-arrivals__more[open] .list-new-arrivals__pill { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.list-new-arrivals__more[open] .list-new-arrivals__icon { rotate: 180deg; }
+.list-new-arrivals__more[open] .list-new-arrivals__row { animation: list-new-arrivals-in .42s cubic-bezier(.2, .8, .2, 1) both; }
+.list-new-arrivals__more[open] .list-new-arrivals__row:nth-child(2) { animation-delay: .07s; }
+.list-new-arrivals__more[open] .list-new-arrivals__row::after { content: ""; position: absolute; inset: 0; background: var(--accent, #2f62e8); opacity: 0; pointer-events: none; animation: list-new-arrivals-wash .7s ease-out; }
+.list-new-arrivals__more[open] .list-new-arrivals__dot { animation: list-new-arrivals-pop .4s .28s cubic-bezier(.34, 1.8, .64, 1) both; }
+@keyframes list-new-arrivals-in { from { opacity: 0; translate: 0 -12px; } }
+@keyframes list-new-arrivals-wash { from { opacity: .12; } to { opacity: 0; } }
+@keyframes list-new-arrivals-pop { from { scale: 0; } }
+@media (prefers-reduced-motion: reduce) { .list-new-arrivals__pill, .list-new-arrivals__icon { transition: none; } .list-new-arrivals__more[open] .list-new-arrivals__row, .list-new-arrivals__more[open] .list-new-arrivals__row::after, .list-new-arrivals__more[open] .list-new-arrivals__dot { animation: none; } }

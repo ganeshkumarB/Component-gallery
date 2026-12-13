@@ -1,0 +1,27 @@
+/* UI Gallery · File uploads · Water drop · https://ganeshkumarb.github.io/Component-gallery/upload/#look-water-drop */
+.upload-water-drop { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 380px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.upload-water-drop__label { font-weight: 600; }
+.upload-water-drop__zone { position: relative; display: block; border-radius: calc(12px * var(--rounding, 1)); }
+.upload-water-drop__input { position: relative; box-sizing: border-box; width: 100%; border: 1.5px dashed var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s; }
+.upload-water-drop__input::file-selector-button { margin-inline-end: 10px; padding: 7px 14px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; cursor: pointer; }
+.upload-water-drop__input:hover { border-color: var(--accent, #2f62e8); }
+.upload-water-drop__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.upload-water-drop__input:valid { border-style: solid; border-color: var(--accent, #2f62e8); color: var(--fg, #111318); }
+.upload-water-drop__input:disabled { opacity: .55; cursor: not-allowed; }
+.upload-water-drop__hint { color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; }
+.upload-water-drop__zone::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--accent, #2f62e8) 9%, var(--bg, #fff)); clip-path: circle(0 at 28px 32px); pointer-events: none; }
+.upload-water-drop__zone::after { content: ""; position: absolute; left: 12px; top: 16px; width: 32px; height: 32px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.upload-water-drop__input { padding: 60px 16px 18px; }
+.upload-water-drop__icon, .upload-water-drop__done { position: absolute; left: 18px; top: 22px; width: 20px; height: 20px; pointer-events: none; }
+.upload-water-drop__icon { color: var(--muted, #666e7b); transition: opacity .15s, scale .15s; }
+.upload-water-drop__done { color: var(--accent, #2f62e8); opacity: 0; scale: .4; }
+.upload-water-drop__drop { position: absolute; width: 8px; height: 8px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.upload-water-drop__drop { left: 24px; top: 28px; }
+.upload-water-drop__input:valid ~ .upload-water-drop__icon { opacity: 0; scale: .4; }
+.upload-water-drop__input:valid ~ .upload-water-drop__done { opacity: 1; scale: 1; transition: opacity .2s .5s, scale .45s .5s cubic-bezier(.34, 1.8, .64, 1); }
+.upload-water-drop__input:valid ~ .upload-water-drop__drop { animation: upload-water-drop-fall .32s cubic-bezier(.5, 0, .9, .5); }
+.upload-water-drop__zone:has(.upload-water-drop__input:valid)::before { clip-path: circle(150% at 28px 32px); transition: clip-path .6s .3s cubic-bezier(.2, .8, .2, 1); }
+.upload-water-drop__zone:has(.upload-water-drop__input:valid)::after { animation: upload-water-drop-ripple .55s .3s ease-out; }
+@keyframes upload-water-drop-fall { 0% { opacity: 0; translate: 0 -26px; } 25% { opacity: 1; } 85% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.8 .45; } }
+@keyframes upload-water-drop-ripple { from { opacity: .7; scale: .4; } to { opacity: 0; scale: 2.2; } }
+@media (prefers-reduced-motion: reduce) { .upload-water-drop__drop { display: none; } .upload-water-drop__icon, .upload-water-drop__input:valid ~ .upload-water-drop__done, .upload-water-drop__zone:has(.upload-water-drop__input:valid)::before { transition: none; } .upload-water-drop__zone:has(.upload-water-drop__input:valid)::after { animation: none; } }

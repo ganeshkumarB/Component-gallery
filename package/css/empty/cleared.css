@@ -1,0 +1,23 @@
+/* UI Gallery · Empty states · Cleared · https://ganeshkumarb.github.io/Component-gallery/empty/#look-cleared */
+.empty-cleared { display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 420px; padding: 28px 24px; color: var(--fg, #111318); font-size: 13px; text-align: center; }
+.empty-cleared__copy { display: flex; flex-direction: column; align-items: center; animation: empty-cleared-rise .4s .3s cubic-bezier(.2, .8, .2, 1) both; }
+.empty-cleared__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.empty-cleared__help { max-width: 44ch; margin: 6px 0 0; color: var(--muted, #666e7b); line-height: 1.5; text-wrap: pretty; }
+.empty-cleared__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 18px; }
+.empty-cleared__action { height: 36px; padding: 0 14px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.empty-cleared__action:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.empty-cleared__action:active { translate: 0 1px; }
+.empty-cleared__action:disabled, .empty-cleared__action[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.empty-cleared__link { border-radius: calc(4px * var(--rounding, 1)); color: var(--accent, #2f62e8); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.empty-cleared__link:hover { text-decoration-thickness: 2px; }
+.empty-cleared__action:focus-visible, .empty-cleared__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@keyframes empty-cleared-rise { from { opacity: 0; translate: 0 6px; } }
+.empty-cleared__badge { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 50%; background: var(--success, #067647); color: var(--bg, #fff); animation: empty-cleared-pop .5s cubic-bezier(.34, 1.8, .64, 1) both; }
+.empty-cleared__badge::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.empty-cleared__badge::after { width: 6px; height: 6px; margin: -3px 0 0 -3px; animation: empty-cleared-spark .6s .12s ease-out; }
+.empty-cleared__tick { width: 26px; height: 26px; }
+.empty-cleared__path { stroke-dasharray: 1; animation: empty-cleared-draw .3s .25s ease-out both; }
+@keyframes empty-cleared-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes empty-cleared-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -40px 0 0 var(--success, #067647), 28px -28px 0 0 #f59e0b, 40px 0px 0 0 var(--success, #067647), 28px 28px 0 0 #f59e0b, 0px 40px 0 0 var(--success, #067647), -28px 28px 0 0 #f59e0b, -40px 0px 0 0 var(--success, #067647), -28px -28px 0 0 #f59e0b; } }
+@keyframes empty-cleared-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .empty-cleared__copy, .empty-cleared__badge, .empty-cleared__badge::after, .empty-cleared__path { animation: none; } .empty-cleared__path { stroke-dashoffset: 0; } .empty-cleared__action:active { translate: none; } }

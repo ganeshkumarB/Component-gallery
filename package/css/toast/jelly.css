@@ -1,0 +1,20 @@
+/* UI Gallery · Toasts · Jelly · https://ganeshkumarb.github.io/Component-gallery/toast/#look-jelly */
+.toast-jelly { box-sizing: border-box; width: 100%; max-width: 360px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.toast-jelly__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-jelly__toast { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 52px; padding: 8px; padding-inline-start: 14px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
+.toast-jelly__toast[hidden] { display: none; }
+.toast-jelly__icon { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; }
+.toast-jelly__text { flex: 1; min-width: 0; margin: 0; font-weight: 500; overflow-wrap: break-word; }
+.toast-jelly__action, .toast-jelly__link { display: inline-flex; flex: none; align-items: center; min-height: 36px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-jelly__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-jelly__action:hover, .toast-jelly__link:hover, .toast-jelly__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-jelly__action:focus-visible, .toast-jelly__link:focus-visible, .toast-jelly__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-jelly__action:disabled, .toast-jelly__close:disabled { opacity: .45; cursor: not-allowed; }
+.toast-jelly__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--accent, #2f62e8) 70%, transparent); transform-origin: left; animation: toast-jelly-drain 6s linear forwards; }
+.toast-jelly__timer:dir(rtl) { transform-origin: right; }
+.toast-jelly__toast:hover .toast-jelly__timer, .toast-jelly__toast:focus-within .toast-jelly__timer { animation-play-state: paused; }
+@keyframes toast-jelly-drain { to { transform: scaleX(0); } }
+.toast-jelly__toast { transform-origin: 50% 100%; animation: toast-jelly-in .6s; }
+.toast-jelly__icon { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+@keyframes toast-jelly-in { 0% { opacity: 0; translate: 0 20px; scale: .96; animation-timing-function: cubic-bezier(.3, .7, .4, 1); } 38% { opacity: 1; translate: 0 0; scale: 1.035 .9; animation-timing-function: ease-out; } 58% { scale: .985 1.04; } 78% { scale: 1.008 .99; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .toast-jelly__toast, .toast-jelly__timer { animation: none; } .toast-jelly__action, .toast-jelly__link, .toast-jelly__close { transition: none; } }

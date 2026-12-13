@@ -1,0 +1,19 @@
+/* UI Gallery · Side navigation · Jelly · https://ganeshkumarb.github.io/Component-gallery/sidenav/#look-jelly */
+.sidenav-jelly { box-sizing: border-box; width: 240px; padding: 8px; color: var(--fg, #111318); font-size: 14px; }
+.sidenav-jelly__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-jelly__link { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 36px; padding: 0 10px; border-radius: calc(8px * var(--rounding, 1)); color: var(--muted, #666e7b); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, color .15s; }
+.sidenav-jelly__icon { position: relative; flex: none; }
+.sidenav-jelly__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-jelly__count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-jelly__link:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.sidenav-jelly__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.sidenav-jelly__link[aria-current="page"] { color: var(--fg, #111318); font-weight: 600; }
+.sidenav-jelly__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-jelly__link { transition: background-color .15s, color .15s, scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.sidenav-jelly__link:active { scale: .97; transition: background-color .15s, color .15s, scale .1s ease-out; }
+.sidenav-jelly__link[aria-current="page"] { background: var(--bg-2, #f4f5f7); }
+.sidenav-jelly__link[aria-current="page"] .sidenav-jelly__icon { color: var(--accent, #2f62e8); }
+.sidenav-jelly__link[aria-current="page"]::before { content: ""; position: absolute; inset-inline-start: 0; top: 8px; bottom: 8px; width: 3px; border-radius: calc(2px * var(--rounding, 1)); background: var(--accent, #2f62e8); animation: sidenav-jelly-jelly .6s .1s both; }
+.sidenav-jelly__link[aria-current="page"] .sidenav-jelly__count { background: var(--bg, #fff); }
+@keyframes sidenav-jelly-jelly { 0% { scale: 1 0; } 30% { scale: 1.6 1.3; } 50% { scale: .8 .85; } 70% { scale: 1.15 1.06; } 86% { scale: .95 .98; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .sidenav-jelly__link, .sidenav-jelly__link:active { scale: 1; transition: background-color .15s, color .15s; } .sidenav-jelly__link[aria-current="page"]::before { animation: none; } }

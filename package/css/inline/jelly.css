@@ -1,0 +1,30 @@
+/* UI Gallery · Inline edit · Jelly editor · https://ganeshkumarb.github.io/Component-gallery/inline/#look-jelly */
+.ie-jelly { display: grid; grid-template-columns: minmax(96px, auto) minmax(0, 1fr); align-items: center; gap: 2px 16px; box-sizing: border-box; width: 400px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; box-shadow: var(--lift, 0 0 #0000); }
+.ie-jelly__label { color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.ie-jelly__view, .ie-jelly__editor { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.ie-jelly__view[hidden], .ie-jelly__editor[hidden] { display: none; }
+.ie-jelly__value { cursor: text; }
+.ie-jelly__edit { display: grid; flex: none; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.ie-jelly__edit:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.ie-jelly__edit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.ie-jelly__field { box-sizing: border-box; flex: 1; width: 0; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; box-shadow: var(--lift, 0 0 #0000); }
+.ie-jelly__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.ie-jelly__btn { min-height: 36px; padding: 0 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.ie-jelly__btn:hover { background: var(--bg-2, #f4f5f7); }
+.ie-jelly__btn--save { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.ie-jelly__btn--save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.ie-jelly__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.ie-jelly__btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.ie-jelly__status { display: flex; align-items: center; gap: 6px; min-height: 18px; margin: 0; color: var(--success, #067647); font-size: 13px; font-weight: 500; transition: opacity .6s; }
+.ie-jelly__status[data-fade] { opacity: 0; }
+.ie-jelly__label { grid-row: span 2; color: var(--fg, #111318); font-size: 14px; }
+.ie-jelly__view { justify-content: flex-end; }
+.ie-jelly__value { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.ie-jelly__editor { transform-origin: 100% 50%; }
+.ie-jelly__editor:not([hidden]) { animation: ie-jelly-open .5s; }
+.ie-jelly[data-state="saved"] .ie-jelly__view { transform-origin: 100% 50%; animation: ie-jelly-settle .45s; }
+.ie-jelly__status { grid-column: 2; justify-content: flex-end; }
+.ie-jelly__status:empty { min-height: 0; }
+@keyframes ie-jelly-open { 0% { opacity: 0; scale: .7 .9; } 35% { opacity: 1; scale: 1.04 .96; } 60% { scale: .98 1.02; } 80% { scale: 1.01 .99; } 100% { scale: 1; } }
+@keyframes ie-jelly-settle { 0% { scale: 1.06 .9; } 45% { scale: .97 1.04; } 75% { scale: 1.01 .99; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .ie-jelly__editor:not([hidden]), .ie-jelly[data-state="saved"] .ie-jelly__view { animation: none; } .ie-jelly__status { transition: none; } }

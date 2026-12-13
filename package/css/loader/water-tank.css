@@ -1,0 +1,11 @@
+/* UI Gallery · Loaders & progress · Water tank · https://ganeshkumarb.github.io/Component-gallery/loader/#look-water-tank */
+.loader-water-tank { --_v: 0; display: inline-flex; align-items: center; gap: 12px; max-width: 100%; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }
+.loader-water-tank__tank { position: relative; flex: none; width: 44px; height: 44px; box-sizing: border-box; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; overflow: hidden; background: var(--bg, #fff); }
+.loader-water-tank__tank::before, .loader-water-tank__wave { content: ""; position: absolute; left: -50%; top: calc(100% - var(--_v) * 1%); width: 200%; height: 200%; border-radius: 42%; transition: top .6s cubic-bezier(.2, .8, .2, 1); }
+.loader-water-tank__tank::before { margin-top: -3px; background: color-mix(in srgb, var(--accent, #2f62e8) 35%, transparent); animation: loader-water-tank-turn 6s linear infinite reverse; }
+.loader-water-tank__wave { background: var(--accent, #2f62e8); animation: loader-water-tank-turn 4s linear infinite; }
+.loader-water-tank__text { display: grid; gap: 2px; min-width: 0; }
+.loader-water-tank__label { font-weight: 600; overflow-wrap: anywhere; }
+.loader-water-tank__value { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+@keyframes loader-water-tank-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .loader-water-tank__tank::before, .loader-water-tank__wave { animation: none; transition: none; } }

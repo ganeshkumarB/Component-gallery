@@ -1,0 +1,26 @@
+/* UI Gallery · Activity timelines · Rail draw · https://ganeshkumarb.github.io/Component-gallery/timeline/#look-rail-draw */
+.tl-rail-draw { box-sizing: border-box; width: 100%; max-width: 520px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tl-rail-draw__list { position: relative; margin: 0; padding: 0; list-style: none; }
+.tl-rail-draw__list::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 26px; width: 2px; border-radius: calc(1px * var(--rounding, 1)); background: var(--line, #e5e7eb); transform-origin: top; }
+.tl-rail-draw__entry { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 0 10px; padding-bottom: 16px; }
+.tl-rail-draw__dot { position: relative; box-sizing: border-box; width: 12px; height: 12px; margin: 4px 0 0 8px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
+.tl-rail-draw__line { margin: 0; }
+.tl-rail-draw__actor { font-weight: 600; }
+.tl-rail-draw__when { color: var(--muted, #666e7b); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-rail-draw__quote { grid-column: 2 / -1; margin: 6px 0 0; padding: 8px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-size: 13px; line-height: 18px; }
+.tl-rail-draw > .tl-rail-draw__list::before { bottom: -4px; }
+.tl-rail-draw__more { display: inline-flex; align-items: center; height: 32px; margin: -4px 0 12px 30px; padding: 0 10px; border-radius: calc(8px * var(--rounding, 1)); color: var(--accent, #2f62e8); font-size: 13px; font-weight: 600; list-style: none; cursor: pointer; }
+.tl-rail-draw__more::-webkit-details-marker { display: none; }
+.tl-rail-draw__more:hover { background: var(--bg-2, #f4f5f7); }
+.tl-rail-draw__more:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tl-rail-draw__hide, .tl-rail-draw__earlier[open] .tl-rail-draw__show { display: none; }
+.tl-rail-draw__earlier[open] .tl-rail-draw__hide { display: inline; }
+.tl-rail-draw__earlier[open] .tl-rail-draw__list--old::before { top: -20px; animation: tl-rail-draw-draw .5s cubic-bezier(.2, .8, .2, 1) both; }
+.tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__dot { animation: tl-rail-draw-pop .4s cubic-bezier(.34, 1.8, .64, 1) both; animation-delay: var(--_t, .1s); }
+.tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__line, .tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__when { animation: tl-rail-draw-in .3s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--_t, .1s) + .06s); }
+.tl-rail-draw__list--old .tl-rail-draw__entry:nth-child(2) { --_t: 0.24s; }
+.tl-rail-draw__list--old .tl-rail-draw__entry:nth-child(3) { --_t: 0.38s; }
+@keyframes tl-rail-draw-draw { from { scale: 1 0; } }
+@keyframes tl-rail-draw-pop { from { scale: 0; } }
+@keyframes tl-rail-draw-in { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .tl-rail-draw__earlier[open] .tl-rail-draw__list--old::before, .tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__dot, .tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__line, .tl-rail-draw__earlier[open] .tl-rail-draw__list--old .tl-rail-draw__when { animation: none; } }

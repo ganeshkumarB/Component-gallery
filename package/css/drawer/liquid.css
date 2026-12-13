@@ -1,0 +1,51 @@
+/* UI Gallery · Drawers & side sheets · Liquid checklist · https://ganeshkumarb.github.io/Component-gallery/drawer/#look-liquid */
+.drawer-liquid { position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 380px; max-width: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.45; text-align: start; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 16px 40px -16px rgba(16, 24, 40, .28); }
+.drawer-liquid:not([open]) { display: none; }
+.drawer-liquid:not(:modal) { border-radius: calc(12px * var(--rounding, 1)); }
+.drawer-liquid:modal { height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; }
+.drawer-liquid::backdrop { background: rgba(15, 17, 21, .45); }
+.drawer-liquid__form { display: contents; }
+.drawer-liquid__head { display: flex; flex: none; align-items: center; gap: 10px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.drawer-liquid__title { flex: 1; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.drawer-liquid__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.drawer-liquid__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.drawer-liquid__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.drawer-liquid__body { display: grid; flex: 1 1 auto; align-content: start; gap: 14px; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.drawer-liquid__foot { display: flex; flex: none; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line, #e5e7eb); }
+.drawer-liquid { --_a: 0; --_b: 0; --_c: 0; --_d: 0; --_p: calc((var(--_a) + var(--_b) + var(--_c) + var(--_d)) * 25%); counter-reset: drawer-liquid-n; }
+.drawer-liquid:has(.drawer-liquid__step:nth-of-type(1) :checked) { --_a: 1; }
+.drawer-liquid:has(.drawer-liquid__step:nth-of-type(2) :checked) { --_b: 1; }
+.drawer-liquid:has(.drawer-liquid__step:nth-of-type(3) :checked) { --_c: 1; }
+.drawer-liquid:has(.drawer-liquid__step:nth-of-type(4) :checked) { --_d: 1; }
+.drawer-liquid__meter { order: -2; height: 10px; overflow: hidden; border-radius: 999px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.drawer-liquid__fill { display: block; height: 100%; border-radius: inherit; background: var(--accent, #2f62e8); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--on-accent, #fff) 28%, transparent); clip-path: inset(0 calc(100% - var(--_p)) 0 0 round 999px); transition: clip-path .7s cubic-bezier(.34, 1.4, .64, 1), background-color .3s; }
+.drawer-liquid:dir(rtl) .drawer-liquid__fill { clip-path: inset(0 0 0 calc(100% - var(--_p)) round 999px); }
+.drawer-liquid:not(:has(.drawer-liquid__check:not(:checked))) .drawer-liquid__fill { background: var(--success, #067647); }
+.drawer-liquid__count { order: -1; margin: -6px 0 2px; color: var(--muted, #666e7b); font-size: 13px; }
+.drawer-liquid__count::after { content: counter(drawer-liquid-n) " of 4 steps done"; }
+.drawer-liquid__step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); cursor: pointer; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.drawer-liquid__step:hover { background: var(--bg-2, #f4f5f7); }
+.drawer-liquid__step:has(:checked) { counter-increment: drawer-liquid-n; }
+.drawer-liquid__check { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent, #2f62e8); cursor: pointer; }
+.drawer-liquid__check:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.drawer-liquid__text { display: grid; gap: 2px; }
+.drawer-liquid__name { font-weight: 500; }
+.drawer-liquid__desc { color: var(--muted, #666e7b); font-size: 13px; }
+.drawer-liquid__step:has(:checked) .drawer-liquid__name { color: var(--muted, #666e7b); text-decoration: line-through; }
+.drawer-liquid__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 36px; padding: 0 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.drawer-liquid__btn:hover { background: var(--bg-2, #f4f5f7); }
+.drawer-liquid__btn:active { background: var(--line, #e5e7eb); }
+.drawer-liquid__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.drawer-liquid__btn--primary:hover, .drawer-liquid__btn--primary:active { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.drawer-liquid__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.drawer-liquid__btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .drawer-liquid__fill, .drawer-liquid__step { transition: none; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-liquid { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-liquid:not([open]) { opacity: 0; translate: 24px 0; }
+  @starting-style { .drawer-liquid[open] { opacity: 0; translate: 24px 0; } }
+  .drawer-liquid::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .drawer-liquid:not([open])::backdrop { opacity: 0; }
+  @starting-style { .drawer-liquid[open]::backdrop { opacity: 0; } }
+}

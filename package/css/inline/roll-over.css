@@ -1,0 +1,27 @@
+/* UI Gallery · Inline edit · Roll-over value · https://ganeshkumarb.github.io/Component-gallery/inline/#look-roll-over */
+.ie-roll-over { display: grid; gap: 2px; width: 280px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.ie-roll-over__label { color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.ie-roll-over__view, .ie-roll-over__editor { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.ie-roll-over__view[hidden], .ie-roll-over__editor[hidden] { display: none; }
+.ie-roll-over__value { cursor: text; }
+.ie-roll-over__edit { display: grid; flex: none; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.ie-roll-over__edit:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.ie-roll-over__edit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.ie-roll-over__field { box-sizing: border-box; flex: 1; width: 0; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; box-shadow: var(--lift, 0 0 #0000); }
+.ie-roll-over__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.ie-roll-over__btn { min-height: 36px; padding: 0 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.ie-roll-over__btn:hover { background: var(--bg-2, #f4f5f7); }
+.ie-roll-over__btn--save { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.ie-roll-over__btn--save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.ie-roll-over__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.ie-roll-over__btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.ie-roll-over__status { display: flex; align-items: center; gap: 6px; min-height: 18px; margin: 0; color: var(--success, #067647); font-size: 13px; font-weight: 500; transition: opacity .6s; }
+.ie-roll-over__status[data-fade] { opacity: 0; }
+.ie-roll-over__slot { display: inline-block; overflow: clip; padding: 0 2px; }
+.ie-roll-over__value { display: inline-block; font-size: 24px; font-weight: 700; line-height: 32px; font-variant-numeric: tabular-nums; }
+.ie-roll-over__field { max-width: 120px; font-variant-numeric: tabular-nums; }
+.ie-roll-over[data-state="saved"] .ie-roll-over__value { animation: ie-roll-over-roll .45s cubic-bezier(.2, .8, .2, 1); }
+.ie-roll-over[data-state="saved"] .ie-roll-over__status { animation: ie-roll-over-rise .35s .15s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ie-roll-over-roll { 0% { translate: 0 100%; opacity: 0; } 60% { translate: 0 -8%; opacity: 1; } 100% { translate: 0 0; } }
+@keyframes ie-roll-over-rise { from { translate: 0 6px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ie-roll-over[data-state="saved"] .ie-roll-over__value, .ie-roll-over[data-state="saved"] .ie-roll-over__status { animation: none; } .ie-roll-over__status { transition: none; } }

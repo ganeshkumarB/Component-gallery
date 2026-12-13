@@ -1,4 +1,4 @@
-/* UI Gallery · Badges & chips · 18 styles · https://ganeshkumarb.github.io/Component-gallery/badge/
+/* UI Gallery · Badges & chips · 21 styles · https://ganeshkumarb.github.io/Component-gallery/badge/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -227,3 +227,36 @@
 /* Icon chip · .badge-icon-chip */
 .badge-icon-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 8px; border-radius: calc(6px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .badge-icon-chip__icon { flex: none; color: var(--muted, #666e7b); }
+
+/* Burst · .badge-burst */
+.badge-burst { position: relative; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; vertical-align: middle; }
+.badge-burst + .badge-burst { margin-inline-start: 8px; }
+.badge-burst__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge-burst--done { background: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #fff)); color: var(--success, #067647); animation: badge-burst-pop .4s cubic-bezier(.2, .8, .2, 1); }
+.badge-burst--done::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.badge-burst--done::after { animation: badge-burst-spark .6s .1s ease-out; }
+@keyframes badge-burst-pop { 0% { scale: .7; } 55% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes badge-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--success, #067647), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 var(--success, #067647), 36px -14px 0 0 #f59e0b, 50px 0px 0 0 var(--success, #067647), 36px 14px 0 0 #f59e0b, 0px 20px 0 0 var(--success, #067647), -36px 14px 0 0 #f59e0b, -50px 0px 0 0 var(--success, #067647), -36px -14px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .badge-burst--done, .badge-burst--done::after { animation: none; } }
+
+/* Jelly count · .badge-jelly */
+.badge-jelly { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); vertical-align: middle; }
+.badge-jelly + .badge-jelly { margin-inline-start: 18px; }
+.badge-jelly__count { position: absolute; top: -7px; inset-inline-start: calc(100% - 14px); display: grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 6px; border: 2px solid var(--bg, #fff); border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; transform-origin: 30% 100%; animation: badge-jelly-jelly .7s backwards; }
+.badge-jelly:nth-of-type(2) .badge-jelly__count { animation-delay: .1s; }
+.badge-jelly:nth-of-type(3) .badge-jelly__count { animation-delay: .2s; }
+@keyframes badge-jelly-jelly { 0% { scale: 0; } 30% { scale: 1.25 .75; } 46% { scale: .85 1.18; } 62% { scale: 1.08 .94; } 80% { scale: .97 1.03; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .badge-jelly__count { animation: none; } }
+
+/* Rolling count · .badge-rolling-count */
+.badge-rolling-count { --_t: var(--accent, #2f62e8); position: relative; display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; height: 24px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff)); color: color-mix(in srgb, var(--_t) 80%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; vertical-align: middle; }
+.badge-rolling-count--danger { --_t: var(--danger, #b42318); }
+.badge-rolling-count + .badge-rolling-count { margin-inline-start: 8px; }
+.badge-rolling-count__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.badge-rolling-count__num { display: inline-flex; height: 16px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.badge-rolling-count__digit { display: block; animation: badge-rolling-count-roll .5s cubic-bezier(.34, 1.5, .64, 1) backwards; }
+.badge-rolling-count__digit:nth-child(2) { animation-delay: .07s; }
+.badge-rolling-count__digit:nth-child(3) { animation-delay: .14s; }
+.badge-rolling-count__digit:nth-child(4) { animation-delay: .21s; }
+@keyframes badge-rolling-count-roll { from { translate: 0 110%; } }
+@media (prefers-reduced-motion: reduce) { .badge-rolling-count__digit { animation: none; } }

@@ -1,0 +1,24 @@
+/* UI Gallery · Number inputs · Limit bounce · https://ganeshkumarb.github.io/Component-gallery/number/#look-limit-bounce */
+.num-limit-bounce { display: grid; grid-template-columns: 40px 1fr 40px; grid-template-rows: auto 44px; row-gap: 6px; box-sizing: border-box; width: min(100%, 240px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.num-limit-bounce__label { grid-column: 1 / -1; grid-row: 1 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.num-limit-bounce__name { grid-column: 1 / -1; font-weight: 600; }
+.num-limit-bounce__box { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: text; box-shadow: var(--lift, 0 0 #0000); }
+.num-limit-bounce__box:has(.num-limit-bounce__field:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.num-limit-bounce__field { box-sizing: content-box; width: 3ch; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; text-align: end; outline: none; }
+.num-limit-bounce__affix { color: var(--muted, #666e7b); }
+.num-limit-bounce__step { grid-row: 2; z-index: 1; display: grid; place-items: center; align-self: center; justify-self: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.num-limit-bounce__step--down { grid-column: 1; }
+.num-limit-bounce__step--up { grid-column: 3; }
+.num-limit-bounce__step:hover { background: var(--bg-2, #f4f5f7); }
+.num-limit-bounce__step:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.num-limit-bounce__step:disabled { background: transparent; color: var(--muted, #666e7b); opacity: .5; cursor: not-allowed; }
+.num-limit-bounce__hint, .num-limit-bounce__msg { grid-column: 1 / -1; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.num-limit-bounce__msg[hidden] { display: none; }
+.num-limit-bounce__msg svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.num-limit-bounce:has(.num-limit-bounce__field:disabled) { color: var(--muted, #666e7b); }
+.num-limit-bounce__box:has(.num-limit-bounce__field:disabled) { border-style: dashed; cursor: not-allowed; }
+.num-limit-bounce:has(.num-limit-bounce__step--up:disabled) .num-limit-bounce__box { transform-origin: 100% 50%; animation: num-limit-bounce-bump .5s cubic-bezier(.2, .8, .2, 1); }
+.num-limit-bounce:has(.num-limit-bounce__step--down:disabled) .num-limit-bounce__box { transform-origin: 0 50%; animation: num-limit-bounce-bump .5s cubic-bezier(.2, .8, .2, 1) reverse; }
+.num-limit-bounce:has(.num-limit-bounce__step--up:disabled) .num-limit-bounce__hint { color: var(--fg, #111318); font-weight: 500; }
+@keyframes num-limit-bounce-bump { 0% { translate: 0; scale: 1; } 25% { translate: 4px 0; scale: .96 1.04; } 55% { translate: -1px 0; scale: 1.01 .99; } 100% { translate: 0; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .num-limit-bounce:has(.num-limit-bounce__step--up:disabled) .num-limit-bounce__box, .num-limit-bounce:has(.num-limit-bounce__step--down:disabled) .num-limit-bounce__box { animation: none; } }

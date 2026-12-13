@@ -1,0 +1,30 @@
+/* UI Gallery · Sliders · Water drop · https://ganeshkumarb.github.io/Component-gallery/slider/#look-water-drop */
+.slider-water-drop { --_k: 20px; --_h: 28px; --_b: 0; --_to: to right; --_fill: var(--accent, #2f62e8); --_rail: color-mix(in srgb, var(--muted, #666e7b) 30%, var(--bg, #fff)); display: grid; box-sizing: border-box; width: min(100%, 340px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.slider-water-drop:dir(rtl) { --_to: to left; }
+.slider-water-drop__label { display: grid; gap: 8px; }
+.slider-water-drop__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.slider-water-drop__name { font-weight: 600; }
+.slider-water-drop__control { position: relative; display: block; height: var(--_h); }
+.slider-water-drop__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-water-drop__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
+.slider-water-drop__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-water-drop__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-water-drop__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-top: calc((var(--_h) - var(--_k)) / 2); }
+.slider-water-drop__input::-webkit-slider-thumb { box-sizing: border-box; width: var(--_k); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(0 0 0 / .2) }
+.slider-water-drop__input::-moz-range-thumb { box-sizing: border-box; width: var(--_k); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(0 0 0 / .2) }
+.slider-water-drop__input:focus-visible { outline: none; }
+.slider-water-drop__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8) }
+.slider-water-drop__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8) }
+.slider-water-drop__input:disabled { cursor: not-allowed; }
+.slider-water-drop:has(.slider-water-drop__input:disabled) { opacity: .5; }
+.slider-water-drop__scale { display: flex; justify-content: space-between; margin-top: 2px; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.slider-water-drop__value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider-water-drop__input::-webkit-slider-thumb { transition: border-radius .25s cubic-bezier(.2, .8, .2, 1), transform .3s cubic-bezier(.2, .8, .2, 1), background-color .2s }
+.slider-water-drop__input::-moz-range-thumb { transition: border-radius .25s cubic-bezier(.2, .8, .2, 1), transform .3s cubic-bezier(.2, .8, .2, 1), background-color .2s }
+.slider-water-drop__input:active::-webkit-slider-thumb { border-radius: 50% 50% 50% 0; background: var(--_fill); transform: translateY(-13px) rotate(-45deg) scale(1.15); cursor: grabbing }
+.slider-water-drop__input:active::-moz-range-thumb { border-radius: 50% 50% 50% 0; background: var(--_fill); transform: translateY(-13px) rotate(-45deg) scale(1.15); cursor: grabbing }
+.slider-water-drop__control::after { content: ""; position: absolute; inset-inline-start: calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100); top: 50%; width: 24px; height: 24px; margin-block-start: -12px; margin-inline-start: -12px; box-sizing: border-box; border: 2px solid var(--_fill); border-radius: 50%; scale: 2.2 .9; opacity: 0; transition: scale .6s cubic-bezier(.2, .8, .2, 1), opacity .6s ease-out; pointer-events: none; }
+.slider-water-drop__control:has(.slider-water-drop__input:active)::after { scale: .3; opacity: .8; transition: none; }
+@media (prefers-reduced-motion: reduce) { .slider-water-drop__control::after { display: none; } .slider-water-drop__input::-webkit-slider-thumb { transition: none }
+.slider-water-drop__input::-moz-range-thumb { transition: none } .slider-water-drop__input:active::-webkit-slider-thumb { transform: none; border-radius: 50% }
+.slider-water-drop__input:active::-moz-range-thumb { transform: none; border-radius: 50% } }

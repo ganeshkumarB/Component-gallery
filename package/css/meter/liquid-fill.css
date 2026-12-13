@@ -1,0 +1,14 @@
+/* UI Gallery · Usage meters · Liquid fill · https://ganeshkumarb.github.io/Component-gallery/meter/#look-liquid-fill */
+.meter-liquid-fill { display: flex; flex-wrap: wrap; gap: 16px 32px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.meter-liquid-fill__item { --_c: var(--accent, #2f62e8); display: flex; align-items: center; gap: 14px; }
+.meter-liquid-fill__item--near { --_c: var(--warning, #b54708); }
+.meter-liquid-fill__gauge { position: relative; flex: none; box-sizing: border-box; width: 64px; height: 64px; overflow: hidden; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }
+.meter-liquid-fill__liquid { position: absolute; inset: 0 -25% -50%; background: var(--_c); transform-origin: 50% 0; translate: 0 calc((100 - var(--_v)) * .6px); animation: meter-liquid-fill-pour .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.meter-liquid-fill__info { display: grid; }
+.meter-liquid-fill__pct { font-size: 20px; font-weight: 700; line-height: 26px; font-variant-numeric: tabular-nums; }
+.meter-liquid-fill__label { font-weight: 500; }
+.meter-liquid-fill__detail { color: var(--muted, #666e7b); font-size: 12px; }
+.meter-liquid-fill__item--near .meter-liquid-fill__detail { color: var(--warning, #b54708); font-weight: 500; }
+.meter-liquid-fill__item:nth-child(2) .meter-liquid-fill__liquid { animation-delay: .12s; }
+@keyframes meter-liquid-fill-pour { 0% { translate: 0 60px; rotate: 0deg; } 45% { rotate: 9deg; } 70% { rotate: -5deg; } 88% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .meter-liquid-fill__liquid { animation: none; } }

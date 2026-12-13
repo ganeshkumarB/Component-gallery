@@ -1,0 +1,41 @@
+/* UI Gallery · Permission matrices · Change marks · https://ganeshkumarb.github.io/Component-gallery/permissions/#look-change-marks */
+.perm-change-marks { width: 100%; max-width: 420px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.perm-change-marks__table { width: 100%; border-collapse: collapse; }
+.perm-change-marks__caption { padding-bottom: 8px; font-size: 15px; font-weight: 600; text-align: start; }
+.perm-change-marks__corner, .perm-change-marks__role { padding: 0 4px 8px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; }
+.perm-change-marks__corner { padding-inline-start: 0; text-align: start; }
+.perm-change-marks__row { border-top: 1px solid var(--line, #e5e7eb); }
+.perm-change-marks__perm { padding: 8px 12px 8px 0; font-weight: 500; text-align: start; }
+.perm-change-marks__needs { display: block; color: var(--muted, #666e7b); font-size: 12px; font-weight: 400; line-height: 16px; }
+.perm-change-marks__cell { padding: 0; text-align: center; }
+.perm-change-marks__hit { position: relative; display: grid; place-items: center; min-height: 44px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.perm-change-marks__hit:has(:disabled) { cursor: not-allowed; }
+.perm-change-marks__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.perm-change-marks__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; border: 2px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.perm-change-marks__tick { position: relative; width: 13px; height: 13px; }
+.perm-change-marks__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.perm-change-marks__hit:hover .perm-change-marks__box { border-color: var(--accent, #2f62e8); }
+.perm-change-marks__input:checked + .perm-change-marks__box { border-color: var(--accent, #2f62e8); }
+.perm-change-marks__input:focus-visible + .perm-change-marks__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.perm-change-marks__input:disabled + .perm-change-marks__box { opacity: .45; }
+.perm-change-marks__input:checked + .perm-change-marks__box { background: var(--accent, #2f62e8); }
+.perm-change-marks__input:checked + .perm-change-marks__box .perm-change-marks__path { stroke-dashoffset: 0; transition: stroke-dashoffset .18s ease-out; }
+.perm-change-marks__hit::after { position: absolute; top: 2px; left: calc(50% + 9px); display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; color: var(--bg, #fff); font-size: 12px; font-weight: 700; line-height: 1; }
+.perm-change-marks__hit:has(.perm-change-marks__input:checked:not([checked]))::after { content: "+"; background: var(--success, #067647); animation: perm-change-marks-drop .45s cubic-bezier(.34, 1.8, .64, 1); }
+.perm-change-marks__hit:has(.perm-change-marks__input[checked]:not(:checked))::after { content: "−"; background: var(--danger, #b42318); animation: perm-change-marks-drop .45s cubic-bezier(.34, 1.8, .64, 1); }
+.perm-change-marks__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 6px 6px 14px; border-radius: calc(10px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); transition: background-color .2s, color .2s; }
+.perm-change-marks__msg { flex: 1 1 0; min-width: 0; margin: 0; font-size: 13px; font-weight: 500; }
+.perm-change-marks__dirty, .perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__idle { display: none; }
+.perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__dirty { display: inline; }
+.perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__bar { background: var(--fg, #111318); color: var(--bg, #fff); animation: perm-change-marks-jelly .5s; }
+.perm-change-marks__btn { height: 32px; padding: 0 12px; border: 0; border-radius: calc(7px * var(--rounding, 1)); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.perm-change-marks__btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.perm-change-marks__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.perm-change-marks__btn:disabled { opacity: .5; cursor: not-allowed; }
+.perm-change-marks__btn--save { background: var(--bg, #fff); color: var(--fg, #111318); visibility: hidden; opacity: 0; scale: .8; transition: opacity .15s, scale .15s, visibility 0s .15s; }
+.perm-change-marks__btn--save:hover { background: color-mix(in srgb, var(--bg, #fff) 85%, var(--fg, #111318)); }
+.perm-change-marks__btn--save:focus-visible { outline-color: var(--bg, #fff); }
+.perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__btn--save { visibility: visible; opacity: 1; scale: 1; transition: opacity .2s, scale .4s cubic-bezier(.34, 1.8, .64, 1); }
+@keyframes perm-change-marks-drop { from { opacity: 0; translate: 0 -8px; scale: .4; } }
+@keyframes perm-change-marks-jelly { 0%, 100% { scale: 1; } 30% { scale: 1.03 .9; } 55% { scale: .99 1.04; } 80% { scale: 1.005 .99; } }
+@media (prefers-reduced-motion: reduce) { .perm-change-marks__box, .perm-change-marks__path, .perm-change-marks__input:checked + .perm-change-marks__box .perm-change-marks__path, .perm-change-marks__bar, .perm-change-marks__btn--save, .perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__btn--save { transition: none; } .perm-change-marks__hit:has(.perm-change-marks__input:checked:not([checked]))::after, .perm-change-marks__hit:has(.perm-change-marks__input[checked]:not(:checked))::after, .perm-change-marks:has(.perm-change-marks__input:checked:not([checked]), .perm-change-marks__input[checked]:not(:checked)) .perm-change-marks__bar { animation: none; } }

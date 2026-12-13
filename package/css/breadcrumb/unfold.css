@@ -1,0 +1,25 @@
+/* UI Gallery · Breadcrumbs · Unfold · https://ganeshkumarb.github.io/Component-gallery/breadcrumb/#look-unfold */
+.crumb-unfold { color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.crumb-unfold__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; margin: 0; padding: 0; list-style: none; }
+.crumb-unfold__item { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+.crumb-unfold__sep { flex: none; color: var(--muted, #666e7b); }
+.crumb-unfold:dir(rtl) .crumb-unfold__sep { scale: -1 1; }
+.crumb-unfold__link { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 32px; padding: 0 6px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); text-decoration: none; text-underline-offset: 3px; white-space: nowrap; transition: color .12s; }
+.crumb-unfold__link:hover { color: var(--fg, #111318); text-decoration: underline; }
+.crumb-unfold__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.crumb-unfold__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.crumb-unfold { --_d: -10px; }
+.crumb-unfold:dir(rtl) { --_d: 10px; }
+.crumb-unfold__current { display: block; overflow: hidden; max-width: 24ch; padding: 0 6px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.crumb-unfold__extra { display: inline-flex; align-items: center; gap: 2px; }
+.crumb-unfold__more { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 32px; height: 28px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-weight: 700; letter-spacing: .08em; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
+.crumb-unfold__more::-webkit-details-marker { display: none; }
+.crumb-unfold__more:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.crumb-unfold__more:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.crumb-unfold__extra[open] .crumb-unfold__more { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); color: var(--accent, #2f62e8); }
+.crumb-unfold__hidden { display: inline-flex; align-items: center; gap: 2px; }
+.crumb-unfold__extra[open] .crumb-unfold__hidden > :is(.crumb-unfold__link, .crumb-unfold__sep) { animation: crumb-unfold-out .32s cubic-bezier(.2, .8, .2, 1) both; }
+.crumb-unfold__extra[open] .crumb-unfold__hidden > :nth-child(2) { animation-delay: .05s; }
+.crumb-unfold__extra[open] .crumb-unfold__hidden > :nth-child(3) { animation-delay: .1s; }
+@keyframes crumb-unfold-out { from { opacity: 0; translate: var(--_d) 0; } }
+@media (prefers-reduced-motion: reduce) { .crumb-unfold__extra[open] .crumb-unfold__hidden > :is(.crumb-unfold__link, .crumb-unfold__sep) { animation: none; } .crumb-unfold__link, .crumb-unfold__more { transition: none; } }

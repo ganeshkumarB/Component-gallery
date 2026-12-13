@@ -1,0 +1,26 @@
+/* UI Gallery · Bulk action bars · Scope flood · https://ganeshkumarb.github.io/Component-gallery/bulk/#look-scope-flood */
+.bulk-scope-flood { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; max-width: 560px; padding: 10px 10px 10px 14px; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 14px; line-height: 20px; box-shadow: var(--lift, 0 0 #0000); }
+.bulk-scope-flood__count { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bulk-scope-flood__every { display: none; }
+.bulk-scope-flood:has(.bulk-scope-flood__input:checked) .bulk-scope-flood__page { display: none; }
+.bulk-scope-flood:has(.bulk-scope-flood__input:checked) .bulk-scope-flood__every { display: inline; }
+.bulk-scope-flood__scope { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px; border-radius: calc(8px * var(--rounding, 1)); color: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); font-weight: 500; cursor: pointer; user-select: none; }
+.bulk-scope-flood__scope:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, transparent); }
+.bulk-scope-flood__scope:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.bulk-scope-flood__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.bulk-scope-flood__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid var(--accent, #2f62e8); border-radius: calc(5px * var(--rounding, 1)); color: var(--on-accent, #fff); }
+.bulk-scope-flood__box::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); scale: 0; transition: scale .2s ease-in; pointer-events: none; }
+.bulk-scope-flood__tick { width: 12px; height: 12px; visibility: hidden; }
+.bulk-scope-flood__input:checked + .bulk-scope-flood__box { background: var(--accent, #2f62e8); }
+.bulk-scope-flood__input:checked + .bulk-scope-flood__box .bulk-scope-flood__tick { visibility: visible; }
+.bulk-scope-flood__input:checked + .bulk-scope-flood__box::after { scale: 90; transition: scale .7s cubic-bezier(.2, .8, .2, 1); }
+.bulk-scope-flood__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-start: auto; }
+.bulk-scope-flood__action { height: 32px; padding: 0 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.bulk-scope-flood__action:hover { background: var(--bg-2, #f4f5f7); }
+.bulk-scope-flood__action:active { translate: 0 1px; }
+.bulk-scope-flood__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.bulk-scope-flood__action:disabled, .bulk-scope-flood__action[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.bulk-scope-flood__action--danger { color: var(--danger, #b42318); }
+.bulk-scope-flood__note { flex-basis: 100%; margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.bulk-scope-flood:has(.bulk-scope-flood__input:checked) .bulk-scope-flood__note { color: var(--fg, #111318); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .bulk-scope-flood__box::after, .bulk-scope-flood__input:checked + .bulk-scope-flood__box::after { transition: none; } .bulk-scope-flood__action:active { translate: none; } }

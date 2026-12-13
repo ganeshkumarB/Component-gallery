@@ -1,0 +1,15 @@
+/* UI Gallery · Selects & comboboxes · Jelly · https://ganeshkumarb.github.io/Component-gallery/select/#look-jelly */
+.select-jelly { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.select-jelly__label { font-weight: 600; }
+.select-jelly__box { position: relative; display: block; }
+.select-jelly__field option { color: var(--fg, #111318); background: var(--bg, #fff); }
+.select-jelly__caret { position: absolute; z-index: 1; right: 14px; top: 50%; margin-top: -8px; color: var(--muted, #666e7b); pointer-events: none; }
+.select-jelly__box { transform-origin: 50% 100%; transition: scale .55s cubic-bezier(.34, 1.8, .64, 1); }
+.select-jelly__field { box-sizing: border-box; width: 100%; height: 42px; padding: 0 40px 0 12px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; appearance: none; cursor: pointer; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.select-jelly__field:hover { border-color: var(--fg, #111318); }
+.select-jelly__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-color: var(--accent, #2f62e8); }
+.select-jelly__caret { transition: translate .55s cubic-bezier(.34, 1.8, .64, 1); }
+.select-jelly__box:has(.select-jelly__field:active:not(:disabled)) { scale: 1.03 .9; transition: scale .1s ease-out; }
+.select-jelly__box:has(.select-jelly__field:active:not(:disabled)) .select-jelly__caret { translate: 0 3px; transition: translate .1s; }
+.select-jelly__field:disabled { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .select-jelly__box, .select-jelly__box:has(.select-jelly__field:active:not(:disabled)), .select-jelly__caret, .select-jelly__box:has(.select-jelly__field:active:not(:disabled)) .select-jelly__caret { scale: 1; translate: none; transition: none; } }

@@ -696,3 +696,12 @@ code, pre, kbd { font-family: var(--ug-mono); }
 [data-insp-code] .d-del { display: block; color: var(--danger, #b42318); }
 [data-insp-code] .d-ctx, [data-insp-code] .d-note { display: block; color: var(--muted); }
 .insp__codebar .act[hidden] { display: none; }
+/* seven code formats plus Changes: the tab row keeps one line and scrolls sideways when the panel is narrow */
+.insp__code, .insp__codebar { min-width: 0; }
+.insp__tabs { flex: 1 1 auto; min-width: 0; max-width: 100%; margin-bottom: -1px; overflow-x: auto; scrollbar-width: none; }
+.insp__tabs::-webkit-scrollbar { display: none; }
+.insp__tabs button { flex: none; white-space: nowrap; }
+.insp__tabs button[aria-selected="true"]::after { bottom: 0; }
+.insp__codebar [data-insp-copy] { flex: none; }
+.code__tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.code__tab { white-space: nowrap; flex: none; }

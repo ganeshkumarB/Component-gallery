@@ -8,7 +8,7 @@ npm install ui-gallery-css
 
 ## Use
 
-Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React or Vue tab).
+Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React, Vue, Svelte, Angular or Web component tab).
 
 ```js
 import "ui-gallery-css/tokens.css";              // light and dark, optional: every look has fallbacks

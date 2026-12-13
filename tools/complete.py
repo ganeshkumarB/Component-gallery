@@ -206,6 +206,9 @@ def page(comp, comps, B):
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
               <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
               <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>
+              <button type="button" role="tab" id="insp-tab-svelte" aria-selected="false" aria-controls="insp-code" data-lang="svelte" tabindex="-1">Svelte</button>
+              <button type="button" role="tab" id="insp-tab-angular" aria-selected="false" aria-controls="insp-code" data-lang="angular" tabindex="-1">Angular</button>
+              <button type="button" role="tab" id="insp-tab-wc" aria-selected="false" aria-controls="insp-code" data-lang="wc" tabindex="-1">Web component</button>
               <button type="button" role="tab" id="insp-tab-changes" aria-selected="false" aria-controls="insp-code" data-lang="changes" tabindex="-1">Changes</button>
             </div>
             {js_note}
@@ -223,7 +226,7 @@ def page(comp, comps, B):
           <div class="insp__fields" data-insp-fields></div>
           <div class="insp__fld" data-insp-iconrow hidden><label for="insp-icon">Main icon</label>
             <select id="insp-icon" class="insp__select" data-insp-icon><option value="">As designed</option><option value="none">None</option><option value="plus">Plus</option><option value="check">Check</option><option value="arrow">Arrow</option><option value="download">Download</option><option value="trash">Trash</option><option value="star">Star</option></select></div>
-          <p class="insp__hint">HTML, CSS, React, Vue and Figma copy what you type.</p>
+          <p class="insp__hint">Every code tab and Figma copy what you type.</p>
           <button class="act" type="button" data-insp-reset hidden>Reset text and icon</button>
         </fieldset>
         <fieldset class="insp__sec"><legend>Parts</legend>

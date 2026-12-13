@@ -1,4 +1,5 @@
-/* UI Gallery: the same look as a React component (JSX + its CSS file) or a Vue single-file component.
+/* UI Gallery: the same look as a React component (JSX + its CSS file), a Vue single-file component, a Svelte
+   component, an Angular standalone component or a web component (custom element).
    Made from the HTML and CSS the copy buttons give, so all three always match. */
 (function () {
   "use strict";
@@ -89,9 +90,77 @@
     return lines.join("\n");
   }
 
+  function behaviourNote(s, how) {
+    return s.html.indexOf("data-ug=") > -1 ? "The data-ug parts get their behaviour from " + (s.script || (window.UG && UG.script) || "the component's script") + ". " + how : "";
+  }
+  /* braces start an expression in Svelte and Angular templates, and @ starts a block in Angular: write them as entities */
+  function braceSafe(html, at) {
+    var out = html.replace(/[{}]/g, function (c) { return c === "{" ? "&#123;" : "&#125;"; });
+    return at ? out.replace(/@/g, "&#64;") : out;
+  }
+  function indent(text, pad) { return text.trim().split("\n").map(function (l) { return pad + l; }).join("\n"); }
+
+  /* ---- Svelte: the markup as the template; the CSS as a plain imported file, because a component <style> is scoped
+     and drops selectors it can't see in the markup (state classes the script adds, [data-theme] on <html>) */
+  function svelte(s) {
+    var n = names(s), note = behaviourNote(s, "Load it once in your layout, or rebuild them with Svelte state.");
+    return (note ? "<!-- " + note + " -->\n" : "") + "<script>\n  import \"./" + n.file + ".css\"; // the CSS tab, saved next to this file\n</script>\n\n" + braceSafe(s.html.trim(), false) + "\n";
+  }
+
+  /* ---- Angular: a standalone component. Encapsulation off, because the class names are already unique and
+     the script and the theme read them as written */
+  function angular(s) {
+    var n = names(s), note = behaviourNote(s, "Load it once in angular.json scripts, or rebuild them with signals.");
+    var tpl = braceSafe(s.html.trim(), true).replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
+    return [
+      'import { Component, ViewEncapsulation } from "@angular/core";',
+      note ? "// " + note : null,
+      "",
+      "@Component({",
+      '  selector: "ui-' + n.file + '",',
+      "  standalone: true,",
+      "  template: `",
+      indent(tpl, "    "),
+      "  `,",
+      '  styleUrl: "./' + n.file + '.css", // the CSS tab, saved next to this file',
+      "  encapsulation: ViewEncapsulation.None,",
+      "})",
+      "export class " + n.fn + "Component {}",
+      ""
+    ].filter(function (l) { return l !== null; }).join("\n");
+  }
+
+  /* ---- Web component: a custom element that draws the markup in the light DOM, so the page's tokens.css and
+     the component scripts reach it as they reach plain HTML. The CSS tab goes in a normal stylesheet. */
+  function webComponent(s) {
+    var n = names(s), tag = "ui-" + n.file, cls = "Ui" + n.fn;
+    var note = behaviourNote(s, "Load it once; it finds these parts after the element connects.");
+    var tpl = s.html.trim().replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
+    return [
+      "// <" + tag + "></" + tag + "> · link the CSS tab as a stylesheet on the page",
+      note ? "// " + note : null,
+      "const template = `",
+      indent(tpl, "  "),
+      "`;",
+      "",
+      "class " + cls + " extends HTMLElement {",
+      "  connectedCallback() {",
+      "    if (this.childElementCount) return; // already drawn, or given its own markup",
+      '    this.style.display = "contents"; // the element adds no box of its own',
+      "    this.innerHTML = template;",
+      "  }",
+      "}",
+      'if (!customElements.get("' + tag + '")) customElements.define("' + tag + '", ' + cls + ");",
+      ""
+    ].filter(function (l) { return l !== null; }).join("\n");
+  }
+
   window.UGFormats = {
-    react: react, vue: vue, names: names,
-    get: function (s, lang) { return lang === "react" ? react(s) : lang === "vue" ? vue(s) : lang === "css" ? s.css : s.html; },
-    label: { html: "HTML", css: "CSS", react: "React", vue: "Vue" }
+    react: react, vue: vue, svelte: svelte, angular: angular, wc: webComponent, names: names,
+    get: function (s, lang) {
+      var f = { react: react, vue: vue, svelte: svelte, angular: angular, wc: webComponent }[lang];
+      return f ? f(s) : lang === "css" ? s.css : s.html;
+    },
+    label: { html: "HTML", css: "CSS", react: "React", vue: "Vue", svelte: "Svelte", angular: "Angular", wc: "Web component" }
   };
 })();

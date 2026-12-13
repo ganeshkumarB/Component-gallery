@@ -399,6 +399,9 @@ def code_dialog():
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="react">React</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="vue">Vue</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="svelte">Svelte</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="angular">Angular</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="wc">Web component</button>
     </div>
     <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
     <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
@@ -691,7 +694,7 @@ npm install {PKG_NAME}
 
 ## Use
 
-Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React or Vue tab).
+Load the tokens once, then only the looks you use. The markup for each look is on its page in the gallery (HTML, React, Vue, Svelte, Angular or Web component tab).
 
 ```js
 import "{PKG_NAME}/tokens.css";              // light and dark, optional: every look has fallbacks
@@ -754,7 +757,7 @@ Everything from {SITE['url']} in one folder. MIT licensed.
 - figma-plugin/    in Figma desktop: Plugins > Development > Import plugin from manifest, pick manifest.json
 
 Start: link tokens/tokens.css, then the CSS of the looks you use, and copy their HTML from the gallery
-(HTML, React or Vue tab). What changed in each release: {SITE['url']}changelog/
+(HTML, React, Vue, Svelte, Angular or Web component tab). What changed in each release: {SITE['url']}changelog/
 """.encode())
 
 

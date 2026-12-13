@@ -71,14 +71,14 @@ SITE = dict(
 )
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
-    ("Actions", ["button", "menu", "pagination", "tabs", "stepper", "accordion"]),
-    ("Navigation", ["sidenav", "breadcrumb", "palette"]),
+    ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
+    ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
     ("Forms", ["input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form"]),
     ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
 ]
-ORDER = ["button", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar"]
+ORDER = ["button", "split", "toolbar", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -317,9 +317,28 @@ def footer(rel):
 
 # ---------------------------------------------------------------- component page
 
-def demo(html):
+ID_REFS = ("for", "aria-labelledby", "aria-describedby", "aria-controls", "aria-activedescendant", "aria-owns",
+           "aria-errormessage", "aria-details", "aria-flowto", "list", "form", "headers", "popovertarget", "commandfor")
+
+
+def scope_ids(html, tag):
+    """Suffix every id a snippet defines, and every reference to it, so twenty cards of the same look don't share
+    ids (a label in card 3 would focus card 1's field). Only the drawn copy changes; copied code keeps readable ids."""
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    if not ids:
+        return html
+    new = lambda i: f"{i}--{tag}" if i in ids else i
+    html = re.sub(r'(\sid=")([^"]+)(")', lambda m: m.group(1) + new(m.group(2)) + m.group(3), html)
+    html = re.sub(r'(\s(?:' + "|".join(ID_REFS) + r')=")([^"]*)(")',
+                  lambda m: m.group(1) + " ".join(new(x) for x in m.group(2).split()) + m.group(3), html)
+    return re.sub(r'(\shref="#)([^"]+)(")', lambda m: m.group(1) + new(m.group(2)) + m.group(3), html)
+
+
+def demo(html, tag=""):
     """The specimen as drawn in the gallery: dialogs shown open in place (non-modal, so the page stays
     usable), and headings inside demos kept out of the page outline. Copied code keeps the original."""
+    if tag:
+        html = scope_ids(html, tag)
     html = re.sub(r"<dialog\b", "<dialog open", html)
     html = re.sub(r" autofocus(?=[\s>])", "", html)  # a specimen never takes the page's focus
     return re.sub(r"<h([1-6])\b", r'<h\1 role="presentation"', html)
@@ -339,7 +358,7 @@ def card(comp, s, open_href=""):
     tags = " ".join(s.get("tags", []))
     anchor = "" if open_href else f' id="pattern-{esc(s["id"])}"'
     return f'''<li class="card{wide}"{anchor} data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
-  <div class="canvas"><div class="specimen">{demo(s["html"])}</div></div>
+  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
   <div class="card__foot">
     <div class="card__id"><h3 class="card__name">{name}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
     <div class="card__act">

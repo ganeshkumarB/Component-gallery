@@ -37,6 +37,8 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Component | All styles | Styles | Script |
 |---|---|---|---|
 | Buttons | `css/button.css` | 15 | – |
+| Split buttons | `css/split.css` | 7 | `js/menu.js` |
+| Toolbars | `css/toolbar.css` | 7 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 12 | `js/input.js` |
 | Number inputs | `css/number.css` | 7 | `js/number.js` |
 | Selects & comboboxes | `css/select.css` | 6 | `js/select.js` |
@@ -57,6 +59,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Accordions | `css/accordion.css` | 15 | – |
 | Side navigation | `css/sidenav.css` | 7 | – |
 | Breadcrumbs | `css/breadcrumb.css` | 6 | – |
+| Bottom navigation | `css/bottomnav.css` | 6 | `js/bottomnav.js` |
 | Command palettes | `css/palette.css` | 6 | `js/palette.js` |
 | Cards | `css/card.css` | 17 | – |
 | Tables | `css/table.css` | 13 | – |
@@ -78,5 +81,6 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | List rows | `css/list.css` | 8 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 9 | – |
 | Calendars | `css/calendar.css` | 6 | `js/calendar.js` |
+| Top app bars | `css/appbar.css` | 6 | `js/appbar.js` |
 
 MIT licensed.

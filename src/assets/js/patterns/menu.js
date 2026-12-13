@@ -101,8 +101,9 @@
     });
     var t = trigger(m); if (!t) return;
     t.setAttribute('aria-expanded', String(!m.hidden));
-    t.addEventListener('click', function () { if (m.hidden) open(m); else close(m, true); });
+    t.addEventListener('click', function () { if (off(t)) return; if (m.hidden) open(m); else close(m, true); });
     t.addEventListener('keydown', function (e) {
+      if (off(t)) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(m, e.key === 'ArrowUp'); }
     });
     document.addEventListener('pointerdown', function (e) { if (m.ugOpened && !m.contains(e.target) && !t.contains(e.target)) close(m, false); });

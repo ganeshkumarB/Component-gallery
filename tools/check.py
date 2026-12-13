@@ -238,6 +238,26 @@ COMPLETE = {
         edges={"overflow", "overlap", "multi-day", "all-day", "not-colour", "today", "week-start", "translation", "rtl",
                "narrow", "empty", "loading", "keyboard", "event-names", "forced-colors"},
     ),
+    "split": dict(
+        states={"default", "open", "hover", "focus", "pressed", "disabled", "options-off", "loading"},
+        edges={"long-label", "translation", "rtl", "hierarchy", "toggle-name", "keyboard", "main-off", "options-off",
+               "loading-width", "destructive", "remembered", "touch", "split-or-menu", "split-or-buttons", "forced-colors"},
+    ),
+    "bottomnav": dict(
+        states={"default", "hover", "focus", "pressed", "inside", "overflow", "offline"},
+        edges={"long-label", "translation", "rtl", "too-many", "current-page", "inside", "badges", "centre-action", "labels",
+               "safe-area", "touch", "hide-on-scroll", "offline", "forced-colors", "reduced-motion"},
+    ),
+    "appbar": dict(
+        states={"default", "hover", "focus", "pressed", "open", "loading", "signed-out"},
+        edges={"long-name", "translation", "rtl", "narrow", "skip-link", "landmarks", "current-page", "counts", "shortcut",
+               "environment", "signed-out", "loading", "sticky", "icon-names", "forced-colors"},
+    ),
+    "toolbar": dict(
+        states={"default", "hover", "focus", "pressed", "disabled", "readonly", "loading", "error"},
+        edges={"long-label", "translation", "rtl", "keyboard", "fields", "separators", "overflow", "disabled-item", "tooltips",
+               "not-colour", "vertical", "sticky", "permission", "toolbar-or-buttons", "forced-colors"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

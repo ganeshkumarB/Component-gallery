@@ -1,0 +1,38 @@
+/* UI Gallery · Bottom navigation · Floating dock · https://ganeshkumarb.github.io/Component-gallery/bottomnav/#look-floating */
+.bnav-floating { --_k: var(--density, 1); --_g: 28px; --_bar: var(--bg, #ffffff); --_fab: var(--accent, #2f62e8); --_on-fab: var(--on-accent, #ffffff); position: sticky; bottom: 0; display: block; box-sizing: border-box; width: 100%; padding: 0 calc(4px * var(--_k)) var(--_inset, env(safe-area-inset-bottom, 0px)); background: var(--_bar); color: var(--fg, #111318); font-size: 12px; line-height: 14px; text-align: center; }
+.bnav-floating__status { margin: 0 calc(-4px * var(--_k)); padding: calc(6px * var(--_k)) 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 12px; line-height: 16px; }
+.bnav-floating__list { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.bnav-floating__item { display: flex; flex: 1 1 72px; min-width: 0; max-width: 168px; }
+.bnav-floating :is(.bnav-floating__link, .bnav-floating__action) { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; min-width: 0; min-height: max(48px, calc(56px * var(--_k))); margin: 0; padding: calc(6px * var(--_k)) 1px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, background-color .15s, opacity .15s; }
+.bnav-floating__glyph { display: grid; place-items: center; flex: none; width: 48px; max-width: 100%; height: var(--_g); border-radius: 999px; transition: background-color .15s; }
+.bnav-floating__icon { flex: none; width: 20px; height: 20px; }
+.bnav-floating__text { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.bnav-floating__text--long { font-size: 11px; line-height: 13px; letter-spacing: -.01em; }
+.bnav-floating__link[aria-current] { font-weight: 600; }
+.bnav-floating__badge { position: absolute; top: calc(6px * var(--_k) - 4px); inset-inline-start: calc(50% + 4px); min-width: 20px; box-sizing: border-box; padding: 0 5px; border: 2px solid var(--_bar); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #ffffff); font-size: 11px; font-weight: 600; line-height: 14px; font-variant-numeric: tabular-nums; }
+.bnav-floating__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bnav-floating__action { color: var(--fg, #111318); }
+.bnav-floating__fab { display: grid; place-items: center; flex: none; box-sizing: border-box; width: 48px; height: 48px; margin-top: -20px; border-radius: 999px; background: var(--_fab); color: var(--_on-fab); box-shadow: 0 4px 12px -2px rgb(16 24 40 / .3), 0 0 0 4px var(--_bar); transition: background-color .15s, transform .15s; }
+.bnav-floating__action:hover:not([aria-disabled="true"]) .bnav-floating__fab { background: color-mix(in srgb, var(--_fab) 86%, var(--fg, #111318)); }
+.bnav-floating__action:active:not([aria-disabled="true"]) .bnav-floating__fab { background: color-mix(in srgb, var(--_fab) 76%, var(--fg, #111318)); transform: translateY(1px); }
+.bnav-floating__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.bnav-floating__action:focus-visible { outline: none; }
+.bnav-floating__action:focus-visible .bnav-floating__fab { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.bnav-floating__action[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.bnav-floating__action[aria-disabled="true"] .bnav-floating__fab { width: 48px; height: var(--_g); margin-top: 0; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.bnav-floating--s { --_k: calc(.89 * var(--density, 1)); }
+.bnav-floating--l { --_k: calc(1.14 * var(--density, 1)); --_g: 32px; }
+.bnav-floating--autohide { transition: transform .25s ease; }
+.bnav-floating--hidden { transform: translateY(calc(100% + 24px)); }
+.bnav-floating--hidden:focus-within { transform: none; }
+.bnav-floating { padding: 0 calc(8px * var(--_k)) calc(12px * var(--_k) + var(--_inset, env(safe-area-inset-bottom, 0px))); background: transparent; }
+.bnav-floating__list { padding: calc(4px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bar); box-shadow: 0 8px 24px -8px rgb(16 24 40 / .28); }
+.bnav-floating :is(.bnav-floating__link, .bnav-floating__action) { border-radius: 12px; }
+.bnav-floating__status { margin: 0 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }
+.bnav-floating__link:hover:not([aria-current]) { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.bnav-floating__link:active:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.bnav-floating__link[aria-current] { background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.bnav-floating__link[aria-current] .bnav-floating__badge { border-color: var(--fg, #111318); }
+.bnav-floating__fab { width: 40px; height: 40px; margin-top: 0; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .bnav-floating :is(.bnav-floating__link, .bnav-floating__action), .bnav-floating__glyph, .bnav-floating__fab, .bnav-floating--autohide { transition: none; } .bnav-floating--hidden { transform: none; } }
+@media (forced-colors: active) { .bnav-floating { border-top: 1px solid CanvasText; } .bnav-floating__link[aria-current] .bnav-floating__glyph { outline: 2px solid CanvasText; outline-offset: -2px; } .bnav-floating__link[aria-current] .bnav-floating__text { text-decoration: underline 2px; text-underline-offset: 2px; } .bnav-floating__link:focus-visible, .bnav-floating__action:focus-visible .bnav-floating__fab { outline: 2px solid Highlight; } .bnav-floating__badge { border-color: CanvasText; } .bnav-floating__fab { border: 1px solid CanvasText; } .bnav-floating__action[aria-disabled="true"] { color: GrayText; } }

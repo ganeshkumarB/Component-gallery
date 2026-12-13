@@ -462,6 +462,10 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix > table > tbody > tr > th { position: sticky; left: 0; z-index: 1; padding: 14px; background: var(--ug-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .matrix > table > thead > tr > th:first-child { position: sticky; left: 0; z-index: 2; }
 .canvas--cell { min-height: 0; padding: 18px; border-radius: 0; }
+/* a look card never clips its look: the column can shrink and the specimen is capped at it, so looks that cap
+   themselves with max-width: 100% (fields, pickers, pagers) fit a three-column card instead of running under its edge */
+:where(.card .canvas) { grid-template-columns: minmax(0, auto); }
+:where(.card .canvas) > .specimen { max-width: 100%; }
 .matrix .specimen { width: 260px; }
 .matrix .specimen:has(> [data-ug="tabs"]) { width: 100%; }  /* a tab row needs the whole cell */
 .matrix .specimen:has(> nav[class^="pager-"]) { width: max-content; }  /* a pager keeps its row: the matrix scrolls instead */
@@ -591,6 +595,28 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* a date picker's calendar is placed under its field; in the gallery it sits in the flow so the canvas fits it */
 .specimen [data-ug="datepicker"] > [role="dialog"] { position: relative; inset: auto; margin-top: 2px; }
 .specimen > [data-ug="datepicker"]:has(> [role="dialog"]:not([hidden])) { width: auto; }
+/* toolbar: room for tooltips under the bar in matrix cells */
+.matrix .specimen:has(> [data-ug="toolbar"]) { padding-block-end: 36px; }
+/* toolbar: the bar takes the canvas width, so overflow is measured against the container and not the content */
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [data-ug="toolbar"]) { grid-template-columns: minmax(0, 1fr); }
+:where(.specimen:has(> [data-ug="toolbar"][class^="tb-"])) { width: 100%; }
+.anat__demo .specimen > [data-ug="toolbar"] { width: 100%; }
+/* top app bars: the bar measures itself (container query), so its specimen needs a width */
+:where(.specimen:has(> header[class^="bar-"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > header[class^="bar-"]) { grid-template-columns: minmax(0, 1fr); }
+.grid:has(> .card > .canvas > .specimen > header[class^="bar-"]) { grid-template-columns: minmax(0, 1fr); }  /* one look per row, so cards show the whole bar */
+.insp__spec:has(> header[class^="bar-"]) { width: calc(100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> header[class^="bar-"]) { width: 360px; }
+.matrix .specimen:has(> header[class^="bar-"]) { width: 360px; }  /* the matrix scrolls, like calendars */
+.anat:has(.anat__demo header[class^="bar-"]) { grid-template-columns: minmax(0, 1fr); }
+.anat__demo .specimen > header[class^="bar-"] { width: 100%; }
+/* bottom navigation: a full-width bar; in the gallery it fills the canvas up to a phone's width */
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > nav[class^="bnav-"]) { grid-template-columns: minmax(0, 1fr); }
+:is(.card, .edge, .anat__demo) .specimen:has(> nav[class^="bnav-"]) { justify-self: center; width: min(100%, 390px); }
+.matrix .specimen:has(> nav[class^="bnav-"]) { width: 340px; }
+.insp__canvas[data-width="default"] .insp__spec:has(> nav[class^="bnav-"]) { justify-self: center; width: min(100% - 48px, 390px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="bnav-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="bnav-"]) { width: calc(100% - 48px); }
 :where(.specimen:has(> [data-ug="calendar"])) { width: 100%; }
 :is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [data-ug="calendar"]) { grid-template-columns: minmax(0, 1fr); }
 .insp__spec:has(> [data-ug="calendar"]) { width: min(760px, 100% - 48px); }

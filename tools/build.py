@@ -574,6 +574,7 @@ def collection_page(comps):
   <div class="coll__bar" data-coll-bar hidden>
     <button class="act" type="button" data-coll-share>{ico("copy")}<span>Copy share link</span></button>
     <button class="act" type="button" data-coll-css>{ico("download")}<span>Download CSS</span></button>
+    <button class="act" type="button" data-coll-zip>{ico("download")}<span>Download as a system</span></button>
     <button class="act" type="button" data-coll-keep hidden>{ico("star")}<span>Save all to my collection</span></button>
     <button class="act act--quiet" type="button" data-coll-clear>{ico("x")}<span>Clear</span></button>
     <p class="coll__undo" data-coll-undo hidden role="status"><span></span> <button class="act" type="button">Undo</button></p>

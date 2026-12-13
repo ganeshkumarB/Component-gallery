@@ -282,6 +282,37 @@ function addProperties(set) {
   });
   return props;
 }
+/* ---- interactions: the variants react like the real control in a prototype. Rest → Hover while hovering,
+   Rest and Hover → Pressed while pressed, Tab on Rest → Focus, and a click flips a two-way pair (Off ↔ On,
+   Unchecked ↔ Checked, Closed ↔ Open). Disabled, loading and error variants get none. Short smart animate:
+   change it per prototype in Figma's Prototype tab. */
+var REST = /^(default|rest|idle|enabled|normal|unchecked|off|closed|collapsed|unselected|empty)$/i;
+var FLIP = { unchecked: /^checked$/i, checked: /^unchecked$/i, off: /^on$/i, on: /^off$/i, closed: /^open$/i, open: /^closed$/i,
+  collapsed: /^expanded$/i, expanded: /^collapsed$/i, unselected: /^selected$/i, "all closed": /^all open$/i };
+var INERT = /disabled|loading|error|fail|read-only|view only|locked|saving|working|deactivated/i;
+function stateOf(v) { var p = v.variantProperties || {}; return String(p.State || p.state || "").trim(); }
+function go(dest) {
+  return [{ type: "NODE", destinationId: dest.id, navigation: "CHANGE_TO", preserveScrollPosition: false,
+            transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.12 } }];
+}
+async function addInteractions(set) {
+  var by = {}, made = 0;
+  set.children.forEach(function (v) { var s = stateOf(v).toLowerCase(); if (s && !by[s]) by[s] = v; });
+  function find(re) { var k = Object.keys(by).filter(function (s) { return re.test(s); })[0]; return k ? by[k] : null; }
+  var first = set.children[0], rest = find(REST) || (first && !INERT.test(stateOf(first)) ? first : null), hover = find(/^hover(ed)?$/i), press = find(/^(pressed|active|press)$/i), focus = find(/^focus(ed|-visible)?$/i);
+  async function put(node, list) { if (!node || !list.length) return; try { await node.setReactionsAsync(list); made += list.length; } catch (e) {} }
+  if (rest) {
+    var r = [];
+    if (hover) r.push({ trigger: { type: "ON_HOVER" }, actions: go(hover) });
+    if (press) r.push({ trigger: { type: "ON_PRESS" }, actions: go(press) });
+    if (focus) r.push({ trigger: { type: "ON_KEY_DOWN", device: "KEYBOARD", keyCodes: [9] }, actions: go(focus) });
+    var key = stateOf(rest).toLowerCase(), other = FLIP[key] ? find(FLIP[key]) : null;
+    if (other) { r.push({ trigger: { type: "ON_CLICK" }, actions: go(other) }); await put(other, [{ trigger: { type: "ON_CLICK" }, actions: go(rest) }]); }
+    await put(rest, r);
+  }
+  if (hover && press) await put(hover, [{ trigger: { type: "ON_PRESS" }, actions: go(press) }]);
+  return made;
+}
 async function buildSet(data) {
   var comps = [];
   for (var i = 0; i < data.variants.length; i++) {
@@ -297,7 +328,8 @@ async function buildSet(data) {
   set.paddingTop = set.paddingRight = set.paddingBottom = set.paddingLeft = 24;
   set.counterAxisAlignItems = "CENTER";
   set.primaryAxisSizingMode = "AUTO"; set.counterAxisSizingMode = "AUTO";
-  return { node: set, props: addProperties(set) };
+  var props = addProperties(set);
+  return { node: set, props: props, interactions: await addInteractions(set) };
 }
 
 figma.ui.onmessage = async function (msg) {
@@ -314,7 +346,7 @@ figma.ui.onmessage = async function (msg) {
     var root, text;
     if (msg.data.kind === "set" && msg.data.variants && msg.data.variants.length) {
       var made = await buildSet(msg.data); root = made.node;
-      text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties.";
+      text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties" + (made.interactions ? ", " + made.interactions + " interactions (hover, press, focus) for prototypes." : ".");
     } else {
       root = await place1(msg.data.tree);
       text = "Added " + root.name + " · " + count + " auto layout frames.";

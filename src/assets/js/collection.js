@@ -76,6 +76,89 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     UGCopy.say("Downloaded the CSS of " + list.length + " styles");
   });
+  /* ---- download as a system: one zip with tokens.css (with your theme), styles.css, each style's HTML,
+     the scripts the interactive ones need, a preview page and a README. Stored, not compressed: no library. */
+  var CRC = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { var c = 0xffffffff; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function zip(files) { /* files: [{ name, text }] → Blob */
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    var d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+      var common = [].concat(u16(20), u16(0x0800), u16(0), u16(time), u16(date), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      var head = new Uint8Array([].concat(u32(0x04034b50), common)); parts.push(head, name, data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+      off += head.length + name.length + data.length;
+    });
+    var size = central.reduce(function (s, p) { return s + p.length; }, 0);
+    var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(size), u32(off), u16(0)));
+    return new Blob(parts.concat(central, [end]), { type: "application/zip" });
+  }
+  function text(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  function themed() { return new Promise(function (ok) { if (window.UGTheme) UGTheme.tokensCss(ok); else ok(null); }); }
+  function systemFiles(list) {
+    var by = {}, order = [];
+    list.forEach(function (k) { var c = UG.styles[k].componentName; if (!by[c]) { by[c] = []; order.push(c); } by[c].push(k); });
+    var scriptNames = [];
+    list.forEach(function (k) { var s = UG.styles[k].script; if (s && scriptNames.indexOf(s) < 0) scriptNames.push(s); });
+    var gallery = new URL(root, location.href).href;
+    return Promise.all([themed().then(function (css) { return css || text(root + "tokens/tokens.css"); }), text(root + "tokens/tokens.json").catch(function () { return ""; })]
+      .concat(scriptNames.map(function (n) { return text(root + "assets/js/patterns/" + n).catch(function () { return null; }); })))
+      .then(function (got) {
+        var tokens = got[0], tokensJson = got[1], js = got.slice(2), files = [], P = "ui-system/";
+        var custom = window.UGTheme && UGTheme.custom(), accent = custom ? UGTheme.accent().light.accent : "";
+        files.push({ name: P + "tokens.css", text: tokens });
+        if (tokensJson) files.push({ name: P + "tokens.json", text: tokensJson });
+        files.push({ name: P + "styles.css", text: "/* Your UI system: " + list.length + " styles from UI Gallery. Link tokens.css first. */\n\n" +
+          order.map(function (c) { return "/* ==== " + c + " ==== */\n\n" + by[c].map(function (k) { return "/* " + UG.styles[k].name + " */\n" + UG.styles[k].css.trim() + "\n"; }).join("\n"); }).join("\n") });
+        list.forEach(function (k) { var p = k.split(":"); files.push({ name: P + "components/" + p[0] + "/" + p[1] + ".html", text: UG.styles[k].html.trim() + "\n" }); });
+        var shipped = [];
+        scriptNames.forEach(function (n, i) { if (js[i] != null) { files.push({ name: P + "js/" + n, text: js[i] }); shipped.push(n); } });
+        var sections = order.map(function (c) {
+          return '<section aria-labelledby="c-' + slugOf(c) + '">\n<h2 id="c-' + slugOf(c) + '">' + esc(c) + "</h2>\n" + by[c].map(function (k) {
+            var s = UG.styles[k];
+            return '<article class="sys-style">\n<h3>' + esc(s.name) + "</h3>\n" + (s.note ? "<p>" + esc(s.note) + "</p>\n" : "") +
+              '<div class="sys-demo">' + s.html.trim() + "</div>\n<details><summary>HTML</summary><pre><code>" + esc(s.html.trim()) + "</code></pre></details>\n</article>";
+          }).join("\n") + "\n</section>";
+        }).join("\n");
+        files.push({ name: P + "index.html", text: '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Your UI system</title>\n' +
+          '<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="styles.css">\n<style>\n' +
+          "body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg, #fff); color: var(--fg, #0a0d14); }\n" +
+          "main { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }\n" +
+          "header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }\n" +
+          "h1 { font-size: 28px; margin: 0; } h2 { font-size: 20px; margin: 56px 0 8px; } h3 { font-size: 15px; margin: 0 0 4px; }\n" +
+          ".sys-style { border-top: 1px solid var(--line, #e4e7ec); padding: 24px 0; } .sys-style > p { color: var(--muted, #667085); margin: 0 0 12px; }\n" +
+          ".sys-demo { padding: 24px; border: 1px solid var(--line, #e4e7ec); border-radius: 8px; overflow: auto; }\n" +
+          "details { margin-top: 8px; } pre { overflow: auto; padding: 12px; background: var(--bg-2, #f8f9fb); border-radius: 6px; font-size: 13px; }\n" +
+          ".sys-mode { font: inherit; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line, #e4e7ec); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }\n" +
+          "</style>\n</head>\n<body>\n<main>\n<header><h1>Your UI system</h1>" +
+          '<button class="sys-mode" type="button" aria-pressed="false" onclick="var d=document.documentElement,on=d.dataset.theme!==\'dark\';d.dataset.theme=on?\'dark\':\'light\';this.setAttribute(\'aria-pressed\',on)">Dark mode</button></header>\n' +
+          "<p>" + list.length + " styles from " + order.length + (order.length === 1 ? " component" : " components") + ", picked in UI Gallery" + (custom ? ", themed with accent " + esc(accent) : "") + ".</p>\n" +
+          sections + "\n</main>\n" + shipped.map(function (n) { return '<script src="js/' + n + '" defer></script>'; }).join("\n") + "\n</body>\n</html>\n" });
+        files.push({ name: P + "README.md", text: "# Your UI system\n\n" + list.length + " styles from " + order.length + " components, picked in [UI Gallery](" + gallery + ")" +
+          (custom ? ", with your theme (accent " + accent + ")" : "") + ". Open `index.html` to see them all, in light and dark.\n\n" +
+          "## Use it\n\n1. Link `tokens.css`, then `styles.css`.\n2. Copy a style's markup from `components/<component>/<style>.html`.\n" +
+          (shipped.length ? "3. Interactive styles need their script from `js/`: " + shipped.map(function (n) { return "`" + n + "`"; }).join(", ") + ". Load it with `defer`; it finds its elements by `data-ug`.\n" : "") +
+          "\nEvery colour reads a token with a fallback, so a style works without `tokens.css`, but only the tokens give you dark mode and your theme.\n\n" +
+          "## What's inside\n\n" + order.map(function (c) { return "### " + c + "\n\n" + by[c].map(function (k) { var p = k.split(":"); return "- " + UG.styles[k].name + ": `components/" + p[0] + "/" + p[1] + ".html` ([source](" + gallery + p[0] + "/))"; }).join("\n"); }).join("\n\n") +
+          "\n\nMIT licensed, like UI Gallery.\n" });
+        return files;
+      });
+  }
+  function slugOf(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  q("[data-coll-zip]").addEventListener("click", function (e) {
+    var btn = e.currentTarget, list = keys().filter(function (k) { return UG.styles[k]; });
+    if (!list.length || btn.getAttribute("aria-busy") === "true") return;
+    btn.setAttribute("aria-busy", "true"); UGCopy.say("Building your system…");
+    systemFiles(list).then(function (files) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(zip(files)); a.download = "ui-system.zip";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      UGCopy.say("Downloaded ui-system.zip · " + list.length + " styles, " + files.length + " files");
+    }, function () { UGCopy.say("Couldn't build the zip. Check your connection and try again."); })
+      .then(function () { btn.removeAttribute("aria-busy"); });
+  });
   q("[data-coll-keep]").addEventListener("click", function () {
     var mine = UGSaved.list(); shared.forEach(function (k) { if (UG.styles[k] && mine.indexOf(k) < 0) mine.push(k); });
     UGSaved.set(mine); UGCopy.say("Saved · " + mine.length + " in your collection");
@@ -90,10 +173,11 @@
   });
   undo.querySelector("button").addEventListener("click", function () {
     if (!before) return; UGSaved.set(before); before = null; undo.hidden = true;
-    [].forEach.call(q("[data-coll-bar]").querySelectorAll("[data-coll-share], [data-coll-css], [data-coll-clear]"), function (b) { b.hidden = false; });
+    [].forEach.call(q("[data-coll-bar]").querySelectorAll("[data-coll-share], [data-coll-css], [data-coll-zip], [data-coll-clear]"), function (b) { b.hidden = false; });
     draw().then(function () { q("[data-coll-clear]").focus(); UGCopy.say("Collection restored"); });
   });
   /* another tab changed the list: redraw, unless a clear is waiting for its undo */
   window.addEventListener("storage", function (e) { if (e.key === "ug-saved" && !isShared && !before) draw(); });
+  window.UGSystem = { files: systemFiles, zip: zip };
   draw();
 })();

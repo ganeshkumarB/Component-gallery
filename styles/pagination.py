@@ -54,7 +54,7 @@ def _cell(sid, size=30, radius=6, font=13):
 
 
 LOOK_STYLES = [
-    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "pagination"],
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "pagination"], wide=True,
          html=MODEL.render(L, {}), css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]

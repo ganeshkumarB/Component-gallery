@@ -101,7 +101,7 @@ def look_css(L):
     h, pad = L["h"], L["pad"]
     font = 'font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;' if L.get("mono") else "font-size: 14px;"
     lines = [
-        f".{c} {{ --_h: {h}px; position: relative; display: grid; gap: 6px; width: 280px; max-width: 100%; color: var(--fg, #111318); {font} }}",
+        f".{c} {{ --_h: {h}px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 280px; max-width: 100%; color: var(--fg, #111318); {font} }}",
         f".{c}--s {{ --_h: {h - 8}px; }}",
         f".{c}--l {{ --_h: {h + 8}px; }}",
         f".{c}__label {{ font-family: inherit; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",

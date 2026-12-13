@@ -67,6 +67,7 @@ PATTERNS = [
     ),
     dict(
         id="closable-tabs",
+        wide=True,
         name="Closable tabs",
         family="Pattern",
         tags=["close", "documents", "editor"],
@@ -107,6 +108,7 @@ PATTERNS = [
     ),
     dict(
         id="dot-indicator",
+        wide=True,
         name="Dot indicator",
         family="Pattern",
         tags=["dot", "minimal", "quiet"],
@@ -123,6 +125,7 @@ PATTERNS = [
     ),
     dict(
         id="gradient-underline",
+        wide=True,
         name="Gradient underline",
         family="Pattern",
         tags=["gradient", "underline", "brand"],

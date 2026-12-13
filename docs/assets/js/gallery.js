@@ -120,6 +120,43 @@
       description: s.note || "", url: location.origin + location.pathname + "#look-" + (spec.closest(".card").dataset.id || ""), variants: variants };
   }
 
+  /* demos never leave the page: a link inside a specimen moves the selection instead of opening /inbox or ?page=5
+     (which don't exist here), so you see how the look changes from one item to another. The highlight glides to the
+     new item where the browser has view transitions; otherwise the look's own colour transitions play.
+     Gallery only: nothing here is in the copied code. */
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+  function groupOf(a) {
+    for (var el = a.parentElement; el && !el.classList.contains("specimen"); el = el.parentElement) {
+      if (/^(NAV|UL|OL)$/.test(el.tagName) || el.getAttribute("role") === "tablist") {
+        var cur = el.querySelector("[aria-current]");
+        if (cur && cur !== a) return { box: el, cur: cur };
+      }
+    }
+    return null;
+  }
+  function target(a, g) {
+    var rel = a.getAttribute("rel");
+    if (rel !== "prev" && rel !== "next") return a;
+    var links = Array.prototype.filter.call(g.box.querySelectorAll("a[href]"), function (x) { return !x.getAttribute("rel") && x.getAttribute("aria-disabled") !== "true"; });
+    var i = links.indexOf(g.cur); if (i < 0) return null;
+    return links[i + (rel === "next" ? 1 : -1)] || null;
+  }
+  function select(g, to) {
+    var val = g.cur.getAttribute("aria-current") || "page";
+    var swap = function () { g.cur.removeAttribute("aria-current"); to.setAttribute("aria-current", val); };
+    if (!document.startViewTransition || (calm && calm.matches)) { swap(); return; }
+    g.cur.style.viewTransitionName = "ug-sel";
+    var t = document.startViewTransition(function () { g.cur.style.viewTransitionName = ""; swap(); to.style.viewTransitionName = "ug-sel"; });
+    t.finished.then(function () { to.style.viewTransitionName = ""; }, function () { to.style.viewTransitionName = ""; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !a.closest(".specimen")) return;
+    e.preventDefault();
+    var g = groupOf(a), to = g && target(a, g);
+    if (to && to.tagName === "A" && g.cur.tagName === "A") select(g, to);
+  });
+
   /* code dialog */
   var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";
   function render() {

@@ -705,3 +705,18 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__codebar [data-insp-copy] { flex: none; }
 .code__tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .code__tab { white-space: nowrap; flex: none; }
+
+/* demo navigation (gallery.js): the selection glides to the clicked item; only that moves, the page stays put */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(ug-sel) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(ug-sel), ::view-transition-new(ug-sel) { animation-duration: .2s; }
+
+/* long-text demos (tabs, tree, select, permissions): the demo's column stops at the card's width, so long labels show
+   how the component handles them (scroll, truncate, wrap) instead of pushing out of the card */
+:is(.card .canvas:not(.canvas--cell), .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > :is([class^="tabs-"], [class^="select-"], [class^="perm-"])),
+:is(.edge__demo, .anat__demo):has(> .specimen > [class^="tree-"]) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+:where(.specimen:has(> :is([class^="tabs-"], [class^="select-"], [class^="perm-"]))),
+:where(:is(.edge__demo, .anat__demo) > .specimen:has(> [class^="tree-"])) { width: 100%; min-width: 0; }
+/* the permission matrix needs the full width for its columns and the pins on its last one: demo above, parts below */
+.anat:has(.specimen > [class^="perm-"]) { grid-template-columns: minmax(0, 1fr); }
+.anat__demo:has(.specimen > [class^="perm-"]) { position: relative; top: 0; padding-inline-end: 48px; }

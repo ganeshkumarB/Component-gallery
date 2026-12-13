@@ -66,7 +66,7 @@ SITE = dict(
     name="UI Gallery",
     tagline="Copy-paste UI styles. Plain HTML and CSS, no framework.",
     description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, with focus and reduced-motion states built in.",
-    url="https://ganeshkumarb.github.io/Component-gallery/",
+    url="https://gallery.ganeshuxcraft.in/",  # GitHub Pages custom domain (docs/CNAME); the github.io address forwards here
     author="Ganeshkumar B",
     author_url="https://ganeshuxcraft.in/",
     repo="https://github.com/ganeshkumarB/Component-gallery",
@@ -1176,6 +1176,7 @@ def main(argv):
     comps = [c for c in comps_all if not only or c["slug"] in only]
     OUT.mkdir(exist_ok=True)
     (OUT / ".nojekyll").write_text("")
+    (OUT / "CNAME").write_text(SITE["url"].split("//")[1].strip("/") + "\n")  # GitHub Pages reads the custom domain from here
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")

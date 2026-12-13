@@ -42,7 +42,7 @@ and the edge cases real products hit. This plugin brings them into Figma as prop
 
 Works offline: the plugin reads only what you paste and makes no network requests.
 
-Gallery: https://ganeshkumarb.github.io/Component-gallery/
+Gallery: https://gallery.ganeshuxcraft.in/
 
 ## Tags (up to 12)
 

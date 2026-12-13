@@ -113,6 +113,7 @@ async function buildFrame(n) {
   if (L.wrap && f.layoutMode === "HORIZONTAL") { f.layoutWrap = "WRAP"; f.counterAxisSpacing = L.csp || 0; }
   f.resize(Math.max(0.01, n.w), Math.max(0.01, n.h));
   f.layoutSizingHorizontal = "FIXED"; f.layoutSizingVertical = "FIXED";
+  if (n.ov) { f.clipsContent = true; f.overflowDirection = n.ov === "H" ? "HORIZONTAL" : n.ov === "V" ? "VERTICAL" : "BOTH"; }
   var kids = n.kids || [];
   for (var i = 0; i < kids.length; i++) {
     var k = kids[i], child = await build(k);
@@ -282,12 +283,91 @@ function addProperties(set) {
   });
   icons.forEach(function (nm) {
     var id = set.addComponentProperty(unique("Show " + label(nm).toLowerCase()), "BOOLEAN", true); props++;
+    var hits = [];
     set.children.forEach(function (variant) {
       var hit = null; walk(variant, function (n) { if (n !== variant && n.name === nm && hit === null) hit = n; });
-      if (hit) try { hit.componentPropertyReferences = { visible: id }; } catch (e) {}
+      if (hit) { hits.push(hit); try { hit.componentPropertyReferences = { visible: id }; } catch (e) {} }
     });
+    try { if (swapIcons(set, nm, hits, id, unique(label(nm)))) props++; } catch (e) {}
   });
   return props;
+}
+/* the icon becomes an instance of its own component, with an Instance swap property on the set: pick another icon
+   from the file and every variant follows. Variants whose icon is a different drawing (a spinner) keep theirs. */
+var ICONS_FRAME = "UI Gallery icons";
+function sig(n) { var s = []; walk(n, function (x) { if (x.type === "VECTOR") s.push((x.vectorPaths || []).map(function (p) { return p.data; }).join("|")); }); return Math.round(n.width) + "x" + Math.round(n.height) + ":" + s.join(";"); }
+function iconShelf() {
+  var f = figma.currentPage.children.filter(function (n) { return n.type === "FRAME" && n.name === ICONS_FRAME; })[0];
+  if (f) return f;
+  f = figma.createFrame(); f.name = ICONS_FRAME; f.fills = [];
+  f.layoutMode = "HORIZONTAL"; f.layoutWrap = "WRAP"; f.itemSpacing = 16; f.counterAxisSpacing = 16;
+  f.paddingTop = f.paddingRight = f.paddingBottom = f.paddingLeft = 16; f.primaryAxisSizingMode = "AUTO"; f.counterAxisSizingMode = "AUTO";
+  figma.currentPage.appendChild(f); return f;
+}
+function swapIcons(set, nm, hits, visId, propName) {
+  if (!hits.length) return false;
+  var key = sig(hits[0]), same = hits.filter(function (h) { return sig(h) === key; }); if (!same.length) return false;
+  var base = same[0], comp = figma.createComponent();
+  comp.name = "Icon / " + (set.name || "UI Gallery") + " / " + label(nm); comp.fills = []; comp.clipsContent = false;
+  comp.resize(Math.max(1, base.width), Math.max(1, base.height));
+  var art = base.clone(); comp.appendChild(art); art.x = 0; art.y = 0;
+  iconShelf().appendChild(comp); swapped.push(comp);
+  var swapId = set.addComponentProperty(propName, "INSTANCE_SWAP", comp.id);
+  same.forEach(function (h) {
+    var inst = comp.createInstance(), parent = h.parent, at = parent.children.indexOf(h);
+    parent.insertChild(at, inst);
+    inst.name = h.name; inst.opacity = h.opacity; inst.visible = h.visible;
+    if ("layoutPositioning" in h && parent.layoutMode && parent.layoutMode !== "NONE") {
+      inst.layoutPositioning = h.layoutPositioning;
+      if (h.layoutPositioning === "ABSOLUTE") { inst.x = h.x; inst.y = h.y; }
+      inst.layoutAlign = h.layoutAlign; inst.layoutGrow = h.layoutGrow;
+    } else { inst.x = h.x; inst.y = h.y; }
+    var from = [], to = []; walk(h, function (x) { from.push(x); }); walk(inst, function (x) { to.push(x); });
+    for (var i = 1; i < Math.min(from.length, to.length); i++) {
+      if (from[i].type !== to[i].type) continue;
+      try { if ("fills" in from[i]) to[i].fills = from[i].fills; if ("strokes" in from[i]) to[i].strokes = from[i].strokes; } catch (e) {}
+    }
+    h.remove();
+    try { inst.componentPropertyReferences = { visible: visId, mainComponent: swapId }; } catch (e) {}
+  });
+  return true;
+}
+var swapped = [];
+/* ---- a counter that counts: a number input's steppers change a prototype variable that its value shows. Down stops
+   at 0 (a conditional), up adds one step. The variable sits in the "UI Gallery prototype" collection. */
+var PROTO = "UI Gallery prototype";
+function find(root, test) { var hit = null; walk(root, function (n) { if (!hit && n !== root && test(n)) hit = n; }); return hit; }
+async function addCounter(set) {
+  if (!/^Number inputs\//.test(set.name || "")) return 0;
+  var rest = set.children[0], val = find(rest, function (n) { return n.type === "TEXT" && n.name === "value"; });
+  var down = find(rest, function (n) { return n.name === "step"; }), up = find(rest, function (n) { return n.name === "step 2"; });
+  if (!val || !down || !up) return 0;
+  var start = parseFloat(String(val.characters).replace(/[^0-9.\-]/g, "")); if (!isFinite(start)) return 0;
+  var cols = await figma.variables.getLocalVariableCollectionsAsync();
+  var col = cols.filter(function (c) { return c.name === PROTO; })[0] || figma.variables.createVariableCollection(PROTO);
+  var v = figma.variables.createVariable((set.name || "Number") + " value", col, "FLOAT");
+  v.setValueForMode(col.defaultModeId, start); v.scopes = ["TEXT_CONTENT"];
+  var me = { type: "VARIABLE_ALIAS", resolvedType: "FLOAT", value: { type: "VARIABLE_ALIAS", id: v.id } };
+  function num(x) { return { type: "FLOAT", resolvedType: "FLOAT", value: x }; }
+  function set1(fn) { return { type: "SET_VARIABLE", variableId: v.id, variableValue: { type: "EXPRESSION", resolvedType: "FLOAT", value: { expressionFunction: fn, expressionArguments: [me, num(1)] } } }; }
+  /* Set variable and conditional actions need a paid Figma plan: try them before anything is bound, and leave the
+     file as it was when Figma says no (the steppers keep their hover and press states either way) */
+  try {
+    await up.setReactionsAsync([{ trigger: { type: "ON_CLICK" }, actions: [set1("ADDITION")] }]);
+    await down.setReactionsAsync([{ trigger: { type: "ON_CLICK" }, actions: [{ type: "CONDITIONAL", conditionalBlocks: [
+      { condition: { type: "EXPRESSION", resolvedType: "BOOLEAN", value: { expressionFunction: "GREATER_THAN", expressionArguments: [me, num(0)] } }, actions: [set1("SUBTRACTION")] }] }] }]);
+  } catch (e) {
+    try { await up.setReactionsAsync([]); await down.setReactionsAsync([]); } catch (e2) {}
+    v.remove(); if (!col.variableIds.length) col.remove();
+    return -1;
+  }
+  var bound = 0;
+  set.children.forEach(function (variant) {
+    var t = find(variant, function (n) { return n.type === "TEXT" && n.name === "value"; });
+    if (t && parseFloat(String(t.characters).replace(/[^0-9.\-]/g, "")) === start) try { t.setBoundVariable("characters", v); bound++; } catch (e) {}
+  });
+  if (!bound) { await up.setReactionsAsync([]); await down.setReactionsAsync([]); v.remove(); if (!col.variableIds.length) col.remove(); return 0; }
+  return 2;
 }
 /* ---- interactions: in a prototype the variants behave like the real control.
    Pointer and keys: rest → Hover while hovering, → Pressed while pressing, Tab → Focus; Enter or Space on Focus does
@@ -406,8 +486,12 @@ async function buildSet(data) {
   set.paddingTop = set.paddingRight = set.paddingBottom = set.paddingLeft = 24;
   set.counterAxisAlignItems = "CENTER";
   set.primaryAxisSizingMode = "AUTO"; set.counterAxisSizingMode = "AUTO";
+  swapped = [];
   var props = addProperties(set);
-  return { node: set, props: props, interactions: await addInteractions(set) };
+  var counted = 0;
+  try { counted = await addCounter(set); } catch (e) {}
+  var made = await addInteractions(set);
+  return { node: set, props: props, interactions: made + Math.max(0, counted), counter: counted, icons: swapped.slice() };
 }
 
 figma.ui.onmessage = async function (msg) {
@@ -421,9 +505,9 @@ figma.ui.onmessage = async function (msg) {
   try {
     count = 0;
     var b = await binder(msg.data.mode); BIND = b && b.map;
-    var root, text;
+    var root, text, made = null;
     if (msg.data.kind === "set" && msg.data.variants && msg.data.variants.length) {
-      var made = await buildSet(msg.data); root = made.node;
+      made = await buildSet(msg.data); root = made.node;
       text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties" + (made.interactions ? ", " + made.interactions + " prototype interactions (Present to try them)." : ".");
     } else {
       root = await place1(msg.data.tree);
@@ -433,6 +517,9 @@ figma.ui.onmessage = async function (msg) {
     text += b ? " Colours that match a token are bound to it." : " Add the variables first to bind colours to tokens.";
     var c = figma.viewport.center;
     root.x = Math.round(c.x - root.width / 2); root.y = Math.round(c.y - root.height / 2);
+    if (made && made.icons && made.icons.length) { var shelf = made.icons[0].parent; shelf.x = root.x; shelf.y = root.y + root.height + 40; }
+    if (made && made.counter > 0) text += " The steppers count: they change a variable in " + PROTO + ".";
+    if (made && made.counter < 0) text += " Counting steppers need a paid Figma plan, so they show hover and press only.";
     figma.currentPage.selection = [root];
     figma.viewport.scrollAndZoomIntoView([root]);
     figma.ui.postMessage({ type: "done", text: text });

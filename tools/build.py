@@ -282,6 +282,7 @@ def changelog_page(comps):
 {footer(rel)}
 </div></div>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -459,6 +460,7 @@ def component_page(comp, comps):
 <script src="{rel}assets/js/figma.js?v={VER}" defer></script>
 <script src="{rel}assets/js/formats.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
 {script_tag(comp, rel)}</body>
 </html>
 '''
@@ -676,6 +678,7 @@ def collection_page(comps):
 <script src="{rel}assets/js/figma.js?v={VER}" defer></script>
 <script src="{rel}assets/js/formats.js?v={VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
 <script src="{rel}assets/js/collection.js?v={VER}" defer></script>
 </body>
 </html>
@@ -713,6 +716,7 @@ def templates_page(comps, made):
 {footer(rel)}
 </div></div>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
 </body>
 </html>
 '''

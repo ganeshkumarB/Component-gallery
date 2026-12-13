@@ -990,6 +990,9 @@
   Tree.prototype.frame = function (el, cs, box) {
     var f = this.look({ t: "F", n: "", kids: [] }, cs, box.w, box.h);
     if (cs.overflow !== "visible" && cs.overflowX !== "visible") f.clip = 1;
+    /* a box that scrolls on the page scrolls in a Figma prototype too */
+    var sx = /auto|scroll/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1, sy = /auto|scroll/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
+    if (sx || sy) { f.clip = 1; f.ov = sx && sy ? "B" : sx ? "H" : "V"; }
     var flow = [], abs = [], self = this;
     ["::before"].forEach(function (w) { var p = pseudoOn(el, w); if (!p) return; var n = isAbs(p) ? self.absPseudo(el, w, p) : self.flowPseudo(el, w, p); if (n) (n.abs ? abs : flow).push(n); });
     for (var c = el.firstChild; c; c = c.nextSibling) {

@@ -718,8 +718,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 :where(.specimen:has(> :is([class^="tabs-"], [class^="select-"], [class^="perm-"]))),
 :where(:is(.edge__demo, .anat__demo) > .specimen:has(> [class^="tree-"])) { width: 100%; min-width: 0; }
 /* the permission matrix needs the full width for its columns and the pins on its last one: demo above, parts below */
-.anat:has(.specimen > [class^="perm-"]) { grid-template-columns: minmax(0, 1fr); }
-.anat__demo:has(.specimen > [class^="perm-"]) { position: relative; top: 0; padding-inline-end: 48px; }
+.anat:has(.specimen > :is([class^="perm-"], [class^="table-"])) { grid-template-columns: minmax(0, 1fr); }
+.anat__demo:has(.specimen > :is([class^="perm-"], [class^="table-"])) { position: relative; top: 0; padding-inline-end: 48px; }
 
 /* ---------------------------------------------------------------- overview (docs/index.html): one tile per component */
 .page--ov .head { margin-bottom: 8px; }
@@ -742,3 +742,52 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .ov__n { font: 500 12px/1 var(--ug-mono); color: var(--muted); }
 .ov__unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 560px) { .ov__canvas { height: 168px; } }
+
+/* ---------------------------------------------------------------- demo interactions (assets/js/demos.js), gallery only */
+.ug-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* theme switch cross-fades the page */
+:root.ug-fade::view-transition-old(root) { animation: ug-out .3s ease both; }
+:root.ug-fade::view-transition-new(root) { animation: ug-in .3s ease both; }
+@keyframes ug-out { to { opacity: 0; } }
+@keyframes ug-in { from { opacity: 0; } }
+/* pagination waits a beat before the page changes */
+.specimen .ug-busy { opacity: .55; cursor: progress; transition: opacity .15s; }
+.specimen .ug-busy * { pointer-events: none; }
+/* sortable headers: the arrow turns for ascending */
+.specimen th[aria-sort] button svg { transition: transform .2s; }
+.specimen th[aria-sort="ascending"] button svg { transform: rotate(180deg); }
+/* drag to reorder and swipe to archive */
+.specimen .ug-lift { position: relative; z-index: 2; box-shadow: 0 8px 24px -6px rgb(0 0 0 / .28), 0 0 0 1px rgb(0 0 0 / .06); border-radius: 8px; cursor: grabbing; }
+:root.ug-dragging, :root.ug-dragging * { user-select: none; cursor: grabbing !important; }
+.specimen [data-ug="list"] [role="list"] > li { touch-action: pan-y; }
+.specimen .ug-swipe { position: relative; }
+.specimen .ug-swipe::before { content: "Archive"; position: absolute; inset-block: 0; right: 100%; width: var(--ug-dx, 0); display: flex; align-items: center; justify-content: center; overflow: hidden; background: #475467; color: #fff; font: 600 12px/1 system-ui, sans-serif; white-space: nowrap; }
+.specimen .ug-swipe--left::before { right: auto; left: 100%; }
+.specimen .ug-swipe--far::before { content: "Release to archive"; background: #067647; }
+/* accordions open and close by sliding */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .specimen details { interpolate-size: allow-keywords; }
+    .specimen details::details-content { block-size: 0; overflow: clip; transition: block-size .26s cubic-bezier(.2, .8, .2, 1), content-visibility .26s allow-discrete; }
+    .specimen details[open]::details-content { block-size: auto; }
+  }
+}
+/* the check a finished action shows, and the fill a held Delete draws */
+.ug-tick { display: inline-flex; margin-inline-end: 6px; }
+.ug-tick svg { display: block; }
+.ug-hold { position: absolute; inset: 0; background: currentColor; opacity: .2; transform-origin: left; animation: ug-hold .9s linear both; pointer-events: none; }
+.ug-hold:dir(rtl) { transform-origin: right; }
+@keyframes ug-hold { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ug-hold { animation-duration: .6s; } }
+/* someone typing in a comment thread */
+.specimen .ug-typing { display: flex; align-items: center; gap: 8px; margin-top: 8px; list-style: none; font-size: 12px; color: color-mix(in srgb, currentColor 62%, transparent); }
+.ug-typing__dots { display: inline-flex; gap: 3px; }
+.ug-typing__dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: ug-dot 1s ease-in-out infinite; }
+.ug-typing__dots i:nth-child(2) { animation-delay: .15s; }
+.ug-typing__dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes ug-dot { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-3px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ug-typing__dots i { animation: none; } }
+/* the cursor that plays a look on hover */
+.ug-cursor { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .2s; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); }
+.ug-cursor svg { display: block; transition: transform .12s; transform-origin: 20% 10%; }
+.ug-cursor--down svg { transform: scale(.82); }

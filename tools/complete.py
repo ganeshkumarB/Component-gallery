@@ -394,6 +394,7 @@ def page(comp, comps, B):
 <script src="{rel}assets/js/figma.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/formats.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
 {f'<script src="{rel}assets/js/patterns/{js["file"]}?v={B.VER}" defer></script>' if js else ""}

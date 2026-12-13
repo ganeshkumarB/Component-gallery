@@ -7,7 +7,12 @@
   var tbtn = $("[data-theme-toggle]");
   function label() { if (tbtn) tbtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"); }
   if (tbtn) tbtn.addEventListener("click", function () {
-    var t = root.dataset.theme === "dark" ? "light" : "dark"; root.dataset.theme = t; label();
+    var t = root.dataset.theme === "dark" ? "light" : "dark";
+    function flipTheme() { root.dataset.theme = t; label(); }
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("ug-fade"); var vt = document.startViewTransition(flipTheme);
+      vt.ready.catch(function () {}); vt.finished.then(function () { root.classList.remove("ug-fade"); }, function () { root.classList.remove("ug-fade"); });
+    } else flipTheme();
     try { localStorage.setItem("ug-theme", t); } catch (e) {}
   });
   label();
@@ -147,14 +152,19 @@
     if (!document.startViewTransition || (calm && calm.matches)) { swap(); return; }
     g.cur.style.viewTransitionName = "ug-sel";
     var t = document.startViewTransition(function () { g.cur.style.viewTransitionName = ""; swap(); to.style.viewTransitionName = "ug-sel"; });
-    t.finished.then(function () { to.style.viewTransitionName = ""; }, function () { to.style.viewTransitionName = ""; });
+    t.ready.catch(function () {}); t.finished.then(function () { to.style.viewTransitionName = ""; }, function () { to.style.viewTransitionName = ""; });
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || !a.closest(".specimen")) return;
     e.preventDefault();
     var g = groupOf(a), to = g && target(a, g);
-    if (to && to.tagName === "A" && g.cur.tagName === "A") select(g, to);
+    if (!(to && to.tagName === "A" && g.cur.tagName === "A")) return;
+    var pager = g.box.closest('nav[aria-label="Pagination"], nav[class^="pager-"]');
+    if (!pager || (calm && calm.matches)) { select(g, to); return; }
+    if (pager.classList.contains("ug-busy")) return;
+    pager.classList.add("ug-busy"); pager.setAttribute("aria-busy", "true");
+    setTimeout(function () { pager.classList.remove("ug-busy"); pager.removeAttribute("aria-busy"); select(g, to); }, 420);
   });
 
   /* code dialog */

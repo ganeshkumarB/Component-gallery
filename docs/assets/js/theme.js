@@ -3,7 +3,19 @@
    direction. Kept per browser; exports a tokens.css with the chosen values. */
 (function () {
   "use strict";
-  var KEY = "ug-custom", DEF = { accent: "#2f62e8", density: "1", rounding: "1", font: "", dir: "ltr" };
+  var KEY = "ug-custom", DEF = { style: "current", accent: "#2f62e8", density: "1", rounding: "1", font: "", dir: "ltr" };
+  /* styles: a starting point for accent, density and corners, plus how surfaces sit on the page. --edge is the colour of
+     a look's quiet 1px edge and --lift a shadow under it (tools/depth.py). Field edges keep their 3:1 in every style. */
+  var STYLES = {
+    current: {},
+    crisp: { accent: "#111318", night: "#ededed", density: "0.9", rounding: "0.75",
+      light: { line: "#ebedf0", edge: "#e3e6ea", lift: "0 1px 1px rgb(16 24 40 / .04)", raise: "inset 0 1px 0 rgb(255 255 255 / .14), 0 1px 2px rgb(16 24 40 / .2)" },
+      dark: { line: "#1f2430", edge: "#262b36", lift: "0 0 #0000", raise: "inset 0 1px 0 #fff" } },
+    soft: { accent: "#5b5bd6", night: "#8b8bf5", density: "1", rounding: "1",
+      light: { edge: "transparent", lift: "0 0 0 1px rgb(16 24 40 / .07), 0 1px 2px rgb(16 24 40 / .06), 0 4px 12px -4px rgb(16 24 40 / .10)", raise: "inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(16 24 40 / .16), 0 2px 6px -2px rgb(16 24 40 / .2)" },
+      dark: { edge: "transparent", lift: "0 0 0 1px rgb(255 255 255 / .09), 0 6px 18px -8px rgb(0 0 0 / .7)", raise: "inset 0 1px 0 rgb(255 255 255 / .2)" } }
+  };
+  function look() { return STYLES[state.style] || STYLES.current; }
   var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
   var BG = { light: "#ffffff", dark: "#0a0d14" }, INK = "#0a0d14";
   var state = read(), panel, opener, styleEl, readOut;
@@ -18,8 +30,8 @@
   /* the dark-mode accent: the same hue, lightened until it reads on the dark background */
   function darkAccent(a) { for (var t = 0; t <= 1.0001; t += 0.05) { var c = mix(a, "#ffffff", t); if (ratio(c, BG.dark) >= 4.6) return c;  /* a little over 4.5, so rounding never lands below it */ } return "#ffffff"; }
   function palette() {
-    var L = state.accent.toLowerCase(), D = L === DEF.accent ? "#6d8cff" : darkAccent(L);
-    return { light: { accent: L, "on-accent": onColour(L) }, dark: { accent: D, "on-accent": onColour(D) } };
+    var L = state.accent.toLowerCase(), S = look(), D = L === DEF.accent ? "#6d8cff" : S.accent && L === S.accent ? S.night : darkAccent(L);
+    return { light: Object.assign({ accent: L, "on-accent": onColour(L) }, S.light), dark: Object.assign({ accent: D, "on-accent": onColour(D) }, S.dark) };
   }
 
   /* ---- storage */
@@ -34,7 +46,7 @@
   function decl(o) { return Object.keys(o).map(function (k) { return "--" + k + ": " + o[k] + ";"; }).join(" "); }
   function apply() {
     var p = palette(), d = state.density, css = "";
-    if (state.accent.toLowerCase() !== DEF.accent || d !== DEF.density || state.rounding !== DEF.rounding) {
+    if (state.style !== DEF.style || state.accent.toLowerCase() !== DEF.accent || d !== DEF.density || state.rounding !== DEF.rounding) {
       var den = (d !== DEF.density ? " --density: " + d + ";" : "") + (state.rounding !== DEF.rounding ? " --rounding: " + state.rounding + ";" : "");
       css += ':root, .insp__canvas[data-preview="light"] { ' + decl(p.light) + den + " }\n";
       css += ':root[data-theme="dark"], .insp__canvas[data-preview="dark"] { ' + decl(p.dark) + den + " }\n";
@@ -81,7 +93,7 @@
   /* ---- panel */
   function sync() {
     function check(name, v) { var r = panel.querySelector('input[name="' + name + '"][value="' + v + '"]'); Array.prototype.forEach.call(panel.querySelectorAll('input[name="' + name + '"]'), function (x) { x.checked = x === r; }); }
-    check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir);
+    check("tp-style", state.style); check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir);
     check("tp-mode", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     panel.querySelector("[data-tp-custom]").value = state.accent;
     panel.querySelector(".tp__sw--custom").classList.toggle("is-on", !panel.querySelector('input[name="tp-accent"]:checked'));
@@ -99,7 +111,8 @@
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     panel.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.name === "tp-accent") state.accent = t.value;
+      if (t.name === "tp-style") { var S = STYLES[t.value] || {}; state.style = t.value; state.accent = S.accent || DEF.accent; state.density = S.density || DEF.density; state.rounding = S.rounding || DEF.rounding; }
+      else if (t.name === "tp-accent") state.accent = t.value;
       else if (t.matches("[data-tp-custom]")) state.accent = t.value;
       else if (t.name === "tp-density") state.density = t.value;
       else if (t.name === "tp-rounding") state.rounding = t.value;

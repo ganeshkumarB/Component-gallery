@@ -5,7 +5,7 @@
 .check-card__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
 .check-card__list { display: grid; gap: 2px; }
 .check-card__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
-.check-card__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s;  }
+.check-card__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s; box-shadow: var(--lift, 0 0 #0000); }
 .check-card__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
 .check-card__input:checked { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
 .check-card__input:checked::before { transform: rotate(45deg) scale(1); }
@@ -40,7 +40,7 @@
 @media (prefers-reduced-motion: reduce) { .check-card__input, .check-card__input::before, .check-card__option { transition: none; } .check-card__option:active .check-card__input:not(:disabled) { transform: none; } }
 @media (forced-colors: active) { .check-card__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-card__input:checked, .check-card__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-card__input:disabled { border-color: GrayText; } .check-card__input:focus-visible { outline-color: Highlight; } }
 .check-card__list { gap: 8px; }
-.check-card__option { padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.check-card__option { padding: 12px 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s, box-shadow .15s, background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
 .check-card__option:hover:not(:has(.check-card__input:checked)):not(:has(.check-card__input:disabled)) { border-color: var(--muted, #666e7b); }
 .check-card__option:has(.check-card__input:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 4%, var(--bg, #fff)); }
 .check-card__option:has(.check-card__input:disabled) { border-color: var(--line, #e5e7eb); box-shadow: none; background: var(--bg-2, #f4f5f7); }

@@ -7,6 +7,8 @@ Pills (100px and up), circles (%), 0 and values already using var() or calc() ar
 so a pill stays a pill and an avatar stays a circle at any setting."""
 import re
 
+import depth
+
 DECL = re.compile(r"(?P<prop>(?<![\w-])(?:[a-z-]*radius|--_(?:r|fr|tr|rowr|rc|cr)))(?P<sep>\s*:\s*)(?P<val>[^;{}]+)(?=;|})")
 PX = re.compile(r"(?<![\w.(-])(\d*\.?\d+)px\b")
 
@@ -21,9 +23,10 @@ def _val(v):
 
 
 def apply(css):
-    if not css or "--rounding" in css:
-        return css
-    return DECL.sub(lambda m: m.group("prop") + m.group("sep") + _val(m.group("val")), css)
+    """Corners, then the theme's edge and lift (tools/depth.py): every place that builds a style's CSS calls this."""
+    if css and "--rounding" not in css:
+        css = DECL.sub(lambda m: m.group("prop") + m.group("sep") + _val(m.group("val")), css)
+    return depth.apply(css)
 
 
 if __name__ == "__main__":

@@ -51,6 +51,8 @@ The shared colours are design tokens with one source: `tokens/primitives.json` (
 
 Names: `--bg`, `--bg-2`, `--fg`, `--fg-hover`, `--muted`, `--line`, `--accent`, `--on-accent`, `--danger`, `--on-danger`, `--success`, `--warning`. And one number, `--density` (default 1): a look's spacing scale is `--_k: var(--density, 1)`, and a size modifier multiplies it, e.g. `--_k: calc(.85 * var(--density, 1))`. Scale padding, gaps and heights with `--_k`, never text size.
 
+Styles (the theme panel's Crisp and Soft depth) work through two more: `tools/depth.py` rewrites every `border: 1px solid var(--line, #e5e7eb)` to read `--edge` and adds `--lift` as its first shadow layer; 1px and 1.5px `--muted` edges (fields, checkboxes) only gain the lift, so they keep 3:1. Write the plain border; the build adds the rest. Filled looks can add `var(--raise, 0 0 #0000)` to their shadow.
+
 Styles that should follow the theme read these **with the light value as fallback**, e.g. `var(--fg, #111318)`, so copied CSS works anywhere. `check.py` enforces it: an unknown shared variable, a missing fallback or a fallback that differs from the token is an error. Variables private to one style start with `--_`. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
 
 ## Quality bar

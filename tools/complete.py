@@ -206,6 +206,7 @@ def page(comp, comps, B):
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
               <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
               <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>
+              <button type="button" role="tab" id="insp-tab-changes" aria-selected="false" aria-controls="insp-code" data-lang="changes" tabindex="-1">Changes</button>
             </div>
             {js_note}
             <button class="act" type="button" data-insp-copy aria-label="Copy the code shown">{ico("copy")}<span>Copy</span></button>

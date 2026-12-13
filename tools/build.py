@@ -21,6 +21,7 @@ from pathlib import Path
 
 import behaviour
 import rounding
+import history
 import complete
 import templates
 import tokens
@@ -776,6 +777,7 @@ def main(argv):
         (d / "index.html").write_text(component_page(c, comps_all))
         (d / "styles.css").write_text(component_css(c))
         (d / "styles.json").write_text(styles_json(c))
+        (d / "history.json").write_text(json.dumps(history.build(c, CHANGES), ensure_ascii=False, separators=(",", ":")))
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")

@@ -233,10 +233,41 @@
       UGCopy.copy(svg, function () { UGCopy.flash(setBtn); UGCopy.say("Copied " + L.name + " with " + variants.length + " states · paste into the UI Gallery plugin"); });
     });
     /* live code under the canvas: always exactly what the copy buttons copy */
-    var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html";
+    var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html", codeCopy = $("[data-insp-copy]", insp);
+    /* Changes: what changed in this look, release by release (history.json, made by tools/history.py) */
+    var hist = null, histState = "";
+    var fmtDate = function (d) { try { return new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } };
+    var showChanges = function (look) {
+      codeEl.textContent = "";
+      var add = function (cls, text) { var el = document.createElement("span"); el.className = cls; el.textContent = text + "\n"; codeEl.appendChild(el); return el; };
+      if (!hist) {
+        add("d-note", histState === "error" ? "Couldn't load the change history. Try again later." : "Loading the change history…");
+        if (!histState) { histState = "loading"; fetch("history.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (h) { hist = h; histState = "ok"; }, function () { histState = "error"; }).then(function () { if (lang === "changes") showCode(); }); }
+        return;
+      }
+      var h = hist[look];
+      if (!h || !h.changes) { add("d-note", "No change history for this look."); return; }
+      if (!h.changes.length) { add("d-note", "No changes to this look " + (h.since && h.since !== h.first ? "since it was added in " + h.since : "since " + (h.first || "the first recorded release")) + ". Changes are recorded from " + (h.first || "the first release") + " on."); return; }
+      h.changes.forEach(function (c, i) {
+        add("d-h", (i ? "\n" : "") + c.v + (c.date ? " · " + fmtDate(c.date) : " · not released yet"));
+        if (c.added) add("d-note", "Added to the gallery.");
+        [["html", "HTML"], ["css", "CSS"]].forEach(function (k) {
+          if (!c[k[0]]) return;
+          add("d-sub", k[1]);
+          c[k[0]].forEach(function (ln) {
+            var t = ln.charAt(0);
+            if (t === "+") add("d-ins", "+ " + ln.slice(1)); else if (t === "-") add("d-del", "− " + ln.slice(1)); else add("d-ctx", "  " + (t === "…" ? ln : ln.slice(1)));
+          });
+        });
+      });
+      add("d-note", "\nChanges are recorded from " + (h.first || "the first release") + " on. − removed, + added.");
+    };
     var showCode = function () {
       var s = UG.styles["insp-" + val("insp-look")]; if (!s) return;
-      codeEl.textContent = window.UGFormats ? UGFormats.get(s, lang) : (lang === "css" ? s.css : s.html);
+      if (codeCopy) codeCopy.hidden = lang === "changes";
+      if (lang === "changes") showChanges(val("insp-look"));
+      else codeEl.textContent = window.UGFormats ? UGFormats.get(s, lang) : (lang === "css" ? s.css : s.html);
       ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);
     };
@@ -250,7 +281,6 @@
         ctabs.filter(function (x) { return x.dataset.lang === lang; })[0].focus();
       });
     });
-    var codeCopy = $("[data-insp-copy]", insp);
     if (codeCopy) codeCopy.addEventListener("click", function () {
       var s = UG.styles["insp-" + val("insp-look")]; if (!s || !window.UGCopy) return;
       UGCopy.copy(codeEl.textContent, function () { UGCopy.flash(codeCopy); UGCopy.say((window.UGFormats ? UGFormats.label[lang] : lang) + " copied · " + s.name); });

@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Checkboxes & radios",
     prefix="check",
     blurb="Checkboxes and radios covered end to end: seven looks, three sizes, every state, and the edge cases real forms hit.",
-    families=MODEL.FAMILIES + ["Pattern"],
+    families=MODEL.FAMILIES + ["Pattern", "Creative"],
 )
 
 TICK = (
@@ -148,4 +148,8 @@ PATTERNS = [
     ),
 ]
 
-STYLES = LOOK_STYLES + PATTERNS
+_cspec = _u.spec_from_file_location("_creative", _P(__file__).with_name("_creative.py"))
+_creative = _u.module_from_spec(_cspec)
+_cspec.loader.exec_module(_creative)
+
+STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["checkbox"]

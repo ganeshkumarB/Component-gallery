@@ -1,0 +1,14 @@
+/* UI Gallery · Checkboxes & radios · Jelly · https://ganeshkumarb.github.io/Component-gallery/checkbox/#look-jelly */
+.check-jelly { display: flex; flex-direction: column; gap: 14px; }
+.check-jelly__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-jelly__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-jelly__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-jelly__box { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.check-jelly__tick { width: 14px; height: 14px; scale: 0; transition: scale .12s ease-in; }
+.check-jelly__item:hover .check-jelly__box { border-color: var(--accent, #2f62e8); }
+.check-jelly__input:checked + .check-jelly__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); animation: check-jelly-wobble .6s; }
+.check-jelly__input:checked + .check-jelly__box .check-jelly__tick { scale: 1; transition: scale .4s .12s cubic-bezier(.34, 1.8, .64, 1); }
+.check-jelly__input:focus-visible + .check-jelly__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-jelly__input:disabled + .check-jelly__box { opacity: .45; }
+@keyframes check-jelly-wobble { 0% { scale: 1; } 22% { scale: 1.28 .74; } 38% { scale: .8 1.2; } 54% { scale: 1.12 .9; } 70% { scale: .95 1.05; } 85% { scale: 1.03 .98; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .check-jelly__input:checked + .check-jelly__box { animation: none; } .check-jelly__tick, .check-jelly__input:checked + .check-jelly__box .check-jelly__tick { transition: none; } }

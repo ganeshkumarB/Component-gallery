@@ -1,4 +1,4 @@
-/* UI Gallery · Checkboxes & radios · 12 styles · https://ganeshkumarb.github.io/Component-gallery/checkbox/
+/* UI Gallery · Checkboxes & radios · 16 styles · https://ganeshkumarb.github.io/Component-gallery/checkbox/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -370,3 +370,80 @@
 .check-swatch-radios__input:checked + .check-swatch-radios__swatch::after { transform: scale(1); }
 .check-swatch-radios__input:focus-visible + .check-swatch-radios__swatch { outline: 2px solid var(--accent, #2f62e8); outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .check-swatch-radios__swatch, .check-swatch-radios__swatch::after { transition: none; } .check-swatch-radios__item:hover .check-swatch-radios__swatch { transform: none; } }
+
+/* Water drop · .check-water-drop */
+.check-water-drop { display: flex; flex-direction: column; gap: 14px; }
+.check-water-drop__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-water-drop__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-water-drop__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-water-drop__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: border-color .15s; }
+.check-water-drop__box::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: var(--accent, #2f62e8); clip-path: circle(0 at 50% 62%); transition: clip-path .18s ease-in; }
+.check-water-drop__box::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; }
+.check-water-drop__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.check-water-drop__tick { position: relative; width: 14px; height: 14px; }
+.check-water-drop__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-water-drop__item:hover .check-water-drop__box { border-color: var(--accent, #2f62e8); }
+.check-water-drop__input:checked + .check-water-drop__box { border-color: var(--accent, #2f62e8); }
+.check-water-drop__input:checked + .check-water-drop__box::before { clip-path: circle(75% at 50% 62%); transition: clip-path .34s .3s cubic-bezier(.2, .8, .2, 1); }
+.check-water-drop__input:checked + .check-water-drop__box::after { animation: check-water-drop-ripple .5s .3s ease-out; }
+.check-water-drop__input:checked + .check-water-drop__box .check-water-drop__drop { animation: check-water-drop-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.check-water-drop__input:checked + .check-water-drop__box .check-water-drop__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .48s ease-out; }
+.check-water-drop__input:focus-visible + .check-water-drop__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-water-drop__input:disabled + .check-water-drop__box { opacity: .45; }
+@keyframes check-water-drop-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes check-water-drop-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.8; } }
+@media (prefers-reduced-motion: reduce) { .check-water-drop__drop { display: none; } .check-water-drop__box, .check-water-drop__box::before, .check-water-drop__path, .check-water-drop__input:checked + .check-water-drop__box::before, .check-water-drop__input:checked + .check-water-drop__box .check-water-drop__path { transition: none; } .check-water-drop__input:checked + .check-water-drop__box::after { animation: none; } }
+
+/* Water drop radio · .check-water-radio */
+.check-water-radio { display: flex; flex-direction: column; gap: 14px; }
+.check-water-radio__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-water-radio__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-water-radio__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-water-radio__ring { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); transition: border-color .15s; }
+.check-water-radio__ring::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent, #2f62e8); scale: 0; transition: scale .15s ease-in; }
+.check-water-radio__ring::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.check-water-radio__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.check-water-radio__item:hover .check-water-radio__ring { border-color: var(--accent, #2f62e8); }
+.check-water-radio__input:checked + .check-water-radio__ring { border-color: var(--accent, #2f62e8); }
+.check-water-radio__input:checked + .check-water-radio__ring::before { scale: 1; transition: scale .42s .3s cubic-bezier(.34, 1.8, .64, 1); }
+.check-water-radio__input:checked + .check-water-radio__ring::after { animation: check-water-radio-ripple .55s .3s ease-out; }
+.check-water-radio__input:checked + .check-water-radio__ring .check-water-radio__drop { animation: check-water-radio-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.check-water-radio__input:focus-visible + .check-water-radio__ring { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-water-radio__input:disabled + .check-water-radio__ring { opacity: .45; }
+@keyframes check-water-radio-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes check-water-radio-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .check-water-radio__drop { display: none; } .check-water-radio__ring, .check-water-radio__ring::before, .check-water-radio__input:checked + .check-water-radio__ring::before { transition: none; } .check-water-radio__input:checked + .check-water-radio__ring::after { animation: none; } }
+
+/* Jelly · .check-jelly */
+.check-jelly { display: flex; flex-direction: column; gap: 14px; }
+.check-jelly__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-jelly__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-jelly__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-jelly__box { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.check-jelly__tick { width: 14px; height: 14px; scale: 0; transition: scale .12s ease-in; }
+.check-jelly__item:hover .check-jelly__box { border-color: var(--accent, #2f62e8); }
+.check-jelly__input:checked + .check-jelly__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); animation: check-jelly-wobble .6s; }
+.check-jelly__input:checked + .check-jelly__box .check-jelly__tick { scale: 1; transition: scale .4s .12s cubic-bezier(.34, 1.8, .64, 1); }
+.check-jelly__input:focus-visible + .check-jelly__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-jelly__input:disabled + .check-jelly__box { opacity: .45; }
+@keyframes check-jelly-wobble { 0% { scale: 1; } 22% { scale: 1.28 .74; } 38% { scale: .8 1.2; } 54% { scale: 1.12 .9; } 70% { scale: .95 1.05; } 85% { scale: 1.03 .98; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .check-jelly__input:checked + .check-jelly__box { animation: none; } .check-jelly__tick, .check-jelly__input:checked + .check-jelly__box .check-jelly__tick { transition: none; } }
+
+/* Burst · .check-burst */
+.check-burst { display: flex; flex-direction: column; gap: 14px; }
+.check-burst__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-burst__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-burst__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-burst__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); transition: background-color .15s, border-color .15s; }
+.check-burst__box::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }
+.check-burst__tick { width: 14px; height: 14px; }
+.check-burst__path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.check-burst__item:hover .check-burst__box { border-color: var(--accent, #2f62e8); }
+.check-burst__input:checked + .check-burst__box { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); animation: check-burst-pop .36s cubic-bezier(.2, .8, .2, 1); }
+.check-burst__input:checked + .check-burst__box::after { animation: check-burst-spark .55s ease-out; }
+.check-burst__input:checked + .check-burst__box .check-burst__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s .1s ease-out; }
+.check-burst__input:focus-visible + .check-burst__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-burst__input:disabled + .check-burst__box { opacity: .45; }
+@keyframes check-burst-pop { 0% { scale: .78; } 55% { scale: 1.14; } 100% { scale: 1; } }
+@keyframes check-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -20px 0 0 var(--accent, #2f62e8), 14px -14px 0 0 #f59e0b, 20px 0px 0 0 var(--accent, #2f62e8), 14px 14px 0 0 #f59e0b, 0px 20px 0 0 var(--accent, #2f62e8), -14px 14px 0 0 #f59e0b, -20px 0px 0 0 var(--accent, #2f62e8), -14px -14px 0 0 #f59e0b; } }
+@media (prefers-reduced-motion: reduce) { .check-burst__input:checked + .check-burst__box, .check-burst__input:checked + .check-burst__box::after { animation: none; } .check-burst__input:checked + .check-burst__box .check-burst__path { transition: none; } }

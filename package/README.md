@@ -36,7 +36,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 15 | – |
+| Buttons | `css/button.css` | 18 | – |
 | Split buttons | `css/split.css` | 7 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 7 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 12 | `js/input.js` |
@@ -47,8 +47,8 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Code inputs | `css/code.css` | 8 | `js/code.js` |
 | Date pickers | `css/datepicker.css` | 6 | `js/datepicker.js` |
 | Time pickers | `css/time.css` | 6 | `js/time.js` |
-| Checkboxes & radios | `css/checkbox.css` | 12 | `js/checkbox.js` |
-| Toggles & switches | `css/toggle.css` | 12 | – |
+| Checkboxes & radios | `css/checkbox.css` | 16 | `js/checkbox.js` |
+| Toggles & switches | `css/toggle.css` | 15 | – |
 | Sliders | `css/slider.css` | 6 | `js/slider.js` |
 | File uploads | `css/upload.css` | 6 | – |
 | Form sections | `css/form.css` | 7 | `js/form.js` |

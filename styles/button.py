@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Buttons",
     prefix="btn",
     blurb="Buttons covered end to end: eight looks in three tones and sizes, every state, and the edge cases real products hit.",
-    families=MODEL.FAMILIES + ["Pattern"],
+    families=MODEL.FAMILIES + ["Pattern", "Creative"],
 )
 
 _PLUS = '<svg class="{c}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>'
@@ -129,4 +129,8 @@ PATTERNS = [
     ),
 ]
 
-STYLES = LOOK_STYLES + PATTERNS
+_cspec = _u.spec_from_file_location("_creative", _P(__file__).with_name("_creative.py"))
+_creative = _u.module_from_spec(_cspec)
+_cspec.loader.exec_module(_creative)
+
+STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"]

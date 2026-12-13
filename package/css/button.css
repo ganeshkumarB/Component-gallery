@@ -1,4 +1,4 @@
-/* UI Gallery · Buttons · 15 styles · https://ganeshkumarb.github.io/Component-gallery/button/
+/* UI Gallery · Buttons · 18 styles · https://ganeshkumarb.github.io/Component-gallery/button/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -295,3 +295,34 @@
 .btn-neumorphic:active { box-shadow: inset 4px 4px 8px #c4c8d0, inset -4px -4px 8px rgba(255, 255, 255, .8); }
 .btn-neumorphic:focus-visible { outline: 2px solid #2f62e8; outline-offset: 2px; }
 .btn-neumorphic:disabled, .btn-neumorphic[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; transform: none; }
+
+/* Water drop · .btn-water-drop */
+.btn-water-drop { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 20px; border: 0; border-radius: calc(10px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn-water-drop:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.btn-water-drop:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-water-drop:disabled { opacity: .45; cursor: not-allowed; }
+.btn-water-drop { overflow: hidden; isolation: isolate; }
+.btn-water-drop::before, .btn-water-drop::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 2px solid color-mix(in srgb, var(--on-accent, #fff) 75%, transparent); border-radius: 50%; scale: 7; opacity: 0; transition: scale .7s cubic-bezier(.2, .8, .2, 1), opacity .8s ease-out; pointer-events: none; }
+.btn-water-drop::after { transition-delay: .1s; }
+.btn-water-drop:active:not(:disabled)::before, .btn-water-drop:active:not(:disabled)::after { scale: .2; opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .btn-water-drop::before, .btn-water-drop::after { display: none; } }
+
+/* Jelly · .btn-jelly */
+.btn-jelly { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 20px; border: 0; border-radius: calc(10px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn-jelly:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.btn-jelly:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-jelly:disabled { opacity: .45; cursor: not-allowed; }
+.btn-jelly { transition: scale .55s cubic-bezier(.34, 1.8, .64, 1), background-color .15s; }
+.btn-jelly:active:not(:disabled) { scale: .9 1.07; transition: scale .1s ease-out, background-color .15s; }
+@media (prefers-reduced-motion: reduce) { .btn-jelly, .btn-jelly:active:not(:disabled) { scale: 1; transition: background-color .15s; } }
+
+/* Burst · .btn-burst */
+.btn-burst { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 20px; border: 0; border-radius: calc(10px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn-burst:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.btn-burst:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-burst:disabled { opacity: .45; cursor: not-allowed; }
+.btn-burst::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; box-shadow: 0px -34px 0 0 var(--accent, #2f62e8), 58px -24px 0 0 #f59e0b, 82px 0px 0 0 var(--accent, #2f62e8), 58px 24px 0 0 #f59e0b, 0px 34px 0 0 var(--accent, #2f62e8), -58px 24px 0 0 #f59e0b, -82px 0px 0 0 var(--accent, #2f62e8), -58px -24px 0 0 #f59e0b; opacity: 0; transition: box-shadow .5s ease-out, opacity .5s ease-in; pointer-events: none; }
+.btn-burst__icon { transition: scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.btn-burst:active:not(:disabled)::after { box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; opacity: 1; transition: none; }
+.btn-burst:active:not(:disabled) .btn-burst__icon { scale: .6; transition: scale .1s; }
+@media (prefers-reduced-motion: reduce) { .btn-burst::after { display: none; } .btn-burst__icon, .btn-burst:active:not(:disabled) .btn-burst__icon { scale: 1; transition: none; } }

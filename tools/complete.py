@@ -281,8 +281,10 @@ def page(comp, comps, B):
   <figure class="dd__item dd__item--do"><div class="canvas canvas--cell">{spec_html(outline, b)}</div><figcaption>{ico("check")}<span>{esc(bt)}</span></figcaption></figure>
 </li>''' for a, at, b, bt in spec["dos"])
 
-    patterns = [s for s in comp["styles"] if not s.get("look")]
+    patterns = [s for s in comp["styles"] if not s.get("look") and s.get("family") != "Creative"]
+    creative = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Creative"]
     pat_cards = "\n".join(B.card(comp, s) for s in patterns)
+    cre_cards = "\n".join(B.card(comp, s) for s in creative)
     look_styles = [s for s in comp["styles"] if s.get("look")]
     look_cards = "\n".join(B.card(comp, s, f"#look-{s['id']}") for s in look_styles)
 
@@ -291,7 +293,7 @@ def page(comp, comps, B):
 
     data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks}
     data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks})
-    data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns})
+    data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns + creative})
     inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
                    content={x["id"]: x["m"] for x in inspect_content},
@@ -309,7 +311,11 @@ def page(comp, comps, B):
     <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
 {pat_cards}
     </ul>
-''' if patterns else "")  # new components start with looks only
+''' if patterns else "") + (f'''    <h3 class="sub" id="creative">Creative <span class="sub__note">Playful motion for the moments that deserve it. Keyboard focus stays, and reduced motion calms it.</span></h3>
+    <ul class="{grid_cls(creative)}" aria-label="{esc(comp["name"])} creative set">
+{cre_cards}
+    </ul>
+''' if creative else "")  # new components start with looks only
     title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
@@ -318,7 +324,7 @@ def page(comp, comps, B):
     <h1 class="head__title">{esc(comp["name"])}</h1>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
-      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}
+      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}{f"<li><b>{len(creative)}</b> creative</li>" if creative else ""}
 {(lambda r: f'      <li class="facts__upd"><a href="{rel}changelog/#{B.vid(r["version"])}">Updated in {r["version"]}</a></li>' + chr(10) if r else "")(B.updated_in(comp["slug"]))}      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
     </ul>
   </section>

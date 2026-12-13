@@ -1,0 +1,19 @@
+/* UI Gallery · Checkboxes & radios · Water drop radio · https://ganeshkumarb.github.io/Component-gallery/checkbox/#look-water-radio */
+.check-water-radio { display: flex; flex-direction: column; gap: 14px; }
+.check-water-radio__item { position: relative; display: inline-flex; align-items: center; gap: 10px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-water-radio__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-water-radio__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-water-radio__ring { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); transition: border-color .15s; }
+.check-water-radio__ring::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent, #2f62e8); scale: 0; transition: scale .15s ease-in; }
+.check-water-radio__ring::after { content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: 50%; opacity: 0; pointer-events: none; }
+.check-water-radio__drop { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50% 0 50% 50%; background: var(--accent, #2f62e8); transform: rotate(-45deg); opacity: 0; pointer-events: none; }
+.check-water-radio__item:hover .check-water-radio__ring { border-color: var(--accent, #2f62e8); }
+.check-water-radio__input:checked + .check-water-radio__ring { border-color: var(--accent, #2f62e8); }
+.check-water-radio__input:checked + .check-water-radio__ring::before { scale: 1; transition: scale .42s .3s cubic-bezier(.34, 1.8, .64, 1); }
+.check-water-radio__input:checked + .check-water-radio__ring::after { animation: check-water-radio-ripple .55s .3s ease-out; }
+.check-water-radio__input:checked + .check-water-radio__ring .check-water-radio__drop { animation: check-water-radio-fall .34s cubic-bezier(.5, 0, .9, .5); }
+.check-water-radio__input:focus-visible + .check-water-radio__ring { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-water-radio__input:disabled + .check-water-radio__ring { opacity: .45; }
+@keyframes check-water-radio-fall { 0% { opacity: 0; translate: 0 -24px; } 20% { opacity: 1; } 88% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: 0; translate: 0 2px; scale: 1.7 .45; } }
+@keyframes check-water-radio-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.9; } }
+@media (prefers-reduced-motion: reduce) { .check-water-radio__drop { display: none; } .check-water-radio__ring, .check-water-radio__ring::before, .check-water-radio__input:checked + .check-water-radio__ring::before { transition: none; } .check-water-radio__input:checked + .check-water-radio__ring::after { animation: none; } }

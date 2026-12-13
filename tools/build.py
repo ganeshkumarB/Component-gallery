@@ -309,7 +309,7 @@ def search_index(comps):
             if s.get("look"):
                 add("Look", s["name"], c, f"{slug}/#look-{s['id']}", " ".join([s["family"], *s.get("tags", [])]))
             else:
-                add("Pattern", s["name"], c, f"{slug}/#pattern-{s['id']}", " ".join([s["family"], *s.get("tags", [])]))
+                add("Creative" if s["family"] == "Creative" else "Pattern", s["name"], c, f"{slug}/#pattern-{s['id']}", " ".join([s["family"], *s.get("tags", [])]))
         if M:
             for st in M.STATES:
                 add("State", st["name"], c, f"{slug}/#states")

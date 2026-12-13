@@ -8,6 +8,7 @@ Sections: overview, anatomy, styles (each card switches state and content), stat
 build.py passes itself in as B for the shared shell (head, sidebar, footer, card, icons).
 """
 import json
+import rounding
 import re
 
 FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus"), "active": (":active",)}
@@ -284,8 +285,8 @@ def page(comp, comps, B):
     def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
         return "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
 
-    data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks}
-    data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=M.look_css(L), note=L["note"]) for L in looks})
+    data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks}
+    data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks})
     data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns})
     inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},

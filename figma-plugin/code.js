@@ -218,12 +218,13 @@ async function makeVariables() {
     v.setValueForMode(prim.modes[0].modeId, rgbHex(TOKENS.primitives[k])); v.hiddenFromPublishing = true; P[k] = v; made++;
   });
   TOKENS.names.forEach(function (n) {
-    var num = TOKENS.type[n] === "number", v = variable(theme, n, num ? "FLOAT" : "COLOR");
+    var kind = TOKENS.type[n]; if (kind === "shadow") return;  /* variables can't hold a shadow */
+    var num = kind === "number" || kind === "dimension", v = variable(theme, n, num ? "FLOAT" : "COLOR");
     v.description = TOKENS.description[n] || "";
     [["light", light], ["dark", dark]].forEach(function (pair) {
       if (!pair[1]) return;
       var alias = TOKENS.alias[pair[0]][n], val = TOKENS[pair[0]][n];
-      v.setValueForMode(pair[1], alias && P[alias] ? figma.variables.createVariableAlias(P[alias]) : (num ? val : rgbHex(val)));
+      v.setValueForMode(pair[1], alias && P[alias] ? figma.variables.createVariableAlias(P[alias]) : (num ? parseFloat(val) : rgbHex(val)));
     });
     made++;
   });

@@ -1,5 +1,5 @@
 /* UI Gallery · Date pickers · Outline · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-outline */
-.date-outline { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_dr: 50%; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-outline { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: calc(8px * var(--rounding, 1)); --_dr: 8px; --_dr: 50%; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-outline--range { width: 320px; }
 .date-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-outline__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -7,7 +7,7 @@
 .date-outline__field:focus-visible { outline: none; }
 .date-outline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
 .date-outline__dash { flex: none; color: var(--muted, #666e7b); }
-.date-outline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-outline__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-outline__toggle:hover, .date-outline__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-outline__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-outline__toggle:disabled { cursor: not-allowed; }
@@ -24,7 +24,7 @@
 @keyframes date-outline-in { from { opacity: 0; transform: translateY(-4px); } }
 .date-outline__head { display: flex; align-items: center; gap: 8px; }
 .date-outline__month { flex: 1; font-size: calc(14px * var(--_k)); font-weight: 600; text-align: center; }
-.date-outline__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.date-outline__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); cursor: pointer; }
 .date-outline__nav:hover { background: var(--bg-2, #f4f5f7); }
 .date-outline__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-outline:dir(rtl) .date-outline__nav svg { transform: scaleX(-1); }
@@ -47,7 +47,7 @@
 .date-outline__presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .date-outline__preset { min-height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 12px; cursor: pointer; }
 .date-outline__foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line, #e5e7eb); }
-.date-outline__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.date-outline__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
 .date-outline__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 :is(.date-outline__preset, .date-outline__btn):hover { background: var(--bg-2, #f4f5f7); }
 .date-outline__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
@@ -58,6 +58,6 @@
 .date-outline__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }
 .date-outline__control:hover { border-color: var(--fg, #111318); }
 .date-outline:has(.date-outline__field:focus-visible) .date-outline__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-outline__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }
+.date-outline__pop { border: 1px solid var(--line, #e5e7eb); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }
 @media (prefers-reduced-motion: reduce) { .date-outline__pop { animation: none; } .date-outline__control, .date-outline__toggle, .date-outline__day { transition: none; } :is(.date-outline__preset, .date-outline__btn, .date-outline__day, .date-outline__nav):active { transform: none; } }
 @media (forced-colors: active) { .date-outline__control, .date-outline__pop { border: 1px solid CanvasText; } .date-outline__cell--sel .date-outline__day, .date-outline__cell--start .date-outline__day, .date-outline__cell--end .date-outline__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-outline__cell--in, .date-outline__cell--start, .date-outline__cell--end { background: none; } .date-outline__cell--in .date-outline__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-outline__day[aria-current="date"] { border: 1px solid CanvasText; } }

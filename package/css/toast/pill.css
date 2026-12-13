@@ -15,11 +15,11 @@
 .toast-pill__content { flex: 1; min-width: 0; padding-block: 8px; }
 .toast-pill__text { margin: 0; font-weight: 500; }
 .toast-pill__detail { margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
-.toast-pill__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-pill__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
 .toast-pill__action:hover { background: var(--bg-2, #f4f5f7); }
 .toast-pill__action:active { background: color-mix(in srgb, currentColor 16%, transparent); }
 .toast-pill__action[aria-disabled="true"] { cursor: progress; }
-.toast-pill__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-pill__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .toast-pill__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .toast-pill__close:active { background: color-mix(in srgb, currentColor 16%, transparent); }
 .toast-pill :is(.toast-pill__action, .toast-pill__close):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
@@ -31,7 +31,7 @@
 .toast-pill__toast:hover .toast-pill__timer, .toast-pill__toast:focus-within .toast-pill__timer { animation-play-state: paused; }
 @keyframes toast-pill-drain { to { transform: scaleX(0); } }
 @media (max-width: 480px) { .toast-pill { inset-inline: 8px; width: auto; max-width: none; margin-inline: 0; } }
-.toast-pill__toast { padding-inline: 16px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 26px; background: var(--bg, #fff); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
+.toast-pill__toast { padding-inline: 16px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(26px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); }
 .toast-pill :is(.toast-pill__action, .toast-pill__close) { border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .toast-pill__toast { animation: none; } .toast-pill__timer { animation: none; } .toast-pill__spin { animation-duration: 2.4s; } .toast-pill :is(.toast-pill__action, .toast-pill__close) { transition: none; } }
 @media (forced-colors: active) { .toast-pill__toast { border: 1px solid CanvasText; } .toast-pill__icon { color: CanvasText; } .toast-pill :is(.toast-pill__action, .toast-pill__close):focus-visible { outline-color: Highlight; } .toast-pill__timer { background: CanvasText; forced-color-adjust: none; } }

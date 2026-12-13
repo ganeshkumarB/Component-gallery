@@ -1,5 +1,5 @@
 /* UI Gallery · Date pickers · Mono · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-mono */
-.date-mono { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_h: 36px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-mono { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: calc(8px * var(--rounding, 1)); --_dr: 8px; --_h: 36px; --_fr: calc(6px * var(--rounding, 1)); --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-mono--range { width: 320px; }
 .date-mono__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-mono__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -7,7 +7,7 @@
 .date-mono__field:focus-visible { outline: none; }
 .date-mono__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
 .date-mono__dash { flex: none; color: var(--muted, #666e7b); }
-.date-mono__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-mono__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-mono__toggle:hover, .date-mono__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-mono__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-mono__toggle:disabled { cursor: not-allowed; }
@@ -24,7 +24,7 @@
 @keyframes date-mono-in { from { opacity: 0; transform: translateY(-4px); } }
 .date-mono__head { display: flex; align-items: center; gap: 8px; }
 .date-mono__month { flex: 1; font-size: calc(14px * var(--_k)); font-weight: 600; text-align: center; }
-.date-mono__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.date-mono__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); cursor: pointer; }
 .date-mono__nav:hover { background: var(--bg-2, #f4f5f7); }
 .date-mono__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-mono:dir(rtl) .date-mono__nav svg { transform: scaleX(-1); }
@@ -47,7 +47,7 @@
 .date-mono__presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .date-mono__preset { min-height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 12px; cursor: pointer; }
 .date-mono__foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line, #e5e7eb); }
-.date-mono__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.date-mono__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
 .date-mono__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 :is(.date-mono__preset, .date-mono__btn):hover { background: var(--bg-2, #f4f5f7); }
 .date-mono__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
@@ -59,6 +59,6 @@
 .date-mono__control { border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
 .date-mono__control:hover { border-color: var(--fg, #111318); }
 .date-mono:has(.date-mono__field:focus-visible) .date-mono__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.date-mono__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }
+.date-mono__pop { border: 1px solid var(--line, #e5e7eb); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }
 @media (prefers-reduced-motion: reduce) { .date-mono__pop { animation: none; } .date-mono__control, .date-mono__toggle, .date-mono__day { transition: none; } :is(.date-mono__preset, .date-mono__btn, .date-mono__day, .date-mono__nav):active { transform: none; } }
 @media (forced-colors: active) { .date-mono__control, .date-mono__pop { border: 1px solid CanvasText; } .date-mono__cell--sel .date-mono__day, .date-mono__cell--start .date-mono__day, .date-mono__cell--end .date-mono__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-mono__cell--in, .date-mono__cell--start, .date-mono__cell--end { background: none; } .date-mono__cell--in .date-mono__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-mono__day[aria-current="date"] { border: 1px solid CanvasText; } }

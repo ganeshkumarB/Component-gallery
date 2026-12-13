@@ -5,7 +5,7 @@
 .check-soft__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
 .check-soft__list { display: grid; gap: 2px; }
 .check-soft__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
-.check-soft__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 4px; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s;  }
+.check-soft__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s;  }
 .check-soft__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
 .check-soft__input:checked { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
 .check-soft__input:checked::before { transform: rotate(45deg) scale(1); }
@@ -39,7 +39,7 @@
 .check-soft__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
 @media (prefers-reduced-motion: reduce) { .check-soft__input, .check-soft__input::before, .check-soft__option { transition: none; } .check-soft__option:active .check-soft__input:not(:disabled) { transform: none; } }
 @media (forced-colors: active) { .check-soft__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-soft__input:checked, .check-soft__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-soft__input:disabled { border-color: GrayText; } .check-soft__input:focus-visible { outline-color: Highlight; } }
-.check-soft__option { padding: 6px 10px; border-radius: 6px; transition: background-color .15s; }
+.check-soft__option { padding: 6px 10px; border-radius: calc(6px * var(--rounding, 1)); transition: background-color .15s; }
 .check-soft__option:hover:not(:has(.check-soft__input:checked)):not(:has(.check-soft__input:disabled)) { background: var(--bg-2, #f4f5f7); }
 .check-soft__option:has(.check-soft__input:disabled) { background: transparent; }
 .check-soft__option:has(.check-soft__input:checked) { background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); }

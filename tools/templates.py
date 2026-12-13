@@ -6,6 +6,7 @@ The looks are rendered by their models, so a template changes when a look does. 
 only thing written here, and it reads the same tokens as the looks."""
 
 import html as H
+import rounding
 
 APP_NAV = [
     {"label": "", "items": [
@@ -80,7 +81,7 @@ def make(comps, tokens_css, script_src):
                 continue
             seen.add((slug, lid))
             M = comps[slug]["model"]
-            css.append(f"/* {comps[slug]['name']} · {next(x for x in M.LOOKS if x['id'] == lid)['name']} */\n" + M.look_css(next(x for x in M.LOOKS if x["id"] == lid)).strip())
+            css.append(f"/* {comps[slug]['name']} · {next(x for x in M.LOOKS if x['id'] == lid)['name']} */\n" + rounding.apply(M.look_css(next(x for x in M.LOOKS if x["id"] == lid)).strip()))
             js = (getattr(M, "JS", None) or {}).get("file")
             if js and js not in scripts:
                 scripts.append(js)

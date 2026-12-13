@@ -1,9 +1,9 @@
 /* UI Gallery · theme panel. Restyles every preview through the design tokens: accent (with the text colour
-   on it picked for contrast, and a dark-mode shade derived from it), light or dark, density, font and
+   on it picked for contrast, and a dark-mode shade derived from it), light or dark, density, corners, font and
    direction. Kept per browser; exports a tokens.css with the chosen values. */
 (function () {
   "use strict";
-  var KEY = "ug-custom", DEF = { accent: "#2f62e8", density: "1", font: "", dir: "ltr" };
+  var KEY = "ug-custom", DEF = { accent: "#2f62e8", density: "1", rounding: "1", font: "", dir: "ltr" };
   var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
   var BG = { light: "#ffffff", dark: "#0a0d14" }, INK = "#0a0d14";
   var state = read(), panel, opener, styleEl, readOut;
@@ -34,8 +34,8 @@
   function decl(o) { return Object.keys(o).map(function (k) { return "--" + k + ": " + o[k] + ";"; }).join(" "); }
   function apply() {
     var p = palette(), d = state.density, css = "";
-    if (state.accent.toLowerCase() !== DEF.accent || d !== DEF.density) {
-      var den = d !== DEF.density ? " --density: " + d + ";" : "";
+    if (state.accent.toLowerCase() !== DEF.accent || d !== DEF.density || state.rounding !== DEF.rounding) {
+      var den = (d !== DEF.density ? " --density: " + d + ";" : "") + (state.rounding !== DEF.rounding ? " --rounding: " + state.rounding + ";" : "");
       css += ':root, .insp__canvas[data-preview="light"] { ' + decl(p.light) + den + " }\n";
       css += ':root[data-theme="dark"], .insp__canvas[data-preview="dark"] { ' + decl(p.dark) + den + " }\n";
     }
@@ -63,7 +63,7 @@
   /* ---- export */
   function tokensCss(t) {
     var p = palette(), out = ["/* UI Gallery tokens with your theme. Light by default; dark follows the system, or set data-theme on <html>. */"];
-    function block(mode) { var v = Object.assign({}, t[mode], p[mode], { density: +state.density }); return Object.keys(v).map(function (k) { return "  --" + k + ": " + v[k] + ";"; }).join("\n"); }
+    function block(mode) { var v = Object.assign({}, t[mode], p[mode], { density: +state.density, rounding: +state.rounding }); return Object.keys(v).map(function (k) { return "  --" + k + ": " + v[k] + ";"; }).join("\n"); }
     out.push(":root {\n" + block("light") + "\n  color-scheme: light;\n}");
     out.push('@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n' + block("dark").replace(/^/gm, "  ") + "\n    color-scheme: dark;\n  }\n}");
     out.push(':root[data-theme="dark"] {\n' + block("dark") + "\n  color-scheme: dark;\n}");
@@ -81,7 +81,7 @@
   /* ---- panel */
   function sync() {
     function check(name, v) { var r = panel.querySelector('input[name="' + name + '"][value="' + v + '"]'); Array.prototype.forEach.call(panel.querySelectorAll('input[name="' + name + '"]'), function (x) { x.checked = x === r; }); }
-    check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-font", state.font); check("tp-dir", state.dir);
+    check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir);
     check("tp-mode", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     panel.querySelector("[data-tp-custom]").value = state.accent;
     panel.querySelector(".tp__sw--custom").classList.toggle("is-on", !panel.querySelector('input[name="tp-accent"]:checked'));
@@ -102,6 +102,7 @@
       if (t.name === "tp-accent") state.accent = t.value;
       else if (t.matches("[data-tp-custom]")) state.accent = t.value;
       else if (t.name === "tp-density") state.density = t.value;
+      else if (t.name === "tp-rounding") state.rounding = t.value;
       else if (t.name === "tp-font") state.font = t.value;
       else if (t.name === "tp-dir") state.dir = t.value;
       else if (t.name === "tp-mode") { var tb = document.querySelector("[data-theme-toggle]"); if (tb && (document.documentElement.dataset.theme === "dark") !== (t.value === "dark")) tb.click(); }

@@ -73,8 +73,14 @@ def load():
             elif kind == "number":
                 if isinstance(v, bool) or not isinstance(v, (int, float)):
                     raise ValueError(f"{mode}.{n}: '{v}' is not a number")
+            elif kind == "dimension":
+                if not (isinstance(v, str) and re.match(r"^\d+(\.\d+)?(px|rem)$", v)):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a px or rem size")
+            elif kind == "shadow":
+                if not (isinstance(v, str) and v.strip() and ";" not in v):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a box-shadow value")
             else:
-                raise ValueError(f"{mode}.{n}: type {kind!r} is not supported (color, number)")
+                raise ValueError(f"{mode}.{n}: type {kind!r} is not supported (color, number, dimension, shadow)")
             data[mode][n] = v
             data.setdefault("type", {})[n] = kind
             m = REF.match(sem[n]["value"]) if isinstance(sem[n]["value"], str) else None
@@ -95,9 +101,13 @@ def declarations(values, indent="  "):
 def tailwind_preset(t):
     """Tailwind v3 preset: the colour tokens as utilities (bg-accent, text-muted, border-line…), read from tokens.css."""
     rows = [f'      {json.dumps(n)}: "var(--{n}, {t["light"][n]})",' for n in t["names"] if t["type"].get(n, "color") == "color"]
+    def group(prefix, key):
+        r = [f'        {json.dumps(n[len(prefix):])}: "var(--{n}, {t["light"][n]})",' for n in t["names"] if n.startswith(prefix) and t["type"][n] in ("dimension", "shadow")]
+        return f"      {key}: {{\n" + "\n".join(r) + "\n      },\n" if r else ""
     return ("/* UI Gallery tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.\n"
             "   module.exports = { presets: [require(\"ui-gallery-css/tailwind.preset.js\")] } */\n"
-            "module.exports = {\n  theme: {\n    extend: {\n      colors: {\n" + "\n".join(rows) + "\n      },\n    },\n  },\n};\n")
+            "module.exports = {\n  theme: {\n    extend: {\n      colors: {\n" + "\n".join(rows) + "\n      },\n"
+            + group("radius-", "borderRadius") + group("text-", "fontSize") + group("shadow-", "boxShadow") + "    },\n  },\n};\n")
 
 
 def tailwind_theme(t):
@@ -105,7 +115,10 @@ def tailwind_theme(t):
     rows = [f"  --color-{n}: var(--{n}, {t['light'][n]});" for n in t["names"] if t["type"].get(n, "color") == "color"]
     return ("/* UI Gallery tokens for Tailwind v4: @import \"tailwindcss\"; @import \"./tokens.css\"; @import \"./tailwind.css\";\n"
             "   Gives bg-accent, text-muted, border-line and the rest; dark mode follows tokens.css. */\n"
-            "@theme inline {\n" + "\n".join(rows) + "\n}\n")
+            "@theme inline {\n" + "\n".join(rows) + "\n}\n"
+            "/* Corners, type sizes and shadows use Tailwind's own names (rounded-md, text-sm, shadow-lg). tokens.css sets the\n"
+            "   same variables at run time, so its values, and its dark shadows, win over these defaults. */\n"
+            "@theme {\n" + "\n".join(f"  --{n}: {t['light'][n]};" for n in t["names"] if t["type"][n] in ("dimension", "shadow")) + "\n}\n")
 
 
 def public_css(t):

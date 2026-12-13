@@ -1,5 +1,5 @@
 /* UI Gallery · Date pickers · Compact · https://ganeshkumarb.github.io/Component-gallery/datepicker/#look-compact */
-.date-compact { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; --_cell: 32px; --_h: 32px; --_fr: 6px; --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.date-compact { --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: calc(8px * var(--rounding, 1)); --_dr: 8px; --_cell: 32px; --_h: 32px; --_fr: calc(6px * var(--rounding, 1)); --_dr: 4px; position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .date-compact--range { width: 320px; }
 .date-compact__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .date-compact__control { display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }
@@ -7,7 +7,7 @@
 .date-compact__field:focus-visible { outline: none; }
 .date-compact__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
 .date-compact__dash { flex: none; color: var(--muted, #666e7b); }
-.date-compact__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.date-compact__toggle { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
 .date-compact__toggle:hover, .date-compact__toggle[aria-expanded="true"] { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
 .date-compact__toggle:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact__toggle:disabled { cursor: not-allowed; }
@@ -24,7 +24,7 @@
 @keyframes date-compact-in { from { opacity: 0; transform: translateY(-4px); } }
 .date-compact__head { display: flex; align-items: center; gap: 8px; }
 .date-compact__month { flex: 1; font-size: calc(14px * var(--_k)); font-weight: 600; text-align: center; }
-.date-compact__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); cursor: pointer; }
+.date-compact__nav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); cursor: pointer; }
 .date-compact__nav:hover { background: var(--bg-2, #f4f5f7); }
 .date-compact__nav:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact:dir(rtl) .date-compact__nav svg { transform: scaleX(-1); }
@@ -47,7 +47,7 @@
 .date-compact__presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .date-compact__preset { min-height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 12px; cursor: pointer; }
 .date-compact__foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line, #e5e7eb); }
-.date-compact__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.date-compact__btn { min-height: 32px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
 .date-compact__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 :is(.date-compact__preset, .date-compact__btn):hover { background: var(--bg-2, #f4f5f7); }
 .date-compact__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
@@ -60,6 +60,6 @@
 .date-compact__control:hover { border-color: var(--fg, #111318); }
 .date-compact:has(.date-compact__field:focus-visible) .date-compact__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .date-compact__toggle { width: 28px; height: 28px; }
-.date-compact__pop { gap: 6px; padding: 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); box-shadow: 0 8px 20px -6px rgba(16, 24, 40, .18); }
+.date-compact__pop { gap: 6px; padding: 8px; border: 1px solid var(--line, #e5e7eb); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 8px 20px -6px rgba(16, 24, 40, .18); }
 @media (prefers-reduced-motion: reduce) { .date-compact__pop { animation: none; } .date-compact__control, .date-compact__toggle, .date-compact__day { transition: none; } :is(.date-compact__preset, .date-compact__btn, .date-compact__day, .date-compact__nav):active { transform: none; } }
 @media (forced-colors: active) { .date-compact__control, .date-compact__pop { border: 1px solid CanvasText; } .date-compact__cell--sel .date-compact__day, .date-compact__cell--start .date-compact__day, .date-compact__cell--end .date-compact__day { background: Highlight; color: HighlightText; forced-color-adjust: none; } .date-compact__cell--in, .date-compact__cell--start, .date-compact__cell--end { background: none; } .date-compact__cell--in .date-compact__day { outline: 1px dashed CanvasText; outline-offset: -3px; } .date-compact__day[aria-current="date"] { border: 1px solid CanvasText; } }

@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 
 import behaviour
+import rounding
 import complete
 import templates
 import tokens
@@ -118,6 +119,8 @@ def load_components(only=None):
         spec.loader.exec_module(mod)
         comp = dict(mod.COMPONENT)
         comp["styles"] = behaviour.apply(comp, list(mod.STYLES))
+        for st in comp["styles"]:
+            st["css"] = rounding.apply(st.get("css", ""))
         comp["model"] = getattr(mod, "MODEL", None)  # complete components (see tools/complete.py)
         comps.append(comp)
     comps.sort(key=lambda c: (ORDER.index(c["slug"]) if c["slug"] in ORDER else 99, c["slug"]))
@@ -208,6 +211,7 @@ def theme_reach(comps):
     looks = [s for c in comps for s in c["styles"] if s.get("look")]
     return dict(n=len(looks), accent=sum("var(--accent" in s["css"] for s in looks),
                 density=sum("var(--density" in s["css"] for s in looks),
+                rounding=sum("var(--rounding" in s["css"] for s in looks),
                 font=sum(not re.search(r"font-family\s*:\s*(?!inherit)|font\s*:[^;]*(mono|serif|sans|Geist|ui-)", s["css"]) for s in looks))
 
 
@@ -224,9 +228,10 @@ def theme_panel(rel, comps):
   </fieldset>
   <fieldset class="tp__sec"><legend>Mode</legend><div class="insp__picks">{picks("tp-mode", [("light", "Light"), ("dark", "Dark")], "")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Density</legend><div class="insp__picks">{picks("tp-density", [("0.9", "Compact"), ("1", "Default"), ("1.1", "Comfortable")], "1")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Corners</legend><div class="insp__picks">{picks("tp-rounding", [("0", "Sharp"), ("1", "Default"), ("1.5", "Round")], "1")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Font</legend><div class="insp__picks">{picks("tp-font", FONTS, "")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Direction</legend><div class="insp__picks">{picks("tp-dir", [("ltr", "Left to right"), ("rtl", "Right to left")], "ltr")}</div></fieldset>
-  <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density and {r["font"]} the font; the rest keep a palette, spacing or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
+  <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
   <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
 </section>'''
 

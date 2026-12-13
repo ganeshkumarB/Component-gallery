@@ -483,8 +483,10 @@
     var els = sp.querySelectorAll('button, a[href], input:not([type="hidden"]), [role="tab"], [role="switch"], summary, [tabindex="0"]');
     for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.width > 4 && r.height > 4 && !els[i].disabled) return els[i]; } return null;
   }
+  /* a look's demo frame: a card's canvas on a component page, a tile's canvas on the overview */
+  function frameOf(box) { return box && box.querySelector(box.classList.contains("ov") ? ".ov__canvas" : ".canvas"); }
   function play(card) {
-    var canvas = card.querySelector(".canvas"), sp = canvas && canvas.querySelector(".specimen"); if (!sp) return null;
+    var canvas = frameOf(card), sp = canvas && canvas.querySelector(".specimen"); if (!sp) return null;
     var el = targetIn(sp); if (!el) return null;
     var loading = loadingCell(card), stop = false, timers = [], away = null;
     function show() { if (!loading || away) return; away = document.createDocumentFragment(); while (sp.firstChild) away.appendChild(sp.firstChild); sp.innerHTML = loading; }
@@ -509,12 +511,13 @@
     loop();
     return function () { stop = true; timers.forEach(clearTimeout); delete sp.dataset.force; back(); cur.remove(); };
   }
-  /* the card's name link covers the whole card (a click opens the Inspector), so the pointer's position says when it's over the demo */
+  /* the card's name link covers the whole card (a click opens the Inspector; on the overview, the component), so the pointer's
+     position says when it's over the demo */
   var hov = null;
   function leave() { if (!hov) return; clearTimeout(hov.t); if (hov.stop) hov.stop(); hov = null; }
   document.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse" || !fine.matches || still()) { leave(); return; }
-    var card = e.target.closest && e.target.closest(".card"), canvas = card && card.querySelector(".canvas"), r = canvas && canvas.getBoundingClientRect();
+    var card = e.target.closest && e.target.closest(".card, .ov"), canvas = frameOf(card), r = canvas && canvas.getBoundingClientRect();
     var inside = r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     if (!inside) { leave(); return; }
     if (hov && hov.canvas === canvas) return;

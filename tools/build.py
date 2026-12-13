@@ -555,6 +555,8 @@ def overview_css(comps):
     for c in comps:
         s = overview_pick(c)
         out += [f"/* {c['name']} · {s['name']} */", s["css"].strip()]
+        if s.get("look") and c.get("model"):  # hover and press drawn on demand, for the cursor that plays a tile (demos.js)
+            out.append(complete.forced_css(s["css"], getattr(c["model"], "FORCE_FIRST", None)))
     return "\n".join(out) + "\n"
 
 
@@ -597,6 +599,7 @@ def overview_page(comps):
 </div></div>
 <script src="assets/js/gallery.js?v={VER}" defer></script>
 <script src="assets/js/overview.js?v={VER}" defer></script>
+<script src="assets/js/demos.js?v={VER}" defer></script>
 </body>
 </html>
 '''

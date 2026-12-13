@@ -1,0 +1,64 @@
+/* UI Gallery · Inline edit · Brutalist · https://ganeshkumarb.github.io/Component-gallery/inline/#look-brutalist */
+.ie-brutalist { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--_muted); --_ring: var(--_accent); --_r: 6px; --_h: calc(36px * var(--_k)); position: relative; box-sizing: border-box; display: grid; gap: calc(4px * var(--_k)); width: 320px; max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; }
+.ie-brutalist--compact { --_k: calc(.85 * var(--density, 1)); }
+.ie-brutalist__label { justify-self: start; color: var(--_muted); font-size: 12px; font-weight: 500; line-height: 16px; overflow-wrap: anywhere; }
+.ie-brutalist__view { display: flex; align-items: flex-start; gap: calc(4px * var(--_k)); min-width: 0; }
+.ie-brutalist__view[hidden], .ie-brutalist__editor[hidden], .ie-brutalist__btn[hidden] { display: none; }
+.ie-brutalist__value { min-width: 0; padding-block: calc((var(--_h) - 20px) / 2); overflow-wrap: anywhere; white-space: pre-line; }
+.ie-brutalist__value--empty { color: var(--_muted); font-style: italic; }
+.ie-brutalist[data-open="value"] .ie-brutalist__value { cursor: pointer; }
+.ie-brutalist__edit { flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); height: var(--_h); padding: 0; border: 1px solid transparent; border-radius: var(--_r); background: transparent; color: var(--_muted); font: inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; }
+.ie-brutalist__edit:hover, .ie-brutalist__view:hover .ie-brutalist__edit { background: var(--_bg2); color: var(--_fg); }
+.ie-brutalist__edit:active { background: color-mix(in srgb, var(--_fg) 12%, var(--_bg)); }
+.ie-brutalist__edit:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.ie-brutalist__lock { flex: none; display: grid; place-items: center; width: var(--_h); height: var(--_h); color: var(--_muted); }
+.ie-brutalist__reason { margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.ie-brutalist--ro .ie-brutalist__value { user-select: text; }
+.ie-brutalist__editor { display: grid; gap: calc(6px * var(--_k)); min-width: 0; }
+.ie-brutalist__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6px * var(--_k)); }
+.ie-brutalist__field { flex: 1 1 140px; box-sizing: border-box; min-width: 0; min-height: var(--_h); margin: 0; padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; transition: border-color .15s, box-shadow .15s; }
+.ie-brutalist__field:is(textarea) { flex-basis: 100%; min-height: calc(var(--_h) * 2.4); padding-block: calc(7px * var(--_k)); line-height: 20px; resize: vertical; }
+.ie-brutalist__field:hover:not([readonly]) { border-color: var(--_fg); }
+.ie-brutalist__field:focus-visible { outline: 2px solid var(--_ring); outline-offset: 1px; }
+.ie-brutalist__field[aria-invalid="true"] { border-color: var(--_danger); box-shadow: inset 0 0 0 1px var(--_danger); }
+.ie-brutalist__field[aria-invalid="true"]:focus-visible { outline-color: var(--_danger); }
+.ie-brutalist__field[readonly] { background: var(--_bg2); color: var(--_muted); cursor: progress; }
+.ie-brutalist__field:disabled { background: var(--_bg2); color: var(--_muted); cursor: not-allowed; }
+.ie-brutalist__actions { display: flex; flex-wrap: wrap; gap: calc(6px * var(--_k)); }
+.ie-brutalist__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); min-height: var(--_h); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }
+.ie-brutalist__btn--icon { padding: 0; }
+.ie-brutalist__btn:hover:not([aria-disabled="true"]) { background: var(--_bg2); }
+.ie-brutalist__btn:active:not([aria-disabled="true"]) { transform: translateY(1px); }
+.ie-brutalist__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.ie-brutalist__btn--save { border-color: var(--_accent); background: var(--_accent); color: var(--_on); }
+.ie-brutalist__btn--save:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_accent) 86%, var(--_fg)); }
+.ie-brutalist__btn[aria-disabled="true"], .ie-brutalist__btn:disabled { opacity: .6; cursor: progress; }
+.ie-brutalist__hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; color: var(--_muted); font-size: 12px; line-height: 18px; }
+.ie-brutalist__key { padding: 0 5px; border: 1px solid var(--_line); border-bottom-width: 2px; border-radius: 4px; background: var(--_bg2); color: var(--_fg); font: inherit; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.ie-brutalist__msg { display: flex; gap: 6px; margin: 0; color: color-mix(in srgb, var(--_danger) 80%, var(--_fg)); font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.ie-brutalist__msg svg { flex: none; margin-top: 1px; }
+.ie-brutalist[data-state="conflict"] .ie-brutalist__msg { color: var(--_fg); }
+.ie-brutalist[data-state="conflict"] .ie-brutalist__msg svg { color: var(--_warn); }
+.ie-brutalist[data-state="conflict"] .ie-brutalist__hint { display: none; }
+.ie-brutalist__status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; transition: opacity .5s; }
+.ie-brutalist__status:empty, .ie-brutalist[data-state="error"] .ie-brutalist__status, .ie-brutalist[data-state="failed"] .ie-brutalist__status, .ie-brutalist[data-state="conflict"] .ie-brutalist__status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ie-brutalist__status svg { flex: none; width: 14px; height: 14px; }
+.ie-brutalist[data-state="saved"] .ie-brutalist__status { color: color-mix(in srgb, var(--_success) 80%, var(--_fg)); font-weight: 500; }
+.ie-brutalist__status[data-fade] { opacity: 0; }
+.ie-brutalist__spin { flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: ie-brutalist-spin .7s linear infinite; }
+@keyframes ie-brutalist-spin { to { transform: rotate(1turn); } }
+.ie-brutalist[data-state="saving"] .ie-brutalist__field { cursor: progress; }
+.ie-brutalist[data-state="saved"] .ie-brutalist__value { border-radius: 4px; animation: ie-brutalist-flash 1.6s ease-out; }
+@keyframes ie-brutalist-flash { from { background-color: color-mix(in srgb, var(--_success) 20%, transparent); } }
+@media (pointer: coarse) { .ie-brutalist__edit, .ie-brutalist__btn, .ie-brutalist__field:not(textarea) { min-height: 44px; } .ie-brutalist__edit, .ie-brutalist__btn--icon { min-width: 44px; } .ie-brutalist__edit { height: 44px; } }
+.ie-brutalist { --_bg: #fffdf5; --_bg2: #f1ead2; --_fg: #111111; --_muted: #4d4a42; --_line: #111111; --_accent: #111111; --_on: #fffdf5; --_danger: #b42318; --_success: #067647; --_warn: #b54708; --_edge: #111111; --_ring: #2f62e8; --_r: 0; color-scheme: light; width: 340px; padding: calc(14px * var(--_k)); border: 2px solid #111111; background: var(--_bg); box-shadow: 5px 5px 0 #111111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.ie-brutalist__label { color: var(--_fg); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ie-brutalist__edit { gap: 6px; padding-inline: calc(10px * var(--_k)); border: 2px solid #111111; color: var(--_fg); font-weight: 700; }
+.ie-brutalist__view:hover .ie-brutalist__edit, .ie-brutalist__edit:hover { background: #ffd60a; }
+.ie-brutalist__field { border-width: 2px; }
+.ie-brutalist__btn { border: 2px solid #111111; box-shadow: 3px 3px 0 #111111; font-weight: 700; }
+.ie-brutalist__btn--save { background: #ffd60a; color: #111111; }
+.ie-brutalist__btn--save:hover:not([aria-disabled="true"]) { background: #ffe34d; }
+.ie-brutalist__btn:active:not([aria-disabled="true"]) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }
+@media (prefers-reduced-motion: reduce) { .ie-brutalist__spin { animation: none; border-inline-end-color: currentColor; border-style: dotted; } .ie-brutalist[data-state="saved"] .ie-brutalist__value { animation: none; } .ie-brutalist__status, .ie-brutalist__edit, .ie-brutalist__btn, .ie-brutalist__field, .ie-brutalist__value { transition: none; } .ie-brutalist__btn:active:not([aria-disabled="true"]) { transform: none; } }
+@media (forced-colors: active) { .ie-brutalist__field, .ie-brutalist__btn, .ie-brutalist__edit { border: 1px solid ButtonText; } .ie-brutalist__btn--save { border-width: 2px; } .ie-brutalist__field[aria-invalid="true"] { border-width: 2px; } .ie-brutalist__key { border-color: CanvasText; } .ie-brutalist__edit { opacity: 1; } .ie-brutalist__edit:focus-visible, .ie-brutalist__field:focus-visible, .ie-brutalist__btn:focus-visible { outline: 2px solid Highlight; } }

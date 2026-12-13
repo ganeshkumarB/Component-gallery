@@ -77,8 +77,9 @@ GROUPS = [
     ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
+    ("Workflows", ["comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar"]
+ORDER = ["button", "split", "toolbar", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "toggle", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {

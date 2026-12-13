@@ -82,5 +82,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Activity timelines | `css/timeline.css` | 9 | – |
 | Calendars | `css/calendar.css` | 6 | `js/calendar.js` |
 | Top app bars | `css/appbar.css` | 6 | `js/appbar.js` |
+| Inline edit | `css/inline.css` | 6 | `js/inline.js` |
+| Permission matrices | `css/permissions.css` | 7 | `js/permissions.js` |
+| Notification centres | `css/notifications.css` | 7 | – |
+| Comment threads | `css/comments.css` | 8 | `js/comments.js` |
+| Kanban boards | `css/kanban.css` | 6 | `js/kanban.js` |
 
 MIT licensed.

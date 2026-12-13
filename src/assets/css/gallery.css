@@ -595,6 +595,29 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* a date picker's calendar is placed under its field; in the gallery it sits in the flow so the canvas fits it */
 .specimen [data-ug="datepicker"] > [role="dialog"] { position: relative; inset: auto; margin-top: 2px; }
 .specimen > [data-ug="datepicker"]:has(> [role="dialog"]:not([hidden])) { width: auto; }
+:where(.specimen:has(> [data-ug="kanban"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [data-ug="kanban"]) { grid-template-columns: minmax(0, 1fr); }
+.insp__spec:has(> [data-ug="kanban"]) { width: min(1000px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [data-ug="kanban"]) { width: 340px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [data-ug="kanban"]) { width: calc(100% - 48px); }
+.matrix .specimen:has(> [data-ug="kanban"]) { width: 640px; }
+.anat:has(.anat__demo [data-ug="kanban"]) { grid-template-columns: minmax(0, 1fr); }
+.anat__demo .specimen > [data-ug="kanban"] { width: 100%; }
+/* notification centres: the panel takes the specimen's width, up to its own max-width */
+:where(.specimen:has(> section[class^="notif-"])) { width: 100%; }
+.anat__demo .specimen > section[class^="notif-"] { width: 100%; }
+.matrix .specimen:has(> section[class^="notif-"]) { width: 360px; }
+.insp__spec:has(> section[class^="notif-"]) { width: min(400px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> section[class^="notif-"]) { width: 260px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> section[class^="notif-"]) { width: calc(100% - 48px); }
+.insp__spec:has(> [class^="perm-"][data-ug="permissions"]) { width: min(760px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="perm-"][data-ug="permissions"]) { width: 340px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="perm-"][data-ug="permissions"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="perm-"][data-ug="permissions"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="perm-"][data-ug="permissions"]) { grid-template-columns: minmax(0, 1fr); }
+.card .canvas:has(> .specimen > [class^="perm-"][data-ug="permissions"]) { padding-inline: 16px; }
+.anat__demo .specimen > [class^="perm-"][data-ug="permissions"] { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .dd .canvas):has(> .specimen > [class^="ie-"]) { grid-template-columns: minmax(0, 1fr); }
 /* toolbar: room for tooltips under the bar in matrix cells */
 .matrix .specimen:has(> [data-ug="toolbar"]) { padding-block-end: 36px; }
 /* toolbar: the bar takes the canvas width, so overflow is measured against the container and not the content */
@@ -626,6 +649,12 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat:has(.anat__demo [data-ug="calendar"]) { grid-template-columns: minmax(0, 1fr); }
 .anat__demo .specimen > [data-ug="calendar"] { width: 100%; }
 :where(.specimen:has(> [class^="stat-"])) { width: 100%; }
+/* list rows measure themselves (container query), so their specimen needs a width or it collapses to 0 */
+:where(.specimen:has(> [class^="list-"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [class^="list-"]) { grid-template-columns: minmax(0, 1fr); }
+.insp__spec:has(> [class^="list-"]) { width: min(560px, 100% - 48px); }
+.anat__demo .specimen > [class^="list-"] { width: 100%; }
+.matrix .specimen:has(> [class^="list-"]) { width: 360px; }
 /* patterns that cap themselves with max-width: 100% need a specimen with a width to cap against */
 :where(.specimen:has(> .list-connect-rows, > .tl-field-history, > .tl-text-diff)) { width: 100%; }
 :is(.card .canvas, .insp__canvas):has(> .specimen > :is(.list-connect-rows, .tl-field-history, .tl-text-diff)) { grid-template-columns: minmax(0, 1fr); }

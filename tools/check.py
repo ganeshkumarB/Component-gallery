@@ -258,6 +258,31 @@ COMPLETE = {
         edges={"long-label", "translation", "rtl", "keyboard", "fields", "separators", "overflow", "disabled-item", "tooltips",
                "not-colour", "vertical", "sticky", "permission", "toolbar-or-buttons", "forced-colors"},
     ),
+    "inline": dict(
+        states={"default", "hover", "focus", "editing", "saving", "saved", "error", "failed", "conflict", "empty", "readonly"},
+        edges={"long", "translation", "rtl", "keyboard", "focus-return", "saving", "saved", "validation", "failed", "conflict",
+               "permission", "empty", "multiline", "click-away", "narrow"},
+    ),
+    "permissions": dict(
+        states={"default", "hover", "focus", "dirty", "saving", "saved", "error", "readonly", "loading"},
+        edges={"long-text", "translation", "rtl", "headers", "keyboard", "group-select", "locked", "inherited", "dependencies",
+               "risk", "unsaved", "sticky", "narrow", "readonly", "forced-colors"},
+    ),
+    "notifications": dict(
+        states={"default", "hover", "focus", "pressed", "unread", "marked", "arrived", "decided", "caught-up", "loading", "error"},
+        edges={"long-text", "translation", "rtl", "unread", "mark-all", "needs-action", "grouped", "system", "failed", "settings",
+               "caught-up", "loading", "load-error", "live-region", "keyboard"},
+    ),
+    "comments": dict(
+        states={"default", "hover", "focus", "pressed", "replying", "actions", "error", "sending", "failed", "resolved", "empty", "readonly", "loading"},
+        edges={"long-text", "translation", "rtl", "narrow", "formatting", "exact-time", "one-level", "resolve", "deleted", "sending",
+               "internal", "permission", "announce", "empty", "limit"},
+    ),
+    "kanban": dict(
+        states={"default", "hover", "focus", "pressed", "picked", "menu", "empty", "loading", "error"},
+        edges={"long-title", "translation", "rtl", "no-drag", "keyboard", "wip-limit", "not-colour", "blocked", "permission",
+               "empty-column", "collapsed", "many-cards", "loading", "error", "narrow"},
+    ),
 }
 SPEC_KEYS = ("use", "avoid", "anatomy", "keys", "sr", "responsive", "dos")
 

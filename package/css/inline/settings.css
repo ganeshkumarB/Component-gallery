@@ -1,0 +1,65 @@
+/* UI Gallery · Inline edit · Settings row · https://ganeshkumarb.github.io/Component-gallery/inline/#look-settings */
+.ie-settings { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--_muted); --_ring: var(--_accent); --_r: 6px; --_h: calc(36px * var(--_k)); position: relative; box-sizing: border-box; display: grid; gap: calc(4px * var(--_k)); width: 320px; max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; }
+.ie-settings--compact { --_k: calc(.85 * var(--density, 1)); }
+.ie-settings__label { justify-self: start; color: var(--_muted); font-size: 12px; font-weight: 500; line-height: 16px; overflow-wrap: anywhere; }
+.ie-settings__view { display: flex; align-items: flex-start; gap: calc(4px * var(--_k)); min-width: 0; }
+.ie-settings__view[hidden], .ie-settings__editor[hidden], .ie-settings__btn[hidden] { display: none; }
+.ie-settings__value { min-width: 0; padding-block: calc((var(--_h) - 20px) / 2); overflow-wrap: anywhere; white-space: pre-line; }
+.ie-settings__value--empty { color: var(--_muted); font-style: italic; }
+.ie-settings[data-open="value"] .ie-settings__value { cursor: pointer; }
+.ie-settings__edit { flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); height: var(--_h); padding: 0; border: 1px solid transparent; border-radius: var(--_r); background: transparent; color: var(--_muted); font: inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; }
+.ie-settings__edit:hover, .ie-settings__view:hover .ie-settings__edit { background: var(--_bg2); color: var(--_fg); }
+.ie-settings__edit:active { background: color-mix(in srgb, var(--_fg) 12%, var(--_bg)); }
+.ie-settings__edit:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.ie-settings__lock { flex: none; display: grid; place-items: center; width: var(--_h); height: var(--_h); color: var(--_muted); }
+.ie-settings__reason { margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.ie-settings--ro .ie-settings__value { user-select: text; }
+.ie-settings__editor { display: grid; gap: calc(6px * var(--_k)); min-width: 0; }
+.ie-settings__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6px * var(--_k)); }
+.ie-settings__field { flex: 1 1 140px; box-sizing: border-box; min-width: 0; min-height: var(--_h); margin: 0; padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; transition: border-color .15s, box-shadow .15s; }
+.ie-settings__field:is(textarea) { flex-basis: 100%; min-height: calc(var(--_h) * 2.4); padding-block: calc(7px * var(--_k)); line-height: 20px; resize: vertical; }
+.ie-settings__field:hover:not([readonly]) { border-color: var(--_fg); }
+.ie-settings__field:focus-visible { outline: 2px solid var(--_ring); outline-offset: 1px; }
+.ie-settings__field[aria-invalid="true"] { border-color: var(--_danger); box-shadow: inset 0 0 0 1px var(--_danger); }
+.ie-settings__field[aria-invalid="true"]:focus-visible { outline-color: var(--_danger); }
+.ie-settings__field[readonly] { background: var(--_bg2); color: var(--_muted); cursor: progress; }
+.ie-settings__field:disabled { background: var(--_bg2); color: var(--_muted); cursor: not-allowed; }
+.ie-settings__actions { display: flex; flex-wrap: wrap; gap: calc(6px * var(--_k)); }
+.ie-settings__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); min-height: var(--_h); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }
+.ie-settings__btn--icon { padding: 0; }
+.ie-settings__btn:hover:not([aria-disabled="true"]) { background: var(--_bg2); }
+.ie-settings__btn:active:not([aria-disabled="true"]) { transform: translateY(1px); }
+.ie-settings__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.ie-settings__btn--save { border-color: var(--_accent); background: var(--_accent); color: var(--_on); }
+.ie-settings__btn--save:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_accent) 86%, var(--_fg)); }
+.ie-settings__btn[aria-disabled="true"], .ie-settings__btn:disabled { opacity: .6; cursor: progress; }
+.ie-settings__hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; color: var(--_muted); font-size: 12px; line-height: 18px; }
+.ie-settings__key { padding: 0 5px; border: 1px solid var(--_line); border-bottom-width: 2px; border-radius: 4px; background: var(--_bg2); color: var(--_fg); font: inherit; font-size: 11px; line-height: 16px; white-space: nowrap; }
+.ie-settings__msg { display: flex; gap: 6px; margin: 0; color: color-mix(in srgb, var(--_danger) 80%, var(--_fg)); font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.ie-settings__msg svg { flex: none; margin-top: 1px; }
+.ie-settings[data-state="conflict"] .ie-settings__msg { color: var(--_fg); }
+.ie-settings[data-state="conflict"] .ie-settings__msg svg { color: var(--_warn); }
+.ie-settings[data-state="conflict"] .ie-settings__hint { display: none; }
+.ie-settings__status { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; transition: opacity .5s; }
+.ie-settings__status:empty, .ie-settings[data-state="error"] .ie-settings__status, .ie-settings[data-state="failed"] .ie-settings__status, .ie-settings[data-state="conflict"] .ie-settings__status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ie-settings__status svg { flex: none; width: 14px; height: 14px; }
+.ie-settings[data-state="saved"] .ie-settings__status { color: color-mix(in srgb, var(--_success) 80%, var(--_fg)); font-weight: 500; }
+.ie-settings__status[data-fade] { opacity: 0; }
+.ie-settings__spin { flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: ie-settings-spin .7s linear infinite; }
+@keyframes ie-settings-spin { to { transform: rotate(1turn); } }
+.ie-settings[data-state="saving"] .ie-settings__field { cursor: progress; }
+.ie-settings[data-state="saved"] .ie-settings__value { border-radius: 4px; animation: ie-settings-flash 1.6s ease-out; }
+@keyframes ie-settings-flash { from { background-color: color-mix(in srgb, var(--_success) 20%, transparent); } }
+@media (pointer: coarse) { .ie-settings__edit, .ie-settings__btn, .ie-settings__field:not(textarea) { min-height: 44px; } .ie-settings__edit, .ie-settings__btn--icon { min-width: 44px; } .ie-settings__edit { height: 44px; } }
+.ie-settings { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12px * var(--_k)); row-gap: calc(2px * var(--_k)); width: 440px; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--_line); border-radius: 10px; background: var(--_bg); }
+.ie-settings__label { grid-column: 1; color: var(--_fg); font-size: 13px; font-weight: 600; line-height: 18px; }
+.ie-settings__view { display: contents; }
+.ie-settings__value { grid-column: 1; padding-block: 0; color: var(--_muted); }
+.ie-settings__value:not(.ie-settings__value--empty) { color: var(--_fg); }
+.ie-settings__edit, .ie-settings__lock { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.ie-settings__edit { gap: 6px; padding-inline: calc(12px * var(--_k)); border-color: var(--_edge); color: var(--_fg); font-weight: 500; }
+.ie-settings__editor, .ie-settings__status, .ie-settings__reason { grid-column: 1 / -1; }
+.ie-settings__editor { margin-top: calc(8px * var(--_k)); }
+.ie-settings__actions { margin-inline-start: auto; }
+@media (prefers-reduced-motion: reduce) { .ie-settings__spin { animation: none; border-inline-end-color: currentColor; border-style: dotted; } .ie-settings[data-state="saved"] .ie-settings__value { animation: none; } .ie-settings__status, .ie-settings__edit, .ie-settings__btn, .ie-settings__field, .ie-settings__value { transition: none; } .ie-settings__btn:active:not([aria-disabled="true"]) { transform: none; } }
+@media (forced-colors: active) { .ie-settings__field, .ie-settings__btn, .ie-settings__edit { border: 1px solid ButtonText; } .ie-settings__btn--save { border-width: 2px; } .ie-settings__field[aria-invalid="true"] { border-width: 2px; } .ie-settings__key { border-color: CanvasText; } .ie-settings__edit { opacity: 1; } .ie-settings__edit:focus-visible, .ie-settings__field:focus-visible, .ie-settings__btn:focus-visible { outline: 2px solid Highlight; } }

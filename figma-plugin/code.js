@@ -146,7 +146,13 @@ async function buildText(n) {
   t.textAlignHorizontal = n.al || "LEFT";
   if (n.trunc) { t.textAutoResize = "HEIGHT"; t.textTruncation = "ENDING"; t.maxLines = Math.max(1, n.lines || 1); }
   if (n.auto === "WH") t.textAutoResize = "WIDTH_AND_HEIGHT";
-  else { t.textAutoResize = n.auto === "NONE" ? "NONE" : "HEIGHT"; t.resize(Math.max(1, n.w), Math.max(1, n.h)); }
+  else {
+    /* a one-line label was measured by the browser; Figma's text engine (or a stand-in font when the file
+       lacks the family) can come out a fraction wider, so the box gets at least the natural width and never wraps */
+    var w = n.w;
+    if ((n.lines || 1) === 1 && !n.trunc && n.auto !== "NONE") { t.textAutoResize = "WIDTH_AND_HEIGHT"; w = Math.max(w, Math.ceil(t.width)); }
+    t.textAutoResize = n.auto === "NONE" ? "NONE" : "HEIGHT"; t.resize(Math.max(1, w), Math.max(1, n.h));
+  }
   if (n.auto === "NONE") t.textAlignVertical = "CENTER";
   return t;
 }

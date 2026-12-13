@@ -73,6 +73,16 @@ None (`"allowedDomains": ["none"]` in the manifest). The tokens are built into `
 
 ## Checked before publishing
 
-- Tested in real Figma through the Figma connection: auto layout build, component set with variants, interactions
-  and variables. See the release notes for what passed.
-- Not tested: Figma's own review, and the plugin in FigJam or Slides (the manifest allows Figma design files only).
+Run in real Figma on 2026-12-13 (a draft file in a free team), with the plugin's own build code and payloads
+taken from the site's Figma copy buttons:
+
+- Variables: 43 added (19 primitives, 24 theme). The free plan allows one mode, so only Light was added and the
+  plugin says so. Dark mode needs a paid plan; not tested there.
+- Buttons/Solid: 6 variants, a Label text property, 4 interactions (Default: hover → Hover, press → Pressed,
+  Tab → Focus; Hover: press → Pressed). Fills bound to theme variables.
+- Toggles & switches/Pill: 8 variants, a Label property, 6 interactions, including click On ↔ Off. Disabled,
+  Saving and Couldn't save get none. 17 fills bound to variables.
+- Found and fixed: one-line labels wrapped because Figma measures text a fraction wider than the browser.
+  They now get at least their natural width.
+- Not tested: running the plugin from its own window (ui.html paste flow), Figma's review, dark mode on a
+  paid plan, FigJam and Slides (the manifest allows Figma design files only).

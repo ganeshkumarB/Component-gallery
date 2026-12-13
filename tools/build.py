@@ -5,7 +5,7 @@
     python3 tools/build.py button     # one component (plus the entry redirect)
 
 Reads styles/*.py (see styles/SCHEMA.md) and src/ (frame CSS, JS, fonts). Output:
-    docs/index.html                   redirect into the first component (there is no landing page)
+    docs/index.html                   the overview: every component as a tile, filtered by group
     docs/<slug>/index.html            one page per component
     docs/<slug>/styles.css            every style of that component, copy-ready
     docs/assets/…                     frame assets
@@ -182,10 +182,12 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     tcur = ' aria-current="page"' if current == "templates" else ""
     more = f'<p class="side__label">Start from</p><ul><li><a href="{rel}templates/"{tcur}><span>Page templates</span><span class="side__n">{len(templates.TEMPLATES)}</span></a></li></ul>'
-    nav = "".join(f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
+    hcur = ' aria-current="page"' if current == "home" else ""
+    nav = f'<ul class="side__top"><li><a href="{rel or "./"}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
+        f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 <aside class="side">
-  <a class="side__brand" href="{rel}{entry(comps)}/">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
+  <a class="side__brand" href="{rel or "./"}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <nav class="side__nav" aria-label="Components">{nav}{more}</nav>
   <div class="side__tools">
@@ -523,6 +525,78 @@ def entry_page(comps):
 '''
 
 
+# ---------------------------------------------------------------- overview (the site's front page)
+
+def picture(html):
+    """A specimen drawn as a picture: no tab stops, so the tile's one link is its only stop (the frame is role="img")."""
+    html = re.sub(r'\btabindex="0"', 'tabindex="-1"', html)
+    html = re.sub(r'\srole="(tablist|tab|tabpanel)"', '', html)  # so no tab script ever binds to a picture
+    return re.sub(r'<(button|input|select|textarea|summary|a)\b(?![^>]*\btabindex=)', r'<\1 tabindex="-1"', html)
+
+
+OVERVIEW_LOOK = {"badge": "status-trio"}  # where the first look reads poorly at tile size
+
+
+def overview_pick(comp):
+    """The look a component is shown by on the overview: a chosen one, its hero look, else its first."""
+    want = OVERVIEW_LOOK.get(comp["slug"])
+    return (next((s for s in comp["styles"] if s["id"] == want), None) or next((s for s in comp["styles"] if s.get("hero")), None)
+            or comp["styles"][0])
+
+
+def overview_css(comps):
+    """docs/assets/css/overview.css: the CSS of the one look each overview tile draws."""
+    out = [f"/* {SITE['name']} overview: the look each component tile draws. Gallery only. */"]
+    for c in comps:
+        s = overview_pick(c)
+        out += [f"/* {c['name']} · {s['name']} */", s["css"].strip()]
+    return "\n".join(out) + "\n"
+
+
+def overview_tile(c, group):
+    s = overview_pick(c)
+    return (f'<li class="ov" data-group="{group}">\n'
+            f'    <div class="ov__canvas" role="img" aria-label="{esc(c["name"])}, shown in the {esc(s["name"])} look">'
+            f'<div class="specimen ov__spec">{picture(demo(s["html"], "ov-" + c["slug"]))}</div></div>\n'
+            f'    <p class="ov__foot"><a class="ov__name" href="{c["slug"]}/">{esc(short(c))}</a>'
+            f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
+
+
+def overview_page(comps):
+    rel = ""
+    total = sum(len(c["styles"]) for c in comps)
+    group_of = {x: label for label, sl in GROUPS for x in sl}
+    by = {c["slug"]: c for c in comps}
+    order = [by[x] for _, sl in GROUPS for x in sl if x in by] + [c for c in comps if c["slug"] not in group_of]
+    counts = {label: sum(1 for c in order if group_of.get(c["slug"]) == label) for label, _ in GROUPS}
+    chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
+        f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
+        for label, _ in GROUPS if counts[label])
+    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower()) for c in order)
+    title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
+    extra = f'<link rel="stylesheet" href="assets/css/overview.css?v={VER}">\n<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
+    return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
+  <section class="head">
+    <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
+    <p class="head__blurb">{total} styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered. Pick one to see its looks, states and edge cases.</p>
+  </section>
+  <div class="bar" role="region" aria-label="Filter components">
+    <div class="bar__chips" role="group" aria-label="Group">{chips}</div>
+  </div>
+  <p class="count" aria-live="polite"><span data-ov-shown>{len(order)}</span> of {len(order)} components</p>
+  <ul class="ov__grid" aria-label="Components">
+  {tiles}
+  </ul>
+</main>
+{footer(rel)}
+</div></div>
+<script src="assets/js/gallery.js?v={VER}" defer></script>
+<script src="assets/js/overview.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 # ---------------------------------------------------------------- figma plugin
 
 def plugin_zip():
@@ -784,7 +858,8 @@ def main(argv):
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
-    (OUT / "index.html").write_text(entry_page(comps_all))
+    (OUT / "index.html").write_text(overview_page(comps_all))
+    (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "changelog").mkdir(exist_ok=True)
     (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
     tdir = OUT / "templates"

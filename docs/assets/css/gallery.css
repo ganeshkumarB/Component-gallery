@@ -720,3 +720,25 @@ code, pre, kbd { font-family: var(--ug-mono); }
 /* the permission matrix needs the full width for its columns and the pins on its last one: demo above, parts below */
 .anat:has(.specimen > [class^="perm-"]) { grid-template-columns: minmax(0, 1fr); }
 .anat__demo:has(.specimen > [class^="perm-"]) { position: relative; top: 0; padding-inline-end: 48px; }
+
+/* ---------------------------------------------------------------- overview (docs/index.html): one tile per component */
+.page--ov .head { margin-bottom: 8px; }
+.ov__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 296px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.ov { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: calc(var(--ug-r) + 4px); background: var(--bg); transition: border-color .15s, box-shadow .2s; }
+.ov[hidden] { display: none; }
+.ov:hover { border-color: color-mix(in srgb, var(--line) 40%, var(--muted)); box-shadow: var(--ug-shadow); }
+.ov:has(.ov__name:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ov__canvas { position: relative; display: grid; place-items: center; height: 216px; padding: 18px; border-radius: var(--ug-r); background: color-mix(in srgb, var(--bg-2) 70%, var(--bg)); overflow: hidden; contain: layout paint; }
+.ov__spec { zoom: var(--fit, .8); width: max-content; max-width: none; height: max-content; overflow: visible; padding: 0; align-self: center; justify-self: center; pointer-events: none; user-select: none; }
+.ov__spec > * { max-width: none; }
+.ov__spec:is(:has(> [data-ug="kanban"]), :has(> [class^="cal-"])) { width: 640px; }
+.ov__spec:is(:has(> [class^="filter-"]), :has(> [class^="bulk-"]), :has(> [data-ug="list"]), :has(> [class^="desc-"]), :has(> [class^="tree-"])) { width: 400px; }
+.ov__spec.is-cropped { align-self: start; }
+.ov__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; padding: 12px 8px 6px; }
+.ov__name { color: var(--fg); font-size: 15px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.ov__name::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.ov__name:focus-visible { outline: none; }
+.ov:hover .ov__name { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+.ov__n { font: 500 12px/1 var(--ug-mono); color: var(--muted); }
+.ov__unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .ov__canvas { height: 168px; } }

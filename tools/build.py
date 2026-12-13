@@ -92,6 +92,7 @@ ICO = {
     "moon": '<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z"/>',
     "github": '<path d="M10 2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1 3 3 0 0 1 .1-2.1s.7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1 .2 1.8.1 2.1a3 3 0 0 1 .8 2.1c0 3.1-1.9 3.8-3.6 4 .3.3.5.7.5 1.4v2.2c0 .2.1.5.6.4A8 8 0 0 0 10 2Z"/>',
     "arrow": '<path d="M4 10h12"/><path d="m11 5 5 5-5 5"/>',
+    "back": '<path d="M16 10H4"/><path d="m9 5-5 5 5 5"/>',
     "search": '<circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/>',
     "x": '<path d="m5 5 10 10M15 5 5 15"/>',
     "sliders": '<path d="M3 6h9M16 6h1M3 14h2M9 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>',
@@ -106,6 +107,8 @@ ICO = {
     "g-display": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m17.5 13-4-4-7 7.5"/>',
     "g-data": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 8.5h15M7.5 8.5v8"/>',
     "g-workflows": '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M5 7v4.5A3.5 3.5 0 0 0 8.5 15H13"/>',
+    "g-mascots": '<circle cx="10" cy="10" r="7.5"/><path d="M7 11.6c.8 1.1 1.8 1.7 3 1.7s2.2-.6 3-1.7"/><path d="M7.6 8.2h.01M12.4 8.2h.01"/>',
+    "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
@@ -187,7 +190,16 @@ def title_tile(slug):
     return f'<span class="head__tile" aria-hidden="true">{ico("g-" + g.lower())}</span>' if g else ""
 
 
-PAGE_NAMES = {"home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
+# Mascots page: the portfolio's two characters and every emotion each has (art and CSS copied from portfolio-motion).
+# The names are the keys of EMOTIONS in assets/sunny/sunny.js and puppy.js, in their order.
+MASCOTS = [
+    ("sunny", "Sunny", "A little sun with a sprout, the site's companion.",
+     ["happy", "surprised", "curious", "wink", "sleepy", "shy", "excited", "dizzy", "angry", "sad", "love", "cool", "laugh", "whoa", "bored", "proud", "blush", "focused", "relaxed", "confused"]),
+    ("puppy", "Puppy", "Sunny's sidekick, drawn in Figma and traced to vector.",
+     ["happy", "curious", "surprised", "sleepy", "excited", "sad", "shy", "love", "proud", "dizzy", "scared", "mischievous", "confused"]),
+]
+
+PAGE_NAMES = {"mascots": "Mascots", "home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
 
 
 def rail(rel, current):
@@ -200,7 +212,8 @@ def rail(rel, current):
     items = btn(home, "grid", "All components", current == "home", ' data-rail=""')
     items += "".join(btn(f"{home}#{label.lower()}", "g-" + label.lower(), label, label == g, f' data-rail="{label.lower()}"') for label, _ in GROUPS)
     items += '<span class="rail__sep" aria-hidden="true"></span>' + btn(f"{rel}templates/", "g-templates", "Page templates", current == "templates")
-    return (f'<nav class="rail" aria-label="Sections"><a class="rail__logo" href="{home}" aria-label="{esc(SITE["name"])} home">{ico("grid")}</a>{items}'
+    items += btn(f"{rel}mascots/", "g-mascots", "Mascots", current == "mascots")
+    return (f'<nav class="rail" aria-label="Sections"><a class="rail__logo" href="{home}" aria-label="{esc(SITE["name"])} home">{pendant("rail")}</a>{items}'
             f'<span class="rail__sp" aria-hidden="true"></span><a class="rail__b" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" data-tip="Source on GitHub">{ico("github")}</a></nav>')
 
 
@@ -219,7 +232,8 @@ def topbar(rel, comps, current):
         crumbs.append(f'<span aria-current="page">{PAGE_NAMES[current]}</span>')
     trail = sep.join(crumbs)
     return (f'<header class="top"><nav class="top__crumbs" aria-label="Breadcrumb">{trail}</nav>'
-            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a></header>')
+            f'<div class="top__end"><a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
+            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a></div></header>')
 
 
 def sidebar(rel, comps, current=None):
@@ -237,13 +251,16 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     tcur = ' aria-current="page"' if current == "templates" else ""
     more = f'<p class="side__label">{ico("g-templates", "ico side__gi")}Start from</p><ul><li><a href="{rel}templates/"{tcur}><span>Page templates</span><span class="side__n">{len(templates.TEMPLATES)}</span></a></li></ul>'
+    more += f'<p class="side__label">{ico("g-mascots", "ico side__gi")}Mascots</p><ul>' + "".join(
+        f'<li><a href="{rel}mascots/#{k}" data-msc-link="{k}"{" aria-current=\"page\"" if current == "mascots" and k == "sunny" else ""}><span>{name}</span><span class="side__n">{len(emos)}</span></a></li>'
+        for k, name, _, emos in MASCOTS) + f'<li><a href="{rel}mascots/#together" data-msc-link="together"><span>Together</span></a></li></ul>'
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{rel or "./"}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<p class="side__label">{ico("g-" + label.lower() if "g-" + label.lower() in ICO else "grid", "ico side__gi")}{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 {rail(rel, current)}
 <aside class="side">
-  <a class="side__brand" href="{rel or "./"}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
+  <a class="side__brand" href="{rel or "./"}">{pendant("side", "side__mark")}<span>{esc(SITE["name"])}</span></a>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <nav class="side__nav" aria-label="Components">{nav}{more}</nav>
   <div class="side__tools">
@@ -369,6 +386,9 @@ def search_index(comps):
     add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
     for t in templates.TEMPLATES:
         add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
+    add("Page", "Mascots", None, "mascots/", "mascot characters sunny puppy emotions faces expressions")
+    for k, name, blurb, emos in MASCOTS:
+        add("Mascot", name, None, f"mascots/#{k}", f"{len(emos)} emotions actions playground interactive " + " ".join(emos))
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
     add("Page", "Which component fits?", None, "quiz/", "quiz learn game which component select radio toggle checkbox toast dialog")
     for c in comps:
@@ -1035,6 +1055,58 @@ def quiz_page(comps):
 '''
 
 
+# The portfolio's logo (ganeshuxcraft.in): a pendant lamp shining on the letter g. Copied from the live site's nav;
+# the ink follows the theme, the g stays dark on its pool of light.
+def pendant(uid, cls=""):
+    return ('''<svg class="pendant {cls}" viewBox="0 0 260 300" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone-{uid})"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg>'''.replace("{uid}", uid).replace("{cls}", cls)).replace(' class="pendant "', ' class="pendant"')
+
+def mascots_page(comps):
+    """The two mascots, live: a stage that follows the pointer and answers taps, and a picker of every emotion and
+    action. Everything is drawn by mascots.js (art and CSS copied from portfolio-motion)."""
+    rel = "../"
+    sunny = MASCOTS[0][3]
+    modes = "".join(f'<button type="button" data-msc-mode="{k}" aria-pressed="{"true" if k == "sunny" else "false"}">{n}</button>'
+                    for k, n in (("sunny", "Sunny"), ("puppy", "Puppy"), ("together", "Together")))
+    desc = "Sunny and Puppy, live: every emotion and action, and how they answer a tap."
+    css = f'<link rel="stylesheet" href="{rel}assets/css/mascots.css?v={VER}">\n'
+    return head(f"Mascots · {SITE['name']}", desc, rel, css, SITE["url"] + "mascots/") + sidebar(rel, comps, "mascots") + f'''<main id="main" class="page page--doc msc" data-msc>
+  <section class="head">
+    <div class="head__row"><span class="head__tile" aria-hidden="true">{ico("g-mascots")}</span><h1 class="head__title">Mascots</h1></div>
+    <p class="head__blurb">Sunny and Puppy from the portfolio, live. They watch your pointer, answer a tap, and play any emotion or action you pick.</p>
+  </section>
+  <div class="msc__bar">
+    <div class="seg msc__modes" role="group" aria-label="On stage">{modes}</div>
+    <button class="act msc__sound" type="button" data-msc-sound aria-pressed="false">{ico("sound")}<span>Sound</span></button>
+  </div>
+  <div class="msc__play">
+    <div class="msc__left">
+      <div class="msc__stage" data-msc-stage data-mode="sunny"><div class="msc__floor"></div></div>
+      <div class="msc__status">
+        <p class="msc__now" data-msc-now>Sunny, resting</p>
+        <div class="msc__btns"><button class="act" type="button" data-msc-again>{ico("replay")}<span>Play again</span></button><button class="act" type="button" data-msc-rest>Rest</button></div>
+      </div>
+      <p class="msc__hint" id="msc-hint">Tap once, twice or three times. With a mouse, move slowly over it to pet it.</p>
+      <p class="sr" data-msc-live aria-live="polite"></p>
+    </div>
+    <div class="msc__panel">
+      <div class="ctabs msc__kinds"><div class="ctabs__list" role="tablist" aria-label="Pick from">
+        <button class="ctab msc__tab" type="button" role="tab" id="msc-k-emotions" data-msc-kind="emotions" aria-selected="true" aria-controls="msc-grid">Emotions<span class="ctab__n">{len(sunny)}</span></button>
+        <button class="ctab msc__tab" type="button" role="tab" id="msc-k-actions" data-msc-kind="actions" aria-selected="false" aria-controls="msc-grid" tabindex="-1">Actions<span class="ctab__n">21</span></button>
+      </div></div>
+      <div class="msc__scroll" role="tabpanel" id="msc-grid" aria-labelledby="msc-k-emotions" tabindex="0"><ul class="msc__grid" data-msc-grid></ul></div>
+    </div>
+  </div>
+  <noscript><p class="msc__hint">The mascots are drawn by script; turn JavaScript on to see them.</p></noscript>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/mascots.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 def embed_page():
     """docs/embed/: one style on its own, for an iframe in docs, a blog or a design review. ?c=<component>&s=<style id>,
     and &theme=dark or light (otherwise the reader's system). Draws the style from its component's styles.json with
@@ -1112,6 +1184,8 @@ def main(argv):
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)
     (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))
+    (OUT / "mascots").mkdir(exist_ok=True)
+    (OUT / "mascots" / "index.html").write_text(mascots_page(comps_all))
     (OUT / "embed").mkdir(exist_ok=True)
     (OUT / "embed" / "index.html").write_text(embed_page())
     (OUT / "changelog").mkdir(exist_ok=True)

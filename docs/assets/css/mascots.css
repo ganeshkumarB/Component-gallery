@@ -1,0 +1,1041 @@
+/* Sunny and Puppy, the portfolio's two characters. Copied 2026-12-13 from portfolio-motion assets/sunny/sunny.css:
+   the rules their drawings match in every emotion, action, mood and pose (and the keyframes those rules name),
+   nothing of the companion's bubbles, chat or docking. The source of truth stays in portfolio-motion; re-copy, don't edit.
+   Gallery only, not a component style. */
+.sunny { position: fixed; right: 12px; bottom: env(safe-area-inset-bottom, 0px); width: min(360px, calc(calc(100vw / var(--z, 1)) - 24px)); height: 180px; z-index: 70; pointer-events: none; user-select: none; }
+.sunny__char { position: absolute; right: 0px; bottom: 0px; width: 150px; height: 150px; pointer-events: auto; touch-action: none; cursor: grab; translate: calc(var(--sx, 0px) + var(--shx, 0px)) 0; transition: translate var(--walk-ms, 0ms) linear; opacity: 0; transform: translateY(120px); }
+.sunny.is-in .sunny__char { opacity: 1; transform: none; transition: translate var(--walk-ms, 0ms) linear, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease; }
+.sunny.is-carried .sunny__char { cursor: grabbing; transition: none; }
+.sunny__svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform 0.35s; }
+.sunny.is-flip .sunny__svg { transform: scaleX(-1); }
+.sunny__svg * { transform-box: view-box; }
+.s-prop, .s-fx, .s-hat, .s-cap, .s-cup, .s-balls, .s-glasses, .s-tear, .s-eye-happy, .s-eye-x, .s-m, .s-cig, .s-mug, .s-book, .s-phone, .s-mic, .s-fish { opacity: 0; transition: opacity 0.2s; }
+.s-m--smile { opacity: 1; }
+.s-prop--water-back, .s-prop--water-front { transition: opacity 0.4s, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); transform: translateY(70px); }
+.s-char { transform-origin: 110px 191px; }
+.s-body { transform-origin: 110px 125px; }
+.sunny.is-in .s-body { animation: 3.6s ease-in-out 0s infinite normal none running su-breathe; }
+.s-sprout { transform-origin: 110px 59px; }
+.sunny.is-in .s-sprout { animation: 3.2s ease-in-out 0s infinite normal none running su-sway; }
+.s-eyes { transform-origin: 110px 120px; }
+.sunny.is-in .s-eyes { animation: 4.6s ease-in-out 0s infinite normal none running su-blink; }
+.s-look { transition: transform 0.25s ease-out; }
+.s-arm { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.s-arm--l { transform-origin: 58px 122px; }
+.s-arm--r { transform-origin: 162px 122px; }
+.s-eye, .s-blush, .s-mouth { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }
+.s-eye--l { transform-origin: 93px 120px; }
+.s-eye--r { transform-origin: 127px 120px; }
+.s-blush { transform-origin: 110px 140px; }
+.s-mouth { transform-origin: 110px 145px; }
+.s-shadow { transform-origin: 110px 207px; transition: transform 0.3s, opacity 0.3s; }
+.s-feet, .s-foot { transition: transform 0.3s; }
+.s-foot--l { transform-origin: 92px 191px; }
+.s-foot--r { transform-origin: 128px 191px; }
+.sunny.is-near .s-sprout { animation-duration: 1.2s; }
+.sunny[data-emotion] .s-eyes { animation-play-state: paused; }
+[data-emotion="happy"] .s-eye, [data-emotion="laugh"] .s-eye, [data-emotion="proud"] .s-eye { opacity: 0; }
+[data-emotion="happy"] .s-eye-happy, [data-emotion="laugh"] .s-eye-happy, [data-emotion="proud"] .s-eye-happy { opacity: 1; }
+[data-emotion="happy"] .s-m--smile { opacity: 0; }
+[data-emotion="happy"] .s-m--grin { opacity: 1; }
+[data-emotion="happy"] .s-char { animation: 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 2 normal none running su-hop; }
+[data-emotion="laugh"] .s-m--smile { opacity: 0; }
+[data-emotion="laugh"] .s-m--grin { opacity: 1; }
+[data-emotion="laugh"] .s-char { animation: 0.25s ease-in-out 0s 6 normal none running su-giggle; }
+[data-emotion="laugh"] .s-blush { transform: scale(1.3); }
+[data-emotion="proud"] .s-char { animation: 2s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running su-proud; }
+[data-emotion="proud"] .s-arm--l { transform: rotate(60deg); }
+[data-emotion="proud"] .s-arm--r { transform: rotate(-60deg); }
+[data-emotion="surprised"] .s-eye { transform: scale(1.3, 1.35); }
+[data-emotion="surprised"] .s-m--smile { opacity: 0; }
+[data-emotion="surprised"] .s-m--o { opacity: 1; }
+[data-emotion="surprised"] .s-char { animation: 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running su-startle; }
+[data-emotion="surprised"] .s-arm--l { transform: rotate(120deg); }
+[data-emotion="surprised"] .s-arm--r { transform: rotate(-120deg); }
+[data-emotion="curious"] .s-eye--l { transform: scale(1.1, 1.25); }
+[data-emotion="curious"] .s-eye--r { transform: scale(1, 0.75); }
+[data-emotion="curious"] .s-m--smile { opacity: 0; }
+[data-emotion="curious"] .s-m--o { opacity: 1; transform: scale(0.7); }
+[data-emotion="curious"] .s-char { animation: 2s ease-in-out 0s 1 normal none running su-tilt; }
+[data-emotion="wink"] .s-eye--r { transform: scaleY(0.1); }
+[data-emotion="wink"] .s-m--smile { opacity: 0; }
+[data-emotion="wink"] .s-m--grin { opacity: 1; }
+[data-emotion="wink"] .s-char { animation: 0.9s ease-in-out 0s 1 normal none running su-nod; }
+[data-emotion="sleepy"] .s-eye { transform: scaleY(0.35) translateY(5px); }
+[data-emotion="sleepy"] .s-m--smile { opacity: 0; }
+[data-emotion="sleepy"] .s-m--o { opacity: 1; transform: scale(0.8); }
+[data-emotion="sleepy"] .s-char { animation: 3s ease-in-out 0s infinite normal none running su-droop; }
+[data-emotion="sleepy"] .s-sprout { animation-play-state: paused; transform: rotate(14deg); }
+[data-emotion="shy"] .s-eye { transform: translate(-4px, 2px) scaleY(0.85); }
+[data-emotion="shy"] .s-blush { transform: scale(1.35); }
+[data-emotion="shy"] .s-m--smile { transform: scale(0.7); }
+[data-emotion="shy"] .s-char { animation: 1.8s ease-in-out 0s 1 normal none running su-shy; }
+[data-emotion="shy"] .s-arm--l { transform: rotate(40deg); }
+[data-emotion="shy"] .s-arm--r { transform: rotate(-40deg); }
+[data-emotion="excited"] .s-eye { transform: scale(1.15); }
+[data-emotion="excited"] .s-m--smile { opacity: 0; }
+[data-emotion="excited"] .s-m--grin { opacity: 1; }
+[data-emotion="excited"] .s-char { animation: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 3 normal none running su-jump; }
+[data-emotion="excited"] .s-arm--l { transform: rotate(150deg); }
+[data-emotion="excited"] .s-arm--r { transform: rotate(-150deg); }
+[data-emotion="excited"] .s-fx--stars { opacity: 1; }
+[data-emotion="excited"] .s-star { animation: 0.6s ease-in-out 0s infinite alternate none running su-twinkle; transform-box: fill-box; transform-origin: center center; }
+[data-emotion="dizzy"] .s-eye { opacity: 0; }
+[data-emotion="dizzy"] .s-eye-x { opacity: 1; }
+[data-emotion="dizzy"] .s-m--smile { opacity: 0; }
+[data-emotion="dizzy"] .s-m--wavy { opacity: 1; }
+[data-emotion="dizzy"] .s-char { animation: 0.5s ease-in-out 0s infinite normal none running su-wobble; }
+[data-emotion="dizzy"] .s-fx--stars { opacity: 1; }
+[data-emotion="dizzy"] .s-fx--stars { animation: 1.2s linear 0s infinite normal none running su-orbit; transform-origin: 110px 60px; }
+[data-emotion="angry"] .s-eye--l { transform: rotate(22deg) scaleY(0.7) translateY(2px); }
+[data-emotion="angry"] .s-eye--r { transform: rotate(-22deg) scaleY(0.7) translateY(2px); }
+[data-emotion="angry"] .s-m--smile { opacity: 0; }
+[data-emotion="angry"] .s-m--flat { opacity: 1; }
+[data-emotion="angry"] .s-blush { transform: scale(1.4); }
+[data-emotion="angry"] .s-char { animation: 0.3s ease-in-out 0s 5 normal none running su-shake; }
+[data-emotion="angry"] .s-arm--l { transform: rotate(-30deg); }
+[data-emotion="angry"] .s-arm--r { transform: rotate(30deg); }
+[data-emotion="sad"] .s-eye--l { transform: rotate(-16deg) scaleY(0.85) translateY(2px); }
+[data-emotion="sad"] .s-eye--r { transform: rotate(16deg) scaleY(0.85) translateY(2px); }
+[data-emotion="sad"] .s-m--smile { opacity: 0; }
+[data-emotion="sad"] .s-m--frown { opacity: 1; }
+[data-emotion="sad"] .s-tear { opacity: 1; animation: 1.2s ease-in 0s infinite normal none running su-tear; }
+[data-emotion="sad"] .s-char { animation: 2.4s ease-in-out 0s 1 normal none running su-sink; }
+[data-emotion="sad"] .s-sprout { transform: rotate(18deg) translateY(4px); animation-play-state: paused; }
+[data-emotion="love"] .s-eye { opacity: 0; }
+[data-emotion="love"] .s-eye-happy { opacity: 1; }
+[data-emotion="love"] .s-m--smile { opacity: 0; }
+[data-emotion="love"] .s-m--grin { opacity: 1; }
+[data-emotion="love"] .s-blush { transform: scale(1.4); }
+[data-emotion="love"] .s-fx--hearts { opacity: 1; }
+[data-emotion="love"] .s-heart { animation: 1.1s ease-out 0s infinite normal none running su-float-up; transform-box: fill-box; transform-origin: center center; }
+[data-emotion="love"] .s-heart2 { animation-delay: -0.5s; }
+[data-emotion="love"] .s-char { animation: 1.1s ease-in-out 0s 2 normal none running su-sway-body; }
+[data-emotion="cool"] .s-glasses { opacity: 1; }
+[data-emotion="cool"] .s-m--smile { opacity: 0; }
+[data-emotion="cool"] .s-m--flat { opacity: 1; transform: rotate(-8deg); }
+[data-emotion="cool"] .s-char { animation: 2.6s ease-in-out 0s 1 normal none running su-lean; }
+[data-emotion="cool"] .s-arm--l { transform: rotate(10deg); }
+[data-emotion="whoa"] .s-eye { transform: scale(1.3); }
+[data-emotion="whoa"] .s-m--smile { opacity: 0; }
+[data-emotion="whoa"] .s-m--o { opacity: 1; }
+[data-emotion="whoa"] .s-char { transform: translateY(calc(var(--sy, 1) * -10px)) scale(0.95, 1.08); transition: transform 0.25s ease-out; }
+[data-emotion="whoa"] .s-sprout { transform: rotate(calc(var(--sy, 1) * 30deg)); animation-play-state: paused; }
+[data-emotion="bored"] .s-eye { transform: scaleY(0.25) translateY(4px); transition-duration: 1.2s; }
+[data-emotion="bored"] .s-m--smile { opacity: 0; }
+[data-emotion="bored"] .s-m--o { opacity: 1; transform: scale(1.4); }
+[data-emotion="bored"] .s-char { animation: 2.4s ease-in-out 0s 1 normal none running su-yawn; }
+[data-emotion="bored"] .s-arm--l { transform: rotate(150deg); }
+[data-emotion="blush"] .s-eye { opacity: 0; }
+[data-emotion="blush"] .s-eye-happy { opacity: 1; }
+[data-emotion="blush"] .s-m--smile { transform: scale(1.3); }
+[data-emotion="blush"] .s-blush { transform: scale(1.7); }
+[data-emotion="blush"] .s-char { animation: 0.3s ease-in-out 0s 4 normal none running su-giggle; }
+[data-emotion="blush"] .s-arm--l { transform: rotate(40deg); }
+[data-emotion="blush"] .s-arm--r { transform: rotate(-40deg); }
+[data-emotion="blush"] .s-sprout { animation-duration: 1s; }
+[data-act="wave"] .s-arm--r { animation: 0.5s ease-in-out 0s infinite alternate none running su-wave-arm; }
+[data-act="wave"] .s-fx--lines { opacity: 1; animation: 0.5s ease-in-out 0s infinite alternate none running su-lines; }
+[data-act="wave"] .s-eye { opacity: 0; }
+[data-act="wave"] .s-eye-happy { opacity: 1; }
+[data-act="wave"] .s-m--smile { opacity: 0; }
+[data-act="wave"] .s-m--grin { opacity: 1; }
+[data-act="hop"] .s-char { animation: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 2 normal none running su-jump; }
+[data-act="hop"] .s-shadow { animation: 0.45s ease-in-out 0s 2 normal none running su-shadow; }
+[data-act="peek"] .s-char { animation: 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running su-peek; }
+[data-act="peek"] .s-shadow { opacity: 0; }
+[data-act="stretch"] .s-char { animation: 2.4s ease-in-out 0s 1 normal none running su-yawn; }
+[data-act="stretch"] .s-arm--l { transform: rotate(150deg); }
+[data-act="stretch"] .s-arm--r { transform: rotate(-150deg); }
+[data-act="stretch"] .s-eye { transform: scaleY(0.25) translateY(4px); }
+[data-act="stretch"] .s-m--smile { opacity: 0; }
+[data-act="stretch"] .s-m--o { opacity: 1; transform: scale(1.4); }
+[data-act="dance"] .s-char { animation: 0.7s ease-in-out 0s infinite normal none running su-dance; }
+[data-act="dance"] .s-arm--l { animation: 0.35s ease-in-out 0s infinite alternate none running su-arm-pump-l; }
+[data-act="dance"] .s-arm--r { animation: 0.35s ease-in-out -0.35s infinite alternate none running su-arm-pump-r; }
+[data-act="dance"] .s-eye { opacity: 0; }
+[data-act="dance"] .s-eye-happy { opacity: 1; }
+[data-act="dance"] .s-m--smile { opacity: 0; }
+[data-act="dance"] .s-m--grin { opacity: 1; }
+[data-act="dance"] .s-fx--notes { opacity: 1; }
+[data-act="dance"] .s-note { animation: 1.2s ease-out 0s infinite normal none running su-float-up; transform-box: fill-box; transform-origin: center center; }
+[data-act="dance"] .s-note2 { animation-delay: -0.6s; }
+[data-act="walk"] .s-char { animation: 0.42s ease-in-out 0s infinite normal none running su-rock; }
+[data-act="walk"] .s-foot--l { animation: 0.42s ease-in-out 0s infinite normal none running su-step; }
+[data-act="walk"] .s-foot--r { animation: 0.42s ease-in-out -0.21s infinite normal none running su-step; }
+[data-act="walk"] .s-arm--l { animation: 0.42s ease-in-out 0s infinite alternate none running su-swing; }
+[data-act="walk"] .s-arm--r { animation: 0.42s ease-in-out 0s infinite alternate none running su-swing-r; }
+[data-act="cycle"] .s-prop--bike { opacity: 1; }
+[data-act="cycle"] .s-wheel { animation: 0.6s linear 0s infinite normal none running su-spin; }
+[data-act="cycle"] .s-body, [data-act="cycle"] .s-arm { transform: translateY(-24px); }
+[data-act="cycle"] .s-arm--l { transform: translateY(-24px) rotate(-40deg); }
+[data-act="cycle"] .s-arm--r { transform: translateY(-24px) rotate(40deg); }
+[data-act="cycle"] .s-feet { transform-origin: 112px 194px; animation: 0.6s linear 0s infinite normal none running su-spin; }
+[data-act="cycle"] .s-foot { transform: scale(0.7); }
+[data-act="cycle"] .s-sprout { transform: rotate(-28deg); animation-play-state: paused; }
+[data-act="cycle"] .s-eye { opacity: 0; }
+[data-act="cycle"] .s-eye-happy { opacity: 1; }
+[data-act="cycle"] .s-m--smile { opacity: 0; }
+[data-act="cycle"] .s-m--grin { opacity: 1; }
+[data-act="cycle"] .s-shadow { transform: scaleX(1.8); }
+[data-act="swim"] .s-prop--water-back, [data-act="swim"] .s-prop--water-front { opacity: 1; transform: translateY(0px); }
+[data-act="swim"] .s-char { animation: 1.6s ease-in-out 0s infinite normal none running su-bob; }
+[data-act="swim"] .s-arm--l { animation: 1s ease-in-out 0s infinite normal none running su-stroke-l; }
+[data-act="swim"] .s-arm--r { animation: 1s ease-in-out -0.5s infinite normal none running su-stroke-r; }
+[data-act="swim"] .s-cap { opacity: 1; }
+[data-act="swim"] .s-sprout { opacity: 0; }
+[data-act="swim"] .s-eye { transform: scaleY(0.6); }
+[data-act="swim"] .s-m--smile { opacity: 0; }
+[data-act="swim"] .s-m--grin { opacity: 1; }
+[data-act="swim"] .s-splash circle { animation: 0.9s ease-out 0s infinite normal none running su-splash; transform-box: fill-box; transform-origin: center center; }
+[data-act="swim"] .s-splash circle:nth-child(2) { animation-delay: -0.3s; }
+[data-act="swim"] .s-splash circle:nth-child(3) { animation-delay: -0.6s; }
+[data-act="swim"] .s-shadow { opacity: 0; }
+[data-act="drink"] .s-cup { opacity: 1; animation: 3s ease-in-out 0s 1 normal none running su-cup; transform-origin: 126px 150px; }
+[data-act="drink"] .s-arm--r { transform: rotate(70deg); }
+[data-act="drink"] .s-char { animation: 3s ease-in-out 0s 1 normal none running su-lean-back; }
+[data-act="drink"] .s-m--smile { opacity: 0; }
+[data-act="drink"] .s-m--o { opacity: 1; }
+[data-act="drink"] .s-eye { transform: scaleY(0.45) translateY(3px); }
+[data-act="drunk"] .s-char { animation: 1.3s ease-in-out 0s infinite normal none running su-drunk; }
+[data-act="drunk"] .s-eye--l { transform: scale(0.8, 0.55) translateY(3px); }
+[data-act="drunk"] .s-eye--r { transform: scale(1.15, 1.2) translate(-2px, -2px); }
+[data-act="drunk"] .s-m--smile { opacity: 0; }
+[data-act="drunk"] .s-m--wavy { opacity: 1; }
+[data-act="drunk"] .s-blush { transform: scale(1.5); }
+[data-act="drunk"] .s-fx--hic { opacity: 1; }
+[data-act="drunk"] .s-bub { animation: 1.3s ease-out 0s infinite normal none running su-float-up; transform-box: fill-box; transform-origin: center center; }
+[data-act="drunk"] .s-bub2 { animation-delay: -0.45s; }
+[data-act="drunk"] .s-bub3 { animation-delay: -0.9s; }
+[data-act="drunk"] .s-foot--l { animation: 0.9s ease-in-out 0s infinite normal none running su-step; }
+[data-act="drunk"] .s-foot--r { animation: 0.9s ease-in-out -0.6s infinite normal none running su-step; }
+[data-act="drunk"] .s-sprout { animation-duration: 0.8s; }
+[data-act="joker"] .s-hat { opacity: 1; animation: 0.6s ease-in-out 0s infinite alternate none running su-hat; transform-origin: 110px 72px; }
+[data-act="joker"] .s-sprout { opacity: 0; }
+[data-act="joker"] .s-balls { opacity: 1; }
+[data-act="joker"] .s-ball1 { animation: 1.2s linear 0s infinite alternate none running su-juggle; }
+[data-act="joker"] .s-ball2 { animation: 1.2s linear -0.4s infinite alternate none running su-juggle; }
+[data-act="joker"] .s-ball3 { animation: 1.2s linear -0.8s infinite alternate none running su-juggle; }
+[data-act="joker"] .s-arm--l { animation: 0.6s ease-in-out 0s infinite alternate none running su-toss-l; }
+[data-act="joker"] .s-arm--r { animation: 0.6s ease-in-out -0.6s infinite alternate none running su-toss-r; }
+[data-act="joker"] .s-m--smile { opacity: 0; }
+[data-act="joker"] .s-m--grin { opacity: 1; }
+[data-act="joker"] .s-eye--l { transform: scaleY(1.1); }
+[data-act="joker"] .s-eye--r { transform: scaleY(0.4) translateY(3px); }
+[data-act="joker"] .s-char { animation: 4.6s ease-in-out 0s 1 normal none running su-bow; }
+[data-act="sleep"] .s-eye { transform: scaleY(0.1) translateY(6px); }
+[data-act="sleep"] .s-m--smile { opacity: 0; }
+[data-act="sleep"] .s-m--o { opacity: 1; transform: scale(0.7); }
+[data-act="sleep"] .s-char { animation: 3.4s ease-in-out 0s infinite normal none running su-droop; }
+[data-act="sleep"] .s-sprout { animation-play-state: paused; transform: rotate(16deg); }
+[data-act="sleep"] .s-fx--zzz { opacity: 1; }
+[data-act="sleep"] .s-z { animation: 2.4s ease-out 0s infinite normal none running su-float-up; transform-box: fill-box; transform-origin: center center; }
+[data-act="sleep"] .s-z2 { animation-delay: -0.8s; }
+[data-act="sleep"] .s-z3 { animation-delay: -1.6s; }
+[data-act="sleep"] .s-eyes { animation-play-state: paused; }
+[data-act="smoke"] .s-cig { opacity: 1; }
+[data-act="smoke"] .s-arm--r { transform: rotate(70deg); }
+[data-act="smoke"] .s-char { animation: 4.2s ease-in-out 0s 1 normal none running su-lean-back; }
+[data-act="smoke"] .s-eye { transform: scaleY(0.45) translateY(3px); }
+[data-act="smoke"] .s-m--smile { opacity: 0; }
+[data-act="smoke"] .s-m--o { opacity: 1; transform: scale(0.75) translateX(6px); }
+[data-act="smoke"] .s-ember { animation: 0.9s ease-in-out 0s infinite alternate none running su-ember; transform-box: fill-box; transform-origin: center center; }
+[data-act="smoke"] .s-fx--puffs { opacity: 1; }
+[data-act="smoke"] .s-puff { animation: 2.1s ease-out 0s infinite normal none running su-puff; transform-box: fill-box; transform-origin: center center; }
+[data-act="smoke"] .s-puff2 { animation-delay: -0.7s; }
+[data-act="smoke"] .s-puff3 { animation-delay: -1.4s; }
+[data-act="beer"] .s-mug { opacity: 1; animation: 4.2s ease-in-out 0s 1 normal none running su-mug; transform-origin: 127px 146px; }
+[data-act="beer"] .s-arm--r { animation: 4.2s ease-in-out 0s 1 normal none running su-toast-arm; }
+[data-act="beer"] .s-char { animation: 4.2s ease-in-out 0s 1 normal none running su-toast; }
+[data-act="beer"] .s-eye { opacity: 0; }
+[data-act="beer"] .s-eye-happy { opacity: 1; }
+[data-act="beer"] .s-m--smile { opacity: 0; }
+[data-act="beer"] .s-m--grin { opacity: 1; }
+[data-act="beer"] .s-blush { transform: scale(1.25); }
+[data-act="sing"] .s-mic { opacity: 1; }
+[data-act="sing"] .s-arm--r { transform: rotate(70deg); }
+[data-act="sing"] .s-char { animation: 1.4s ease-in-out 0s infinite normal none running su-sway-body; }
+[data-act="sing"] .s-eye { opacity: 0; }
+[data-act="sing"] .s-eye-happy { opacity: 1; }
+[data-act="sing"] .s-m--smile { opacity: 0; }
+[data-act="sing"] .s-m--o { opacity: 1; transform: scale(1.5) translateX(-4px); }
+[data-act="sing"] .s-fx--notes { opacity: 1; }
+[data-act="sing"] .s-note { animation: 1.4s ease-out 0s infinite normal none running su-float-up; transform-box: fill-box; transform-origin: center center; }
+[data-act="sing"] .s-note2 { animation-delay: -0.7s; }
+[data-act="sing"] .s-arm--l { animation: 1.4s ease-in-out 0s infinite alternate none running su-arm-pump-l; }
+[data-act="read"] .s-book { opacity: 1; }
+[data-act="read"] .s-arm--l { transform: rotate(-55deg); }
+[data-act="read"] .s-arm--r { transform: rotate(55deg); }
+[data-act="read"] .s-eye { transform: translateY(5px) scaleY(0.7); }
+[data-act="read"] .s-m--smile { transform: scale(0.7) translateY(2px); }
+[data-act="read"] .s-page { animation: 2.6s ease-in-out 0s infinite normal none running su-page; transform-origin: 110px 171px; }
+[data-act="read"] .s-char { animation: 2.6s ease-in-out 0s infinite normal none running su-nod; }
+[data-act="read"] .s-sprout { animation-duration: 6s; }
+[data-act="yoga"] .s-prop--mat { opacity: 1; }
+[data-act="yoga"] .s-foot--l { transform: translate(20px, 5px) rotate(18deg); }
+[data-act="yoga"] .s-foot--r { transform: translate(-20px, 5px) rotate(-18deg); }
+[data-act="yoga"] .s-arm--l { transform: rotate(60deg); }
+[data-act="yoga"] .s-arm--r { transform: rotate(-60deg); }
+[data-act="yoga"] .s-eye { opacity: 0; }
+[data-act="yoga"] .s-eye-happy { opacity: 1; }
+[data-act="yoga"] .s-char { animation: 2.8s ease-in-out 0s infinite normal none running su-levitate; }
+[data-act="yoga"] .s-shadow { animation: 2.8s ease-in-out 0s infinite normal none running su-shadow; }
+[data-act="yoga"] .s-body { animation-duration: 2.8s; }
+[data-act="yoga"] .s-fx--stars { opacity: 1; }
+[data-act="yoga"] .s-star { animation: 1.4s ease-in-out 0s infinite alternate none running su-twinkle; transform-box: fill-box; transform-origin: center center; }
+[data-act="yoga"] .s-star2 { animation-delay: -0.5s; }
+[data-act="yoga"] .s-star3 { animation-delay: -1s; }
+[data-act="skate"] .s-prop--board { opacity: 1; }
+[data-act="skate"] .s-bwheel { animation: 0.45s linear 0s infinite normal none running su-spin; }
+[data-act="skate"] .s-body { transform: translateY(-11px); }
+[data-act="skate"] .s-foot--l { transform: translate(-6px, -11px) scale(1.1, 0.8); }
+[data-act="skate"] .s-foot--r { transform: translate(8px, -11px) scale(1.1, 0.8); }
+[data-act="skate"] .s-arm--l { transform: translateY(-11px) rotate(90deg); }
+[data-act="skate"] .s-arm--r { transform: translateY(-11px) rotate(-50deg); }
+[data-act="skate"] .s-char { animation: 0.9s ease-in-out 0s infinite normal none running su-cruise; }
+[data-act="skate"] .s-sprout { transform: rotate(-22deg); animation-play-state: paused; }
+[data-act="skate"] .s-m--smile { opacity: 0; }
+[data-act="skate"] .s-m--grin { opacity: 1; }
+[data-act="skate"] .s-shadow { transform: scaleX(1.6); }
+[data-act="fish"] .s-prop--pond { opacity: 1; }
+[data-act="fish"] .s-arm--l { transform: rotate(60deg); }
+[data-act="fish"] .s-arm--r { transform: rotate(30deg); }
+[data-act="fish"] .s-eye { transform: translateX(-5px) translateY(2px); }
+[data-act="fish"] .s-m--smile { opacity: 0; }
+[data-act="fish"] .s-m--flat { opacity: 1; }
+[data-act="fish"] .s-bob { animation: 1.6s ease-in-out 0s infinite normal none running su-bobber; }
+[data-act="fish"] .s-char { animation: 3.2s ease-in-out 0s infinite normal none running su-nod; }
+.sunny.is-catch .s-fish { opacity: 1; }
+.sunny.is-catch .s-fish-in { animation: 1.5s cubic-bezier(0.3, 0.7, 0.4, 1) 0s 1 normal forwards running su-fish; transform-origin: 0px 0px; }
+.sunny.is-catch .s-bob { animation: 0.4s ease-in-out 0s infinite normal none running su-bobber; }
+[data-act="selfie"] .s-phone { opacity: 1; }
+[data-act="selfie"] .s-arm--r { transform: rotate(-150deg); }
+[data-act="selfie"] .s-arm--l { transform: rotate(40deg); }
+[data-act="selfie"] .s-char { animation: 3.2s ease-in-out 0s 1 normal none running su-pose; }
+[data-act="selfie"] .s-eye--r { transform: scaleY(0.1); }
+[data-act="selfie"] .s-m--smile { opacity: 0; }
+[data-act="selfie"] .s-m--grin { opacity: 1; }
+[data-act="selfie"] .s-fx--flash { opacity: 1; }
+[data-act="selfie"] .s-flash { animation: 3.2s ease-out 0s 1 normal none running su-flash; transform-box: fill-box; transform-origin: center center; opacity: 0; }
+[data-act="skip"] .s-prop--rope-b, [data-act="skip"] .s-prop--rope-f { opacity: 1; }
+[data-act="skip"] .s-prop--rope-f .s-rope { animation: 0.6s linear 0s infinite normal none running su-rope-f; transform-origin: 110px 130px; }
+[data-act="skip"] .s-prop--rope-b .s-rope { animation: 0.6s linear 0s infinite normal none running su-rope-b; transform-origin: 110px 130px; }
+[data-act="skip"] .s-arm--l { transform: rotate(30deg); }
+[data-act="skip"] .s-arm--r { transform: rotate(-30deg); }
+[data-act="skip"] .s-char { animation: 0.6s ease-in-out 0s infinite normal none running su-skip; }
+[data-act="skip"] .s-shadow { animation: 0.6s ease-in-out 0s infinite normal none running su-shadow; }
+[data-act="skip"] .s-m--smile { opacity: 0; }
+[data-act="skip"] .s-m--o { opacity: 1; transform: scale(0.8); }
+.sunny.is-carried .s-char { animation: 0.5s ease-in-out 0s infinite alternate none running su-dangle; }
+.sunny.is-carried .s-foot--l { animation: 0.3s ease-in-out 0s infinite alternate none running su-kick; }
+.sunny.is-carried .s-foot--r { animation: 0.3s ease-in-out -0.3s infinite alternate none running su-kick; }
+.sunny.is-carried .s-arm--l { transform: rotate(110deg); }
+.sunny.is-carried .s-arm--r { transform: rotate(-110deg); }
+.sunny.is-carried .s-shadow { transform: scaleX(0.6); opacity: 0.4; }
+.sunny.is-landing .s-char { animation: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running su-land; }
+@media (max-width: 720px) { .sunny { right: 6px; height: 130px; } }
+@media (max-width: 720px) { .sunny__char { width: 104px; height: 104px; } }
+@media (prefers-reduced-motion: reduce) { .sunny__svg *, .sunny__char, .s-char { animation: auto ease 0s 1 normal none running none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sunny.is-in .sunny__char { transform: none; opacity: 1; } }
+.sunny.is-running .s-char { animation: 0.22s ease-in-out 0s infinite normal none running su-run; }
+.sunny { width: 150px; right: 16px; }
+@media (max-width: 720px) { .sunny { width: 150px; right: 8px; } }
+[data-emotion="focused"] .s-eye { transform: scaleY(0.82) translateY(1px); }
+[data-emotion="focused"] .s-m--smile { opacity: 0; }
+[data-emotion="focused"] .s-m--flat { opacity: 1; transform: scaleX(0.7); }
+[data-emotion="focused"] .s-char { animation: 2.4s ease-in-out 0s 1 normal none running su-lean; }
+[data-emotion="relaxed"] .s-eye { opacity: 0; }
+[data-emotion="relaxed"] .s-eye-happy { opacity: 1; }
+[data-emotion="relaxed"] .s-char { animation: 3s ease-in-out 0s 1 normal none running su-droop; }
+[data-emotion="confused"] .s-eye--l { transform: scale(1.2); }
+[data-emotion="confused"] .s-eye--r { transform: scale(0.85); }
+[data-emotion="confused"] .s-m--smile { opacity: 0; }
+[data-emotion="confused"] .s-m--wavy { opacity: 1; }
+[data-emotion="confused"] .s-char { animation: 1.6s ease-in-out 0s 1 normal none running su-tilt; }
+.sunny[data-mood="sleepy"] .s-body { animation-duration: 5.4s; }
+.sunny[data-mood="sleepy"] .s-sprout { animation-duration: 5s; }
+.sunny[data-mood="relaxed"] .s-body { animation-duration: 4.6s; }
+.sunny[data-mood="excited"] .s-sprout, .sunny[data-mood="happy"] .s-sprout { animation-duration: 1.6s; }
+.sunny[data-mood="focused"] .s-eyes { animation-duration: 7s; }
+.sunny[data-mood="curious"] .s-sprout { animation-duration: 2.2s; }
+.puppy { --pp: 150px; position: fixed; right: 16px; bottom: 0px; width: var(--pp); height: var(--pp); z-index: 69; pointer-events: none; user-select: none; transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), right 0.45s ease, bottom 0.45s ease, translate var(--walk-ms, 0ms) linear; }
+@media (max-width: 720px) { .puppy { --pp: 104px; right: 8px; } }
+.puppy__char { position: absolute; inset: 0px; pointer-events: auto; cursor: pointer; opacity: 0; transform: translateY(60px); transition: opacity 0.4s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.puppy.is-in .puppy__char { opacity: 1; transform: none; }
+.puppy__svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.puppy__svg * { transform-box: view-box; }
+.p-fx, .p-eye-happy, .p-eye-x, .p-lids, .p-brows, .p-blush, .p-tongue, .p-tear, .p-m, .p-m-patch { opacity: 0; transition: opacity 0.2s; }
+.p-char { transform-origin: 110px 200px; }
+.p-art { transform-origin: 110px 200px; transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.p-flip { transform-origin: 110px 110px; }
+.puppy.is-flip .p-flip { transform: scaleX(-1); }
+.p-eye, .p-look, .p-bolt { transform-box: fill-box; transform-origin: 50% 50%; }
+.p-eye { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; }
+.p-look { transition: transform 0.25s ease-out; }
+.puppy[data-emotion="happy"] .p-m-patch, .puppy[data-emotion="excited"] .p-m-patch, .puppy[data-emotion="proud"] .p-m-patch, .puppy[data-emotion="surprised"] .p-m-patch, .puppy[data-emotion="sad"] .p-m-patch, .puppy[data-emotion="dizzy"] .p-m-patch, .puppy[data-emotion="scared"] .p-m-patch, .puppy[data-act="howl"] .p-m-patch, .puppy[data-act="yawn"] .p-m-patch { opacity: 1; }
+.puppy.is-in .p-base, .puppy.is-in .p-root { animation: 3.6s ease-in-out 0s infinite normal none running pp-breathe; transform-box: fill-box; transform-origin: 50% 100%; }
+.puppy.is-blink .p-eye { transform: scaleY(0.06) !important; transition-duration: 0.06s; }
+.puppy.is-near .p-base, .puppy.is-near .p-root { animation-duration: 1.6s; }
+.puppy[data-emotion] .p-eye, .puppy[data-act="sleep"] .p-eye, .puppy[data-act="yawn"] .p-eye { animation-play-state: paused; }
+.puppy[data-act] .p-art, .puppy[data-emotion] .p-art { animation: auto ease 0s 1 normal none running none; }
+.puppy[data-act="wag"] .p-art { animation: 0.34s ease-in-out 0s infinite alternate none running pp-wiggle; }
+.puppy[data-act="tilt"] .p-art { transform: rotate(-5deg); }
+.puppy[data-act="twitch"] .p-art { animation: 0.9s ease-in-out 0s 1 normal none running pp-twitch; }
+.puppy[data-act="hop"] .p-char { animation: 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running pp-hop; }
+.puppy[data-act="sniff"] .p-art { transform: translate(5px, 8px) rotate(7deg); }
+.puppy[data-act="sniff"] .p-char { animation: 2.6s ease-in-out 0s 1 normal none running pp-shuffle; }
+.puppy[data-act="scratch"] .p-art { animation: 0.22s ease-in-out 0s infinite alternate none running pp-jiggle; }
+.puppy[data-act="scratch"] .p-eye { opacity: 0; }
+.puppy[data-act="scratch"] .p-eye-happy { opacity: 1; }
+.puppy[data-act="shake"] .p-char { animation: 0.14s ease-in-out 0s infinite alternate none running pp-shake; }
+.puppy[data-act="shake"] .p-fx--lines { opacity: 1; }
+.puppy[data-act="peek"] .p-art { animation: 2.8s ease-in-out 0s 1 normal none running pp-peek; }
+.puppy[data-act="bounce"] .p-char { animation: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 3 normal none running pp-hop; }
+.puppy[data-act="bounce"] .p-eye { opacity: 0; }
+.puppy[data-act="bounce"] .p-eye-happy, .puppy[data-act="bounce"] .p-tongue { opacity: 1; }
+.puppy[data-act="sit"] .p-art, .puppy[data-act="listen"] .p-art { transform: scale(1.04, 0.9); }
+.puppy[data-act="listen"] .p-art { transform: scale(1.04, 0.9) rotate(3deg); }
+.puppy[data-act="lie"] .p-art, .puppy[data-act="sleep"] .p-art { transform: translateY(2px) scale(1.12, 0.76); }
+.puppy[data-act="sleep"] .p-lids, .puppy[data-act="sleep"] .p-fx--zzz { opacity: 1; }
+.puppy[data-act="sleep"] .p-z { animation: 2.4s ease-in-out 0s infinite normal none running pp-z; }
+.puppy[data-act="sleep"] .p-z2 { animation-delay: 0.8s; }
+.puppy[data-act="sleep"] .p-z3 { animation-delay: 1.6s; }
+.puppy[data-act="stretch"] .p-art { transform: translateX(-4px) scale(1.1, 0.95); }
+.puppy[data-act="spin"] .p-char { animation: 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0s 1 normal none running pp-spin; }
+.puppy[data-act="howl"] .p-art { transform: rotate(-12deg) translateY(-4px); }
+.puppy[data-act="howl"] .p-m--o, .puppy[data-act="howl"] .p-fx--notes { opacity: 1; }
+.puppy[data-act="howl"] .p-note { animation: 1.6s ease-in-out 0s infinite normal none running pp-z; }
+.puppy[data-act="howl"] .p-note2 { animation-delay: 0.6s; }
+.puppy[data-act="nudge"] .p-char { animation: 1.8s ease-in-out 0s 1 normal none running pp-nudge; }
+.puppy[data-act="paw"] .p-art { animation: 1.8s ease-in-out 0s 1 normal none running pp-paw; }
+.puppy[data-act="yawn"] .p-m--o { opacity: 1; transform: scale(1.4); transform-box: fill-box; transform-origin: 50% 50%; }
+.puppy[data-act="yawn"] .p-lids { opacity: 1; }
+.puppy[data-act="yawn"] .p-art { transform: rotate(-4deg) translateY(-2px); }
+.puppy[data-emotion="happy"] .p-eye, .puppy[data-emotion="love"] .p-eye, .puppy[data-emotion="proud"] .p-eye { opacity: 0; }
+.puppy[data-emotion="happy"] .p-eye-happy, .puppy[data-emotion="love"] .p-eye-happy, .puppy[data-emotion="proud"] .p-eye-happy { opacity: 1; }
+.puppy[data-emotion="happy"] .p-m--smile, .puppy[data-emotion="happy"] .p-tongue, .puppy[data-emotion="excited"] .p-m--smile, .puppy[data-emotion="excited"] .p-tongue, .puppy[data-emotion="proud"] .p-m--smile { opacity: 1; }
+.puppy[data-emotion="happy"] .p-art, .puppy[data-emotion="love"] .p-art { animation: 0.34s ease-in-out 0s infinite alternate none running pp-wiggle; }
+.puppy[data-emotion="curious"] .p-art { transform: rotate(-5deg); }
+.puppy[data-emotion="curious"] .p-fx--q { opacity: 1; }
+.puppy[data-emotion="surprised"] .p-eye { transform: scale(1.25, 1.3); }
+.puppy[data-emotion="surprised"] .p-m--o, .puppy[data-emotion="scared"] .p-m--o { opacity: 1; }
+.puppy[data-emotion="surprised"] .p-char { animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running pp-startle; }
+.puppy[data-emotion="sleepy"] .p-lids { opacity: 1; }
+.puppy[data-emotion="sleepy"] .p-art { transform: translateY(3px) rotate(3deg); }
+.puppy[data-emotion="excited"] .p-eye { transform: scale(1.12); }
+.puppy[data-emotion="excited"] .p-fx--stars { opacity: 1; }
+.puppy[data-emotion="excited"] .p-star { animation: 0.6s ease-in-out 0s infinite alternate none running pp-twinkle; transform-box: fill-box; transform-origin: center center; }
+.puppy[data-emotion="excited"] .p-char { animation: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 3 normal none running pp-hop; }
+.puppy[data-emotion="sad"] .p-brows, .puppy[data-emotion="sad"] .p-m--frown, .puppy[data-emotion="sad"] .p-tear { opacity: 1; }
+.puppy[data-emotion="sad"] .p-art { transform: translateY(4px) rotate(2deg); }
+.puppy[data-emotion="shy"] .p-blush { opacity: 1; }
+.puppy[data-emotion="shy"] .p-art { transform: rotate(5deg) translateX(4px); }
+.puppy[data-emotion="shy"] .p-eye { transform: scaleY(0.85); }
+.puppy[data-emotion="love"] .p-fx--hearts, .puppy[data-emotion="love"] .p-blush { opacity: 1; }
+.puppy[data-emotion="love"] .p-heart { animation: 1.6s ease-in-out 0s infinite normal none running pp-float; }
+.puppy[data-emotion="love"] .p-heart2 { animation-delay: 0.5s; }
+.puppy[data-emotion="proud"] .p-art { transform: scale(1.04, 1.06) translateY(-2px); }
+.puppy[data-emotion="dizzy"] .p-eye { opacity: 0; }
+.puppy[data-emotion="dizzy"] .p-eye-x, .puppy[data-emotion="dizzy"] .p-m--wavy { opacity: 1; }
+.puppy[data-emotion="dizzy"] .p-char { animation: 0.5s ease-in-out 0s infinite normal none running pp-wobble; }
+.puppy[data-emotion="scared"] .p-eye { transform: scale(1.2); }
+.puppy[data-emotion="scared"] .p-art { transform: scale(0.94) translateY(2px); }
+.puppy[data-emotion="scared"] .p-fx--sweat { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .puppy__svg *, .puppy .p-char, .puppy__char, .puppy { animation: auto ease 0s 1 normal none running none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .puppy__char { opacity: 1; transform: none; } }
+.sunny.is-pat .s-arm--l { animation: 0.8s ease-in-out 0s 3 normal none running su-pat; }
+.sunny.is-sprout .s-sprout { animation: 0.35s ease-in-out 0s 4 normal none running su-sprout-tug !important; }
+.sunny.is-lookdown .s-look { transform: translate(-5px, 6px) !important; }
+.puppy__svg { touch-action: none; }
+.puppy[data-act="blink2"] .p-eye { animation: 0.7s ease-in-out 0s 1 normal none running pp-blink2; }
+.puppy[data-act="lookup"] .p-art { transform: rotate(-4deg) translateY(-3px); }
+.puppy[data-act="perk"] .p-art { transform: translateY(-4px) scale(1.02, 1.05); }
+.puppy[data-act="perk"] .p-eye { transform: scale(1.1); }
+.puppy[data-act="groom"] .p-art { transform: rotate(16deg) translate(6px, 8px); animation: 0.3s ease-in-out 0s infinite alternate none running pp-jiggle; }
+.puppy[data-act="groom"] .p-tongue, .puppy[data-act="lick"] .p-tongue { opacity: 1; }
+.puppy[data-act="groom"] .p-eye { opacity: 0; }
+.puppy[data-act="groom"] .p-eye-happy { opacity: 1; }
+.puppy[data-act="run"] .p-char { animation: 0.26s ease-in-out 0s infinite alternate none running pp-run; }
+.puppy[data-act="run"] .p-shadow { animation: 0.26s ease-in-out 0s infinite alternate none running pp-shadow; }
+.puppy[data-act="lick"] .p-art { transform: rotate(-10deg) translateX(8px); animation: 0.26s ease-in-out 0s infinite alternate none running pp-jiggle; }
+.puppy[data-act="wakeup"] .p-art { transform: translateX(-4px) scale(1.1, 0.95); }
+.puppy[data-act="wakeup"] .p-lids { opacity: 1; }
+.puppy[data-act="zoomies"] .p-char { animation: 2.6s cubic-bezier(0.4, 0, 0.3, 1) 0s 1 normal none running pp-zoomies; }
+.puppy[data-act="zoomies"] .p-fx--lines { opacity: 1; }
+.puppy[data-act="tailchase"] .p-char { animation: 2.8s cubic-bezier(0.45, 0, 0.35, 1) 0s 1 normal none running pp-tailchase; }
+.puppy[data-act="tailchase"] .p-art { transform: rotate(14deg) scale(0.98); }
+.puppy[data-act="tailchase"] .p-eye { transform: translateX(3px); }
+.puppy[data-act="oops"] .p-char { animation: 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal none running pp-oops; }
+.puppy[data-act="pawcheck"] .p-art { transform: rotate(-9deg) translate(4px, -2px); }
+.puppy[data-act="butterfly"] .p-fx--bfly { opacity: 1; }
+.puppy[data-act="butterfly"] .p-bfly { animation: 6.4s ease-in-out 0s 1 normal none running pp-bfly; transform-box: view-box; transform-origin: 0px 0px; }
+.puppy[data-act="butterfly"] .p-wing--l { animation: 0.22s ease-in-out 0s infinite alternate none running pp-wing; transform-box: fill-box; transform-origin: 100% 50%; }
+.puppy[data-act="butterfly"] .p-wing--r { animation: 0.22s ease-in-out 0s infinite alternate-reverse none running pp-wing; transform-box: fill-box; transform-origin: 0px 50%; }
+.puppy[data-act="attention"] .p-art { transform: rotate(-9deg) translateY(-2px); }
+.puppy.is-dreaming .p-fx--dream { opacity: 1; }
+.puppy.is-dreaming .p-bone { animation: 1.6s ease-in-out 0s infinite alternate none running pp-bone; transform-box: fill-box; transform-origin: center center; }
+.puppy.is-dreaming .p-art { animation: 1.4s ease-in-out 0s infinite normal none running pp-twitch; }
+.puppy[data-emotion="mischievous"] .p-eye { transform: scaleY(0.6); }
+.puppy[data-emotion="mischievous"] .p-m--smile, .puppy[data-emotion="mischievous"] .p-m-patch { opacity: 1; }
+.puppy[data-emotion="mischievous"] .p-art { transform: rotate(6deg); }
+.puppy[data-emotion="confused"] .p-fx--q, .puppy[data-emotion="confused"] .p-m--wavy, .puppy[data-emotion="confused"] .p-m-patch { opacity: 1; }
+.puppy[data-emotion="confused"] .p-art { transform: rotate(5deg); }
+.puppy.is-carried, .puppy.is-carried .puppy__char { transition: none; }
+.puppy.is-carried .p-char { animation: 0.5s ease-in-out 0s infinite alternate none running pp-dangle; }
+.puppy.is-carried .p-eye { transform: scale(1.15); }
+.puppy.is-carried .p-shadow { transform: scaleX(0.6); opacity: 0.5; }
+.puppy.is-landing .p-art { animation: 0.5s ease-out 0s 1 normal none running pp-squash; }
+.puppy.is-growing { transition: width 1.8s cubic-bezier(0.34, 1.56, 0.64, 1), height 1.8s cubic-bezier(0.34, 1.56, 0.64, 1), right 1.8s, bottom 1.8s; }
+.puppy.is-growing .p-fx--stars { opacity: 1; }
+.puppy.is-growing .p-star { animation: 0.6s ease-in-out 0s infinite alternate none running pp-twinkle; transform-box: fill-box; transform-origin: center center; }
+.puppy::before { content: ""; position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 201, 60, 0.55), rgba(255, 201, 60, 0) 65%); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.puppy.is-glow::before { opacity: 1; animation: 1.1s ease-in-out 0s infinite alternate none running pp-glow; }
+.puppy.is-stars .p-fx--stars { opacity: 1; }
+.puppy.is-stars .p-star { animation: 1.2s ease-in-out 0s infinite alternate none running pp-twinkle; transform-box: fill-box; transform-origin: center center; }
+.sunny.is-throw .s-arm--r { animation: 0.9s ease-in-out 0s 1 normal none running su-throw; }
+.p-tail { transform-box: fill-box; transform-origin: 38.93% 75.46%; transition: transform 0.35s; animation: 2.8s ease-in-out 0s infinite normal none running pp-tail-idle; }
+.puppy[data-act="wag"] .p-tail, .puppy.is-near .p-tail, .puppy[data-emotion="happy"] .p-tail, .puppy[data-emotion="love"] .p-tail, .puppy[data-emotion="curious"] .p-tail, .puppy[data-act="sniff"] .p-tail, .puppy[data-act="paw"] .p-tail, .puppy[data-act="nudge"] .p-tail, .puppy[data-act="lick"] .p-tail, .puppy[data-act="listen"] .p-tail, .puppy[data-act="howl"] .p-tail { animation: 0.3s ease-in-out 0s infinite alternate none running pp-tail-wag; }
+.puppy[data-emotion="curious"] .p-tail, .puppy[data-act="listen"] .p-tail { animation-duration: 0.7s; }
+.puppy[data-emotion="excited"] .p-tail, .puppy[data-act="bounce"] .p-tail, .puppy[data-act="zoomies"] .p-tail, .puppy[data-act="hop"] .p-tail, .puppy[data-act="run"] .p-tail, .puppy[data-act="spin"] .p-tail, .puppy.is-carried .p-tail, .puppy.is-growing .p-tail { animation: 0.16s linear 0s infinite alternate none running pp-tail-fast; }
+.puppy[data-emotion="proud"] .p-tail, .puppy[data-emotion="mischievous"] .p-tail, .puppy[data-emotion="surprised"] .p-tail, .puppy[data-act="perk"] .p-tail { animation: 0.5s ease-in-out 0s infinite alternate none running pp-tail-high; }
+.puppy[data-emotion="dizzy"] .p-tail, .puppy[data-act="tailchase"] .p-tail { animation: 0.22s ease-in-out 0s infinite alternate none running pp-tail-wag; }
+.puppy[data-emotion="confused"] .p-tail { animation: auto ease 0s 1 normal none running none; transform: rotate(-3deg); }
+.puppy[data-emotion="sad"] .p-tail, .puppy[data-emotion="shy"] .p-tail { animation: auto ease 0s 1 normal none running none; transform: rotate(-16deg); }
+.puppy[data-emotion="scared"] .p-tail { animation: 0.12s linear 0s infinite alternate none running pp-tail-tremble; }
+.puppy[data-emotion="sleepy"] .p-tail, .puppy[data-act="sleep"] .p-tail, .puppy[data-act="lie"] .p-tail, .puppy[data-act="yawn"] .p-tail, .puppy[data-act="sit"] .p-tail { animation: auto ease 0s 1 normal none running none; transform: rotate(-10deg); }
+.puppy[data-act="sit"] .p-tail { animation: 1.6s ease-in-out 0s infinite normal none running pp-tail-idle; }
+.puppy.is-dreaming .p-tail { animation: 1.2s ease-in-out 0s infinite normal none running pp-tail-idle; }
+.p-head { transform-box: fill-box; transform-origin: 62.03% 52.22%; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); transform: translate(var(--hx, 0px), var(--hy, 0px)) rotate(var(--hr, 0deg)); }
+.p-ear { transform-box: fill-box; transition: transform 0.3s; }
+.p-ear--l { transform-origin: 36.58% 35.5%; }
+.p-ear--r { transform-origin: 79.66% 31.97%; }
+.puppy[data-act="tilt"] .p-head, .puppy[data-emotion="curious"] .p-head, .puppy[data-act="listen"] .p-head { --hr: -4deg; --hy: -2px; }
+.puppy[data-act="sniff"] .p-head { --hy: 16px; --hr: 3deg; }
+.puppy[data-act="lookup"] .p-head, .puppy[data-act="butterfly"] .p-head { --hy: -12px; --hr: -2deg; }
+.puppy[data-emotion="confused"] .p-head { --hr: 4deg; }
+.puppy[data-emotion="mischievous"] .p-head { --hr: 3deg; --hy: 4px; }
+.puppy[data-emotion="sad"] .p-head, .puppy[data-emotion="shy"] .p-head { --hy: 12px; --hr: 2deg; }
+.puppy[data-emotion="scared"] .p-head { --hy: 8px; --hr: -2deg; }
+.puppy[data-emotion="sleepy"] .p-head, .puppy[data-act="sleep"] .p-head, .puppy[data-act="lie"] .p-head, .puppy[data-act="yawn"] .p-head { --hy: 14px; --hr: 2deg; }
+.puppy[data-emotion="surprised"] .p-head { --hy: -10px; }
+.puppy[data-emotion="proud"] .p-head { --hy: -8px; --hr: -1.5deg; }
+.puppy[data-emotion="happy"] .p-head, .puppy[data-emotion="love"] .p-head { --hy: 4px; }
+.puppy.is-petted .p-head { --hy: 8px; --hr: 2deg; }
+.puppy.is-nod .p-head { animation: 0.8s ease-in-out 0s 1 normal none running pp-nod; }
+.puppy.is-sneeze .p-head, .puppy[data-act="sneeze"] .p-head { animation: 0.9s ease-in-out 0s 1 normal none running pp-sneeze; }
+.puppy[data-act="sneeze"] .p-eye { opacity: 0; }
+.puppy[data-act="sneeze"] .p-eye-happy, .puppy[data-act="sneeze"] .p-m--o, .puppy[data-act="sneeze"] .p-m-patch { opacity: 1; }
+.puppy[data-act="sneeze"] .p-fx--lines { opacity: 1; }
+.puppy.is-flick-l .p-ear--l { animation: 0.55s ease-in-out 0s 1 normal none running pp-ear-l; }
+.puppy.is-flick-r .p-ear--r { animation: 0.55s ease-in-out 0s 1 normal none running pp-ear-r; }
+.puppy.is-perk .p-ear--l, .puppy[data-emotion="surprised"] .p-ear--l, .puppy[data-emotion="curious"] .p-ear--l, .puppy[data-act="perk"] .p-ear--l, .puppy[data-act="listen"] .p-ear--l, .puppy[data-act="attention"] .p-ear--l { transform: rotate(4deg); }
+.puppy.is-perk .p-ear--r, .puppy[data-emotion="surprised"] .p-ear--r, .puppy[data-emotion="curious"] .p-ear--r, .puppy[data-act="perk"] .p-ear--r, .puppy[data-act="listen"] .p-ear--r, .puppy[data-act="attention"] .p-ear--r { transform: rotate(-4deg); }
+.puppy[data-emotion="sad"] .p-ear--l, .puppy[data-emotion="shy"] .p-ear--l, .puppy[data-emotion="scared"] .p-ear--l, .puppy[data-emotion="sleepy"] .p-ear--l, .puppy[data-act="sleep"] .p-ear--l, .puppy[data-act="lie"] .p-ear--l { transform: rotate(-6deg); }
+.puppy[data-emotion="sad"] .p-ear--r, .puppy[data-emotion="shy"] .p-ear--r, .puppy[data-emotion="scared"] .p-ear--r, .puppy[data-emotion="sleepy"] .p-ear--r, .puppy[data-act="sleep"] .p-ear--r, .puppy[data-act="lie"] .p-ear--r { transform: rotate(6deg); }
+.puppy[data-emotion="excited"] .p-ear--l, .puppy.is-petted .p-ear--l { animation: 0.22s ease-in-out 0s infinite alternate none running pp-ear-buzz-l; }
+.puppy[data-emotion="excited"] .p-ear--r, .puppy.is-petted .p-ear--r { animation: 0.22s ease-in-out 0s infinite alternate none running pp-ear-buzz-r; }
+.puppy.is-petted .p-eye { opacity: 0; }
+.puppy.is-petted .p-eye-happy, .puppy.is-petted .p-blush, .puppy.is-petted .p-m--smile, .puppy.is-petted .p-m-patch, .puppy.is-petted .p-fx--hearts { opacity: 1; }
+.puppy.is-petted .p-heart { animation: 1.6s ease-in-out 0s infinite normal none running pp-float; }
+.puppy.is-petted .p-heart2 { animation-delay: 0.5s; }
+.puppy.is-petted .p-tail { animation: 0.18s linear 0s infinite alternate none running pp-tail-fast; }
+.puppy.is-petted .p-art { animation: 0.6s ease-in-out 0s infinite alternate none running pp-wiggle; }
+.puppy.is-panting .p-tongue, .puppy.is-panting .p-m-patch { opacity: 1; }
+.puppy.is-panting .p-tongue { transform-box: fill-box; transform-origin: 50% 0px; animation: 0.28s ease-in-out 0s infinite alternate none running pp-pant; }
+@keyframes su-breathe { 
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025, 1.035); }
+}
+@keyframes su-sway { 
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes su-blink { 
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+@keyframes su-hop { 
+  0%, 100% { transform: translateY(0px) scale(1); }
+  30% { transform: translateY(-14px) scale(0.96, 1.06); }
+  60% { transform: translateY(0px) scale(1.05, 0.95); }
+}
+@keyframes su-jump { 
+  0%, 100% { transform: translateY(0px) scale(1); }
+  20% { transform: translateY(3px) scale(1.08, 0.9); }
+  55% { transform: translateY(-26px) scale(0.94, 1.08); }
+  85% { transform: translateY(0px) scale(1.05, 0.95); }
+}
+@keyframes su-shadow { 
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  55% { transform: scaleX(0.7); opacity: 0.5; }
+}
+@keyframes su-giggle { 
+  0%, 100% { transform: rotate(-3deg) translateY(0px); }
+  50% { transform: rotate(3deg) translateY(-3px); }
+}
+@keyframes su-proud { 
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-10px) scale(1.06); }
+  60% { transform: translateY(0px) scale(1.03, 0.98); }
+}
+@keyframes su-startle { 
+  0% { transform: none; }
+  35% { transform: translateY(-12px) scale(1.1); }
+  70% { transform: translateY(2px) scale(0.98); }
+  100% { transform: none; }
+}
+@keyframes su-tilt { 
+  0%, 100% { transform: rotate(0deg); }
+  25%, 75% { transform: rotate(-10deg) translateY(-2px); }
+}
+@keyframes su-nod { 
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(6deg) translateY(-3px); }
+}
+@keyframes su-droop { 
+  0%, 100% { transform: rotate(4deg) translateY(3px); }
+  50% { transform: rotate(5deg) translateY(6px) scale(1.015); }
+}
+@keyframes su-shy { 
+  0%, 100% { transform: none; }
+  30%, 80% { transform: scale(0.93) rotate(-6deg) translateX(-4px); }
+}
+@keyframes su-twinkle { 
+  0% { transform: scale(0.6); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+@keyframes su-wobble { 
+  0%, 100% { transform: rotate(-8deg) translateX(-3px); }
+  50% { transform: rotate(8deg) translateX(3px); }
+}
+@keyframes su-orbit { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes su-shake { 
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-5px) rotate(-2deg); }
+  75% { transform: translateX(5px) rotate(2deg); }
+}
+@keyframes su-tear { 
+  0% { transform: translateY(0px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(22px); opacity: 0; }
+}
+@keyframes su-sink { 
+  0%, 100% { transform: none; }
+  30%, 80% { transform: translateY(6px) rotate(2deg) scale(0.98); }
+}
+@keyframes su-float-up { 
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-22px) scale(1.1); opacity: 0; }
+}
+@keyframes su-sway-body { 
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes su-lean { 
+  0%, 100% { transform: none; }
+  20%, 85% { transform: rotate(-8deg) translateX(-4px); }
+}
+@keyframes su-yawn { 
+  0%, 100% { transform: none; }
+  35% { transform: scale(0.98, 1.08) translateY(-6px); }
+  75% { transform: scale(1.03, 0.95) translateY(3px) rotate(2deg); }
+}
+@keyframes su-wave-arm { 
+  0% { transform: rotate(-120deg); }
+  100% { transform: rotate(-160deg); }
+}
+@keyframes su-lines { 
+  0% { transform: translateX(0px); opacity: 0.6; }
+  100% { transform: translateX(4px); opacity: 1; }
+}
+@keyframes su-peek { 
+  0% { transform: translateY(0px); }
+  25%, 55% { transform: translateY(150px); }
+  75% { transform: translateY(-14px) scale(0.96, 1.06); }
+  100% { transform: translateY(0px); }
+}
+@keyframes su-dance { 
+  0%, 100% { transform: translateX(-8px) rotate(-8deg); }
+  50% { transform: translateX(8px) rotate(8deg) translateY(-6px); }
+}
+@keyframes su-arm-pump-l { 
+  0% { transform: rotate(120deg); }
+  100% { transform: rotate(170deg); }
+}
+@keyframes su-arm-pump-r { 
+  0% { transform: rotate(-120deg); }
+  100% { transform: rotate(-170deg); }
+}
+@keyframes su-rock { 
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50% { transform: rotate(4deg) translateY(-4px); }
+}
+@keyframes su-step { 
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px) translateX(3px); }
+}
+@keyframes su-swing { 
+  0% { transform: rotate(-30deg); }
+  100% { transform: rotate(30deg); }
+}
+@keyframes su-swing-r { 
+  0% { transform: rotate(30deg); }
+  100% { transform: rotate(-30deg); }
+}
+@keyframes su-spin { 
+  100% { transform: rotate(360deg); }
+}
+@keyframes su-bob { 
+  0%, 100% { transform: translateY(10px) rotate(-5deg); }
+  50% { transform: translateY(16px) rotate(5deg); }
+}
+@keyframes su-stroke-l { 
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(170deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes su-stroke-r { 
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-170deg); }
+  100% { transform: rotate(-360deg); }
+}
+@keyframes su-splash { 
+  0% { transform: translateY(0px) scale(0.6); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-22px) scale(1); opacity: 0; }
+}
+@keyframes su-cup { 
+  0%, 100% { transform: translate(30px, 24px) rotate(0deg); opacity: 0; }
+  15%, 85% { opacity: 1; }
+  30%, 70% { transform: translate(0px, 0px) rotate(-28deg); }
+}
+@keyframes su-lean-back { 
+  0%, 100% { transform: none; }
+  30%, 70% { transform: rotate(-8deg) translateY(2px); }
+}
+@keyframes su-drunk { 
+  0%, 100% { transform: rotate(-10deg) translateX(-6px); }
+  50% { transform: rotate(10deg) translateX(6px) translateY(-3px); }
+}
+@keyframes su-hat { 
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+@keyframes su-juggle { 
+  0% { transform: translate(58px, 112px); }
+  25% { transform: translate(84px, 50px); }
+  50% { transform: translate(110px, 30px); }
+  75% { transform: translate(136px, 50px); }
+  100% { transform: translate(162px, 112px); }
+}
+@keyframes su-toss-l { 
+  0% { transform: rotate(80deg); }
+  100% { transform: rotate(130deg); }
+}
+@keyframes su-toss-r { 
+  0% { transform: rotate(-80deg); }
+  100% { transform: rotate(-130deg); }
+}
+@keyframes su-bow { 
+  0%, 78%, 100% { transform: none; }
+  85%, 95% { transform: rotate(18deg) translateY(6px); }
+}
+@keyframes su-dangle { 
+  0% { transform: rotate(-6deg) translateY(-10px); }
+  100% { transform: rotate(6deg) translateY(-10px); }
+}
+@keyframes su-kick { 
+  0% { transform: translateY(-4px) rotate(-10deg); }
+  100% { transform: translateY(2px) rotate(10deg); }
+}
+@keyframes su-ember { 
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+@keyframes su-puff { 
+  0% { transform: translate(0px, 4px) scale(0.4); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translate(14px, -34px) scale(1.5); opacity: 0; }
+}
+@keyframes su-mug { 
+  0% { transform: translate(30px, 24px); opacity: 0; }
+  12%, 32% { transform: translate(40px, -52px) rotate(12deg); opacity: 1; }
+  48%, 82% { transform: translate(0px, 0px) rotate(-28deg); opacity: 1; }
+  100% { transform: translate(30px, 24px); opacity: 0; }
+}
+@keyframes su-toast-arm { 
+  0%, 100% { transform: rotate(0deg); }
+  12%, 32% { transform: rotate(-120deg); }
+  48%, 82% { transform: rotate(70deg); }
+}
+@keyframes su-toast { 
+  0%, 100% { transform: none; }
+  12%, 32% { transform: translateY(-6px) rotate(4deg); }
+  48%, 82% { transform: rotate(-8deg) translateY(2px); }
+}
+@keyframes su-page { 
+  0%, 55% { transform: scaleX(1); }
+  72% { transform: scaleX(-1); }
+  73%, 100% { transform: scaleX(1); }
+}
+@keyframes su-levitate { 
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes su-cruise { 
+  0%, 100% { transform: rotate(-5deg) translateY(0px); }
+  50% { transform: rotate(-2deg) translateY(-3px); }
+}
+@keyframes su-bobber { 
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(4px); }
+}
+@keyframes su-fish { 
+  0% { transform: translateY(6px) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translateY(-52px) rotate(-40deg); }
+  85% { opacity: 1; }
+  100% { transform: translateY(8px) rotate(-120deg); opacity: 0; }
+}
+@keyframes su-pose { 
+  0%, 100% { transform: none; }
+  30%, 70% { transform: rotate(-8deg) translateY(-4px); }
+}
+@keyframes su-flash { 
+  0%, 62% { transform: scale(0.4); opacity: 0; }
+  66% { transform: scale(1.8); opacity: 0.95; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes su-rope-f { 
+  0% { transform: scaleY(-1); opacity: 1; }
+  49.9% { transform: scaleY(1); opacity: 1; }
+  50%, 100% { transform: scaleY(1); opacity: 0; }
+}
+@keyframes su-rope-b { 
+  0%, 49.9% { transform: scaleY(1); opacity: 0; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(-1); opacity: 1; }
+}
+@keyframes su-skip { 
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-16px) scale(0.96, 1.05); }
+}
+@keyframes su-land { 
+  0% { transform: translateY(-10px) scale(1); }
+  40% { transform: translateY(0px) scale(1.15, 0.8); }
+  100% { transform: none; }
+}
+@keyframes su-run { 
+  0%, 100% { transform: translateY(0px) scaleX(1); }
+  50% { transform: translateY(-9px) scaleX(1.04); }
+}
+@keyframes su-lean { 
+  0%, 100% { transform: none; }
+  50% { transform: translateY(2px) scale(0.985); }
+}
+@keyframes pp-breathe { 
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01, 1.025); }
+}
+@keyframes pp-wiggle { 
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+@keyframes pp-twitch { 
+  0%, 100% { transform: none; }
+  30% { transform: scale(1.02, 0.98); }
+  60% { transform: scale(0.99, 1.01); }
+}
+@keyframes pp-hop { 
+  0%, 100% { transform: translateY(0px); }
+  45% { transform: translateY(-22px); }
+}
+@keyframes pp-shuffle { 
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(8px); }
+}
+@keyframes pp-jiggle { 
+  0% { transform: translateX(-1.5px) rotate(-1deg); }
+  100% { transform: translateX(1.5px) rotate(1deg); }
+}
+@keyframes pp-shake { 
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+@keyframes pp-peek { 
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-6deg) translateX(-8px); }
+  70% { transform: rotate(6deg) translateX(8px); }
+}
+@keyframes pp-z { 
+  0% { opacity: 0; transform: translate(0px, 6px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -14px); }
+}
+@keyframes pp-spin { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pp-nudge { 
+  0%, 100% { transform: translateX(0px); }
+  45%, 60% { transform: translateX(30px) rotate(4deg); }
+}
+@keyframes pp-paw { 
+  0%, 100% { transform: none; }
+  35%, 75% { transform: rotate(-7deg) translateX(6px); }
+  55% { transform: rotate(-5deg) translateX(5px); }
+}
+@keyframes pp-startle { 
+  0%, 100% { transform: none; }
+  30% { transform: translateY(-10px) scale(1.04, 0.96); }
+}
+@keyframes pp-twinkle { 
+  0% { transform: scale(0.7) rotate(0deg); }
+  100% { transform: scale(1.15) rotate(25deg); }
+}
+@keyframes pp-float { 
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-16px) scale(1.1); }
+}
+@keyframes pp-wobble { 
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes su-pat { 
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(78deg) translate(-6px, -14px); }
+}
+@keyframes su-sprout-tug { 
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(-28deg) translateX(-6px); }
+}
+@keyframes pp-blink2 { 
+  0%, 40%, 100% { transform: scaleY(1); }
+  20%, 60% { transform: scaleY(0.08); }
+}
+@keyframes pp-run { 
+  0% { transform: translateY(0px) rotate(-2deg); }
+  100% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes pp-shadow { 
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.85); }
+}
+@keyframes pp-zoomies { 
+  0% { transform: translateX(0px); }
+  20% { transform: translateX(-130px) rotate(-3deg); }
+  48% { transform: translateX(-140px) scale(1.05, 0.95); }
+  70% { transform: translateX(30px) rotate(3deg); }
+  85% { transform: translateX(28px) scale(1.04, 0.96); }
+  100% { transform: translateX(0px); }
+}
+@keyframes pp-tailchase { 
+  0% { transform: rotate(0deg); }
+  85% { transform: rotate(720deg); }
+  100% { transform: rotate(720deg); }
+}
+@keyframes pp-oops { 
+  0% { transform: none; }
+  25% { transform: translateY(-26px); }
+  50% { transform: translateY(0px) rotate(14deg) translateX(10px); }
+  65% { transform: translateY(0px) rotate(12deg) translateX(10px); }
+  100% { transform: none; }
+}
+@keyframes pp-wing { 
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.25); }
+}
+@keyframes pp-bfly { 
+  0% { transform: translate(-20px, 60px); }
+  25% { transform: translate(40px, 20px); }
+  50% { transform: translate(120px, 36px); }
+  75% { transform: translate(190px, 14px); }
+  100% { transform: translate(260px, -30px); }
+}
+@keyframes pp-bone { 
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(10deg); }
+}
+@keyframes pp-dangle { 
+  0% { transform: rotate(-8deg) translateY(-8px); }
+  100% { transform: rotate(8deg) translateY(-8px); }
+}
+@keyframes pp-squash { 
+  0% { transform: scale(1.12, 0.84); }
+  60% { transform: scale(0.96, 1.04); }
+  100% { transform: none; }
+}
+@keyframes pp-glow { 
+  0% { transform: scale(0.9); }
+  100% { transform: scale(1.1); }
+}
+@keyframes su-throw { 
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(-150deg); }
+  70% { transform: rotate(40deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pp-tail-idle { 
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes pp-tail-wag { 
+  0% { transform: rotate(-9deg); }
+  100% { transform: rotate(10deg); }
+}
+@keyframes pp-tail-fast { 
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(13deg); }
+}
+@keyframes pp-tail-high { 
+  0% { transform: rotate(3deg); }
+  100% { transform: rotate(14deg); }
+}
+@keyframes pp-tail-tremble { 
+  0% { transform: rotate(-16deg); }
+  100% { transform: rotate(-13deg); }
+}
+@keyframes pp-nod { 
+  0%, 100% { transform: translateY(0px); }
+  30% { transform: translateY(12px); }
+  55% { transform: translateY(2px); }
+  80% { transform: translateY(9px); }
+}
+@keyframes pp-sneeze { 
+  0% { transform: translateY(0px); }
+  35% { transform: translateY(-14px) rotate(-2deg); }
+  55% { transform: translateY(20px) rotate(3deg); }
+  100% { transform: translateY(0px); }
+}
+@keyframes pp-ear-l { 
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-6deg); }
+  70% { transform: rotate(2deg); }
+}
+@keyframes pp-ear-r { 
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(6deg); }
+  70% { transform: rotate(-2deg); }
+}
+@keyframes pp-ear-buzz-l { 
+  0% { transform: rotate(2deg); }
+  100% { transform: rotate(-3deg); }
+}
+@keyframes pp-ear-buzz-r { 
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(3deg); }
+}
+@keyframes pp-pant { 
+  0% { transform: scaleY(0.8); }
+  100% { transform: scaleY(1.15); }
+}
+
+/* ---- gallery frame: on the portfolio the character is docked to the screen corner; here it fills its box ---- */
+.msc__art { display: block; width: 100%; aspect-ratio: 1; }
+.msc__art .sunny, .msc__art .puppy { position: static !important; display: block !important; visibility: visible !important; width: 100% !important; height: 100% !important; right: auto; bottom: auto; z-index: auto; pointer-events: none; --pp: 100%; transition: none; }
+.msc__art .sunny__char, .msc__art .puppy__char { position: static !important; display: block; width: 100% !important; height: 100% !important; right: auto; bottom: auto; opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; cursor: inherit; }
+.msc__art .sunny__svg, .msc__art .puppy__svg { display: block; width: 100%; height: 100%; transform: none !important; }

@@ -34,7 +34,22 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 8px; height: 100dvh; padding: 14px 12px 14px; border-right: 1px solid var(--line); background: var(--bg); overflow: hidden; }
 .side__brand { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; border-radius: 4px; }
 .side__brand:hover { background: var(--bg-2); }
-.side__mark { width: 22px; height: 22px; stroke-width: 1.6; color: var(--fg); }
+.side__mark { width: 22px; height: 25px; }
+/* the logo: the portfolio's pendant lamp. It holds still and swings when you point at it */
+.pendant { display: block; flex: none; overflow: visible; }
+.pendant__ink { fill: var(--fg); }
+.pendant__cord { stroke: var(--fg); }
+.pendant__g.pendant__ink { fill: #15161a; }
+.pendant__lamp { transform-box: fill-box; transform-origin: 50% 0; }
+.pendant__pool { transform-box: fill-box; transform-origin: 50% 50%; }
+:root[data-theme="dark"] .pendant__cone { opacity: .92; }
+.rail__logo:hover .pendant__lamp, .side__brand:hover .pendant__lamp { animation: pendant-swing 1.8s ease-in-out infinite; }
+.rail__logo:hover .pendant__pool, .side__brand:hover .pendant__pool { animation: pendant-pool 1.8s ease-in-out infinite; }
+.rail__logo:hover .pendant__cone, .rail__logo:hover .pendant__bulb, .side__brand:hover .pendant__cone, .side__brand:hover .pendant__bulb { animation: pendant-flicker .9s steps(1, end) 1; }
+@keyframes pendant-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes pendant-pool { 0%, 100% { transform: translateX(-20px) scaleX(.96); } 50% { transform: translateX(20px) scaleX(.96); } }
+@keyframes pendant-flicker { 0% { opacity: 1; } 12% { opacity: .25; } 20% { opacity: 1; } 32% { opacity: .45; } 40% { opacity: 1; } 55% { opacity: .7; } 62% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pendant__lamp, .pendant__pool, .pendant__cone, .pendant__bulb { animation: none !important; } }
 .side__nav { flex: 1 1 auto; min-height: 0; margin: 10px -4px 0; padding: 0 4px; overflow-y: auto; scrollbar-width: thin; }
 .side__label { display: flex; align-items: center; gap: 7px; margin: 6px 0 6px; padding: 0 10px; font: 600 10.5px/1 var(--ug-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 .side__nav ul { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
@@ -808,6 +823,15 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .top__crumbs a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .top__crumbs [aria-current] { color: var(--fg); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .top__sep { width: 14px; height: 14px; opacity: .55; }
+/* the way back to the portfolio the gallery belongs to (ganeshuxcraft.in), on every page */
+.top__end { display: flex; align-items: center; gap: 8px; flex: none; }
+.top__home { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--fg); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: background-color .15s, border-color .15s; }
+.top__home .ico { width: 16px; height: 16px; }
+.top__home:hover { background: var(--bg-2); border-color: color-mix(in srgb, var(--fg) 22%, var(--line)); }
+.top__home:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+@media (max-width: 359px) { .top__home { width: 36px; padding: 0; justify-content: center; } .top__home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .top__home { transition: none; } }
+@media (forced-colors: active) { .top__home { border-color: LinkText; } }
 .top__kit { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 36px; padding: 0 14px; border-radius: 9px; background: var(--ug-accent); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background-color .15s; }
 :root[data-theme="dark"] .top__kit { color: #0a0d14; }
 .top__kit:hover { background: color-mix(in srgb, var(--ug-accent) 86%, #000); }
@@ -842,8 +866,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
   body { background: var(--ug-canvas); }
   .shell { grid-template-columns: var(--ug-rail) var(--ug-side) minmax(0, 1fr); }
   .rail { position: sticky; top: 0; z-index: 45; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100dvh; padding: 14px 0; border-right: 1px solid var(--line); background: var(--bg); }
-  .rail__logo { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 10px; border-radius: 11px; background: var(--fg); color: var(--bg); }
-  .rail__logo .ico { width: 20px; height: 20px; }
+  .rail__logo { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 10px; border-radius: 11px; }
+  .rail__logo:hover { background: var(--bg-2); }
+  .rail__logo .pendant { width: 26px; height: 30px; }
   .rail__b { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: var(--muted); transition: background-color .15s, color .15s; }
   .rail__b .ico { width: 19px; height: 19px; }
   .rail__b:hover { background: var(--bg-2); color: var(--fg); }
@@ -1018,3 +1043,53 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .qz__why b { color: var(--fg); }
 .qz__why a { color: var(--fg); }
 .qz__score { margin: 8px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Mascots playground: the stage on the left, every emotion or action to pick on the right */
+.msc__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+.msc__modes button { height: 32px; padding: 0 14px; font-size: 13px; }
+.msc__sound[aria-pressed="true"] { border-color: var(--ug-accent, var(--fg)); background: var(--ug-tint, var(--bg-2)); color: var(--ug-accent, var(--fg)); }
+.msc__play { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+.msc__stage { position: relative; display: grid; align-items: end; height: clamp(320px, 46vh, 440px); padding: 56px 16px 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+  background: radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--ug-accent, var(--fg)) 9%, transparent), transparent 70%), color-mix(in srgb, var(--bg-2) 60%, var(--bg)); }
+.msc__floor { display: flex; justify-content: center; align-items: flex-end; gap: 4px; min-width: 0; }
+.msc__actor { position: relative; flex: none; width: min(260px, 70%); transition-property: translate; transition-timing-function: linear; }
+.msc__stage[data-mode="together"] .msc__actor--sunny { width: min(220px, 52%); }
+.msc__stage[data-mode="together"] .msc__actor--puppy { width: min(160px, 38%); }
+.msc__poke { display: block; width: 100%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.msc__poke:focus-visible { outline: 2px solid var(--ug-accent, var(--fg)); outline-offset: 4px; }
+.msc__say { position: absolute; left: 50%; bottom: calc(100% - 6px); z-index: 2; max-width: 240px; margin: 0; padding: 7px 11px; border-radius: 12px; background: var(--fg); color: var(--bg); font-size: 13px; font-weight: 500; line-height: 1.35; text-align: center; white-space: normal; translate: -50% 0; box-shadow: 0 8px 20px -10px rgb(0 0 0 / .4); }
+.msc__say::after { content: ""; position: absolute; left: 50%; top: 100%; border: 6px solid transparent; border-top-color: var(--fg); translate: -50% 0; }
+.msc__status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 4px; }
+.msc__now { margin: 0; font-size: 18px; font-weight: 600; }
+.msc__btns { display: flex; gap: 8px; }
+.msc__hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.msc__panel { min-width: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.msc__kinds { position: static; margin: 0; padding: 0 8px; }
+.msc__tab { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.msc__tab:hover { color: var(--fg); }
+.msc__tab[aria-selected="true"] { color: var(--ug-accent, var(--fg)); }
+.msc__tab[aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ug-accent, var(--fg)); }
+.msc__tab[aria-selected="true"] .ctab__n { background: var(--ug-tint, var(--bg-2)); color: var(--ug-accent, var(--fg)); }
+.msc__tab:focus-visible { outline: 2px solid var(--ug-accent, var(--fg)); outline-offset: -4px; border-radius: 8px; }
+.msc__scroll { max-height: calc(clamp(320px, 46vh, 440px) + 64px); overflow: auto; padding: 12px; overscroll-behavior: contain; }
+.msc__scroll:focus-visible { outline: 2px solid var(--ug-accent, var(--fg)); outline-offset: -2px; }
+.msc__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.msc__pick { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 44px; padding: 8px 6px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.msc__pick .msc__art { width: min(64px, 100%); }
+/* the small drawings stay still until you point at one, so 20 to 33 of them don't all move at once */
+.msc__pick:not(:hover):not(:focus-visible) .msc__art * { animation-play-state: paused !important; }
+.msc__pick:hover { border-color: color-mix(in srgb, var(--fg) 28%, var(--line)); }
+.msc__pick[aria-pressed="true"] { border-color: var(--ug-accent, var(--fg)); background: var(--ug-tint, var(--bg-2)); color: var(--ug-accent, var(--fg)); box-shadow: inset 0 0 0 1px var(--ug-accent, var(--fg)); }
+.msc__pick:focus-visible { outline: 2px solid var(--ug-accent, var(--fg)); outline-offset: 2px; }
+.msc:not(.is-ready) .msc__stage::before { content: ""; position: absolute; inset: 0; margin: auto; width: 140px; height: 140px; border-radius: 50%; background: var(--line); opacity: .5; }
+/* the drawings are inked in near-black (Puppy's fur, the bike, the rope): in the dark theme the stage gets a lit floor so they still read */
+:root[data-theme="dark"] .msc__stage { background: radial-gradient(70% 60% at 50% 92%, rgb(255 255 255 / .2), rgb(255 255 255 / .07) 55%, transparent 78%), color-mix(in srgb, var(--bg-2) 60%, var(--bg)); }
+.msc__pick .msc__art { overflow: clip; }
+/* Puppy's fur is near-black: in the dark theme it sits on a soft light halo so its outline still reads */
+:root[data-theme="dark"] .msc__art[data-who="puppy"] { border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .22), rgb(255 255 255 / .1) 62%, transparent); }
+@media (max-width: 980px) { .msc__play { grid-template-columns: 1fr; } .msc__scroll { max-height: none; } }
+@media (max-width: 600px) { .msc__stage { height: 280px; padding-top: 48px; } }
+@media (prefers-reduced-motion: reduce) { .msc__pick { transition: none; } .msc__actor { transition: none !important; }
+  /* each emotion or action holds one pose instead of moving */
+  .msc__art * { animation-play-state: paused !important; animation-delay: -.6s !important; } }
+@media (forced-colors: active) { .msc__pick[aria-pressed="true"], .msc__tab[aria-selected="true"], .msc__sound[aria-pressed="true"] { outline: 2px solid Highlight; } .msc__say { border: 1px solid CanvasText; } }

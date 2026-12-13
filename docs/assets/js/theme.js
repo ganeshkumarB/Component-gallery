@@ -307,7 +307,9 @@
       withTokens(function (t) { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([tokensCss(t)], { type: "text/css" })); a.download = "tokens.css"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0); });
     });
     /* the collection page builds a system zip with the same tokens.css */
-    window.UGTheme = { tokensCss: function (cb) { withTokens(function (t) { cb(tokensCss(t)); }); }, custom: custom, accent: function () { return palette(); } };
+    window.UGTheme = { tokensCss: function (cb) { withTokens(function (t) { cb(tokensCss(t)); }); }, custom: custom, accent: function () { return palette(); },
+      /* the one Sound setting (theme panel and the Mascots page share it) */
+      sound: function (v) { if (v === "on" || v === "off") { state.sound = v; save(); apply(); sync(); } return state.sound; } };
     /* the sidebar's own theme button changes the mode too */
     new MutationObserver(function () { if (!panel.hidden) sync(); readout(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }

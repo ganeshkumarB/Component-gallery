@@ -285,3 +285,35 @@
   }, true);
   window.UGUsage = { read: read, clear: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
 })();
+
+/* the frame: on narrow screens Menu opens the sections and the component list as a sheet; on wide ones the
+   list scrolls to the page you're on. Gallery only. */
+(function () {
+  "use strict";
+  var btn = document.querySelector("[data-menu]"), side = document.getElementById("ug-side"), scrim = document.querySelector("[data-menu-scrim]");
+  var main = document.querySelector(".shell__main"), foot = document.querySelector(".foot"), root = document.documentElement;
+  var narrow = window.matchMedia("(max-width: 1023px)");
+  function set(open, back) {
+    if (!btn || !side) return;
+    root.classList.toggle("ug-menu", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.querySelector("span").textContent = open ? "Close" : "Menu";
+    if (scrim) scrim.hidden = !open;
+    [main, foot].forEach(function (el) { if (el) el.inert = open; });
+    if (open) { side.scrollTop = 0; var first = side.querySelector("a"); if (first) first.focus(); }
+    else if (back) btn.focus();
+  }
+  if (btn) btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true", true); });
+  if (scrim) scrim.addEventListener("click", function () { set(false, true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("ug-menu")) { e.preventDefault(); set(false, true); } });
+  /* a hash link inside the page (Mascots' Sunny / Puppy) doesn't reload: close the sheet */
+  if (side) side.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a[href]")) set(false, false); });
+  var onChange = function () { if (!narrow.matches && root.classList.contains("ug-menu")) set(false, false); };
+  if (narrow.addEventListener) narrow.addEventListener("change", onChange); else if (narrow.addListener) narrow.addListener(onChange);
+  /* wide: keep the current component in view in the long list */
+  var list = side && side.querySelector(".side__nav"), here = list && list.querySelector("[aria-current]");
+  if (here && !narrow.matches) {
+    var lr = list.getBoundingClientRect(), hr = here.getBoundingClientRect();
+    if (hr.bottom > lr.bottom - 24 || hr.top < lr.top) list.scrollTop += hr.top - lr.top - lr.height / 2 + hr.height / 2;
+  }
+})();

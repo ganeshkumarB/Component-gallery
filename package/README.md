@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://ganeshkumarb.github.io/Component-gallery/) as plain CSS files. Version 0.16.0; see the [changelog](https://ganeshkumarb.github.io/Component-gallery/changelog/).
+The looks from [UI Gallery](https://ganeshkumarb.github.io/Component-gallery/) as plain CSS files. Version 0.17.0; see the [changelog](https://ganeshkumarb.github.io/Component-gallery/changelog/).
 
 ```sh
 npm install ui-gallery-css

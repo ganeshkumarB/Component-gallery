@@ -103,7 +103,7 @@
           if (m.member) {
             if (urgent) foot += '<span class="' + c + '__ask">' + esc(q.ask) + "</span>";
           } else {
-            foot += '<a class="' + c + '__action" href="#">' + esc(urgent ? q.upgrade : q.manage) + "</a>";
+            foot += '<a class="' + c + '__action" href="/settings/billing">' + esc(urgent ? q.upgrade : q.manage) + "</a>";
           }
         }
         if (foot) out.push('  <div class="' + c + '__foot">' + foot + "</div>");

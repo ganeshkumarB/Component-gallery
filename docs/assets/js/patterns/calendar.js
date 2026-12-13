@@ -45,8 +45,12 @@
     function expand(more, on) {
       if (on) each(grid.querySelectorAll(MORE + '[aria-expanded="true"]'), function (x) { if (x !== more) expand(x, false); });
       more.setAttribute('aria-expanded', on ? 'true' : 'false');
-      var cell = cellOf(more);
+      var cell = cellOf(more), list = cell.querySelector('.' + c + '__events');
+      /* the open list floats below the day: hold its closed height so the "+N more" button stays where it was */
+      if (on && list) { var h = list.getBoundingClientRect().height, lm = parseFloat(getComputedStyle(list).marginTop) || 0; }
       cell.classList.toggle(c + '__day--open', on);
+      if (on && list && !listed(grid.querySelectorAll(DATE))) more.style.marginTop = (h + lm + (parseFloat(getComputedStyle(more).marginTop) || 0)) + 'px';
+      else more.style.marginTop = '';
       if (on) stops(cell.querySelector(DATE));
     }
     function openDay(b) {

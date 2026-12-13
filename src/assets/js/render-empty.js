@@ -29,7 +29,7 @@
           ? '<button class="' + c + '__action" type="button" aria-disabled="true"><span class="' + c + '__spin" aria-hidden="true"></span>' + esc(k.working) + "</button>"
           : '<button class="' + c + '__action" type="button">' + esc(k.action) + "</button>";
       }
-      if (m.link_on && k.link) acts += '<a class="' + c + '__link" href="#">' + esc(k.link) + "</a>";
+      if (m.link_on && k.link) acts += '<a class="' + c + '__link" href="/help">' + esc(k.link) + "</a>";
       if (acts) out.push('  <div class="' + c + '__actions">' + acts + "</div>");
       return "<div " + attrs.join(" ") + ">\n" + out.join("\n") + "\n</div>";
     }

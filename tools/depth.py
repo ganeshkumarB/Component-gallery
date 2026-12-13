@@ -8,12 +8,14 @@ and the same rule gets the lift as its first shadow layer:
   box-shadow: 0 4px 12px … ->  box-shadow: var(--lift, 0 0 #0000), 0 4px 12px …
 Both fall back to what the look draws today, so nothing changes until a theme sets them. Field and checkbox edges
 drawn with a 1px or 1.5px --muted border keep their colour on purpose (the 3:1 a control's boundary needs, in
-every theme) and only gain the lift. box-shadow: none becomes the lift alone. Dividers (one side only) and spinners (2px and up) are left alone."""
+every theme) and only gain the lift. Quiet-edged surfaces also get backdrop-filter: var(--blur, none), for the
+Glass theme. box-shadow: none becomes the lift alone. Dividers (one side only) and spinners (2px and up) are left alone."""
 import re
 
 EDGE = "border: 1px solid var(--line, #e5e7eb)"
 NEW = "border: 1px solid var(--edge, var(--line, #e5e7eb))"
 LIFT = "var(--lift, 0 0 #0000)"
+BLUR = "var(--blur, none)"
 BODY = re.compile(r"\{([^{}]*)\}")
 SHADOW = re.compile(r"(?<![\w-])box-shadow(\s*:\s*)([^;}]+)")
 
@@ -27,6 +29,8 @@ def _body(m):
     if "--lift" in b or not (EDGE in b or any(k in b for k in KEEP)):
         return m.group(0)
     b = b.replace(EDGE, NEW)
+    if EDGE in m.group(1) and "backdrop-filter" not in b:  # Glass: surfaces blur what's behind them, none until a theme sets --blur
+        t = b.rstrip(); b = t + ("" if t.endswith(";") else ";") + " backdrop-filter: " + BLUR + "; "
     s = SHADOW.search(b)
     if s:
         v = s.group(2).strip()

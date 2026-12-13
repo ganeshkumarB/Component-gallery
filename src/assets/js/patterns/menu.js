@@ -108,6 +108,20 @@
     });
     document.addEventListener('pointerdown', function (e) { if (m.ugOpened && !m.contains(e.target) && !t.contains(e.target)) close(m, false); });
   }
+  /* A <details data-ug="dismiss"> used as a small popup (the Creative split buttons): Esc, a click outside or choosing
+     one of its buttons closes it, and Esc and choosing return focus to its summary. Wired once, on the document. */
+  var LIGHT = 'details[data-ug="dismiss"][open]';
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    var d = e.target.closest && e.target.closest(LIGHT); if (!d) return;
+    e.preventDefault(); d.open = false; d.querySelector('summary').focus();
+  });
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll(LIGHT), function (d) {
+      if (!d.contains(e.target)) { d.open = false; return; }
+      var b = e.target.closest('button'); if (b && d.contains(b)) { d.open = false; d.querySelector('summary').focus(); }
+    });
+  });
   function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-ug="menu"]'), wire); }
   window.UGMenu = { wire: wire, init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

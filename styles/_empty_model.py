@@ -145,7 +145,7 @@ def render(look, m, uid="empty"):
         else:
             acts += f'<button class="{c}__action" type="button">{_h.escape(k["action"])}</button>'
     if m.get("link_on") and k["link"]:
-        acts += f'<a class="{c}__link" href="#">{_h.escape(k["link"])}</a>'
+        acts += f'<a class="{c}__link" href="/help">{_h.escape(k["link"])}</a>'
     if acts:
         out.append(f'  <div class="{c}__actions">{acts}</div>')
     return f'<div {" ".join(attrs)}>\n' + "\n".join(out) + "\n</div>"

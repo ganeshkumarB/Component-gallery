@@ -200,7 +200,7 @@ def _card_jelly():
     b = "card-jelly"
     icon = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
             'stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>')
-    html = (f'<a class="{b}" href="#"><span class="{b}__icon" aria-hidden="true">{icon}</span><span class="{b}__body">'
+    html = (f'<a class="{b}" href="/projects/atlas-migration"><span class="{b}__icon" aria-hidden="true">{icon}</span><span class="{b}__body">'
             f'<span class="{b}__title">Atlas migration</span><span class="{b}__text">Move 14 legacy services to the new cluster before the January freeze.</span>'
             f'<span class="{b}__meta">12 of 18 tasks · Updated 2 h ago</span></span></a>')
     css = f'''.{b} {{ position: relative; display: flex; gap: 14px; box-sizing: border-box; width: 100%; max-width: 340px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-decoration: none; -webkit-tap-highlight-color: transparent; transform-origin: 50% 100%; transition: scale .6s {SPRING}, translate .2s {EASE}, box-shadow .2s, border-color .2s; }}
@@ -391,7 +391,7 @@ def _toast_jelly():
 
 def _toast_burst():
     b = "toast-burst"
-    html = _toast_html(b, TICK.format(b=b), "Report published to 12 viewers", f'<a class="{b}__link" href="#">Open</a>')
+    html = _toast_html(b, TICK.format(b=b), "Report published to 12 viewers", f'<a class="{b}__link" href="/reports/q3-revenue">Open</a>')
     css = f'''{_toast_base(b)}
 .{b}__toast {{ animation: {b}-in .25s ease-out; }}
 .{b}__icon {{ background: var(--success, #067647); color: var(--bg, #fff); animation: {b}-pop .45s .1s {EASE} backwards; }}

@@ -76,7 +76,7 @@
 .filter-toolbar--s { --_k: calc(.89 * var(--density, 1)); --_fk: .93; }
 .filter-toolbar--l { --_k: calc(1.22 * var(--density, 1)); --_fk: 1.07; }
 .filter-toolbar--l .filter-toolbar__remove { width: 32px; height: 32px; }
-.filter-toolbar { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); box-shadow: var(--lift, 0 0 #0000); }
+.filter-toolbar { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
 .filter-toolbar__chip { --_chip: var(--bg, #fff); --_chipline: var(--line, #e5e7eb); }
 @media (prefers-reduced-motion: reduce) { .filter-toolbar__add { transition: none; } .filter-toolbar__add:active { transform: none; } .filter-toolbar__spin { animation-duration: 2.4s; } }
 @media (forced-colors: active) { .filter-toolbar :is(.filter-toolbar__search, .filter-toolbar__select, .filter-toolbar__add, .filter-toolbar__chip) { border: 1px solid CanvasText; } .filter-toolbar__n { border: 1px solid CanvasText; } .filter-toolbar :is(.filter-toolbar__search:focus-within, .filter-toolbar__add:focus-visible, .filter-toolbar__remove:focus-visible, .filter-toolbar__clear:focus-visible) { outline-color: Highlight; } }
@@ -279,7 +279,7 @@
 .filter-jelly-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--fg, #111318); font-size: 13px; line-height: 1.3; }
 .filter-jelly-chips__chip { position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .filter-jelly-chips__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.filter-jelly-chips__face { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 8px; box-sizing: border-box; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg, #fff); font-weight: 500; white-space: nowrap; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.filter-jelly-chips__face { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 8px; box-sizing: border-box; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg, #fff); font-weight: 500; white-space: nowrap; transition: background-color .15s, border-color .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
 .filter-jelly-chips__chip:hover .filter-jelly-chips__face { border-color: var(--muted, #666e7b); }
 .filter-jelly-chips__glyph { display: grid; flex: none; width: 16px; height: 16px; place-items: center; color: var(--muted, #666e7b); }
 .filter-jelly-chips__glyph svg { grid-area: 1 / 1; transition: scale .15s, rotate .15s; }
@@ -300,13 +300,13 @@
 /* Burst save view · .filter-burst-save */
 .filter-burst-save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; color: var(--fg, #111318); font-size: 13px; line-height: 1.3; }
 .filter-burst-save__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.filter-burst-save__chip { display: inline-flex; align-items: center; gap: 2px; min-height: 30px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-weight: 500; white-space: nowrap; box-shadow: var(--lift, 0 0 #0000); }
+.filter-burst-save__chip { display: inline-flex; align-items: center; gap: 2px; min-height: 30px; padding-inline: 10px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-weight: 500; white-space: nowrap; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
 .filter-burst-save__remove { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; }
 .filter-burst-save__remove:hover { background: var(--line, #e5e7eb); color: var(--fg, #111318); }
 .filter-burst-save__remove:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .filter-burst-save__save { position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .filter-burst-save__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.filter-burst-save__face { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.filter-burst-save__face { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
 .filter-burst-save__save:hover .filter-burst-save__face { background: var(--bg-2, #f4f5f7); }
 .filter-burst-save__icon { position: relative; display: grid; place-items: center; color: var(--accent, #2f62e8); }
 .filter-burst-save__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0; pointer-events: none; }

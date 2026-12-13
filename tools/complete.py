@@ -9,6 +9,7 @@ build.py passes itself in as B for the shared shell (head, sidebar, footer, card
 """
 import json
 import rounding
+import gzip
 import re
 
 FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus"), "active": (":active",)}
@@ -81,6 +82,117 @@ INTERACTIVE_TAG = re.compile(r"<(button|a\s[^>]*href|input|select|textarea|summa
 ELEMENTS = ("button", "input", "select", "textarea", "dialog", "details", "table", "nav", "progress", "dl")
 
 
+# keyboard map: the keys each table row names, as KeyboardEvent.key values (letters as "letter")
+KEYCAPS = [("Shift", "Shift", "Shift"), ("Ctrl", "Control", "Ctrl"), ("⌘", "Meta", "⌘"), ("Alt", "Alt", "Alt"), ("Tab", "Tab", "Tab"),
+           ("Enter", "Enter", "Enter"), ("Space", " ", "Space"), ("Esc", "Escape", "Esc"), ("Backspace", "Backspace", "⌫"),
+           ("Delete", "Delete", "Del"), ("Home", "Home", "Home"), ("End", "End", "End"), ("Page Up", "PageUp", "PgUp"),
+           ("Page Down", "PageDown", "PgDn"), ("↑", "ArrowUp", "↑"), ("↓", "ArrowDown", "↓"), ("←", "ArrowLeft", "←"), ("→", "ArrowRight", "→")]
+CODE = {k: c for k, c, _ in KEYCAPS}
+
+
+def key_names(label):
+    """The keys a row of the keyboard table is about, as data-keys tokens (Space is written "Space")."""
+    out = []
+    for word, code, _ in KEYCAPS:
+        if re.search(r"(?<![\w])" + re.escape(word) + r"(?![\w])", label) or (word == "⌘" and "⌘" in label):
+            out.append("Space" if code == " " else code)
+    if "Arrow keys" in label:
+        out += ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]
+    if re.search(r"a–z|A letter|Typing", label) or re.search(r"\bK\b", label):
+        out.append("letter")
+    return list(dict.fromkeys(out))
+
+
+# Touch gestures each component answers to, as the gallery's own code and the native elements behave.
+# kind: tap, drag, swipe, hold, or none (people may expect it, and it isn't built in: say so, and say what to use).
+GESTURES = {
+    "button": [("tap", "Tap", "Runs the action when your finger lifts. Slide off the button before lifting to cancel.")],
+    "split": [("tap", "Tap", "The main part runs the default action; the arrow opens the other choices.")],
+    "toggle": [("tap", "Tap", "Flips the switch. The label is part of the target, so it can be tapped too.")],
+    "checkbox": [("tap", "Tap", "Ticks the box. Tapping the label works the same, which makes the target much bigger.")],
+    "slider": [("drag", "Drag", "Drag the thumb and the value follows your finger. Tap the track to jump to a point.")],
+    "tabs": [("tap", "Tap", "Selects a tab and shows its panel."),
+             ("swipe", "Swipe sideways", "In the looks that scroll, a row of tabs too long for the screen scrolls sideways.")],
+    "table": [("swipe", "Swipe sideways", "A wide table scrolls sideways inside its frame, so the page itself doesn't."),
+              ("none", "Swipe a row", "Swipe actions on rows aren't built in: use the row's checkbox and the bulk bar.")],
+    "kanban": [("tap", "Tap Move", "The Move button on each card is the way to move it on touch, and it works with a mouse or keys too."),
+               ("none", "Drag on touch", "Not the path here: dragging a card is a desktop extra. Keep Move on every card.")],
+    "menu": [("tap", "Tap", "Opens the menu. Tap outside it to close it again.")],
+    "toolbar": [("tap", "Tap", "Runs a tool. The More menu closes when you tap outside it.")],
+    "select": [("tap", "Tap", "Opens the list. Tap outside to close it without a change.")],
+    "datepicker": [("tap", "Tap", "Opens the calendar and picks a day. Tap outside to close it.")],
+    "time": [("tap", "Tap", "Opens the list of times. Tap outside to close it.")],
+    "input": [("hold", "Touch and hold", "Brings up the system's select, copy and paste menu. Nothing in the styles blocks it.")],
+    "upload": [("tap", "Tap", "Opens the system's file picker.")],
+    "drawer": [("none", "Swipe to close", "Not built in. The close button and Esc close it; add a swipe only next to them, never instead.")],
+    "modal": [("none", "Swipe to close", "Not built in. The close and cancel buttons and Esc close it.")],
+    "toast": [("none", "Swipe away", "Not built in. The Dismiss button closes it.")],
+}
+
+
+def touch_map(slug, B):
+    rows = GESTURES.get(slug)
+    if not rows:
+        return ""
+    def row(kind, name, desc):
+        tag = '<span class="tag">Not built in</span>' if kind == "none" else ""
+        return (f'<li class="gst__row gst__row--{kind}"><span class="gst__stage" aria-hidden="true"><span class="gst__track"></span>'
+                f'<span class="gst__dot"></span></span><span class="gst__name">{B.esc(name)}{tag}</span>'
+                f'<span class="gst__desc">{B.esc(desc)}</span></li>')
+    return f'''    <div class="gl" id="touch">
+      <h3 class="sub">Touch</h3>
+      <ul class="gst" data-gst>{"".join(row(*r) for r in rows)}</ul>
+    </div>
+'''
+
+
+def keyboard_map(spec, html, B, uid):
+    """Keycaps for every key the table names, over a live demo: press a key in the demo and its cap and rows light up."""
+    names = list(dict.fromkeys(k for label, _ in spec["keys"] for k in key_names(label)))
+    if not names or not INTERACTIVE_TAG.search(html):
+        return ""
+    caps = []
+    for word, code, cap in KEYCAPS:
+        tok = "Space" if code == " " else code
+        if tok in names:
+            caps.append(f'<kbd class="kmap__key" data-k="{tok}" title="{B.esc(word)}">{B.esc(cap)}</kbd>')
+    if "letter" in names:
+        caps.append('<kbd class="kmap__key" data-k="letter" title="A letter">A–Z</kbd>')
+    return f'''      <div class="kmap" data-kmap>
+        <div class="kmap__demo canvas canvas--cell"><div class="specimen">{B.demo(html, "kmap-" + uid())}</div></div>
+        <div class="kmap__side"><p class="kmap__hint">Click into the demo and press a key: its cap and its row light up.</p><div class="kmap__keys" aria-hidden="true">{"".join(caps)}</div></div>
+      </div>
+'''
+
+
+def creative_dd(creative, B, ico):
+    """One more Do and don't on pages with a Creative set: one moment that moves, against the same motion everywhere."""
+    if not creative:
+        return ""
+    s, esc = creative[0], B.esc
+    def copy(i):  # each copy gets its own radio group names, so the pictures don't steal each other's choice
+        return re.sub(r'\bname="([^"]+)"', lambda m: f'name="{m.group(1)}-dd{i}"', s["html"])
+    one = B.picture(B.demo(copy(0), "dd-" + s["id"]))
+    many = "".join(f'<div class="dd__rep">{B.picture(B.demo(copy(i), f"dd{i}-" + s["id"]))}</div>' for i in (1, 2, 3))
+    return f'''<li class="dd">
+  <figure class="dd__item dd__item--dont"><div class="canvas canvas--cell dd__many" role="img" aria-label="{esc(s["name"])} used three times in a row">{many}</div><figcaption>{ico("x")}<span>Put creative motion on every control. Repeated across a form or table, it stops meaning anything and slows people down.</span></figcaption></figure>
+  <figure class="dd__item dd__item--do"><div class="canvas canvas--cell" role="img" aria-label="{esc(s["name"])} used once">{one}</div><figcaption>{ico("check")}<span>Save it for one moment that matters: something finished, won or done for the first time.</span></figcaption></figure>
+</li>'''
+
+
+def creative_row(comp, row):
+    """The Creative set is all motion, so its row says how much of it calms down and keeps focus."""
+    cs = [s for s in comp["styles"] if s.get("family") == "Creative"]
+    moving = [s for s in cs if ANIMATES.search(s["css"])]
+    rm = sum(1 for s in moving if "prefers-reduced-motion" in s["css"])
+    inter = [s for s in cs if INTERACTIVE_TAG.search(s["html"])]
+    fv = sum(1 for s in inter if ":focus-visible" in s["css"] or ":focus-within" in s["css"])
+    ok = rm == len(moving) and fv == len(inter)
+    focus = f" {fv} of {len(inter)} that take input keep a visible focus ring." if inter else ""
+    return row("ok" if ok else "part", "Creative set",
+               f'{len(cs)} <a href="#creative">creative styles</a>: {rm} of {len(moving)} that move have a reduced-motion rule (checked at build, not watched).{focus}')
+
+
 def a11y_card(comp, B, tokens_ok):
     """Accessibility at a glance: only what the build can see in every look, with its limits said plainly."""
     esc = B.esc
@@ -115,6 +227,7 @@ def a11y_card(comp, B, tokens_ok):
          else row("na", "Focus", "Not interactive, so nothing takes focus.")),
         (row("ok" if rm == len(animated) else "part", "Motion", f"{'Every look that moves' if rm == len(animated) else f'{rm} of {len(animated)} moving looks'} stops or shortens with reduced motion.") if animated
          else row("na", "Motion", "Nothing animates.")),
+        *([creative_row(comp, row)] if any(s.get("family") == "Creative" for s in comp["styles"]) else []),
         row("ok" if fc == n else "part", "High contrast", f"Windows high contrast (forced colours) rules in {all_(fc)} {n} looks."),
         row("ok" if tokens_ok and themed == n else "part", "Colour",
             "The theme colours reach 4.5:1 for text in light and dark (checked at build)."
@@ -186,6 +299,7 @@ def page(comp, comps, B):
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
+            <div class="seg" data-compare-wrap hidden><button type="button" data-compare aria-pressed="false" title="Drag to compare the gallery's own theme with yours">Before and after</button></div>
           </div>
           <div class="insp__act">
             <button class="act" type="button" data-copy="html" data-for="insp-{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
@@ -205,10 +319,13 @@ def page(comp, comps, B):
               <button type="button" role="tab" id="insp-tab-html" aria-selected="true" aria-controls="insp-code" data-lang="html">HTML</button>
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
               <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
+              <button type="button" role="tab" id="insp-tab-tsx" aria-selected="false" aria-controls="insp-code" data-lang="tsx" tabindex="-1">React TS</button>
               <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>
               <button type="button" role="tab" id="insp-tab-svelte" aria-selected="false" aria-controls="insp-code" data-lang="svelte" tabindex="-1">Svelte</button>
               <button type="button" role="tab" id="insp-tab-angular" aria-selected="false" aria-controls="insp-code" data-lang="angular" tabindex="-1">Angular</button>
               <button type="button" role="tab" id="insp-tab-wc" aria-selected="false" aria-controls="insp-code" data-lang="wc" tabindex="-1">Web component</button>
+              <button type="button" role="tab" id="insp-tab-prompt" aria-selected="false" aria-controls="insp-code" data-lang="prompt" tabindex="-1">Prompt</button>
+              <button type="button" role="tab" id="insp-tab-embed" aria-selected="false" aria-controls="insp-code" data-lang="embed" tabindex="-1">Embed</button>
               <button type="button" role="tab" id="insp-tab-changes" aria-selected="false" aria-controls="insp-code" data-lang="changes" tabindex="-1">Changes</button>
             </div>
             {js_note}
@@ -273,7 +390,8 @@ def page(comp, comps, B):
         f'<li data-part="{esc(part)}"><span class="anat__n" aria-hidden="true">{i}</span><span class="anat__name">{esc(n)}{opt_tag(req)}</span>'
         f'<code>{esc(part)}</code><span class="anat__desc">{esc(d)}</span></li>'
         for i, (n, part, req, d) in enumerate(spec["anatomy"], 1))
-    keys = "".join(f'<tr><th scope="row"><kbd>{esc(k)}</kbd></th><td>{esc(v)}</td></tr>' for k, v in spec["keys"])
+    keys = "".join(f'<tr data-keys="{" ".join(key_names(k))}"><th scope="row"><kbd>{esc(k)}</kbd></th><td>{esc(v)}</td></tr>' for k, v in spec["keys"])
+    kmap = keyboard_map(spec, M.render(outline, {}), B, uid)
     sr = "".join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in spec["sr"])
     resp = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in spec["responsive"])
     dos = "".join(f'''<li class="dd">
@@ -316,6 +434,14 @@ def page(comp, comps, B):
 {cre_cards}
     </ul>
 ''' if creative else "")  # new components start with looks only
+    def kb(n):
+        return (f"{n / 1024:.1f}".rstrip("0").rstrip(".") + " KB") if n >= 1024 else f"{n} B"
+    size = [kb(len(gzip.compress(B.component_css(comp).encode(), mtime=0))) + " CSS"]
+    if js:
+        size.append(kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))) + " JS")
+    size_fact = (f'      <li class="facts__size" title="Gzipped: styles.css with all {len(comp["styles"])} styles'
+                 f'{" and " + js["file"] if js else ""}. Copy one style and you carry only its part.">'
+                 f'<b>{" + ".join(size)}</b> gzipped</li>\n')
     title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
@@ -326,7 +452,7 @@ def page(comp, comps, B):
     <ul class="facts" aria-label="Coverage">
       <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}{f"<li><b>{len(creative)}</b> creative</li>" if creative else ""}
 {(lambda r: f'      <li class="facts__upd"><a href="{rel}changelog/#{B.vid(r["version"])}">Updated in {r["version"]}</a></li>' + chr(10) if r else "")(B.updated_in(comp["slug"]))}      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
-    </ul>
+{size_fact}    </ul>
   </section>
 
   <nav class="ctabs" aria-label="{esc(comp["name"])} sections">
@@ -378,16 +504,16 @@ def page(comp, comps, B):
     </div>
     <div class="gl" id="dos">
       <h3 class="sub">Do and don't</h3>
-      <ul class="dds">{dos}</ul>
+      <ul class="dds">{dos}{creative_dd(creative, B, ico)}</ul>
     </div>
     <div class="gl" id="keyboard">
       <h3 class="sub">Keyboard and screen readers</h3>
-      <div class="kv2">
+{kmap}      <div class="kv2">
         <table class="kv"><caption class="sr">Keyboard</caption><tbody>{keys}</tbody></table>
         <table class="kv"><caption class="sr">What a screen reader says</caption><tbody>{sr}</tbody></table>
       </div>
     </div>
-    <div class="gl" id="responsive">
+{touch_map(comp["slug"], B)}    <div class="gl" id="responsive">
       <h3 class="sub">Responsive and environment</h3>
       <dl class="rules">{resp}</dl>
     </div>
@@ -401,6 +527,7 @@ def page(comp, comps, B):
 <script src="{rel}assets/js/formats.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/gallery.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/demos.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/playground.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
 {f'<script src="{rel}assets/js/patterns/{js["file"]}?v={B.VER}" defer></script>' if js else ""}

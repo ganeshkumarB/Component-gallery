@@ -71,9 +71,10 @@ BELL = '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 
 # ------------------------------------------------------------------ split buttons
 
 def _split_html(b, main, label, opts):
-    """A main action and a <details> disclosure for its variants: the summary is the arrow, so no script and no ids."""
+    """A main action and a <details> disclosure for its variants: the summary is the arrow, so no ids; menu.js
+    (data-ug="dismiss") closes it on Esc, a click outside and a choice."""
     return (f'<div class="{b}">\n  <button class="{b}__main" type="button">{main}</button>\n'
-            f'  <details class="{b}__more"><summary class="{b}__toggle" aria-label="{label}">{_svg(b + "__caret", CARET)}</summary>\n'
+            f'  <details class="{b}__more" data-ug="dismiss"><summary class="{b}__toggle" aria-label="{label}">{_svg(b + "__caret", CARET)}</summary>\n'
             f'    <div class="{b}__menu">' + "".join(f'<button class="{b}__opt" type="button">{o}</button>' for o in opts) + '</div>\n  </details>\n</div>')
 
 
@@ -110,7 +111,7 @@ def _split_water():
 {_ripple(b, 1.5)}
 @media (prefers-reduced-motion: reduce) {{ .{b}__caret {{ transition: none; }} .{b}__more[open] .{b}__toggle::after, .{b}__more[open] .{b}__menu, .{b}__more[open] .{b}__opt {{ animation: none; }} }}'''
     return dict(id="water-drop", name="Water drop", family="Creative", tags=["motion", "playful", "pour", "disclosure"], html=html, css=css,
-                note="Opening the arrow sends a ripple round it and the menu pours down from that corner, options settling in order. The arrow is a native <details>, so it needs no script; Esc and a click outside don't close it, so add that if the menu sits over content.")
+                note="Opening the arrow sends a ripple round it and the menu pours down from that corner, options settling in order. The arrow is a native <details>, so it opens without a script; menu.js adds Esc, a click outside and choosing an option to close it, with focus back on the arrow.")
 
 
 def _split_jelly():

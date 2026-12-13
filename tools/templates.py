@@ -8,19 +8,20 @@ only thing written here, and it reads the same tokens as the looks."""
 import html as H
 import rounding
 
+# The two pages that exist link to each other; the rest stay on the page (no 404 when the template is opened alone).
 APP_NAV = [
     {"label": "", "items": [
-        {"icon": "home", "text": "Home", "href": "/home"},
-        {"icon": "inbox", "text": "Inbox", "href": "/inbox", "count": 4},
-        {"icon": "projects", "text": "Projects", "href": "/projects"},
+        {"icon": "home", "text": "Home", "href": "#home"},
+        {"icon": "inbox", "text": "Inbox", "href": "#inbox", "count": 4},
+        {"icon": "projects", "text": "Projects", "href": "#projects"},
     ]},
     {"label": "Finance", "items": [
-        {"icon": "reports", "text": "Invoices", "href": "/invoices", "count": 128},
-        {"icon": "tasks", "text": "Payments", "href": "/payments"},
+        {"icon": "reports", "text": "Invoices", "href": "records.html", "count": 128},
+        {"icon": "tasks", "text": "Payments", "href": "#payments"},
     ]},
     {"label": "Workspace", "items": [
-        {"icon": "customers", "text": "Members", "href": "/members"},
-        {"icon": "settings", "text": "Settings", "href": "/settings"},
+        {"icon": "customers", "text": "Members", "href": "#members"},
+        {"icon": "settings", "text": "Settings", "href": "settings.html"},
     ]},
 ]
 
@@ -112,7 +113,7 @@ def make(comps, tokens_css, script_src):
 
 
 def settings(look):
-    nav = look("sidenav", "bordered", ("head", "labels", "counts", "sections"), groups=APP_NAV, current="/settings")
+    nav = look("sidenav", "bordered", ("head", "labels", "counts", "sections"), groups=APP_NAV, current="settings.html")
     name = look("input", "outline", (), label="Workspace name", value="Field Operations", placeholder="", hint="Shown on invoices, receipts and emails to customers.")
     url = look("input", "outline", (), label="Workspace URL", value="field-ops", placeholder="", prefix="app.example.com/", hint="Lowercase letters, numbers and dashes.")
     owner = look("select", "outline", ("hint",), label="Billing contact", placeholder="Choose a person", hint="Gets receipts and failed-payment emails.")
@@ -156,7 +157,7 @@ def sign_in(look):
 
 
 def records(look):
-    nav = look("sidenav", "bordered", ("head", "labels", "counts", "sections"), groups=APP_NAV, current="/invoices")
+    nav = look("sidenav", "bordered", ("head", "labels", "counts", "sections"), groups=APP_NAV, current="records.html")
     new = look("button", "solid", ("icon",), label="New invoice", tone="accent", icon="plus")
     export = look("button", "outline", (), label="Export")
     filt = look("filter", "toolbar", ("count",), count="128 invoices")

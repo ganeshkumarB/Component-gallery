@@ -3,7 +3,7 @@
    Opens from the sidebar button, "/" or Ctrl/Cmd+K. A combobox with a listbox: arrows move, Enter goes, Esc closes. */
 (function () {
   "use strict";
-  var KIND = { Page: 30, Component: 30, Look: 8, Pattern: 6, "Edge case": 4, State: 2, Guideline: 0 };
+  var KIND = { Page: 30, Component: 30, Look: 8, Pattern: 6, Creative: 6, "Edge case": 4, State: 2, Guideline: 0 };
   var MAX = 40;
   var dlg, input, list, status, index = null, loading = null, items = [], active = -1;
 

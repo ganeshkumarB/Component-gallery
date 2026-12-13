@@ -12,6 +12,8 @@
     formnovalidate: "formNoValidate", accesskey: "accessKey", srcset: "srcSet", usemap: "useMap", allowfullscreen: "allowFullScreen",
     crossorigin: "crossOrigin", playsinline: "playsInline", "xlink:href": "xlinkHref", "xml:space": "xmlSpace", "xmlns:xlink": "xmlnsXlink"
   };
+  /* attributes React types as numbers: written as {n} so they type-check in TypeScript too */
+  var NUM = /^(tabindex|rows|cols|size|span|colspan|rowspan|maxlength|minlength|start|high|low|optimum|aria-(level|posinset|setsize|valuenow|valuemin|valuemax|colcount|colindex|colspan|rowcount|rowindex|rowspan))$/;
   function camel(s) { return s.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
   function q(s) { return JSON.stringify(s); }
   function pascal(s) { return String(s).replace(/&.*$/, "").replace(/[^A-Za-z0-9]+/g, " ").trim().split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(""); }
@@ -55,17 +57,18 @@
       if (tag === "input" && n === "checked") { out.push("defaultChecked"); return; }
       var k = REACT_ATTR[n] || (n.indexOf("aria-") === 0 || n.indexOf("data-") === 0 ? n : svg && n.indexOf("-") > 0 ? camel(n) : n);
       if (BOOL.test(n) && (v === "" || v === n)) { out.push(k); return; }
+      if (NUM.test(n) && /^-?\d+(\.\d+)?$/.test(v.trim())) { out.push(k + "={" + v.trim() + "}"); return; }
       out.push(k + "=" + q(v));
     });
     if (selVal) out.push("defaultValue=" + q(selVal.getAttribute("value") != null ? selVal.getAttribute("value") : selVal.textContent));
     if (tag === "textarea" && el.textContent) out.push("defaultValue=" + q(el.textContent));
     return out.length ? " " + out.join(" ") : "";
   }
-  function jsx(node, pad) {
+  function jsx(node, pad, rootAttrs) {
     if (node.nodeType === 3) { var t = jsxText(node); return t ? pad + t : ""; }
     if (node.nodeType === 8) return pad + "{/*" + node.nodeValue.replace(/\*\//g, "* /") + "*/}";
     if (node.nodeType !== 1) return "";
-    var tag = node.localName, open = "<" + tag + jsxAttrs(node);
+    var tag = node.localName, open = "<" + tag + (rootAttrs ? rootAttrs(jsxAttrs(node)) : jsxAttrs(node));
     var kids = tag === "textarea" ? [] : Array.prototype.map.call(node.childNodes, function (c) { return jsx(c, pad + "  "); }).filter(Boolean);
     if (VOID.test(tag) || !kids.length) return pad + open + " />";
     var flat = kids.length === 1 && node.childNodes.length === 1 && node.firstChild.nodeType === 3;
@@ -79,6 +82,35 @@
     if (s.html.indexOf("data-ug=") > -1) lines.push("// The data-ug parts get their behaviour from " + (s.script || (window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them as state.");
     lines.push("export function " + n.fn + "() {", "  return (", body, "  );", "}", "");
     return lines.join("\n");
+  }
+
+  /* ---- React with TypeScript: the root element's own props, typed, so a className merges and the rest
+     (id, aria-*, handlers, ref in React 19) reach the element */
+  function tsStyles(code) {
+    var cast = false;
+    code = code.replace(/style=\{\{ ((?:"[^"]*"|[^}"])*) \}\}/g, function (m, body) { if (body.indexOf('"--') < 0) return m; cast = true; return "style={{ " + body + " } as CSSProperties}"; });
+    if (cast) code = code.replace(/^import type \{ ComponentPropsWithoutRef \} from "react";/m, 'import type { ComponentPropsWithoutRef, CSSProperties } from "react";')
+                         .replace(/^import type React from "react";/m, 'import type React from "react";\nimport type { CSSProperties } from "react";');
+    return code;
+  }
+  function reactTs(s) { return tsStyles(reactTsRaw(s)); }
+  function reactTsRaw(s) {
+    var n = names(s), frag = parse(s.html), roots = Array.prototype.filter.call(frag.childNodes, function (c) { return c.nodeType === 1 || c.nodeType === 3 && /\S/.test(c.nodeValue); });
+    var one = roots.length === 1 && roots[0].nodeType === 1 ? roots[0] : null, lines = [];
+    if (one) {
+      var tag = one.localName;
+      var merge = function (attrs) {
+        var m = attrs.match(/ className="([^"]*)"/);
+        attrs = m ? attrs.replace(m[0], " className={[" + q(m[1]) + ", className].filter(Boolean).join(\" \")}") : attrs + " className={className}";
+        return attrs + " {...rest}";
+      };
+      lines.push('import type { ComponentPropsWithoutRef } from "react";', 'import "./' + n.file + '.css"; // the CSS tab, saved next to this file', "");
+      if (s.html.indexOf("data-ug=") > -1) lines.push("// The data-ug parts get their behaviour from " + (s.script || (window.UG && UG.script) || "the component's script") + ". Load it once, or rebuild them as state.");
+      lines.push("export type " + n.fn + "Props = Omit<ComponentPropsWithoutRef<" + q(tag) + '>, "children">;', "",
+        "export function " + n.fn + "({ className, ...rest }: " + n.fn + "Props) {", "  return (", jsx(one, "    ", merge), "  );", "}", "");
+      return lines.join("\n");
+    }
+    return react(s).replace("export function " + n.fn + "() {", "export function " + n.fn + "(): React.JSX.Element {").replace(/^/, 'import type React from "react";\n');
   }
 
   /* ---- Vue: the markup is already a valid template */
@@ -155,12 +187,46 @@
     ].filter(function (l) { return l !== null; }).join("\n");
   }
 
+  /* ---- Prompt: the style as a brief for an AI coding assistant, so it lands in the reader's own stack and conventions */
+  function prompt(s) {
+    var comp = s.componentName || (window.UG && UG.componentName) || "component", js = s.script || (window.UG && UG.script);
+    var lines = [
+      "Add this " + singular(comp.replace(/\s*&.*$/, "").trim()).toLowerCase() + " (\"" + (s.name || "style") + "\" from UI Gallery) to my project.",
+      "",
+      "- Use my project's framework, file layout and naming; turn the markup into a component if that's how my code works.",
+      "- Keep the class names, and keep the CSS custom properties (--accent, --bg, --fg, --line…) with their fallbacks, so my theme tokens restyle it.",
+      "- Keep the :focus-visible, disabled, forced-colors and prefers-reduced-motion rules, and the native elements and ARIA attributes as they are.",
+      js && s.html.indexOf("data-ug=") > -1 ? "- The data-ug parts get their keyboard and open/close behaviour from " + js + " (MIT, no dependencies). Port that behaviour or load the script; don't drop it." : null,
+      "- Replace the sample words with my real content, and tell me what you changed.",
+      s.note ? "" : null,
+      s.note ? "What it is: " + s.note : null,
+      "",
+      "HTML:",
+      "```html", s.html.trim(), "```",
+      "",
+      "CSS:",
+      "```css", s.css.trim(), "```",
+      ""
+    ];
+    return lines.filter(function (l) { return l !== null; }).join("\n");
+  }
+  /* ---- Embed: an iframe of the style on its own page (docs/embed/), for docs, a blog or a design review */
+  function embed(s) {
+    if (!s.slug || !s.sid) return "<!-- Open a style from its component page to embed it. -->";
+    var base = new URL("../embed/", location.href).href, src = base + "?c=" + encodeURIComponent(s.slug) + "&s=" + encodeURIComponent(s.sid);
+    return [
+      "<!-- " + (s.name || "Style") + " from UI Gallery, live. Add &theme=dark or &theme=light to fix the theme; otherwise it follows the reader's system. -->",
+      '<iframe src="' + src + '" title="' + (s.name || "UI Gallery style").replace(/"/g, "&quot;") + ', from UI Gallery" width="100%" height="240" loading="lazy" style="border: 0; border-radius: 12px;"></iframe>',
+      ""
+    ].join("\n");
+  }
+
   window.UGFormats = {
-    react: react, vue: vue, svelte: svelte, angular: angular, wc: webComponent, names: names,
+    react: react, tsx: reactTs, prompt: prompt, embed: embed, vue: vue, svelte: svelte, angular: angular, wc: webComponent, names: names,
     get: function (s, lang) {
-      var f = { react: react, vue: vue, svelte: svelte, angular: angular, wc: webComponent }[lang];
+      var f = { react: react, tsx: reactTs, vue: vue, svelte: svelte, angular: angular, wc: webComponent, prompt: prompt, embed: embed }[lang];
       return f ? f(s) : lang === "css" ? s.css : s.html;
     },
-    label: { html: "HTML", css: "CSS", react: "React", vue: "Vue", svelte: "Svelte", angular: "Angular", wc: "Web component" }
+    label: { html: "HTML", css: "CSS", react: "React", tsx: "React TS", prompt: "Prompt", embed: "Embed code", vue: "Vue", svelte: "Svelte", angular: "Angular", wc: "Web component" }
   };
 })();

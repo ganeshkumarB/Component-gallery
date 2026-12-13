@@ -3,7 +3,7 @@
    direction. Kept per browser; exports a tokens.css with the chosen values. */
 (function () {
   "use strict";
-  var KEY = "ug-custom", DEF = { style: "current", accent: "#2f62e8", density: "1", rounding: "1", font: "", dir: "ltr" };
+  var KEY = "ug-custom", DEF = { style: "current", accent: "#2f62e8", density: "1", rounding: "1", font: "", dir: "ltr", text: "normal", motion: "full", vision: "", speed: "1", sound: "off" };
   /* styles: a starting point for accent, density and corners, plus how surfaces sit on the page. --edge is the colour of
      a look's quiet 1px edge and --lift a shadow under it (tools/depth.py). Field edges keep their 3:1 in every style. */
   var STYLES = {
@@ -13,8 +13,23 @@
       dark: { line: "#1f2430", edge: "#262b36", lift: "0 0 #0000", raise: "inset 0 1px 0 #fff" } },
     soft: { accent: "#5b5bd6", night: "#8b8bf5", density: "1", rounding: "1",
       light: { edge: "transparent", lift: "0 0 0 1px rgb(16 24 40 / .07), 0 1px 2px rgb(16 24 40 / .06), 0 4px 12px -4px rgb(16 24 40 / .10)", raise: "inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(16 24 40 / .16), 0 2px 6px -2px rgb(16 24 40 / .2)" },
-      dark: { edge: "transparent", lift: "0 0 0 1px rgb(255 255 255 / .09), 0 6px 18px -8px rgb(0 0 0 / .7)", raise: "inset 0 1px 0 rgb(255 255 255 / .2)" } }
+      dark: { edge: "transparent", lift: "0 0 0 1px rgb(255 255 255 / .09), 0 6px 18px -8px rgb(0 0 0 / .7)", raise: "inset 0 1px 0 rgb(255 255 255 / .2)" } },
+    /* Glass: translucent surfaces that blur what's behind them; the previews get colour behind them to blur */
+    glass: { accent: "#3a56d4", night: "#93a5ff", density: "1", rounding: "1.5",
+      light: { edge: "rgb(255 255 255 / .7)", lift: "0 10px 30px -12px rgb(30 40 90 / .3), inset 0 1px 0 rgb(255 255 255 / .75)", blur: "blur(14px) saturate(1.5)" },
+      dark: { edge: "rgb(255 255 255 / .14)", lift: "0 12px 32px -12px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .1)", blur: "blur(14px) saturate(1.4)" },
+      canvas: { light: { bg: "rgb(255 255 255 / .6)", art: "radial-gradient(60% 80% at 15% 20%, #c7d2fe, transparent), radial-gradient(50% 70% at 85% 80%, #fbcfe8, transparent), radial-gradient(40% 60% at 70% 15%, #a7f3d0, transparent), #eef1f8" },
+                dark: { bg: "rgb(22 26 40 / .55)", art: "radial-gradient(60% 80% at 15% 20%, #312e81, transparent), radial-gradient(50% 70% at 85% 80%, #701a75, transparent), radial-gradient(40% 60% at 70% 15%, #064e3b, transparent), #0a0d14" } } }
   };
+  /* colour blindness and low vision on the previews (SVG colour matrices, approximations) */
+  var VISION = { protan: "0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0", deutan: "0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0",
+    tritan: "0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0", achroma: "0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" };
+  function visionDefs() {
+    if (document.getElementById("ug-vision")) return;
+    var d = document.createElement("div"); d.id = "ug-vision"; d.setAttribute("aria-hidden", "true"); d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    d.innerHTML = '<svg width="0" height="0"><defs>' + Object.keys(VISION).map(function (k) { return '<filter id="ug-v-' + k + '" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="' + VISION[k] + '"/></filter>'; }).join("") + "</defs></svg>";
+    document.body.appendChild(d);
+  }
   function look() { return STYLES[state.style] || STYLES.current; }
   var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
   var BG = { light: "#ffffff", dark: "#0a0d14" }, INK = "#0a0d14";
@@ -34,6 +49,125 @@
     return { light: Object.assign({ accent: L, "on-accent": onColour(L) }, S.light), dark: Object.assign({ accent: D, "on-accent": onColour(D) }, S.dark) };
   }
 
+  /* a ramp from the accent: lighter shades mix toward white, darker toward black (50 to 900; 500 is the accent) */
+  var STEPS = [["50", "#ffffff", .92], ["100", "#ffffff", .84], ["200", "#ffffff", .68], ["300", "#ffffff", .48], ["400", "#ffffff", .24], ["500", "", 0],
+               ["600", "#000000", .14], ["700", "#000000", .3], ["800", "#000000", .46], ["900", "#000000", .62]];
+  function ramp(a) { var o = {}; STEPS.forEach(function (s) { o["accent-" + s[0]] = s[1] ? mix(a, s[1], s[2]) : a.toLowerCase(); }); return o; }
+  function hsl(h, s, l) {
+    var k = function (n) { return (n + h / 30) % 12; }, a = s * Math.min(l, 1 - l);
+    var f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return hex([f(0) * 255, f(8) * 255, f(4) * 255]);
+  }
+  /* a random accent that still reads: 4.5:1 for text on it and as text on the light page */
+  function randomAccent() {
+    for (var i = 0; i < 200; i++) {
+      var c = hsl(Math.random() * 360, .5 + Math.random() * .35, .3 + Math.random() * .22);
+      if (ratio(c, "#ffffff") >= 4.6 && ratio(c, onColour(c)) >= 4.6) return c;
+    }
+    return DEF.accent;
+  }
+
+  /* ---- share: the choices that differ from the defaults, in ?theme= */
+  function diffOf() { var d = {}; Object.keys(DEF).forEach(function (k) { if (state[k] !== DEF[k]) d[k] = state[k]; }); return d; }
+  function shareUrl() {
+    var u = new URL(location.href), d = diffOf();
+    u.hash = ""; if (Object.keys(d).length) u.searchParams.set("theme", JSON.stringify(d)); else u.searchParams.delete("theme");
+    return u.toString();
+  }
+  function fromLink() {
+    var q; try { q = new URLSearchParams(location.search).get("theme"); } catch (e) { return false; }
+    if (!q) return false;
+    var d; try { d = JSON.parse(q); } catch (e) { return false; }
+    var ok = {}, v = function (k, re) { if (typeof d[k] === "string" && re.test(d[k])) ok[k] = d[k]; };
+    v("style", /^(current|crisp|soft|glass)$/); v("vision", /^(|protan|deutan|tritan|achroma|blur)$/); v("sound", /^(off|on)$/); v("speed", /^(0\.25|0\.5|0\.75|1|1\.25|1\.5|1\.75|2)$/); v("accent", /^#[0-9a-f]{6}$/i); v("density", /^(0\.9|1|1\.1)$/); v("rounding", /^(0|0\.75|1|1\.5)$/);
+    v("font", /^(|system|serif)$/); v("dir", /^(ltr|rtl)$/); v("text", /^(normal|long)$/); v("motion", /^(full|reduced)$/);
+    state = Object.assign({}, DEF, ok); save();
+    var u = new URL(location.href); u.searchParams.delete("theme"); history.replaceState(history.state, "", u.toString());
+    return true;
+  }
+
+  /* ---- language preview: every demo's words as a pseudo-translation, about 40% longer, with accents. The originals
+     are kept, so As written puts them back; demos drawn later (the Inspector, edge cases) follow. Copies are untouched. */
+  var ACC = { a: "à", e: "é", i: "î", o: "ö", u: "ü", A: "Å", E: "É", I: "Î", O: "Ö", U: "Ü", c: "ç", n: "ñ", s: "š", y: "ý" };
+  var FILL = "lörém ïpšüm dölör šît àmét çöñšéçtétür àdîpîšçîñg éłît šéd dö éîüšmöd", orig = new Map(), longOn = false, mo = null, moT;
+  function pseudo(t) {
+    var m = t.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2];
+    if (!core || /^[\d\s.,:;%$€£+\-–—·\/×()#@!?…]*$/.test(core)) return t;
+    var pad = Math.max(2, Math.round(core.length * 0.4));
+    return m[1] + core.replace(/[aeiouAEIOUcnsy]/g, function (c) { return ACC[c]; }) + " " + FILL.slice(0, pad).trim() + m[3];
+  }
+  function stretch(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentNode; return !p || /^(SCRIPT|STYLE|CODE|PRE|KBD)$/.test(p.nodeName) || p.closest("svg") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    for (var n = w.nextNode(); n; n = w.nextNode()) if (!orig.has(n)) { var v = pseudo(n.nodeValue); if (v !== n.nodeValue) { orig.set(n, n.nodeValue); n.nodeValue = v; } }
+  }
+  function stretchAll() { Array.prototype.forEach.call(document.querySelectorAll(".specimen, .edge__demo, .anat__demo, .ov__spec"), stretch); }
+  function longText(on) {
+    if (on === longOn) { if (on) stretchAll(); return; }
+    longOn = on;
+    if (on) {
+      stretchAll();
+      mo = mo || new MutationObserver(function () { clearTimeout(moT); moT = setTimeout(function () { if (longOn) stretchAll(); }, 60); });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } else {
+      if (mo) mo.disconnect();
+      orig.forEach(function (v, n) { n.nodeValue = v; }); orig.clear();
+    }
+    window.dispatchEvent(new Event("resize"));  /* overview tiles fit again */
+  }
+  /* ---- reduced motion, previewed: the stylesheets' reduce rules switched on and their no-preference rules off */
+  var media = [];
+  function reducedMotion(on) {
+    if (on && !media.length) {
+      (function walk(rules) {
+        Array.prototype.forEach.call(rules, function (r) {
+          if (r.media && /prefers-reduced-motion/.test(r.media.mediaText)) media.push([r, r.media.mediaText]);
+          if (r.cssRules) walk(r.cssRules);
+        });
+      })(Array.prototype.reduce.call(document.styleSheets, function (all, sh) { try { return all.concat(Array.prototype.slice.call(sh.cssRules)); } catch (e) { return all; } }, []));
+      media.forEach(function (m) { m[0].media.mediaText = /reduce/.test(m[1]) ? m[1].replace(/\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/g, "all") : "not all"; });
+      document.documentElement.classList.add("ug-calm");
+    } else if (!on && media.length) {
+      media.forEach(function (m) { m[0].media.mediaText = m[1]; }); media = [];
+      document.documentElement.classList.remove("ug-calm");
+    }
+  }
+
+  /* ---- motion speed on the previews: every animation and transition inside a demo plays at state.speed */
+  var DEMO = ".specimen, .edge__demo, .anat__demo, .ov__spec, .pg__spec";
+  function rate(a) { var t = a.effect && a.effect.target; if (t && t.closest && t.closest(DEMO)) a.playbackRate = +state.speed; }
+  var speedT = null;
+  function speedAll() {
+    if (!document.getAnimations) return;
+    document.getAnimations().forEach(rate);
+    /* animations waiting out a delay haven't fired animationstart yet: keep catching them while the speed isn't 1× */
+    if (state.speed !== "1" && !speedT) speedT = setInterval(function () { document.getAnimations().forEach(rate); }, 120);
+    else if (state.speed === "1" && speedT) { clearInterval(speedT); speedT = null; }
+  }
+  ["animationstart", "transitionrun"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (state.speed === "1" && !e.target.ugSped) return; if (e.target.getAnimations) { e.target.ugSped = true; e.target.getAnimations().forEach(rate); } }, true);
+  });
+
+  /* ---- sound: a short soft tone when something in a preview is pressed or toggled (Web Audio, made on the spot) */
+  var ac = null;
+  function tick(kind) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      var f = kind === "on" ? [740, 1100] : kind === "off" ? [520, 360] : [620, 480];
+      o.type = "sine"; o.frequency.setValueAtTime(f[0], t); o.frequency.exponentialRampToValueAtTime(f[1], t + 0.07);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.12);
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    if (state.sound !== "on" || !e.target.closest) return;
+    var c = e.target.closest('button, summary, input[type="checkbox"], input[type="radio"], [role="tab"], [role="option"], [role="menuitem"], [role="switch"]');
+    if (!c || !c.closest(DEMO) || c.disabled || c.getAttribute("aria-disabled") === "true") return;
+    var on = c.matches("input") ? c.checked : c.matches("summary") ? !c.parentNode.open : null;
+    tick(on === true ? "on" : on === false ? "off" : "tap");
+  }, true);
+
   /* ---- storage */
   function read() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return Object.assign({}, DEF, s); } catch (e) { return Object.assign({}, DEF); } }
   function save() {
@@ -52,6 +186,16 @@
       css += ':root[data-theme="dark"], .insp__canvas[data-preview="dark"] { ' + decl(p.dark) + den + " }\n";
     }
     if (FONTS[state.font]) css += ".canvas, .insp__canvas, .edge__demo { font-family: " + FONTS[state.font] + "; }\n";
+    var G = look().canvas, PV = ".canvas, .insp__canvas, .edge__demo, .ov__canvas, .anat__demo";
+    if (G) {
+      css += PV.split(", ").map(function (x) { return x; }).join(", ") + " { --bg: " + G.light.bg + "; background: " + G.light.art + "; }\n";
+      css += PV.split(", ").map(function (x) { return ':root[data-theme="dark"] ' + x; }).join(", ") + ", .insp__canvas[data-preview=\"dark\"] { --bg: " + G.dark.bg + "; background: " + G.dark.art + "; }\n";
+      css += '.insp__canvas[data-preview="light"] { --bg: ' + G.light.bg + "; background: " + G.light.art + "; }\n";
+    }
+    if (state.vision) {
+      visionDefs();
+      css += ".specimen, .edge__demo, .anat__demo, .ov__spec { filter: " + (state.vision === "blur" ? "blur(1.6px)" : "url(#ug-v-" + state.vision + ")") + "; }\n";
+    }
     if (!styleEl) { styleEl = document.createElement("style"); styleEl.id = "ug-custom"; document.head.appendChild(styleEl); }
     styleEl.textContent = css;
     /* right to left on every preview (not the gallery itself); a canvas with a dir of its own keeps it */
@@ -60,6 +204,7 @@
       if (state.dir === "rtl" && (ours || !el.hasAttribute("dir"))) { el.setAttribute("dir", "rtl"); el.setAttribute("data-tp-dir", ""); }
       else if (state.dir !== "rtl" && ours) { el.removeAttribute("dir"); el.removeAttribute("data-tp-dir"); }
     });
+    longText(state.text === "long"); reducedMotion(state.motion === "reduced"); speedAll();
     var b = document.querySelector("[data-tp-open]"); if (b) b.classList.toggle("is-custom", custom());
     readout();
   }
@@ -70,12 +215,21 @@
     var ok = function (r) { return r >= 4.5 ? r.toFixed(1) + ":1" : r.toFixed(1) + ":1, below 4.5"; };
     readOut.textContent = (mode === "dark" ? "Dark " : "") + c.accent + " · text on it " + ok(onR) + " · as text on the page " + ok(bgR) + (mode === "light" && state.accent.toLowerCase() !== DEF.accent ? " · dark mode uses " + p.dark.accent : "");
     readOut.classList.toggle("is-warn", onR < 4.5 || bgR < 4.5);
+    var box = panel && panel.querySelector("[data-tp-ramp]"); if (!box) return;
+    var r = ramp(c.accent), key = Object.keys(r).join() + Object.keys(r).map(function (k) { return r[k]; }).join();
+    if (box.getAttribute("data-k") === key) return; box.setAttribute("data-k", key);
+    box.innerHTML = "";
+    Object.keys(r).forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tp__shade"; b.style.setProperty("--sw", r[k]);
+      b.setAttribute("data-hex", r[k]); b.setAttribute("aria-label", "Copy " + k.replace("accent-", "accent ") + ", " + r[k]); b.title = k.replace("accent-", "") + " · " + r[k];
+      box.appendChild(b);
+    });
   }
 
   /* ---- export */
   function tokensCss(t) {
     var p = palette(), out = ["/* UI Gallery tokens with your theme. Light by default; dark follows the system, or set data-theme on <html>. */"];
-    function block(mode) { var v = Object.assign({}, t[mode], p[mode], { density: +state.density, rounding: +state.rounding }); return Object.keys(v).map(function (k) { return "  --" + k + ": " + v[k] + ";"; }).join("\n"); }
+    function block(mode) { var v = Object.assign({}, t[mode], p[mode], ramp(p[mode].accent), { density: +state.density, rounding: +state.rounding }); return Object.keys(v).map(function (k) { return "  --" + k + ": " + v[k] + ";"; }).join("\n"); }
     out.push(":root {\n" + block("light") + "\n  color-scheme: light;\n}");
     out.push('@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n' + block("dark").replace(/^/gm, "  ") + "\n    color-scheme: dark;\n  }\n}");
     out.push(':root[data-theme="dark"] {\n' + block("dark") + "\n  color-scheme: dark;\n}");
@@ -93,8 +247,9 @@
   /* ---- panel */
   function sync() {
     function check(name, v) { var r = panel.querySelector('input[name="' + name + '"][value="' + v + '"]'); Array.prototype.forEach.call(panel.querySelectorAll('input[name="' + name + '"]'), function (x) { x.checked = x === r; }); }
-    check("tp-style", state.style); check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir);
+    check("tp-style", state.style); check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir); check("tp-text", state.text); check("tp-vision", state.vision); check("tp-sound", state.sound); check("tp-motion", state.motion);
     check("tp-mode", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    panel.querySelector("[data-tp-speed]").value = state.speed; panel.querySelector("[data-tp-speed-out]").textContent = state.speed + "×";
     panel.querySelector("[data-tp-custom]").value = state.accent;
     panel.querySelector(".tp__sw--custom").classList.toggle("is-on", !panel.querySelector('input[name="tp-accent"]:checked'));
   }
@@ -103,7 +258,9 @@
 
   function init() {
     panel = document.querySelector("[data-tp]"); opener = document.querySelector("[data-tp-open]");
+    var linked = fromLink();
     apply();
+    if (linked) setTimeout(function () { say("Theme from the link applied. Reset in the theme panel."); }, 300);
     if (!panel || !opener) return;
     readOut = panel.querySelector("[data-tp-read]");
     opener.addEventListener("click", function () { if (panel.hidden) open(); else close(false); });
@@ -118,10 +275,30 @@
       else if (t.name === "tp-rounding") state.rounding = t.value;
       else if (t.name === "tp-font") state.font = t.value;
       else if (t.name === "tp-dir") state.dir = t.value;
+      else if (t.name === "tp-text") state.text = t.value;
+      else if (t.name === "tp-vision") state.vision = t.value;
+      else if (t.name === "tp-sound") { state.sound = t.value; if (t.value === "on") tick("on"); }
+      else if (t.name === "tp-motion") state.motion = t.value;
       else if (t.name === "tp-mode") { var tb = document.querySelector("[data-theme-toggle]"); if (tb && (document.documentElement.dataset.theme === "dark") !== (t.value === "dark")) tb.click(); }
       save(); apply(); sync();
     });
     panel.querySelector("[data-tp-custom]").addEventListener("input", function (e) { state.accent = e.target.value; apply(); });
+    panel.querySelector("[data-tp-speed]").addEventListener("input", function (e) { state.speed = String(+e.target.value); save(); apply(); sync(); });
+    panel.querySelector("[data-tp-random]").addEventListener("click", function () {
+      var pick = function (xs) { return xs[Math.floor(Math.random() * xs.length)]; };
+      state.style = pick(["current", "crisp", "soft"]); state.accent = randomAccent();
+      state.density = pick(["0.9", "1", "1.1"]); state.rounding = pick(["0", "0.75", "1", "1.5"]);
+      save(); apply(); sync(); say("Random theme: " + state.accent);
+    });
+    panel.querySelector("[data-tp-share]").addEventListener("click", function () {
+      var url = shareUrl();
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { say(custom() ? "Link copied: it opens with this theme" : "Link copied (default theme)"); }, function () { say("Copy failed"); });
+    });
+    panel.querySelector("[data-tp-ramp]").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-hex]"); if (!b) return;
+      var h = b.getAttribute("data-hex");
+      (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(function () { say(h + " copied"); }, function () { say("Copy failed"); });
+    });
     panel.querySelector("[data-tp-reset]").addEventListener("click", function () { state = Object.assign({}, DEF); save(); apply(); sync(); say("Theme reset to the defaults"); });
     panel.querySelector("[data-tp-copy]").addEventListener("click", function () {
       withTokens(function (t) { var css = tokensCss(t); (navigator.clipboard ? navigator.clipboard.writeText(css) : Promise.reject()).then(function () { say("tokens.css copied"); }, function () { say("Copy failed: use Download"); }); });

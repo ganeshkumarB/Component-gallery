@@ -471,6 +471,32 @@
     }
   });
 
+  /* 21 · keyboard map (Guidelines): a key pressed in the demo lights its cap and the table rows about it */
+  function keyTok(e) {
+    if (e.key === " ") return "Space";
+    if (e.key.length === 1 && /[a-z]/i.test(e.key)) return "letter";
+    return e.key;
+  }
+  function flash(els, cls, ms) { els.forEach(function (x) { x.classList.add(cls); clearTimeout(x.ugT); x.ugT = setTimeout(function () { x.classList.remove(cls); }, ms); }); }
+  document.addEventListener("keydown", function (e) {
+    var map = e.target.closest && e.target.closest("[data-kmap]"); if (!map || !e.target.closest(".kmap__demo")) return;
+    var toks = [keyTok(e)]; if (e.shiftKey && toks[0] !== "Shift") toks.push("Shift"); if (e.ctrlKey) toks.push("Control"); if (e.metaKey) toks.push("Meta");
+    var caps = [], rows = [], gl = map.closest(".gl");
+    toks.forEach(function (t) {
+      caps = caps.concat(Array.prototype.slice.call(map.querySelectorAll('.kmap__key[data-k="' + t + '"]')));
+      rows = rows.concat(Array.prototype.slice.call(gl.querySelectorAll('tr[data-keys~="' + t + '"]')));
+    });
+    flash(caps, "is-down", 260); flash(rows, "is-hit", 1100);
+  }, true);
+
+  /* 20 · Replay on a Creative card: restart every CSS animation in its demo (the markup stays, so scripts stay bound) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-replay]"), card = b && b.closest(".card"), sp = card && card.querySelector(".specimen");
+    if (!sp) return;
+    sp.classList.add("ug-replay"); void sp.offsetWidth; sp.classList.remove("ug-replay");
+    b.classList.remove("is-done"); void b.offsetWidth; b.classList.add("is-done");
+  });
+
   /* 19 · hover a look for a moment and a cursor plays it: hover, press, loading when the look has it, keyboard focus */
   function loadingCell(card) {
     var name = card.querySelector(".card__name"), mx = document.querySelector(".matrix table"); if (!name || !mx) return null;
@@ -554,4 +580,74 @@
   ["pointerdown", "keydown", "focusin", "scroll"].forEach(function (ev) { document.addEventListener(ev, function () {
     if (!hov) return; clearTimeout(hov.t); hov.used = true; if (hov.stop) { hov.stop(); hov.stop = null; }
   }, true); });
+})();
+
+/* Guidelines, Touch: the finger dots act their gestures out twice when the list scrolls into view (hover replays one) */
+(function () {
+  "use strict";
+  var list = document.querySelector("[data-gst]");
+  if (!list || !window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { list.classList.add("is-in"); io.disconnect(); } });
+  }, { threshold: 0.5 });
+  io.observe(list);
+})();
+
+/* Previews hold still while you use them. Canvases centre their specimen, so anything that changes size when it's
+   used (a menu that opens, an accordion, a tree, a date picker) used to move its own trigger. The first press or
+   key inside a preview pins the specimen where it sits: it keeps that spot, its canvas keeps at least that height,
+   and growth goes downward. A resize, or an Inspector control outside the specimen, lets it centre again.
+   Gallery only: the copied code is untouched. */
+(function () {
+  "use strict";
+  var pinned = [];
+  function pin(sp) {
+    if (sp.ugPin) return;
+    var box = sp.parentElement; if (!box) return;
+    var cs = getComputedStyle(box); if (cs.display.indexOf("grid") < 0 && cs.display.indexOf("flex") < 0) return;
+    var b = box.getBoundingClientRect(), r = sp.getBoundingClientRect(), rtl = getComputedStyle(sp).direction === "rtl";
+    var top = r.top - b.top - box.clientTop - parseFloat(cs.paddingTop);
+    var side = rtl ? (b.right - r.right - box.clientLeft - parseFloat(cs.paddingRight)) : (r.left - b.left - box.clientLeft - parseFloat(cs.paddingLeft));
+    var was = { s: sp.getAttribute("style"), b: box.style.minHeight };
+    sp.style.alignSelf = "start"; sp.style.justifySelf = "start";
+    sp.style.marginTop = Math.max(0, top) + "px";  /* top already counts the specimen's own margin */
+    sp.style.marginInlineStart = Math.max(0, side) + "px";
+    box.style.minHeight = b.height + "px";
+    /* and one level down: the component inside the specimen, which the specimen centres in turn */
+    var ch = sp.children.length === 1 ? sp.firstElementChild : null, kid = null;
+    if (ch) {
+      var sc = getComputedStyle(sp), cr = ch.getBoundingClientRect(), sr = sp.getBoundingClientRect();
+      if (sc.display.indexOf("flex") > -1 || sc.display.indexOf("grid") > -1) {
+        kid = { el: ch, s: ch.getAttribute("style") };
+        var x = rtl ? (sr.right - cr.right - parseFloat(sc.paddingRight)) : (cr.left - sr.left - parseFloat(sc.paddingLeft));
+        var y = cr.top - sr.top - parseFloat(sc.paddingTop);
+        sp.style.justifyContent = "flex-start"; sp.style.justifyItems = "start"; sp.style.alignItems = "flex-start"; sp.style.alignContent = "start";
+        ch.style.marginInlineStart = Math.max(0, x) + "px"; ch.style.marginTop = Math.max(0, y) + "px";
+        ch.style.minWidth = Math.round(cr.width) + "px";  /* it may grow while something is open, never shrink under the pointer */
+      }
+    }
+    sp.ugPin = { box: box, was: was, kid: kid }; pinned.push(sp);
+  }
+  function unpin(sp) {
+    var p = sp.ugPin; if (!p) return;
+    if (p.was.s == null) sp.removeAttribute("style"); else sp.setAttribute("style", p.was.s);
+    p.box.style.minHeight = p.was.b;
+    if (p.kid) { if (p.kid.s == null) p.kid.el.removeAttribute("style"); else p.kid.el.setAttribute("style", p.kid.s); }
+    sp.ugPin = null;
+  }
+  function all() { pinned.forEach(unpin); pinned = []; }
+  function from(e) {
+    var sp = e.target.closest && e.target.closest(".canvas > .specimen, .insp__canvas > .insp__spec, .pg__canvas > .pg__spec");
+    if (sp) pin(sp);
+  }
+  document.addEventListener("pointerdown", from, true);
+  document.addEventListener("keydown", function (e) { if (e.key !== "Tab" && e.key !== "Shift") from(e); }, true);
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(all, 120); });
+  /* the Inspector re-renders its specimen from controls outside it: centre the new one */
+  ["input", "change", "click"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var insp = e.target.closest && e.target.closest("[data-insp]");
+      if (insp && !e.target.closest(".insp__spec")) insp.querySelectorAll(".insp__spec").forEach(unpin);
+    }, true);
+  });
 })();

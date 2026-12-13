@@ -408,10 +408,12 @@ var MOVES = [
   ["rest", "unread only", "click", "quick"], ["unread only", "rest", "click", "quick"],
   ["updating", "filtered", 1.2, "fade"], ["filtered", "rest", "click", "quick"],
   ["rest", "loading earlier", "click", "fade"], ["loading earlier", "all loaded", 1.2, "fade"],
-  ["rest", "loading panel", "click", "fade"], ["working", "slow", 2, "fade"], ["slow", "done", 2, "fade"], ["saving", "on", 1, "flip"]
+  ["rest", "loading panel", "click", "fade"], ["working", "slow", 2, "fade"], ["slow", "done", 2, "fade"], ["saving", "on", 1, "flip"],
+  ["open", "rest", "click", "open"],  /* a Creative fold closes again */
+  ["start", "end", 0.4, "open"], ["end", "start", "click", "fade"]  /* a Creative arrival plays, and a click plays it again */
 ];
 var MOTION = { pointer: ["SMART_ANIMATE", "EASE_OUT", 0.12], quick: ["SMART_ANIMATE", "EASE_OUT", 0.16], flip: ["SMART_ANIMATE", "QUICK", 0.3],
-  open: ["SMART_ANIMATE", "GENTLE", 0.35], fade: ["DISSOLVE", "EASE_OUT", 0.2] };
+  open: ["SMART_ANIMATE", "GENTLE", 0.35], fade: ["DISSOLVE", "EASE_OUT", 0.2], spring: ["SMART_ANIMATE", "BOUNCY", 0.5] };
 var KEYS = { enter: [13], space: [32], tab: [9], down: [40] };
 function stateOf(v) { var p = v.variantProperties || {}; return String(p.State || p.state || "").trim(); }
 function trig(t) {
@@ -463,11 +465,12 @@ function plan(variants) {
   list.forEach(function (s) { if (ROLE.error.test(s)) add(s, "click", field && focus ? focus : busy || rest, "fade"); });  /* retry, or fix the field */
   return { moves: out, count: n };
 }
-async function addInteractions(set) {
+/* a Creative set: its state changes play on a spring, the way the CSS does; pointer feedback stays quick */
+async function addInteractions(set, spring) {
   var p = plan(set.children), made = 0;
   for (var i = 0; i < set.children.length; i++) {
     var v = set.children[i], rows = p.moves[v.id]; if (!rows || !rows.length) continue;
-    try { await v.setReactionsAsync(rows.map(function (r) { return { trigger: r.trigger, actions: go(r.to, r.motion) }; })); made += rows.length; } catch (e) {}
+    try { await v.setReactionsAsync(rows.map(function (r) { return { trigger: r.trigger, actions: go(r.to, spring && r.motion !== "pointer" && r.motion !== "fade" ? "spring" : r.motion) }; })); made += rows.length; } catch (e) {}
   }
   return made;
 }
@@ -490,7 +493,7 @@ async function buildSet(data) {
   var props = addProperties(set);
   var counted = 0;
   try { counted = await addCounter(set); } catch (e) {}
-  var made = await addInteractions(set);
+  var made = await addInteractions(set, data.motion === "spring");
   return { node: set, props: props, interactions: made + Math.max(0, counted), counter: counted, icons: swapped.slice() };
 }
 

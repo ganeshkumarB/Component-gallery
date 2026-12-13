@@ -260,7 +260,7 @@ def render(look, m, uid="usage"):
                 if urgent:
                     foot += f'<span class="{c}__ask">{_h.escape(q["ask"])}</span>'
             else:
-                foot += f'<a class="{c}__action" href="#">{_h.escape(q["upgrade"] if urgent else q["manage"])}</a>'
+                foot += f'<a class="{c}__action" href="/settings/billing">{_h.escape(q["upgrade"] if urgent else q["manage"])}</a>'
         if foot:
             out.append(f'  <div class="{c}__foot">{foot}</div>')
     return f'<div {" ".join(attrs)}>\n' + "\n".join(out) + "\n</div>"

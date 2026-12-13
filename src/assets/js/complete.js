@@ -267,7 +267,7 @@
       var s = UG.styles["insp-" + val("insp-look")]; if (!s) return;
       if (codeCopy) codeCopy.hidden = lang === "changes";
       if (lang === "changes") showChanges(val("insp-look"));
-      else codeEl.textContent = window.UGFormats ? UGFormats.get(s, lang) : (lang === "css" ? s.css : s.html);
+      else codeEl.textContent = window.UGFormats ? UGFormats.get(Object.assign({}, s, { slug: UG.component, sid: val("insp-look") }), lang) : (lang === "css" ? s.css : s.html);
       ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
       $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);
     };
@@ -356,4 +356,70 @@
     if (document.fonts) document.fonts.ready.then(place);
     place();
   }
+})();
+
+/* Inspector, Before and after: with a customised theme, the gallery's own look sits over the left part of the
+   canvas and a slider moves the edge, so the change reads at a glance. The before side is a live copy (inert,
+   hidden from screen readers) with the theme panel's tokens put back to the defaults. */
+(function () {
+  "use strict";
+  var insp = document.querySelector("[data-insp]"), btn = insp && insp.querySelector("[data-compare]");
+  if (!btn) return;
+  var box = btn.parentNode, canvas = insp.querySelector(".insp__canvas"), spec = canvas.querySelector(".insp__spec"), dock = canvas.querySelector(".insp__dock");
+  var layer = null, edge = null, range = null, mo = null, raf = 0, pos = 50;
+  function themed() { return !!(window.UGTheme && UGTheme.custom()); }
+  function defaults() {
+    var el = document.getElementById("ug-custom"), txt = el ? el.textContent : "", names = txt.match(/--[\w-]+(?=\s*:)/g) || [], out = {};
+    names = names.filter(function (n, i) { return names.indexOf(n) === i; });
+    if (el && el.sheet) el.sheet.disabled = true;
+    var cs = getComputedStyle(spec), cc = getComputedStyle(canvas);
+    names.forEach(function (n) { out[n] = cs.getPropertyValue(n).trim(); });
+    var res = { vars: out, font: cs.fontFamily, bg: cc.backgroundColor, img: cc.backgroundImage, size: cc.backgroundSize, at: cc.backgroundPosition };
+    if (el && el.sheet) el.sheet.disabled = false;
+    return res;
+  }
+  function draw() {
+    raf = 0; if (!layer) return;
+    var d = defaults(), inner = layer.firstChild;
+    Object.keys(d.vars).forEach(function (n) { layer.style.setProperty(n, d.vars[n] || "initial"); });
+    layer.style.fontFamily = d.font; layer.style.backgroundColor = d.bg; layer.style.backgroundImage = d.img; layer.style.backgroundSize = d.size; layer.style.backgroundPosition = d.at;
+    layer.style.height = edge.style.height = Math.max(0, canvas.clientHeight - (dock ? dock.offsetHeight + 16 : 0)) + "px";
+    inner.className = spec.className; inner.setAttribute("style", spec.getAttribute("style") || "");
+    inner.innerHTML = spec.innerHTML.replace(/\s(id|for|aria-controls|aria-labelledby|aria-describedby)="[^"]*"/g, "").replace(/\sname="([^"]*)"/g, ' name="$1-before"');
+    var a = spec.querySelectorAll("input, select, textarea"), b = inner.querySelectorAll("input, select, textarea");
+    for (var i = 0; i < a.length && i < b.length; i++) { b[i].checked = a[i].checked; b[i].value = a[i].value; }
+    clip();
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(draw); }
+  function clip() {
+    layer.style.clipPath = "inset(0 " + (100 - pos) + "% 0 0)";
+    edge.style.left = pos + "%";
+  }
+  function on() {
+    layer = document.createElement("div"); layer.className = "cmp__before"; layer.setAttribute("aria-hidden", "true"); layer.inert = true;
+    layer.appendChild(document.createElement("div"));
+    edge = document.createElement("div"); edge.className = "cmp__edge"; edge.setAttribute("aria-hidden", "true");
+    edge.innerHTML = '<span class="cmp__tag cmp__tag--l">Before</span><span class="cmp__tag cmp__tag--r">After</span>';
+    range = document.createElement("input"); range.type = "range"; range.min = "0"; range.max = "100"; range.value = String(pos); range.className = "cmp__range";
+    range.setAttribute("aria-label", "Before and after: how much of the canvas shows the gallery's own theme");
+    range.addEventListener("input", function () { pos = +range.value; clip(); });
+    canvas.classList.add("is-cmp"); canvas.appendChild(layer); canvas.appendChild(edge); canvas.appendChild(range);
+    mo = new MutationObserver(later); mo.observe(spec, { subtree: true, childList: true, attributes: true, characterData: true });
+    spec.addEventListener("input", later); spec.addEventListener("change", later);
+    window.addEventListener("resize", later);
+    btn.setAttribute("aria-pressed", "true"); draw();
+  }
+  function off() {
+    if (!layer) return;
+    mo.disconnect(); spec.removeEventListener("input", later); spec.removeEventListener("change", later); window.removeEventListener("resize", later);
+    layer.remove(); edge.remove(); range.remove(); layer = edge = range = null;
+    canvas.classList.remove("is-cmp"); btn.setAttribute("aria-pressed", "false");
+  }
+  btn.addEventListener("click", function () { if (layer) off(); else on(); });
+  /* shown only while the theme panel has changed something; follows the panel as it changes */
+  function sync() { box.hidden = !themed(); if (box.hidden) off(); else later(); }
+  new MutationObserver(sync).observe(document.head, { subtree: true, childList: true, characterData: true });
+  new MutationObserver(later).observe(canvas, { attributes: true, attributeFilter: ["data-preview", "data-width"] });
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "dir"] });
+  sync();
 })();

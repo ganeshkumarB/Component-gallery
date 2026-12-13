@@ -97,11 +97,66 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-figma]"); if (!b || !window.UGFigma) return;
     var s = styles[b.dataset.figma], card = b.closest(".card, .insp"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
-    var svg = "", set = card.classList.contains("card") ? pointerStates(spec, s) : null;
+    var svg = "", set = !card.classList.contains("card") ? null : card.dataset.family === "Creative" ? (creativeStates(spec, s) || arrivalStates(spec, s) || pointerStates(spec, s)) : pointerStates(spec, s);
     try { svg = set ? window.UGFigma.toClipboardSet(spec, set) : window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
     if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }
-    copy(svg, function () { flash(b); say("Copied " + s.name + (set ? " with hover, press and focus" : "") + " · paste on the Figma canvas, or into the UI Gallery plugin for " + (set ? "an interactive component" : "auto layout")); });
+    copy(svg, function () { flash(b); say("Copied " + s.name + (set && set.motion === "spring" ? (set.variants[0].props.State === "Start" ? " from its first frame to rest, on a spring" : " at rest and chosen, joined by a spring") : set ? " with hover, press and focus" : "") + " · paste on the Figma canvas, or into the UI Gallery plugin for " + (set ? "an interactive component" : "auto layout")); });
   });
+
+  /* a Creative card at rest and chosen (its first checkbox, radio or fold changed), so the UI Gallery plugin joins them
+     with a click and a spring Smart Animate. The keyframe parts (drops, sparks) can't travel to Figma; the spring
+     between the two end states carries the feel. The demo is left as it was, without replaying its motion. */
+  function creativeStates(spec, s) {
+    if (!window.UGFigma.toClipboardSet) return null;
+    var box = spec.parentElement, cb = spec.querySelector('input[type="checkbox"]:not(:disabled)'),
+        rd = spec.querySelector('input[type="radio"]:not(:checked):not(:disabled)'), fold = spec.querySelector("details"),
+        was = spec.querySelector('input[type="radio"]:checked'), undo = null, variants = [];
+    if (cb) { var c0 = cb.checked; undo = function () { cb.checked = c0; }; }
+    else if (rd) undo = function () { if (was) was.checked = true; else rd.checked = false; };
+    else if (fold) { var o0 = fold.open; undo = function () { fold.open = o0; }; }
+    else return null;
+    box.classList.add("ug-still");
+    try {
+      var rest = window.UGFigma.toTree(spec, "State=Rest"); if (!rest) return null;
+      if (cb) cb.checked = !cb.checked; else if (rd) rd.checked = true; else fold.open = !fold.open;
+      var label = fold && !cb && !rd ? "Open" : "Selected", on = window.UGFigma.toTree(spec, "State=" + label);
+      variants = [{ props: { State: "Rest" }, tree: rest }];
+      if (on && JSON.stringify(on).replace(/"n":"State=[^"]*"/, "") !== JSON.stringify(rest).replace(/"n":"State=[^"]*"/, "")) variants.push({ props: { State: label }, tree: on });
+    } catch (e) { variants = []; }
+    finally { undo(); void getComputedStyle(spec).color; box.classList.remove("ug-still"); }
+    if (variants.length < 2) return null;
+    var dark = ((spec.closest("[data-preview]") || {}).dataset || {}).preview === "dark" || document.documentElement.dataset.theme === "dark";
+    return { name: ((s.componentName || window.UG && UG.componentName) ? (s.componentName || UG.componentName) + "/" : "") + s.name, mode: dark ? "dark" : "light",
+      description: s.note || "", url: location.origin + location.pathname + "#creative", motion: "spring", variants: variants };
+  }
+
+  /* a Creative card whose motion plays as it arrives (fills, counts, drops): its first frame and its end, so the plugin
+     plays one into the other on a spring after a moment, and a click plays it again. The motion restarts, each moving
+     part is held at its first frame with inline styles while it's drawn, then the card is left as it was. */
+  var FRAME = ["opacity", "transform", "translate", "scale", "rotate", "width", "height", "background-color", "color", "border-color", "box-shadow", "inset-inline-start", "inset-block-start"];
+  function arrivalStates(spec, s) {
+    if (!window.UGFigma.toClipboardSet || !spec.getAnimations) return null;
+    var variants = [], held = [];
+    try {
+      var end = window.UGFigma.toTree(spec, "State=End"); if (!end) return null;
+      spec.classList.add("ug-replay"); void spec.offsetWidth; spec.classList.remove("ug-replay");
+      var anims = spec.getAnimations({ subtree: true }).filter(function (a) { return a.effect && a.effect.target && !a.effect.pseudoElement && a.animationName; });
+      if (!anims.length) return null;
+      anims.forEach(function (a) { a.pause(); a.currentTime = (a.effect.getTiming().delay || 0); });
+      var els = []; anims.forEach(function (a) { if (els.indexOf(a.effect.target) < 0) els.push(a.effect.target); });
+      var frames = els.map(function (el) { var cs = getComputedStyle(el); return FRAME.map(function (p) { return cs.getPropertyValue(p); }); });
+      els.forEach(function (el, i) { held.push([el, el.getAttribute("style")]); FRAME.forEach(function (p, j) { el.style.setProperty(p, frames[i][j]); }); });
+      var start = window.UGFigma.toTree(spec, "State=Start");
+      anims.forEach(function (a) { a.finish(); });
+      if (start && JSON.stringify(start).replace(/"n":"State=[^"]*"/, "") !== JSON.stringify(end).replace(/"n":"State=[^"]*"/, ""))
+        variants = [{ props: { State: "Start" }, tree: start }, { props: { State: "End" }, tree: end }];
+    } catch (e) { variants = []; }
+    finally { held.forEach(function (h) { if (h[1] == null) h[0].removeAttribute("style"); else h[0].setAttribute("style", h[1]); }); }
+    if (variants.length < 2) return null;
+    var dark = ((spec.closest("[data-preview]") || {}).dataset || {}).preview === "dark" || document.documentElement.dataset.theme === "dark";
+    return { name: ((s.componentName || window.UG && UG.componentName) ? (s.componentName || UG.componentName) + "/" : "") + s.name, mode: dark ? "dark" : "light",
+      description: s.note || "", url: location.origin + location.pathname + "#creative", motion: "spring", variants: variants };
+  }
 
   /* a card's look with its pointer states (forced.css draws them), one variant each, so the UI Gallery plugin makes
      an interactive component: hover, press and Tab work in a prototype. States that look the same are left out;
@@ -172,10 +227,14 @@
   function render() {
     if (!current) return;
     code.textContent = window.UGFormats ? UGFormats.get(current, lang) : current[lang];
+    var sz = $("[data-code-size]", dlg), n = new Blob([code.textContent]).size;
+    if (sz) sz.textContent = lang === "prompt" || lang === "embed" ? "" : n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B";
     tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.lang === lang)); });
   }
   function open(id, from) {
     current = styles[id]; if (!current || !dlg) return;
+    var k = String(id).split(":");  /* the collection keys its styles component:id */
+    current = Object.assign({}, current, { slug: k.length > 1 ? k[0] : window.UG && UG.component, sid: k.length > 1 ? k[1] : id });
     opener = from; title.textContent = current.name;
     if (current.note) { note.textContent = current.note; note.hidden = false; } else { note.hidden = true; }
     lang = "html"; render();
@@ -210,4 +269,19 @@
 
   /* dialogs drawn open on the page: their method="dialog" buttons would close them, so the specimen stays put */
   document.addEventListener("submit", function (e) { if (e.target.closest(".specimen")) e.preventDefault(); }, true);
+})();
+
+/* Usage: which components you open and copy from, counted in this browser's localStorage only. Nothing is sent
+   anywhere. The overview page shows it, with a button to clear it. */
+(function () {
+  "use strict";
+  var KEY = "ug-usage", slug = window.UG && UG.component;
+  try { if (window.top !== window) slug = null; } catch (e) { slug = null; }  /* a page inside a frame isn't a visit */
+  function read() { try { var u = JSON.parse(localStorage.getItem(KEY) || "{}"); return { v: u.v || {}, c: u.c || {} }; } catch (e) { return { v: {}, c: {} }; } }
+  function bump(kind) { if (!slug) return; var u = read(); u[kind][slug] = (u[kind][slug] || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
+  if (slug && document.querySelector("main[data-component]")) bump("v");
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-copy], [data-figma], [data-figma-set], [data-copy-active], [data-pg-copy]")) bump("c");
+  }, true);
+  window.UGUsage = { read: read, clear: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
 })();

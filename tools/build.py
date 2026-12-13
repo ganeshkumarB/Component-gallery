@@ -96,6 +96,7 @@ ICO = {
     "x": '<path d="m5 5 10 10M15 5 5 15"/>',
     "sliders": '<path d="M3 6h9M16 6h1M3 14h2M9 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>',
     "check": '<path d="m4 10 4 4 8-8"/>',
+    "replay": '<path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/>',
     "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
     "g-actions": '<path d="M7.5 7.5 16 10.6l-3.8 1.6-1.6 3.8z"/><path d="M3.5 3.5 5 5M7.5 2.5v2M2.5 7.5h2"/>',
@@ -157,7 +158,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <meta property="og:type" content="website">
 {f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''}
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+<script>(function(){{document.documentElement.classList.add("ug-js");try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
@@ -235,10 +236,10 @@ def sidebar(rel, comps, current=None):
     if rest:
         groups.append(("Other", rest))
     tcur = ' aria-current="page"' if current == "templates" else ""
-    more = f'<p class="side__label">Start from</p><ul><li><a href="{rel}templates/"{tcur}><span>Page templates</span><span class="side__n">{len(templates.TEMPLATES)}</span></a></li></ul>'
+    more = f'<p class="side__label">{ico("g-templates", "ico side__gi")}Start from</p><ul><li><a href="{rel}templates/"{tcur}><span>Page templates</span><span class="side__n">{len(templates.TEMPLATES)}</span></a></li></ul>'
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{rel or "./"}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
-        f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
+        f'<p class="side__label">{ico("g-" + label.lower() if "g-" + label.lower() in ICO else "grid", "ico side__gi")}{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
 {rail(rel, current)}
 <aside class="side">
@@ -282,19 +283,30 @@ def theme_panel(rel, comps):
     sw = "".join(f'<label class="tp__sw" title="{esc(n)}"><input type="radio" name="tp-accent" value="{h}"{" checked" if i == "blue" else ""} aria-label="{esc(n)}"><span style="--sw: {h}"></span></label>' for i, n, h in ACCENTS)
     return f'''<section class="tp" id="ug-theme" aria-labelledby="tp-title" hidden data-tp data-tp-tokens="{rel}tokens/tokens.json?v={VER}">
   <div class="tp__head"><h2 class="tp__title" id="tp-title" tabindex="-1">Theme</h2><button class="side__btn" type="button" data-tp-close aria-label="Close theme panel">{ico("x")}</button></div>
-  <fieldset class="tp__sec"><legend>Style</legend><div class="insp__picks">{picks("tp-style", [("current", "Current"), ("crisp", "Crisp"), ("soft", "Soft depth")], "current")}</div>
-    <p class="tp__hint">Crisp: ink, hairlines, tighter and denser. Soft depth: indigo, surfaces on soft shadows instead of borders.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Style</legend><div class="insp__picks">{picks("tp-style", [("current", "Current"), ("crisp", "Crisp"), ("soft", "Soft depth"), ("glass", "Glass")], "current")}</div>
+    <p class="tp__hint">Crisp: ink, hairlines, tighter and denser. Soft depth: indigo, surfaces on soft shadows instead of borders. Glass: frosted surfaces over colour; give them something behind to blur.</p></fieldset>
   <fieldset class="tp__sec"><legend>Accent</legend>
     <div class="tp__sws">{sw}<label class="tp__sw tp__sw--custom" title="Custom colour"><input type="color" value="#2f62e8" data-tp-custom aria-label="Custom accent colour"><span aria-hidden="true">+</span></label></div>
     <p class="tp__read" data-tp-read aria-live="polite"></p>
+    <div class="tp__ramp" data-tp-ramp aria-label="Shades made from the accent"></div>
+    <button class="act" type="button" data-tp-random>{ico("sliders")}<span>Random theme</span></button>
   </fieldset>
   <fieldset class="tp__sec"><legend>Mode</legend><div class="insp__picks">{picks("tp-mode", [("light", "Light"), ("dark", "Dark")], "")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Density</legend><div class="insp__picks">{picks("tp-density", [("0.9", "Compact"), ("1", "Default"), ("1.1", "Comfortable")], "1")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Corners</legend><div class="insp__picks">{picks("tp-rounding", [("0", "Sharp"), ("0.75", "Tight"), ("1", "Default"), ("1.5", "Round")], "1")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Font</legend><div class="insp__picks">{picks("tp-font", FONTS, "")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Direction</legend><div class="insp__picks">{picks("tp-dir", [("ltr", "Left to right"), ("rtl", "Right to left")], "ltr")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Text length</legend><div class="insp__picks">{picks("tp-text", [("normal", "As written"), ("long", "Longer, +40%")], "normal")}</div>
+    <p class="tp__hint">A pseudo-translation with accents, as long as German or Finnish run: see what wraps, truncates or overflows.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Vision</legend><div class="insp__picks insp__picks--wrap">{picks("tp-vision", [("", "Typical"), ("protan", "Protanopia"), ("deutan", "Deuteranopia"), ("tritan", "Tritanopia"), ("achroma", "No colour"), ("blur", "Blurred")], "")}</div>
+    <p class="tp__hint">Simulates colour blindness and low vision on every preview, so you can see whether state is carried by colour alone.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Sound</legend><div class="insp__picks">{picks("tp-sound", [("off", "Off"), ("on", "On")], "off")}</div>
+    <p class="tp__hint">A soft tick when you press or toggle something in a preview. Off unless you turn it on.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Motion</legend><div class="insp__picks">{picks("tp-motion", [("full", "Full"), ("reduced", "Reduced")], "full")}</div>
+    <label class="tp__speed"><span>Speed</span><input type="range" min="0.25" max="2" step="0.25" value="1" data-tp-speed aria-describedby="tp-speed-out"><output id="tp-speed-out" data-tp-speed-out>1×</output></label>
+    <p class="tp__hint">Reduced plays every style the way people who turn on reduce motion see it. Speed slows the previews down to study a motion, or speeds them up.</p></fieldset>
   <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners, {r["lift"]} the style's edges and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
-  <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
+  <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-share>{ico("copy")}<span>Copy link</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
 </section>'''
 
 
@@ -358,6 +370,7 @@ def search_index(comps):
     for t in templates.TEMPLATES:
         add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
+    add("Page", "Which component fits?", None, "quiz/", "quiz learn game which component select radio toggle checkbox toast dialog")
     for c in comps:
         slug, M = c["slug"], c.get("model")
         add("Component", c["name"], None, f"{slug}/", " ".join([short(c), group.get(slug, ""), c["blurb"]]))
@@ -378,7 +391,7 @@ def search_index(comps):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
+  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}quiz/">Which component fits?</a> is a short quiz on choosing. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 '''
@@ -419,6 +432,16 @@ def badge(comp, s):
 
 
 
+def replay(s):
+    """Creative styles mostly move once, when they arrive; this plays them again (demos.js)."""
+    if s.get("family") != "Creative":
+        return ""
+    return (f'<button class="act act--play" type="button" data-play aria-label="Open {esc(s["name"])} in the playground" '
+            f'title="Change its words, accent and size">{ico("sliders")}</button>\n      '
+            f'<button class="act act--replay" type="button" data-replay aria-label="Replay {esc(s["name"])}" '
+            f'title="Play the motion again">{ico("replay")}</button>\n      ')
+
+
 def card(comp, s, open_href=""):
     """One style card. open_href makes the card open a detail view (the name is the link; the preview is its hit area)."""
     root = f'{comp["prefix"]}-{s["id"]}'
@@ -434,7 +457,7 @@ def card(comp, s, open_href=""):
       <button class="act" type="button" data-copy="html" data-for="{esc(s["id"])}" aria-label="Copy HTML of {esc(s["name"])}">{ico("copy")}<span>HTML</span></button>
       <button class="act" type="button" data-copy="css" data-for="{esc(s["id"])}" aria-label="Copy CSS of {esc(s["name"])}">{ico("copy")}<span>CSS</span></button>
       <button class="act act--figma" type="button" data-figma="{esc(s["id"])}" aria-label="Copy {esc(s["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
-      <button class="act act--code" type="button" data-code="{esc(s["id"])}" aria-label="View code of {esc(s["name"])}">{ico("code")}<span>Code</span></button>
+      {replay(s)}<button class="act act--code" type="button" data-code="{esc(s["id"])}" aria-label="View code of {esc(s["name"])}">{ico("code")}<span>Code</span></button>
       <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{esc(s["id"])}" data-name="{esc(s["name"])}" aria-pressed="false" aria-label="Save {esc(s["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
     </div>
   </div>
@@ -460,11 +483,15 @@ def code_dialog():
       <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="react">React</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="tsx">React TS</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="vue">Vue</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="svelte">Svelte</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="angular">Angular</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="wc">Web component</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="prompt">Prompt</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="embed">Embed</button>
     </div>
+    <span class="code__size" data-code-size title="Size of the code shown"></span>
     <button class="act" type="button" data-copy-active>{ico("copy")}<span>Copy</span></button>
     <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
   </div>
@@ -625,6 +652,16 @@ def overview_tile(c, group):
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
 
 
+def today_list(order):
+    """Candidates for Component of the day: each component with a Creative set, by its first creative style."""
+    out = []
+    for c in order:
+        s = next((s for s in c["styles"] if s.get("family") == "Creative"), None)
+        if s:
+            out.append(dict(s=c["slug"], n=short(c), i=s["id"], t=s["name"]))
+    return out
+
+
 def overview_page(comps):
     rel = ""
     total = sum(len(c["styles"]) for c in comps)
@@ -642,6 +679,21 @@ def overview_page(comps):
   <section class="head">
     <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
     <p class="head__blurb">{total} styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered. Pick one to see its looks, states and edge cases.</p>
+  </section>
+  <section class="today" aria-label="Today" data-today="{esc(json.dumps(today_list(order), separators=(",", ":")))}">
+    <div class="today__pick">
+      <h2 class="today__h">Component of the day</h2>
+      <div class="today__frame" data-today-frame></div>
+      <p class="today__foot"><a data-today-link href="#">&nbsp;</a><span data-today-style></span></p>
+    </div>
+    <div class="usage" data-usage hidden>
+      <h2 class="today__h">Your usage <span class="usage__where">this browser only</span></h2>
+      <div class="usage__cols">
+        <div><h3 class="usage__h">Opened most</h3><ol class="usage__list" data-usage-v></ol></div>
+        <div><h3 class="usage__h">Copied from most</h3><ol class="usage__list" data-usage-c></ol></div>
+      </div>
+      <p class="usage__foot">Counted on this device, never sent. <button class="link" type="button" data-usage-clear>Clear</button></p>
+    </div>
   </section>
   <div class="bar" role="region" aria-label="Filter components">
     <div class="bar__chips" role="group" aria-label="Group">{chips}</div>
@@ -901,6 +953,136 @@ Start: link tokens/tokens.css, then the CSS of the looks you use, and copy their
 """.encode())
 
 
+# ---------------------------------------------------------------- quiz: which component fits?
+
+QUIZ = [
+    ("People pick a shipping speed: Standard, Express or Overnight. They should compare all three before choosing.",
+     [("Radio buttons", "checkbox"), ("A select", "select"), ("Checkboxes", "checkbox")], 0,
+     "A few options, only one allowed, and seeing them side by side helps the choice. A select hides the options until it's opened."),
+    ("People pick their country from about 190.",
+     [("Radio buttons", "checkbox"), ("A select with search", "select"), ("Tabs", "tabs")], 1,
+     "190 radio buttons is a wall. A select keeps it to one line, and typing to filter is quicker than scrolling."),
+    ("A setting turns email alerts on for everyone, the moment it's changed.",
+     [("A checkbox", "checkbox"), ("A toggle switch", "toggle")], 1,
+     "A switch acts at once, like a light switch. A checkbox reads as part of a form that does nothing until it's saved."),
+    ("Before creating an account, people agree to the terms.",
+     [("A toggle switch", "toggle"), ("A checkbox", "checkbox")], 1,
+     "It's one answer inside a form, sent with the Create account button. Nothing happens the moment it's ticked."),
+    ("Tell someone their changes were saved, without stopping what they're doing.",
+     [("A dialog", "modal"), ("A toast", "toast"), ("An inline alert", "alert")], 1,
+     "Saving worked and nothing needs a decision: a toast says so and leaves on its own, or when dismissed."),
+    ("Someone is about to delete 240 invoices, and it can't be undone.",
+     [("A toast with Undo", "toast"), ("A confirmation dialog", "modal")], 1,
+     "There's no undo, so it needs a decision before it happens. Name what goes, and make the button say Delete 240 invoices."),
+    ("Show one invoice's details next to the list, so people can step through invoices one by one.",
+     [("A dialog", "modal"), ("A side sheet", "drawer"), ("A new page", None)], 1,
+     "A side sheet keeps the list in view and in place. A dialog covers the very thing people are working through."),
+    ("A payment failed and the page can't go on until the card is fixed.",
+     [("A toast", "toast"), ("An inline alert", "alert")], 1,
+     "It has to stay until it's fixed and sit by the problem. A toast leaves, and people can miss it."),
+    ("Switch between Overview, Activity and Settings of one project.",
+     [("Tabs", "tabs"), ("Breadcrumbs", "breadcrumb"), ("A dropdown menu", "menu")], 0,
+     "Views of the same thing, side by side, one at a time: that's tabs. Breadcrumbs show where a page sits; a menu runs actions."),
+    ("Show where the page sits: Workspace, then Billing, then Invoices.",
+     [("Tabs", "tabs"), ("Breadcrumbs", "breadcrumb"), ("Side navigation", "sidenav")], 1,
+     "Breadcrumbs trace the path down to this page, and each step is a way back up."),
+    ("An icon-only button needs its name shown on hover and focus.",
+     [("A tooltip", "tooltip"), ("A toast", "toast"), ("Text under every icon", None)], 0,
+     "A tooltip shows the name where the pointer or focus is. The button still needs that name as its accessible name, and on touch screens there's no hover."),
+    ("People choose how many seats to buy, from 1 to 500, and the exact number matters.",
+     [("A slider", "slider"), ("A number input", "number")], 1,
+     "An exact number is quicker to type than to drag to. Sliders suit rough values, like volume."),
+    ("Rename, Duplicate, Move and Archive, for one file.",
+     [("A dropdown menu", "menu"), ("A select", "select"), ("Tabs", "tabs")], 0,
+     "They're actions that happen at once. A select picks a value for a form; tabs switch views."),
+]
+
+
+def quiz_page(comps):
+    rel = "../"
+    slugs = {c["slug"] for c in comps}
+    qs = []
+    for i, (q, opts, ans, why) in enumerate(QUIZ, 1):
+        choices = "".join(
+            f'<label class="qz__opt"><input type="radio" name="q{i}" value="{j}"{" data-right" if j == ans else ""}><span>{esc(t)}</span></label>'
+            for j, (t, _) in enumerate(opts))
+        right_slug = opts[ans][1]
+        more = f' <a href="{rel}{right_slug}/">See {esc(opts[ans][0].lower())}</a>.' if right_slug in slugs else ""
+        qs.append(f'''    <li class="qz__q">
+      <fieldset class="qz__set"><legend class="qz__ask"><span class="qz__n">{i}</span>{esc(q)}</legend>
+        <div class="qz__opts">{choices}</div>
+        <p class="qz__why" data-why aria-live="polite" hidden><b data-verdict></b> {esc(why)}{more}</p>
+      </fieldset>
+    </li>''')
+    desc = f"Which component fits? {len(QUIZ)} quick questions on picking the right control, with why."
+    return head(f"Which component fits? · {SITE['name']}", desc, rel, "", SITE["url"] + "quiz/") + sidebar(rel, comps) + f'''<main id="main" class="page page--doc">
+  <section class="head">
+    <h1 class="head__title">Which component fits?</h1>
+    <p class="head__blurb">{len(QUIZ)} situations from real products. Pick the component you'd use; each answer says why.</p>
+    <p class="qz__score" aria-live="polite" data-qz-score>0 of {len(QUIZ)} answered</p>
+  </section>
+  <ol class="qz" data-qz>
+{chr(10).join(qs)}
+  </ol>
+  <p><button class="act" type="button" data-qz-reset>Start again</button></p>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/quiz.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
+def embed_page():
+    """docs/embed/: one style on its own, for an iframe in docs, a blog or a design review. ?c=<component>&s=<style id>,
+    and &theme=dark or light (otherwise the reader's system). Draws the style from its component's styles.json with
+    the tokens and the component's script; a small link back to the gallery is the only chrome."""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Embedded style · {esc(SITE["name"])}</title>
+<link rel="stylesheet" href="../tokens/tokens.css?v={VER}">
+<style>
+  html, body {{ height: 100%; margin: 0; }}
+  body {{ display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg, #fff); color: var(--fg, #111318); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }}
+  .ue {{ max-width: 100%; }}
+  .ue__by {{ position: fixed; right: 10px; bottom: 8px; color: var(--muted, #666e7b); font-size: 11px; text-decoration: none; }}
+  .ue__by:hover, .ue__by:focus-visible {{ color: var(--fg, #111318); text-decoration: underline; }}
+  .ue__msg {{ color: var(--muted, #666e7b); }}
+</style>
+<script>(function(){{var t=new URLSearchParams(location.search).get("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}})();</script>
+</head>
+<body>
+<main class="ue" data-ue><p class="ue__msg">Loading…</p></main>
+<a class="ue__by" data-ue-by href="../" target="_blank" rel="noopener">{esc(SITE["name"])}</a>
+<script>
+(function () {{
+  var q = new URLSearchParams(location.search), c = (q.get("c") || "").replace(/[^a-z0-9-]/g, ""), id = q.get("s") || "", box = document.querySelector("[data-ue]");
+  function fail(t) {{ box.innerHTML = '<p class="ue__msg"></p>'; box.firstChild.textContent = t; }}
+  if (q.get("bare")) document.querySelector("[data-ue-by]").hidden = true;
+  if (!c || !id) return fail("Add ?c=<component>&s=<style> to the address.");
+  fetch("../" + c + "/styles.json?v={VER}").then(function (r) {{ if (!r.ok) throw 0; return r.json(); }}).then(function (d) {{
+    var st = d.styles[id]; if (!st) return fail("That style isn't in the gallery any more.");
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../" + c + "/styles.css?v={VER}"; document.head.appendChild(css);
+    box.innerHTML = st.html; document.title = st.name + " · " + d.name + " · {esc(SITE["name"])}";
+    var by = document.querySelector("[data-ue-by]"); by.href = "../" + c + "/#" + (st.look ? "look-" + id : "styles"); by.textContent = st.name + " · {esc(SITE["name"])}";
+    if (d.script) {{ var s = document.createElement("script"); s.src = "../assets/js/patterns/" + d.script + "?v={VER}"; document.body.appendChild(s); }}
+    /* tell a parent page how tall the style is, so it can size the frame (the gallery's front page does) */
+    function tell() {{ if (parent !== window) parent.postMessage({{ ug: "embed-height", h: Math.ceil(box.getBoundingClientRect().height) + 48 }}, "*"); }}
+    css.addEventListener("load", tell); if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+  }}).catch(function () {{ fail("Couldn't load this style."); }});
+}})();
+</script>
+</body>
+</html>
+'''
+
+
 def main(argv):
     only = set(argv) or None
     comps_all = load_components()
@@ -923,9 +1105,15 @@ def main(argv):
         (d / "history.json").write_text(json.dumps(history.build(c, CHANGES), ensure_ascii=False, separators=(",", ":")))
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
-                                          + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look")) + "\n")
+                                          + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look"))
+                                          # Creative styles too, so their hover and press can be drawn for Figma (gallery.js pointerStates)
+                                          + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if L.get("family") == "Creative") + "\n")
     (OUT / "index.html").write_text(overview_page(comps_all))
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
+    (OUT / "quiz").mkdir(exist_ok=True)
+    (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))
+    (OUT / "embed").mkdir(exist_ok=True)
+    (OUT / "embed" / "index.html").write_text(embed_page())
     (OUT / "changelog").mkdir(exist_ok=True)
     (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
     tdir = OUT / "templates"

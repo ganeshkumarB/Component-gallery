@@ -92,11 +92,33 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-figma]"); if (!b || !window.UGFigma) return;
     var s = styles[b.dataset.figma], card = b.closest(".card, .insp"), spec = card && card.querySelector(".specimen"); if (!s || !spec) return;
-    var svg = "";
-    try { svg = window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
+    var svg = "", set = card.classList.contains("card") ? pointerStates(spec, s) : null;
+    try { svg = set ? window.UGFigma.toClipboardSet(spec, set) : window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
     if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }
-    copy(svg, function () { flash(b); say("Copied " + s.name + " · paste on the Figma canvas, or into the UI Gallery plugin for auto layout"); });
+    copy(svg, function () { flash(b); say("Copied " + s.name + (set ? " with hover, press and focus" : "") + " · paste on the Figma canvas, or into the UI Gallery plugin for " + (set ? "an interactive component" : "auto layout")); });
   });
+
+  /* a card's look with its pointer states (forced.css draws them), one variant each, so the UI Gallery plugin makes
+     an interactive component: hover, press and Tab work in a prototype. States that look the same are left out;
+     null when only the default differs, and the copy stays a plain auto layout frame. */
+  function pointerStates(spec, s) {
+    if (!window.UGFigma.toClipboardSet) return null;
+    var was = spec.dataset.force, variants = [], seen = [];
+    try {
+      [["", "Default"], ["hover", "Hover"], ["active", "Pressed"], ["focus", "Focus"]].forEach(function (st) {
+        if (st[0]) spec.dataset.force = st[0]; else delete spec.dataset.force;
+        var tree = window.UGFigma.toTree(spec, "State=" + st[1]); if (!tree) return;
+        var key = JSON.stringify(tree).replace(/"n":"State=[^"]*"/, "");
+        if (seen.indexOf(key) > -1) return;
+        seen.push(key); variants.push({ props: { State: st[1] }, tree: tree });
+      });
+    } catch (e) { variants = []; }
+    finally { if (was) spec.dataset.force = was; else delete spec.dataset.force; }
+    if (variants.length < 2) return null;
+    var dark = ((spec.closest("[data-preview]") || {}).dataset || {}).preview === "dark" || document.documentElement.dataset.theme === "dark";
+    return { name: ((s.componentName || window.UG && UG.componentName) ? (s.componentName || UG.componentName) + "/" : "") + s.name, mode: dark ? "dark" : "light",
+      description: s.note || "", url: location.origin + location.pathname + "#look-" + (spec.closest(".card").dataset.id || ""), variants: variants };
+  }
 
   /* code dialog */
   var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";

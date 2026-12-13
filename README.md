@@ -7,7 +7,7 @@ Live: https://ganeshkumarb.github.io/Component-gallery/
 ## What you can take
 
 - **A look**: HTML, CSS, React, Vue, Svelte, Angular or a web component from any card or the Inspector, where you can also change its state, parts and text first.
-- **Figma**: a look as auto layout frames, or with every state as a component set; the plugin also adds the tokens as variables.
+- **Figma**: a look as an interactive component (hover, press, focus), or with every state as a component set wired for prototypes; the plugin also adds the tokens as variables.
 - **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
 - **Page templates**: settings, sign in and a records list, one HTML file each.
 - **The kit**: all of it in one zip, linked in the footer. `package/` is the same set as an npm package (not published yet).

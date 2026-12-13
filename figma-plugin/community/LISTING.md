@@ -34,8 +34,9 @@ and the edge cases real products hit. This plugin brings them into Figma as prop
   frames with real text, fills, strokes, radii and shadows.
 - **Every state as a component set.** From the Inspector, copy a look as a component: one variant per state
   (Default, Hover, Focus, Pressed, Disabled, Loading and more), with text properties and an icon toggle.
-- **Interactions included.** Variants are wired for prototypes: hover shows Hover, press shows Pressed, Tab shows
-  Focus, and two-way controls (On and Off, Open and Closed) switch on click.
+- **Plays like the real thing.** Every set is wired for prototypes: hover, press and Tab show their states, a click
+  flips, opens, selects or starts the work (Saving, Uploading), which finishes on its own, and errors retry. A single
+  look copied from a card comes as a small interactive component with its hover, press and focus.
 - **Tokens as variables.** One click adds the UI Gallery colours as variables, with Light and Dark modes, and
   colours that match a token are bound to it.
 

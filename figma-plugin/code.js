@@ -289,35 +289,106 @@ function addProperties(set) {
   });
   return props;
 }
-/* ---- interactions: the variants react like the real control in a prototype. Rest → Hover while hovering,
-   Rest and Hover → Pressed while pressed, Tab on Rest → Focus, and a click flips a two-way pair (Off ↔ On,
-   Unchecked ↔ Checked, Closed ↔ Open). Disabled, loading and error variants get none. Short smart animate:
-   change it per prototype in Figma's Prototype tab. */
-var REST = /^(default|rest|idle|enabled|normal|unchecked|off|closed|collapsed|unselected|empty)$/i;
-var FLIP = { unchecked: /^checked$/i, checked: /^unchecked$/i, off: /^on$/i, on: /^off$/i, closed: /^open$/i, open: /^closed$/i,
-  collapsed: /^expanded$/i, expanded: /^collapsed$/i, unselected: /^selected$/i, "all closed": /^all open$/i };
-var INERT = /disabled|loading|error|fail|read-only|view only|locked|saving|working|deactivated/i;
+/* ---- interactions: in a prototype the variants behave like the real control.
+   Pointer and keys: rest → Hover while hovering, → Pressed while pressing, Tab → Focus; Enter or Space on Focus does
+   what a click does. Click: flips a pair (Off ↔ On, Closed ↔ Open, Collapsed ↔ Expanded), opens, selects, picks up,
+   edits, or starts the work the control does (Saving, Uploading, Verifying…). Work then finishes on its own:
+   busy → done (Saved, Done, Accepted…) or back to rest, and a passing confirmation (Saved, Copied) fades back to
+   rest. Errors retry on click; a field in error goes back to Focus.
+   Disabled, read-only and locked variants get none. Motion has a job: 120 ms for pointer feedback, a quick spring
+   when something flips, a gentle spring when something opens, a dissolve when work finishes. Change any of it in
+   Figma's Prototype tab. */
+var ROLE = {
+  hover: /\bhover/i, press: /^(pressed|press|active|dragging)$|^pressed\b/i, focus: /\bfocus/i,
+  inert: /disabled|read-only|view only|locked|deactivated|unavailable|no access|signed out|not set/i,
+  error: /error|fail|couldn.?t|not sent|wrong|expired|invalid|conflict/i
+};
+var BUSY = ["working", "saving", "uploading", "sending", "verifying", "updating", "loading earlier", "loading panel", "loading"];
+/* where finished work lands (else back to rest), and the confirmations that fade back to rest on their own */
+var LANDS = { working: ["done"], saving: ["saved", "complete"], uploading: ["done"], verifying: ["accepted"], updating: ["filtered"], "loading earlier": ["all loaded"] };
+var FLEETING = ["saved", "copied", "approved"];
+/* [from, to, trigger, motion]: named moves that beat the general rules. "rest" is the set's resting variant;
+   triggers: click, enter (Enter key), down (Down arrow), auto (after a pause, in seconds) */
+var MOVES = [
+  ["off", "on", "click", "flip"], ["on", "off", "click", "flip"], ["unchecked", "checked", "click", "flip"], ["checked", "unchecked", "click", "flip"],
+  ["collapsed", "expanded", "click", "open"], ["expanded", "collapsed", "click", "open"], ["closed", "open", "click", "open"], ["open", "closed", "click", "open"],
+  ["first open", "all open", "click", "open"], ["all open", "all closed", "click", "open"], ["all closed", "first open", "click", "open"],
+  ["unselected", "selected", "click", "quick"], ["selected", "unselected", "click", "quick"],
+  ["open", "filled", "click", "quick"], ["filled", "open", "click", "open"], ["empty", "open", "click", "open"],
+  ["rest", "open", "click", "open"], ["rest", "menu open", "click", "open"], ["menu open", "rest", "click", "open"],
+  ["rest", "picked up", "click", "flip"], ["picked up", "rest", "click", "flip"], ["focus", "move panel", "enter", "open"],
+  ["rest", "copied", "click", "fade"], ["rest", "collapsed rail", "click", "open"], ["collapsed rail", "rest", "click", "open"],
+  ["rest", "day open", "click", "open"], ["day open", "rest", "click", "open"], ["rest", "move panel", "click", "open"], ["move panel", "rest", "click", "open"],
+  ["rest", "selected", "click", "quick"], ["selected", "rest", "click", "quick"], ["rest", "all selected", "click", "quick"], ["all selected", "rest", "click", "quick"],
+  ["rest", "editing", "click", "quick"], ["editing", "saving", "enter", "fade"],
+  ["rest", "replying", "click", "open"], ["replying", "sending", "enter", "fade"], ["sending", "rest", 1.2, "fade"],
+  ["rest", "unsaved", "click", "quick"], ["unsaved", "saving", "click", "fade"],
+  ["empty", "partly filled", "click", "quick"], ["partly filled", "complete", "click", "quick"], ["complete", "verifying", 0.5, "fade"], ["verifying", "accepted", 1.2, "fade"],
+  ["rest", "typed", "click", "quick"], ["typed", "active result", "down", "quick"], ["active result", "rest", "enter", "fade"],
+  ["rest", "unread only", "click", "quick"], ["unread only", "rest", "click", "quick"],
+  ["updating", "filtered", 1.2, "fade"], ["filtered", "rest", "click", "quick"],
+  ["rest", "loading earlier", "click", "fade"], ["loading earlier", "all loaded", 1.2, "fade"],
+  ["rest", "loading panel", "click", "fade"], ["working", "slow", 2, "fade"], ["slow", "done", 2, "fade"], ["saving", "on", 1, "flip"]
+];
+var MOTION = { pointer: ["SMART_ANIMATE", "EASE_OUT", 0.12], quick: ["SMART_ANIMATE", "EASE_OUT", 0.16], flip: ["SMART_ANIMATE", "QUICK", 0.3],
+  open: ["SMART_ANIMATE", "GENTLE", 0.35], fade: ["DISSOLVE", "EASE_OUT", 0.2] };
+var KEYS = { enter: [13], space: [32], tab: [9], down: [40] };
 function stateOf(v) { var p = v.variantProperties || {}; return String(p.State || p.state || "").trim(); }
-function go(dest) {
+function trig(t) {
+  if (typeof t === "number") return { type: "AFTER_TIMEOUT", timeout: t };
+  if (KEYS[t]) return { type: "ON_KEY_DOWN", device: "KEYBOARD", keyCodes: KEYS[t] };
+  return { type: { click: "ON_CLICK", hover: "ON_HOVER", press: "ON_PRESS" }[t] };
+}
+function go(dest, motion) {
+  var m = MOTION[motion] || MOTION.quick;
   return [{ type: "NODE", destinationId: dest.id, navigation: "CHANGE_TO", preserveScrollPosition: false,
-            transition: { type: "SMART_ANIMATE", easing: { type: "EASE_OUT" }, duration: 0.12 } }];
+            transition: { type: m[0], easing: { type: m[1] }, duration: m[2] } }];
+}
+/* which moves a set gets: {moves: {variant id: [{trigger, to, motion}]}, count}; no trigger twice on one variant */
+function plan(variants) {
+  var by = {}, list = [];
+  variants.forEach(function (v) { var s = stateOf(v).toLowerCase().replace(/’/g, "'"); if (s && !by[s]) { by[s] = v; list.push(s); } });
+  var role = function (s) { return ROLE.hover.test(s) ? "hover" : ROLE.press.test(s) ? "press" : ROLE.focus.test(s) ? "focus" : ROLE.inert.test(s) ? "inert" : null; };
+  /* rest: the first plain variant (the hover, press and focus variants are drawn from it); a picker that lists
+     Open first rests on Empty, closed */
+  var first = list.filter(function (s) { return !role(s) && BUSY.indexOf(s) < 0 && FLEETING.indexOf(s) < 0 && !ROLE.error.test(s) && !(s === "open" && by.empty); })[0];
+  var rest = list[0] && BUSY.indexOf(list[0]) < 0 ? first : null;
+  var pick = function (re) { return list.filter(function (s) { return re.test(s); })[0]; };
+  var hover = pick(ROLE.hover), press = pick(ROLE.press), focus = pick(ROLE.focus);
+  var busy = BUSY.filter(function (s) { return by[s]; })[0], field = !!(by.filled || by.empty || by.typed);
+  /* a click starts work (Saving, Working…); plain Loading only for an action, like a button that loads, not for data */
+  var starts = BUSY.filter(function (s) { return by[s] && (s !== "loading" || (press && !field && !list.some(function (x) { return ROLE.error.test(x); }))); })[0];
+  var out = {}, n = 0;
+  function add(from, t, to, motion) {
+    if (!from || !to || from === to || !by[from] || !by[to] || role(from) === "inert") return;
+    var key = JSON.stringify(trig(t).type + (KEYS[t] || "")), id = by[from].id, rows = out[id] = out[id] || [];
+    if (rows.some(function (r) { return r.key === key; })) return;
+    rows.push({ key: key, trigger: trig(t), to: by[to], motion: motion }); n++;
+  }
+  var named = function (s) { return s === "rest" ? rest : s; };
+  MOVES.forEach(function (m) { add(named(m[0]), m[2], named(m[1]), m[3]); });
+  /* what a click on the resting control does when no named move says */
+  var clickTo = (out[rest && by[rest].id] || []).filter(function (r) { return r.trigger.type === "ON_CLICK"; }).map(function (r) { return [r.to, r.motion]; })[0];
+  if (!clickTo && rest && starts) { add(rest, "click", starts, "fade"); clickTo = [by[starts], "fade"]; }
+  var clickName = clickTo ? list.filter(function (s) { return by[s] === clickTo[0]; })[0] : null;
+  if (rest) {
+    add(rest, "hover", hover, "pointer"); add(rest, "press", press, "pointer"); add(rest, "tab", focus, "pointer");
+    if (!clickName && focus && field) add(rest, "click", focus, "pointer");  /* clicking a field focuses it */
+  }
+  add(hover, "press", press, "pointer");
+  if (clickName) { add(hover, "click", clickName, clickTo[1]); add(focus, "enter", clickName, clickTo[1]); add(focus, "space", clickName, clickTo[1]); }
+  else if (focus && by.filled) { add(hover, "click", focus, "pointer"); add(focus, "enter", "filled", "quick"); }
+  BUSY.forEach(function (s) { if (by[s] && s !== list[0]) add(s, 1.4, (LANDS[s] || []).filter(function (d) { return by[d]; })[0] || rest, "fade"); });
+  FLEETING.forEach(function (s) { add(s, 1.8, rest, "fade"); });
+  list.forEach(function (s) { if (ROLE.error.test(s)) add(s, "click", field && focus ? focus : busy || rest, "fade"); });  /* retry, or fix the field */
+  return { moves: out, count: n };
 }
 async function addInteractions(set) {
-  var by = {}, made = 0;
-  set.children.forEach(function (v) { var s = stateOf(v).toLowerCase(); if (s && !by[s]) by[s] = v; });
-  function find(re) { var k = Object.keys(by).filter(function (s) { return re.test(s); })[0]; return k ? by[k] : null; }
-  var first = set.children[0], rest = find(REST) || (first && !INERT.test(stateOf(first)) ? first : null), hover = find(/^hover(ed)?$/i), press = find(/^(pressed|active|press)$/i), focus = find(/^focus(ed|-visible)?$/i);
-  async function put(node, list) { if (!node || !list.length) return; try { await node.setReactionsAsync(list); made += list.length; } catch (e) {} }
-  if (rest) {
-    var r = [];
-    if (hover) r.push({ trigger: { type: "ON_HOVER" }, actions: go(hover) });
-    if (press) r.push({ trigger: { type: "ON_PRESS" }, actions: go(press) });
-    if (focus) r.push({ trigger: { type: "ON_KEY_DOWN", device: "KEYBOARD", keyCodes: [9] }, actions: go(focus) });
-    var key = stateOf(rest).toLowerCase(), other = FLIP[key] ? find(FLIP[key]) : null;
-    if (other) { r.push({ trigger: { type: "ON_CLICK" }, actions: go(other) }); await put(other, [{ trigger: { type: "ON_CLICK" }, actions: go(rest) }]); }
-    await put(rest, r);
+  var p = plan(set.children), made = 0;
+  for (var i = 0; i < set.children.length; i++) {
+    var v = set.children[i], rows = p.moves[v.id]; if (!rows || !rows.length) continue;
+    try { await v.setReactionsAsync(rows.map(function (r) { return { trigger: r.trigger, actions: go(r.to, r.motion) }; })); made += rows.length; } catch (e) {}
   }
-  if (hover && press) await put(hover, [{ trigger: { type: "ON_PRESS" }, actions: go(press) }]);
   return made;
 }
 async function buildSet(data) {
@@ -353,7 +424,7 @@ figma.ui.onmessage = async function (msg) {
     var root, text;
     if (msg.data.kind === "set" && msg.data.variants && msg.data.variants.length) {
       var made = await buildSet(msg.data); root = made.node;
-      text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties" + (made.interactions ? ", " + made.interactions + " interactions (hover, press, focus) for prototypes." : ".");
+      text = "Added " + root.name + " · " + msg.data.variants.length + " variants, " + made.props + " properties" + (made.interactions ? ", " + made.interactions + " prototype interactions (Present to try them)." : ".");
     } else {
       root = await place1(msg.data.tree);
       text = "Added " + root.name + " · " + count + " auto layout frames.";

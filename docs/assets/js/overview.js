@@ -22,6 +22,7 @@
     var n = 0;
     tiles.forEach(function (t) { var ok = !group || t.dataset.group === group; t.hidden = !ok; if (ok) n++; });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String((c.dataset.group || "") === group)); });
+    $$(".rail [data-rail]").forEach(function (a) { if (a.dataset.rail === group) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     if (shown) shown.textContent = n;
     var on = chips.filter(function (c) { return (c.dataset.group || "") === group; })[0];
     if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });  /* the chip row scrolls on narrow screens */

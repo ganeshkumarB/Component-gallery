@@ -321,7 +321,7 @@ def page(comp, comps, B):
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
   <section class="head head--complete">
-    <h1 class="head__title">{esc(comp["name"])}</h1>
+    <div class="head__row">{B.title_tile(comp["slug"])}<h1 class="head__title">{esc(comp["name"])}</h1></div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <ul class="facts" aria-label="Coverage">
       <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}{f"<li><b>{len(creative)}</b> creative</li>" if creative else ""}

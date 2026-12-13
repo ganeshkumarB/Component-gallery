@@ -98,6 +98,15 @@ ICO = {
     "check": '<path d="m4 10 4 4 8-8"/>',
     "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
+    "g-actions": '<path d="M7.5 7.5 16 10.6l-3.8 1.6-1.6 3.8z"/><path d="M3.5 3.5 5 5M7.5 2.5v2M2.5 7.5h2"/>',
+    "g-navigation": '<circle cx="10" cy="10" r="7.5"/><path d="m12.9 7.1-1.7 4.1-4.1 1.7 1.7-4.1z"/>',
+    "g-forms": '<rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M6 8.5v3"/>',
+    "g-surfaces": '<path d="M10 2.5 17.5 6.5 10 10.5 2.5 6.5z"/><path d="m2.5 10.5 7.5 4 7.5-4"/>',
+    "g-display": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m17.5 13-4-4-7 7.5"/>',
+    "g-data": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 8.5h15M7.5 8.5v8"/>',
+    "g-workflows": '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M5 7v4.5A3.5 3.5 0 0 0 8.5 15H13"/>',
+    "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
+    "chev": '<path d="m8 5 5 5-5 5"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
 }
 
@@ -167,6 +176,51 @@ def short(comp):
     return comp.get("short") or comp["name"].split(" & ")[0].replace("Text inputs", "Inputs")
 
 
+def group_of(slug):
+    return next((label for label, slugs in GROUPS if slug in slugs), None)
+
+
+def title_tile(slug):
+    """The group's icon in a tinted tile, beside a component page's title."""
+    g = group_of(slug)
+    return f'<span class="head__tile" aria-hidden="true">{ico("g-" + g.lower())}</span>' if g else ""
+
+
+PAGE_NAMES = {"home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
+
+
+def rail(rel, current):
+    """Desktop only: the brand, then one icon per group that opens the front page filtered to it."""
+    home = rel or "./"
+    g = group_of(current) if current else None
+    def btn(href, icon, tip, cur=False, extra=""):
+        c = ' aria-current="true"' if cur else ""
+        return f'<a class="rail__b" href="{href}" aria-label="{esc(tip)}" data-tip="{esc(tip)}"{c}{extra}>{ico(icon)}</a>'
+    items = btn(home, "grid", "All components", current == "home", ' data-rail=""')
+    items += "".join(btn(f"{home}#{label.lower()}", "g-" + label.lower(), label, label == g, f' data-rail="{label.lower()}"') for label, _ in GROUPS)
+    items += '<span class="rail__sep" aria-hidden="true"></span>' + btn(f"{rel}templates/", "g-templates", "Page templates", current == "templates")
+    return (f'<nav class="rail" aria-label="Sections"><a class="rail__logo" href="{home}" aria-label="{esc(SITE["name"])} home">{ico("grid")}</a>{items}'
+            f'<span class="rail__sp" aria-hidden="true"></span><a class="rail__b" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" data-tip="Source on GitHub">{ico("github")}</a></nav>')
+
+
+def topbar(rel, comps, current):
+    """Breadcrumb on the left, the kit download on the right."""
+    home = rel or "./"
+    sep = ico("chev", "ico top__sep")
+    crumbs = [f'<a href="{home}">{esc(SITE["name"])}</a>']
+    comp = next((c for c in comps if c["slug"] == current), None)
+    if comp:
+        g = group_of(current)
+        if g:
+            crumbs.append(f'<a href="{home}#{g.lower()}">{esc(g)}</a>')
+        crumbs.append(f'<span aria-current="page">{esc(comp["name"])}</span>')
+    elif current in PAGE_NAMES:
+        crumbs.append(f'<span aria-current="page">{PAGE_NAMES[current]}</span>')
+    trail = sep.join(crumbs)
+    return (f'<header class="top"><nav class="top__crumbs" aria-label="Breadcrumb">{trail}</nav>'
+            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a></header>')
+
+
 def sidebar(rel, comps, current=None):
     def link(c):
         cur = ' aria-current="page"' if current == c["slug"] else ""
@@ -186,12 +240,13 @@ def sidebar(rel, comps, current=None):
     nav = f'<ul class="side__top"><li><a href="{rel or "./"}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     return f'''<div class="shell">
+{rail(rel, current)}
 <aside class="side">
   <a class="side__brand" href="{rel or "./"}">{ico("grid", "ico side__mark")}<span>{esc(SITE["name"])}</span></a>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <nav class="side__nav" aria-label="Components">{nav}{more}</nav>
   <div class="side__tools">
-    <a class="side__btn" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
+    <a class="side__btn side__gh" href="{SITE["repo"]}" aria-label="Source on GitHub" title="Source on GitHub" rel="noopener">{ico("github")}</a>
     <a class="side__btn side__saved" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <a class="side__ver" href="{rel}changelog/" title="What changed in each release">v{VERSION}</a>
@@ -199,6 +254,7 @@ def sidebar(rel, comps, current=None):
   </div>
 </aside>
 <div class="shell__main">
+{topbar(rel, comps, current)}
 {search_dialog(rel)}
 {theme_panel(rel, comps)}
 '''
@@ -275,7 +331,7 @@ def changelog_page(comps):
     {groups}
   </section>''')
     desc = f"What changed in each release of {SITE['name']}."
-    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps) + f'''<main id="main" class="page page--doc">
+    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog") + f'''<main id="main" class="page page--doc">
   <section class="head">
     <h1 class="head__title">Changelog</h1>
     <p class="head__blurb">What changed in each release. Copied styles don't update themselves: read Changed before you copy a style again. Versions follow semver: new components and features raise the middle number, fixes the last.</p>
@@ -440,7 +496,7 @@ def component_page(comp, comps):
     desc = f'{comp["blurb"]} {len(comp["styles"])} copy-paste {comp["name"].lower()} styles in plain HTML and CSS.'
     return head(title, desc, rel, f'<link rel="stylesheet" href="styles.css?v={VER}">\n', SITE["url"] + comp["slug"] + "/") + sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page" data-component="{esc(comp["slug"])}">
   <section class="head">
-    <h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1>
+    <div class="head__row">{title_tile(comp["slug"])}<h1 class="head__title">{esc(comp["name"])} <span class="head__n">{len(comp["styles"])}</span></h1></div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
 {behaviour_note(comp)}  </section>
   <div class="bar" role="region" aria-label="Filter styles">
@@ -657,7 +713,7 @@ def styles_json(comp):
 def collection_page(comps):
     rel = "../"
     desc = f"The styles you saved in {SITE['name']}, with their code. Kept in this browser; share it as a link."
-    return head(f"Your collection · {SITE['name']}", desc, rel, "", SITE["url"] + "collection/") + sidebar(rel, comps) + f'''<main id="main" class="page page--coll" data-coll data-root="{rel}">
+    return head(f"Your collection · {SITE['name']}", desc, rel, "", SITE["url"] + "collection/") + sidebar(rel, comps, "collection") + f'''<main id="main" class="page page--coll" data-coll data-root="{rel}">
   <section class="head">
     <h1 class="head__title">Your collection <span class="head__n" data-coll-n></span></h1>
     <p class="head__blurb" data-coll-blurb>Styles you starred, from any component, side by side with their code. Kept in this browser only.</p>

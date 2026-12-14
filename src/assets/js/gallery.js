@@ -89,8 +89,8 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy][data-for]"); if (!b) return;
     var s = styles[b.dataset.for]; if (!s) return;
-    var kind = b.dataset.copy;
-    copy(s[kind], function () { flash(b); say((kind === "html" ? "HTML" : "CSS") + " copied · " + s.name); });
+    var kind = b.dataset.copy, both = kind === "both";  /* both: the markup, then its CSS in a style element, ready to paste into one file */
+    copy(both ? s.html + "\n\n<style>\n" + s.css + "\n</style>" : s[kind], function () { flash(b); say((both ? "HTML and CSS" : kind === "html" ? "HTML" : "CSS") + " copied · " + s.name); });
   });
 
   /* Figma: draw the rendered specimen as SVG; Figma turns pasted SVG code into layers */

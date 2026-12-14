@@ -1,10 +1,11 @@
 /* UI Gallery · complete component pages. No dependencies.
-   - Section tabs (Styles, States, Edge cases, Guidelines) follow the URL hash, so links and the back
-     button work; an anchor inside a panel (#anatomy, #edge-rtl, #patterns) opens its panel first.
-     Without JavaScript every panel shows, one after the other.
-   - Styles opens on a grid of looks and patterns. A look card opens the Inspector for that look
-     (#look-<id>); All styles, Esc or the back button return to the grid with focus on that card.
-   - One preview switch sets the state of every look. Copy, Figma and Code take what the card shows.
+   - One page: the header, then every look, pattern and creative style on a grid, then States, Edge cases and
+     Guidelines as rows that fold open. The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
+     #pattern-<id> open the row they sit in and scroll there, so links, search and the back button work.
+     Without JavaScript the rows open and close on their own.
+   - A look's tile opens the Inspector for that look (#look-<id>); All styles, Esc or the back button return
+     to the grid with focus on that tile. A pattern's name opens its code.
+   - Notes shows what each style is for; the choice is kept.
    - Edge cases redraw in the chosen look.
    - Anatomy: pointing at a part in the list outlines it on the example. */
 (function () {
@@ -34,7 +35,7 @@
     var r = $('input[name="insp-look"]');
     if (r && r.value !== id) { r.value = id; r.dispatchEvent(new Event("change", { bubbles: true })); }
     var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
-    if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } var bar = $(".ctabs"); if (bar) window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY); }
+    if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } view.scrollIntoView({ block: "start" }); }
   };
   var closeLook = function () {
     if (!view || !grid) return;
@@ -47,46 +48,49 @@
       var a = e.target.closest("[data-open-look]");
       if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); openLook(a.dataset.openLook); return; }
       var back = e.target.closest("[data-insp-back]");
-      if (back) { e.preventDefault(); history.pushState(null, "", "#styles"); closeLook(); }
+      if (back) { e.preventDefault(); history.pushState(null, "", "#looks"); closeLook(); }
     });
     /* Esc returns to the grid, unless it belongs to a field or to the live preview (tooltips, menus and dialogs close on Esc) */
     view.addEventListener("keydown", function (e) {
       if (e.key !== "Escape" || e.defaultPrevented) return;
       if (e.target.matches('input[type="search"], input[type="text"], select, textarea') || e.target.closest(".insp__spec")) return;
-      e.preventDefault(); history.pushState(null, "", "#styles"); closeLook();
+      e.preventDefault(); history.pushState(null, "", "#looks"); closeLook();
     });
   }
 
-  /* ---- tabs */
-  var tabs = $$(".ctab"), panels = $$(".panel"), main = $(".page--complete");
-  if (tabs.length && panels.length) {
-    main.classList.add("is-tabbed");
-    var select = function (id, target) {
-      tabs.forEach(function (t) { if (t.dataset.tab === id) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
-      panels.forEach(function (p) { p.hidden = p.id !== id; });
-      var el = target && target !== id && document.getElementById(target);
-      if (el) el.scrollIntoView({ block: "start" });
-    };
-    var route = function () {
-      var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
-      var look = /^look-/.test(hash) && hash.slice(5);
-      if (look && UG.inspect.looks[look]) { select("styles"); openLook(look); return; }
-      closeLook();
-      var panel = el && (el.classList.contains("panel") ? el : el.closest(".panel"));
-      if (panel) select(panel.id, hash); else select(panels[0].id);
-    };
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function (e) {
-        e.preventDefault();
-        if (location.hash !== "#" + t.dataset.tab) history.pushState(null, "", "#" + t.dataset.tab);
-        select(t.dataset.tab);
-        var bar = $(".ctabs"); if (bar && bar.getBoundingClientRect().top < 1) bar.scrollIntoView({ block: "start" });
-      });
-    });
-    window.addEventListener("hashchange", route);
-    window.addEventListener("popstate", route);
-    route();
+  /* ---- the hash: a look opens the Inspector; anything inside a folded row opens that row first */
+  var route = function (first) {
+    var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
+    var look = /^look-/.test(hash) && hash.slice(5);
+    if (look && UG.inspect.looks[look]) { openLook(look); return; }
+    closeLook();
+    if (!el) return;
+    var fold = el.closest("details.fold");
+    if (fold && !fold.open) fold.open = true;
+    if (fold || first !== true) el.scrollIntoView({ block: "start" });
+  };
+  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", route);
+  route(true);
+  /* the same link pressed twice: the hash does not change, so open and scroll by hand */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute("href") === location.hash && !a.hasAttribute("data-open-look")) route();
+  });
+
+  /* ---- Notes: what each style is for, off until asked, and kept */
+  var notes = $("[data-notes]"), page = $(".page--complete");
+  if (notes && page) {
+    var setNotes = function (on) { page.classList.toggle("show-notes", on); notes.checked = on; };
+    try { setNotes(localStorage.getItem("ug-notes") === "1"); } catch (e) {}
+    notes.addEventListener("change", function () { setNotes(notes.checked); try { localStorage.setItem("ug-notes", notes.checked ? "1" : "0"); } catch (e) {} });
   }
+
+  /* ---- the Download menu closes on a pick, a press outside, and Esc (focus back on its button) */
+  $$("details[data-menu]").forEach(function (m) {
+    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest(".head__menu a"))) m.open = false; });
+    m.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; $("summary", m).focus(); } });
+  });
 
   /* ---- Inspector: look, state, content and parts re-render the one field; copy takes what it shows */
   var insp = $("[data-insp]"), I = UG.inspect, R = insp && I && window.UGRender && UGRender[UG.component];

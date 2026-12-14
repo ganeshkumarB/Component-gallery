@@ -504,6 +504,38 @@ def card(comp, s, open_href=""):
 </li>'''
 
 
+def tile(comp, s, open_href=""):
+    """One style on a complete page: the preview on a quiet surface, its name underneath, the actions as icons.
+    A look's name opens the Inspector (the preview is its hit area); a pattern's name opens its code, and it
+    keeps Figma, Save and Replay beside Copy, since it has no Inspector to hold them."""
+    sid, nm = esc(s["id"]), esc(s["name"])
+    cls = "card card--tile" + (" card--wide" if s.get("wide") else "") + (" card--open" if open_href else "")
+    tags = " ".join(s.get("tags", []))
+    anchor = "" if open_href else f' id="pattern-{sid}"'
+    copy = (f'<button class="act" type="button" data-copy="both" data-for="{sid}" aria-label="Copy HTML and CSS of {nm}" '
+            f'title="Copy HTML and CSS">{ico("copy")}</button>')
+    if open_href:
+        name = f'<a class="card__open" href="{esc(open_href)}" data-open-look="{sid}">{nm}</a>'
+        acts = copy
+    else:
+        name = f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>'
+        acts = (copy + f'\n      <button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
+                f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      {replay(s)}'
+                f'<button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{sid}" data-name="{nm}" aria-pressed="false" '
+                f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>')
+    note = f'<p class="card__note">{esc(s["note"])}</p>' if s.get("note") else ""
+    return f'''<li class="{cls}"{anchor} data-id="{sid}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
+  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
+  <div class="card__foot">
+    <h3 class="card__name">{name}</h3>
+    <div class="card__act">
+      {acts}
+    </div>
+    <div class="card__more">{note}<span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
+  </div>
+</li>'''
+
+
 def component_css(comp):
     lines = [f"/* {SITE['name']} · {comp['name']} · {len(comp['styles'])} styles · {SITE['url']}{comp['slug']}/",
              "   Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.",

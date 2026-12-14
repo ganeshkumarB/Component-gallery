@@ -291,7 +291,7 @@ def page(comp, comps, B):
     first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")], ctl_default()))
     js_note = (f'<p class="insp__note" data-insp-note hidden>{esc(js["note"])} <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>.</p>'
                if js else "")
-    inspector = f'''<div class="insp-back"><a class="insp-back__link" href="#styles" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a><span class="insp-back__hint">Esc</span></div>
+    inspector = f'''<div class="insp-back"><a class="insp-back__link" href="#looks" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a><span class="insp-back__hint">Esc</span></div>
     <div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
@@ -401,10 +401,10 @@ def page(comp, comps, B):
 
     patterns = [s for s in comp["styles"] if not s.get("look") and s.get("family") != "Creative"]
     creative = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Creative"]
-    pat_cards = "\n".join(B.card(comp, s) for s in patterns)
-    cre_cards = "\n".join(B.card(comp, s) for s in creative)
+    pat_cards = "\n".join(B.tile(comp, s) for s in patterns)
+    cre_cards = "\n".join(B.tile(comp, s) for s in creative)
     look_styles = [s for s in comp["styles"] if s.get("look")]
-    look_cards = "\n".join(B.card(comp, s, f"#look-{s['id']}") for s in look_styles)
+    look_cards = "\n".join(B.tile(comp, s, f"#look-{s['id']}") for s in look_styles)
 
     def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
         return "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
@@ -418,77 +418,64 @@ def page(comp, comps, B):
                    controls={k["id"]: {o["id"]: o["m"] for o in k["options"]} for k in controls},
                    jsParts=js["parts"] if js else [])
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
-    n = len(comp["styles"])
-    tabs = [("styles", "Styles", n), ("states", "States", len(states)), ("edges", "Edge cases", len(edges)), ("guidelines", "Guidelines", None)]
-    def count(k):
-        return f'<span class="ctab__n">{k}</span>' if k else ""
-    tablist = "".join(
-        f'<a class="ctab" href="#{t}" id="tab-{t}" data-tab="{t}">{esc(label)}{count(k)}</a>'
-        for t, label, k in tabs)
-    pat_section = (f'''    <h3 class="sub" id="patterns">Patterns <span class="sub__note">Hand-built for one job, copied as they are.</span></h3>
-    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
+    def sec(sid, name, note):
+        return f'    <h2 class="sec" id="{sid}">{name}</h2>\n    <p class="sec__note">{note}</p>\n'
+    pat_section = (sec("patterns", "Patterns", "Hand-built for one job, copied as they are.") + f'''    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
 {pat_cards}
     </ul>
-''' if patterns else "") + (f'''    <h3 class="sub" id="creative">Creative <span class="sub__note">Playful motion for the moments that deserve it. Keyboard focus stays, and reduced motion calms it.</span></h3>
-    <ul class="{grid_cls(creative)}" aria-label="{esc(comp["name"])} creative set">
+''' if patterns else "") + (sec("creative", "Creative", "Playful motion for the moments that deserve it. Keyboard focus stays, and reduced motion calms it.") + f'''    <ul class="{grid_cls(creative)}" aria-label="{esc(comp["name"])} creative set">
 {cre_cards}
     </ul>
 ''' if creative else "")  # new components start with looks only
+
+    # --- header: the title and its files, what it is, then the three counts that matter
     def kb(n):
         return (f"{n / 1024:.1f}".rstrip("0").rstrip(".") + " KB") if n >= 1024 else f"{n} B"
-    size = [kb(len(gzip.compress(B.component_css(comp).encode(), mtime=0))) + " CSS"]
+    slug = esc(comp["slug"])
+    gz = "Gzipped. Copy one style and you carry only its part."
+    files = [("styles.css", f'href="styles.css" download="{slug}-styles.css"', kb(len(gzip.compress(B.component_css(comp).encode(), mtime=0))),
+              f'All {len(comp["styles"])} styles in one file')]
     if js:
-        size.append(kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))) + " JS")
-    size_fact = (f'      <li class="facts__size" title="Gzipped: styles.css with all {len(comp["styles"])} styles'
-                 f'{" and " + js["file"] if js else ""}. Copy one style and you carry only its part.">'
-                 f'<b>{" + ".join(size)}</b> gzipped</li>\n')
-    title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
-    desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
-    css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
-    return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
-  <section class="head head--complete">
-    <div class="head__row">{B.title_tile(comp["slug"])}<h1 class="head__title">{esc(comp["name"])}</h1></div>
-    <p class="head__blurb">{esc(comp["blurb"])}</p>
-    <ul class="facts" aria-label="Coverage">
-      <li><b>{len(looks)}</b> looks</li><li><b>{len(states)}</b> states</li><li><b>{len(edges)}</b> edge cases</li>{f"<li><b>{len(patterns)}</b> patterns</li>" if patterns else ""}{f"<li><b>{len(creative)}</b> creative</li>" if creative else ""}
-{(lambda r: f'      <li class="facts__upd"><a href="{rel}changelog/#{B.vid(r["version"])}">Updated in {r["version"]}</a></li>' + chr(10) if r else "")(B.updated_in(comp["slug"]))}      <li class="facts__js">{"" if js and js.get("required") else "CSS only"}{f'{"" if js.get("required") else " · "}<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a> {esc(js["facts"])}' if js else ""}</li>
-{size_fact}    </ul>
-  </section>
+        facts = js["facts"][:1].upper() + js["facts"][1:]
+        files.append((js["file"], f'href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}"',
+                      kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))), facts))
+    if len(files) == 1:
+        name, attrs, size, _ = files[0]
+        download = f'<a class="act head__dl" {attrs}>{ico("download")}<span>{esc(name)}</span><small title="{gz}">{size}</small></a>'
+    else:
+        items = "".join(f'<a class="head__file" {attrs}><span><b>{esc(name)}</b><small>{esc(what)}</small></span><span class="head__kb" title="{gz}">{size}</span></a>'
+                        for name, attrs, size, what in files)
+        download = (f'<details class="head__dl" data-menu><summary class="act">{ico("download")}<span>Download</span>{ico("chev", "ico head__chev")}</summary>'
+                    f'<div class="head__menu">{items}</div></details>')
+    def stat(href, n, label):
+        return f'<li><a href="#{href}"><b>{n}</b><span>{label}</span></a></li>'
+    stats = stat("looks", len(looks), "Looks") + stat("states", len(states), "States") + stat("edges", len(edges), "Edge cases")
+    meta = []
+    if js:
+        link = f'<a {files[1][1]}>{esc(js["file"])}</a>'
+        meta += [f"<span>Needs {link}</span>"] if js.get("required") else ["<span>CSS only</span>", f"<span>{link} optional</span>"]
+    else:
+        meta.append("<span>CSS only</span>")
+    upd = B.updated_in(comp["slug"])
+    if upd:
+        meta.append(f'<span><a href="{rel}changelog/#{B.vid(upd["version"])}">Updated in {upd["version"]}</a></span>')
 
-  <nav class="ctabs" aria-label="{esc(comp["name"])} sections">
-    <div class="ctabs__list">{tablist}</div>
-    <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>
-  </nav>
-
-  <section class="panel" id="styles" aria-labelledby="tab-styles">
-    <h2 class="panel__title">Styles</h2>
-    <div class="styles-grid" data-styles-grid>
-    <h3 class="sub" id="looks">Looks <span class="sub__note">Open one to set its state, size and parts, and copy the result.</span></h3>
-    <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
-{look_cards}
-    </ul>
-{pat_section}    </div>
-    <div class="insp-view" id="inspect" data-insp-view>
-    {inspector}
-    </div>
-  </section>
-
-  <section class="panel" id="states" aria-labelledby="tab-states">
-    <h2 class="panel__title">States</h2>
-    <p class="panel__lead">Every look in every state, side by side.</p>
+    def fold(fid, name, n, body):
+        count = f'<span class="fold__n">{n}</span>' if n else ""
+        return f'''  <details class="fold" id="{fid}">
+    <summary class="fold__sum"><h2 class="fold__title">{name}</h2>{count}{ico("chev", "ico fold__chev")}</summary>
+    <div class="fold__body">
+{body}    </div>
+  </details>
+'''
+    states_body = f'''    <p class="panel__lead">Every look in every state, side by side.</p>
     <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
-  </section>
-
-  <section class="panel" id="edges" aria-labelledby="tab-edges">
-    <h2 class="panel__title">Edge cases</h2>
-    <div class="panel__bar"><p class="panel__lead">Real content, data and environments, and the rule each one follows.</p>
+'''
+    edges_body = f'''    <div class="panel__bar"><p class="panel__lead">Real content, data and environments, and the rule each one follows.</p>
       <label class="state"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
     <ul class="edges">{"".join(edge_items)}</ul>
-  </section>
-
-  <section class="panel" id="guidelines" aria-labelledby="tab-guidelines">
-    <h2 class="panel__title">Guidelines</h2>
-{a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
+'''
+    guide_body = f'''{a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
       <h3 class="sub">When to use</h3>
       <div class="ov">
         <ul class="ov__list">{use}</ul>
@@ -517,7 +504,34 @@ def page(comp, comps, B):
       <h3 class="sub">Responsive and environment</h3>
       <dl class="rules">{resp}</dl>
     </div>
+'''
+    title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
+    desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
+    css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
+    return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
+  <section class="head head--complete">
+    <div class="head__top"><h1 class="head__title">{esc(comp["name"])}</h1>{download}</div>
+    <p class="head__blurb">{esc(comp["blurb"])}</p>
+    <div class="head__base">
+      <ul class="head__stats" aria-label="Coverage">{stats}</ul>
+      <p class="head__meta">{"".join(meta)}</p>
+    </div>
   </section>
+
+  <div class="styles-grid" data-styles-grid>
+    <div class="secbar"><h2 class="sec" id="looks">Looks</h2>
+      <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+    <p class="sec__note">Open one to set its state, size and parts, and copy the result.</p>
+    <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
+{look_cards}
+    </ul>
+{pat_section}  </div>
+  <div class="insp-view" id="inspect" data-insp-view>
+    {inspector}
+  </div>
+
+  <div class="folds">
+{fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
 {B.footer(rel)}
 </div></div>

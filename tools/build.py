@@ -146,11 +146,16 @@ def load_components(only=None):
 
 # ---------------------------------------------------------------- shell
 
+# Plain-http visits (an old tab, a cached copy, a typed address) move to https on the gallery's own host. GitHub Pages
+# also redirects, but cannot send HSTS, so a copy saved over http would otherwise stay "Not secure".
+HTTPS_UP = '<script>if(location.protocol==="http:"&&location.hostname==="gallery.ganeshuxcraft.in")location.replace("https:"+location.href.slice(5))</script>'
+
 def head(title, description, rel, extra_css="", canonical=""):
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+{HTTPS_UP}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
@@ -630,6 +635,7 @@ def entry_page(comps):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{HTTPS_UP}
 <title>{esc(SITE["name"])}</title>
 <meta name="description" content="{esc(SITE["description"])}">
 <meta property="og:title" content="{esc(SITE["name"])}">
@@ -1130,6 +1136,7 @@ def embed_page():
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{HTTPS_UP}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Embedded style · {esc(SITE["name"])}</title>

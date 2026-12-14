@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.17.2; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.17.3; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css

@@ -609,20 +609,22 @@
     var top = r.top - b.top - box.clientTop - parseFloat(cs.paddingTop);
     var side = rtl ? (b.right - r.right - box.clientLeft - parseFloat(cs.paddingRight)) : (r.left - b.left - box.clientLeft - parseFloat(cs.paddingLeft));
     var was = { s: sp.getAttribute("style"), b: box.style.minHeight };
+    /* measure the component inside before anything moves: a stretched specimen shrinks once it is set to start, and
+       measured after that, its centred child had lost its offset and jumped (sliders jumped 64px on the first press) */
+    var ch = sp.children.length === 1 ? sp.firstElementChild : null, kid = null;
+    var sc = getComputedStyle(sp), cr = ch && ch.getBoundingClientRect(), sr = r;
     sp.style.alignSelf = "start"; sp.style.justifySelf = "start";
     sp.style.marginTop = Math.max(0, top) + "px";  /* top already counts the specimen's own margin */
     sp.style.marginInlineStart = Math.max(0, side) + "px";
     box.style.minHeight = b.height + "px";
     /* and one level down: the component inside the specimen, which the specimen centres in turn */
-    var ch = sp.children.length === 1 ? sp.firstElementChild : null, kid = null;
     if (ch) {
-      var sc = getComputedStyle(sp), cr = ch.getBoundingClientRect(), sr = sp.getBoundingClientRect();
       if (sc.display.indexOf("flex") > -1 || sc.display.indexOf("grid") > -1) {
         kid = { el: ch, s: ch.getAttribute("style") };
         var x = rtl ? (sr.right - cr.right - parseFloat(sc.paddingRight)) : (cr.left - sr.left - parseFloat(sc.paddingLeft));
         var y = cr.top - sr.top - parseFloat(sc.paddingTop);
         sp.style.justifyContent = "flex-start"; sp.style.justifyItems = "start"; sp.style.alignItems = "flex-start"; sp.style.alignContent = "start";
-        ch.style.marginInlineStart = Math.max(0, x) + "px"; ch.style.marginTop = Math.max(0, y) + "px";
+        ch.style.marginInlineStart = x + "px"; ch.style.marginTop = y + "px";  /* may be negative: a child pulled up by its own margin (table rows) */
         ch.style.minWidth = Math.round(cr.width) + "px";  /* it may grow while something is open, never shrink under the pointer */
       }
     }

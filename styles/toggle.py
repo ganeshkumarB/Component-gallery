@@ -163,3 +163,13 @@ _creative = _u.module_from_spec(_cspec)
 _cspec.loader.exec_module(_creative)
 
 STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["toggle"]
+
+# Spotlight set: styles/_spotlight.py
+import importlib.util as _su
+from pathlib import Path as _SP
+_ss = _su.spec_from_file_location("_spotlight", _SP(__file__).with_name("_spotlight.py"))
+_spotlight = _su.module_from_spec(_ss)
+_ss.loader.exec_module(_spotlight)
+if _spotlight.SPOTLIGHT.get("toggle"):
+    STYLES = list(STYLES) + _spotlight.SPOTLIGHT["toggle"]
+    COMPONENT["families"] = list(COMPONENT["families"]) + ["Spotlight"]

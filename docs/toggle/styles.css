@@ -1,4 +1,4 @@
-/* UI Gallery · Toggles & switches · 15 styles · https://gallery.ganeshuxcraft.in/toggle/
+/* UI Gallery · Toggles & switches · 16 styles · https://gallery.ganeshuxcraft.in/toggle/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -433,3 +433,15 @@
 @keyframes toggle-burst-pop { 0% { scale: 1; } 45% { scale: 1.25; } 100% { scale: 1; } }
 @keyframes toggle-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--accent, #2f62e8), 16px -16px 0 0 #f59e0b, 22px 0px 0 0 var(--accent, #2f62e8), 16px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--accent, #2f62e8), -16px 16px 0 0 #f59e0b, -22px 0px 0 0 var(--accent, #2f62e8), -16px -16px 0 0 #f59e0b; } }
 @media (prefers-reduced-motion: reduce) { .toggle-burst__thumb { transition: none; } .toggle-burst__input:checked + .toggle-burst__track .toggle-burst__thumb, .toggle-burst__input:checked + .toggle-burst__track .toggle-burst__thumb::after { animation: none; } }
+
+/* Spotlight · .toggle-spotlight */
+.toggle-spotlight { --_a: #ff6b1a; display: grid; gap: 14px; min-width: 210px; }
+.toggle-spotlight__item { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.toggle-spotlight__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.toggle-spotlight__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.toggle-spotlight__track { position: relative; flex: none; box-sizing: border-box; width: 44px; height: 24px; border: 1px solid transparent; border-radius: calc(12px * var(--rounding, 1)); background: linear-gradient(180deg, #0d0c0b, #211d1a) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .34)) border-box; transition: box-shadow .2s; }
+.toggle-spotlight__thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #8b8b94; transition: translate .2s cubic-bezier(.3, .7, .3, 1), background-color .2s; }
+.toggle-spotlight__input:checked + .toggle-spotlight__track { background: linear-gradient(180deg, color-mix(in srgb, var(--_a) 88%, #fff), var(--_a)) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%) border-box; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--_a) 60%, transparent); }
+.toggle-spotlight__input:checked + .toggle-spotlight__track .toggle-spotlight__thumb { translate: 20px 0; background: #fff; }
+.toggle-spotlight__input:focus-visible + .toggle-spotlight__track { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toggle-spotlight__input:disabled + .toggle-spotlight__track { opacity: .45; }

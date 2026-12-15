@@ -1,4 +1,4 @@
-/* UI Gallery · Cards · 20 styles · https://gallery.ganeshuxcraft.in/card/
+/* UI Gallery · Cards · 23 styles · https://gallery.ganeshuxcraft.in/card/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -558,3 +558,56 @@
 @keyframes card-burst-pop { 0% { scale: .7; } 55% { scale: 1.18; } 100% { scale: 1; } }
 @keyframes card-burst-spark { 0% { opacity: 1; box-shadow: 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b, 0px 0px 0 -1px var(--accent, #2f62e8), 0px 0px 0 -1px #f59e0b; } 100% { opacity: 0; box-shadow: 0px -22px 0 0 var(--accent, #2f62e8), 16px -16px 0 0 #f59e0b, 22px 0px 0 0 var(--accent, #2f62e8), 16px 16px 0 0 #f59e0b, 0px 22px 0 0 var(--accent, #2f62e8), -16px 16px 0 0 #f59e0b, -22px 0px 0 0 var(--accent, #2f62e8), -16px -16px 0 0 #f59e0b; } }
 @media (prefers-reduced-motion: reduce) { .card-burst__input:checked + .card-burst__mark, .card-burst__input:checked + .card-burst__mark::after { animation: none; } .card-burst__tick, .card-burst__input:checked + .card-burst__mark .card-burst__tick { transition: none; } }
+
+/* Spotlight integration · .card-spotlight-integration */
+.card-spotlight-integration { --_a: #ff6b1a; box-sizing: border-box; width: 100%; max-width: 330px; overflow: hidden; border-radius: calc(16px * var(--rounding, 1)); border: 1px solid transparent; background: radial-gradient(120% 95% at 0% 0%, color-mix(in srgb, var(--_a) 34%, transparent), transparent 70%) padding-box, linear-gradient(180deg, #151312, #0d0c0b) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .09)) border-box; color: #f4f4f5; font-size: 14px; line-height: 1.45; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }
+.card-spotlight-integration__body { padding: 20px 20px 18px; }
+.card-spotlight-integration__tile { display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; border-radius: calc(9px * var(--rounding, 1)); border: 1px solid transparent; background: linear-gradient(180deg, #211d1a, #151312) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .07) 55%) border-box; }
+.card-spotlight-integration__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.card-spotlight-integration__title { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+.card-spotlight-integration__tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(180deg, #211d1a, #151312) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .07) 55%) border-box; color: #d4d4d8; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; }
+.card-spotlight-integration__text { margin: 10px 0 0; color: #a1a1aa; font-size: 13.5px; }
+.card-spotlight-integration__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid rgba(255, 255, 255, .09); background: rgba(0, 0, 0, .18); }
+.card-spotlight-integration__link { display: inline-flex; align-items: center; gap: 7px; border-radius: calc(4px * var(--rounding, 1)); color: #d4d4d8; font-size: 13px; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; transition: color .15s; }
+.card-spotlight-integration__link:hover { color: #fff; text-decoration-color: currentColor; }
+.card-spotlight-integration__link:focus-visible { outline: 2px solid color-mix(in srgb, var(--_a) 72%, #fff); outline-offset: 2px; }
+.card-spotlight-integration__switch { position: relative; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; user-select: none; }
+.card-spotlight-integration__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.card-spotlight-integration__track { position: relative; flex: none; box-sizing: border-box; width: 44px; height: 24px; border: 1px solid transparent; border-radius: calc(12px * var(--rounding, 1)); background: linear-gradient(180deg, #0d0c0b, #211d1a) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .34)) border-box; transition: box-shadow .2s; }
+.card-spotlight-integration__thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #8b8b94; transition: translate .2s cubic-bezier(.3, .7, .3, 1), background-color .2s; }
+.card-spotlight-integration__input:checked + .card-spotlight-integration__track { background: linear-gradient(180deg, color-mix(in srgb, var(--_a) 88%, #fff), var(--_a)) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%) border-box; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--_a) 60%, transparent); }
+.card-spotlight-integration__input:checked + .card-spotlight-integration__track .card-spotlight-integration__thumb { translate: 20px 0; background: #fff; }
+.card-spotlight-integration__input:focus-visible + .card-spotlight-integration__track { outline: 2px solid color-mix(in srgb, var(--_a) 72%, #fff); outline-offset: 2px; }
+.card-spotlight-integration__input:disabled + .card-spotlight-integration__track { opacity: .45; }
+
+/* Spotlight task · .card-spotlight-task */
+.card-spotlight-task { --_a: #ff6b1a; box-sizing: border-box; width: 100%; max-width: 330px; padding: 20px; border-radius: calc(16px * var(--rounding, 1)); border: 1px solid transparent; background: radial-gradient(120% 95% at 0% 0%, color-mix(in srgb, var(--_a) 34%, transparent), transparent 70%) padding-box, linear-gradient(180deg, #151312, #0d0c0b) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .09)) border-box; color: #f4f4f5; font-size: 14px; line-height: 1.45; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }
+.card-spotlight-task__tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(180deg, #211d1a, #151312) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .07) 55%) border-box; color: #d4d4d8; font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; border-radius: calc(7px * var(--rounding, 1)); }
+.card-spotlight-task__title { margin: 14px 0 0; font-size: 17px; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; }
+.card-spotlight-task__text { margin: 6px 0 0; color: #a1a1aa; font-size: 13.5px; }
+.card-spotlight-task__link { border-radius: calc(4px * var(--rounding, 1)); color: #d4d4d8; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
+.card-spotlight-task__link:hover { color: #fff; text-decoration-color: currentColor; }
+.card-spotlight-task__link:focus-visible { outline: 2px solid color-mix(in srgb, var(--_a) 72%, #fff); outline-offset: 2px; }
+.card-spotlight-task__well { margin-top: 16px; padding: 11px 14px 13px; border-radius: calc(10px * var(--rounding, 1)); border: 1px solid rgba(255, 255, 255, .09); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025)); }
+.card-spotlight-task__nums { display: flex; justify-content: space-between; margin-bottom: 9px; color: #d4d4d8; font-size: 13px; font-variant-numeric: tabular-nums; }
+.card-spotlight-task__bar { height: 6px; overflow: hidden; border-radius: calc(3px * var(--rounding, 1)); background: rgba(255, 255, 255, .13); }
+.card-spotlight-task__fill { display: block; width: 48%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--_a), color-mix(in srgb, var(--_a) 70%, #fff)); }
+.card-spotlight-task__foot { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.card-spotlight-task__meta { display: inline-flex; align-items: center; gap: 6px; color: #a1a1aa; font-size: 13px; font-variant-numeric: tabular-nums; }
+.card-spotlight-task__people { display: inline-flex; margin-inline-start: auto; }
+.card-spotlight-task__face { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #fde68a, #f59e0b); box-shadow: 0 0 0 2px #0d0c0b; color: #0c0c0e; font-size: 11px; font-weight: 600; }
+.card-spotlight-task__face--two { margin-inline-start: -8px; background: linear-gradient(135deg, #fbcfe8, #f472b6); }
+
+/* Spotlight pricing · .card-spotlight-pricing */
+.card-spotlight-pricing { box-sizing: border-box; width: 100%; max-width: 280px; padding: 12px; border-radius: calc(24px * var(--rounding, 1)); border: 1px solid transparent; background: linear-gradient(180deg, #151312, #0d0c0b) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .09)) border-box; color: #f4f4f5; font-size: 14px; line-height: 1.45; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }
+.card-spotlight-pricing__art { position: relative; height: 132px; border-radius: calc(14px * var(--rounding, 1)); background: radial-gradient(60% 80% at 18% 35%, #9fb4ff, transparent 70%), radial-gradient(55% 70% at 85% 15%, #ffc9ef, transparent 70%), radial-gradient(60% 80% at 75% 95%, #c4a3ff, transparent 70%), linear-gradient(135deg, #dbe7ff, #f7e3ff); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); color: #1d1b3a; }
+.card-spotlight-pricing__plan { position: absolute; top: 12px; inset-inline-start: 12px; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(255, 255, 255, .6); font-size: 12px; font-weight: 600; }
+.card-spotlight-pricing__price { position: absolute; bottom: 10px; inset-inline-start: 14px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.card-spotlight-pricing__per { font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.card-spotlight-pricing__for { margin: 14px 6px 10px; color: #e4e4e7; }
+.card-spotlight-pricing__action { display: block; width: 100%; height: 44px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 28px -4px rgba(255, 255, 255, .4); color: #0c0c0e; font: inherit; font-weight: 600; cursor: pointer; transition: box-shadow .15s, translate .15s; }
+.card-spotlight-pricing__action:hover { box-shadow: 0 0 34px -2px rgba(255, 255, 255, .55); }
+.card-spotlight-pricing__action:active { translate: 0 1px; }
+.card-spotlight-pricing__action:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.card-spotlight-pricing__list { display: grid; gap: 9px; margin: 16px 6px 6px; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .09); list-style: none; color: #d4d4d8; font-size: 13px; }
+.card-spotlight-pricing__item { display: flex; align-items: center; gap: 10px; }

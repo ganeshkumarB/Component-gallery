@@ -1,0 +1,11 @@
+/* UI Gallery · Tooltips & popovers · Spotlight readout · https://gallery.ganeshuxcraft.in/tooltip/#look-spotlight */
+.tip-spotlight { --_a: #ff6b1a; position: relative; display: inline-flex; }
+.tip-spotlight__trigger { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(180deg, #211d1a, #151312) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .07) 55%) border-box; color: #f4f4f5; font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; }
+.tip-spotlight__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--_a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_a) 30%, transparent), 0 0 12px color-mix(in srgb, var(--_a) 70%, transparent); }
+.tip-spotlight__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.tip-spotlight__trigger:disabled { opacity: .45; cursor: not-allowed; }
+.tip-spotlight__bubble { position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 2; display: grid; gap: 1px; width: max-content; max-width: 220px; padding: 8px 12px; border-radius: calc(10px * var(--rounding, 1)); border: 1px solid transparent; background: radial-gradient(120% 95% at 0% 0%, color-mix(in srgb, var(--_a) 34%, transparent), transparent 70%) padding-box, linear-gradient(180deg, #151312, #0d0c0b) padding-box, linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .05) 42%, rgba(255, 255, 255, .09)) border-box; color: #f4f4f5; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .8); font-size: 12px; line-height: 1.4; text-align: start; translate: -50% 4px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, translate .15s; }
+.tip-spotlight:hover .tip-spotlight__bubble, .tip-spotlight:focus-within .tip-spotlight__bubble { translate: -50% 0; opacity: 1; visibility: visible; }
+.tip-spotlight__key { color: #a1a1aa; font-size: 11px; }
+.tip-spotlight__value { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .tip-spotlight__bubble { translate: -50% 0; transition: opacity .15s, visibility .15s; } }

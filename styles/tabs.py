@@ -219,3 +219,13 @@ _cs.loader.exec_module(_creative)
 if _creative.CREATIVE.get("tabs"):
     STYLES = list(STYLES) + _creative.CREATIVE["tabs"]
     COMPONENT["families"] = list(COMPONENT["families"]) + ["Creative"]
+
+# Spotlight set: styles/_spotlight.py
+import importlib.util as _su
+from pathlib import Path as _SP
+_ss = _su.spec_from_file_location("_spotlight", _SP(__file__).with_name("_spotlight.py"))
+_spotlight = _su.module_from_spec(_ss)
+_ss.loader.exec_module(_spotlight)
+if _spotlight.SPOTLIGHT.get("tabs"):
+    STYLES = list(STYLES) + _spotlight.SPOTLIGHT["tabs"]
+    COMPONENT["families"] = list(COMPONENT["families"]) + ["Spotlight"]

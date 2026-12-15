@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.18.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.19.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -36,10 +36,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 18 | – |
+| Buttons | `css/button.css` | 19 | – |
 | Split buttons | `css/split.css` | 10 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 10 | `js/toolbar.js` |
-| Text inputs | `css/input.css` | 15 | `js/input.js` |
+| Text inputs | `css/input.css` | 16 | `js/input.js` |
 | Number inputs | `css/number.css` | 10 | `js/number.js` |
 | Selects & comboboxes | `css/select.css` | 9 | `js/select.js` |
 | Tag inputs | `css/tags.css` | 10 | `js/tags.js` |
@@ -48,37 +48,37 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Date pickers | `css/datepicker.css` | 9 | `js/datepicker.js` |
 | Time pickers | `css/time.css` | 9 | `js/time.js` |
 | Checkboxes & radios | `css/checkbox.css` | 16 | `js/checkbox.js` |
-| Toggles & switches | `css/toggle.css` | 15 | – |
+| Toggles & switches | `css/toggle.css` | 16 | – |
 | Sliders | `css/slider.css` | 9 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
 | Form sections | `css/form.css` | 10 | `js/form.js` |
-| Tabs & segmented controls | `css/tabs.css` | 18 | `js/tabs.js` |
-| Dropdown menus | `css/menu.css` | 15 | `js/menu.js` |
+| Tabs & segmented controls | `css/tabs.css` | 19 | `js/tabs.js` |
+| Dropdown menus | `css/menu.css` | 16 | `js/menu.js` |
 | Pagination | `css/pagination.css` | 19 | – |
 | Steppers & progress steps | `css/stepper.css` | 20 | – |
 | Accordions | `css/accordion.css` | 18 | – |
-| Side navigation | `css/sidenav.css` | 10 | – |
+| Side navigation | `css/sidenav.css` | 11 | – |
 | Breadcrumbs | `css/breadcrumb.css` | 9 | – |
 | Bottom navigation | `css/bottomnav.css` | 9 | `js/bottomnav.js` |
 | Command palettes | `css/palette.css` | 9 | `js/palette.js` |
-| Cards | `css/card.css` | 20 | – |
+| Cards | `css/card.css` | 23 | – |
 | Tables | `css/table.css` | 16 | – |
 | Dialogs & modals | `css/modal.css` | 18 | – |
 | Drawers & side sheets | `css/drawer.css` | 9 | – |
 | Alerts & toasts | `css/alert.css` | 18 | – |
 | Toasts | `css/toast.css` | 9 | – |
-| Badges & chips | `css/badge.css` | 21 | – |
+| Badges & chips | `css/badge.css` | 22 | – |
 | Avatars | `css/avatar.css` | 20 | – |
-| Stat cards | `css/stat.css` | 11 | – |
-| Tooltips & popovers | `css/tooltip.css` | 18 | `js/tooltip.js` |
+| Stat cards | `css/stat.css` | 12 | – |
+| Tooltips & popovers | `css/tooltip.css` | 19 | `js/tooltip.js` |
 | Loaders & progress | `css/loader.css` | 21 | – |
-| Usage meters | `css/meter.css` | 11 | – |
+| Usage meters | `css/meter.css` | 12 | – |
 | Empty states | `css/empty.css` | 21 | – |
-| Filter bars | `css/filter.css` | 9 | – |
+| Filter bars | `css/filter.css` | 10 | – |
 | Bulk action bars | `css/bulk.css` | 9 | – |
 | Tree views | `css/tree.css` | 9 | `js/tree.js` |
 | Description lists | `css/description.css` | 9 | – |
-| List rows | `css/list.css` | 11 | `js/list.js` |
+| List rows | `css/list.css` | 12 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 12 | – |
 | Calendars | `css/calendar.css` | 9 | `js/calendar.js` |
 | Top app bars | `css/appbar.css` | 9 | `js/appbar.js` |

@@ -399,10 +399,12 @@ def page(comp, comps, B):
   <figure class="dd__item dd__item--do"><div class="canvas canvas--cell">{spec_html(outline, b)}</div><figcaption>{ico("check")}<span>{esc(bt)}</span></figcaption></figure>
 </li>''' for a, at, b, bt in spec["dos"])
 
-    patterns = [s for s in comp["styles"] if not s.get("look") and s.get("family") != "Creative"]
+    patterns = [s for s in comp["styles"] if not s.get("look") and s.get("family") not in ("Creative", "Spotlight")]
     creative = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Creative"]
+    spotlight = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Spotlight"]
     pat_cards = "\n".join(B.tile(comp, s) for s in patterns)
     cre_cards = "\n".join(B.tile(comp, s) for s in creative)
+    spot_cards = "\n".join(B.tile(comp, s) for s in spotlight)
     look_styles = [s for s in comp["styles"] if s.get("look")]
     look_cards = "\n".join(B.tile(comp, s, f"#look-{s['id']}") for s in look_styles)
 
@@ -411,7 +413,7 @@ def page(comp, comps, B):
 
     data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks}
     data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks})
-    data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns + creative})
+    data.update({s["id"]: dict(name=s["name"], html=s["html"].strip(), css=s["css"].strip(), note=s.get("note", "")) for s in patterns + creative + spotlight})
     inspect = dict(model=M.render_data(), looks={L["id"]: dict(name=L["name"], family=L["family"]) for L in looks},
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
                    content={x["id"]: x["m"] for x in inspect_content},
@@ -426,7 +428,10 @@ def page(comp, comps, B):
 ''' if patterns else "") + (sec("creative", "Creative", "Playful motion for the moments that deserve it. Keyboard focus stays, and reduced motion calms it.") + f'''    <ul class="{grid_cls(creative)}" aria-label="{esc(comp["name"])} creative set">
 {cre_cards}
     </ul>
-''' if creative else "")  # new components start with looks only
+''' if creative else "") + (sec("spotlight", "Spotlight", "Dark surfaces lit from above. Each brings its own background, so it reads the same on a light or a dark page.") + f'''    <ul class="{grid_cls(spotlight)}" aria-label="{esc(comp["name"])} Spotlight set">
+{spot_cards}
+    </ul>
+''' if spotlight else "")  # new components start with looks only
 
     # --- header: the title and its files, what it is, then the three counts that matter
     def kb(n):

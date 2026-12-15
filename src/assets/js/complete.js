@@ -78,6 +78,22 @@
     if (a && a.getAttribute("href") === location.hash && !a.hasAttribute("data-open-look")) route();
   });
 
+  /* ---- jump links: the section in view is marked as the page scrolls */
+  var jump = $("[data-jump]");
+  if (jump) {
+    var jl = [].slice.call(jump.querySelectorAll("a")), jm = jl.map(function (x) { return document.getElementById(x.getAttribute("href").slice(1)); });
+    var shown = function (m) { return m && m.getClientRects().length; };
+    var spy = function () {
+      var on = shown(jm[0]) ? 0 : -1, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      jm.forEach(function (m, i) { if (shown(m) && (m.getBoundingClientRect().top <= 140 || (end && on > -1))) on = i; });
+      jl.forEach(function (x, i) { if (i === on) x.setAttribute("aria-current", "location"); else x.removeAttribute("aria-current"); });
+    };
+    var jt = 0, later = function () { if (!jt) jt = requestAnimationFrame(function () { jt = 0; spy(); }); };
+    window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", later);
+    document.addEventListener("toggle", later, true); window.addEventListener("hashchange", later); document.addEventListener("click", later);
+    spy();
+  }
+
   /* ---- Notes: what each style is for, off until asked, and kept */
   var notes = $("[data-notes]"), page = $(".page--complete");
   if (notes && page) {

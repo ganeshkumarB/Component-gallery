@@ -32,7 +32,7 @@
   }
   function look() { return STYLES[state.style] || STYLES.current; }
   var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
-  var BG = { light: "#ffffff", dark: "#0a0d14" }, INK = "#0a0d14";
+  var BG = { light: "#ffffff", dark: "#0b0b0d" }, INK = "#0a0d14";
   var state = read(), panel, opener, styleEl, readOut;
 
   /* ---- colour */

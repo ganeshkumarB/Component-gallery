@@ -99,6 +99,7 @@ ICO = {
     "sliders": '<path d="M3 6h9M16 6h1M3 14h2M9 14h8"/><circle cx="14" cy="6" r="2"/><circle cx="7" cy="14" r="2"/>',
     "check": '<path d="m4 10 4 4 8-8"/>',
     "replay": '<path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/>',
+    "clock": '<circle cx="10" cy="10" r="7.5"/><path d="M10 5.8V10l2.8 1.8"/>',
     "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
     "g-actions": '<path d="M7.5 7.5 16 10.6l-3.8 1.6-1.6 3.8z"/><path d="M3.5 3.5 5 5M7.5 2.5v2M2.5 7.5h2"/>',
@@ -234,16 +235,17 @@ def topbar(rel, comps, current):
 
 
 def sidebar(rel, comps, current=None):
-    """The frame of every page: the top bar (sections and tools), the component list, then the page.
-    On wide screens the list shows beside component pages only; on narrow ones it is the Menu sheet, with the sections."""
+    """The frame of every page: brand, search and tools, then one column with the site's sections and the component list.
+    On wide screens that column stands at the left of every page and the brand, search and tools sit at the page's corners;
+    on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
     hrefs = {"components": home, "templates": f"{rel}templates/", "mascots": f"{rel}mascots/", "changelog": f"{rel}changelog/"}
-    def seclink(k, name, cls=""):
+    SEC_ICO = {"components": "grid", "templates": "g-templates", "mascots": "g-mascots", "changelog": "clock"}
+    def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
         ver = f'<span class="nav__ver">{VERSION}</span>' if k == "changelog" else ""
-        return f'<a class="{cls}" href="{hrefs[k]}"{cur}>{name}{ver}</a>'
-    links = "".join(seclink(k, n, "nav__link") for k, n in SECTIONS)
+        return f'<a href="{hrefs[k]}"{cur}>{ico(SEC_ICO[k], "ico side__si")}<span>{name}</span>{ver}</a>'
 
     def link(c):
         cur = ' aria-current="page"' if current == c["slug"] else ""
@@ -259,35 +261,32 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{home}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
-        f'<p class="side__label">{ico("g-" + label.lower() if "g-" + label.lower() in ICO else "grid", "ico side__gi")}{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
+        f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     ccur = ' aria-current="page"' if current == "collection" else ""
     qcur = ' aria-current="page"' if current == "quiz" else ""
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
-            f'<li><a href="{rel}collection/"{ccur} data-saved-link>Your collection<span class="side__count" data-saved-count hidden></span></a></li>'
-            f'<li><a href="{rel}quiz/"{qcur}>Which component fits?</a></li></ul>'
-            f'<div class="side__out"><a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
-            f'<a class="side__btn" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a>'
-            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a></div></nav>')
-    full = "" if sec == "components" else " shell--full"
-    return f'''<header class="nav">
+            f'<li class="side__sheet"><a href="{rel}collection/"{ccur} data-saved-link>{ico("star", "ico side__si")}<span>Your collection</span><span class="side__count" data-saved-count hidden></span></a></li>'
+            f'<li class="side__sheet"><a href="{rel}quiz/"{qcur}>{ico("check", "ico side__si")}<span>Which component fits?</span></a></li></ul></nav>')
+    out = (f'<div class="side__out"><a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a>'
+           f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
+           f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
+    is_comp = any(c["slug"] == current for c in comps)
+    return f'''<header class="nav{" nav--rail" if is_comp else ""}">
   <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, all components">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
-  <nav class="nav__links" aria-label="Sections">{links}</nav>
+  <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
-    <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
     <a class="side__btn side__saved nav__wide" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link{ccur}>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
     <a class="side__btn nav__wide" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">{ico("github")}</a>
-    <span class="nav__sep nav__wide" aria-hidden="true"></span>
-    <a class="top__home nav__wide" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>
-    <a class="top__kit nav__wide" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="ug-side" data-menu>{ico("menu", "ico nav__open")}{ico("x", "ico nav__shut")}<span>Menu</span></button>
   </div>
 </header>
-<div class="shell{full}">
+<div class="shell">
 <div class="side" id="ug-side">
   {menu}
   <nav class="side__nav" aria-label="Components">{nav}</nav>
+  {out}
 </div>
 <div class="nav__scrim" data-menu-scrim hidden></div>
 <div class="shell__main">
@@ -505,7 +504,7 @@ def card(comp, s, open_href=""):
 
 
 def tile(comp, s, open_href=""):
-    """One style on a complete page: the preview on a quiet surface, its name underneath, the actions as icons.
+    """One style on a complete page: a card with its name and actions on top, then the preview in a well.
     A look's name opens the Inspector (the preview is its hit area); a pattern's name opens its code, and it
     keeps Figma, Save and Replay beside Copy, since it has no Inspector to hold them."""
     sid, nm = esc(s["id"]), esc(s["name"])
@@ -519,20 +518,20 @@ def tile(comp, s, open_href=""):
         acts = copy
     else:
         name = f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>'
-        acts = (copy + f'\n      <button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
+        acts = (f'<button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
                 f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      {replay(s)}'
                 f'<button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{sid}" data-name="{nm}" aria-pressed="false" '
-                f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>')
+                f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>\n      ' + copy)
     note = f'<p class="card__note">{esc(s["note"])}</p>' if s.get("note") else ""
     return f'''<li class="{cls}"{anchor} data-id="{sid}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
-  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
-  <div class="card__foot">
+  <div class="card__head">
     <h3 class="card__name">{name}</h3>
     <div class="card__act">
       {acts}
     </div>
-    <div class="card__more">{note}<span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
   </div>
+  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
+  <div class="card__more">{note}<span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
 </li>'''
 
 

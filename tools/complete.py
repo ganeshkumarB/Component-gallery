@@ -446,7 +446,7 @@ def page(comp, comps, B):
                       kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))), facts))
     if len(files) == 1:
         name, attrs, size, _ = files[0]
-        download = f'<a class="act head__dl" {attrs}>{ico("download")}<span>{esc(name)}</span><small title="{gz}">{size}</small></a>'
+        download = f'<a class="act head__dl" {attrs}>{ico("download")}<span><span class="head__dlw">Download </span>{esc(name)}</span><small title="{gz}">{size}</small></a>'
     else:
         items = "".join(f'<a class="head__file" {attrs}><span><b>{esc(name)}</b><small>{esc(what)}</small></span><span class="head__kb" title="{gz}">{size}</span></a>'
                         for name, attrs, size, what in files)
@@ -510,22 +510,24 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
+    jump = "".join(f'<a href="#{h}">{n}</a>' for h, n, on in [("looks", "Looks", True), ("patterns", "Patterns", patterns), ("creative", "Creative", creative),
+                   ("spotlight", "Spotlight", spotlight), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
     title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
-  <section class="head head--complete">
-    <div class="head__top"><h1 class="head__title">{esc(comp["name"])}</h1>{download}</div>
+  <h1 class="head__title cp__title">{esc(comp["name"])}</h1>
+  <aside class="rail" aria-label="About {esc(comp["name"])}">
     <p class="head__blurb">{esc(comp["blurb"])}</p>
-    <div class="head__base">
-      <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-      <p class="head__meta">{"".join(meta)}</p>
-    </div>
-  </section>
+    {download}
+    <ul class="head__stats" aria-label="Coverage">{stats}</ul>
+    <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label>
+    <p class="head__meta">{"".join(meta)}</p>
+  </aside>
+  <nav class="jump" aria-label="On this page" data-jump>{jump}</nav>
 
   <div class="styles-grid" data-styles-grid>
-    <div class="secbar"><h2 class="sec" id="looks">Looks</h2>
-      <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+    <h2 class="sec" id="looks">Looks</h2>
     <p class="sec__note">Open one to set its state, size and parts, and copy the result.</p>
     <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
 {look_cards}

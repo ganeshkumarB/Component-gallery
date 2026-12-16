@@ -253,6 +253,7 @@ _add("button", "spotlight", "Spotlight", ["dark", "glow", "primary", "pair"],
 <button class="{b} {b}--quiet" type="button">View report</button>''',
      f'''.{b} {{ {ROOT} display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 16px; border-radius: 10px; {SOLID} box-shadow: 0 10px 24px -8px {mix(60)}; font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: filter .15s, translate .15s; }}
 .{b}--quiet {{ {RAISED} box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .6); color: #f4f4f5; }}
+.{b} + .{b} {{ margin-inline-start: 10px; }}
 .{b}:hover {{ filter: brightness(1.1); }}
 .{b}:active {{ translate: 0 1px; }}
 .{b}:focus-visible {{ outline: 2px solid {RING}; outline-offset: 2px; }}''',

@@ -1387,10 +1387,36 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .usage__list li, .usage__list a { min-width: 0; }
 @media (min-width: 1024px) and (max-width: 1199px) { .today { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---- Styles, States, Edge cases and Guidelines are tabs: one panel shows at a time, picked by data-tab on the page.
+   Without JavaScript nothing is hidden: the panels stack, each under its heading. */
+.panes { margin: 0; }
+.pane__title { margin: 48px 0 0; font-size: 16px; font-weight: 500; letter-spacing: 0; }
+.pane__n { margin-left: 6px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.pane__body { padding: 20px 0 32px; }
+.pane { scroll-margin-top: 132px; }  /* a link straight to a tab keeps the tabs on screen */
+.ug-js .page--complete .pane { display: none; }
+.ug-js .page--complete[data-tab="states"] #states, .ug-js .page--complete[data-tab="edges"] #edges,
+.ug-js .page--complete[data-tab="guidelines"] #guidelines { display: block; }
+.ug-js .page--complete[data-tab]:not([data-tab="looks"]) > .styles-grid,
+.ug-js .page--complete[data-tab]:not([data-tab="looks"]) > .insp-view { display: none; }
+.ug-js .pane__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.jump a[aria-selected="true"],
+.ug-js .page--complete:is(:not([data-tab]), [data-tab="looks"]) .jump a[href="#looks"],
+.ug-js .page--complete[data-tab="states"] .jump a[href="#states"],
+.ug-js .page--complete[data-tab="edges"] .jump a[href="#edges"],
+.ug-js .page--complete[data-tab="guidelines"] .jump a[href="#guidelines"] { border-color: var(--fg); color: var(--fg); }
+@media (forced-colors: active) { .jump a[aria-selected="true"] { border-color: Highlight; } }
+
 /* ---- one grid of styles: no group headings; a wide style takes two columns, and later cards fill any gap it leaves */
 .styles-grid > .grid { margin-top: 20px; grid-auto-flow: dense; }
 .styles-grid { scroll-margin-top: 16px; }
 @media (max-width: 1023px) { .page--complete .grid:not(.grid--wide) .card--wide { grid-column: 1 / -1; } }
+
+/* ---- a look drawn as two meters side by side: a gap between them, and they stack when the card is narrow */
+.specimen:has(> [class^="meter-"] + [class^="meter-"]) { flex-wrap: wrap; gap: 20px 28px; }
+
+/* ---- group labels in the list are set in capitals (the text itself stays as written, for screen readers) */
+.side__label { font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 
 /* ---- each component has its icon in the list; the name keeps the row's left edge with the sections above */
 .side__nav a { justify-content: flex-start; gap: 10px; }

@@ -484,12 +484,13 @@ def page(comp, comps, B):
         meta.append(f'<span><a href="{rel}changelog/#{B.vid(upd["version"])}">Updated in {upd["version"]}</a></span>')
 
     def fold(fid, name, n, body):
-        count = f'<span class="fold__n">{n}</span>' if n else ""
-        return f'''  <details class="fold" id="{fid}">
-    <summary class="fold__sum"><h2 class="fold__title">{name}</h2>{count}{ico("chev", "ico fold__chev")}</summary>
-    <div class="fold__body">
+        """One tab's panel. Without JavaScript the panels stack, each under its heading."""
+        count = f' <span class="pane__n">{n}</span>' if n else ""
+        return f'''  <section class="pane" id="{fid}" data-pane>
+    <h2 class="pane__title">{name}{count}</h2>
+    <div class="pane__body">
 {body}    </div>
-  </details>
+  </section>
 '''
     states_body = f'''    <p class="panel__lead">Every look in every state, side by side.</p>
     <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
@@ -541,7 +542,7 @@ def page(comp, comps, B):
     <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label>
     <p class="head__meta">{"".join(meta)}</p>
   </aside>
-  <nav class="jump" aria-label="On this page" data-jump>{jump}</nav>
+  <nav class="jump" aria-label="Sections" data-jump>{jump}</nav>
 
   <div class="styles-grid" id="looks" data-styles-grid>
     <h2 class="sr">Styles</h2>
@@ -553,9 +554,10 @@ def page(comp, comps, B):
     {inspector}
   </div>
 
-  <div class="folds">
+  <div class="panes">
 {fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
+<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var e=h&&document.getElementById(h),p=e&&e.closest("[data-pane]");document.getElementById("main").dataset.tab=p?p.id:"looks"}})()</script>
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}

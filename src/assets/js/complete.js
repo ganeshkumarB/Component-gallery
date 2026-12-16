@@ -1,8 +1,8 @@
 /* UI Gallery · complete component pages. No dependencies.
-   - One page: the header, then every look, pattern and creative style on a grid, then States, Edge cases and
-     Guidelines as rows that fold open. The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
-     #pattern-<id> open the row they sit in and scroll there, so links, search and the back button work.
-     Without JavaScript the rows open and close on their own.
+   - Four tabs: Styles (every look, pattern, Creative and Spotlight style on one grid), States, Edge cases and
+     Guidelines. One shows at a time. The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
+     #pattern-<id> pick the tab they sit in and scroll there, so links, search and the back button work.
+     Without JavaScript the four stack on one page, each under its heading.
    - A look's tile opens the Inspector for that look (#look-<id>); All styles, Esc or the back button return
      to the grid with focus on that tile. A pattern, Creative or Spotlight style opens the same view from its
      name row (#style-<id>): its markup is fixed, so the view offers its states, words, code and variables.
@@ -38,10 +38,10 @@
     var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
     if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } view.scrollIntoView({ block: "start" }); }
   };
-  var closeLook = function () {
+  var closeLook = function (quiet) {
     if (!view || !grid) return;
     var was = !view.hidden; view.hidden = true; grid.hidden = false;
-    if (was && lastLook) { var a = $('[data-open-look="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
+    if (was && lastLook && !quiet) { var a = $('[data-open-look="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
   };
   if (grid && view) {
     view.hidden = true;
@@ -59,20 +59,36 @@
     });
   }
 
-  /* ---- the hash: a look opens the Inspector; anything inside a folded row opens that row first */
+  /* ---- tabs: Styles, States, Edge cases and Guidelines show one at a time. data-tab on the page picks the panel
+     (gallery.css); a small script in the page sets it before the first paint, and this keeps it in step. */
+  var pg = $(".page--complete"), jump = $("[data-jump]"), tabs = jump ? $$("a", jump) : [];
+  var setTab = function (id) {
+    if (pg) pg.dataset.tab = id;
+    tabs.forEach(function (t) { var on = t.getAttribute("href") === "#" + id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+  };
+  if (jump && tabs.length) {
+    jump.setAttribute("role", "tablist");
+    tabs.forEach(function (t) {
+      var id = t.getAttribute("href").slice(1), p = document.getElementById(id);
+      t.setAttribute("role", "tab"); t.id = "tab-" + id; t.setAttribute("aria-controls", id);
+      if (p) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); }
+    });
+  }
+
+  /* ---- the hash: a look opens the Inspector on the Styles tab; anything inside another tab shows that tab first */
   var route = function (first) {
     var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
     var m = /^(look|style)-(.+)$/.exec(hash), look = m && m[2];
-    if (look && (m[1] === "look" ? UG.inspect.looks : UG.inspect.free || {})[look]) { openLook(look); return; }
-    closeLook();
+    if (look && (m[1] === "look" ? UG.inspect.looks : UG.inspect.free || {})[look]) { setTab("looks"); openLook(look); return; }
     /* links from before the styles shared one grid: #patterns, #creative and #spotlight lead to the first such card */
     var old = !el && { patterns: ".card--view", creative: '.card[data-family="Creative"]', spotlight: '.card[data-family="Spotlight"]' }[hash];
     if (old) el = $(old);
-    if (!el) return;
-    var fold = el.closest("details.fold");
-    if (fold && !fold.open) fold.open = true;
+    var pane = el && el.closest("[data-pane]"), tab = pane ? pane.id : "looks", was = (pg && pg.dataset.tab) || "looks";
+    closeLook(tab !== "looks");
+    setTab(tab);
     if (old) el.scrollIntoView({ block: "center" });
-    else if (fold || first !== true) el.scrollIntoView({ block: "start" });
+    else if (el && el !== pane && el !== grid && (pane || first !== true)) el.scrollIntoView({ block: "start" });
+    else if (first !== true && tab !== was && jump && jump.getBoundingClientRect().top < 0) jump.scrollIntoView({ block: "start" });
   };
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
@@ -80,23 +96,29 @@
   /* the same link pressed twice: the hash does not change, so open and scroll by hand */
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute("href") === location.hash && !a.hasAttribute("data-open-look")) route();
+    if (a && a.getAttribute("href") === location.hash && !a.hasAttribute("data-open-look") && !a.closest("[data-jump]")) route();
   });
-
-  /* ---- jump links: the section in view is marked as the page scrolls */
-  var jump = $("[data-jump]");
-  if (jump) {
-    var jl = [].slice.call(jump.querySelectorAll("a")), jm = jl.map(function (x) { return document.getElementById(x.getAttribute("href").slice(1)); });
-    var shown = function (m) { return m && m.getClientRects().length; };
-    var spy = function () {
-      var on = shown(jm[0]) ? 0 : -1, end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      jm.forEach(function (m, i) { if (shown(m) && (m.getBoundingClientRect().top <= 140 || (end && on > -1))) on = i; });
-      jl.forEach(function (x, i) { if (i === on) x.setAttribute("aria-current", "location"); else x.removeAttribute("aria-current"); });
+  /* a tab: a press shows its panel without moving the page; arrows, Home and End move between tabs and show as they go */
+  if (jump && tabs.length) {
+    var go = function (t, push) {
+      var href = t.getAttribute("href");
+      if (location.hash !== href) history[push ? "pushState" : "replaceState"](null, "", href);
+      route();
     };
-    var jt = 0, later = function () { if (!jt) jt = requestAnimationFrame(function () { jt = 0; spy(); }); };
-    window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", later);
-    document.addEventListener("toggle", later, true); window.addEventListener("hashchange", later); document.addEventListener("click", later);
-    spy();
+    /* any link to a tab, such as a count in the side rail, switches the same way */
+    var tabHrefs = tabs.map(function (t) { return t.getAttribute("href"); });
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest('a[href^="#"]'); if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+      if (tabHrefs.indexOf(t.getAttribute("href")) < 0 || t.hasAttribute("data-insp-back")) return;
+      e.preventDefault(); go(t, true);
+    });
+    jump.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      if (e.key === " ") { e.preventDefault(); go(tabs[i], true); return; }
+      var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); n = (n + tabs.length) % tabs.length; go(tabs[n], false); tabs[n].focus();
+    });
   }
 
   /* ---- Notes: what each style is for, off until asked, and kept */

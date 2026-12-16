@@ -24,6 +24,7 @@ import rounding
 import history
 import complete
 import templates
+import icons
 import tokens
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +112,7 @@ ICO = {
     "g-workflows": '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M5 7v4.5A3.5 3.5 0 0 0 8.5 15H13"/>',
     "g-mascots": '<circle cx="10" cy="10" r="7.5"/><path d="M7 11.6c.8 1.1 1.8 1.7 3 1.7s2.2-.6 3-1.7"/><path d="M7.6 8.2h.01M12.4 8.2h.01"/>',
     "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
+    "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
@@ -276,11 +278,11 @@ MASCOTS = [
      ["happy", "curious", "surprised", "sleepy", "excited", "sad", "shy", "love", "proud", "dizzy", "scared", "mischievous", "confused"]),
 ]
 
-PAGE_NAMES = {"mascots": "Mascots", "home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
+PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
-SECTIONS = [("components", "Components"), ("templates", "Templates"), ("mascots", "Mascots"), ("changelog", "Changelog")]
+SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("mascots", "Mascots"), ("changelog", "Changelog")]
 
 
 def section_of(current, comps):
@@ -310,8 +312,8 @@ def sidebar(rel, comps, current=None):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": home, "templates": f"{rel}templates/", "mascots": f"{rel}mascots/", "changelog": f"{rel}changelog/"}
-    SEC_ICO = {"components": "grid", "templates": "g-templates", "mascots": "g-mascots", "changelog": "clock"}
+    hrefs = {"components": home, "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "changelog": f"{rel}changelog/"}
+    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "changelog": "clock"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
         ver = f'<span class="nav__ver">{VERSION}</span>' if k == "changelog" else ""
@@ -475,6 +477,9 @@ def search_index(comps):
     add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
     for t in templates.TEMPLATES:
         add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
+    add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
+    for i in icons.icons():
+        add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
     add("Page", "Mascots", None, "mascots/", "mascot characters sunny puppy emotions faces expressions")
     for k, name, blurb, emos in MASCOTS:
         add("Mascot", name, None, f"mascots/#{k}", f"{len(emos)} emotions actions playground interactive " + " ".join(emos))
@@ -1184,6 +1189,111 @@ def quiz_page(comps):
 def pendant(uid, cls=""):
     return ('''<svg class="pendant {cls}" viewBox="0 0 260 300" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone-{uid})"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg>'''.replace("{uid}", uid).replace("{cls}", cls)).replace(' class="pendant "', ' class="pendant"')
 
+ICON_SWATCHES = [("text", "Text", ""), ("violet", "Violet", "#7c3aed"), ("red", "Red", "#dc2626"),
+                 ("amber", "Amber", "#d97706"), ("green", "Green", "#16a34a"), ("blue", "Blue", "#2563eb")]
+
+
+def icons_page(comps, sz):
+    """Every icon of the set on one grid: search, a category filter, and style, colour and size for the whole grid.
+    A pick opens its panel (beside the grid on wide screens, a sheet on narrow ones): every style of it, downloads
+    (SVG, PNG, WebP, at any size) and code (font, SVG, React, Vue, CSS). The grid is drawn here, in the font;
+    icons.js adds search, the panel and the downloads."""
+    rel = "../"
+    all_icons = icons.icons()
+    n = len(all_icons)
+    cats = list(icons.CAT_NAMES)
+    count = {c: sum(c in i["c"] for i in all_icons) for c in cats}
+    styles = "".join(f'<button type="button" data-icn-style="{s}" aria-pressed="{"true" if s == "regular" else "false"}">{icons.STYLE_NAMES[s]}</button>'
+                     for s in icons.STYLES)
+    swatches = "".join(f'<button class="icn__sw" type="button" data-icn-color="{k}" data-value="{v}" aria-pressed="{"true" if k == "text" else "false"}" '
+                       f'title="{name}" style="--sw:{v or "var(--fg)"}"><span class="sr">{name}</span></button>' for k, name, v in ICON_SWATCHES)
+    sizes = "".join(f'<button type="button" data-icn-size="{x}" aria-pressed="{"true" if x == 24 else "false"}">{x}</button>' for x in (20, 24, 32, 40))
+    chips = (f'<button class="chip" type="button" data-icn-cat="" aria-pressed="true">All<span class="chip__n">{n:,}</span></button>'
+             + "".join(f'<button class="chip" type="button" data-icn-cat="{cats.index(c)}" aria-pressed="false">{icons.CAT_NAMES[c]}<span class="chip__n">{count[c]}</span></button>'
+                       for c in sorted(cats, key=lambda c: icons.CAT_NAMES[c])))
+    cells = "\n".join(f'<li><button type="button" data-icn="{i["n"]}" tabindex="{0 if k == 0 else -1}"><i class="ugi ugi-{i["n"]}" aria-hidden="true"></i><span>{i["n"]}</span></button></li>'
+                      for k, i in enumerate(all_icons))
+    rows = "".join(f'<tr><th scope="row">{icons.STYLE_NAMES[s]}</th><td><code>{icons.style_class(s)}</code></td>'
+                   + "".join(f'<td><a href="fonts/ug-icons-{s}.{f}" download>{f.upper()}</a> <small>{sz["files"][(s, f)]}</small></td>' for f in icons.FORMATS)
+                   + "</tr>" for s in icons.STYLES)
+    style_row = "".join(f'<button type="button" data-icn-style="{s}" aria-pressed="false" title="{icons.STYLE_NAMES[s]}"><i class="{icons.style_class(s)}" aria-hidden="true"></i><span class="sr">{icons.STYLE_NAMES[s]}</span></button>'
+                        for s in icons.STYLES)
+    fmt_btns = "".join(f'<button type="button" data-icn-fmt="{f}" aria-pressed="{"true" if f == "svg" else "false"}">{label}</button>'
+                       for f, label in (("svg", "SVG"), ("png", "PNG"), ("webp", "WebP")))
+    code_tabs = "".join(f'<button type="button" role="tab" id="icn-tab-{k}" data-icn-lang="{k}" aria-selected="{"true" if k == "font" else "false"}" aria-controls="icn-code" tabindex="{0 if k == "font" else -1}">{name}</button>'
+                        for k, name in (("font", "Font"), ("svg", "SVG"), ("react", "React"), ("vue", "Vue"), ("css", "CSS")))
+    fmt_th = "".join(f'<th scope="col">{f.upper()}</th>' for f in icons.FORMATS)
+    px = "".join(f'<option value="{x}"{" selected" if x == 256 else ""}>{x} px</option>' for x in (16, 20, 24, 32, 48, 64, 96, 128, 256, 512, 1024))
+    desc = f"{n:,} icons in six styles: use them as a font, or download SVG, PNG or WebP in any colour and size."
+    css = (f'<link rel="stylesheet" href="ug-icons.css?v={VER}">\n<link rel="stylesheet" href="{rel}assets/css/icons.css?v={VER}">\n'
+           f'<link rel="preload" href="fonts/ug-icons-regular.woff2" as="font" type="font/woff2" crossorigin>\n')
+    return head(f"Icons · {SITE['name']}", desc, rel, css, SITE["url"] + "icons/") + sidebar(rel, comps, "icons") + f'''<main id="main" class="page icn" data-icn data-src="data/">
+  <section class="head">
+    <div class="head__row"><span class="head__tile" aria-hidden="true">{ico("g-icons")}</span><h1 class="head__title">Icons <span class="head__n">{n:,}</span></h1></div>
+    <p class="head__blurb">Every icon in six styles. Use them as a font, or download SVG, PNG or WebP in any colour and size.</p>
+    <div class="icn__get">
+      <a class="act" href="ug-icons-font.zip" download>{ico("download")}<span>Font kit</span><small>{sz["font"]}</small></a>
+      <a class="act" href="ug-icons-svg.zip" download>{ico("download")}<span>All SVGs</span><small>{sz["svg"]}</small></a>
+      <a class="act act--quiet" href="#use">How to use</a>
+      <span class="icn__credit">Drawn by <a href="https://phosphoricons.com" rel="noopener">Phosphor Icons</a> · MIT</span>
+    </div>
+  </section>
+  <div class="icn__bar" data-icn-bar>
+    <label class="icn__find">{ico("search")}<input type="search" data-icn-q placeholder="Search {n:,} icons" aria-label="Search icons" autocomplete="off" spellcheck="false"></label>
+    <div class="icn__ctl">
+      <div class="seg" role="group" aria-label="Style">{styles}</div>
+      <div class="icn__colors" role="group" aria-label="Colour">{swatches}<label class="icn__sw icn__sw--pick" title="Any colour"><input type="color" data-icn-pick value="#7c5cff" aria-label="Any colour"></label></div>
+      <div class="seg" role="group" aria-label="Size">{sizes}</div>
+    </div>
+  </div>
+  <div class="bar__chips icn__cats" role="group" aria-label="Category">{chips}</div>
+  <p class="icn__count"><span data-icn-count>{n:,} icons</span></p>
+  <p class="sr" aria-live="polite" data-icn-live></p>
+  <div class="icn__body" data-icn-body>
+    <div class="icn__main">
+      <ul class="icn__grid" data-icn-grid aria-label="Icons" style="--isz:24px">
+{cells}
+      </ul>
+      <div class="icn__empty" data-icn-empty hidden><p>No icons match <b data-icn-q-echo></b>.</p><button class="act" type="button" data-icn-clear>Clear search</button></div>
+    </div>
+    <dialog class="icn__panel" data-icn-panel aria-labelledby="icn-name">
+      <div class="icn__ph"><h2 class="icn__name" id="icn-name" data-icn-name></h2><button class="act act--icon" type="button" data-icn-close aria-label="Close">{ico("x")}</button></div>
+      <div class="icn__stage" data-icn-stage><i aria-hidden="true" data-icn-big></i></div>
+      <div class="icn__styles" role="group" aria-label="Style" data-icn-styles>{style_row}</div>
+      <p class="icn__tags" data-icn-tags></p>
+      <div class="icn__dl">
+        <div class="seg" role="group" aria-label="File type">{fmt_btns}</div>
+        <label class="state" data-icn-px-wrap hidden><span class="sr">Size</span><select data-icn-px>{px}</select></label>
+        <button class="act act--go" type="button" data-icn-download>{ico("download")}<span>Download</span></button>
+      </div>
+      <div class="icn__code">
+        <div class="icn__codebar"><div class="insp__tabs" role="tablist" aria-label="Code">{code_tabs}</div>
+          <button class="act" type="button" data-icn-copy>{ico("copy")}<span>Copy</span></button></div>
+        <pre class="icn__pre" id="icn-code" role="tabpanel" aria-labelledby="icn-tab-font" tabindex="0"><code data-icn-code></code></pre>
+      </div>
+    </dialog>
+  </div>
+  <section class="icn__use" id="use">
+    <h2 class="sub">Use as a font</h2>
+    <pre class="icn__pre icn__pre--box" tabindex="0"><code>&lt;link rel="stylesheet" href="ug-icons.css"&gt;
+
+&lt;i class="ugi ugi-house" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="ugi-bold ugi-house" aria-hidden="true"&gt;&lt;/i&gt;</code></pre>
+    <p class="icn__note">The first class picks the style, the second the icon. Colour follows <code>color</code>, size follows <code>font-size</code>. An icon with no text beside it needs a name: <code>role="img" aria-label="Delete"</code>.</p>
+    <div class="icn__files"><table><thead><tr><th scope="col">Style</th><th scope="col">Class</th>{fmt_th}</tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="icn__note">The CSS: <a href="ug-icons.css" download>ug-icons.css</a>. The font kit has it with every font; All SVGs has every icon in every style as its own file.</p>
+  </section>
+  <noscript><p class="icn__note">Search, colours and downloads need JavaScript; the grid and the font files work without it.</p></noscript>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/icons.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 def mascots_page(comps):
     """The two mascots, live: a stage that follows the pointer and answers taps, and a picker of every emotion and
     action. Everything is drawn by mascots.js (art and CSS copied from portfolio-motion)."""
@@ -1310,6 +1420,8 @@ def main(argv):
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)
     (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))
+    icons.write(OUT, VER)
+    (OUT / "icons" / "index.html").write_text(icons_page(comps_all, icons.sizes(OUT)))
     (OUT / "mascots").mkdir(exist_ok=True)
     (OUT / "mascots" / "index.html").write_text(mascots_page(comps_all))
     (OUT / "embed").mkdir(exist_ok=True)

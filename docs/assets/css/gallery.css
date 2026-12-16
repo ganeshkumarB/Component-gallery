@@ -1307,11 +1307,12 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .rail .sw--notes { grid-area: 3 / 2; justify-self: end; }
 .head__dlw { display: none; }
 .head__menu { max-width: 340px; }
-.jump { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px -2px; }
-.jump a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1.5px solid transparent; border-radius: 999px; color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; transition: color .12s, border-color .12s; }
+/* line tabs: a hairline under the row, a 2px line under the tab that is showing */
+.jump { display: flex; gap: 26px; margin: 0; padding: 0; box-shadow: inset 0 -1px 0 var(--line); overflow-x: auto; scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { position: relative; flex: none; display: inline-flex; align-items: center; height: 42px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .12s; }
 .jump a:hover { color: var(--fg); }
-.jump a[aria-current] { border-color: var(--fg); color: var(--fg); }
-.jump a:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.jump a:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: -2px; border-radius: 4px; }
 .sec { margin: 32px 0 12px; }
 .styles-grid > .sec:first-child { margin-top: 24px; }
 .folds { margin-top: 40px; }
@@ -1401,11 +1402,35 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .ug-js .page--complete[data-tab]:not([data-tab="looks"]) > .insp-view { display: none; }
 .ug-js .pane__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .jump a[aria-selected="true"],
-.ug-js .page--complete:is(:not([data-tab]), [data-tab="looks"]) .jump a[href="#looks"],
-.ug-js .page--complete[data-tab="states"] .jump a[href="#states"],
-.ug-js .page--complete[data-tab="edges"] .jump a[href="#edges"],
-.ug-js .page--complete[data-tab="guidelines"] .jump a[href="#guidelines"] { border-color: var(--fg); color: var(--fg); }
-@media (forced-colors: active) { .jump a[aria-selected="true"] { border-color: Highlight; } }
+.ug-js .page--complete:is(:not([data-tab]), [data-tab="looks"]) .jump a[data-tab="looks"],
+.ug-js .page--complete[data-tab="states"] .jump a[data-tab="states"],
+.ug-js .page--complete[data-tab="edges"] .jump a[data-tab="edges"],
+.ug-js .page--complete[data-tab="guidelines"] .jump a[data-tab="guidelines"] { color: var(--fg); }
+.jump a[aria-selected="true"]::after,
+.ug-js .page--complete:is(:not([data-tab]), [data-tab="looks"]) .jump a[data-tab="looks"]::after,
+.ug-js .page--complete[data-tab="states"] .jump a[data-tab="states"]::after,
+.ug-js .page--complete[data-tab="edges"] .jump a[data-tab="edges"]::after,
+.ug-js .page--complete[data-tab="guidelines"] .jump a[data-tab="guidelines"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fg); }
+@media (forced-colors: active) { .jump a[aria-selected="true"]::after { background: Highlight; } }
+
+/* ---- a style is open: its row (the way back and its name) sits above the tabs, and the tabs are about it */
+.tabsbar { scroll-margin-top: 72px; }
+.tabsbar .insp-back { flex-wrap: wrap; margin: 0 0 2px -6px; }
+.insp-back[hidden], .state[hidden], .edges[hidden] { display: none; }
+.insp-back__sel { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; font-size: 13.5px; }
+.insp-back__sel::before { content: "/"; margin-right: 2px; color: var(--muted); }
+.insp-back__sel b { font-weight: 600; }
+.insp-back__sel span { color: var(--muted); font: 500 11px var(--ug-mono); }
+.insp-view { margin-top: 20px; }
+.scards { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--scard, 320px)), 1fr)); }
+.scards--wide { grid-template-columns: minmax(0, 1fr); }
+.scards .edge__demo { overflow-x: auto; justify-items: safe center; }
+.scards .edge__body { padding: 10px 16px; }
+.scards .edge__title { font-weight: 500; }
+#edges[data-rules] .edge__demo { display: none; }
+.gl--style { margin-bottom: 36px; }
+.gl--style .sub { margin: 0 0 8px; }
+.gl__about { max-width: 68ch; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 
 /* ---- one grid of styles: no group headings; a wide style takes two columns, and later cards fill any gap it leaves */
 .styles-grid > .grid { margin-top: 20px; grid-auto-flow: dense; }
@@ -1462,4 +1487,4 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
   .side__out .top__kit { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .jump a, .side__sections a, .rail .head__stats a { transition: none; } }
-@media (forced-colors: active) { .jump a[aria-current] { border-color: Highlight; } .card--tile { border-color: CanvasText; } }
+@media (forced-colors: active) { .card--tile { border-color: CanvasText; } }

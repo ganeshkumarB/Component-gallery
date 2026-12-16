@@ -1,6 +1,6 @@
 /* UI Gallery · complete component pages. No dependencies.
    - Four tabs: Styles (every look, pattern, Creative and Spotlight style on one grid), States, Edge cases and
-     Guidelines. One shows at a time. The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
+     Guidelines. One shows at a time. With a style open, all four are about that style (#look-solid/states). The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
      #pattern-<id> pick the tab they sit in and scroll there, so links, search and the back button work.
      Without JavaScript the four stack on one page, each under its heading.
    - A look's tile opens the Inspector for that look (#look-<id>); All styles, Esc or the back button return
@@ -29,70 +29,158 @@
   /* redrawn specimens are new elements: let the component's script (tabs.js) wire them as it does on load */
   function rewire() { if (window.UGTabs) UGTabs.init(); if (window.UGMenu) UGMenu.init(); if (window.UGTooltip) UGTooltip.init(); if (window.UGSelect) UGSelect.init(); if (window.UGPalette) UGPalette.init(); if (window.UGTree) UGTree.init(); if (window.UGDatepicker) UGDatepicker.init(); if (window.UGTime) UGTime.init(); if (window.UGCalendar) UGCalendar.init(); if (window.UGToolbar) UGToolbar.init(); }
 
-  /* ---- grid first: a look card opens the Inspector in place */
-  var grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), lastLook = "";
-  var openLook = function (id) {
+  /* ---- grid first: a card opens that style. While one is open the four tabs are about it alone: its preview,
+     its states, its edge cases and its notes. All styles, or Esc, goes back to the grid and to the whole component. */
+  var pg = $(".page--complete"), grid = $("[data-styles-grid]"), view = $("[data-insp-view]"), bar = $("[data-tabsbar]"), lastLook = "";
+  var openLook = function (id, quiet) {
     if (!view) return;
     var r = $('input[name="insp-look"]');
     if (r && r.value !== id) { r.value = id; r.dispatchEvent(new Event("change", { bubbles: true })); }
     var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
-    if (was) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } view.scrollIntoView({ block: "start" }); }
+    scope(id);
+    if (was && !quiet) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } (bar || view).scrollIntoView({ block: "start" }); }
   };
   var closeLook = function (quiet) {
     if (!view || !grid) return;
     var was = !view.hidden; view.hidden = true; grid.hidden = false;
+    scope("");
     if (was && lastLook && !quiet) { var a = $('[data-open-look="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
   };
+  var toGrid = function () { history.pushState(null, "", "#looks"); setTab("looks"); closeLook(); };
   if (grid && view) {
     view.hidden = true;
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-open-look]");
-      if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); openLook(a.dataset.openLook); return; }
-      var back = e.target.closest("[data-insp-back]");
-      if (back) { e.preventDefault(); history.pushState(null, "", "#looks"); closeLook(); }
+      if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); route(); return; }
+      if (e.target.closest("[data-insp-back]")) { e.preventDefault(); toGrid(); }
     });
-    /* Esc returns to the grid, unless it belongs to a field or to the live preview (tooltips, menus and dialogs close on Esc) */
-    view.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (e.target.matches('input[type="search"], input[type="text"], select, textarea') || e.target.closest(".insp__spec")) return;
-      e.preventDefault(); history.pushState(null, "", "#looks"); closeLook();
+    /* Esc returns to the grid from any tab, unless it belongs to a field, a menu or a live preview (tooltips, menus and dialogs close on Esc) */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented || view.hidden) return;
+      if (e.target !== document.body && !(pg && pg.contains(e.target))) return;  /* the search box, the theme panel and the menu keep their own Esc */
+      if (e.target.matches('input[type="search"], input[type="text"], select, textarea') || e.target.closest(".specimen, [data-menu], dialog")) return;
+      e.preventDefault(); toGrid();
     });
   }
 
   /* ---- tabs: Styles, States, Edge cases and Guidelines show one at a time. data-tab on the page picks the panel
      (gallery.css); a small script in the page sets it before the first paint, and this keeps it in step. */
-  var pg = $(".page--complete"), jump = $("[data-jump]"), tabs = jump ? $$("a", jump) : [];
+  var jump = $("[data-jump]"), tabs = jump ? $$("a", jump) : [], TABS = tabs.map(function (t) { return t.dataset.tab; });
   var setTab = function (id) {
     if (pg) pg.dataset.tab = id;
-    tabs.forEach(function (t) { var on = t.getAttribute("href") === "#" + id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    tabs.forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
   };
   if (jump && tabs.length) {
     jump.setAttribute("role", "tablist");
     tabs.forEach(function (t) {
-      var id = t.getAttribute("href").slice(1), p = document.getElementById(id);
+      var id = t.dataset.tab, p = document.getElementById(id);
       t.setAttribute("role", "tab"); t.id = "tab-" + id; t.setAttribute("aria-controls", id);
       if (p) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); }
     });
   }
 
-  /* ---- the hash: a look opens the Inspector on the Styles tab; anything inside another tab shows that tab first */
+  /* ---- the tabs follow the open style. #look-solid is its preview; #look-solid/states, /edges and /guidelines
+     are the other three, about that style. With none open (#states and the rest) they cover the whole component. */
+  var LOOKS = (UG.inspect && UG.inspect.looks) || {}, FIXED = (UG.inspect && UG.inspect.free) || {}, scoped = "";
+  var hashFor = function (id, tab) { return "#" + (id ? (FIXED[id] ? "style-" : "look-") + id + (tab === "looks" ? "" : "/" + tab) : tab); };
+  /* a snippet drawn several times on one page: its ids, the references to them and its field names get a suffix */
+  var scopeIds = function (html, tag) {
+    var ids = {}, m, re = /\sid="([^"]+)"/g;
+    while ((m = re.exec(html))) ids[m[1]] = 1;
+    var nw = function (i) { return ids[i] ? i + "--" + tag : i; };
+    return html.replace(/(\sname=")([^"]+)(")/g, function (_, a, b, c) { return a + b + "--" + tag + c; })
+      .replace(/(\sid=")([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; })
+      .replace(/(\s(?:for|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|aria-owns|aria-errormessage|aria-details|aria-flowto|list|form|headers|popovertarget|commandfor)=")([^"]*)(")/g,
+        function (_, a, b, c) { return a + b.split(/\s+/).map(nw).join(" ") + c; })
+      .replace(/(\shref="#)([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; });
+  };
+  var lead = function (el, text) { if (!el) return; if (el.dataset.all === undefined) el.dataset.all = el.textContent; el.textContent = text || el.dataset.all; };
+  /* States: the open style in each of its states, one card each; with none open, every look by every state */
+  var drawStates = function () {
+    var box = $("[data-state-cards]"), id = scoped; if (!box) return;
+    var mx = $("#states .matrix"), L = id && (FIXED[id] || LOOKS[id]);
+    box.textContent = ""; box.hidden = !id; if (mx) mx.hidden = !!id;
+    if (!id) { lead($("[data-states-lead]"), ""); return; }
+    var list = UG.inspect.cells ? UG.inspect.cells(id) : [];
+    lead($("[data-states-lead]"), list.length > 1 ? L.name + " in each of its states." : L.name + " has no hover, focus or pressed styling of its own.");
+    var card = grid && $('.card[data-id="' + id + '"]', grid);
+    box.classList.toggle("scards--wide", !!(card && (card.classList.contains("card--wide") || card.closest(".grid--wide"))));
+    list.forEach(function (c) {
+      var li = document.createElement("li"); li.className = "edge";
+      li.innerHTML = '<div class="canvas edge__demo"><div class="specimen"></div></div><div class="edge__body"><h3 class="edge__title"></h3></div>';
+      var sp = $(".specimen", li); sp.innerHTML = asDemo(scopeIds(c.html, "st-" + c.id));
+      if (c.force) sp.dataset.force = c.force;
+      $(".edge__title", li).textContent = c.name;
+      box.appendChild(li);
+    });
+    $$('[data-ug="clear"]', box).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
+    rewire();
+    /* a style wider than a card (a row of three tiles, say) gets wider cards, so nothing is cut off */
+    box.style.removeProperty("--scard");
+    var need = 0;
+    $$(".edge__demo", box).forEach(function (cv) {
+      var a = cv.getBoundingClientRect(); if (!a.width) return;
+      [].forEach.call($(".specimen", cv).children, function (k) {
+        if (getComputedStyle(k).position === "absolute" || getComputedStyle(k).position === "fixed") return;
+        var b = k.getBoundingClientRect(), spill = Math.max(b.right - a.right, a.left - b.left);
+        if (b.width && spill > 0) need = Math.max(need, a.width + 2 * spill + 50);
+      });
+    });
+    if (need) box.style.setProperty("--scard", Math.ceil(need) + "px");
+  };
+  var scope = function (id) {
+    if (scoped === id) return; scoped = id;
+    var F = id ? FIXED[id] : null, L = id ? (F || LOOKS[id]) : null;
+    if (pg) { if (id) pg.dataset.sel = id; else delete pg.dataset.sel; }
+    var row = $("[data-sel-row]");
+    if (row) {
+      row.hidden = !id;
+      if (id) { $("[data-sel-name]", row).textContent = L.name; var fam = $("[data-sel-fam]", row); fam.textContent = L.family; fam.hidden = L.family === L.name; }
+    }
+    tabs.forEach(function (t) { t.setAttribute("href", hashFor(id, t.dataset.tab)); if (t.dataset.tab === "looks") t.textContent = id ? "Style" : "Styles"; });
+    drawStates();
+    /* Edge cases: drawn in the open look. A fixed style has no content model to redraw, so its cases are listed as rules. */
+    var pk = $("[data-edge-look]"), ep = document.getElementById("edges");
+    if (pk && ep) {
+      var set = function (v) { pk.value = v; pk.dispatchEvent(new Event("change")); };
+      if (pk.dataset.was !== undefined) { set(pk.dataset.was); delete pk.dataset.was; }
+      if (id && !F) { pk.dataset.was = pk.value; set(id); }
+      pk.closest("label").hidden = !!id;
+      if (F) ep.dataset.rules = ""; else delete ep.dataset.rules;
+      lead($("[data-edges-lead]"), !id ? "" : F ? L.name + " is a fixed style with no content model, so its cases are listed as rules, without a demo."
+        : L.name + " with real content, data and environments, and the rule each one follows.");
+    }
+    /* Guidelines: the open style's own note leads, and the anatomy is drawn in the open look */
+    var nb = $("[data-style-note]"), note = id && UG.styles[id] && UG.styles[id].note;
+    if (nb) { nb.hidden = !note; if (note) { $("[data-style-note-name]", nb).textContent = L.name; $("[data-style-note-text]", nb).textContent = note; } }
+    if (UG.anat) UG.anat(id && !F ? id : "");
+  };
+
+  /* ---- the hash: a look or style opens (on the tab the hash names); anything inside another tab shows that tab first */
   var route = function (first) {
-    var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
-    var m = /^(look|style)-(.+)$/.exec(hash), look = m && m[2];
-    if (look && (m[1] === "look" ? UG.inspect.looks : UG.inspect.free || {})[look]) { setTab("looks"); openLook(look); return; }
+    var hash = decodeURIComponent(location.hash.slice(1)), cut = hash.indexOf("/"), base = cut < 0 ? hash : hash.slice(0, cut), sub = cut < 0 ? "" : hash.slice(cut + 1);
+    var was = (pg && pg.dataset.tab) || "looks";
+    var up = function () { if (first !== true && bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); };
+    var m = /^(look|style)-(.+)$/.exec(base), look = m && m[2];
+    if (look && (m[1] === "look" ? LOOKS : FIXED)[look]) {
+      var t = TABS.indexOf(sub) > 0 ? sub : "looks";
+      setTab(t); openLook(look, t !== "looks");
+      if (t === "states") drawStates();  /* again, so it follows what the panel was set to */
+      if (t !== was) up();
+      return;
+    }
+    var el = hash && document.getElementById(hash);
     /* links from before the styles shared one grid: #patterns, #creative and #spotlight lead to the first such card */
     var old = !el && { patterns: ".card--view", creative: '.card[data-family="Creative"]', spotlight: '.card[data-family="Spotlight"]' }[hash];
     if (old) el = $(old);
-    var pane = el && el.closest("[data-pane]"), tab = pane ? pane.id : "looks", was = (pg && pg.dataset.tab) || "looks";
-    closeLook(tab !== "looks");
-    setTab(tab);
+    var pane = el && el.closest("[data-pane]"), tab = pane ? pane.id : "looks";
+    setTab(tab); closeLook(tab !== "looks");
     if (old) el.scrollIntoView({ block: "center" });
     else if (el && el !== pane && el !== grid && (pane || first !== true)) el.scrollIntoView({ block: "start" });
-    else if (first !== true && tab !== was && jump && jump.getBoundingClientRect().top < 0) jump.scrollIntoView({ block: "start" });
+    else if (tab !== was) up();
   };
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
-  route(true);
   /* the same link pressed twice: the hash does not change, so open and scroll by hand */
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]');
@@ -106,10 +194,11 @@
       route();
     };
     /* any link to a tab, such as a count in the side rail, switches the same way */
-    var tabHrefs = tabs.map(function (t) { return t.getAttribute("href"); });
+    var tabHrefs = TABS.map(function (k) { return "#" + k; });
     document.addEventListener("click", function (e) {
       var t = e.target.closest('a[href^="#"]'); if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
-      if (tabHrefs.indexOf(t.getAttribute("href")) < 0 || t.hasAttribute("data-insp-back")) return;
+      if (t.hasAttribute("data-insp-back") || t.hasAttribute("data-open-look")) return;
+      if (!t.closest("[data-jump]") && tabHrefs.indexOf(t.getAttribute("href")) < 0) return;
       e.preventDefault(); go(t, true);
     });
     jump.addEventListener("keydown", function (e) {
@@ -289,6 +378,25 @@
       rewire();
       showCode();
     };
+    /* the open style in each of its states, for the States tab: a look as the panel has it set up, a fixed style as written */
+    I.cells = function (id) {
+      var F = FREE[id], out = [];
+      if (F) {
+        $$('input[name="insp-fstate"]', insp).forEach(function (r) {
+          if (r.value !== "default" && F.states.indexOf(r.value) < 0) return;
+          out.push({ id: r.value, name: r.parentNode.textContent.trim(), force: r.value === "default" ? "" : r.value, html: UG.styles[id].html });
+        });
+        return out;
+      }
+      if (!looks[id]) return out;
+      var ctl = {}, parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; }), content = I.content[$("#insp-content", insp).value];
+      Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
+      $$('input[name="insp-state"]', insp).forEach(function (r) {
+        var st = I.states[r.value]; if (!st) return;
+        out.push({ id: r.value, name: r.parentNode.textContent.trim(), force: st.force || "", html: R.render(looks[id], R.compose(content, st.m, parts, ctl)) });
+      });
+      return out;
+    };
     /* Figma component: every state of the look as it's set up now, one variant each, for the UI Gallery plugin */
     var setBtn = $("[data-figma-set]", insp);
     if (setBtn) setBtn.addEventListener("click", function () {
@@ -438,7 +546,16 @@
     if (window.ResizeObserver) new ResizeObserver(place).observe(demo);
     if (document.fonts) document.fonts.ready.then(place);
     place();
+    /* the anatomy in another look (the open one), or back in the page's own */
+    UG.anat = function (id) {
+      var look = id || demo.dataset.look, tpl = $('template[data-look="' + look + '"]', demo);
+      if (!tpl || (demo.dataset.now || demo.dataset.look) === look) return;
+      demo.dataset.now = look; pre = demo.dataset.base + look; outline(null); show(demo, tpl); place();
+    };
   }
+
+  /* everything above is wired: now read the address */
+  route(true);
 })();
 
 /* Inspector, Before and after: with a customised theme, the gallery's own look sits over the left part of the

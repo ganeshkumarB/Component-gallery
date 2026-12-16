@@ -310,8 +310,10 @@ def page(comp, comps, B):
     first = M.render(outline, M.compose(None, None, [p["id"] for p in M.PARTS if p.get("on")], ctl_default()))
     js_note = (f'<p class="insp__note" data-insp-note hidden>{esc(js["note"])} <a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>.</p>'
                if js else "")
-    inspector = f'''<div class="insp-back"><a class="insp-back__link" href="#looks" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a><span class="insp-back__hint">Esc</span></div>
-    <div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
+    # the open style's row: the way back to the grid and its name. It sits above the tabs, which are then about that style.
+    back_row = (f'<div class="insp-back" data-sel-row hidden><a class="insp-back__link" href="#looks" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a>'
+                f'<span class="insp-back__hint">Esc</span><span class="insp-back__sel"><b data-sel-name></b><span data-sel-fam></span></span></div>')
+    inspector = f'''<div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
           <h3 class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span class="insp__sr" data-insp-kind> look</span><span data-insp-fam hidden>{esc(outline["family"])}</span></h3>
@@ -492,14 +494,17 @@ def page(comp, comps, B):
 {body}    </div>
   </section>
 '''
-    states_body = f'''    <p class="panel__lead">Every look in every state, side by side.</p>
+    states_body = f'''    <p class="panel__lead" data-states-lead>Every look in every state, side by side.</p>
+    <ul class="edges scards" data-state-cards aria-label="States" hidden></ul>
     <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
 '''
-    edges_body = f'''    <div class="panel__bar"><p class="panel__lead">Real content, data and environments, and the rule each one follows.</p>
+    edges_body = f'''    <div class="panel__bar"><p class="panel__lead" data-edges-lead>Real content, data and environments, and the rule each one follows.</p>
       <label class="state"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
     <ul class="edges">{"".join(edge_items)}</ul>
 '''
-    guide_body = f'''{a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
+    anat_tpls = "".join(f'<template data-look="{L["id"]}">{B.demo(M.render(L, full, uid()))}</template>' for L in looks)
+    guide_body = f'''    <div class="gl gl--style" data-style-note hidden><h3 class="sub"><span data-style-note-name></span><span class="sub__note">About this style</span></h3><p class="gl__about" data-style-note-text></p></div>
+{a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
       <h3 class="sub">When to use</h3>
       <div class="ov">
         <ul class="ov__list">{use}</ul>
@@ -509,7 +514,7 @@ def page(comp, comps, B):
     <div class="gl" id="anatomy">
       <h3 class="sub">Anatomy <span class="sub__note">Point at a part to find it.</span></h3>
       <div class="anat">
-        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
+        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" data-base="{prefix}-" data-look="{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}{anat_tpls}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
         <ol class="anat__list">{anat}</ol>
       </div>
     </div>
@@ -529,7 +534,7 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
-    jump = "".join(f'<a href="#{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
+    jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
     title = f'{comp["name"]} · {len(all_styles)} styles, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
@@ -542,7 +547,10 @@ def page(comp, comps, B):
     <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label>
     <p class="head__meta">{"".join(meta)}</p>
   </aside>
-  <nav class="jump" aria-label="Sections" data-jump>{jump}</nav>
+  <div class="tabsbar" data-tabsbar>
+    {back_row}
+    <nav class="jump" aria-label="Sections" data-jump>{jump}</nav>
+  </div>
 
   <div class="styles-grid" id="looks" data-styles-grid>
     <h2 class="sr">Styles</h2>
@@ -557,7 +565,7 @@ def page(comp, comps, B):
   <div class="panes">
 {fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
-<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var e=h&&document.getElementById(h),p=e&&e.closest("[data-pane]");document.getElementById("main").dataset.tab=p?p.id:"looks"}})()</script>
+<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="looks";if(/^(look|style)-/.test(s[0])){{if(/^(states|edges|guidelines)$/.test(s[1]||""))t=s[1]}}else{{var e=h&&document.getElementById(h),p=e&&e.closest("[data-pane]");if(p)t=p.id}}document.getElementById("main").dataset.tab=t}})()</script>
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}

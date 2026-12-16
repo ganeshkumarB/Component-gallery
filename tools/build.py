@@ -117,6 +117,76 @@ ICO = {
 }
 
 
+# One small drawing per component, for the left list: the component's own outline, in the icon grid of ICO (20 x 20, stroked).
+COMP_ICO = {
+    "all": '<path d="m10 3 7 3.5-7 3.5-7-3.5z"/><path d="M3.5 10.2 10 13.5l6.5-3.3M3.5 13.7 10 17l6.5-3.3"/>',
+    # Actions
+    "button": '<rect x="2.5" y="6" width="15" height="8" rx="4"/><path d="M7 10h6"/>',
+    "split": '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/><path d="M11.5 6v8M13.2 9.3l1.3 1.4 1.3-1.4M5.5 10h3"/>',
+    "toolbar": '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/><path d="M6 9v2M10 9v2M14 9v2"/>',
+    "menu": '<rect x="4" y="3" width="12" height="14" rx="2.5"/><path d="M7 7.5h6M7 10h6M7 12.5h3.5"/>',
+    "pagination": '<path d="M6 6.5 3 10l3 3.5M14 6.5l3 3.5-3 3.5"/><circle cx="10" cy="10" r="1.5"/>',
+    "tabs": '<path d="M2.5 15.5h15M4 15.5V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v7.5M11 9.5h3.5A1.5 1.5 0 0 1 16 11v4.5"/>',
+    "stepper": '<circle cx="4.75" cy="10" r="2.25"/><circle cx="15.25" cy="10" r="2.25"/><path d="M7 10h6"/>',
+    "accordion": '<rect x="3" y="3" width="14" height="4" rx="1.5"/><rect x="3" y="9.5" width="14" height="7.5" rx="1.5"/><path d="M6 13.25h5"/>',
+    # Navigation
+    "appbar": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M2.5 8h15"/>',
+    "sidenav": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M7.5 4v12"/>',
+    "breadcrumb": '<path d="M2.5 10h3M8.5 7l2.5 3-2.5 3M14 10h3.5"/>',
+    "bottomnav": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M2.5 11.5h15M6.5 13.75h.01M10 13.75h.01M13.5 13.75h.01"/>',
+    "palette": '<rect x="2.5" y="4.5" width="15" height="11" rx="2.5"/><path d="m6 8.5 2 1.5-2 1.5M10.5 11.5H14"/>',
+    # Forms
+    "input": '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/><path d="M6 8.5v3"/>',
+    "number": '<path d="M7.75 3.5 6.25 16.5M13.75 3.5l-1.5 13M3.75 7.5h13M3.25 12.5h13"/>',
+    "select": '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/><path d="m11.5 9.2 1.5 1.6 1.5-1.6"/>',
+    "tags": '<path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h5.1a1.5 1.5 0 0 1 1.06.44l6 6a1.5 1.5 0 0 1 0 2.12l-5.1 5.1a1.5 1.5 0 0 1-2.12 0l-6-6A1.5 1.5 0 0 1 3 9.6z"/><circle cx="7" cy="7" r="1"/>',
+    "phone": '<rect x="5.5" y="2.5" width="9" height="15" rx="2.5"/><path d="M9 14.5h2"/>',
+    "code": '<rect x="2" y="6.5" width="4.5" height="7" rx="1.2"/><rect x="7.75" y="6.5" width="4.5" height="7" rx="1.2"/><rect x="13.5" y="6.5" width="4.5" height="7" rx="1.2"/>',
+    "datepicker": '<rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/>',
+    "time": '<circle cx="10" cy="10" r="7.5"/><path d="M10 6v4h3"/>',
+    "checkbox": '<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="m7 10.2 2.2 2.2L13.2 8"/>',
+    "toggle": '<rect x="2" y="5.5" width="16" height="9" rx="4.5"/><circle cx="13.5" cy="10" r="2"/>',
+    "slider": '<path d="M2.5 10H7M12 10h5.5"/><circle cx="9.5" cy="10" r="2.5"/>',
+    "upload": '<path d="M10 13V4M6.5 7.5 10 4l3.5 3.5M3.5 13v2A1.5 1.5 0 0 0 5 16.5h10a1.5 1.5 0 0 0 1.5-1.5v-2"/>',
+    "form": '<rect x="3" y="3" width="14" height="4.5" rx="1.5"/><rect x="3" y="9.5" width="14" height="4.5" rx="1.5"/><path d="M11 17h6"/>',
+    # Surfaces
+    "card": '<rect x="3" y="3.5" width="14" height="13" rx="2.5"/><path d="M3 9h14M6 12.75h5"/>',
+    "table": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8"/>',
+    "modal": '<rect x="3" y="4.5" width="14" height="11" rx="2.5"/><path d="M6 8h5M11.5 12.5H14"/>',
+    "drawer": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M11.5 4v12"/>',
+    "alert": '<path d="M10 3.5 17.5 16h-15z"/><path d="M10 8.5V12M10 14h.01"/>',
+    "toast": '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/><path d="m5.5 10 1.3 1.3L9 9M11.5 10h3"/>',
+    # Display
+    "badge": '<circle cx="10" cy="10" r="6.5"/><path d="M8.6 8.4 10.2 7.3v5.4"/>',
+    "avatar": '<circle cx="10" cy="10" r="7.5"/><circle cx="10" cy="8.3" r="2.3"/><path d="M5.6 15.3a5 5 0 0 1 8.8 0"/>',
+    "stat": '<path d="m3 14.5 4.5-4.5 3 3 6-6.5M12.5 6.5h4v4"/>',
+    "tooltip": '<path d="M5 3.5h10A1.5 1.5 0 0 1 16.5 5v6a1.5 1.5 0 0 1-1.5 1.5h-3L10 15l-2-2.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/>',
+    "loader": '<path d="M10 2.5a7.5 7.5 0 1 1-7.5 7.5"/>',
+    "meter": '<path d="M3 14.5a7 7 0 0 1 14 0"/><path d="m10 14.5 3-4.5"/>',
+    "empty": '<path d="M3 11.5 5.2 5a1.5 1.5 0 0 1 1.4-1h6.8a1.5 1.5 0 0 1 1.4 1L17 11.5v3a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/><path d="M3 11.5h4l1 2h4l1-2h4"/>',
+    # Data
+    "filter": '<path d="M3 4.5h14l-5.5 6.5v4.5l-3 1.5V11z"/>',
+    "bulk": '<path d="m3 6 1.5 1.5L7 5M3 13l1.5 1.5L7 12M10 6.5h7M10 13.5h7"/>',
+    "tree": '<path d="M5 3.5V14h6M5 8h6"/><rect x="11" y="6" width="6" height="4" rx="1"/><rect x="11" y="12" width="6" height="4" rx="1"/>',
+    "description": '<path d="M3 6h4M10 6h7M3 10h4M10 10h7M3 14h4M10 14h5"/>',
+    "list": '<path d="M7 5.5h10M7 10h10M7 14.5h10M3.5 5.5h.01M3.5 10h.01M3.5 14.5h.01"/>',
+    "timeline": '<path d="M5 2.5v1.7M5 7.8v3.4M5 14.8v2.7M9 6h8M9 13h6"/><circle cx="5" cy="6" r="1.8"/><circle cx="5" cy="13" r="1.8"/>',
+    "calendar": '<rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7.7 8v9M12.3 8v9M3 12.5h14"/>',
+    # Workflows
+    "comments": '<path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3h-.5A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4z"/>',
+    "notifications": '<path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5L16 15H4zM8.5 17.5h3"/>',
+    "inline": '<path d="m3.5 16.5.8-3.6 9.3-9.3a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2l-9.3 9.3zM11.8 5.4l2.8 2.8"/>',
+    "permissions": '<rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
+    "kanban": '<rect x="2.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="8" y="3.5" width="4" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="4" height="10.5" rx="1.2"/>',
+}
+
+
+def comp_ico(slug):
+    """The component's icon in the left list; a component without a drawing yet gets the plain control outline."""
+    d = COMP_ICO.get(slug, '<rect x="2.5" y="6" width="15" height="8" rx="2.5"/>')
+    return f'<svg class="ico side__ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false">{d}</svg>'
+
+
 def ico(name, cls="ico"):
     return f'<svg class="{cls}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">{ICO[name]}</svg>'
 
@@ -249,7 +319,7 @@ def sidebar(rel, comps, current=None):
 
     def link(c):
         cur = ' aria-current="page"' if current == c["slug"] else ""
-        return f'<li><a href="{rel}{c["slug"]}/"{cur}><span>{esc(short(c))}</span><span class="side__n">{len(c["styles"])}</span></a></li>'
+        return f'<li><a href="{rel}{c["slug"]}/"{cur}>{comp_ico(c["slug"])}<span>{esc(short(c))}</span><span class="side__n">{len(c["styles"])}</span></a></li>'
     by_slug = {c["slug"]: c for c in comps}
     groups = []
     for label, slugs in GROUPS:
@@ -260,7 +330,7 @@ def sidebar(rel, comps, current=None):
     if rest:
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
-    nav = f'<ul class="side__top"><li><a href="{home}"{hcur}><span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
+    nav = f'<ul class="side__top"><li><a href="{home}"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
     ccur = ' aria-current="page"' if current == "collection" else ""
     qcur = ' aria-current="page"' if current == "quiz" else ""
@@ -503,12 +573,13 @@ def card(comp, s, open_href=""):
 </li>'''
 
 
-def tile(comp, s, open_href=""):
+def tile(comp, s, open_href="", view_href=""):
     """One style on a complete page: a card with its name and actions on top, then the preview in a well.
-    A look's name opens the Inspector (the preview is its hit area); a pattern's name opens its code, and it
-    keeps Figma, Save and Replay beside Copy, since it has no Inspector to hold them."""
+    A look's name opens the Inspector (the preview is its hit area). A pattern, Creative or Spotlight style
+    opens the same view from its name row (view_href); its preview stays live, so motion, menus and toggles
+    can be tried in the grid, and it keeps Figma, Save and Replay beside Copy."""
     sid, nm = esc(s["id"]), esc(s["name"])
-    cls = "card card--tile" + (" card--wide" if s.get("wide") else "") + (" card--open" if open_href else "")
+    cls = "card card--tile" + (" card--wide" if s.get("wide") else "") + (" card--open" if open_href else "") + (" card--view" if view_href else "")
     tags = " ".join(s.get("tags", []))
     anchor = "" if open_href else f' id="pattern-{sid}"'
     copy = (f'<button class="act" type="button" data-copy="both" data-for="{sid}" aria-label="Copy HTML and CSS of {nm}" '
@@ -517,7 +588,8 @@ def tile(comp, s, open_href=""):
         name = f'<a class="card__open" href="{esc(open_href)}" data-open-look="{sid}">{nm}</a>'
         acts = copy
     else:
-        name = f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>'
+        name = (f'<a class="card__view" href="{esc(view_href)}" data-open-look="{sid}">{nm}</a>' if view_href else
+                f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>')
         acts = (f'<button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
                 f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      {replay(s)}'
                 f'<button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{sid}" data-name="{nm}" aria-pressed="false" '
@@ -1233,7 +1305,7 @@ def main(argv):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look"))
                                           # Creative styles too, so their hover and press can be drawn for Figma (gallery.js pointerStates)
-                                          + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if L.get("family") == "Creative") + "\n")
+                                          + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if not L.get("look")) + "\n")
     (OUT / "index.html").write_text(overview_page(comps_all))
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)

@@ -1387,6 +1387,34 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .usage__list li, .usage__list a { min-width: 0; }
 @media (min-width: 1024px) and (max-width: 1199px) { .today { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---- one grid of styles: no group headings; a wide style takes two columns, and later cards fill any gap it leaves */
+.styles-grid > .grid { margin-top: 20px; grid-auto-flow: dense; }
+.styles-grid { scroll-margin-top: 16px; }
+@media (max-width: 1023px) { .page--complete .grid:not(.grid--wide) .card--wide { grid-column: 1 / -1; } }
+
+/* ---- each component has its icon in the list; the name keeps the row's left edge with the sections above */
+.side__nav a { justify-content: flex-start; gap: 10px; }
+.side__nav a .side__n { margin-left: auto; }
+.side__ico { width: 15px; height: 15px; stroke-width: 1.6; opacity: .78; }
+.side__nav a:hover .side__ico, .side__nav a[aria-current="page"] .side__ico { opacity: 1; }
+.insp__play .act[hidden] { display: none; }
+
+/* ---- a fixed style opens the same view from its name row; its preview stays live */
+.card--view .card__head { position: relative; cursor: pointer; }
+.card__view { max-width: 100%; overflow: hidden; color: inherit; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.card__view::after { content: ""; position: absolute; inset: -4px; }
+.card--view .card__act { position: relative; z-index: 1; cursor: auto; }
+.card--view .card__head:hover .card__view { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+.card__view:focus-visible { outline: none; }
+.card--view .card__head:has(.card__view:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 4px; border-radius: 8px; }
+.insp__dock[hidden], .insp__dock .pick[hidden], .insp__sec[hidden], .insp__act .act[hidden] { display: none; }
+.insp__about > :not(.insp__h), .insp__vars { clear: both; }
+.insp__what { margin: 0 0 10px; color: var(--fg); font-size: 13px; line-height: 1.5; text-wrap: pretty; }
+.insp__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.insp__vars { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.insp__vars code { padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--fg); font: 400 11.5px/1.3 var(--ug-mono); }
+@media (forced-colors: active) { .card--view .card__head:has(.card__view:focus-visible) { outline-color: Highlight; } }
+
 /* ---- narrow: the slim bar and the sheet */
 @media (max-width: 1023px) {
   html { scroll-padding-top: calc(var(--ug-nav) + 16px); }

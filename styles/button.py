@@ -115,18 +115,6 @@ PATTERNS = [
 .btn-gradient-border:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Two backgrounds, one clipped to the padding box and one to the border box, give a gradient ring without an extra element.",
     ),
-    dict(
-        id="neumorphic",
-        name="Neumorphic",
-        family="Pattern",
-        tags=["soft-ui", "embossed", "light"],
-        html='<button class="btn-neumorphic" type="button">Start timer</button>',
-        css='''.btn-neumorphic { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border: 0; border-radius: 14px; background: #e6e9ef; color: #3a3f4b; font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 6px 6px 12px #c4c8d0, -6px -6px 12px rgba(255, 255, 255, .7); transition: box-shadow .15s, color .15s; }
-.btn-neumorphic:hover { color: #1f2430; box-shadow: 4px 4px 10px #c4c8d0, -4px -4px 10px rgba(255, 255, 255, .7); }
-.btn-neumorphic:active { box-shadow: inset 4px 4px 8px #c4c8d0, inset -4px -4px 8px rgba(255, 255, 255, .8); }
-.btn-neumorphic:focus-visible { outline: 2px solid #2f62e8; outline-offset: 2px; }''',
-        note="Hard-coded for a light grey surface (#e6e9ef); on a dark canvas it reads as a lit plate, which is the honest limit of the style.",
-    ),
 ]
 
 _cspec = _u.spec_from_file_location("_creative", _P(__file__).with_name("_creative.py"))

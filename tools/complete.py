@@ -64,6 +64,25 @@ def forced_css(css, first=None):
     return "\n".join(out)
 
 
+FREE_STATES = [dict(id="default", name="Default"), dict(id="hover", name="Hover"), dict(id="focus", name="Focus"), dict(id="active", name="Pressed")]
+
+
+def free_meta(comp, s, B):
+    """What the Inspector needs for a style that is fixed HTML and CSS (a pattern, Creative or Spotlight style):
+    the states its CSS draws, the theme variables it reads, and whether it moves or needs the script."""
+    css = s["css"]
+    forced = forced_css(css)
+    own = set(re.findall(r"(?<![\w-])(--[\w-]+)\s*:", css))  # variables the style sets for itself
+    seen = []
+    for v in re.findall(r"var\(\s*(--[\w-]+)", css):
+        if v not in own and v not in seen:
+            seen.append(v)
+    return dict(name=s["name"], family=s["family"],
+                states=[k for k in FORCE if f'[data-force="{k}"]' in forced],
+                vars=seen, replay=s.get("family") == "Creative",
+                js=bool(s.get("js", B.behaviour.needs_js(comp["slug"]))))
+
+
 class Ids:
     """Unique ids for the gallery page; copied code uses the readable default."""
     def __init__(self):
@@ -280,7 +299,7 @@ def page(comp, comps, B):
     def control(k):
         opts = "".join(f'<label class="pick"><input type="radio" name="insp-ctl-{k["id"]}" value="{o["id"]}"{" checked" if o["id"] == k["default"] else ""}><span>{esc(o["name"])}</span></label>'
                        for o in k["options"])
-        return f'<fieldset class="insp__sec"><legend>{esc(k["name"])}</legend><div class="insp__picks">{opts}</div></fieldset>'
+        return f'<fieldset class="insp__sec" data-insp-model><legend>{esc(k["name"])}</legend><div class="insp__picks">{opts}</div></fieldset>'
 
     def ctl_default():
         m = {}
@@ -295,7 +314,7 @@ def page(comp, comps, B):
     <div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
-          <h3 class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span class="insp__sr"> look</span><span data-insp-fam hidden>{esc(outline["family"])}</span></h3>
+          <h3 class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span class="insp__sr" data-insp-kind> look</span><span data-insp-fam hidden>{esc(outline["family"])}</span></h3>
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
@@ -306,12 +325,14 @@ def page(comp, comps, B):
             <button class="act" type="button" data-copy="css" data-for="insp-{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
             <button class="act act--figma" type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
             <button class="act act--figma" type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Component</span></button>
+            <button class="act act--replay" type="button" data-insp-replay aria-label="Replay the motion" title="Play the motion again" hidden>{ico("replay")}<span>Replay</span></button>
             <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{outline["id"]}" data-name="{esc(outline["name"])}" aria-pressed="false" data-label="Save %s to your collection" aria-label="Save {esc(outline["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
           </div>
         </div>
         <div class="insp__canvas canvas" data-width="default">
           <div class="specimen insp__spec" aria-live="off">{first}</div>
-          <fieldset class="insp__dock"><legend class="sr">State</legend>{radios("insp-state", states, "default")}</fieldset>
+          <fieldset class="insp__dock" data-insp-model><legend class="sr">State</legend>{radios("insp-state", states, "default")}</fieldset>
+          <fieldset class="insp__dock" data-insp-free hidden><legend class="sr">State</legend>{radios("insp-fstate", FREE_STATES, "default")}</fieldset>
         </div>
         <div class="insp__code">
           <div class="insp__codebar">
@@ -336,8 +357,11 @@ def page(comp, comps, B):
       </div>
       <div class="insp__panel">
         <input type="hidden" name="insp-look" value="{outline["id"]}">  <!-- the look comes from the card opened in the grid -->
+        <div class="insp__sec insp__about" data-insp-free hidden><p class="insp__h">About</p>
+          <p class="insp__what" data-insp-about></p>
+          <p class="insp__tags"><span class="tag" data-insp-set></span><span class="tag" data-insp-js></span></p></div>
         {"".join(control(k) for k in controls)}
-        <div class="insp__sec"><label class="insp__h" for="insp-content">Content</label>
+        <div class="insp__sec" data-insp-model><label class="insp__h" for="insp-content">Content</label>
           <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
         <fieldset class="insp__sec insp__play" data-insp-text><legend>Your text</legend>
           <div class="insp__fields" data-insp-fields></div>
@@ -346,10 +370,13 @@ def page(comp, comps, B):
           <p class="insp__hint">Every code tab and Figma copy what you type.</p>
           <button class="act" type="button" data-insp-reset hidden>Reset text and icon</button>
         </fieldset>
-        <fieldset class="insp__sec"><legend>Parts</legend>
+        <fieldset class="insp__sec" data-insp-model><legend>Parts</legend>
           <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
           {"".join(switch(p) for p in M.PARTS)}
         </fieldset>
+        <div class="insp__sec" data-insp-free data-insp-varsec hidden><p class="insp__h">Theme variables</p>
+          <p class="insp__vars" data-insp-vars></p>
+          <p class="insp__hint">Optional. Each one has a fallback in the CSS.</p></div>
       </div>
     </div>'''
 
@@ -402,11 +429,13 @@ def page(comp, comps, B):
     patterns = [s for s in comp["styles"] if not s.get("look") and s.get("family") not in ("Creative", "Spotlight")]
     creative = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Creative"]
     spotlight = [s for s in comp["styles"] if not s.get("look") and s.get("family") == "Spotlight"]
-    pat_cards = "\n".join(B.tile(comp, s) for s in patterns)
-    cre_cards = "\n".join(B.tile(comp, s) for s in creative)
-    spot_cards = "\n".join(B.tile(comp, s) for s in spotlight)
+    free = patterns + creative + spotlight  # fixed HTML and CSS: the same view as a look, without the model's switches
+    def free_tile(s):
+        return B.tile(comp, s, view_href=f"#style-{s['id']}")
     look_styles = [s for s in comp["styles"] if s.get("look")]
-    look_cards = "\n".join(B.tile(comp, s, f"#look-{s['id']}") for s in look_styles)
+    # one grid: the looks first, then the patterns, the Creative set and the Spotlight set, with no headings between
+    all_styles = look_styles + free
+    all_cards = "\n".join([B.tile(comp, s, f"#look-{s['id']}") for s in look_styles] + [free_tile(s) for s in free])
 
     def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
         return "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
@@ -418,20 +447,9 @@ def page(comp, comps, B):
                    states={x["id"]: dict(m=x["m"], force=x.get("force", "")) for x in states},
                    content={x["id"]: x["m"] for x in inspect_content},
                    controls={k["id"]: {o["id"]: o["m"] for o in k["options"]} for k in controls},
-                   jsParts=js["parts"] if js else [])
+                   jsParts=js["parts"] if js else [],
+                   free={s["id"]: free_meta(comp, s, B) for s in free})
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
-    def sec(sid, name, note):
-        return f'    <h2 class="sec" id="{sid}">{name}</h2>\n    <p class="sec__note">{note}</p>\n'
-    pat_section = (sec("patterns", "Patterns", "Hand-built for one job, copied as they are.") + f'''    <ul class="{grid_cls(patterns)}" aria-label="{esc(comp["name"])} patterns">
-{pat_cards}
-    </ul>
-''' if patterns else "") + (sec("creative", "Creative", "Playful motion for the moments that deserve it. Keyboard focus stays, and reduced motion calms it.") + f'''    <ul class="{grid_cls(creative)}" aria-label="{esc(comp["name"])} creative set">
-{cre_cards}
-    </ul>
-''' if creative else "") + (sec("spotlight", "Spotlight", "Dark surfaces lit from above. Each brings its own background, so it reads the same on a light or a dark page.") + f'''    <ul class="{grid_cls(spotlight)}" aria-label="{esc(comp["name"])} Spotlight set">
-{spot_cards}
-    </ul>
-''' if spotlight else "")  # new components start with looks only
 
     # --- header: the title and its files, what it is, then the three counts that matter
     def kb(n):
@@ -454,7 +472,7 @@ def page(comp, comps, B):
                     f'<div class="head__menu">{items}</div></details>')
     def stat(href, n, label):
         return f'<li><a href="#{href}"><b>{n}</b><span>{label}</span></a></li>'
-    stats = stat("looks", len(looks), "Looks") + stat("states", len(states), "States") + stat("edges", len(edges), "Edge cases")
+    stats = stat("looks", len(all_styles), "Styles") + stat("states", len(states), "States") + stat("edges", len(edges), "Edge cases")
     meta = []
     if js:
         link = f'<a {files[1][1]}>{esc(js["file"])}</a>'
@@ -510,9 +528,8 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
-    jump = "".join(f'<a href="#{h}">{n}</a>' for h, n, on in [("looks", "Looks", True), ("patterns", "Patterns", patterns), ("creative", "Creative", creative),
-                   ("spotlight", "Spotlight", spotlight), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
-    title = f'{comp["name"]} · {len(looks)} looks, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
+    jump = "".join(f'<a href="#{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
+    title = f'{comp["name"]} · {len(all_styles)} styles, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
@@ -526,13 +543,12 @@ def page(comp, comps, B):
   </aside>
   <nav class="jump" aria-label="On this page" data-jump>{jump}</nav>
 
-  <div class="styles-grid" data-styles-grid>
-    <h2 class="sec" id="looks">Looks</h2>
-    <p class="sec__note">Open one to set its state, size and parts, and copy the result.</p>
-    <ul class="{grid_cls(look_styles)}" aria-label="{esc(comp["name"])} looks">
-{look_cards}
+  <div class="styles-grid" id="looks" data-styles-grid>
+    <h2 class="sr">Styles</h2>
+    <ul class="{grid_cls(all_styles)}" aria-label="{esc(comp["name"])} styles">
+{all_cards}
     </ul>
-{pat_section}  </div>
+  </div>
   <div class="insp-view" id="inspect" data-insp-view>
     {inspector}
   </div>

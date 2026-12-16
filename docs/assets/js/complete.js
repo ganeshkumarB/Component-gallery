@@ -4,7 +4,8 @@
      #pattern-<id> open the row they sit in and scroll there, so links, search and the back button work.
      Without JavaScript the rows open and close on their own.
    - A look's tile opens the Inspector for that look (#look-<id>); All styles, Esc or the back button return
-     to the grid with focus on that tile. A pattern's name opens its code.
+     to the grid with focus on that tile. A pattern, Creative or Spotlight style opens the same view from its
+     name row (#style-<id>): its markup is fixed, so the view offers its states, words, code and variables.
    - Notes shows what each style is for; the choice is kept.
    - Edge cases redraw in the chosen look.
    - Anatomy: pointing at a part in the list outlines it on the example. */
@@ -61,13 +62,17 @@
   /* ---- the hash: a look opens the Inspector; anything inside a folded row opens that row first */
   var route = function (first) {
     var hash = decodeURIComponent(location.hash.slice(1)), el = hash && document.getElementById(hash);
-    var look = /^look-/.test(hash) && hash.slice(5);
-    if (look && UG.inspect.looks[look]) { openLook(look); return; }
+    var m = /^(look|style)-(.+)$/.exec(hash), look = m && m[2];
+    if (look && (m[1] === "look" ? UG.inspect.looks : UG.inspect.free || {})[look]) { openLook(look); return; }
     closeLook();
+    /* links from before the styles shared one grid: #patterns, #creative and #spotlight lead to the first such card */
+    var old = !el && { patterns: ".card--view", creative: '.card[data-family="Creative"]', spotlight: '.card[data-family="Spotlight"]' }[hash];
+    if (old) el = $(old);
     if (!el) return;
     var fold = el.closest("details.fold");
     if (fold && !fold.open) fold.open = true;
-    if (fold || first !== true) el.scrollIntoView({ block: "start" });
+    if (old) el.scrollIntoView({ block: "center" });
+    else if (fold || first !== true) el.scrollIntoView({ block: "start" });
   };
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
@@ -201,12 +206,46 @@
       });
       return { apply: apply, fields: fields };
     })();
+    /* a fixed style (pattern, Creative, Spotlight) has no model: the model's switches step aside for its own
+       states, what it is for and the variables it reads */
+    var FREE = I.free || {}, drawn = null, replayBtn = $("[data-insp-replay]", insp);
+    var meta = function (id) { return FREE[id] || I.looks[id]; };
+    var mode = function (id) {
+      var F = FREE[id];
+      $$("[data-insp-model]", insp).forEach(function (el) { el.hidden = !!F; });
+      $$("[data-insp-free]", insp).forEach(function (el) { el.hidden = !F; });
+      $("[data-insp-kind]", insp).textContent = F ? " style" : " look";
+      if (replayBtn) replayBtn.hidden = !(F && F.replay);
+      var sb = $("[data-figma-set]", insp); if (sb) sb.hidden = !!(F && !F.states.length);
+      if (!F) return;
+      $$('input[name="insp-fstate"]', insp).forEach(function (r) {
+        r.checked = r.value === "default"; r.parentNode.hidden = r.value !== "default" && F.states.indexOf(r.value) < 0;
+      });
+      $('input[name="insp-fstate"]', insp).closest("fieldset").hidden = !F.states.length;
+      var note = (UG.styles[id] && UG.styles[id].note) || "";
+      var about = $("[data-insp-about]", insp); about.textContent = note; about.hidden = !note;
+      $("[data-insp-set]", insp).textContent = F.family;
+      $("[data-insp-js]", insp).textContent = F.js ? "Needs JS" : "CSS only";
+      var box = $("[data-insp-vars]", insp); box.textContent = "";
+      F.vars.forEach(function (v) { var c = document.createElement("code"); c.textContent = v; box.appendChild(c); box.appendChild(document.createTextNode(" ")); });
+      $("[data-insp-varsec]", insp).hidden = !F.vars.length;
+    };
+    if (replayBtn) replayBtn.addEventListener("click", function () {
+      spec.classList.add("ug-replay"); void spec.offsetWidth; spec.classList.remove("ug-replay");
+      replayBtn.classList.remove("is-done"); void replayBtn.offsetWidth; replayBtn.classList.add("is-done");
+    });
     var draw = function () {
       var look = val("insp-look"), state = val("insp-state"), content = $("#insp-content", insp).value;
       var parts = $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; });
-      var st = I.states[state] || { m: {} }, ctl = {};
-      Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
-      var html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
+      var st = I.states[state] || { m: {} }, ctl = {}, F = FREE[look], html;
+      if (look !== drawn) { drawn = look; mode(look); }
+      if (F) {
+        var fs = val("insp-fstate"); st = { m: {}, force: F.states.indexOf(fs) > -1 ? fs : "" };
+        html = UG.styles[look].html;
+      } else {
+        Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctl, I.controls[k][val("insp-ctl-" + k)] || {}); });
+        html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
+      }
       if (play) { play.fields(html); html = play.apply(html); }
       spec.innerHTML = asDemo(html);
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
@@ -217,13 +256,14 @@
       $$("[data-for], [data-figma], [data-code]", insp).forEach(function (b) {
         ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = key; });
       });
-      $("[data-insp-name]", insp).textContent = I.looks[look].name;
-      var sv = $("[data-save]", insp); if (sv) { sv.dataset.save = UG.component + ":" + look; sv.dataset.name = I.looks[look].name; if (window.UGSaved) UGSaved.sync(); }
-      $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", I.looks[look].name)); });
-      var fam = $("[data-insp-fam]", insp); fam.textContent = I.looks[look].family; fam.hidden = I.looks[look].family === I.looks[look].name;
+      var L = meta(look);
+      $("[data-insp-name]", insp).textContent = L.name;
+      var sv = $("[data-save]", insp); if (sv) { sv.dataset.save = UG.component + ":" + look; sv.dataset.name = L.name; if (window.UGSaved) UGSaved.sync(); }
+      $$("[data-label]", insp).forEach(function (b) { b.setAttribute("aria-label", b.dataset.label.replace("%s", L.name)); });
+      var fam = $("[data-insp-fam]", insp); fam.textContent = L.family; fam.hidden = L.family === L.name;
       var note = $("[data-insp-note]", insp);
       /* the note shows only when a part that needs the script is on and the code really uses it (Select all draws nothing for radios) */
-      if (note) note.hidden = !((I.jsParts || []).some(function (p) { return p === "*" || parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
+      if (note) note.hidden = F ? !F.js : !((I.jsParts || []).some(function (p) { return p === "*" || parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
       rewire();
       showCode();
     };
@@ -231,8 +271,9 @@
     var setBtn = $("[data-figma-set]", insp);
     if (setBtn) setBtn.addEventListener("click", function () {
       if (!window.UGFigma || !window.UGCopy) return;
-      var look = val("insp-look"), radios = $$('input[name="insp-state"]', insp), was = radios.filter(function (r) { return r.checked; })[0];
-      var L = I.looks[look], name = (UG.componentName ? UG.componentName + "/" : "") + L.name, variants = [];
+      var look = val("insp-look"), free = !!FREE[look];
+      var radios = $$('input[name="' + (free ? "insp-fstate" : "insp-state") + '"]', insp).filter(function (r) { return !r.parentNode.hidden; }), was = radios.filter(function (r) { return r.checked; })[0];
+      var L = meta(look), name = (UG.componentName ? UG.componentName + "/" : "") + L.name, variants = [];
       try {
         radios.forEach(function (r) {
           r.checked = true; draw();
@@ -247,7 +288,7 @@
       var svg = UGFigma.toClipboardSet(spec, {
         name: name, mode: dark ? "dark" : "light",
         description: [note, UG.componentBlurb || ""].filter(Boolean).join(" "),
-        url: location.origin + location.pathname + "#look-" + look, variants: variants
+        url: location.origin + location.pathname + (free ? "#style-" : "#look-") + look, variants: variants
       });
       if (!svg) { UGCopy.say("Could not draw " + L.name + " for Figma"); return; }
       UGCopy.copy(svg, function () { UGCopy.flash(setBtn); UGCopy.say("Copied " + L.name + " with " + variants.length + " states · paste into the UI Gallery plugin"); });

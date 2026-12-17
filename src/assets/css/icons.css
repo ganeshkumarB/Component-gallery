@@ -77,6 +77,12 @@
 .icn__files th, .icn__files td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 .icn__files thead th { color: var(--muted); font-weight: 500; }
 .icn__files small { color: var(--muted); font: 400 11px var(--ug-mono); }
+/* wide: the snippet and notes on the left, the files table beside them, across the full width */
+@media (min-width: 1200px) {
+  .icn__use { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 48px; align-content: start; max-width: none; }
+  .icn__use > * { grid-column: 1; }
+  .icn__use > .icn__files { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
+}
 
 @media (max-width: 760px) {
   .icn__credit { flex-basis: 100%; margin-left: 0; }

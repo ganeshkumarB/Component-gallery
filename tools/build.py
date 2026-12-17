@@ -975,6 +975,11 @@ def templates_page(comps, made):
   <ul class="tplv__list" aria-label="Templates">
   {"".join(items)}
   </ul>
+  <script>(function () {{
+    var fit = function (f) {{ f.style.setProperty("--tpl-s", f.clientWidth / 1440); }};
+    var ro = "ResizeObserver" in window ? new ResizeObserver(function (es) {{ es.forEach(function (e) {{ fit(e.target); }}); }}) : null;
+    document.querySelectorAll(".tplv__frame").forEach(function (f) {{ fit(f); if (ro) ro.observe(f); }});
+  }})();</script>
 </main>
 {footer(rel)}
 </div></div>

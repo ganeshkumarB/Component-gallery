@@ -217,7 +217,14 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .tplv__list { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
 .tplv { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 24px; align-items: start; scroll-margin-top: calc(var(--ug-top) + 16px); }
 .tplv__frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: var(--ug-r); background: var(--bg-2); }
-.tplv__frame iframe { position: absolute; inset: 0; width: 250%; height: 250%; border: 0; transform: scale(.4); transform-origin: 0 0; pointer-events: none; }
+/* the template is drawn at a 1440 x 900 window and scaled to the frame (the page script sets --tpl-s), so it
+   fills the frame at any width instead of drawing a wider page into a corner */
+.tplv__frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform: scale(var(--tpl-s, .4)); transform-origin: 0 0; pointer-events: none; }
+/* very wide: templates stand side by side, each with its preview above its notes */
+@media (min-width: 1800px) {
+  .tplv__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); gap: 40px 24px; align-items: start; }
+  .tplv { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
 .tplv__name { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .tplv__blurb { margin: 0 0 12px; color: var(--muted); }
 .tplv__uses { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.7; }

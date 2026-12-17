@@ -67,15 +67,15 @@ LOOKS = [
         ".{c} :is(.{c}__action, .{c}__close) { border-radius: 999px; }"],
      note="Fully rounded and compact: short confirmations in consumer and mobile-first products."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c}__toast { border: 2px solid #111; border-radius: 0; background: #fffdf5; color: #111; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c} :is(.{c}__detail, .{c}__close) { color: #333; }",
-        ".{c}__icon { color: #111; }",
-        ".{c}__action { border: 2px solid #111; border-radius: 0; background: #111; color: #fffdf5; }",
+        '.{c}__toast { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c} :is(.{c}__detail, .{c}__close) { color: light-dark(#333, var(--muted, #666e7b)); }",
+        ".{c}__icon { color: var(--fg, #111318); }",
+        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
         ".{c}__action:hover { background: #333; color: #fffdf5; }",
         ".{c}__action:active { transform: translate(2px, 2px); }",
         ".{c}__close { border-radius: 0; }",
-        ".{c}__timer { background: #111; }"],
-     note="Its own cream card, 2px frame and hard shadow; the colours are fixed, so it reads the same on any page."),
+        ".{c}__timer { background: var(--fg, #111318); color: var(--bg, #ffffff); }"],
+     note="Its own cream card, 2px frame and hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Standard", "Tinted", "Inverted", "Minimal", "Playful"]
 

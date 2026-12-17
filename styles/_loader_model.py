@@ -39,10 +39,10 @@ LOOKS = [
         ".{c} { --_fill: var(--muted, #666e7b); --_track: var(--bg-2, #f4f5f7); }"],
      note="Grey on grey: for inline waits next to text, where an accent loader would shout."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        ".{c} { --_fill: #111; --_track: #ffe14d; --_h: 14px; --_w: 6px; --_r: 0px; }",
-        '.{c}--bar .{c}__track { box-shadow: inset 0 0 0 2px #111, 3px 3px 0 #111; }',
+        ".{c} { --_fill: var(--fg, #111318); --_track: #ffe14d; --_h: 14px; --_w: 6px; --_r: 0px; }",
+        '.{c}--bar .{c}__track { box-shadow: inset 0 0 0 2px var(--fg, #111318), 3px 3px 0 var(--fg, #111318); }',
         '.{c}__text, .{c}__status { font-family: ui-monospace, "SF Mono", Menlo, monospace; }'],
-     note="A black fill on a yellow track with a frame and a hard shadow, in mono; the colours are fixed."),
+     note="A black fill on a yellow track with a frame and a hard shadow, in mono; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Colour", "Neutral", "Playful"]
 

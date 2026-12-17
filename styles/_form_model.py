@@ -67,17 +67,17 @@ LOOKS = [
         ".{c}[data-state=\"dirty\"] .{c}__status { color: var(--_fg); }"],
      note="The save bar floats in inverted colours and sticks to the bottom of the screen while the section scrolls: long sections where Save would otherwise be out of sight."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_bg: #fffdf5; --_bg2: #f1ead2; --_fg: #111111; --_muted: #4d4a42; --_line: #111111; --_accent: #111111; --_on: #fffdf5; --_danger: #b42318; --_success: #067647; --_warn: #b54708; --_edge: #111111; --_ring: #2f62e8; --_r: 0; color-scheme: light; padding: calc(20px * var(--_k)); border: 2px solid #111111; background: var(--_bg); box-shadow: 6px 6px 0 #111111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_bg: light-dark(#fffdf5, var(--bg, #ffffff)); --_bg2: light-dark(#f1ead2, var(--bg-2, #f4f5f7)); --_fg: var(--fg, #111318); --_muted: light-dark(#4d4a42, var(--muted, #666e7b)); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: light-dark(#fffdf5, var(--bg, #ffffff)); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_r: 0; padding: calc(20px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__title { font-size: 18px; text-transform: uppercase; letter-spacing: .03em; }",
         ".{c}__input { border-width: 2px; }",
-        ".{c}__input:hover:not(:disabled) { box-shadow: 3px 3px 0 #111111; }",
-        ".{c}__summary { border: 2px solid #111111; border-inline-start-width: 8px; border-inline-start-color: var(--_danger); background: #ffe8e1; }",
+        ".{c}__input:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--fg, #111318); }",
+        ".{c}__summary { border: 2px solid var(--fg, #111318); border-inline-start-width: 8px; border-inline-start-color: var(--_danger); background: light-dark(#ffe8e1, color-mix(in srgb, #ffa387 16%, var(--bg, #ffffff))); }",
         ".{c}__bar { border-top-width: 2px; }",
-        ".{c}__btn { border: 2px solid #111111; box-shadow: 3px 3px 0 #111111; }",
+        ".{c}__btn { border: 2px solid var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__btn--primary { background: #ffd60a; color: #111111; }",
-        ".{c}__btn--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: #ffe34d; }",
-        ".{c}__btn:active:not(:disabled):not([aria-disabled=\"true\"]) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111111; }"],
-     note="A cream panel, 2px frame, hard shadow and a yellow Save, in fixed colours that read the same on any page. Loud on purpose: one playful product, not a dense console."),
+        ".{c}__btn--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: #ffe34d; color: #111111; }",
+        ".{c}__btn:active:not(:disabled):not([aria-disabled=\"true\"]) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--fg, #111318); }"],
+     note="A cream panel, 2px frame, hard shadow and a yellow Save, in its own colours in light mode and the page's in dark mode. Loud on purpose: one playful product, not a dense console."),
 ]
 FAMILIES = ["Standard", "Layout", "Surface", "Playful"]
 

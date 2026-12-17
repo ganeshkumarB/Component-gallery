@@ -682,7 +682,7 @@ def component_page(comp, comps):
     </div>
   </div>
   <p class="count" aria-live="polite"><span data-shown>{len(comp["styles"])}</span> of {len(comp["styles"])} styles</p>
-  <ul class="grid{" grid--wide" if sum(1 for x in comp["styles"] if x.get("wide")) >= 0.5 * len(comp["styles"]) else ""}" aria-label="{esc(comp["name"])} styles">
+  <ul class="grid{" grid--wide" if sum(1 for x in comp["styles"] if x.get("wide")) >= 0.5 * len(comp["styles"]) else ""}{" grid--xl" if comp.get("xl") else ""}" aria-label="{esc(comp["name"])} styles">
 {cards}
   </ul>
   <p class="empty" hidden>No styles match. Clear the filter to see all {len(comp["styles"])}.</p>

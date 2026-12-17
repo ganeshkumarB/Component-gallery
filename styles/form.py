@@ -19,7 +19,7 @@ COMPONENT = dict(
 )
 
 LOOK_STYLES = [
-    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "form", "settings"],
+    dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "form", "settings"], wide=True,
          html=MODEL.render(L, MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")])), css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]

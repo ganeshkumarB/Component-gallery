@@ -55,15 +55,15 @@ LOOKS = [
         ".{c} :is(.{c}__link, .{c}__back):active { background: var(--line, #e5e7eb); color: var(--fg, #111318); }"],
      note="The trail inside a framed bar: it reads as one control and holds its place at the top of dense admin pages."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { padding: 4px 8px; border: 2px solid #111; background: #fffdf5; color: #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c} :is(.{c}__link, .{c}__back, .{c}__more) { border-radius: 0; color: #111; text-decoration: underline; text-decoration-thickness: 2px; }",
-        ".{c} :is(.{c}__link, .{c}__back):hover { background: #ffd23f; }",
-        ".{c} :is(.{c}__link, .{c}__back):active { background: #111; color: #fffdf5; }",
-        ".{c}__sep { color: #111; }",
-        ".{c}__current { border: 2px solid #111; border-radius: 0; background: #fffdf5; box-shadow: 3px 3px 0 #111; color: #111; line-height: calc(var(--_h) - 4px); }",
-        ".{c}__menu { border: 2px solid #111; border-radius: 0; background: #fffdf5; box-shadow: 4px 4px 0 #111; }",
-        ".{c}__mlink { border-radius: 0; color: #111; }"],
-     note="Thick underlines and the current page in a framed, hard-shadowed box. Fixed colours, for playful products."),
+        '.{c} { padding: 4px 8px; border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c} :is(.{c}__link, .{c}__back, .{c}__more) { border-radius: 0; color: var(--fg, #111318); text-decoration: underline; text-decoration-thickness: 2px; }",
+        ".{c} :is(.{c}__link, .{c}__back):hover { background: #ffd23f; color: #111111; }",
+        ".{c} :is(.{c}__link, .{c}__back):active { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__sep { color: var(--fg, #111318); }",
+        ".{c}__current { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); box-shadow: 3px 3px 0 var(--fg, #111318); color: var(--fg, #111318); line-height: calc(var(--_h) - 4px); }",
+        ".{c}__menu { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); box-shadow: 4px 4px 0 var(--fg, #111318); }",
+        ".{c}__mlink { border-radius: 0; color: var(--fg, #111318); }"],
+     note="Thick underlines and the current page in a framed, hard-shadowed box. Its own colours in light mode and the page's in dark mode, for playful products."),
 ]
 FAMILIES = ["Text", "Contained", "Playful"]
 

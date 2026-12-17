@@ -71,14 +71,14 @@ LOOKS = [
         ".{c}__week { border-width: 2px 0 0; border-color: var(--fg, #111318); }"],
      note="Rules only between weeks, a serif month name and events as plain lines: a read-mostly schedule in a report, a status page or an event listing."),
     dict(id="brutalist", name="Brutalist", family="Playful",
-         vars="--fg: #111; --fg-hover: #111; --muted: #4b5563; --line: #111; --bg: #fff; --bg-2: #fef3c7; --accent: #1d4ed8; --on-accent: #fff; --success: #15803d; --danger: #b91c1c; --warning: #a16207; --_r: 0px; --_seam: calc(8px * var(--_k) + 2px); padding: 16px; border: 2px solid #111; background: #fff; box-shadow: 5px 5px 0 #111; font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
+         vars=" --fg-hover: var(--fg, #111318); --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); --accent: #1d4ed8; --on-accent: #fff; --success: light-dark(#15803d, #47cd89); --danger: light-dark(#b91c1c, #f97066); --warning: light-dark(#a16207, #fdb022); --_r: 0px; --_seam: calc(8px * var(--_k) + 2px); padding: 16px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
          rules=[
         ".{c}__grid .{c}__day, .{c}__week { border-width: 2px; }",
-        ".{c}__day--weekend { --_wk: #fef3c7; }",
-        ".{c}__btn, .{c}__view { border-width: 2px; box-shadow: 2px 2px 0 #111; }",
+        ".{c}__day--weekend { --_wk: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); }",
+        ".{c}__btn, .{c}__view { border-width: 2px; box-shadow: 2px 2px 0 var(--fg, #111318); }",
         ".{c}__date[aria-current=\"date\"] { background: #111; color: #fde047; }",
-        ".{c}__event--allday, .{c}__slots .{c}__event { --_fill: color-mix(in srgb, var(--_cat) 22%, #fff); border-inline-start: 4px solid #111; }"],
-     note="A frame, a hard shadow, a black-and-yellow today and a fixed palette, so it reads the same on any page: internal tools with a playful brand."),
+        ".{c}__event--allday, .{c}__slots .{c}__event { --_fill: color-mix(in srgb, var(--_cat) 22%, var(--bg, #ffffff)); border-inline-start: 4px solid var(--fg, #111318); }"],
+     note="A frame, a hard shadow, a black-and-yellow today and its own colours in light mode and the page's in dark mode: internal tools with a playful brand."),
 ]
 FAMILIES = ["Classic", "Tiled", "Bold", "Editorial", "Playful"]
 CATS = ["meeting", "customer", "deadline", "away", "focus"]

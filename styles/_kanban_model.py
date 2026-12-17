@@ -88,14 +88,14 @@ LOOKS = [
                 ".{c}__card { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset; }"],
          note="Its own dark palette on a dark panel, so it reads the same on light and dark pages: wall displays in operations rooms and dark-first tools."),
     dict(id="brutalist", name="Brutalist", family="Playful",
-         vars="--bg: #fffdf5; --bg-2: #ffe066; --fg: #111111; --fg-hover: #111111; --muted: #3d3d3d; --line: #111111; --accent: #1d4ed8; --on-accent: #ffffff; --danger: #b91c1c; --success: #166534; --warning: #92400e; --_lane: #fff3b0; --_card: #fffdf5; --_edge: #111111; --_r: 0px; --_rc: 0px; padding: calc(14px * var(--_k)); border: 2px solid #111111; background: #fffdf5; box-shadow: 5px 5px 0 #111111; font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
-         rules=[".{c}__col { border: 2px solid #111111; }",
-                ".{c}__card { border-width: 2px; box-shadow: 3px 3px 0 #111111; transition: transform .1s, box-shadow .1s; }",
-                ".{c}__card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111111; }",
+         vars="--bg: light-dark(#fffdf5, #0b0b0d); --bg-2: light-dark(#ffe066, color-mix(in srgb, #ffe066 18%, var(--bg, #ffffff))); --fg-hover: var(--fg, #111318); --muted: light-dark(#3d3d3d, #9a9aa3); --line: var(--fg, #111318); --accent: #1d4ed8; --on-accent: #ffffff; --danger: light-dark(#b91c1c, #f97066); --success: light-dark(#166534, #47cd89); --warning: light-dark(#92400e, #fdb022); --_lane: light-dark(#fff3b0, color-mix(in srgb, #ffcf00 16%, var(--bg, #ffffff))); --_card: light-dark(#fffdf5, var(--bg, #ffffff)); --_edge: var(--fg, #111318); --_r: 0px; --_rc: 0px; padding: calc(14px * var(--_k)); border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
+         rules=[".{c}__col { border: 2px solid var(--fg, #111318); }",
+                ".{c}__card { border-width: 2px; box-shadow: 3px 3px 0 var(--fg, #111318); transition: transform .1s, box-shadow .1s; }",
+                ".{c}__card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--fg, #111318); }",
                 ".{c}__card--picked { box-shadow: 0 0 0 2px #1d4ed8, 6px 6px 0 #1d4ed8; }",
-                ".{c}__label { border: 1.5px solid #111111; background: #ffe066; }",
-                ".{c}__view, .{c}__btn, .{c}__move, .{c}__select { border-width: 2px; border-color: #111111; border-radius: 0; }"],
-         note="A frame, hard shadows, yellow lanes and a fixed palette that ignores the theme: internal tools with a playful brand, where the board is the product."),
+                ".{c}__label { border: 1.5px solid var(--fg, #111318); background: #ffe066; color: #111111; }",
+                ".{c}__view, .{c}__btn, .{c}__move, .{c}__select { border-width: 2px; border-color: var(--fg, #111318); border-radius: 0; }"],
+         note="A frame, hard shadows, yellow lanes, its own colours in light mode and the page's in dark mode: internal tools with a playful brand, where the board is the product."),
 ]
 FAMILIES = ["Classic", "Minimal", "Elevated", "Status", "Surface", "Playful"]
 FOCUS = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"

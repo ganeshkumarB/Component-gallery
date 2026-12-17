@@ -151,10 +151,12 @@
     setActive(P, null);
     if (refocus) P.cc.focus();
   }
+  /* the country's flag as an emoji: its two letters as regional indicator symbols */
+  function flag(iso) { return String(iso || '').toUpperCase().replace(/[A-Z]/g, function (ch) { return String.fromCodePoint(0x1F1E6 + ch.charCodeAt(0) - 65); }); }
   function setCountry(P, o) {
     opts(P).forEach(function (x) { x.setAttribute('aria-selected', String(x === o)); });
-    var R = rules(o), iso = P.cc.querySelector('.' + P.c + '__iso'), sr = P.cc.querySelector('.' + P.c + '__sr'), dial = P.cc.querySelector('.' + P.c + '__dial');
-    if (iso) iso.textContent = R.iso;
+    var R = rules(o), fl = P.cc.querySelector('.' + P.c + '__flag'), sr = P.cc.querySelector('.' + P.c + '__sr'), dial = P.cc.querySelector('.' + P.c + '__dial');
+    if (fl) fl.textContent = flag(R.iso);
     if (sr) sr.textContent = R.name + ' ';
     if (dial) dial.textContent = '+' + R.dial;
     if (P.field) { if (R.ex) P.field.placeholder = R.ex; else P.field.removeAttribute('placeholder'); }

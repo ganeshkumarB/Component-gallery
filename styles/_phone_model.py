@@ -10,7 +10,7 @@ Anatomy:  <div class="phone-{look}[ --s|--l]" [dir] data-ug="phone" data-hint da
                 <div __anchor>
                   <div __control dir="ltr">
                     <button __cc role="combobox" aria-label="Country code" aria-haspopup="listbox" aria-expanded aria-controls>
-                      <span __iso aria-hidden>GB</span><span __sr>United Kingdom</span><span __dial>+44</span><svg __caret>
+                      <span __flag aria-hidden>🇬🇧</span><span __sr>United Kingdom</span><span __dial>+44</span><svg __caret>
                     </button>
                     <input __field type="tel" autocomplete="tel">[<span __spin>]
                   </div>
@@ -18,7 +18,7 @@ Anatomy:  <div class="phone-{look}[ --s|--l]" [dir] data-ug="phone" data-hint da
                     <div __search><svg __glass><input __find aria-label="Search countries" aria-controls></div>
                     <div __list role="listbox" aria-label="Country code" data-none>
                       <div __option role="option" aria-selected data-iso data-dial data-min data-max data-fmt[ data-trunk][ data-main] data-ex>
-                        <svg __check><span __text>United Kingdom</span><span __meta dir="ltr">+44</span></div>
+                        <svg __check><span __flag aria-hidden>🇬🇧</span><span __text>United Kingdom</span><span __meta dir="ltr">+44</span></div>
                     </div>
                     [<p __note role="status">No countries match “…”.</p>]
                   </div>
@@ -94,7 +94,6 @@ LOOKS = [
          error=f"border-color: {DANGER}; box-shadow: inset 0 0 0 1px {DANGER};",
          rules=[".{c}__cc { background: var(--bg-2, #f4f5f7); border-inline-end-color: var(--muted, #666e7b); }",
                 ".{c}__cc:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg-2, #f4f5f7)); }",
-                ".{c}__iso { color: var(--fg, #111318); }",
                 ".{c}__control:has(.{c}__cc[aria-expanded=\"true\"]) .{c}__cc { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); }"],
          note="The country sits in its own tinted segment, like an input add-on, so people notice it and check it: billing contacts, emergency contacts, identity checks."),
     dict(id="mono", name="Mono", family="Developer", h=36, r="6px", pr="8px", opt="4px",
@@ -103,21 +102,20 @@ LOOKS = [
          focus="border-color: var(--accent, #2f62e8); background: var(--bg, #ffffff); " + RING,
          open="border-color: var(--accent, #2f62e8); background: var(--bg, #ffffff);",
          error=f"border-color: {DANGER};",
-         rules=[".{c}__field, .{c}__dial, .{c}__meta, .{c}__num, .{c}__iso { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }",
-                ".{c}__iso { letter-spacing: 0; }"],
+         rules=[".{c}__field, .{c}__dial, .{c}__meta, .{c}__num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }"],
          note="Monospace digits that line up and a denser 36px box, for support consoles and admin tools where agents read numbers back to callers."),
     dict(id="brutalist", name="Brutalist", family="Playful", h=40, r="0", pr="0", opt="0",
-         box="border: 2px solid #111111; background: #ffffff; color: #111111; box-shadow: 3px 3px 0 #111111;",
-         hover="box-shadow: 4px 4px 0 #111111;",
+         box="border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318);",
+         hover="box-shadow: 4px 4px 0 var(--fg, #111318);",
          focus=RING,
-         open="box-shadow: 4px 4px 0 #111111;",
-         error="border-color: #b42318; box-shadow: 3px 3px 0 #b42318;",
-         rules=[".{c}__control, .{c}__pop { --fg: #111111; --muted: #4b5563; --line: #111111; --bg: #ffffff; --bg-2: #f4f4f5; color: #111111; }",
-                ".{c}__cc { background: #fde047; border-inline-end: 2px solid #111111; color: #111111; }",
-                ".{c}__cc:hover { background: #facc15; }",
-                ".{c}__pop { border: 2px solid #111111; box-shadow: 5px 5px 0 #111111; }",
-                ".{c}__control:has(.{c}__field:disabled) .{c}__cc { background: #f4f4f5; }"],
-         note="A white box with a hard shadow and a yellow code block, for playful sign-up and event pages. The colours are fixed, so it reads the same on any canvas."),
+         open="box-shadow: 4px 4px 0 var(--fg, #111318);",
+         error="border-color: var(--danger, #b42318); box-shadow: 3px 3px 0 var(--danger, #b42318);",
+         rules=[".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#f4f4f5, #151518); color: var(--fg, #111318); }",
+                ".{c}__cc { background: #fde047; border-inline-end: 2px solid var(--fg, #111318); color: #111111; }",
+                ".{c}__cc:hover { background: #facc15; color: #111111; }",
+                ".{c}__pop { border: 2px solid var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); }",
+                ".{c}__control:has(.{c}__field:disabled) .{c}__cc { background: light-dark(#f4f4f5, var(--bg-2, #f4f5f7)); }"],
+         note="A white box with a hard shadow and a yellow code block, for playful sign-up and event pages. Its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Outline", "Filled", "Underline", "Add-on", "Developer", "Playful"]
 
@@ -144,7 +142,8 @@ def look_css(L):
         f".{c}__cc {{ flex: none; display: inline-flex; align-items: center; gap: calc(6px * {k}); box-sizing: border-box; margin: 0; padding: 0 calc(6px * {k}) 0 calc(10px * {k}); border: 0; border-inline-end: 1px solid var(--line, #e5e7eb); border-radius: var(--_r) 0 0 var(--_r); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__cc:hover {{ background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }}",
         f".{c}__cc:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}",
-        f".{c}__iso {{ color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; letter-spacing: .04em; }}",
+        # the flag is an emoji made from the country's two letters; where a system has no flag glyphs (Windows) it shows those letters
+        f".{c}__flag {{ flex: none; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 16px; font-weight: 400; line-height: 1; letter-spacing: 0; }}",
         f".{c}__dial {{ font-weight: 500; }}",
         f".{c}__caret {{ flex: none; color: var(--muted, #666e7b); transition: transform .15s; }}",
         f".{c}__cc[aria-expanded=\"true\"] .{c}__caret {{ transform: rotate(180deg); }}",
@@ -269,6 +268,11 @@ def _lens(x):
     return str(x["max"]) if x["min"] == x["max"] else f"{x['min']}–{x['max']}"
 
 
+def _flag(iso):
+    """The country's flag as an emoji: its two letters as regional indicator symbols."""
+    return "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in iso.upper())
+
+
 def _option(c, uid, x, sel, active):
     a = [f'class="{c}__option' + (f" {c}__option--active" if x["iso"] == active else "") + '"', 'role="option"',
          f'id="{uid}-{x["iso"].lower()}"', 'aria-selected="' + ("true" if x["iso"] == sel else "false") + '"',
@@ -278,7 +282,7 @@ def _option(c, uid, x, sel, active):
     if x["main"]:
         a.append("data-main")
     a.append(f'data-ex="{_h.escape(x["ex"])}"')
-    return (f'          <div {" ".join(a)}>' + icon(f"{c}__check", 16, "check") + f'<span class="{c}__text">{_h.escape(x["name"])}</span>'
+    return (f'          <div {" ".join(a)}>' + icon(f"{c}__check", 16, "check") + f'<span class="{c}__flag" aria-hidden="true">{_flag(x["iso"])}</span><span class="{c}__text">{_h.escape(x["name"])}</span>'
             + f'<span class="{c}__meta" dir="ltr">+{x["dial"]}</span></div>')
 
 
@@ -343,7 +347,7 @@ def render(look, m, uid="mobile"):
         ca.append('aria-readonly="true"')
     if off:
         ca.append("disabled")
-    out.append(f'          <button {" ".join(ca)}><span class="{c}__iso" aria-hidden="true">{cty["iso"]}</span>'
+    out.append(f'          <button {" ".join(ca)}><span class="{c}__flag" aria-hidden="true">{_flag(cty["iso"])}</span>'
                f'<span class="{c}__sr">{_h.escape(cty["name"])} </span><span class="{c}__dial">+{cty["dial"]}</span>'
                + icon(f"{c}__caret", 16, "caret") + "</button>")
     fa = [f'class="{c}__field"', 'type="tel"', f'id="{uid}"', 'autocomplete="tel"']

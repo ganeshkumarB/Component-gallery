@@ -42,9 +42,9 @@ LOOKS = [
         '.{c}__bubble { padding: 8px 12px; font-family: Georgia, "Times New Roman", serif; font-size: 13px; }'],
      note="A square ink frame and a serif: for documentation and reading tools."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        ".{c} { --_bg: #ffe14d; --_fg: #111; --_bd: #111; --_r: 0px; }",
-        '.{c}__bubble { border-width: 2px; box-shadow: 3px 3px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }'],
-     note="Yellow, a 2px frame and a hard shadow, in mono; the colours are fixed, so it reads the same on any page."),
+        ".{c} { --_bg: #ffe14d; --_fg: #111111; --_bd: var(--fg, #111318); --_r: 0px; }",
+        '.{c}__bubble { border-width: 2px; box-shadow: 3px 3px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }'],
+     note="Yellow, a 2px frame and a hard shadow, in mono; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Dark", "Light", "Bold", "Playful"]
 

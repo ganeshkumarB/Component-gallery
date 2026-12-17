@@ -78,13 +78,13 @@ LOOKS = [
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { background: var(--bg, #ffffff); }"],
      note="Monospace, square and a little denser (36px), for values that are code: environment keys, IP ranges, webhook events."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        ".{c} { --_field: #ffffff; --_edge: #111111; --_ink: #111111; --_muted: #3f3f46; --_tag: #fde68a; --_tagline: #111111; --_tagfg: #111111; --_danger: #b42318; --_off: #e7e5e4; --_offfg: #57534e; --_ro: #fffdf5; --_r: 0px; --_tr: 0px; }",
-        ".{c}__control { border-width: 2px; box-shadow: 3px 3px 0 #111111; }",
-        ".{c}__control:hover { border-color: #111111; box-shadow: 5px 5px 0 #111111; }",
+        ".{c} { --_field: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_ink: var(--fg, #111318); --_muted: light-dark(#3f3f46, var(--muted, #666e7b)); --_tag: #fde68a; --_tagline: var(--fg, #111318); --_tagfg: #111111; --_danger: var(--danger, #b42318); --_off: light-dark(#e7e5e4, var(--bg-2, #f4f5f7)); --_offfg: light-dark(#57534e, var(--muted, #666e7b)); --_ro: light-dark(#fffdf5, var(--bg, #ffffff)); --_r: 0px; --_tr: 0px; }",
+        ".{c}__control { border-width: 2px; box-shadow: 3px 3px 0 var(--fg, #111318); }",
+        ".{c}__control:hover { border-color: var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); }",
         ".{c}__tag { border-width: 2px; font-weight: 600; }",
         ".{c}__x:hover { background: #111111; color: #fde68a; }",
-        ".{c}__more { border-width: 2px; background: #ffffff; }"],
-     note="A white box with a 2px frame, a hard shadow and yellow tags. The field's colours are fixed, so it reads the same on any page; for internal tools with a loud brand."),
+        ".{c}__more { border-width: 2px; background: var(--bg, #ffffff); }"],
+     note="A white box with a 2px frame, a hard shadow and yellow tags. Its own colours in light mode and the page's in dark mode; for internal tools with a loud brand."),
 ]
 FAMILIES = ["Outline", "Filled", "Inline", "Rounded", "List", "Developer", "Playful"]
 

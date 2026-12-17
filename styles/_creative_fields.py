@@ -594,7 +594,7 @@ def _upload_burst():
 # ------------------------------------------------------------------ phone (CSS only: a native country select beside a tel field)
 
 def _phone_html(b, field, after="", hint="We text sign-in codes to this number."):
-    cc = "".join(f'<option value="+{v}"{" selected" if v == 44 else ""}>{iso} +{v}</option>' for iso, v in (("GB", 44), ("US", 1), ("IN", 91), ("SG", 65)))
+    cc = "".join(f'<option value="+{v}"{" selected" if v == 44 else ""}>{"".join(chr(0x1F1E6 + ord(ch) - 65) for ch in iso)} +{v}</option>' for iso, v in (("GB", 44), ("US", 1), ("IN", 91), ("SG", 65)))
     return (f'<div class="{b}"><select class="{b}__cc" aria-label="Country code" autocomplete="tel-country-code">{cc}</select>'
             f'{_svg(f"{b}__caret", CARET, 14)}<label class="{b}__label"><span class="{b}__name">Mobile number</span>'
             f'<span class="{b}__box">{field}{after}</span></label><p class="{b}__hint">{hint}</p></div>')

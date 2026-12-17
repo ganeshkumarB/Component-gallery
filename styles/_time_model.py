@@ -83,14 +83,14 @@ LOOKS = [
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + FOCUS + " }",
         ".{c}__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }"],
      note="Monospace times aligned on the colon (9:30 sits under 10:30), for on-call rotas, maintenance windows and job schedules where times sit next to IDs and logs."),
-    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_fr: 0px; --_or: 0px; --_sel: #fde047; --_on: #111; --_ring: #111;", rules=[
-        ".{c}__control, .{c}__pop { --fg: #111; --muted: #4b5563; --line: #111; --bg: #fff; --bg-2: #fef3c7; color: #111; }",
-        ".{c}__control { border: 2px solid #111; background: #fff; box-shadow: 3px 3px 0 #111; }",
-        ".{c}__control:hover { box-shadow: 4px 4px 0 #111; }",
-        '.{c}:has(.{c}__field[aria-expanded="true"]) .{c}__control { box-shadow: 1px 1px 0 #111; }',
+    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_fr: 0px; --_or: 0px; --_sel: #fde047; --_on: #111; --_ring: var(--fg, #111318);", rules=[
+        ".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); color: var(--fg, #111318); }",
+        ".{c}__control { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 3px 3px 0 var(--fg, #111318); }",
+        ".{c}__control:hover { box-shadow: 4px 4px 0 var(--fg, #111318); }",
+        '.{c}:has(.{c}__field[aria-expanded="true"]) .{c}__control { box-shadow: 1px 1px 0 var(--fg, #111318); }',
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { " + FOCUS + " }",
-        ".{c}__pop { border: 2px solid #111; background: #fff; box-shadow: 5px 5px 0 #111; font-family: ui-monospace, monospace; }"],
-     note="A white box with a frame and a hard shadow, and a yellow choice; the colours are fixed, so it reads the same on any page. Pairs with the Brutalist date picker."),
+        ".{c}__pop { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, monospace; }"],
+     note="A white box with a frame and a hard shadow, and a yellow choice; its own colours in light mode and the page's in dark mode. Pairs with the Brutalist date picker."),
 ]
 FAMILIES = ["Outline", "Filled", "Dense", "Editorial", "Developer", "Playful"]
 META = "color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318))"

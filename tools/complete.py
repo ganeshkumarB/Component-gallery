@@ -440,7 +440,8 @@ def page(comp, comps, B):
     all_cards = "\n".join([B.tile(comp, s, f"#look-{s['id']}") for s in look_styles] + [free_tile(s) for s in free])
 
     def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
-        return "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
+        cls = "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
+        return cls + (" grid--xl" if comp.get("xl") else "")  # month calendars: room for event titles
 
     data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks}
     data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks})

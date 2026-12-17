@@ -55,12 +55,12 @@ LOOKS = [
         ".{c}__env { border-start-start-radius: 13px; border-start-end-radius: 13px; }"],
      note="A floating bar with round ends and a soft shadow, set in from the window: for map, board and canvas views where the content runs underneath. Put it in a container with 8–12px of padding."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_r: 0; --_bg: #fffdf5; --_fg: #111111; --_muted: #3d3d3d; --_edge: #111111; --_hover: #f1ecd9; --_press: #e6dfc4; --_field: #ffffff; --_fline: #111111; --_ring: #111111; --_cur: #111111; --_curbg: #ffd23f; --_bar: transparent; --_mark: #111111; --_onmark: #fffdf5; --_av: #ffd23f; --_onav: #111111; --_badge: #111111; --_onbadge: #fffdf5; border-bottom-width: 3px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__link[aria-current] { box-shadow: inset 0 0 0 2px #111111; }",
+        '.{c} { --_r: 0; --_bg: light-dark(#fffdf5, var(--bg, #ffffff)); --_fg: var(--fg, #111318); --_muted: light-dark(#3d3d3d, var(--muted, #666e7b)); --_edge: var(--fg, #111318); --_hover: light-dark(#f1ecd9, var(--bg-2, #f4f5f7)); --_press: light-dark(#e6dfc4, var(--bg-2, #f4f5f7)); --_field: var(--bg, #ffffff); --_fline: var(--fg, #111318); --_ring: var(--fg, #111318); --_cur: #111111; --_curbg: #ffd23f; --_bar: transparent; --_mark: var(--fg, #111318); --_onmark: light-dark(#fffdf5, var(--bg, #ffffff)); --_av: #ffd23f; --_onav: #111111; --_badge: var(--fg, #111318); --_onbadge: light-dark(#fffdf5, var(--bg, #ffffff)); border-bottom-width: 3px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c}__link[aria-current] { box-shadow: inset 0 0 0 2px var(--fg, #111318); }",
         ".{c}__tool--search { border-width: 2px; }",
         ".{c} :is(.{c}__mark, .{c}__count, .{c}__kbd) { border-radius: 0; }",
-        ".{c}__avatar { box-sizing: border-box; border: 2px solid #111111; border-radius: 0; }"],
-     note="Cream, monospace, a heavy rule below and the current area in a yellow box. Fixed colours, for internal tools and playful products that want character."),
+        ".{c}__avatar { box-sizing: border-box; border: 2px solid var(--fg, #111318); border-radius: 0; }"],
+     note="Cream, monospace, a heavy rule below and the current area in a yellow box. Its own colours in light mode and the page's in dark mode, for internal tools and playful products that want character."),
 ]
 FAMILIES = ["Minimal", "Brand", "Panel", "Playful"]
 

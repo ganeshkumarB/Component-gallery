@@ -72,15 +72,15 @@ LOOKS = [
         ".{c}--dragover .{c}__zone { border-color: var(--_acc); background: color-mix(in srgb, var(--_acc) 9%, var(--bg, #fff)); }"],
      note="One row, a button and the limits: for dense forms and table rows. Dropping still works; the zone just doesn't advertise it."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        ".{c}__zone, .{c}__list { --_acc: #1d4ed8; --_err: #b42318; --_ok: #067647; color: #111; }",
-        '.{c}__zone { border: 2px solid #111; border-radius: 0; background: #fff6d6; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; transition: transform .15s, box-shadow .15s; }',
-        ".{c}__icon, .{c}__hint, .{c}__ficon, .{c}__meta, .{c}__btn { color: #3b3b3b; }",
-        ".{c}__link { color: #111; text-decoration-thickness: 2px; }",
-        HOV + " { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #111; }",
-        ".{c}--dragover .{c}__zone { background: #ffe58a; }",
-        ".{c}__file { border: 2px solid #111; border-radius: 0; background: #fff; }",
-        ".{c}__bar { background: #e7e2d0; }"],
-     note="A framed yellow zone with a hard shadow; the colours are fixed, so the zone and the list read the same on any page."),
+        ".{c}__zone, .{c}__list { --_acc: #1d4ed8; --_err: var(--danger, #b42318); --_ok: var(--success, #067647); color: var(--fg, #111318); }",
+        '.{c}__zone { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fff6d6, color-mix(in srgb, #ffdb5b 16%, var(--bg, #ffffff))); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; transition: transform .15s, box-shadow .15s; }',
+        ".{c}__icon, .{c}__hint, .{c}__ficon, .{c}__meta, .{c}__btn { color: light-dark(#3b3b3b, var(--muted, #666e7b)); }",
+        ".{c}__link { color: var(--fg, #111318); text-decoration-thickness: 2px; }",
+        HOV + " { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--fg, #111318); }",
+        ".{c}--dragover .{c}__zone { background: #ffe58a; color: #111111; }",
+        ".{c}__file { border: 2px solid var(--fg, #111318); border-radius: 0; background: var(--bg, #ffffff); }",
+        ".{c}__bar { background: #e7e2d0; color: #111111; }"],
+     note="A framed yellow zone with a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Drop zone", "Panel", "Inline", "Playful"]
 

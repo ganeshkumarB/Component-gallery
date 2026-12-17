@@ -45,10 +45,10 @@ LOOKS = [
         ".{c}__pair + .{c}__pair { border-top: 1px dashed var(--line, #e5e7eb); }"],
      note="Small uppercase terms and monospaced values, like a printed statement: for IDs, keys and figures people compare character by character."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --bg: #fff; --bg-2: #efefef; --fg: #111; --muted: #4a4a4a; --line: #111; --accent: #2f62e8; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 2px solid #111; background: #fff; box-shadow: 4px 4px 0 #111; color: #111; }',
-        ".{c}__pair + .{c}__pair { border-top: 1.5px solid #111; }",
+        '.{c} {  --bg-2: light-dark(#efefef, #151518); --muted: light-dark(#4a4a4a, #9a9aa3); --line: var(--fg, #111318); --accent: #2f62e8; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); }',
+        ".{c}__pair + .{c}__pair { border-top: 1.5px solid var(--fg, #111318); }",
         '.{c}__title { font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .04em; }'],
-     note="A framed panel with a hard shadow and fixed colours, so it reads the same on any page."),
+     note="A framed panel with a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Minimal", "Card", "Striped", "Panel", "Mono", "Playful"]
 

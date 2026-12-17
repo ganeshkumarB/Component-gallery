@@ -54,13 +54,13 @@ LOOKS = [
         ".{c}__chip { --_chip: transparent; --_chipline: color-mix(in srgb, var(--fg, #111318) 28%, transparent); }"],
      note="An underlined search, a text button and square outlined tags: the lightest bar, for dense data screens."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_r: 0px; --_cr: 0px; --_field: #fff; --_ctl: #111; --_muted: #3f3f46; padding: 12px; border: 2px solid #111; background: #fffdf5; color: #111; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c} :is(.{c}__search, .{c}__add, .{c}__select) { border-width: 2px; color: #111; }",
-        ".{c}__input { color: #111; }",
-        ".{c}__add:hover { background: #111; color: #fffdf5; }",
-        ".{c}__chip { --_chip: #fde68a; --_chipline: #111; --_chipfg: #111; border-width: 2px; }",
-        ".{c} :is(.{c}__clear, .{c}__more) { color: #111; text-decoration: underline; }"],
-     note="A cream panel with 2px frames, a hard shadow and yellow chips; the colours are fixed, so it reads the same on any page."),
+        '.{c} { --_r: 0px; --_cr: 0px; --_field: var(--bg, #ffffff); --_ctl: var(--fg, #111318); --_muted: light-dark(#3f3f46, var(--muted, #666e7b)); padding: 12px; border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c} :is(.{c}__search, .{c}__add, .{c}__select) { border-width: 2px; color: var(--fg, #111318); }",
+        ".{c}__input { color: var(--fg, #111318); }",
+        ".{c}__add:hover { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__chip { --_chip: #fde68a; --_chipline: var(--fg, #111318); --_chipfg: #111111; border-width: 2px; }",
+        ".{c} :is(.{c}__clear, .{c}__more) { color: var(--fg, #111318); text-decoration: underline; }"],
+     note="A cream panel with 2px frames, a hard shadow and yellow chips; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Neutral", "Bar", "Tinted", "Rounded", "Minimal", "Playful"]
 

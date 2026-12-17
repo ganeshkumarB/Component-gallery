@@ -46,9 +46,9 @@ LOOKS = [
         ".{c} { padding-inline: 0; color: var(--fg, #111318); font-weight: 500; }"],
      note="No box at all: a marker and the word. For status columns where a column of pills would be noise."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_r: 0px; background: var(--_p); box-shadow: inset 0 0 0 1.5px #111, 2px 2px 0 #111; color: #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }',
-        ".{c}__dot { border-radius: 0; background: #111; }"],
-     note="A pastel per tone with a frame and a hard shadow; the colours are fixed, so it reads the same on any page."),
+        '.{c} { --_r: 0px; background: var(--_p); box-shadow: inset 0 0 0 1.5px var(--fg, #111318), 2px 2px 0 var(--fg, #111318); color: #111318; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }',
+        ".{c}__dot { border-radius: 0; background: var(--fg, #111318); color: var(--bg, #ffffff); }"],
+     note="A pastel per tone with a frame and a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Tinted", "Bold", "Outline", "Neutral", "Playful"]
 

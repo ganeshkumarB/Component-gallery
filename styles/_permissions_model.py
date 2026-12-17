@@ -79,17 +79,18 @@ LOOKS = [
         ".{c}__scroll { border-radius: 8px; }"],
      note="Its own dark panel and palette, so it reads the same on light and dark pages: security settings and admin consoles in a dark product."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_bg: #fffdf5; --_bg2: #f1ead2; --_fg: #111111; --_muted: #4d4a42; --_line: #111111; --_accent: #111111; --_on: #fffdf5; --_danger: #b42318; --_success: #067647; --_warn: #b54708; --_edge: #111111; --_ring: #2f62e8; --_head: #111111; --_band: #ffd60a; --_r: 0; color-scheme: light; padding: calc(16px * var(--_k)); border: 2px solid #111111; background: var(--_bg); box-shadow: 6px 6px 0 #111111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_bg: light-dark(#fffdf5, var(--bg, #ffffff)); --_bg2: light-dark(#f1ead2, var(--bg-2, #f4f5f7)); --_fg: var(--fg, #111318); --_muted: light-dark(#4d4a42, var(--muted, #666e7b)); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: light-dark(#fffdf5, var(--bg, #ffffff)); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_head: #111111; --_band: #ffd60a; --_r: 0; padding: calc(16px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__title { font-size: 17px; letter-spacing: .03em; text-transform: uppercase; }",
+        ".{c} .{c}__grow > * { color: #111111; }",
         ".{c} :is(.{c}__corner, .{c}__role, .{c}__rolename, .{c}__rolenote) { color: #fffdf5; }",
-        ".{c} :is(.{c}__perm, .{c}__cell, .{c}__gh) { border-bottom: 2px solid #111111; }",
-        ".{c}__scroll { border: 2px solid #111111; }",
+        ".{c} :is(.{c}__perm, .{c}__cell, .{c}__gh) { border-bottom: 2px solid var(--fg, #111318); }",
+        ".{c}__scroll { border: 2px solid var(--fg, #111318); }",
         ".{c}__table > :last-child > tr:last-child > * { border-bottom: 0; }",
         ".{c}__check { border-width: 2px; border-radius: 0; }",
-        ".{c}__btn { border: 2px solid #111111; box-shadow: 3px 3px 0 #111111; }",
+        ".{c}__btn { border: 2px solid var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__btn--primary { background: #ffd60a; color: #111111; }",
-        ".{c}__btn--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: #ffe34d; }"],
-     note="A cream panel, 2px rules, an inverted header and yellow area bands, in fixed colours that read the same on any page. Loud on purpose: one playful product, not a dense console."),
+        ".{c}__btn--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: #ffe34d; color: #111111; }"],
+     note="A cream panel, 2px rules, an inverted header and yellow area bands, in its own colours in light mode and the page's in dark mode. Loud on purpose: one playful product, not a dense console."),
 ]
 FAMILIES = ["Classic", "Grouped", "Contained", "Visual", "Playful"]
 PICK_MAX = 6   # the narrow picker's CSS covers up to six roles

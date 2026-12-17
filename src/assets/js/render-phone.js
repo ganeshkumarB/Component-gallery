@@ -36,6 +36,8 @@
       return D.svg.replace("{cls}", cls).replace(/\{s\}/g, String(size)).replace("{p}", D.icons[name]);
     }
 
+    function flag(iso) { return String(iso || "").toUpperCase().replace(/[A-Z]/g, function (ch) { return String.fromCodePoint(0x1F1E6 + ch.charCodeAt(0) - 65); }); }
+
     function option(c, uid, x, sel, active) {
       var a = ['class="' + c + "__option" + (x.iso === active ? " " + c + "__option--active" : "") + '"', 'role="option"',
         'id="' + uid + "-" + x.iso.toLowerCase() + '"', 'aria-selected="' + (x.iso === sel ? "true" : "false") + '"',
@@ -43,7 +45,7 @@
       if (x.trunk) a.push('data-trunk="' + x.trunk + '"');
       if (x.main) a.push("data-main");
       a.push('data-ex="' + esc(x.ex) + '"');
-      return "          <div " + a.join(" ") + ">" + icon(c + "__check", 16, "check") + '<span class="' + c + '__text">' + esc(x.name) + "</span>" +
+      return "          <div " + a.join(" ") + ">" + icon(c + "__check", 16, "check") + '<span class="' + c + '__flag" aria-hidden="true">' + flag(x.iso) + "</span>" + '<span class="' + c + '__text">' + esc(x.name) + "</span>" +
         '<span class="' + c + '__meta" dir="ltr">+' + x.dial + "</span></div>";
     }
 
@@ -97,7 +99,7 @@
       if (active) ca.push('aria-activedescendant="' + uid + "-" + active.toLowerCase() + '"');
       if (ro) ca.push('aria-readonly="true"');
       if (off) ca.push("disabled");
-      out.push("          <button " + ca.join(" ") + '><span class="' + c + '__iso" aria-hidden="true">' + cty.iso + "</span>" +
+      out.push("          <button " + ca.join(" ") + '><span class="' + c + '__flag" aria-hidden="true">' + flag(cty.iso) + "</span>" +
         '<span class="' + c + '__sr">' + esc(cty.name) + ' </span><span class="' + c + '__dial">+' + cty.dial + "</span>" +
         icon(c + "__caret", 16, "caret") + "</button>");
       var fa = ['class="' + c + '__field"', 'type="tel"', 'id="' + uid + '"', 'autocomplete="tel"'];

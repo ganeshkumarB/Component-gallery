@@ -180,6 +180,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .specimen > [class^="menu-"]:has([role="menu"] [role="menu"]) { padding-inline-end: 200px; padding-block-end: 64px; }
 /* tabs fill their container, as they would on a page: let the specimen take the canvas width (patterns keep their own size) */
 :where(.specimen:has(> [data-ug="tabs"][class^="tabs-"]:not([class*="__"]))) { width: 100%; }  /* zero specificity: narrow demos and the Narrow button still win */
+/* in the grid a preview is a sample, not a page: the tab row takes its own width and stands in the middle of the card */
+.card .canvas .specimen:has(> [data-ug="tabs"][class^="tabs-"]:not([class*="__"])) { width: auto; }
 /* Dialogs are shown open in place: non-modal, in the flow, so twenty of them sit in the grid */
 .specimen dialog[open] { position: static; inset: auto; margin: 0; }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 14px; border-top: 1px solid var(--line); background: var(--ug-soft); }
@@ -336,8 +338,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp { display: grid; grid-template-columns: minmax(0, 1fr) 280px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--ug-r); overflow: clip; }
 .insp__work { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
 .insp__canvas { overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: clamp(300px, 44vh, 420px); align-self: start; padding: 0; color: var(--fg); background-color: var(--bg); }
-.insp__canvas[data-preview="light"] { --ug-soft: #f8f9fb; --ug-accent: #0a0d14; }
-.insp__canvas[data-preview="dark"] { --ug-soft: #0f131c; --ug-accent: #5ab9fc; }
+.insp__canvas[data-preview="light"] { --ug-soft: #f8f9fb; --ug-accent: #0a0d14; color-scheme: light; }
+.insp__canvas[data-preview="dark"] { --ug-soft: #0f131c; --ug-accent: #5ab9fc; color-scheme: dark; }  /* light-dark() in a look follows the preview, not the page */
 .insp__bar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
 .insp__name { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 13.5px; font-weight: inherit; }
 .insp__name span { font: 500 11px/1 var(--ug-mono); color: var(--muted); }
@@ -629,6 +631,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 :is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [data-ug="toolbar"]) { grid-template-columns: minmax(0, 1fr); }
 :where(.specimen:has(> [data-ug="toolbar"][class^="tb-"])) { width: 100%; }
 .anat__demo .specimen > [data-ug="toolbar"] { width: 100%; }
+/* the bar still fills the preview (so overflow is measured against it) but stands in the middle, like every other preview;
+   edge-case demos keep it at the start, where the container's edge is the point */
+:where(.card .canvas, .insp__canvas, .matrix) .specimen > [data-ug="toolbar"] > [class$="__head"] { justify-content: center; }
 /* top app bars: the bar measures itself (container query), so its specimen needs a width */
 :where(.specimen:has(> header[class^="bar-"])) { width: 100%; }
 :is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > header[class^="bar-"]) { grid-template-columns: minmax(0, 1fr); }
@@ -1377,6 +1382,7 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 /* ---- tiles: a hairline card, lit along its top edge in the dark; the name leads, the preview sits in a well */
 .page--complete .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 349px), 1fr)); gap: 14px; }
 .page--complete .grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 552px), 1fr)); }
+.page--complete .grid--xl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 880px), 1fr)); }  /* month calendars: room for event titles */
 .card--tile { position: relative; padding: 8px; border: 1px solid transparent; border-radius: 16px; background: linear-gradient(180deg, var(--ug-p1), var(--ug-p0)) padding-box, linear-gradient(180deg, var(--ug-e1), var(--ug-e0) 45%) border-box; transition: none; }
 .card--tile:hover { border-color: transparent; }
 .card--tile:hover, .card--tile:focus-within { --ug-e1: color-mix(in srgb, var(--fg) 30%, var(--line)); --ug-e0: color-mix(in srgb, var(--fg) 12%, var(--line)); }

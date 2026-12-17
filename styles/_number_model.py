@@ -104,7 +104,7 @@ LOOKS = [
          focus="outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px;",
          error=f"border-color: {DANGER}; box-shadow: 3px 3px 0 {DANGER};", err_focus=f"outline-color: {DANGER};",
          step="width: calc(44px * var(--_k)); background: #ffd60a; color: #111318;",
-         step_hover="background: #ffe24d;", step_active="background: #f0c400;",
+         step_hover="background: #ffe24d; color: #111111;", step_active="background: #f0c400; color: #111111;",
          div="2px solid var(--fg, #111318)",
          extra=[".{c}__step svg { stroke-width: 3; }",
                 ".{c}__step:disabled { background: var(--bg-2, #f4f5f7); }",

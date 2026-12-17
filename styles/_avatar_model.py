@@ -43,7 +43,7 @@ LOOKS = [
         ".{c}__face { background: var(--fg, #111318); color: var(--bg, #fff); }"],
      note="The page's ink inverted: one colour for everyone, for products where colour is reserved for status."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c}__face { background: var(--_bg); color: #111; box-shadow: inset 0 0 0 2px #111, 2px 2px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }'],
+        '.{c}__face { background: var(--_bg); color: #111318; box-shadow: inset 0 0 0 2px var(--fg, #111318), 2px 2px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }'],
      note="The pair's pastel with a 2px frame and a hard shadow, in mono."),
 ]
 FAMILIES = ["Initials", "Neutral", "Playful"]

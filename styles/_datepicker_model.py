@@ -78,13 +78,13 @@ LOOKS = [
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + FOCUS + " }",
         ".{c}__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }"],
      note="Monospace digits that line up, for audit logs, filters and settings where dates sit next to IDs and timestamps."),
-    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_dr: 0px; --_sel: #111; --_on: #fde047; --_band: #fef3c7;", rules=[
-        ".{c}__control, .{c}__pop { --fg: #111; --muted: #4b5563; --line: #111; --bg: #fff; --bg-2: #fef3c7; color: #111; }",
-        ".{c}__control { border: 2px solid #111; background: #fff; box-shadow: 3px 3px 0 #111; }",
-        ".{c}__control:hover { box-shadow: 4px 4px 0 #111; }",
+    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_dr: 0px; --_sel: #111111; --_on: #fde047; --_band: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff)));", rules=[
+        ".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); color: var(--fg, #111318); }",
+        ".{c}__control { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 3px 3px 0 var(--fg, #111318); }",
+        ".{c}__control:hover { box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { " + FOCUS + " }",
-        ".{c}__pop { border: 2px solid #111; background: #fff; box-shadow: 5px 5px 0 #111; font-family: ui-monospace, monospace; }"],
-     note="A white box with a frame and a hard shadow, and a black-and-yellow selection; the colours are fixed, so it reads the same on any page."),
+        ".{c}__pop { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, monospace; }"],
+     note="A white box with a frame and a hard shadow, and a black-and-yellow selection; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Outline", "Filled", "Dense", "Editorial", "Developer", "Playful"]
 SELECTED = ".{c}__cell--sel .{c}__day, .{c}__cell--start .{c}__day, .{c}__cell--end .{c}__day"

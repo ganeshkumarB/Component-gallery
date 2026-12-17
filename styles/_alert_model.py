@@ -55,13 +55,13 @@ LOOKS = [
         ".{c}__close:hover { background: rgba(255, 255, 255, .1); }"],
      note="Always dark, so it floats over any page: for messages that confirm an action and then get out of the way."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { border: 2px solid #111; background: var(--_p); color: #111; box-shadow: 4px 4px 0 #111; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c} :is(.{c}__title, .{c}__text, .{c}__icon, .{c}__link, .{c}__close) { color: #111; }",
-        ".{c}__action { border: 2px solid #111; border-radius: 0; background: #fffdf5; color: #111; }",
-        ".{c}__action:hover:not(:disabled) { background: #111; color: #fffdf5; }",
+        '.{c} { border: 2px solid var(--fg, #111318); background: var(--_p); color: #111318; box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c} :is(.{c}__title, .{c}__text, .{c}__icon, .{c}__link, .{c}__close) { color: #111318; }",
+        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); }",
+        ".{c}__action:hover:not(:disabled) { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
         ".{c}__close { border-radius: 0; }",
         ".{c}__close:hover { background: rgba(0, 0, 0, .1); }"],
-     note="A pastel panel per tone with a 2px frame and a hard shadow; the colours are fixed, so it reads the same on any page."),
+     note="A pastel panel per tone with a 2px frame and a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Tinted", "Neutral", "Bold", "Floating", "Playful"]
 

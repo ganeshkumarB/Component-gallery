@@ -53,10 +53,10 @@ LOOKS = [
         *_thumb("{c}", "width: var(--_kw); height: 24px; border-radius: 5px; background: var(--_fill); border: 2px solid var(--bg, #fff); box-shadow: 0 0 0 1px var(--_fill);")],
      note="A tall, narrow thumb that points at the value: precise on wide sliders such as time ranges."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_th: 12px; --_k: 24px; --_fill: #111; --_rail: #ffcf3f; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__control::before { border: 2px solid #111; border-radius: 0; box-shadow: 2px 2px 0 #111; }",
-        *_thumb("{c}", "border-radius: 0; background: #fff; border: 2px solid #111; box-shadow: 3px 3px 0 #111;")],
-     note="A framed yellow rail with an ink fill and a square thumb with a hard shadow; the colours are fixed, so it reads the same on any page."),
+        '.{c} { --_th: 12px; --_k: 24px; --_fill: var(--fg, #111318); --_rail: #ffcf3f; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c}__control::before { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 2px 2px 0 var(--fg, #111318); }",
+        *_thumb("{c}", "border-radius: 0; background: var(--bg, #ffffff); border: 2px solid var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318);")],
+     note="A framed yellow rail with an ink fill and a square thumb with a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Colour", "Neutral", "Shape", "Playful"]
 

@@ -56,14 +56,14 @@ LOOKS = [
         ".{c}__link { color: #a9c1ff; }"],
      note="A fixed dark panel with a white button: for empty states inside dark tools and media views."),
     dict(id="brutalist", name="Brutalist", family="Bold", rules=[
-        ".{c} { --_panel: #fff; --_ink: #111; background: #fff; box-shadow: inset 0 0 0 2px #111, 4px 4px 0 #111; color: #111; }",
+        ".{c} { --_panel: var(--bg, #ffffff); --_ink: #111; background: var(--bg, #ffffff); box-shadow: inset 0 0 0 2px var(--fg, #111318), 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); }",
         '.{c}__title { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__icon { border-radius: 0; background: #ffe14d; box-shadow: inset 0 0 0 2px #111; color: #111; }",
-        ".{c}__help { color: #3d3d3d; }",
-        ".{c}__action { border-radius: 0; background: #111; color: #fff; box-shadow: 3px 3px 0 #ffe14d; }",
+        ".{c}__icon { border-radius: 0; background: #ffe14d; box-shadow: inset 0 0 0 2px var(--fg, #111318); color: #111; }",
+        ".{c}__help { color: light-dark(#3d3d3d, var(--muted, #666e7b)); }",
+        ".{c}__action { border-radius: 0; background: var(--fg, #111318); color: var(--bg, #ffffff); box-shadow: 3px 3px 0 #ffe14d; }",
         ".{c}__action:hover { background: #333; }",
-        ".{c}__link { color: #111; }"],
-     note="A 2px frame and a hard shadow, a yellow icon square and a black button, in mono; the colours are fixed."),
+        ".{c}__link { color: var(--fg, #111318); }"],
+     note="A 2px frame and a hard shadow, a yellow icon square and a black button, in mono; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Open", "Contained", "Bold"]
 

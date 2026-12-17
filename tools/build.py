@@ -448,10 +448,10 @@ def changelog_page(comps):
             for t in CHANGE_TYPES if any(e["type"] == t for e in r["entries"]))
         rels.append(f'''<section class="cl" id="{vid(r["version"])}" aria-labelledby="{vid(r["version"])}-h">
     <header class="cl__head"><h2 class="cl__v" id="{vid(r["version"])}-h"><a href="#{vid(r["version"])}">{r["version"]}</a></h2>{when}<p class="cl__title">{esc(r["title"])}</p></header>
-    {groups}
+    <div class="cl__body">{groups}</div>
   </section>''')
     desc = f"What changed in each release of {SITE['name']}."
-    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog") + f'''<main id="main" class="page page--doc">
+    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog") + f'''<main id="main" class="page page--doc page--cl">
   <section class="head">
     <h1 class="head__title">Changelog</h1>
     <p class="head__blurb">What changed in each release. Copied styles don't update themselves: read Changed before you copy a style again. Versions follow semver: new components and features raise the middle number, fixes the last.</p>

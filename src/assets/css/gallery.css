@@ -686,6 +686,21 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .cl__comps { display: block; color: var(--muted); font-size: 13px; }
 .cl__comps a { color: inherit; text-underline-offset: 3px; }
 @media (max-width: 900px) { .side__ver { display: none; } .page--doc { margin-inline: auto; } }
+/* wide: the changelog takes the full width. Each release keeps its version, date and title in a column on the
+   left (it stays in view while the release scrolls past); its entries flow into as many columns as fit,
+   so lines stay a readable length however wide the window is */
+@media (min-width: 1024px) {
+  .page--doc { max-width: none; }   /* changelog, quiz and mascots use the whole width too */
+  .qz { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; }
+  .foot p { max-width: 120ch; }
+  .page--cl .cl { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: var(--ug-gap); padding-bottom: 24px; }
+  .page--cl .cl__head { display: grid; align-content: start; align-self: start; gap: 8px; position: sticky; top: 24px; margin: 0; }
+  .page--cl .cl__title { margin: 0; line-height: 1.4; }
+  .page--cl .cl__body { columns: 340px; column-gap: 40px; }
+  .page--cl .cl__body > .cl__type:first-child { margin-top: 6px; }
+  .page--cl .cl__type { break-after: avoid; }
+  .page--cl .cl__list li { break-inside: avoid; }
+}
 
 /* Inspector › Changes: a look's history, release by release. Sign first, colour second. */
 [data-insp-code] .d-h { display: block; font-weight: 600; color: var(--fg); }
@@ -1223,8 +1238,8 @@ a.head__dl small { color: var(--muted); font: 500 12px/1 var(--ug-mono); }
    Narrow: brand, search and tools make a slim bar; Menu opens the column as a sheet. */
 :root {
   --ug-accent: #111318; --ug-tint: rgba(17, 19, 24, .06); --ug-canvas: var(--bg); --ug-soft: #f7f7f8;
-  --ug-side: 208px; --ug-rail: 248px; --ug-pad: 32px; --ug-gap: 44px; --ug-wrap: 1760px;
-  --ug-edge: max(var(--ug-pad), calc(50% - var(--ug-wrap) / 2 + var(--ug-pad)));
+  --ug-side: 208px; --ug-rail: 248px; --ug-pad: 32px; --ug-gap: 44px;
+  --ug-edge: var(--ug-pad);   /* the frame spans the whole window: column at the left edge, tools at the right */
   --ug-p1: var(--bg); --ug-p0: var(--bg); --ug-e1: var(--line); --ug-e0: var(--line);
   --ug-well: #f7f7f8; --ug-glow: rgba(17, 19, 24, .05); --ug-dot: rgba(17, 19, 24, .16);
 }
@@ -1270,7 +1285,7 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
   .nav__tools { position: absolute; top: 36px; right: var(--ug-edge); z-index: 61; gap: 2px; height: 40px; margin: 0; }
   .nav__tools .side__btn { width: 36px; height: 36px; }
 
-  .shell { grid-template-columns: var(--ug-side) minmax(0, 1fr); column-gap: var(--ug-gap); max-width: var(--ug-wrap); min-height: 100dvh; margin: 0 auto; padding: 0 var(--ug-pad); }
+  .shell { grid-template-columns: var(--ug-side) minmax(0, 1fr); column-gap: var(--ug-gap); min-height: 100dvh; margin: 0; padding: 0 var(--ug-pad); }
   .side { top: 0; gap: 0; height: 100dvh; margin: 0 -4px; padding: 144px 4px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .side__sections { display: block; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .side__sections ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }

@@ -135,6 +135,7 @@ def look_css(L):
         f".{c}__heading {{ padding: 6px 8px 4px; color: {META}; font-size: 12px; font-weight: 600; }}",
         f".{c}__option {{ display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 8px; border-radius: {L['opt']}; cursor: pointer; }}",
         f".{c}__option:hover, .{c}__option--active {{ background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }}",
+        f".{c}__option--active {{ box-shadow: inset 2px 0 0 var(--accent, #2f62e8); }}",  # FG-11: the tint alone is 1.15:1; the bar marks the active option at 3:1
         f".{c}__option[aria-selected=\"true\"] {{ font-weight: 600; }}",
         f".{c}__check {{ flex: none; color: var(--accent, #2f62e8); visibility: hidden; }}",
         f".{c}__option[aria-selected=\"true\"] .{c}__check {{ visibility: visible; }}",

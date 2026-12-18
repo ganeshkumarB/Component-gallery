@@ -127,6 +127,60 @@ const CASES = {
     return out;
   },
 
+  // FG-11 (1.4.11): a selected / pressed / checked / current item differs from the same item switched off by 3:1 (an
+  // edge, a fill or the ink), in light and in dark. Pixels over the item, its label and the sibling that draws it:
+  // at least 20 pixels must change by 3:1 or more (a 2px tick in an 18px box, the smallest real indicator here, is 21). A state shown by something outside that area (a pill that slides
+  // between items) is measured over the whole look instead.
+  async "state-contrast"(pg0, b) {
+    const out = [], STATE = `input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])`;
+    const ratio = (a, z) => pg0.evaluate(`(async () => { const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = "data:image/png;base64," + s; });
+      const [A, Z] = await Promise.all([ld(${JSON.stringify(a)}), ld(${JSON.stringify(z)})]); const w = Math.min(A.width, Z.width), h = Math.min(A.height, Z.height);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, w, h).data; x.clearRect(0, 0, w, h); x.drawImage(Z, 0, 0); const dz = x.getImageData(0, 0, w, h).data;
+      const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, L = (d, i) => .2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]);
+      let n = 0; for (let i = 0; i < da.length; i += 4) { const p = L(da, i), q = L(dz, i); if ((Math.max(p, q) + .05) / (Math.min(p, q) + .05) >= 3) n++; } return n; })()`, true);
+    const REGION = `(el => { const rs = [el, el.closest("label"), el.nextElementSibling, el.previousElementSibling && el.previousElementSibling.matches("label") ? el.previousElementSibling : null];
+      const r0 = el.getBoundingClientRect(); if (r0.width < 6 || r0.height < 6 || getComputedStyle(el).opacity === "0") rs.push(el.parentElement);
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of rs) { if (!n) continue; const r = n.getBoundingClientRect(); if (!r.width && !r.height) continue; if (r.width > 900 || r.height > 600) continue; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
+      return x0 > 1e8 ? null : { x: Math.max(0, x0 - 4), y: Math.max(0, y0 - 4), width: x1 - x0 + 8, height: y1 - y0 + 8 }; })`;
+    const LOOK = `(() => { const r = document.querySelector(".copy").firstElementChild.getBoundingClientRect(); const y0 = Math.max(0, r.top - 8), y1 = Math.min(innerHeight, r.bottom + 8); return { x: Math.max(0, r.left - 8), y: y0, width: Math.min(innerWidth, r.width + 16), height: Math.max(1, y1 - y0) }; })()`;
+    for (const theme of String(A.themes || "light,dark").split(",")) {
+      const pg = await b.page({ w: 1280, h: 900, theme });
+      for (const slug of A.slugs ? String(A.slugs).split(",") : COMPONENTS()) {
+        for (const id of Object.keys(data(slug).styles)) {
+          if (A.looks && !String(A.looks).split(",").includes(`${slug}/${id}`)) continue;
+          await mount(pg, slug, id);
+          if (theme === "dark") { await pg.evaluate(`document.documentElement.className = "dark"`); await sleep(40); }  // the host page's dark mode (?mode=dark)
+          await pg.evaluate(`(() => { const z = document.createElement("style"); z.textContent = "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important; }"; document.head.append(z); })()`);
+          await sleep(60);
+          const items = await pg.evaluate(`(() => { const seen = new Set(), out = []; document.querySelectorAll(".copy :is(${STATE.replace(/"/g, '\\"')})").forEach((el, i) => {
+              if (el.closest("[hidden], [inert]")) return; const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect(); if (!(r.width || p.width)) return;
+              if (el.matches("input[type=radio], input[type=checkbox]") && getComputedStyle(el).appearance !== "none" && r.width >= 8) return;  // native: the browser draws it
+              if (el.hasAttribute("aria-current") && !el.matches("a[href], button, input, [role], [tabindex]") && el.closest("ol, ul, nav") && el.closest("ol, ul, nav").querySelector("a[href]")) return;  // a plain current crumb among links
+              const k = el.tagName + "." + String(el.className).split(" ")[0] + (el.getAttribute("role") || ""); if (seen.has(k)) return; seen.add(k); el.setAttribute("data-sc", i); out.push([i, k]); }); return out; })()`);
+          const weak = [];
+          for (const [i, k] of items) {
+            const sel = `document.querySelector('[data-sc="${i}"]')`;
+            await pg.evaluate(`${sel}.scrollIntoView({ block: "center" })`); await sleep(40);
+            const reg = await pg.evaluate(`${REGION}(${sel})`); if (!reg) continue; const lk = await pg.evaluate(LOOK);
+            const onR = await pg.shot(reg), onL = await pg.shot(lk);
+            await pg.evaluate(`(el => { const peer = el.matches("input[type=radio][name]") && [...document.querySelectorAll('input[type=radio]')].find(p => p !== el && p.name === el.name && !p.disabled);
+              if (peer) peer.checked = true;  // a radio is switched off by choosing another, as a person would (a sliding pill moves)
+              else if (el.matches("input")) el.checked = false; else if (el.hasAttribute("aria-current")) el.removeAttribute("aria-current"); else for (const a of ["aria-selected", "aria-pressed", "aria-checked"]) if (el.hasAttribute(a)) el.setAttribute(a, "false");
+              [...el.classList].filter(c => /(--|^is-)(current|active|selected|checked|on|pressed)$/.test(c)).forEach(c => el.classList.remove(c)); })(${sel})`);
+            await sleep(60);
+            const nR = await ratio(onR, await pg.shot(reg));
+            const n = nR >= 20 ? nR : Math.max(nR, await ratio(onL, await pg.shot(lk)));
+            if (n < 20) weak.push(`${k} (${n} px)`);
+          }
+          out.push({ look: `${theme} ${slug}/${id}`, pass: !weak.length, detail: weak.length ? "under 3:1: " + weak.join(", ") : `${items.length} state item(s) ok` });
+        }
+      }
+      await pg.close();
+    }
+    return out;
+  },
+
   // FG-10 (2.4.7): an invalid field still shows where focus is. Pixels, so focus drawn on ::before/::after counts: with
   // the field filled (floating labels stay put), count the pixels that change by 3:1 or more when the field takes
   // keyboard focus, valid and invalid. The invalid change must be at least half the valid one and at least 100 px.

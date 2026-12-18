@@ -931,7 +931,7 @@ def _stat_odometer():
 .{b}__period {{ display: inline-flex; padding: 2px; border-radius: 8px; background: var(--bg-2, #f4f5f7); }}
 .{b}__opt {{ position: relative; padding: 2px 8px; border-radius: 6px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }}
 .{b}__opt:hover {{ color: var(--fg, #111318); }}
-.{b}__opt:has(:checked) {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }}
+.{b}__opt:has(:checked) {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)), 0 0 0 1px var(--muted, #666e7b); }}
 .{b}__opt:has(:focus-visible) {{ {FOCUS} }}
 {_hide(b)}
 .{b}__value {{ display: flex; margin: 10px 0 4px; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }}
@@ -967,7 +967,7 @@ def _stat_liquid():
 .{b}__period {{ display: inline-flex; padding: 2px; border-radius: 8px; background: var(--bg-2, #f4f5f7); }}
 .{b}__opt {{ position: relative; padding: 2px 8px; border-radius: 6px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; cursor: pointer; }}
 .{b}__opt:hover {{ color: var(--fg, #111318); }}
-.{b}__opt:has(:checked) {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); }}
+.{b}__opt:has(:checked) {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)), 0 0 0 1px var(--muted, #666e7b); }}
 .{b}__opt:has(:focus-visible) {{ {FOCUS} }}
 {_hide(b)}
 .{b}__body {{ display: flex; align-items: center; gap: 16px; margin-top: 14px; }}

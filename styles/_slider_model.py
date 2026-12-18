@@ -45,7 +45,7 @@ LOOKS = [
         ".{c} { --_fill: var(--fg, #111318); }"],
      note="The page's ink as the fill, for products that keep the accent for actions; the thumb's ring holds 3:1 on both themes."),
     dict(id="hairline", name="Hairline", family="Neutral", rules=[
-        ".{c} { --_th: 2px; --_k: 16px; --_fill: var(--fg, #111318); --_rail: color-mix(in srgb, var(--muted, #666e7b) 60%, var(--bg, #fff)); }",
+        ".{c} { --_th: 2px; --_k: 16px; --_fill: var(--fg, #111318); --_rail: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); --_edge: transparent; }",  # a 2px line: its colour is the 3:1
         *_thumb("{c}", "background: var(--fg, #111318); border: 0;")],
      note="A two-pixel line and a small solid thumb: for dense panels and filters. The whole row is still the hit area."),
     dict(id="notch", name="Notch", family="Shape", rules=[
@@ -77,7 +77,7 @@ def look_css(L):
         f".{c}__value {{ flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }}",
         f".{c}__row {{ display: flex; align-items: center; gap: 12px; }}",
         f".{c}__control {{ position: relative; flex: 1; min-width: 0; height: var(--_h); }}",
-        f".{c}__control::before {{ content: \"\"; position: absolute; inset-inline: 0; top: 50%; height: var(--_th); margin-top: calc(var(--_th) / -2); box-sizing: border-box; border-radius: 999px; background: linear-gradient(var(--_to), var(--_rail) {a}, var(--_fill) 0, var(--_fill) {b}, var(--_rail) 0); }}",
+        f".{c}__control::before {{ content: \"\"; position: absolute; inset-inline: 0; top: 50%; height: var(--_th); margin-top: calc(var(--_th) / -2); box-sizing: border-box; border-radius: 999px; background: linear-gradient(var(--_to), var(--_rail) {a}, var(--_fill) 0, var(--_fill) {b}, var(--_rail) 0); box-shadow: inset 0 0 0 1px var(--_edge, color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff))); }}",  # FG-11: the rail's extent at 3:1, the fill stays distinct
         f".{c}__input {{ -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }}",
         f".{c}--range .{c}__input {{ pointer-events: none; }}",
         f".{c}__input::-webkit-slider-runnable-track {{ height: 100%; background: transparent; }}",

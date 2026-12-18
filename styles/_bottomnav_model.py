@@ -59,7 +59,7 @@ LOOKS = [
         ".{c}__link:hover{L} { color: var(--fg, #111318); }",
         ".{c}__link:active{L} { opacity: .6; }",
         ".{c}__link[aria-current] { color: color-mix(in srgb, var(--accent, #2f62e8) 85%, var(--fg, #111318)); }",
-        ".{c}__link[aria-current] .{c}__icon { fill: currentColor; fill-opacity: .22; stroke-width: 2.2; }",
+        ".{c}__link[aria-current] .{c}__icon { fill: currentColor; fill-opacity: 1; stroke-width: 2.2; }  /* FG-11: a solid glyph marks the page at 3:1 */",
         ".{c}__fab { width: 44px; height: 44px; margin-top: -16px; box-shadow: 0 2px 6px -1px rgb(16 24 40 / .25), 0 0 0 4px var(--_bar); }"],
      note="iOS-style: no shape behind the icon; the current icon fills in, thickens and turns bold in the accent, and a press dims the item. Feels native on iPhone."),
     dict(id="floating", name="Floating dock", family="Floating", rules=[

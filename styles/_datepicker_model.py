@@ -140,7 +140,7 @@ def look_css(L):
         f'.{c}__day[aria-disabled="true"] {{ color: var(--muted, #666e7b); text-decoration: line-through; opacity: .55; cursor: not-allowed; }}',
         f"{sel} {{ background: var(--_sel, var(--accent, #2f62e8)); color: var(--_on, var(--on-accent, #fff)); font-weight: 600; }}",
         # a range: the ends are filled, the days between sit on a band that runs through the cells
-        f".{c}__cell--in {{ background: {band}; }}",
+        f".{c}__cell--in {{ background: {band}; box-shadow: inset 0 1px 0 var(--accent, #2f62e8), inset 0 -1px 0 var(--accent, #2f62e8); }}",  # FG-11: the band is 1.21:1; its edges hold 3:1
         f".{c}__cell--start {{ background: linear-gradient(to right, transparent 50%, {band} 50%); }}",
         f".{c}__cell--end {{ background: linear-gradient(to left, transparent 50%, {band} 50%); }}",
         f".{c}__cell--start.{c}__cell--end {{ background: none; }}",

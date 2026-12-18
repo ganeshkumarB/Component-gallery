@@ -97,11 +97,11 @@ PATTERNS = [
 </label>''',
         css=f'''.toggle-sun-moon {{ position: relative; display: inline-flex; align-items: center; gap: 12px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; user-select: none; }}
 {_hide("toggle-sun-moon")}
-.toggle-sun-moon__track {{ position: relative; flex: none; box-sizing: border-box; width: 56px; height: 30px; overflow: hidden; border: 1px solid #7fa6d9; border-radius: 15px; background: #cfe3fb; transition: background-color .2s, border-color .2s; }}
+.toggle-sun-moon__track {{ position: relative; flex: none; box-sizing: border-box; width: 56px; height: 30px; overflow: hidden; border: 1px solid #5a7fb5; border-radius: 15px; background: #cfe3fb; transition: background-color .2s, border-color .2s; }}
 .toggle-sun-moon__track::before {{ content: ""; position: absolute; top: 7px; left: 34px; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 8px 6px 0 0 #fff, 4px 14px 0 -0.5px #fff, 12px 1px 0 -0.5px #fff; opacity: 0; transition: opacity .2s; }}
-.toggle-sun-moon__track::after {{ content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #f6b73c; box-shadow: 0 0 0 4px rgba(246, 183, 60, .35); transition: transform .2s, background-color .2s, box-shadow .2s; }}
+.toggle-sun-moon__track::after {{ content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #f6b73c; box-shadow: inset 0 0 0 1.5px #a16207, 0 0 0 4px rgba(246, 183, 60, .35); transition: transform .2s, background-color .2s, box-shadow .2s; }}
 .toggle-sun-moon:hover .toggle-sun-moon__track::after {{ box-shadow: 0 0 0 6px rgba(246, 183, 60, .35); }}
-.toggle-sun-moon__input:checked + .toggle-sun-moon__track {{ background: #1b2440; border-color: #3a4870; }}
+.toggle-sun-moon__input:checked + .toggle-sun-moon__track {{ background: #1b2440; border-color: #5a7fb5; }}
 .toggle-sun-moon__input:checked + .toggle-sun-moon__track::before {{ opacity: 1; }}
 .toggle-sun-moon__input:checked + .toggle-sun-moon__track::after {{ transform: translateX(26px); background: #eef2fb; box-shadow: inset -6px 3px 0 0 #b9c4e0; }}
 .toggle-sun-moon:hover .toggle-sun-moon__input:checked + .toggle-sun-moon__track::after {{ box-shadow: inset -6px 3px 0 0 #b9c4e0, 0 0 0 4px rgba(238, 242, 251, .2); }}
@@ -152,7 +152,7 @@ PATTERNS = [
 .toggle-neon-glow__input:checked + .toggle-neon-glow__track {{ border-color: #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, .45), inset 0 0 8px rgba(34, 211, 238, .25); }}
 .toggle-neon-glow__input:checked + .toggle-neon-glow__track::after {{ transform: translateX(22px); background: #67e8f9; box-shadow: 0 0 8px 2px rgba(34, 211, 238, .7); }}
 .toggle-neon-glow:hover .toggle-neon-glow__input:checked + .toggle-neon-glow__track {{ box-shadow: 0 0 14px rgba(34, 211, 238, .6), inset 0 0 8px rgba(34, 211, 238, .25); }}
-.toggle-neon-glow__input:focus-visible + .toggle-neon-glow__track {{ outline: 2px solid #22d3ee; outline-offset: 2px; }}
+.toggle-neon-glow__input:focus-visible + .toggle-neon-glow__track {{ outline: 2px solid color-mix(in srgb, #22d3ee 60%, var(--fg, #111318)); outline-offset: 2px; }}
 .toggle-neon-glow__input:disabled + .toggle-neon-glow__track {{ opacity: .5; cursor: not-allowed; }}''',
         note="Always-dark track with a cyan glow when on; its own palette, so it works on either canvas but belongs in dark, media or developer UIs.",
     ),

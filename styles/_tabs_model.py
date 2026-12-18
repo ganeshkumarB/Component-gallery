@@ -80,7 +80,7 @@ LOOKS = [
         ".{c}__list { display: inline-flex; max-width: 100%; box-sizing: border-box; padding: 2px; border-radius: 9px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); vertical-align: top; }",
         ".{c}__tab { min-width: 72px; border-radius: 7px; color: var(--fg, #111318); }",
         '.{c}__tab + .{c}__tab::before { content: ""; position: absolute; inset-inline-start: -.5px; top: 25%; bottom: 25%; width: 1px; background: var(--line, #e5e7eb); }',
-        '.{c}__tab[aria-selected="true"] { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .08); }',
+        '.{c}__tab[aria-selected="true"] { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px var(--muted, #666e7b); }  /* FG-11: the chip needs a 3:1 edge on the track */',
         '.{c}__tab[aria-selected="true"]::before, .{c}__tab[aria-selected="true"] + .{c}__tab::before { opacity: 0; }',
         ".{c}__tab:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 5%, transparent); }",
         ".{c}__tab:active{L} { opacity: .7; }"],
@@ -88,7 +88,7 @@ LOOKS = [
     dict(id="boxed", name="Boxed", family="Contained", geo=(38, 14, 13), rules=[
         ".{c}__list { gap: 2px; padding-inline: 8px; box-shadow: inset 0 -1px 0 var(--line, #e5e7eb); }",
         ".{c}__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }",
-        '.{c}__tab[aria-selected="true"] { border-color: var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--fg, #111318); }',
+        '.{c}__tab[aria-selected="true"] { border-color: var(--muted, #666e7b); background: var(--bg, #fff); color: var(--fg, #111318); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
         ".{c}__tab:active{L} { background: var(--line, #e5e7eb); }",
         ".{c}__panel { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg, #fff); }",

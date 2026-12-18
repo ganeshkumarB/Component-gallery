@@ -75,7 +75,7 @@ PATTERNS = [
 </label>''',
         css='''.input-mono-token { display: grid; gap: 6px; width: 240px; color: var(--fg, #111318); }
 .input-mono-token__text { font-size: 13px; font-weight: 500; line-height: 1.2; }
-.input-mono-token__field { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .01em; text-overflow: ellipsis; transition: border-color .15s, background-color .15s; }
+.input-mono-token__field { box-sizing: border-box; width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 6px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .01em; text-overflow: ellipsis; transition: border-color .15s, background-color .15s; }
 .input-mono-token__field::placeholder { color: var(--muted, #666e7b); }
 .input-mono-token__field:hover { border-color: var(--muted, #666e7b); }
 .input-mono-token__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-color: var(--accent, #2f62e8); background: var(--bg, #fff); }

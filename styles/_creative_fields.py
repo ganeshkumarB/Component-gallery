@@ -259,7 +259,7 @@ def _slider_base(b, k=20, h=28):
 .{b}__head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }}
 .{b}__name {{ font-weight: 600; }}
 .{b}__control {{ position: relative; display: block; height: var(--_h); }}
-.{b}__control::before {{ content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) {at}, var(--_rail) 0); }}
+.{b}__control::before {{ content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) {at}, var(--_rail) 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); }}
 .{b}__input {{ -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }}
 .{b}__input::-webkit-slider-runnable-track {{ height: 100%; background: transparent; }}
 .{b}__input::-moz-range-track {{ height: 100%; background: transparent; }}

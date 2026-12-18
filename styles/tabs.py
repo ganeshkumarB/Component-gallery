@@ -79,7 +79,7 @@ PATTERNS = [
         css='''.tabs-closable-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }
 .tabs-closable-tabs__item { position: relative; display: inline-flex; align-items: center; border-radius: 7px; transition: background-color .15s; }
 .tabs-closable-tabs__item:hover { background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
-.tabs-closable-tabs__item:has(.tabs-closable-tabs__tab[aria-selected="true"]) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--line, #e5e7eb); }
+.tabs-closable-tabs__item:has(.tabs-closable-tabs__tab[aria-selected="true"]) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--muted, #666e7b); }
 .tabs-closable-tabs__tab { height: 32px; padding: 0 6px 0 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; border-radius: 7px; }
 .tabs-closable-tabs__tab[aria-selected="true"] { color: var(--fg, #111318); }
 .tabs-closable-tabs__close { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 5px; border: 0; border-radius: 5px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
@@ -115,7 +115,7 @@ PATTERNS = [
         html=tabs("dot-indicator", ["Today", "This week", "This month", "All time"], 1, "Period"),
         css='''.tabs-dot-indicator { display: flex; gap: 12px; }
 .tabs-dot-indicator__tab { position: relative; padding: 8px 6px 18px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
-.tabs-dot-indicator__tab::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, #2f62e8); transform: translate(-50%, 4px); opacity: 0; transition: opacity .15s, transform .15s; }
+.tabs-dot-indicator__tab::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #2f62e8); transform: translate(-50%, 4px); opacity: 0; transition: opacity .15s, transform .15s; }
 .tabs-dot-indicator__tab:hover { color: var(--fg, #111318); }
 .tabs-dot-indicator__tab[aria-selected="true"] { color: var(--fg, #111318); }
 .tabs-dot-indicator__tab[aria-selected="true"]::after { opacity: 1; transform: translate(-50%, 0); }
@@ -149,7 +149,7 @@ PATTERNS = [
   <label class="tabs-slide-segment__opt"><input class="tabs-slide-segment__input" type="radio" name="tabs-slide-segment"><span class="tabs-slide-segment__text">Yearly</span></label>
 </div>''',
         css=f'''.tabs-slide-segment {{ position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 8px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); color: var(--fg, #111318); font-size: 13px; font-weight: 500; line-height: 1; user-select: none; }}
-.tabs-slide-segment::before {{ content: ""; position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 0 0 1px var(--line, #e5e7eb); transition: transform .2s ease-out; }}
+.tabs-slide-segment::before {{ content: ""; position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .15), 0 0 0 1px var(--muted, #666e7b); transition: transform .2s ease-out; }}
 .tabs-slide-segment:has(.tabs-slide-segment__opt:last-child .tabs-slide-segment__input:checked)::before {{ transform: translateX(100%); }}
 .tabs-slide-segment__opt {{ position: relative; display: block; cursor: pointer; }}
 {_hide("tabs-slide-segment")}

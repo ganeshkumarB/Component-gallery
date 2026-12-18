@@ -76,7 +76,7 @@ LOOKS = [
         ".{c}__grid .{c}__day, .{c}__week { border-width: 2px; }",
         ".{c}__day--weekend { --_wk: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); }",
         ".{c}__btn, .{c}__view { border-width: 2px; box-shadow: 2px 2px 0 var(--fg, #111318); }",
-        ".{c}__date[aria-current=\"date\"] { background: #111; color: #fde047; }",
+        ".{c}__date[aria-current=\"date\"] { background: #111; color: #fde047; box-shadow: inset 0 0 0 2px #fde047; }",
         ".{c}__event--allday, .{c}__slots .{c}__event { --_fill: color-mix(in srgb, var(--_cat) 22%, var(--bg, #ffffff)); border-inline-start: 4px solid var(--fg, #111318); }"],
      note="A frame, a hard shadow, a black-and-yellow today and its own colours in light mode and the page's in dark mode: internal tools with a playful brand."),
 ]

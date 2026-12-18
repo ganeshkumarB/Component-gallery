@@ -96,8 +96,8 @@ PATTERNS = [
         ], "Slides"),
         css='''.pager-dots-indicator { display: inline-flex; align-items: center; gap: 4px; padding: 4px; }
 .pager-dots-indicator__dot { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.pager-dots-indicator__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: var(--muted, #666e7b); opacity: .4; transform: translate(-50%, -50%); transition: width .2s ease-out, opacity .15s, background-color .15s; }
-.pager-dots-indicator__dot:hover::before { opacity: .8; }
+.pager-dots-indicator__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; background: var(--muted, #666e7b); opacity: .75; transform: translate(-50%, -50%); transition: width .2s ease-out, opacity .15s, background-color .15s; }
+.pager-dots-indicator__dot:hover::before { opacity: 1; }
 .pager-dots-indicator__dot:active::before { transform: translate(-50%, -50%) scale(.85); }
 .pager-dots-indicator__dot[aria-current="page"]::before { width: 20px; background: var(--fg, #111318); opacity: 1; }
 .pager-dots-indicator__dot:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-radius: 12px; }
@@ -203,7 +203,7 @@ PATTERNS = [
 .pager-dense-footer__gap {{ display: inline-grid; place-items: center; min-width: 18px; color: var(--muted, #666e7b); font-size: 12px; }}
 .pager-dense-footer__btn:hover:not(:disabled) {{ background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg-2, #f4f5f7)); }}
 .pager-dense-footer__btn:active:not(:disabled) {{ background: color-mix(in srgb, var(--fg, #111318) 14%, var(--bg-2, #f4f5f7)); }}
-.pager-dense-footer__btn[aria-current="page"] {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 0 0 1px var(--line, #e5e7eb); font-weight: 600; }}
+.pager-dense-footer__btn[aria-current="page"] {{ background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 0 0 1px var(--muted, #666e7b); font-weight: 600; }}
 .pager-dense-footer__btn:disabled {{ color: var(--muted, #666e7b); opacity: .45; cursor: not-allowed; }}
 .pager-dense-footer__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}''',
         note="A 30px bar for dense admin tables: 26px cells, 12px figures, the current page lifted on a white tile. The bar takes the raised surface colour so it separates from table rows.",

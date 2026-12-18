@@ -86,7 +86,7 @@ PATTERNS = [
 .alert-banner-maintenance__text strong {{ font-weight: 600; }}
 .alert-banner-maintenance__link {{ display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }}
 .alert-banner-maintenance__link:hover {{ text-decoration-thickness: 2px; color: #92400e; }}
-.alert-banner-maintenance__link:focus-visible {{ {_FOCUS} border-radius: 2px; }}''',
+.alert-banner-maintenance__link:focus-visible {{ {_FOCUS} border-radius: 2px; outline-color: #2f62e8; }}''',
         note="Full-width strip with top and bottom hairlines only, so it docks under an app header. The link is a real button styled as text: it opens a panel, it does not navigate.",
     ),
     dict(

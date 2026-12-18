@@ -80,7 +80,7 @@ LOOKS = [
     dict(id="quiet", name="Quiet", family="Flat", geo=(32, 6), rules=[
         ".{c}__btn:hover{U} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__btn:active{U} { background: var(--line, #e5e7eb); }",
-        ".{c}__btn{P} { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); border-color: color-mix(in srgb, var(--fg, #111318) 22%, transparent); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1); }",
+        ".{c}__btn{P} { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); border-color: var(--muted, #666e7b); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .1); }",
         ".{c}__btn{P}:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 15%, transparent); }"],
      note="Borderless buttons straight on the page, for document editors where the bar should recede while people write. Pressed adds a fill and an edge, not just a tint."),
     dict(id="framed", name="Framed", family="Flat", geo=(32, 5), rules=[
@@ -106,7 +106,7 @@ LOOKS = [
         ".{c}__bar { padding: calc(3px * var(--_k)); border-radius: 10px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }",
         ".{c}__btn:hover{U} { background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }",
         ".{c}__btn:active{U} { background: color-mix(in srgb, var(--fg, #111318) 13%, transparent); }",
-        ".{c}__btn{P} { background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 0 0 1px var(--line, #e5e7eb); }",
+        ".{c}__btn{P} { background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 0 0 1px var(--muted, #666e7b); }",
         ".{c}__btn{P}:hover{L} { background: var(--bg, #ffffff); }",
         ".{c}__select, .{c}__input { border-color: transparent; box-shadow: 0 0 0 1px var(--line, #e5e7eb); }"],
      note="A recessed track where pressed buttons rise as white chips, as in macOS. For settings panels and inspectors that already use segmented controls."),

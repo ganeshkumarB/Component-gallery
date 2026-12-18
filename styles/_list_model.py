@@ -155,6 +155,8 @@ def look_css(L):
         # one line each, cut with an ellipsis; the full text stays in the markup
         f".{c}__main {{ flex: 1; min-width: 0; }} .{c} :is(.{c}__primary, .{c}__secondary) {{ margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}",
         f".{c}__primary {{ color: var(--_fg); font-weight: 500; }} .{c}__secondary {{ color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }}",
+        # FG-11: on a selected row's tint the muted line drops to 4.47:1 in light; pull it toward the ink
+        f".{c}__row:has(.{c}__check:checked) .{c}__secondary {{ color: color-mix(in srgb, var(--_muted) 85%, var(--_fg)); }}",
         f".{c}__row--unread .{c}__primary {{ font-weight: 700; }} .{c}__dot {{ display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: {A}; vertical-align: 1px; }}",
         f".{c}__reason {{ margin: 2px 0 0; color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }} .{c}__reason svg {{ margin-inline-end: 6px; vertical-align: -2px; }}",
         f".{c}__row--off .{c}__primary {{ color: var(--_muted); }} .{c}__row--off .{c}__lead {{ opacity: .5; }}",

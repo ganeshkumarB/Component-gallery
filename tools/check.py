@@ -5,6 +5,8 @@ import importlib.util, re, sys
 from pathlib import Path
 
 import behaviour
+import rounding
+import rules
 import tokens
 
 TOKENS = tokens.load()
@@ -509,6 +511,10 @@ def check(path):
             warnings.append(f"{tag}: css is {lines} lines; keep styles compact (≤ 60 preferred)")
         if "px" not in css and "em" not in css:
             warnings.append(f"{tag}: css has no sizing at all; is it complete?")
+    # audit rules R1–R10 (tools/rules.py) on what the build ships: behaviour, then rounding, depth and motion
+    model_ids = {L["id"] for L in mod.MODEL.LOOKS} if hasattr(mod, "MODEL") else set()
+    e, w, _ = rules.report(slug, [dict(s, css=rounding.apply(s.get("css", ""))) for s in styles], model_ids)
+    errors += e; warnings += w
     for fam in comp["families"]:
         if fam not in families_used:
             warnings.append(f"family '{fam}' has no styles")

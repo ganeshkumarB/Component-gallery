@@ -1,0 +1,153 @@
+// Behaviour checks: copied looks mounted alone (docs/_host/blank.html, with their pattern script) and driven with real
+// pointer and keyboard input. One case per functional fix in the Phase 2 plan, written before the fix.
+//
+//   node tools/sweep/behaviour.mjs              run every case
+//   node tools/sweep/behaviour.mjs menu-repeat  run some
+//
+// A case listed in EXPECTED_FAIL is known broken: it reports XFAIL and doesn't fail the run. When its fix lands, the
+// case passes and reports XPASS, which DOES fail the run until the entry is removed in the same commit (so a fixed
+// bug can't quietly come back). Any other failure fails the run.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { args, browser, serve, sleep, DOCS, hostPages } from "./lib.mjs";
+
+const A = args();
+const EXPECTED_FAIL = {
+  "menu-repeat": "FG-03",
+  "datepicker-copy": "FG-08",
+  "filter-clear": "FG-06",
+  "burst-save-name": "FG-06",
+  "toast-pause": "FG-06",
+  "calendar-more-focus": "FG-06",
+};
+
+const data = slug => JSON.parse(readFileSync(join(DOCS, slug, "styles.json"), "utf8"));
+const looksWith = (slug, test) => Object.entries(data(slug).styles).filter(([, s]) => test(s.html, s.css)).map(([id]) => id);
+
+let BASE; const pageErrors = [];
+async function mount(pg, slug, id, copies = 1, width = "") {
+  if (pg.errors.length) pageErrors.push(...pg.errors.map(e => `${slug}: ${e}`));
+  const d = data(slug), s = d.styles[id];
+  await pg.goto(BASE + "_host/blank.html", 50);
+  await pg.evaluate(`(async () => {
+    const st = document.createElement("style"); st.textContent = ${JSON.stringify(s.css)}; document.head.append(st);
+    const host = document.getElementById("host");
+    for (let i = 0; i < ${copies}; i++) { const c = document.createElement("div"); c.className = "copy"; c.dataset.copy = i; c.style.marginBottom = "48px"; c.style.maxWidth = ${JSON.stringify(width)}; c.innerHTML = ${JSON.stringify(s.html)}; host.append(c); }
+    ${d.script ? `await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../assets/js/patterns/${d.script}"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });` : ""}
+  })()`, true);
+  await sleep(150);
+}
+const copy = i => `document.querySelectorAll(".copy")[${i}]`;
+
+const CASES = {
+  // FG-03: each copy's trigger opens its own menu; Esc returns focus to that trigger. Copied looks share fixed ids.
+  async "menu-repeat"(pg) {
+    const out = [];
+    for (const slug of ["menu", "split", "toolbar"]) for (const id of looksWith(slug, h => /aria-haspopup="menu"/.test(h))) {
+      await mount(pg, slug, id, 3, slug === "toolbar" ? "240px" : "");  // a toolbar shows its More menu only when it overflows
+      const T = i => `${copy(i)}.querySelector('[aria-haspopup="menu"]:not([role^="menuitem"])')`;
+      const state = () => pg.evaluate(`[0, 1, 2].map(i => { const t = ${T("i")}; const m = t && t.getAttribute("aria-controls") ? ${copy("i")}.querySelector('[id="' + t.getAttribute("aria-controls") + '"]') : null; return m ? m.hidden : null; })`);
+      const before = await state();
+      await pg.click(T(1)); await sleep(250);
+      const after = await state();
+      const own = before[1] !== after[1], others = before[0] === after[0] && before[2] === after[2];
+      let focusBack = true;
+      if (own && after[1] === false) { await pg.key("Escape"); await sleep(150); focusBack = await pg.evaluate(`document.activeElement === ${T(1)}`); }
+      out.push({ look: `${slug}/${id}`, pass: own && others && focusBack, detail: `menus hidden before ${JSON.stringify(before)} after ${JSON.stringify(after)}${focusBack ? "" : ", Esc did not return focus"}` });
+    }
+    return out;
+  },
+
+  // FG-08: the copy carries no hard-coded "today", starts closed, and an impossible date is reported as invalid.
+  async "datepicker-copy"(pg) {
+    const out = [];
+    const M = looksWith("datepicker", h => /role="grid"/.test(h));
+    for (const id of M) {
+      const html = data("datepicker").styles[id].html;
+      const pinned = /aria-current="date"/.test(html);
+      await mount(pg, "datepicker", id);
+      const open = await pg.evaluate(`(() => { const t = ${copy(0)}.querySelector("[aria-expanded]"); return t ? t.getAttribute("aria-expanded") : "none"; })()`);
+      const ph = await pg.evaluate(`(${copy(0)}.querySelector("input") || {}).placeholder || "DD/MM/YYYY"`);
+      const bad = /^[YJ]/i.test(ph) ? "2026/02/31" : /^M/i.test(ph) ? "02/31/2026" : "31/02/2026";
+      await pg.evaluate(`(() => { const f = ${copy(0)}.querySelector("input"); f.focus(); f.value = ""; })()`);
+      await pg.type(bad); await pg.key("Tab"); await sleep(150);
+      const invalid = await pg.evaluate(`(${copy(0)}.querySelector("input") || {}).getAttribute?.("aria-invalid")`);
+      const pass = !pinned && open !== "true" && invalid === "true";
+      out.push({ look: `datepicker/${id}`, pass, detail: `today pinned in markup: ${pinned}; trigger aria-expanded=${open}; after "${bad}" + Tab aria-invalid=${invalid}` });
+    }
+    return out;
+  },
+
+  // FG-06: Clear unchecks every chip and tells the page (a change event); a reset button re-checks the defaults instead.
+  async "filter-clear"(pg) {
+    await mount(pg, "filter", "jelly-chips");
+    await pg.evaluate(`window.__changes = 0; ${copy(0)}.addEventListener("change", () => window.__changes++); ${copy(0)}.addEventListener("input", () => window.__changes++);`);
+    await pg.click(`${copy(0)}.querySelector(".filter-jelly-chips__clear")`); await sleep(150);
+    const r = await pg.evaluate(`({ checked: ${copy(0)}.querySelectorAll("input:checked").length, changes: window.__changes })`);
+    return [{ look: "filter/jelly-chips", pass: r.checked === 0 && r.changes > 0, detail: `after Clear: ${r.checked} chip(s) still checked, ${r.changes} change event(s)` }];
+  },
+
+  // FG-06 (WCAG 2.5.3): the visible label, as a phrase, is part of the accessible name.
+  async "burst-save-name"(pg) {
+    await mount(pg, "filter", "burst-save");
+    const r = await pg.evaluate(`(() => { const lab = ${copy(0)}.querySelector(".filter-burst-save__save"), inp = lab.querySelector("input");
+      const vis = e => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && +s.opacity > .05 && b.width > 1 && b.height > 1; };
+      const shown = [...lab.querySelectorAll("*")].filter(e => !e.children.length && vis(e) && e.textContent.trim()).map(e => e.textContent.trim()).join(" ");
+      const name = inp.getAttribute("aria-label") || lab.textContent; const n = s => s.toLowerCase().replace(/\\s+/g, " ").trim();
+      return { shown, name, ok: !shown || n(name).includes(n(shown)) }; })()`);
+    return [{ look: "filter/burst-save", pass: r.ok, detail: `shows "${r.shown}", named "${r.name}"` }];
+  },
+
+  // FG-06 (WCAG 2.2.1): a timed toast with an action pauses while the pointer is on it.
+  async "toast-pause"(pg) {
+    await mount(pg, "alert", "toast-progress");
+    await sleep(600);
+    await pg.hover(`${copy(0)}.querySelector(".alert-toast-progress")`);
+    const read = () => pg.evaluate(`getComputedStyle(${copy(0)}.querySelector(".alert-toast-progress__bar")).transform`);
+    const a = await read(); await sleep(1500); const b = await read();
+    return [{ look: "alert/toast-progress", pass: a === b, detail: `bar while hovered: ${a} → ${b} after 1.5s` }];
+  },
+
+  // FG-06 (WCAG 2.4.3): opening "+N more" puts the revealed events next in focus order.
+  async "calendar-more-focus"(pg) {
+    const out = [];
+    for (const id of looksWith("calendar", h => /__more\b/.test(h))) {
+      await mount(pg, "calendar", id);
+      const sel = `${copy(0)}.querySelector('[class*="__more"][aria-expanded]')`;
+      if (!(await pg.evaluate(`!!${sel}`))) continue;
+      await pg.click(sel); await sleep(250);
+      const r = await pg.evaluate(`(() => { const more = ${sel}; const list = document.getElementById(more.getAttribute("aria-controls")) || more.closest("td,[role=gridcell]")?.querySelector('[class*="__events"]');
+        const first = list && list.querySelector("button,a[href],[tabindex]:not([tabindex='-1'])");
+        const a = document.activeElement;
+        return { expanded: more.getAttribute("aria-expanded"), inList: !!(list && list.contains(a)), after: !!(first && (more.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)), active: a && (a.className || a.tagName) }; })()`);
+      out.push({ look: `calendar/${id}`, pass: r.expanded === "true" && (r.inList || r.after), detail: `expanded=${r.expanded}; focus on ${String(r.active).split(" ")[0]}; revealed events ${r.after ? "follow" : "precede"} the button` });
+    }
+    return out;
+  },
+};
+
+async function main() {
+  hostPages();
+  const pick = A._.length ? A._ : Object.keys(CASES);
+  const srv = await serve(); BASE = srv.base; const b = await browser();
+  let failed = false;
+  try {
+    const pg = await b.page({ w: 1280, h: 900 });
+    for (const name of pick) {
+      let rows;
+      try { rows = await CASES[name](pg); } catch (e) { rows = [{ look: "-", pass: false, detail: "crashed: " + e.message }]; }
+      const pass = rows.length > 0 && rows.every(r => r.pass), xf = EXPECTED_FAIL[name];
+      const verdict = pass ? (xf ? "XPASS" : "PASS") : (xf ? "XFAIL" : "FAIL");
+      if (verdict === "FAIL" || verdict === "XPASS") failed = true;
+      console.log(`${verdict.padEnd(5)} ${name}${xf ? ` (${xf})` : ""}: ${rows.filter(r => r.pass).length}/${rows.length} looks pass`);
+      for (const r of rows) if (!r.pass || A.v) console.log(`        ${r.pass ? "ok  " : "fail"} ${r.look}: ${r.detail}`);
+      if (verdict === "XPASS") console.log(`        fixed: remove "${name}" from EXPECTED_FAIL in tools/sweep/behaviour.mjs`);
+      pageErrors.push(...pg.errors);
+      if (pageErrors.length) { failed = true; console.log(`        page errors (fail the run): ${pageErrors.slice(0, 3).join(" | ")}`); }
+      pageErrors.length = 0;
+    }
+    await pg.close();
+  } finally { await b.close(); srv.close(); }
+  process.exit(failed ? 1 : 0);
+}
+main().catch(e => { console.error(e); process.exit(1); });

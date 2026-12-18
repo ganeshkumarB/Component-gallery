@@ -26,6 +26,10 @@ src/assets/js/            gallery scripts; patterns/ holds the component scripts
 tokens/                   the design tokens (W3C format): primitives, light, dark
 tools/build.py            styles + src + tokens → docs/ (the site) and package/ (the npm folder)
 tools/check.py            validates every component; CI runs it on each pull request
+tools/rules.py            the audit rules R1–R10 the checker runs on shipped CSS (warn until fixed, then error)
+tools/lookdiff.py         which looks a change touched, against a git ref
+tools/hostpages.py        every look as copied code alone (docs/_host/, not committed)
+tools/sweep/              rendered checks in headless Chrome: sweep, pixel contrast, CSS validity, behaviour
 tools/templates.py        the page templates
 figma-plugin/             the Figma plugin; the build zips it with the tokens inside
 docs/                     the built site, served by GitHub Pages
@@ -47,6 +51,22 @@ docs/                     the built site, served by GitHub Pages
 3. Open the component page, open your look in the Inspector, and go through every state, light and dark, Narrow and Wide, and the edge cases tab.
 4. Add a line to `changelog.json` under the release that has no date yet.
 5. Commit `styles/`, `docs/`, `package/` and `changelog.json` together and open a pull request.
+
+## Checks for a fix
+
+A fix to a shared model, recipe or script can reach far more looks than it means to. Before committing one:
+
+```bash
+python3 tools/check.py && python3 tools/build.py
+python3 tools/lookdiff.py main --expect "list/brutalist,table/*"   # fails if anything else changed
+node tools/sweep/behaviour.mjs                                     # copied looks driven with pointer and keys
+node tools/sweep/sweep.mjs --compare                               # gallery pages: light, dark, phone
+node tools/sweep/sweep.mjs --host --compare                        # copied looks alone, incl. dark without color-scheme
+node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare     # contrast confirmed from screenshots
+node tools/sweep/css.mjs --compare                                 # every declaration a browser accepts
+```
+
+The sweeps need Node 22+ and Chrome (or `CHROME_PATH`). `--compare` exits 0 only when every run and every total had a baseline to compare with and none got worse; it exits 1 when a total in `tools/sweep/baseline.json` got worse, and 2 when it couldn't compare (a `--pages` run, a run or total the baseline lacks, or a page that could not be measured). A `--runs` subset is compared for the runs it measured and names the ones it makes no claim about. After a fix lowers a total, refresh it with `--write-baseline` (full runs only) in the same commit. `behaviour.mjs` lists known failures in `EXPECTED_FAIL`: they report XFAIL and pass; a case that starts passing reports XPASS and fails until its entry is removed with the fix. Add `--tabs` to measure the States, Edge cases and Guidelines tabs too, and `--runs forced` for Windows high contrast.
 
 ## Pull requests
 

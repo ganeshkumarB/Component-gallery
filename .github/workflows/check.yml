@@ -23,3 +23,40 @@ jobs:
         run: python3 tools/build.py
       - name: Check the built scripts parse
         run: for f in docs/assets/js/*.js docs/assets/js/patterns/*.js figma-plugin/code.js; do node --check "$f" || exit 1; done
+
+  # Rendered checks (tools/sweep/): the built site and the copied looks in headless Chrome, compared with the totals in
+  # tools/sweep/baseline.json. Reports only for now: it becomes blocking once the P1 fixes ship (Phase 2 plan, D6).
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build the site and the host pages
+        run: python3 tools/build.py && python3 tools/hostpages.py
+      - name: CSS every browser accepts
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/css.mjs --compare
+      - name: Behaviour of copied looks
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/behaviour.mjs
+      - name: Gallery pages
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/sweep.mjs --runs light,dark,phone,forced --compare
+      - name: Copied looks outside the gallery
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/sweep.mjs --host --runs host-light,host-dark,host-bare,host-narrow --compare
+      - name: Contrast confirmed from pixels
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sweep
+          path: tools/sweep/out/

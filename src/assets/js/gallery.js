@@ -222,6 +222,18 @@
     setTimeout(function () { pager.classList.remove("ug-busy"); pager.removeAttribute("aria-busy"); select(g, to); }, 420);
   });
 
+  /* copied code with fixed ids collides when it's pasted twice on one page (labels, aria-controls, menus):
+     one line names them. el gets the line, or is hidden when the code has none. */
+  window.UGIds = function (el, html) {
+    if (!el) return;
+    var seen = {}, ids = [], m, re = /\sid="([^"]+)"/g;
+    while ((m = re.exec(html || ""))) if (!seen[m[1]]) { seen[m[1]] = 1; ids.push(m[1]); }
+    el.textContent = ""; el.hidden = !ids.length; if (!ids.length) return;
+    var MAX = 8; el.appendChild(document.createTextNode("Uses ids: "));
+    ids.slice(0, MAX).forEach(function (id, i) { if (i) el.appendChild(document.createTextNode(", ")); var c = document.createElement("code"); c.textContent = id; el.appendChild(c); });
+    el.appendChild(document.createTextNode((ids.length > MAX ? " and " + (ids.length - MAX) + " more" : "") + ". Rename them if this look appears more than once on a page."));
+  };
+
   /* code dialog */
   var dlg = $(".code"), code = dlg && $("code", dlg), title = dlg && $(".code__title", dlg), note = dlg && $(".code__note", dlg), tabs = dlg ? $$(".code__tab", dlg) : [], copyBtn = dlg && $("[data-copy-active]", dlg), opener = null, current = null, lang = "html";
   function render() {
@@ -237,6 +249,7 @@
     current = Object.assign({}, current, { slug: k.length > 1 ? k[0] : window.UG && UG.component, sid: k.length > 1 ? k[1] : id });
     opener = from; title.textContent = current.name;
     if (current.note) { note.textContent = current.note; note.hidden = false; } else { note.hidden = true; }
+    window.UGIds($("[data-code-ids]", dlg), current.html);
     lang = "html"; render();
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     $(".code__pre", dlg).scrollTop = 0;

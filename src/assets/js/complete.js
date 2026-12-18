@@ -375,6 +375,7 @@
       var note = $("[data-insp-note]", insp);
       /* the note shows only when a part that needs the script is on and the code really uses it (Select all draws nothing for radios) */
       if (note) note.hidden = F ? !F.js : !((I.jsParts || []).some(function (p) { return p === "*" || parts.indexOf(p) > -1; }) && html.indexOf("data-ug=") > -1);
+      if (window.UGIds) UGIds($("[data-insp-ids]", insp), html);
       rewire();
       showCode();
     };

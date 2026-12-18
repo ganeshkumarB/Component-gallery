@@ -644,6 +644,7 @@ def code_dialog():
     <button class="side__btn" type="button" data-close aria-label="Close">{ico("x")}</button>
   </div>
   <p class="code__note" hidden></p>
+  <p class="code__note" data-code-ids hidden></p>
   <pre class="code__pre" tabindex="0"><code></code></pre>
 </dialog>'''
 

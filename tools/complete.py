@@ -354,6 +354,7 @@ def page(comp, comps, B):
             {js_note}
             <button class="act" type="button" data-insp-copy aria-label="Copy the code shown">{ico("copy")}<span>Copy</span></button>
           </div>
+          <p class="insp__ids" data-insp-ids hidden></p>
           <pre class="insp__pre" id="insp-code" role="tabpanel" aria-labelledby="insp-tab-html" tabindex="0"><code data-insp-code>{esc(first)}</code></pre>
         </div>
       </div>

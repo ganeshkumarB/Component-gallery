@@ -129,6 +129,7 @@ export async function browser() {
         await Promise.race([loaded, sleep(20000)]);
         await sleep(settle);
       },
+      async move(x, y) { await S("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }); },
       async hover(sel) { const c = await center(sel); if (!c) return false; await S("Input.dispatchMouseEvent", { type: "mouseMoved", x: c[0], y: c[1] }); return true; },
       async click(sel) {
         const c = await center(sel); if (!c) return false;

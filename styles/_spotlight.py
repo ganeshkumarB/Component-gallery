@@ -361,8 +361,9 @@ _add("tooltip", "spotlight", "Spotlight readout", ["dark", "glow", "chart", "val
 .{b}__dot {{ width: 8px; height: 8px; border-radius: 50%; background: var(--_a); box-shadow: 0 0 0 3px {mix(30)}, 0 0 12px {mix(70)}; }}
 .{b}__trigger:focus-visible {{ outline: 2px solid {RING}; outline-offset: 2px; }}
 .{b}__trigger:disabled {{ opacity: .45; cursor: not-allowed; }}
-.{b}__bubble {{ position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 2; display: grid; gap: 1px; width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px; {PLATE} box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .8); font-size: 12px; line-height: 1.4; text-align: start; translate: -50% 4px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, translate .15s; }}
+.{b}__bubble {{ position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 2; display: grid; gap: 1px; width: max-content; max-width: 220px; padding: 8px 12px; border-radius: 10px; {PLATE} box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .8); font-size: 12px; line-height: 1.4; text-align: start; translate: -50% 4px; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s, translate .15s; }}
 .{b}:hover .{b}__bubble, .{b}:focus-within .{b}__bubble {{ translate: -50% 0; opacity: 1; visibility: visible; }}
+.{b}__bubble::before {{ content: ""; position: absolute; inset: -14px; z-index: -1; }}
 .{b}__key {{ color: #a1a1aa; font-size: 11px; }}
 .{b}__value {{ font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__bubble {{ translate: -50% 0; transition: opacity .15s, visibility .15s; }} }}''',

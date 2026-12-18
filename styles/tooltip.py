@@ -38,7 +38,10 @@ def _show(base, part="__bubble", extra=""):
 
 def _note(base):
     return f"Remove {base}--open: the tooltip shows on hover and focus."
-HIDDEN = "opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s;"
+HIDDEN = "opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;"
+# FG-13 (1.4.13): an invisible frame round the bubble covers the gap to the trigger, so the pointer can move onto it
+def _bridge(base, pseudo="::before"):
+    return f'.{base}__bubble{pseudo} {{ content: ""; position: absolute; inset: -14px; z-index: -1; }}'
 
 
 LOOK_STYLES = [
@@ -61,7 +64,8 @@ PATTERNS = [
 {_trigger("tip-dark-compact")}
 .tip-dark-compact__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-dark-compact__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
-{_show("tip-dark-compact")}''',
+{_show("tip-dark-compact")}
+{_bridge("tip-dark-compact")}''',
         note=_note("tip-dark-compact"),
     ),
     dict(
@@ -76,7 +80,8 @@ PATTERNS = [
         css=f'''.tip-glass {{ position: relative; display: inline-flex; }}
 {_trigger("tip-glass")}
 .tip-glass__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 14%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 12px; line-height: 1.4; white-space: nowrap; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .35), inset 0 1px 0 color-mix(in srgb, var(--bg, #fff) 60%, transparent); {HIDDEN} }}
-{_show("tip-glass")}''',
+{_show("tip-glass")}
+{_bridge("tip-glass")}''',
         note=_note("tip-glass") + " The blur only shows over content; on a plain canvas it reads as a soft light tooltip.",
     ),
     dict(
@@ -90,9 +95,10 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-scale-in {{ position: relative; display: inline-flex; }}
 {_trigger("tip-scale-in")}
-.tip-scale-in__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) scale(.85); transform-origin: 50% calc(100% + 5px); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, transform .15s cubic-bezier(.2, .8, .2, 1); }}
+.tip-scale-in__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) scale(.85); transform-origin: 50% calc(100% + 5px); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s, transform .15s cubic-bezier(.2, .8, .2, 1); }}
 .tip-scale-in__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
 {_show("tip-scale-in", extra="transform: translateX(-50%) scale(1); ")}
+{_bridge("tip-scale-in")}
 @media (prefers-reduced-motion: reduce) {{ .tip-scale-in__bubble {{ transform: translateX(-50%); transition: opacity .15s, visibility .15s; }} }}''',
         note=_note("tip-scale-in") + " The origin sits at the arrow tip, so the bubble grows out of the trigger.",
     ),
@@ -117,7 +123,8 @@ PATTERNS = [
 .tip-hover-card__meta {{ display: flex; flex-direction: column; gap: 1px; }}
 .tip-hover-card__name {{ font: inherit; font-weight: 600; font-size: 13px; line-height: 1.3; }}
 .tip-hover-card__role {{ color: var(--muted, #666e7b); }}
-{_show("tip-hover-card")}''',
+{_show("tip-hover-card")}
+{_bridge("tip-hover-card")}''',
         note=_note("tip-hover-card") + " A name as the trigger, the card below it; in a product the card often holds a Message action too.",
     ),
     dict(
@@ -125,8 +132,8 @@ PATTERNS = [
         name="Popover close",
         family="Pattern",
         tags=["popover", "header", "dismiss"],
-        html='''<span class="tip-popover tip-popover--open">
-  <button class="tip-popover__trigger" type="button">Seats: 8 of 10</button>
+        html='''<span class="tip-popover">
+  <button class="tip-popover__trigger" type="button" aria-expanded="true">Seats: 8 of 10</button>
   <span class="tip-popover__bubble" role="dialog" aria-label="About seats">
     <span class="tip-popover__head"><strong class="tip-popover__title">Seats</strong><button class="tip-popover__close" type="button" aria-label="Close">×</button></span>
     <span class="tip-popover__text">Two seats are still free.</span>
@@ -137,20 +144,20 @@ PATTERNS = [
 .tip-popover__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 6px 6px 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; text-align: left; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
 .tip-popover__head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
 .tip-popover__title {{ font: inherit; font-weight: 600; font-size: 13px; line-height: 1.3; }}
-.tip-popover__close {{ display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 400; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }}
+.tip-popover__close {{ display: inline-grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 400; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }}
 .tip-popover__close:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}
 .tip-popover__close:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}
 .tip-popover__text {{ color: var(--muted, #666e7b); padding-right: 4px; }}
-{_show("tip-popover")}''',
-        note=_note("tip-popover") + " Uses role=dialog, not tooltip, because it holds a button; wire the close to remove the open state.",
+.tip-popover:has(> .tip-popover__trigger[aria-expanded="true"]) .tip-popover__bubble, .tip-popover--open .tip-popover__bubble {{ opacity: 1; visibility: visible; }}''',
+        note="Opens on click, not hover, because it holds a button: the trigger carries aria-expanded (set it to false to ship it closed). tooltip.js toggles it, and the close button or Esc shuts it and returns focus to the trigger. Uses role=dialog, not tooltip.",
     ),
     dict(
         id="coachmark",
         name="Coachmark",
         family="Pattern",
         tags=["onboarding", "accent", "cta"],
-        html='''<span class="tip-coachmark tip-coachmark--open">
-  <button class="tip-coachmark__trigger" type="button">Columns</button>
+        html='''<span class="tip-coachmark">
+  <button class="tip-coachmark__trigger" type="button" aria-expanded="true">Columns</button>
   <span class="tip-coachmark__bubble" role="dialog" aria-label="Tip">
     <span class="tip-coachmark__text">New: drag to reorder columns</span>
     <button class="tip-coachmark__cta" type="button">Got it</button>
@@ -163,8 +170,8 @@ PATTERNS = [
 .tip-coachmark__cta {{ height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--on-accent, #fff); color: var(--accent, #2f62e8); font: inherit; font-weight: 600; font-size: 12px; line-height: 1; cursor: pointer; transition: opacity .15s; }}
 .tip-coachmark__cta:hover {{ opacity: .9; }}
 .tip-coachmark__cta:focus-visible {{ outline: 2px solid var(--on-accent, #fff); outline-offset: 2px; }}
-{_show("tip-coachmark")}''',
-        note=_note("tip-coachmark") + " Show once per user; the button dismisses it and should record that.",
+.tip-coachmark:has(> .tip-coachmark__trigger[aria-expanded="true"]) .tip-coachmark__bubble, .tip-coachmark--open .tip-coachmark__bubble {{ opacity: 1; visibility: visible; }}''',
+        note="Opens on click, not hover: the trigger carries aria-expanded (ship it false, or set it true once for a new user). tooltip.js toggles it; Got it or Esc closes it and returns focus to the trigger. Show once per user and record the dismissal.",
     ),
     dict(
         id="step-counter",
@@ -180,7 +187,8 @@ PATTERNS = [
 .tip-step-counter__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-step-counter__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
 .tip-step-counter__count {{ padding: 3px 6px; border-radius: 4px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }}
-{_show("tip-step-counter")}''',
+{_show("tip-step-counter")}
+{_bridge("tip-step-counter")}''',
         note=_note("tip-step-counter") + " For guided tours: the count tells people how much is left before they commit.",
     ),
     dict(
@@ -196,7 +204,8 @@ PATTERNS = [
 .tip-definition__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}
 .tip-definition__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-definition__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
-.tip-definition__term:hover .tip-definition__bubble, .tip-definition__term:focus-within .tip-definition__bubble, .tip-definition--open .tip-definition__bubble {{ opacity: 1; visibility: visible; }}''',
+.tip-definition__term:hover .tip-definition__bubble, .tip-definition__term:focus-within .tip-definition__bubble, .tip-definition--open .tip-definition__bubble {{ opacity: 1; visibility: visible; }}
+{_bridge("tip-definition")}''',
         note=_note("tip-definition") + " The term is a button, not an abbr, so keyboard users can reach it.",
     ),
 ]

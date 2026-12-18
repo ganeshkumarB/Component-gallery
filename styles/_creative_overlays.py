@@ -943,14 +943,15 @@ def _drawer_burst():
 
 # ------------------------------------------------------------------ tooltips
 
-def _tip_base(b):
+def _tip_base(b, bridge="::before"):  # FG-13: the bridge covers the gap so the pointer can move onto the bubble
     return f'''.{b} {{ position: relative; display: inline-flex; }}
 .{b}__trigger {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}
 .{b}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}
 .{b}__trigger:focus-visible {{ {RING} }}
 .{b}__trigger:disabled {{ opacity: .45; cursor: not-allowed; }}
-.{b}__bubble {{ position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }}
-.{b}:is(:hover, :focus-within) .{b}__bubble {{ opacity: 1; visibility: visible; }}'''
+.{b}__bubble {{ position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
+.{b}:is(:hover, :focus-within) .{b}__bubble {{ opacity: 1; visibility: visible; }}
+.{b}__bubble{bridge} {{ content: ""; position: absolute; inset: -14px; z-index: -1; }}'''
 
 
 def _tip_water():
@@ -959,7 +960,7 @@ def _tip_water():
   <button class="{b}__trigger" type="button">{_svg("archive", 16)}Archive</button>
   <span class="{b}__bubble" data-ug="tip" role="tooltip">Moves it out of the inbox. Find it again under Archived.</span>
 </span>'''
-    css = f'''{_tip_base(b)}
+    css = f'''{_tip_base(b, "::after")}
 .{b}__bubble {{ top: calc(100% + 12px); max-width: 220px; clip-path: circle(0 at 50% 0); transition: opacity .15s, visibility .15s, clip-path .15s ease-in; }}
 .{b}__bubble::before {{ content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-bottom-color: var(--fg, #111318); }}
 .{b}::after {{ content: ""; position: absolute; top: 100%; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 0 50% 50% 50%; background: var(--fg, #111318); rotate: 45deg; opacity: 0; pointer-events: none; }}

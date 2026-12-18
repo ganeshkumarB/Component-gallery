@@ -269,6 +269,49 @@ const CASES = {
     return [{ look: "filter/burst-save", pass: r.ok, detail: `shows "${r.shown}", named "${r.name}"` }];
   },
 
+  // FG-13 (1.4.13, 2.5.8): a tooltip stays open while the pointer travels from its trigger onto the bubble, and Esc
+  // closes it. A popover or coachmark (a dialog with buttons) opens on click, not hover, says so with aria-expanded,
+  // closes from its button (focus back on the trigger) and on Esc, and its button is at least 24px.
+  async "tip-reach"(pg) {
+    const out = [];
+    for (const id of Object.keys(data("tooltip").styles)) {
+      await mount(pg, "tooltip", id);
+      await pg.move(4, 4);
+      const ok = await pg.evaluate(`(() => { document.getElementById("host").style.paddingTop = "200px"; document.getElementById("host").style.paddingLeft = "200px";
+        const h = ${copy(0)}.firstElementChild; for (const e of [h, ...h.querySelectorAll("*")]) [...e.classList].filter(c => c.endsWith("--open")).forEach(c => e.classList.remove(c));
+        const b = h.querySelector('[data-ug="tip"]'); if (!b) return false;
+        const t = [...h.querySelectorAll("button, a[href], input, [tabindex]")].find(e => !b.contains(e)); if (!t) return false;
+        if (b.getAttribute("role") === "dialog" && t.hasAttribute("aria-expanded")) t.setAttribute("aria-expanded", "false");
+        window.__b = b; window.__t = t; return true; })()`);
+      if (!ok) { out.push({ look: `tooltip/${id}`, pass: false, detail: "no bubble or trigger" }); continue; }
+      await sleep(200);
+      const vis = () => pg.evaluate(`(() => { const s = getComputedStyle(__b); return s.visibility === "visible" && +s.opacity > .5; })()`);
+      const at = sel => pg.evaluate(`(() => { const r = ${sel}.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+      const dialog = await pg.evaluate(`__b.getAttribute("role") === "dialog"`);
+      if (!dialog) {
+        const [tx, ty] = await at("__t"); await pg.move(tx, ty); await sleep(500); const shown = await vis();
+        const [bx, by] = await at("__b");
+        for (let i = 1; i <= 12; i++) { await pg.move(tx + (bx - tx) * i / 12, ty + (by - ty) * i / 12); await sleep(16); }
+        await sleep(400);
+        const stays = await vis(), onIt = await pg.evaluate(`__b.contains(document.elementFromPoint(${bx}, ${by}))`);
+        await pg.key("Escape"); await sleep(300); const esc = !(await vis());
+        out.push({ look: `tooltip/${id}`, pass: shown && stays && onIt && esc, detail: `hover shows ${shown}; still open on the bubble ${stays} (pointer reaches it ${onIt}); Esc closes ${esc}` });
+      } else {
+        const [tx, ty] = await at("__t"); await pg.move(tx, ty); await sleep(500); const hoverOpens = await vis();
+        await pg.click("__t"); await sleep(300);
+        const opened = (await vis()) && (await pg.evaluate(`__t.getAttribute("aria-expanded")`)) === "true";
+        const size = await pg.evaluate(`(() => { const r = __b.querySelector("button").getBoundingClientRect(); return [Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; })()`);
+        await pg.click(`__b.querySelector("button")`); await sleep(300);
+        const closed = !(await vis()) && (await pg.evaluate(`__t.getAttribute("aria-expanded") === "false" && document.activeElement === __t`));
+        await pg.click("__t"); await sleep(300); await pg.key("Escape"); await sleep(300);
+        const esc = !(await vis()) && (await pg.evaluate(`document.activeElement === __t`));
+        const big = size[0] >= 24 && size[1] >= 24;
+        out.push({ look: `tooltip/${id}`, pass: !hoverOpens && opened && closed && esc && big, detail: `hover opens ${hoverOpens}; click opens with aria-expanded ${opened}; its button closes, focus back ${closed}; Esc ${esc}; button ${size.join("x")}` });
+      }
+    }
+    return out;
+  },
+
   // FG-06 (WCAG 2.2.1): a timed toast with an action pauses while the pointer is on it.
   async "toast-pause"(pg) {
     await mount(pg, "alert", "toast-progress");

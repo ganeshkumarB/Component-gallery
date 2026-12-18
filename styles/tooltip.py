@@ -23,7 +23,7 @@ def _trigger(base, extra=""):
     """Shared trigger button: 36px, hairline, hover fill, visible focus ring."""
     return (
         f".{base}__trigger {{ height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; "
-        f"background: var(--bg, #fff); color: var(--fg, #111318); font: 500 14px/1 inherit; white-space: nowrap; "
+        f"background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 14px; line-height: 1; white-space: nowrap; "
         f"cursor: pointer; transition: background-color .15s; {extra}}}\n"
         f".{base}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}\n"
         f".{base}__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}"
@@ -59,7 +59,7 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-dark-compact {{ position: relative; display: inline-flex; }}
 {_trigger("tip-dark-compact")}
-.tip-dark-compact__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; {HIDDEN} }}
+.tip-dark-compact__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-dark-compact__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
 {_show("tip-dark-compact")}''',
         note=_note("tip-dark-compact"),
@@ -75,7 +75,7 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-glass {{ position: relative; display: inline-flex; }}
 {_trigger("tip-glass")}
-.tip-glass__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 14%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--fg, #111318); font: 500 12px/1.4 inherit; white-space: nowrap; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .35), inset 0 1px 0 color-mix(in srgb, var(--bg, #fff) 60%, transparent); {HIDDEN} }}
+.tip-glass__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 14%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg, #fff) 72%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 12px; line-height: 1.4; white-space: nowrap; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .35), inset 0 1px 0 color-mix(in srgb, var(--bg, #fff) 60%, transparent); {HIDDEN} }}
 {_show("tip-glass")}''',
         note=_note("tip-glass") + " The blur only shows over content; on a plain canvas it reads as a soft light tooltip.",
     ),
@@ -90,7 +90,7 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-scale-in {{ position: relative; display: inline-flex; }}
 {_trigger("tip-scale-in")}
-.tip-scale-in__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) scale(.85); transform-origin: 50% calc(100% + 5px); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, transform .15s cubic-bezier(.2, .8, .2, 1); }}
+.tip-scale-in__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) scale(.85); transform-origin: 50% calc(100% + 5px); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s, transform .15s cubic-bezier(.2, .8, .2, 1); }}
 .tip-scale-in__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
 {_show("tip-scale-in", extra="transform: translateX(-50%) scale(1); ")}
 @media (prefers-reduced-motion: reduce) {{ .tip-scale-in__bubble {{ transform: translateX(-50%); transition: opacity .15s, visibility .15s; }} }}''',
@@ -109,13 +109,13 @@ PATTERNS = [
   </span>
 </span>''',
         css=f'''.tip-hover-card {{ position: relative; display: inline-flex; }}
-.tip-hover-card__trigger {{ padding: 4px 2px; border: 0; border-radius: 4px; background: none; color: var(--accent, #2f62e8); font: 500 14px/1.2 inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; transition: text-decoration-color .15s; }}
+.tip-hover-card__trigger {{ padding: 4px 2px; border: 0; border-radius: 4px; background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 500; font-size: 14px; line-height: 1.2; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; transition: text-decoration-color .15s; }}
 .tip-hover-card__trigger:hover {{ text-decoration-color: currentColor; }}
 .tip-hover-card__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}
-.tip-hover-card__bubble {{ position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; padding: 8px 12px 8px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: 400 12px/1.4 inherit; text-align: left; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .3); {HIDDEN} }}
-.tip-hover-card__avatar {{ display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: 600 12px/1 inherit; }}
+.tip-hover-card__bubble {{ position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; padding: 8px 12px 8px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; text-align: left; box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .3); {HIDDEN} }}
+.tip-hover-card__avatar {{ display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; font-size: 12px; line-height: 1; }}
 .tip-hover-card__meta {{ display: flex; flex-direction: column; gap: 1px; }}
-.tip-hover-card__name {{ font: 600 13px/1.3 inherit; }}
+.tip-hover-card__name {{ font: inherit; font-weight: 600; font-size: 13px; line-height: 1.3; }}
 .tip-hover-card__role {{ color: var(--muted, #666e7b); }}
 {_show("tip-hover-card")}''',
         note=_note("tip-hover-card") + " A name as the trigger, the card below it; in a product the card often holds a Message action too.",
@@ -134,10 +134,10 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-popover {{ position: relative; display: inline-flex; }}
 {_trigger("tip-popover")}
-.tip-popover__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 6px 6px 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: 400 12px/1.4 inherit; text-align: left; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
+.tip-popover__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 6px 6px 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; text-align: left; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
 .tip-popover__head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-.tip-popover__title {{ font: 600 13px/1.3 inherit; }}
-.tip-popover__close {{ display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: 400 18px/1 inherit; cursor: pointer; transition: background-color .15s, color .15s; }}
+.tip-popover__title {{ font: inherit; font-weight: 600; font-size: 13px; line-height: 1.3; }}
+.tip-popover__close {{ display: inline-grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 400; font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }}
 .tip-popover__close:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}
 .tip-popover__close:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}
 .tip-popover__text {{ color: var(--muted, #666e7b); padding-right: 4px; }}
@@ -158,9 +158,9 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-coachmark {{ position: relative; display: inline-flex; }}
 {_trigger("tip-coachmark")}
-.tip-coachmark__bubble {{ position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: 500 12px/1.4 inherit; white-space: nowrap; box-shadow: 0 8px 20px -10px rgba(47, 98, 232, .6); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
+.tip-coachmark__bubble {{ position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 8px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 500; font-size: 12px; line-height: 1.4; white-space: nowrap; box-shadow: 0 8px 20px -10px rgba(47, 98, 232, .6); opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }}
 .tip-coachmark__bubble::after {{ content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--accent, #2f62e8); }}
-.tip-coachmark__cta {{ height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--on-accent, #fff); color: var(--accent, #2f62e8); font: 600 12px/1 inherit; cursor: pointer; transition: opacity .15s; }}
+.tip-coachmark__cta {{ height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--on-accent, #fff); color: var(--accent, #2f62e8); font: inherit; font-weight: 600; font-size: 12px; line-height: 1; cursor: pointer; transition: opacity .15s; }}
 .tip-coachmark__cta:hover {{ opacity: .9; }}
 .tip-coachmark__cta:focus-visible {{ outline: 2px solid var(--on-accent, #fff); outline-offset: 2px; }}
 {_show("tip-coachmark")}''',
@@ -177,9 +177,9 @@ PATTERNS = [
 </span>''',
         css=f'''.tip-step-counter {{ position: relative; display: inline-flex; }}
 {_trigger("tip-step-counter")}
-.tip-step-counter__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; {HIDDEN} }}
+.tip-step-counter__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-step-counter__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
-.tip-step-counter__count {{ padding: 3px 6px; border-radius: 4px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: 600 11px/1 inherit; font-variant-numeric: tabular-nums; }}
+.tip-step-counter__count {{ padding: 3px 6px; border-radius: 4px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font: inherit; font-weight: 600; font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }}
 {_show("tip-step-counter")}''',
         note=_note("tip-step-counter") + " For guided tours: the count tells people how much is left before they commit.",
     ),
@@ -189,12 +189,12 @@ PATTERNS = [
         family="Pattern",
         tags=["inline", "term", "dotted"],
         html='''<p class="tip-definition">Fees use <span class="tip-definition__term tip-definition--open"><button class="tip-definition__trigger" type="button">proration</button><span class="tip-definition__bubble" role="tooltip">Only the days left in the cycle</span></span> mid-cycle.</p>''',
-        css=f'''.tip-definition {{ margin: 0; font: 400 14px/1.5 inherit; color: var(--fg, #111318); }}
+        css=f'''.tip-definition {{ margin: 0; font: inherit; font-weight: 400; font-size: 14px; line-height: 1.5; color: var(--fg, #111318); }}
 .tip-definition__term {{ position: relative; display: inline-block; }}
 .tip-definition__trigger {{ padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent, #2f62e8); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; transition: text-decoration-color .15s; }}
 .tip-definition__trigger:hover {{ text-decoration-style: solid; }}
 .tip-definition__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}
-.tip-definition__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: 400 12px/1.4 inherit; white-space: nowrap; {HIDDEN} }}
+.tip-definition__bubble {{ position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 10px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font: inherit; font-weight: 400; font-size: 12px; line-height: 1.4; white-space: nowrap; {HIDDEN} }}
 .tip-definition__bubble::after {{ content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }}
 .tip-definition__term:hover .tip-definition__bubble, .tip-definition__term:focus-within .tip-definition__bubble, .tip-definition--open .tip-definition__bubble {{ opacity: 1; visibility: visible; }}''',
         note=_note("tip-definition") + " The term is a button, not an abbr, so keyboard users can reach it.",

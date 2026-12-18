@@ -69,7 +69,7 @@ def look_css(L):
         f".{c}__label {{ min-width: 0; overflow-wrap: anywhere; }}",
         f".{c}__value {{ flex: none; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }}",
         f".{c}__status {{ color: var(--muted, #666e7b); font-size: 12px; }}",
-        f".{c}__cancel {{ height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: 500 13px/1 inherit; cursor: pointer; }}",
+        f".{c}__cancel {{ height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 13px; line-height: 1; cursor: pointer; }}",
         f".{c}__cancel:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__cancel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}",
         # indeterminate: a sliding segment on the bar, a turning arc on the spinner

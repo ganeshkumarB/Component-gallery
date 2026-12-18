@@ -83,7 +83,7 @@ def look_css(L):
         f".{c}__help {{ max-width: 46ch; margin: 6px 0 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }}",
         f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: calc(18px * var(--_k)); }}",
         f".{c}--start .{c}__actions {{ justify-content: flex-start; }}",
-        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: 500 13px/1 inherit; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: inherit; font-weight: 500; font-size: 13px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__action:hover {{ background: color-mix(in srgb, var(--_ac) 84%, #000); }}",
         f".{c}__action:active {{ transform: translateY(1px); }}",
         f".{c}__action:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

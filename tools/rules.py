@@ -24,6 +24,7 @@ import re
 LEVEL = {f"R{i}": "warn" for i in range(1, 11)}
 LEVEL["R10"] = "error"  # FG-01 fixed its one violation
 LEVEL["R1"] = "error"  # FG-02 fixed the last fixed fill under theme ink
+LEVEL["R4"] = "error"  # FG-12 rewrote the last font shorthand with inherit
 
 TITLE = {
     "R1": "fixed light fill under theme ink",

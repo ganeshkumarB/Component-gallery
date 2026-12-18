@@ -68,6 +68,7 @@ LOOKS = [
         ".{c}__control { padding-inline: 0; border-bottom: 1px solid var(--muted, #666e7b); }",
         ".{c}__control:hover { border-bottom-color: var(--fg, #111318); }",
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }",
+        ".{c}:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) .{c}__control { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); outline: 2px solid var(--danger, #b42318); outline-offset: 2px; }",  # keep the error edge; focus adds a ring
         ".{c}:has(.{c}__field[readonly]) .{c}__control, .{c}:has(.{c}__field:disabled) .{c}__control { background: transparent; border-bottom: 1px dashed var(--muted, #666e7b); }",
         ".{c}__pop { border-top: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 0 14px 30px -10px rgba(16, 24, 40, .22); }",
         ".{c}__month { font-size: calc(15px * var(--_k)); letter-spacing: -.01em; }"],

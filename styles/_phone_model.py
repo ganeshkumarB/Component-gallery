@@ -80,7 +80,7 @@ LOOKS = [
          hover="border-bottom-color: var(--fg, #111318);",
          focus="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
          open="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
-         error=f"border-bottom-color: {DANGER}; box-shadow: inset 0 -2px 0 {DANGER};",
+         error=f"border-bottom-color: {DANGER}; box-shadow: inset 0 -2px 0 {DANGER};", err_focus=f"outline: 2px solid {DANGER}; outline-offset: 2px;",
          rules=[".{c}__cc { padding-inline-start: 0; border-inline-end: 0; }",
                 ".{c}__field { padding-inline: calc(8px * var(--_k)) 0; }",
                 ".{c}__ext { padding-inline: 0; }",
@@ -181,7 +181,7 @@ def look_css(L):
         f".{c}__ext {{ padding-inline: calc(10px * {k}); }}",
         # error: border, icon and a message that names the country and the length (never colour alone)
         f".{c}__control:has(.{c}__field[aria-invalid=\"true\"]) {{ {L['error']} }}",
-        f".{c}__control:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) {{ outline-color: {DANGER}; }}",
+        f".{c}__control:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) {{ {L.get('err_focus', f'outline-color: {DANGER};')} }}",
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__msg {{ color: {DANGER}; font-weight: 500; }}",
         # disabled: unavailable for now; read-only: readable and copyable, no list
         f".{c}:has(.{c}__field:disabled) .{c}__label {{ color: var(--muted, #666e7b); }}",

@@ -67,6 +67,44 @@ const CASES = {
     return out;
   },
 
+  // FG-10 (2.4.7): an invalid field still shows where focus is. Pixels, so focus drawn on ::before/::after counts: with
+  // the field filled (floating labels stay put), count the pixels that change by 3:1 or more when the field takes
+  // keyboard focus, valid and invalid. The invalid change must be at least half the valid one and at least 100 px.
+  async "error-focus"(pg) {
+    const out = [];
+    // the text field itself; a combobox button (select) only when there is no text field (phone's country button comes first)
+    const F = `(document.querySelector(".copy :is(input:not([type=checkbox], [type=radio], [type=hidden], [type=file], [type=range], [type=submit], [type=button]), textarea, [contenteditable=true])") || document.querySelector(".copy [role=combobox]"))`;
+    const box = async () => { const r = await pg.evaluate(`(() => { const b = document.querySelector(".copy").firstElementChild.getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; })()`); return { x: Math.max(0, r[0] - 8), y: Math.max(0, r[1] - 8), width: r[2] + 16, height: r[3] + 16 }; };
+    // a pattern script may re-validate the sample value on focus or blur (phone.js clears aria-invalid on a valid
+    // number), so the invalid state is set again after the focus change and checked when the picture is taken
+    const shoot = async (focus, invalid) => {
+      if (focus) { await pg.key("Shift"); await pg.evaluate(`${F}.focus()`); } else await pg.evaluate(`document.activeElement && document.activeElement.blur()`);
+      if (invalid) await pg.evaluate(`${F}.setAttribute("aria-invalid", "true")`);
+      await sleep(120);
+      if (invalid && !(await pg.evaluate(`${F}.getAttribute("aria-invalid") === "true"`))) throw new Error("aria-invalid was removed before the screenshot");
+      return pg.shot(await box());
+    };
+    const changed = (a, z) => pg.evaluate(`(async () => { const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = "data:image/png;base64," + s; });
+      const [A, Z] = await Promise.all([ld(${JSON.stringify(a)}), ld(${JSON.stringify(z)})]); const w = Math.min(A.width, Z.width), h = Math.min(A.height, Z.height);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, w, h).data; x.clearRect(0, 0, w, h); x.drawImage(Z, 0, 0); const dz = x.getImageData(0, 0, w, h).data;
+      const L = (d, i) => [d[i], d[i + 1], d[i + 2]].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0);
+      let n = 0; for (let i = 0; i < da.length; i += 4) { const p = L(da, i), q = L(dz, i); if ((Math.max(p, q) + .05) / (Math.min(p, q) + .05) >= 3) n++; } return n; })()`, true);
+    for (const slug of ["input", "select", "tags", "phone", "datepicker", "time", "number", "form"]) for (const id of looksWith(slug, h => /<input(?![^>]*type="(checkbox|radio|hidden|file|range|submit|button)")|<textarea\b|role="combobox"/.test(h))) {
+      await mount(pg, slug, id);
+      await pg.evaluate(`(() => { const z = document.createElement("style"); z.textContent = "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; caret-color: transparent !important; }"; document.head.append(z);
+        // a copy that ships open (select) draws its open state like focus: close it, so only focus changes
+        document.querySelectorAll(".copy [aria-expanded=true]").forEach(t => { t.setAttribute("aria-expanded", "false"); const p = t.getAttribute("aria-controls") && document.getElementById(t.getAttribute("aria-controls")); if (p) p.hidden = true; });
+        const f = ${F}; if ("value" in f && f.tagName !== "SELECT") f.value = f.type === "tel" ? "7700 900123" : f.type === "email" ? "ana@example.com" : f.type === "number" ? "12" : "Sample"; })()`);
+      const v0 = await shoot(false), v1 = await shoot(true);
+      const i0 = await shoot(false, true), i1 = await shoot(true, true);
+      const valid = await changed(v0, v1), invalid = await changed(i0, i1);
+      const pass = invalid >= 100 && invalid >= valid / 2;
+      out.push({ look: `${slug}/${id}`, pass, detail: `focus changes ${invalid} px when invalid, ${valid} px when valid` + (valid < 100 ? " (weak even when valid)" : "") });
+    }
+    return out;
+  },
+
   // FG-08: the copy carries no hard-coded "today", starts closed, and an impossible date is reported as invalid.
   async "datepicker-copy"(pg) {
     const out = [];

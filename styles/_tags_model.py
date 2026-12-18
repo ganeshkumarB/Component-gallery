@@ -53,6 +53,7 @@ LOOKS = [
         ".{c}__control { padding-inline: 0; border-width: 0 0 1px; }",
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { outline: 0; box-shadow: inset 0 -2px 0 var(--_ring); }",
         ".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__control { box-shadow: inset 0 -2px 0 var(--_danger); }",
+        ".{c}:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) .{c}__control { outline: 2px solid var(--_danger); outline-offset: 2px; }",  # the red line is already there: focus adds a ring
         ".{c}:has(.{c}__field[readonly]) .{c}__control { border-width: 0 0 1px; }",
         ".{c}__foot { grid-column: 2; }"],
      note="The label sits beside the field on one ruled line, like To and Cc in a message. For compose and share forms, not for long settings forms."),

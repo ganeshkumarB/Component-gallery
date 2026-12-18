@@ -69,7 +69,7 @@ LOOKS = [
          hover="border-bottom-color: var(--fg, #111318);",
          focus="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
          open="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
-         error=f"border-bottom-color: {ERR}; box-shadow: inset 0 -2px 0 {ERR};",
+         error=f"border-bottom-color: {ERR}; box-shadow: inset 0 -2px 0 {ERR};", err_focus=f"outline: 2px solid {ERR}; outline-offset: 2px;",
          note="Light and editorial, next to Underline inputs. Focus thickens the line to 2px; the popup keeps its own frame."),
     dict(id="pill", name="Pill", family="Rounded", h=40, pad=16, r="999px", chip="999px", opt="999px", pop="18px",
          box="border: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7);",
@@ -149,7 +149,7 @@ def look_css(L):
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
         # error: border, icon and a message that says how to fix it (never colour alone)
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__control {{ {L['error']} }}",
-        f".{c}:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) .{c}__control {{ outline-color: {ERR}; }}",
+        f".{c}:has(.{c}__field[aria-invalid=\"true\"]:focus-visible) .{c}__control {{ {L.get('err_focus', f'outline-color: {ERR};')} }}",
         f".{c}:has(.{c}__field[aria-invalid=\"true\"]) .{c}__msg {{ color: color-mix(in srgb, {ERR} 72%, var(--fg, #111318)); font-weight: 500; }}",
         # disabled: unavailable for now; the message says why
         f".{c}:has(.{c}__field:disabled) {{ color: var(--muted, #666e7b); }}",

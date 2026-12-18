@@ -25,6 +25,7 @@ LEVEL = {f"R{i}": "warn" for i in range(1, 11)}
 LEVEL["R10"] = "error"  # FG-01 fixed its one violation
 LEVEL["R1"] = "error"  # FG-02 fixed the last fixed fill under theme ink
 LEVEL["R4"] = "error"  # FG-12 rewrote the last font shorthand with inherit
+LEVEL["R3"] = "error"  # FG-10: every invalid field keeps a visible focus ring
 
 TITLE = {
     "R1": "fixed light fill under theme ink",

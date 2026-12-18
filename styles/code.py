@@ -29,7 +29,7 @@ PATTERNS = [
         name="Verify step",
         family="Pattern",
         tags=["sign-in", "form", "two-step"],
-        html='''<form class="otp-verify-step" method="get" data-ug="code">
+        html='''<form class="otp-verify-step" method="post" data-ug="code">
   <p class="otp-verify-step__title">Check your email</p>
   <p class="otp-verify-step__text">We sent a 6-digit code to priya.nair@northwind.example. It expires in 10 minutes.</p>
   <label class="otp-verify-step__field">

@@ -19,6 +19,7 @@ is caught; the rendered checks in tools/sweep/ are the acceptance test, these on
 import re
 
 LEVEL = {f"R{i}": "warn" for i in range(1, 11)}
+LEVEL["R10"] = "error"  # FG-01 fixed its one violation
 
 TITLE = {
     "R1": "fixed light fill under theme ink",

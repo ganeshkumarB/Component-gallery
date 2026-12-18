@@ -530,6 +530,11 @@ def scope_ids(html, tag):
     return re.sub(r'(\shref="#)([^"]+)(")', lambda m: m.group(1) + new(m.group(2)) + m.group(3), html)
 
 
+def shown(s):
+    """What the gallery draws for a style: its own specimen (show) when the copied code starts closed, else the code."""
+    return s.get("show") or s["html"]
+
+
 def demo(html, tag=""):
     """The specimen as drawn in the gallery: dialogs shown open in place (non-modal, so the page stays
     usable), and headings inside demos kept out of the page outline. Copied code keeps the original."""
@@ -564,7 +569,7 @@ def card(comp, s, open_href=""):
     tags = " ".join(s.get("tags", []))
     anchor = "" if open_href else f' id="pattern-{esc(s["id"])}"'
     return f'''<li class="card{wide}"{anchor} data-id="{esc(s["id"])}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
-  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
+  <div class="canvas"><div class="specimen">{demo(shown(s), "c-" + s["id"])}</div></div>
   <div class="card__foot">
     <div class="card__id"><h3 class="card__name">{name}</h3><span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
     <div class="card__act">
@@ -607,7 +612,7 @@ def tile(comp, s, open_href="", view_href=""):
       {acts}
     </div>
   </div>
-  <div class="canvas"><div class="specimen">{demo(s["html"], "c-" + s["id"])}</div></div>
+  <div class="canvas"><div class="specimen">{demo(shown(s), "c-" + s["id"])}</div></div>
   <div class="card__more">{note}<span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
 </li>'''
 
@@ -797,7 +802,7 @@ def overview_tile(c, group):
     s = overview_pick(c)
     return (f'<li class="ov" data-group="{group}">\n'
             f'    <div class="ov__canvas" role="img" aria-label="{esc(c["name"])}, shown in the {esc(s["name"])} look">'
-            f'<div class="specimen ov__spec">{picture(demo(s["html"], "ov-" + c["slug"]))}</div></div>\n'
+            f'<div class="specimen ov__spec">{picture(demo(shown(s), "ov-" + c["slug"]))}</div></div>\n'
             f'    <p class="ov__foot"><a class="ov__name" href="{c["slug"]}/">{esc(short(c))}</a>'
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
 
@@ -904,8 +909,8 @@ def styles_json(comp):
         d = {"name": s["name"], "family": s["family"], "html": s["html"], "css": s["css"]}
         if s.get("note"):
             d["note"] = s["note"]
-        if demo(s["html"]) != s["html"]:
-            d["demo"] = demo(s["html"])
+        if demo(shown(s)) != s["html"]:
+            d["demo"] = demo(shown(s))
         d["look"] = bool(s.get("look"))
         out[s["id"]] = d
     js = ((getattr(comp.get("model"), "JS", None) or {}).get("file")) or _js_file(comp)

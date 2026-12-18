@@ -21,7 +21,8 @@ Anatomy:  <div class="date-{look}[ --range][ --s|--l]" [dir] data-ug="datepicker
 The field always takes typing; the calendar is a shortcut. datepicker.js opens and closes it, moves one roving
 tab stop with the arrow, Home, End and Page keys, writes the picked date and returns focus to the button. The
 calendar is placed under the field; the gallery shows it in the flow so the page can measure it. The sample month
-is fixed (March 2025, today the 12th) so every render is the same.
+is fixed (March 2025) so every render is the same. Copied code ships closed and with no "today": datepicker.js
+works today out from the clock. A gallery specimen that shows today pins it with data-today on the grid (the 12th).
 """
 import html as _h
 import re as _re
@@ -177,7 +178,8 @@ BASE = dict(label="Due date", range_label="Billing period", hint="Use DD/MM/YYYY
             presets=[["today", "Today"], ["tomorrow", "Tomorrow"], ["next-week", "In a week"]],
             presets_range=[["last-7", "Last 7 days"], ["this-month", "This month"], ["last-month", "Last month"]],
             today_btn="Today", clear="Clear", apply="Apply",
-            open=True, month="mar", today=12, sel=14, rs=10, re=21)
+            open=False, month="mar", today=0, sel=14, rs=10, re=21)
+SHOW = dict(open=True, today=12)  # the gallery's own specimen: open, with a pinned today
 
 
 def _day(m, mo, d):
@@ -262,6 +264,8 @@ def _calendar(c, m, uid, rng, opened):
         extra += f' data-min="{mo["iso"]}-{m["min"]:02d}"'
     if m.get("blocked"):
         extra += ' data-days="weekdays"'
+    if m.get("today"):
+        extra += f' data-today="{mo["iso"]}-{m["today"]:02d}"'
     out.append(f'    <table class="{c}__grid" role="grid" aria-labelledby="{uid}-month" data-month="{mo["iso"]}" data-week-start="{0 if ws else 1}"{extra}>')
     out.append("      <thead><tr>" + "".join(f'<th class="{c}__wd" scope="col" abbr="{esc(m["week_long"][(ws + i) % 7])}">{esc(m["week"][(ws + i) % 7])}</th>' for i in range(7)) + "</tr></thead>")
     out.append("      <tbody>")
@@ -332,11 +336,11 @@ REQUIRED_CSS = (":disabled", "[readonly]", 'aria-invalid="true"', 'aria-expanded
 # ------------------------------------------------------------------ the Inspector
 ERROR = dict(open=False, value="31/02/2025", start="31/02/2025", error="There's no 31 February. Enter a date like 14/03/2025.")
 STATES = [
-    dict(id="default", name="Open", m={}),
+    dict(id="default", name="Open", m=dict(open=True)),
     dict(id="empty", name="Empty", m=dict(open=False, value="")),
     dict(id="filled", name="Filled", m=dict(open=False)),
-    dict(id="hover", name="Hover", m={}, force="hover"),
-    dict(id="focus", name="Focus", m={}, force="focus"),
+    dict(id="hover", name="Hover", m=dict(open=True), force="hover"),
+    dict(id="focus", name="Focus", m=dict(open=True), force="focus"),
     dict(id="disabled", name="Disabled", m=dict(open=False, disabled=True, hint="Available once the invoice is approved.")),
     dict(id="readonly", name="Read-only", m=dict(open=False, readonly=True, hint="Set by the contract. Ask finance to change it.")),
     dict(id="error", name="Error", m=ERROR),
@@ -387,14 +391,14 @@ PARTS = [
 # Page settings read by tools/complete.py and tools/build.py
 LOCKED = ("Label", "names the field and the calendar")
 WIDTH_LABEL = "Container width"
-ANATOMY_DEMO = dict(presets_on=True, footer=True)
+ANATOMY_DEMO = dict(presets_on=True, footer=True, open=True)
 ANATOMY_BOX = "__control"
 ANATOMY_SIDES = {"__label": "left", "__field": "left", "__toggle": "right", "__msg": "left", "__month": "top", "__nav": "right",
                  "__presets": "left", "__day": "left", "__foot": "right"}
 ANATOMY_PICK = {}
 INLINE = True  # the field and its calendar size to their content: centre them on the canvas
-# hover shows on today's day; focus on the day that holds the tab stop (the selected one)
-FORCE_FIRST = ("__cell", "__day", {"hover": "--today", "focus": ':has(> [tabindex="0"])', "active": "--today"})
+# hover shows on the 3rd (no day is "today" in copied code); focus on the day that holds the tab stop (the selected one)
+FORCE_FIRST = ("__cell", "__day", {"hover": ':has(> [data-date$="-03"])', "focus": ':has(> [tabindex="0"])', "active": ':has(> [data-date$="-03"])'})
 JS = dict(file="datepicker.js", parts=["*"], required=True, note="Opening the calendar and the arrow keys need",
           facts="opens the calendar, moves by day, week and month, and writes the picked date")
 
@@ -451,7 +455,7 @@ EDGES = [
          ms=[dict(range=True, month="apr", today=0, rs=0, re=4, start="28/03/2025", end="04/04/2025")]),
     dict(id="today", title="Today and the selected day", why="When today and the chosen date look alike, people think today is already picked.",
          rule="Fill the selected day. Ring and bold today, and mark it with aria-current=\"date\" so screen readers say “current date”.",
-         ms=[dict()]),
+         ms=[dict(today=12)]),
     dict(id="keyboard", title="Keyboard", why="A grid of 42 buttons is unusable if Tab stops on every one.",
          rule="One day holds the tab stop. Arrows move by day and week, Home and End to the ends of the week, Page Up and Page Down by month. Enter picks; Esc closes and returns focus to the button.",
          ms=[dict()]),
@@ -474,6 +478,7 @@ EDGES = [
          rule="Under prefers-reduced-motion the calendar appears without sliding and days don't animate when pressed.",
          ms=[dict(open=False)]),
 ]
+EDGES = [dict(e, ms=[{"open": True, **m} for m in e["ms"]]) for e in EDGES]  # open unless the case says closed
 
 SPEC = dict(
     use=["A date people may know or may need to look up: a due date, a start date, a renewal date.",

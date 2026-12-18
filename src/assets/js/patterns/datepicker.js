@@ -8,7 +8,10 @@
    (with Shift, a year). Enter or Space picks a day, writes the field in its placeholder's order and closes; Esc
    closes and returns focus to the button; Tab stays inside while it's open. Days with aria-disabled stay focusable
    but can't be picked. A range takes two picks (or a shortcut); with an Apply button it closes on Apply.
-   Typed dates are read when the field changes. Month and day names come from Intl in the page's language.
+   Typed dates are read when the field changes. A date that can't exist (31/02/2025) gets aria-invalid="true" and
+   the field's message (its aria-describedby) says so: the field's data-invalid text, or a short English default;
+   the message comes back once the date is valid or cleared. Today is the visitor's own date; data-today="YYYY-MM-DD"
+   on the grid pins it (for a demo). Month and day names come from Intl in the page's language.
    A calendar that is open when the page loads stays open until someone uses it. */
 (function () {
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -36,8 +39,7 @@
     var lang = (root.closest('[lang]') || document.documentElement).lang || undefined;
     var weekStart = grid.dataset.weekStart === '0' ? 0 : 1;
     var min = parseIso(grid.dataset.min), max = parseIso(grid.dataset.max), weekdays = grid.dataset.days === 'weekdays';
-    var cur = grid.querySelector('[aria-current="date"]'), now = new Date();
-    var today = cur ? parseIso(cur.dataset.date) : new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var now = new Date(), today = parseIso(grid.dataset.today) || new Date(now.getFullYear(), now.getMonth(), now.getDate());
     /* the field's order and separator come from its placeholder: DD/MM/YYYY, MM-DD-YYYY, YYYY.MM.DD, TT.MM.JJJJ */
     var ph = fields[0].getAttribute('placeholder') || 'DD/MM/YYYY';
     var order = /^[YJ]/i.test(ph) ? 'ymd' : /^M/i.test(ph) ? 'mdy' : 'dmy', sep = (/[\/.\-]/.exec(ph) || ['/'])[0];
@@ -48,12 +50,22 @@
       var date = new Date(y, m - 1, d);
       return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d ? date : null;
     }
+    /* an impossible date is reported, never corrected: aria-invalid plus words in the field's own message */
+    function check(input) {
+      var msg = input.getAttribute('aria-describedby'), box = msg && (root.querySelector('[id="' + msg.split(' ')[0] + '"]') || document.getElementById(msg.split(' ')[0]));
+      var bad = input.value.trim() !== '' && !read(input);
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      if (!box) return;
+      if (bad) { if (box.ugHint == null) box.ugHint = box.innerHTML; box.textContent = input.dataset.invalid || 'That date doesn\u2019t exist. Use ' + ph + '.'; }
+      else if (box.ugHint != null) { box.innerHTML = box.ugHint; box.ugHint = null; }
+    }
     function write(input, date) {
       if (!input) return;
       var v = { d: pad(date ? date.getDate() : 0), m: pad(date ? date.getMonth() + 1 : 0), y: date ? String(date.getFullYear()) : '' };
       input.value = date ? order.split('').map(function (k) { return v[k]; }).join(sep) : '';
       input.removeAttribute('aria-invalid');
       writing = true; fire(input); writing = false;
+      check(input);
     }
     var sel = null, start = null, end = null, writing = false;
     function sync() { if (range) { start = read(fields[0]); end = read(fields[1]); } else sel = read(fields[0]); }
@@ -128,7 +140,7 @@
 
     toggle.addEventListener('click', function () { if (pop.hidden) open(); else close(true); });
     Array.prototype.forEach.call(fields, function (f) {
-      f.addEventListener('change', function () { if (writing) return; sync(); var d = range ? start : sel; if (d && !pop.hidden) show(d, false); });
+      f.addEventListener('change', function () { if (writing) return; check(f); sync(); var d = range ? start : sel; if (d && !pop.hidden) show(d, false); });
       f.addEventListener('keydown', function (e) { if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); open(); } });
     });
     navs.forEach(function (n, i) {

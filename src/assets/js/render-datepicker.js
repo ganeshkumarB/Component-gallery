@@ -80,6 +80,7 @@
       var extra = "";
       if (m.min) extra += ' data-min="' + mo.iso + "-" + pad(m.min) + '"';
       if (m.blocked) extra += ' data-days="weekdays"';
+      if (m.today) extra += ' data-today="' + mo.iso + "-" + pad(m.today) + '"';
       out.push('    <table class="' + c + '__grid" role="grid" aria-labelledby="' + uid + '-month" data-month="' + mo.iso + '" data-week-start="' + (ws ? 0 : 1) + '"' + extra + ">");
       var head = "";
       for (var i = 0; i < 7; i++) head += '<th class="' + c + '__wd" scope="col" abbr="' + esc(m.week_long[(ws + i) % 7]) + '">' + esc(m.week[(ws + i) % 7]) + "</th>";

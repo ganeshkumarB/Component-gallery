@@ -20,6 +20,7 @@ COMPONENT = dict(
 LOOK_STYLES = [
     dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "datepicker"],
          html=MODEL.render(L, MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")]), L["id"]),
+         show=MODEL.render(L, {**MODEL.compose(None, None, [p["id"] for p in MODEL.PARTS if p.get("on")]), **MODEL.SHOW}, L["id"]),
          css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]

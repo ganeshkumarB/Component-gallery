@@ -13,7 +13,6 @@ import { args, browser, serve, sleep, DOCS, hostPages } from "./lib.mjs";
 
 const A = args();
 const EXPECTED_FAIL = {
-  "datepicker-copy": "FG-08",
   "filter-clear": "FG-06",
   "burst-save-name": "FG-06",
   "toast-pause": "FG-06",
@@ -85,8 +84,15 @@ const CASES = {
       await pg.evaluate(`(() => { const f = ${copy(0)}.querySelector("input"); f.focus(); f.value = ""; })()`);
       await pg.type(bad); await pg.key("Tab"); await sleep(150);
       const invalid = await pg.evaluate(`(${copy(0)}.querySelector("input") || {}).getAttribute?.("aria-invalid")`);
-      const pass = !pinned && open !== "true" && invalid === "true";
-      out.push({ look: `datepicker/${id}`, pass, detail: `today pinned in markup: ${pinned}; trigger aria-expanded=${open}; after "${bad}" + Tab aria-invalid=${invalid}` });
+      // the error is in words too: the field's message (aria-describedby) changed
+      const said = await pg.evaluate(`(() => { const f = ${copy(0)}.querySelector("input"), id = f.getAttribute("aria-describedby"), b = id && document.getElementById(id); return b ? b.textContent.trim() : ""; })()`);
+      const told = said !== "" && !/^Use DD\/MM\/YYYY\.?$/.test(said);
+      // emptied and opened, the calendar lands on the visitor's real today, marked aria-current="date"
+      await pg.evaluate(`(() => { const f = ${copy(0)}.querySelector("input"); f.value = ""; f.dispatchEvent(new Event("change", { bubbles: true })); ${copy(0)}.querySelector("[aria-haspopup=dialog]").click(); })()`); await sleep(200);
+      const real = await pg.evaluate(`(() => { const d = new Date(), p = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); })()`);
+      const shown = await pg.evaluate(`(${copy(0)}.querySelector('[aria-current="date"]') || {}).dataset?.date || ""`);
+      const pass = !pinned && open !== "true" && invalid === "true" && told && shown === real;
+      out.push({ look: `datepicker/${id}`, pass, detail: `today pinned in markup: ${pinned}; trigger aria-expanded=${open}; after "${bad}" + Tab aria-invalid=${invalid}, message "${said}"; today shown ${shown || "none"} (real ${real})` });
     }
     return out;
   },

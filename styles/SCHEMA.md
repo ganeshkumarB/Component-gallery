@@ -23,6 +23,8 @@ STYLES = [
 .btn-solid-ink:active { transform: translateY(1px); }
 .btn-solid-ink:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Optional: one sentence a designer would want to know (when to use it, a trade-off).",
+        # show="...",                # optional: what the gallery draws instead of html, when the copied code starts
+                                     # closed (a date picker's calendar). Same classes; never copied.
     ),
 ]
 ```

@@ -206,7 +206,8 @@ def _tb_water():
 .{b}__btn[aria-checked="true"] .{b}__drop {{ animation: {b}-fall .32s {FALLING}; }}
 {_fall(b)}
 {_ripple(b, 1.5)}
-@media (prefers-reduced-motion: reduce) {{ .{b}__drop {{ display: none; }} .{b}__btn, .{b}__btn::before, .{b}__btn[aria-checked="true"], .{b}__btn[aria-checked="true"]::before {{ transition: none; }} .{b}__btn[aria-checked="true"]::after {{ animation: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__drop {{ display: none; }} .{b}__btn, .{b}__btn::before, .{b}__btn[aria-checked="true"], .{b}__btn[aria-checked="true"]::before {{ transition: none; }} .{b}__btn[aria-checked="true"]::after {{ animation: none; }} }}
+@media (forced-colors: active) {{ /* + forced.py */ .{b}__btn::before, .{b}__btn::after, .{b}__drop {{ display: none; }} }}'''
     return dict(id="water-drop", name="Water drop", family="Creative", tags=["motion", "playful", "fill", "ripple"], html=html, css=css,
                 note="Choosing an alignment drops ink into that button, which fills from where it lands and ripples once. The buttons are role=\"radio\" in a radiogroup, and toolbar.js keeps exactly one checked.")
 

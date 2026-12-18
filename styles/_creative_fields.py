@@ -292,7 +292,8 @@ def _slider_water():
 {_thumb(b, ":active", "border-radius: 50% 50% 50% 0; background: var(--_fill); transform: translateY(-13px) rotate(-45deg) scale(1.15); cursor: grabbing")}
 .{b}__control::after {{ content: ""; position: absolute; inset-inline-start: {at}; top: 50%; width: 24px; height: 24px; margin-block-start: -12px; margin-inline-start: -12px; box-sizing: border-box; border: 2px solid var(--_fill); border-radius: 50%; scale: 2.2 .9; opacity: 0; transition: scale .6s {EASE}, opacity .6s ease-out; pointer-events: none; }}
 {press}::after {{ scale: .3; opacity: .8; transition: none; }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__control::after {{ display: none; }} {_thumb(b, "", "transition: none")} {_thumb(b, ":active", "transform: none; border-radius: 50%")} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__control::after {{ display: none; }} {_thumb(b, "", "transition: none")} {_thumb(b, ":active", "transform: none; border-radius: 50%")} }}
+@media (forced-colors: active) {{ /* + forced.py */ .{b} {{ --_fill: Highlight; --_rail: Canvas; }} .{b}__control::before {{ forced-color-adjust: none; outline: 1px solid CanvasText; }} .{b}__control::after {{ display: none; }} }}'''
     return dict(id="water-drop", name="Water drop", family="Creative", tags=["motion", "playful", "ripple", "drag"], html=html, css=css,
                 note="Grab the thumb and it lifts into a drop pointing at the value; let go and it falls back with a ripple on the track. Uses slider.js for the fill and the value.")
 
@@ -310,7 +311,8 @@ def _slider_jelly():
 {_thumb(b, ":active", "transform: scale(1.35, .74); transition: transform .12s ease-out; cursor: grabbing")}
 {_thumb(b, ":focus-visible", "box-shadow: 0 0 0 1.5px var(--_fill), 0 0 0 3.5px var(--bg, #fff), 0 0 0 5.5px var(--accent, #2f62e8)")}
 {press}::before {{ scale: 1 1.6; transition: scale .12s ease-out; }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__control::before, {press}::before {{ scale: none; transition: none; }} {_thumb(b, "", "transition: none")} {_thumb(b, ":active", "transform: none")} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__control::before, {press}::before {{ scale: none; transition: none; }} {_thumb(b, "", "transition: none")} {_thumb(b, ":active", "transform: none")} }}
+@media (forced-colors: active) {{ /* + forced.py */ .{b} {{ --_fill: Highlight; --_rail: Canvas; }} .{b}__control::before {{ forced-color-adjust: none; outline: 1px solid CanvasText; }} .{b}__control::after {{ display: none; }} }}'''
     return dict(id="jelly", name="Jelly", family="Creative", tags=["motion", "playful", "spring", "drag"], html=html, css=css,
                 note="The thumb squashes flat under your finger and the bar swells; let go and both spring back past their shape. Uses slider.js for the fill and the value.")
 

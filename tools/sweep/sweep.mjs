@@ -130,6 +130,10 @@ const EVAL = String.raw`(() => {
       const on = [...card.querySelectorAll(STATE)].filter(e => (vis(e) || e.matches("input")) && !hiddenUp(e));
       const seenPeer = new Set();
       on.forEach(el => { const key = tag(el); if (seenPeer.has(key)) return;
+        // a visible native radio or checkbox paints its own checked state in forced colours, which no computed style shows
+        if (el.matches("input[type=radio], input[type=checkbox]") && getComputedStyle(el).appearance !== "none" && el.getBoundingClientRect().width >= 8) return;
+        // not rendered at all (inside a tab panel that isn't shown): nothing to see in any mode
+        if (!el.getClientRects().length) return;
         const peer = [...card.querySelectorAll(el.tagName)].find(p => p !== el && same(p, el) && OFF(p) && (vis(p) || p.matches("input")) && !hiddenUp(p));
         if (!peer) return; seenPeer.add(key);
         if (sig(el) === sig(peer)) out.stateLost.push(where(el) + " " + tag(el) + " " + (el.matches("input") ? ":checked" : [...el.attributes].map(a => a.name).find(n => /aria-(selected|pressed|checked|current)/.test(n)))); });

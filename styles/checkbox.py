@@ -143,7 +143,8 @@ PATTERNS = [
 .check-swatch-radios__input:checked + .check-swatch-radios__swatch { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--fg, #111318); }
 .check-swatch-radios__input:checked + .check-swatch-radios__swatch::after { transform: scale(1); }
 .check-swatch-radios__input:focus-visible + .check-swatch-radios__swatch { outline: 2px solid var(--accent, #2f62e8); outline-offset: 5px; }
-@media (prefers-reduced-motion: reduce) { .check-swatch-radios__swatch, .check-swatch-radios__swatch::after { transition: none; } .check-swatch-radios__item:hover .check-swatch-radios__swatch { transform: none; } }''',
+@media (prefers-reduced-motion: reduce) { .check-swatch-radios__swatch, .check-swatch-radios__swatch::after { transition: none; } .check-swatch-radios__item:hover .check-swatch-radios__swatch { transform: none; } }
+@media (forced-colors: active) { /* + forced.py */ .check-swatch-radios__swatch { forced-color-adjust: none; box-shadow: inset 0 0 0 1px CanvasText; } }''',
         note="Each input carries an aria-label because the visible label is only a colour. The selected ring uses --fg so it works on both canvases; the white dot adds a second cue.",
     ),
 ]

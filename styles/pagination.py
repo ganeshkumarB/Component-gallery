@@ -101,7 +101,8 @@ PATTERNS = [
 .pager-dots-indicator__dot:active::before { transform: translate(-50%, -50%) scale(.85); }
 .pager-dots-indicator__dot[aria-current="page"]::before { width: 20px; background: var(--fg, #111318); opacity: 1; }
 .pager-dots-indicator__dot:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-radius: 12px; }
-@media (prefers-reduced-motion: reduce) { .pager-dots-indicator__dot::before { transition: none; } }''',
+@media (prefers-reduced-motion: reduce) { .pager-dots-indicator__dot::before { transition: none; } }
+@media (forced-colors: active) { /* + forced.py */ .pager-dots-indicator__dot::before { forced-color-adjust: none; background: CanvasText; opacity: 1; } .pager-dots-indicator__dot[aria-current="page"]::before { background: Highlight; } }''',
         note="Each dot is a 24px button around an 8px mark, so the target is usable while the visual stays small. The current dot stretches to a 20px pill so position reads without colour.",
     ),
     dict(

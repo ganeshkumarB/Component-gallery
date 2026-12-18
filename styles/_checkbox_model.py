@@ -120,7 +120,7 @@ def look_css(L):
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__input, .{c}__input::before, .{c}__option {{ transition: none; }} .{c}__option:active .{c}__input:not(:disabled) {{ transform: none; }} }}",
         # forced colours: draw the box and mark in system colours, which appearance: none would otherwise lose
-        f"@media (forced-colors: active) {{ .{c}__input {{ forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; }} .{c}__input:checked, .{c}__input[data-mixed] {{ border-color: Highlight; background: Highlight; --_tick: HighlightText; }} .{c}__input:disabled {{ border-color: GrayText; }} .{c}__input:focus-visible {{ outline-color: Highlight; }} }}",
+        f"@media (forced-colors: active) {{ .{c}__input {{ forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; }} .{c}__input:checked, .{c}__input:indeterminate, .{c}__input[data-mixed] {{ border-color: Highlight; background: Highlight; --_tick: HighlightText; }} .{c}__input:disabled {{ border-color: GrayText; }} .{c}__input:focus-visible {{ outline-color: Highlight; }} }}",
     ]
     lines += [x.replace("{c}", c) for x in L.get("extra", [])]
     return "\n".join(lines)

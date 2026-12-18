@@ -7,9 +7,9 @@
 // A case listed in EXPECTED_FAIL is known broken: it reports XFAIL and doesn't fail the run. When its fix lands, the
 // case passes and reports XPASS, which DOES fail the run until the entry is removed in the same commit (so a fixed
 // bug can't quietly come back). Any other failure fails the run.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { args, browser, serve, sleep, DOCS, hostPages } from "./lib.mjs";
+import { args, browser, serve, sleep, DOCS, hostPages, COMPONENTS } from "./lib.mjs";
 
 const A = args();
 const EXPECTED_FAIL = {
@@ -64,6 +64,66 @@ const CASES = {
       }
       out.push({ look: `${slug}/${id}`, pass: own && others && keys && sub && focusBack, detail: `menus hidden before ${JSON.stringify(before)} after ${JSON.stringify(after)}${keys ? "" : ", arrows left this copy"}${sub ? "" : ", submenu not in this copy"}${focusBack ? "" : ", Esc did not return focus"}` });
     }
+    return out;
+  },
+
+  // FG-09: in forced colours (Windows high contrast) state and focus still show. Every look, copied alone, in a
+  // forced-colours page, in pixels (native controls, siblings and pseudo-elements all count): each on-state item
+  // (checked, selected, pressed, checked menu item, current) must look different once that same item is switched off,
+  // over the item, its label and the sibling that draws it; and the first focusable must change when Tab reaches it.
+  async "forced-state"(pg0, b) {
+    const out = [], pg = await b.page({ w: 1280, h: 900, forced: true });
+    const STATE = `input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])`;
+    const diff = (a, z) => pg.evaluate(`(async () => { const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = "data:image/png;base64," + s; });
+      const [A, Z] = await Promise.all([ld(${JSON.stringify(a)}), ld(${JSON.stringify(z)})]); const w = Math.min(A.width, Z.width), h = Math.min(A.height, Z.height);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, w, h).data; x.clearRect(0, 0, w, h); x.drawImage(Z, 0, 0); const dz = x.getImageData(0, 0, w, h).data;
+      let n = 0; for (let i = 0; i < da.length; i += 4) if (Math.max(Math.abs(da[i] - dz[i]), Math.abs(da[i + 1] - dz[i + 1]), Math.abs(da[i + 2] - dz[i + 2])) > 40) n++; return n; })()`, true);
+    // the whole look, clipped to the viewport: only the one change happens between two pictures, so a ring drawn on a
+    // stretched ::after (a list row) or a far sibling still counts
+    const LOOK = `(() => { const r = document.querySelector(".copy").firstElementChild.getBoundingClientRect(); const y0 = Math.max(0, r.top - 8), y1 = Math.min(innerHeight, r.bottom + 8); return { x: Math.max(0, r.left - 8), y: y0, width: Math.min(innerWidth, r.width + 16), height: Math.max(1, y1 - y0) }; })()`;
+    // the area that shows an item's state: the item, its label, the sibling that draws a hidden input, and the parent of a hidden input
+    const REGION = `(el => { const rs = [el, el.closest("label"), el.nextElementSibling, el.previousElementSibling && el.previousElementSibling.matches("label") ? el.previousElementSibling : null];
+      const r0 = el.getBoundingClientRect(); if (r0.width < 6 || r0.height < 6 || getComputedStyle(el).opacity === "0") rs.push(el.parentElement);
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of rs) { if (!n) continue; const r = n.getBoundingClientRect(); if (!r.width && !r.height) continue; if (r.width > 900 || r.height > 600) continue; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
+      return x0 > 1e8 ? null : { x: Math.max(0, x0 - 6), y: Math.max(0, y0 - 6), width: x1 - x0 + 12, height: y1 - y0 + 12 }; })`;
+    for (const slug of A.slugs ? String(A.slugs).split(",") : COMPONENTS()) {
+      const ids = Object.keys(data(slug).styles);
+      for (const id of ids) {
+        await mount(pg, slug, id);
+        await pg.evaluate(`(() => { const z = document.createElement("style"); z.textContent = "*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; caret-color: transparent !important; }"; document.head.append(z); })()`);
+        await sleep(60);
+        // state: one item per kind (tag + first class), visible, outside closed popups
+        const items = await pg.evaluate(`(() => { const seen = new Set(), out = []; document.querySelectorAll(".copy :is(${STATE.replace(/"/g, '\\"')})").forEach((el, i) => {
+            if (el.closest("[hidden], [inert]")) return; const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect(); if (!(r.width || p.width)) return;
+            const k = el.tagName + "." + String(el.className).split(" ")[0] + (el.getAttribute("role") || ""); if (seen.has(k)) return; seen.add(k); el.setAttribute("data-fs", i); out.push([i, k]); }); return out; })()`);
+        const lost = [];
+        for (const [i, k] of items) {
+          const sel = `document.querySelector('[data-fs="${i}"]')`;
+          await pg.evaluate(`${sel}.scrollIntoView({ block: "center" })`); await sleep(40);
+          const reg = await pg.evaluate(`${REGION}(${sel})`); if (!reg) continue; const lk = await pg.evaluate(LOOK);
+          // the look and the item together (a listbox in a popup can hang outside the look's own box)
+          const x0 = Math.min(lk.x, reg.x), y0 = Math.max(0, Math.min(lk.y, reg.y)), clip = { x: x0, y: y0, width: Math.max(lk.x + lk.width, reg.x + reg.width) - x0, height: Math.max(lk.y + lk.height, reg.y + reg.height) - y0 };
+          const on = await pg.shot(clip);
+          // the current item of a trail that isn't itself a link, among links, is told apart by forced colours already (LinkText)
+          if (await pg.evaluate(`(el => el.hasAttribute("aria-current") && !el.matches("a[href], button, input, [role], [tabindex]") && !!el.closest("ol, ul, nav") && !!el.closest("ol, ul, nav").querySelector("a[href]"))(${sel})`)) continue;
+          // switch it off: the attribute, and a state modifier class that styles it (step--current, tab--active, is-selected)
+          await pg.evaluate(`(el => { if (el.matches("input")) el.checked = false; else if (el.hasAttribute("aria-current")) el.removeAttribute("aria-current"); else for (const a of ["aria-selected", "aria-pressed", "aria-checked"]) if (el.hasAttribute(a)) el.setAttribute(a, "false");
+            [...el.classList].filter(c => /(--|^is-)(current|active|selected|checked|on|pressed)$/.test(c)).forEach(c => el.classList.remove(c)); })(${sel})`);
+          await sleep(60); const off = await pg.shot(clip);
+          if ((await diff(on, off)) < 12) { lost.push(k); if (A.save) { writeFileSync(join(A.save, `${slug}-${id}-on.png`), Buffer.from(on, "base64")); writeFileSync(join(A.save, `${slug}-${id}-off.png`), Buffer.from(off, "base64")); } }
+        }
+        // focus: Tab from the top of the page to the look's first focusable
+        await pg.evaluate(`document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0)`);
+        const fclip = await pg.evaluate(`(() => { const f = [...document.querySelectorAll(".copy :is(a[href], button, input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex='-1']))")].find(e => !e.disabled && !e.closest("[hidden], [inert]") && e.getBoundingClientRect().width); if (!f) return null; f.setAttribute("data-ff", ""); f.scrollIntoView({ block: "center" }); return true; })()`) && await pg.evaluate(LOOK);
+        let focusOk = true;
+        if (fclip) { const a = await pg.shot(fclip); await pg.key("Tab"); await sleep(60);
+          const at = await pg.evaluate(`document.activeElement && document.activeElement.hasAttribute("data-ff")`);
+          if (at) focusOk = (await diff(a, await pg.shot(fclip))) >= 12; }
+        out.push({ look: `${slug}/${id}`, pass: !lost.length && focusOk, detail: (lost.length ? "state lost: " + lost.join(", ") : "state ok") + (focusOk ? "" : "; focus not visible") });
+      }
+    }
+    await pg.close();
     return out;
   },
 
@@ -196,7 +256,7 @@ async function main() {
     const pg = await b.page({ w: 1280, h: 900 });
     for (const name of pick) {
       let rows;
-      try { rows = await CASES[name](pg); } catch (e) { rows = [{ look: "-", pass: false, detail: "crashed: " + e.message }]; }
+      try { rows = await CASES[name](pg, b); } catch (e) { rows = [{ look: "-", pass: false, detail: "crashed: " + e.message }]; }
       const pass = rows.length > 0 && rows.every(r => r.pass), xf = EXPECTED_FAIL[name];
       const verdict = pass ? (xf ? "XPASS" : "PASS") : (xf ? "XFAIL" : "FAIL");
       if (verdict === "FAIL" || verdict === "XPASS") failed = true;

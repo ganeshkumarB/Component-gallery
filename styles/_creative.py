@@ -89,7 +89,8 @@ def _radio_water():
 .{b}__input:disabled + .{b}__ring {{ opacity: .45; }}
 @keyframes {b}-fall {{ 0% {{ opacity: 0; translate: 0 -24px; }} 20% {{ opacity: 1; }} 88% {{ opacity: 1; translate: 0 0; scale: 1; }} 100% {{ opacity: 0; translate: 0 2px; scale: 1.7 .45; }} }}
 @keyframes {b}-ripple {{ from {{ opacity: .6; scale: 1; }} to {{ opacity: 0; scale: 1.9; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__drop {{ display: none; }} .{b}__ring, .{b}__ring::before, .{b}__input:checked + .{b}__ring::before {{ transition: none; }} .{b}__input:checked + .{b}__ring::after {{ animation: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__drop {{ display: none; }} .{b}__ring, .{b}__ring::before, .{b}__input:checked + .{b}__ring::before {{ transition: none; }} .{b}__input:checked + .{b}__ring::after {{ animation: none; }} }}
+@media (forced-colors: active) {{ /* + forced.py */ .{b}__ring::before {{ forced-color-adjust: none; background: Highlight; }} .{b}__ring::after, .{b}__drop {{ display: none; }} }}'''
     return dict(id="water-radio", name="Water drop radio", family="Creative", tags=["motion", "playful", "radio", "ripple"], html=html, css=css,
                 note="The chosen option catches a drop: the dot springs up from it and a ripple rings out. Arrow keys still move the choice, as with any native radio group.")
 

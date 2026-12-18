@@ -26,6 +26,7 @@ LEVEL["R10"] = "error"  # FG-01 fixed its one violation
 LEVEL["R1"] = "error"  # FG-02 fixed the last fixed fill under theme ink
 LEVEL["R4"] = "error"  # FG-12 rewrote the last font shorthand with inherit
 LEVEL["R3"] = "error"  # FG-10: every invalid field keeps a visible focus ring
+LEVEL["R2"] = "error"  # FG-09: tools/forced.py gives every look without a rule one; the forced-state behaviour case checks it shows
 
 TITLE = {
     "R1": "fixed light fill under theme ink",

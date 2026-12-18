@@ -77,7 +77,7 @@ const EVAL = String.raw`(() => {
   document.querySelectorAll("[aria-labelledby],[aria-describedby],[aria-controls],label[for]").forEach(e => { ["aria-labelledby","aria-describedby","aria-controls","for"].forEach(a => { const v = e.getAttribute(a); if (!v) return; v.split(/\s+/).forEach(id => { if (id && !document.getElementById(id)) out.badRefs.push(where(e) + " " + a + "=" + id); }); }); });
   const SEL = "a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex='-1']),[role=button],[role=tab],[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],[role=checkbox],[role=switch],[role=option],[role=link],[role=slider],[role=radio],[role=combobox],[role=gridcell][tabindex]";
   const CONTROL = "a[href],button,input,select,textarea,summary,[role=button],[role=tab],[role=menuitem],[role=menuitemcheckbox],[role=menuitemradio],[role=checkbox],[role=switch],[role=option],[role=link],[role=radio]";  // not regions or groups: their text is their content
-  let nInt = 0;
+  let nInt = 0; const tgts = [];
   document.querySelectorAll(SEL).forEach(el => { if (!vis(el) || hiddenUp(el)) return; nInt++;
     const nm = nameOf(el);
     if (!nm) out.unnamed.push(where(el) + " " + tag(el));
@@ -86,11 +86,24 @@ const EVAL = String.raw`(() => {
     const al = el.getAttribute("aria-label"); const shown = plainText(el);
     if (al && shown && el.matches(CONTROL) && /[a-z]{2}/i.test(shown) && missingWords(shown, al).length) out.labelInName.push(where(el) + " " + tag(el) + " shows \"" + shown.slice(0, 30) + "\", named \"" + al.slice(0, 30) + "\"");
     const r = el.getBoundingClientRect(); const inline = el.tagName === "A" && getComputedStyle(el).display === "inline" && el.closest("p,li,td,dd");
-    if (!inline && el.type !== "hidden" && !(el.tagName === "INPUT" && /^(checkbox|radio)$/.test(el.type) && el.labels && el.labels.length && el.labels[0].getBoundingClientRect().height >= 24)) {
-      if (r.width < 24 || r.height < 24) out.small.push(where(el) + " " + tag(el) + " " + Math.round(r.width) + "x" + Math.round(r.height));
+    const srOnly = /inset\(50%\)|rect\(0/.test(getComputedStyle(el).clipPath + getComputedStyle(el).clip);  // visually hidden until focus (skip links)
+    if (!inline && !srOnly && el.type !== "hidden" && !(el.tagName === "INPUT" && /^(checkbox|radio)$/.test(el.type) && el.labels && el.labels.length && el.labels[0].getBoundingClientRect().height >= 24)) {
+      if (r.width < 24 || r.height < 24) tgts.push({ el, r, small: where(el) + " " + tag(el) + " " + Math.round(r.width) + "x" + Math.round(r.height) });
       else if (r.height < 36 && where(el).startsWith("look:")) out.under36.push(where(el) + " " + tag(el) + " " + Math.round(r.height));
     }
+    if (r.width && r.height) tgts.push({ el, r });
   });
+  // WCAG 2.5.8 spacing exception (FG-16): an undersized target passes when a 24px circle centred on it meets no
+  // other target and no other undersized target's circle. Those go to smallSpaced, the rest stay in small.
+  out.smallSpaced = [];
+  const ctr = r => [r.x + r.width / 2, r.y + r.height / 2];
+  const hitsRect = (c, r) => { const dx = Math.max(r.x - c[0], 0, c[0] - r.right), dy = Math.max(r.y - c[1], 0, c[1] - r.bottom); return dx * dx + dy * dy < 144; };
+  for (const t of tgts) if (t.small) {
+    const c = ctr(t.r);
+    const clear = tgts.every(o => o === t || o.el === t.el || o.el.contains(t.el) || t.el.contains(o.el) ||
+      (o.small ? Math.hypot(...ctr(o.r).map((v, i) => v - c[i])) >= 24 && !hitsRect(c, o.r) : !hitsRect(c, o.r)));
+    (clear ? out.smallSpaced : out.small).push(t.small);
+  }
   out.counts.interactive = nInt;
   // R11: a live region inside a busy region is silenced by it
   document.querySelectorAll('[role=status],[role=alert],[aria-live]').forEach(el => { if (el.parentElement && el.parentElement.closest('[aria-busy="true"]')) out.busyStatus.push(where(el) + " " + tag(el)); });

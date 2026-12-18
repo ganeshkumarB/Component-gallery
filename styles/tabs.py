@@ -82,7 +82,7 @@ PATTERNS = [
 .tabs-closable-tabs__item:has(.tabs-closable-tabs__tab[aria-selected="true"]) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--muted, #666e7b); }
 .tabs-closable-tabs__tab { height: 32px; padding: 0 6px 0 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; border-radius: 7px; }
 .tabs-closable-tabs__tab[aria-selected="true"] { color: var(--fg, #111318); }
-.tabs-closable-tabs__close { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 5px; border: 0; border-radius: 5px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
+.tabs-closable-tabs__close { display: grid; place-items: center; width: 24px; height: 24px; margin-right: 4px; border: 0; border-radius: 5px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
 .tabs-closable-tabs__close:hover { background: var(--line, #e5e7eb); color: var(--fg, #111318); }
 .tabs-closable-tabs__tab:focus-visible, .tabs-closable-tabs__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
         note="Close is a sibling button, not nested inside the tab (buttons cannot contain buttons). Both get their own focus ring; the × stays visible on every tab, not only on hover, so keyboard users can find it.",

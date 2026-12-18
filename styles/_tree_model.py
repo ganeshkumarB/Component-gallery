@@ -70,7 +70,7 @@ def look_css(L):
         f".{c}__row {{ display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px) 8px; border-radius: var(--_r); cursor: default; user-select: none; }}",
         f'.{c}__item:not([aria-disabled="true"]) > .{c}__row:hover {{ background: var(--bg-2, #f4f5f7); }}',
         f'.{c}__item:not([aria-disabled="true"]) > .{c}__row:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }}',
-        f".{c}__toggle {{ display: inline-grid; flex: none; place-items: center; width: calc(18px * var(--_k)); height: calc(18px * var(--_k)); color: var(--muted, #666e7b); }}",
+        f".{c}__toggle {{ display: inline-grid; flex: none; place-items: center; width: max(24px, calc(18px * var(--_k))); height: max(24px, calc(18px * var(--_k))); margin: min(0px, calc((18px * var(--_k) - 24px) / 2)); color: var(--muted, #666e7b); }}",  # FG-16: a 24px target, same footprint
         f".{c}__toggle svg {{ transition: transform .15s ease; }}",
         f".{c}__toggle:dir(rtl) svg {{ transform: scaleX(-1); }}",
         f'.{c}__item[aria-expanded="true"] > .{c}__row .{c}__toggle svg {{ transform: rotate(90deg); }}',

@@ -79,7 +79,7 @@ def look_css(L):
         f".{c}__text--empty {{ color: {INK}; font-style: italic; }}",
         f".{c}__badge {{ display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 13%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 500; white-space: nowrap; }}",
         f".{c}__dot {{ width: 6px; height: 6px; border-radius: 50%; background: #067647; }}",
-        f"{b} {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(28px * var(--_k)); height: calc(28px * var(--_k)); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: {INK}; font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }}",
+        f"{b} {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: max(24px, calc(28px * var(--_k))); height: max(24px, calc(28px * var(--_k))); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: {INK}; font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }}",
         f"{hov} {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f"{act} {{ background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #fff)); }}",
         f"{foc} {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

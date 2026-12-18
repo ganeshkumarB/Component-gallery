@@ -222,7 +222,9 @@
 .filter-toolbar__icon { flex: none; width: 16px; height: 16px; }
 .filter-toolbar__input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--fg, #111318); font: inherit; outline: none; }
 .filter-toolbar__input::placeholder { color: var(--_muted); opacity: 1; }
-.filter-toolbar__select { box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding: 0 6px 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }
+.filter-toolbar__view, .filter-toolbar__sort { position: relative; display: inline-flex; max-width: 100%; }
+.filter-toolbar__caret { position: absolute; inset-inline-end: 10px; top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }
+.filter-toolbar__select { appearance: none; box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding-block: 0; padding-inline: 10px 30px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }
 .filter-toolbar__select:hover { border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }
 .filter-toolbar__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .filter-toolbar__add { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
@@ -336,6 +338,7 @@
 .pager-classic__jump { margin: 0; }
 .pager-classic__select, .pager-classic__input { box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 8px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
 .pager-classic__input { width: calc(60px * var(--_k)); text-align: center; }
+.pager-classic__per { position: relative; } .pager-classic__select { appearance: none; padding-inline: 8px 28px; cursor: pointer; } .pager-classic__caret { position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }
 .pager-classic__select:focus-visible, .pager-classic__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
 .pager-classic__spinner { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: pager-classic-spin .7s linear infinite; }
 @keyframes pager-classic-spin { to { transform: rotate(1turn); } }

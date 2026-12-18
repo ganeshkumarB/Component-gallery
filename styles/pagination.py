@@ -168,13 +168,14 @@ PATTERNS = [
         tags=["table", "rows-per-page", "range"],
         wide=True,
         html=nav("table-footer", [
-            '<label class="pager-table-footer__rows"><span class="pager-table-footer__text">Rows per page</span><select class="pager-table-footer__select"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>',
+            '<label class="pager-table-footer__rows"><span class="pager-table-footer__text">Rows per page</span><select class="pager-table-footer__select"><option>10</option><option selected>25</option><option>50</option><option>100</option></select><svg class="pager-table-footer__caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>',
             '<span class="pager-table-footer__range">1–25 of 300</span>',
             '<span class="pager-table-footer__arrows">', arrow("table-footer", "first", True), arrow("table-footer", "prev", True), arrow("table-footer", "next"), arrow("table-footer", "last"), "</span>",
         ]),
         css='''.pager-table-footer { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: 560px; max-width: 100%; height: 44px; padding: 0 8px 0 16px; border-top: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 13px; }
-.pager-table-footer__rows { display: inline-flex; align-items: center; gap: 8px; }
-.pager-table-footer__select { height: 28px; padding: 0 24px 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s; }
+.pager-table-footer__rows { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.pager-table-footer__caret { position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }
+.pager-table-footer__select { appearance: none; height: 28px; padding-block: 0; padding-inline: 8px 28px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .15s; }
 .pager-table-footer__select:hover { border-color: var(--muted, #666e7b); }
 .pager-table-footer__range { min-width: 84px; text-align: right; color: var(--fg, #111318); font-variant-numeric: tabular-nums; }
 .pager-table-footer__arrows { display: inline-flex; gap: 2px; }

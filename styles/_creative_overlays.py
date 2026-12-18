@@ -234,6 +234,12 @@ def _form_input_css(b, part="__input"):
 {s}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}'''
 
 
+def _pick_css(b):
+    # a select keeps the page's chevron, not the browser's arrow: appearance none, room on the end, the icon laid over it
+    return (f".{b}__pick {{ position: relative; display: grid; }} .{b}__pick > .{b}__input {{ appearance: none; padding-inline-end: 36px; cursor: pointer; }}\n"
+            f".{b}__caret {{ position: absolute; inset-inline-end: 12px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }}")
+
+
 def _form_water():
     b = "form-water-drop"
 
@@ -243,7 +249,7 @@ def _form_water():
     html = f'''<form class="{b}" aria-label="Create your workspace">
   {field("Work email", f'<input class="{b}__input" type="email" required value="dana@northwind.example" autocomplete="email">')}
   {field("Company name", f'<input class="{b}__input" type="text" required minlength="2" autocomplete="organization" placeholder="Your company">')}
-  {field("Team size", f'<select class="{b}__input" required><option value="">Choose…</option><option>1–10 people</option><option>11–50 people</option><option>51–200 people</option></select>')}
+  {field("Team size", f'<span class="{b}__pick"><select class="{b}__input" required><option value="">Choose…</option><option>1–10 people</option><option>11–50 people</option><option>51–200 people</option></select>{_svg("chev", 16, b + "__caret")}</span>')}
   <div class="{b}__foot"><span class="{b}__count" aria-hidden="true"></span><button class="{b}__submit" type="submit">Create workspace</button></div>
 </form>'''
     css = f'''.{b} {{ display: grid; gap: 16px; box-sizing: border-box; width: 360px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; counter-reset: {b}-done; }}
@@ -260,6 +266,7 @@ def _form_water():
 .{b}__field:has(.{b}__input:valid) .{b}__drop {{ animation: {b}-fall .34s cubic-bezier(.5, 0, .9, .5); }}
 .{b}__field:has(.{b}__input:valid) .{b}__path {{ stroke-dashoffset: 0; transition: stroke-dashoffset .2s .5s ease-out; }}
 {_form_input_css(b)}
+{_pick_css(b)}
 .{b}__foot {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }}
 .{b}__count {{ color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }}
 .{b}__count::before {{ content: counter({b}-done) " of 3 done"; }}
@@ -277,7 +284,7 @@ def _form_jelly():
     b = "form-jelly-bar"
     html = f'''<form class="{b}" aria-label="Your profile" data-ug="form" data-unsaved="Unsaved changes">
   <label class="{b}__field"><span class="{b}__label">Display name</span><input class="{b}__input" type="text" value="Dana Whitfield" autocomplete="name"></label>
-  <label class="{b}__field"><span class="{b}__label">Time zone</span><select class="{b}__input"><option selected>(UTC+01:00) Berlin</option><option>(UTC+00:00) London</option><option>(UTC−05:00) New York</option></select></label>
+  <label class="{b}__field"><span class="{b}__label">Time zone</span><span class="{b}__pick"><select class="{b}__input"><option selected>(UTC+01:00) Berlin</option><option>(UTC+00:00) London</option><option>(UTC−05:00) New York</option></select>{_svg("chev", 16, b + "__caret")}</span></label>
   <div class="{b}__bar">
     <p class="{b}__status" role="status"></p>
     <button class="{b}__btn {b}__btn--discard" type="reset">Discard</button>
@@ -288,6 +295,7 @@ def _form_jelly():
 .{b}__field {{ display: grid; gap: 6px; }}
 .{b}__label {{ font-size: 13px; font-weight: 500; }}
 {_form_input_css(b)}
+{_pick_css(b)}
 .{b}__bar {{ display: flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 8px 8px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); transform-origin: 50% 100%; transition: background-color .2s, border-color .2s; }}
 .{b}__status {{ display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 20px; margin: 0; color: var(--fg, #111318); font-size: 13px; font-weight: 500; }}
 .{b}[data-state="dirty"] .{b}__status::before {{ content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warning, #b54708); }}
@@ -307,7 +315,7 @@ def _form_nudge():
     b = "form-head-shake"
     html = f'''<form class="{b}" aria-label="Invite a teammate">
   <label class="{b}__field"><span class="{b}__label">Email address</span><span class="{b}__control"><input class="{b}__input" type="email" required placeholder="name@company.com" autocomplete="off">{TICK.format(b=b)}</span><span class="{b}__error">Enter an email address like name@company.com.</span></label>
-  <label class="{b}__field"><span class="{b}__label">Role</span><select class="{b}__input"><option>Member</option><option>Admin</option><option>Viewer</option></select></label>
+  <label class="{b}__field"><span class="{b}__label">Role</span><span class="{b}__pick"><select class="{b}__input"><option>Member</option><option>Admin</option><option>Viewer</option></select>{_svg("chev", 16, b + "__caret")}</span></label>
   <button class="{b}__submit" type="submit">Send invite</button>
 </form>'''
     css = f'''.{b} {{ display: grid; gap: 14px; box-sizing: border-box; width: 360px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }}
@@ -315,6 +323,7 @@ def _form_nudge():
 .{b}__label {{ font-size: 13px; font-weight: 500; }}
 .{b}__control {{ position: relative; display: block; }}
 {_form_input_css(b)}
+{_pick_css(b)}
 .{b}__control .{b}__input {{ padding-inline-end: 38px; }}
 .{b}__input:user-invalid {{ border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); animation: {b}-shake .42s {EASE}; }}
 .{b}__control .{b}__input:user-valid {{ border-color: var(--success, #067647); }}

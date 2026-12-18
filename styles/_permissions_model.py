@@ -6,7 +6,7 @@ line-for-line port; tools/check.py compares the two).
 
 Anatomy:  <form class="perm-{look}[ --s|--l][ --sticky][ --one]" aria-labelledby aria-describedby data-ug="permissions" novalidate data-… [data-state] [dir]>
             <div __head><h2 __title id>…</h2><p __desc id>…</p></div>
-            [<div __pick><label __picklabel for>Show role</label><select __select id>…</select></div>]   one role at a time when narrow
+            [<div __pick><label __picklabel for>Show role</label><span __selbox><select __select id>…</select><svg></span></div>]   one role at a time when narrow
             <div __scroll role="region" aria-labelledby tabindex="0" [aria-busy]>
               <table __table><caption __caption id>…</caption>
                 <thead><tr><th __corner scope="col">Permission</th><th __role scope="col"><span __rolename>Owner</span>[<span __rolenote id>Locked</span>]</th>…</tr></thead>
@@ -29,7 +29,7 @@ import html as _h
 import re as _re
 
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
-ICONS = {"lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ICONS = {"chev": '<path d="m6 9 6 6 6-6"/>', "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
          "alert": '<path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
          "check": '<path d="M20 6 9 17l-5-5"/>'}
 
@@ -104,7 +104,7 @@ def look_css(L):
         f".{c} {{ --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: color-mix(in srgb, var(--_muted) 85%, var(--_bg)); --_ring: var(--_accent); --_cell: var(--_bg); --_head: var(--_bg); --_col: var(--_bg); --_band: var(--_bg); --_hover: color-mix(in srgb, var(--_fg) 5%, var(--_bg)); --_r: 8px; box-sizing: border-box; display: grid; gap: calc(16px * var(--_k)); width: 100%; min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; }} .{c}__head {{ display: grid; gap: 4px; min-width: 0; }} .{c}__title {{ margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; overflow-wrap: break-word; }} .{c}__desc {{ max-width: 72ch; margin: 0; color: var(--_muted); overflow-wrap: break-word; }}",
         f".{c}__notice {{ display: flex; gap: 8px; margin: 0; padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_r); background: var(--_bg2); color: var(--_fg); font-size: 13px; line-height: 18px; }} .{c}__notice svg {{ flex: none; margin-top: 1px; color: var(--_muted); }}",
         # the narrow role picker: hidden until the container is narrow (see --one below)
-        f".{c}__pick {{ display: none; flex-wrap: wrap; align-items: center; gap: 6px calc(12px * var(--_k)); }} .{c}__picklabel {{ font-weight: 500; }} .{c}__select {{ box-sizing: border-box; flex: 1 1 140px; min-width: 0; min-height: calc(36px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; cursor: pointer; }}",
+        f".{c}__pick {{ display: none; flex-wrap: wrap; align-items: center; gap: 6px calc(12px * var(--_k)); }} .{c}__picklabel {{ font-weight: 500; }} .{c}__selbox {{ position: relative; display: grid; flex: 1 1 140px; min-width: 0; }} .{c}__selbox > svg {{ position: absolute; inset-inline-end: calc(10px * var(--_k)); top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }} .{c}__select {{ appearance: none; box-sizing: border-box; width: 100%; min-width: 0; min-height: calc(36px * var(--_k)); padding-block: 0; padding-inline: calc(10px * var(--_k)) calc(32px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; cursor: pointer; }}",
         f".{c}__select:hover {{ border-color: var(--_fg); }}",
         f".{c}__select:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",
         # the scrolling region: a named, focusable box, so keyboards can scroll a wide matrix
@@ -273,7 +273,7 @@ def render(look, m, uid="roles"):
         opts = ""
         for i, r in enumerate(roles):
             opts += f'<option value="{r["id"]}"{" selected" if i == m["pick"] else ""}>{esc(r["name"])}</option>'
-        out.append(f'  <div class="{c}__pick"><label class="{c}__picklabel" for="{uid}-role">{esc(m["pick_label"])}</label><select class="{c}__select" id="{uid}-role">{opts}</select></div>')
+        out.append(f'  <div class="{c}__pick"><label class="{c}__picklabel" for="{uid}-role">{esc(m["pick_label"])}</label><span class="{c}__selbox"><select class="{c}__select" id="{uid}-role">{opts}</select>{icon("chev", 14)}</span></div>')
     out.append(f'  <div class="{c}__scroll" role="region" aria-labelledby="{uid}-caption" tabindex="0"{BUSY if busy else ""}>')
     if busy:
         out.append(f'    <p class="{c}__sr" role="status">{esc(m["loading_text"])}</p>')

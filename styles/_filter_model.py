@@ -23,6 +23,7 @@ import re as _re
 
 SVG = '<svg class="{cls}" aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {"search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+         "chev": '<path d="m6 9 6 6 6-6"/>',
          "plus": '<path d="M12 5v14M5 12h14"/>',
          "funnel": '<path d="M3 5h18l-7 8.5V19l-4 2v-7.5Z"/>',
          "x": '<path d="M17 7 7 17M7 7l10 10"/>'}
@@ -44,7 +45,7 @@ LOOKS = [
     dict(id="pill", name="Pill", family="Rounded", rules=[
         ".{c} { --_r: 999px; }",
         ".{c}__chip { --_chip: var(--accent, #2f62e8); --_chipline: var(--accent, #2f62e8); --_chipfg: var(--on-accent, #fff); }",
-        ".{c}__select { padding-inline: 14px 10px; }"],
+        ".{c}__select { padding-inline: 14px 32px; }"],
      note="Round controls and solid accent chips: for consumer-friendly admin tools where filters are the main way in."),
     dict(id="underline", name="Underline", family="Minimal", rules=[
         ".{c} { --_r: 0px; --_cr: 4px; }",
@@ -77,7 +78,9 @@ def look_css(L):
         f".{c}__icon {{ flex: none; width: 16px; height: 16px; }}",
         f".{c}__input {{ flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--fg, #111318); font: inherit; outline: none; }}",
         f".{c}__input::placeholder {{ color: var(--_muted); opacity: 1; }}",
-        f".{c}__select {{ box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding: 0 6px 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }}",
+        f".{c}__view, .{c}__sort {{ position: relative; display: inline-flex; max-width: 100%; }}",
+        f".{c}__caret {{ position: absolute; inset-inline-end: 10px; top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }}",
+        f".{c}__select {{ appearance: none; box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding-block: 0; padding-inline: 10px 30px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }}",
         f".{c}__select:hover {{ border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }}",
         f".{c}__select:focus-visible {{ {ring} }}",
         f".{c}__add {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }}",
@@ -127,7 +130,7 @@ BASE = dict(
 
 def _select(c, cls, label, items):
     opts = "".join(f"<option>{_h.escape(x)}</option>" for x in items)
-    return f'<label class="{c}__{cls}"><span class="{c}__sr">{_h.escape(label)}</span><select class="{c}__select">{opts}</select></label>'
+    return f'<label class="{c}__{cls}"><span class="{c}__sr">{_h.escape(label)}</span><select class="{c}__select">{opts}</select>{SVG.format(cls=c + "__caret", s=14, p=ICONS["chev"])}</label>'
 
 
 def render(look, m, uid="filters"):

@@ -51,8 +51,8 @@
       }
       head += ' data-label="' + esc(m.move_label) + '" data-current="' + esc(m.current) + '"' + (x ? "" : " hidden") + ">";
       return [ind + head,
-        ind + '  <label class="' + c + '__field">' + esc(m.field_col) + '<select class="' + c + '__select">' + cols + "</select></label>",
-        ind + '  <label class="' + c + '__field">' + esc(m.field_pos) + '<select class="' + c + '__select">' + spots + "</select></label>",
+        ind + '  <label class="' + c + '__field">' + esc(m.field_col) + '<span class="' + c + '__pick"><select class="' + c + '__select">' + cols + "</select>" + icon("chev", 14) + "</span></label>",
+        ind + '  <label class="' + c + '__field">' + esc(m.field_pos) + '<span class="' + c + '__pick"><select class="' + c + '__select">' + spots + "</select>" + icon("chev", 14) + "</span></label>",
         ind + '  <div class="' + c + '__actions"><button class="' + c + "__btn " + c + '__btn--primary" type="button">' + esc(m.do_move) + "</button>" +
           '<button class="' + c + '__btn" type="button">' + esc(m.cancel) + "</button></div>",
         ind + "</div>"];

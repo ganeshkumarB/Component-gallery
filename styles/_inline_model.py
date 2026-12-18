@@ -13,7 +13,7 @@ Anatomy:
     </div>
     <div class="__editor"[ hidden]>
       <div class="__row">
-        <input class="__field" id="{id}" …> | <select class="__field"> | <textarea class="__field">
+        <input class="__field" id="{id}" …> | <span __selbox><select class="__field"><svg></span> | <textarea class="__field">
         <div class="__actions"><button class="__btn __btn--save">Save</button><button class="__btn __btn--cancel">Cancel</button></div>
       </div>
       [<p class="__hint" id="{id}-hint"><kbd class="__key">Enter</kbd> saves, <kbd class="__key">Esc</kbd> cancels</p>]
@@ -29,6 +29,7 @@ import html as _h
 
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 ICONS = {
+    "chev": '<path d="m6 9 6 6 6-6"/>',
     "pencil": '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     "check": '<path d="m5 12 4 4L19 7"/>',
@@ -131,6 +132,7 @@ def look_css(L):
         # editor: the field, Save and Cancel on one wrapping row (the buttons wrap together, never apart)
         f".{c}__editor {{ display: grid; gap: calc(6px * var(--_k)); min-width: 0; }}",
         f".{c}__row {{ display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(6px * var(--_k)); }}",
+        f".{c}__selbox {{ position: relative; display: grid; flex: 1 1 140px; min-width: 0; }} .{c}__selbox > svg {{ position: absolute; inset-inline-end: calc(10px * var(--_k)); top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }} .{c}__selbox > .{c}__field {{ appearance: none; width: 100%; padding-inline-end: calc(10px * var(--_k) + 22px); cursor: pointer; }}",
         f".{c}__field {{ flex: 1 1 140px; box-sizing: border-box; min-width: 0; min-height: var(--_h); margin: 0; padding: 0 calc(10px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; transition: border-color .15s, box-shadow .15s; }}",
         f".{c}__field:is(textarea) {{ flex-basis: 100%; min-height: calc(var(--_h) * 2.4); padding-block: calc(7px * var(--_k)); line-height: 20px; resize: vertical; }}",
         f".{c}__field:hover:not([readonly]) {{ border-color: var(--_fg); }}",
@@ -259,7 +261,7 @@ def render(look, m, uid="customer-name"):
         field = f'<textarea {" ".join(fa)}>{esc(val)}</textarea>'
     elif opts:
         blank = f'<option value="" selected>{esc(m["empty"])}</option>' if not val else ""
-        field = f'<select {" ".join(fa)}>{blank}' + "".join(f'<option{" selected" if o == val else ""}>{esc(o)}</option>' for o in opts) + "</select>"
+        field = f'<span class="{c}__selbox"><select {" ".join(fa)}>{blank}' + "".join(f'<option{" selected" if o == val else ""}>{esc(o)}</option>' for o in opts) + f'</select>{icon("chev", 14)}</span>'
     else:
         field = f'<input {" ".join(fa)}>'
     dis = ' aria-disabled="true"' if st == "saving" else ""

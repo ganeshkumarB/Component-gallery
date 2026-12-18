@@ -14,7 +14,7 @@ Anatomy:  <section class="kb-{look}[ --list][ --s|--l]" aria-labelledby [dir] da
                     <div __top> <span __id id>INV-2041</span> <span __prio> <button __grip aria-pressed aria-describedby> </div>
                     <h4 __ctitle id> [<ul __labels>] [<p __flag>] [<p __lock id>]
                     <div __meta> <span __who role="img"> [<span __due>] [<span __comments>] <button __move aria-expanded> </div>
-                    [<div __panel role="group"> <label __field><select __select> ×2 <div __actions> <button __btn> ×2 </div>]
+                    [<div __panel role="group"> <label __field><span __pick><select __select><svg></span> ×2 <div __actions> <button __btn> ×2 </div>]
                 </article> </li> … </ol>
                 <p __empty[ hidden]>
               </section> ×4
@@ -28,7 +28,7 @@ import html as _h
 import re as _re
 
 SVG = '<svg aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
-ICONS = {"grip": '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+ICONS = {"chev": '<path d="m6 9 6 6 6-6"/>', "grip": '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
          "move": '<path d="m7 15-3-3 3-3M17 9l3 3-3 3M4 12h16"/>',
          "urgent": '<path d="m6 13 6-6 6 6M6 19l6-6 6 6"/>',
          "high": '<path d="m6 15 6-6 6 6"/>',
@@ -184,7 +184,8 @@ def look_css(L):
         # the Move panel: a column and a position, then Move or Cancel
         f".{c}__panel {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 8px; padding: 10px; border-radius: 6px; background: var(--bg-2, #f4f5f7); }}",
         f".{c}__field {{ display: grid; gap: 4px; min-width: 0; font-size: 12px; font-weight: 500; line-height: 16px; }}",
-        f".{c}__select {{ box-sizing: border-box; width: 100%; min-width: 0; min-height: max(24px, calc(32px * var(--_k))); padding: 0 6px; border: 1px solid var(--muted, #666e7b); border-radius: 6px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; }}",
+        f".{c}__pick {{ position: relative; display: grid; min-width: 0; }} .{c}__pick > svg {{ position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }}",
+        f".{c}__select {{ appearance: none; box-sizing: border-box; width: 100%; min-width: 0; min-height: max(24px, calc(32px * var(--_k))); padding-block: 0; padding-inline: 8px 28px; border: 1px solid var(--muted, #666e7b); border-radius: 6px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; }}",
         f".{c}__select:hover {{ border-color: var(--fg, #111318); }}",
         f".{c}__actions {{ display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 8px; }}",
         # status lines: loading, and a board that failed to load
@@ -403,8 +404,8 @@ def _panel(c, m, uid, num, x, pos):
         ind = "  "
     head += f' data-label="{esc(m["move_label"])}" data-current="{esc(m["current"])}"' + ("" if x else " hidden") + ">"
     return [ind + head,
-            f'{ind}  <label class="{c}__field">{esc(m["field_col"])}<select class="{c}__select">{cols}</select></label>',
-            f'{ind}  <label class="{c}__field">{esc(m["field_pos"])}<select class="{c}__select">{spots}</select></label>',
+            f'{ind}  <label class="{c}__field">{esc(m["field_col"])}<span class="{c}__pick"><select class="{c}__select">{cols}</select>{icon("chev", 14)}</span></label>',
+            f'{ind}  <label class="{c}__field">{esc(m["field_pos"])}<span class="{c}__pick"><select class="{c}__select">{spots}</select>{icon("chev", 14)}</span></label>',
             f'{ind}  <div class="{c}__actions"><button class="{c}__btn {c}__btn--primary" type="button">{esc(m["do_move"])}</button>'
             f'<button class="{c}__btn" type="button">{esc(m["cancel"])}</button></div>',
             ind + "</div>"]

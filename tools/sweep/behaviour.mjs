@@ -13,7 +13,6 @@ import { args, browser, serve, sleep, DOCS, hostPages } from "./lib.mjs";
 
 const A = args();
 const EXPECTED_FAIL = {
-  "menu-repeat": "FG-03",
   "datepicker-copy": "FG-08",
   "filter-clear": "FG-06",
   "burst-save-name": "FG-06",
@@ -46,14 +45,28 @@ const CASES = {
     for (const slug of ["menu", "split", "toolbar"]) for (const id of looksWith(slug, h => /aria-haspopup="menu"/.test(h))) {
       await mount(pg, slug, id, 3, slug === "toolbar" ? "240px" : "");  // a toolbar shows its More menu only when it overflows
       const T = i => `${copy(i)}.querySelector('[aria-haspopup="menu"]:not([role^="menuitem"])')`;
+      // menus open at load are drawn over the next copy; make room so a click on a button reaches that button
+      await pg.evaluate(`document.querySelectorAll(".copy").forEach(c => { const top = c.getBoundingClientRect().top; let b = 0; c.querySelectorAll("*").forEach(e => { b = Math.max(b, e.getBoundingClientRect().bottom - top); }); c.style.minHeight = Math.ceil(b) + "px"; })`);
       const state = () => pg.evaluate(`[0, 1, 2].map(i => { const t = ${T("i")}; const m = t && t.getAttribute("aria-controls") ? ${copy("i")}.querySelector('[id="' + t.getAttribute("aria-controls") + '"]') : null; return m ? m.hidden : null; })`);
       const before = await state();
       await pg.click(T(1)); await sleep(250);
       const after = await state();
       const own = before[1] !== after[1], others = before[0] === after[0] && before[2] === after[2];
-      let focusBack = true;
-      if (own && after[1] === false) { await pg.key("Escape"); await sleep(150); focusBack = await pg.evaluate(`document.activeElement === ${T(1)}`); }
-      out.push({ look: `${slug}/${id}`, pass: own && others && focusBack, detail: `menus hidden before ${JSON.stringify(before)} after ${JSON.stringify(after)}${focusBack ? "" : ", Esc did not return focus"}` });
+      let focusBack = true, keys = true, sub = true;
+      if (own && after[1] === false) {
+        // arrows move within this copy's menu; a submenu, if any, opens inside this copy only
+        await pg.key("ArrowDown"); await sleep(80);
+        keys = await pg.evaluate(`${copy(1)}.contains(document.activeElement) && document.activeElement.matches('[role^="menuitem"]')`);
+        const hasSub = await pg.evaluate(`!!${copy(1)}.querySelector('[role^="menuitem"][aria-haspopup="menu"]')`);
+        if (hasSub) {
+          await pg.evaluate(`(() => { const p = ${copy(1)}.querySelector('[role^="menuitem"][aria-haspopup="menu"]'); const m = p.closest('[role="menu"]'); m.querySelectorAll('[role^="menuitem"]').forEach(i => i.tabIndex = i === p ? 0 : -1); p.focus(); })()`);
+          await pg.key(await pg.evaluate(`getComputedStyle(${copy(1)}.querySelector('[role="menu"]')).direction === "rtl" ? "ArrowLeft" : "ArrowRight"`)); await sleep(150);
+          sub = await pg.evaluate(`(() => { const ids = [0, 1, 2].map(i => { const p = document.querySelectorAll(".copy")[i].querySelector('[role^="menuitem"][aria-haspopup="menu"]'); const s = p && document.querySelectorAll(".copy")[i].querySelector('[id="' + p.getAttribute("aria-controls") + '"]'); return s ? s.hidden : null; }); return ids[1] === false && ids[0] !== false && ids[2] !== false && ${copy(1)}.contains(document.activeElement); })()`);
+          await pg.key("Escape"); await sleep(80);  // closes the submenu, back to its item
+        }
+        await pg.key("Escape"); await sleep(150); focusBack = await pg.evaluate(`document.activeElement === ${T(1)}`);
+      }
+      out.push({ look: `${slug}/${id}`, pass: own && others && keys && sub && focusBack, detail: `menus hidden before ${JSON.stringify(before)} after ${JSON.stringify(after)}${keys ? "" : ", arrows left this copy"}${sub ? "" : ", submenu not in this copy"}${focusBack ? "" : ", Esc did not return focus"}` });
     }
     return out;
   },

@@ -12,10 +12,17 @@
   var ITEM = '[role^="menuitem"]', typed = '', typedAt = 0;
   function own(m) { return Array.prototype.filter.call(m.querySelectorAll(ITEM), function (i) { return i.closest('[role="menu"]') === m; }); }
   function off(i) { return i.disabled || i.getAttribute('aria-disabled') === 'true'; }
-  function byId(id) { return id ? document.getElementById(id) : null; }
-  function subOf(i) { return i && i.getAttribute('aria-haspopup') === 'menu' ? byId(i.getAttribute('aria-controls')) : null; }
-  function parentItem(m) { return m.id ? document.querySelector(ITEM + '[aria-controls="' + CSS.escape(m.id) + '"]') : null; }
-  function trigger(m) { return m.id ? document.querySelector('[aria-controls="' + CSS.escape(m.id) + '"]:not(' + ITEM + ')') : null; }
+  /* Lookups start at the element and widen one ancestor at a time, so the nearest match wins: a look pasted more
+     than once with the same ids still pairs each button with its own menu. A lone copy finds the same element
+     document.getElementById would. */
+  function near(from, sel) {
+    for (var p = from; p && p.nodeType === 1; p = p.parentElement) { var f = p.querySelector(sel); if (f) return f; }
+    return document.querySelector(sel);
+  }
+  function byId(id, from) { return id ? near(from, '[id="' + CSS.escape(id) + '"]') : null; }
+  function subOf(i) { return i && i.getAttribute('aria-haspopup') === 'menu' ? byId(i.getAttribute('aria-controls'), i) : null; }
+  function parentItem(m) { return m.id ? near(m, ITEM + '[aria-controls="' + CSS.escape(m.id) + '"]') : null; }
+  function trigger(m) { return m.id ? near(m, '[aria-controls="' + CSS.escape(m.id) + '"]:not(' + ITEM + ')') : null; }
   function top(m) { var p; while ((p = parentItem(m))) m = p.closest('[role="menu"]'); return m; }
   function rove(m, item) {
     own(m).forEach(function (i) { i.tabIndex = i === item ? 0 : -1; });

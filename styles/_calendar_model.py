@@ -668,7 +668,7 @@ SPEC = dict(
           ("Home / End", "The first and last day of the week row."),
           ("Enter or Space on a day", "Opens the day: calendar.js marks it selected and sends a calendar:day event with the date, for your app to show it."),
           ("Enter or Space on an event", "Runs your click handler: events are buttons (or links to the event's page)."),
-          ("Enter on +3 more", "Shows the day's other events in place and moves the tab stop to that day."),
+          ("Enter on +3 more", "Shows the day's other events in place and moves focus to the first of them."),
           ("Esc", "Closes the open day and returns focus to its +more button.")],
     sr=[("Entering the grid", "“May 2024, grid”, then the day: “Tuesday 14 May, 3 events, current date, button”."),
         ("Event", "“Design review, Tuesday 14 May, 10:00 to 11:00, Meeting, button.”"),

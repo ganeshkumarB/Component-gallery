@@ -381,7 +381,7 @@ def _filter_jelly():
         f'{_svg("plus", 14, b + "__plus")}{_svg("check", 14, b + "__check")}</span>{t}</span></label>' for t, on in chips)
     html = f'''<form class="{b}" role="search" aria-label="Quick filters for tasks">
   {items}
-  <button class="{b}__clear" type="reset">Clear</button>
+  <button class="{b}__clear" type="button">Clear</button>
 </form>'''
     css = f'''.{b} {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--fg, #111318); font-size: 13px; line-height: 1.3; }}
 .{b}__chip {{ position: relative; display: inline-flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }}
@@ -404,7 +404,7 @@ def _filter_jelly():
 {_kf(b + "-jelly", JELLY)}
 @media (prefers-reduced-motion: reduce) {{ .{b}__input:checked + .{b}__face {{ animation: none; }} .{b}__face, .{b}__glyph svg, .{b}__input:checked + .{b}__face .{b}__check {{ transition: none; }} }}'''
     return dict(id="jelly-chips", name="Jelly chips", family="Creative", tags=["motion", "playful", "chips", "spring"], html=html, css=css, wide=True,
-                note="Quick filters as checkbox chips: turning one on squashes it like jelly while its plus springs into a tick. Clear is a native reset button, so it works with no script; your script applies the filters on change.")
+                note="Quick filters as checkbox chips: turning one on squashes it like jelly while its plus springs into a tick. Your script applies the filters on change; Clear is a plain button, as in every filter bar here: your script unchecks every chip and applies the change. (A native reset would put back the chips that were checked when the page loaded, and fires no change.)")
 
 
 def _filter_burst():
@@ -413,7 +413,7 @@ def _filter_burst():
     lis = "".join(f'<li class="{b}__chip">{t}<button class="{b}__remove" type="button" aria-label="Remove filter {t}">{_svg("x", 14)}</button></li>' for t in chips)
     html = f'''<div class="{b}" role="search" aria-label="Filter deals">
   <ul class="{b}__chips" aria-label="Active filters">{lis}</ul>
-  <label class="{b}__save"><input class="{b}__input" type="checkbox" aria-label="Save these filters as a view"><span class="{b}__face"><span class="{b}__icon">{_svg("star", 16, b + "__star")}</span><span class="{b}__off" aria-hidden="true">Save view</span><span class="{b}__on" aria-hidden="true">View saved</span></span></label>
+  <label class="{b}__save"><input class="{b}__input" type="checkbox"><span class="{b}__face"><span class="{b}__icon">{_svg("star", 16, b + "__star")}</span><span class="{b}__off">Save view</span><span class="{b}__on">View saved</span></span></label>
 </div>'''
     css = f'''.{b} {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; color: var(--fg, #111318); font-size: 13px; line-height: 1.3; }}
 .{b}__chips {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }}
@@ -439,7 +439,7 @@ def _filter_burst():
 @keyframes {b}-spark {{ 0% {{ opacity: 1; box-shadow: {_sparks(0)}; }} 100% {{ opacity: 0; box-shadow: {_sparks(18)}; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__input:checked + .{b}__face .{b}__star, .{b}__input:checked + .{b}__face .{b}__icon::after {{ animation: none; }} .{b}__face {{ transition: none; }} }}'''
     return dict(id="burst-save", name="Burst save view", family="Creative", tags=["motion", "playful", "saved-views", "sparks"], html=html, css=css, wide=True,
-                note="Saving the current filters as a view fills the star with a small burst of sparks and the label turns to View saved. One burst for one small win; the remove buttons stay quiet. The checkbox carries the name, so the state is announced once.")
+                note="Saving the current filters as a view fills the star with a small burst of sparks and the label turns to View saved. One burst for one small win; the remove buttons stay quiet. The checkbox is named by the words it shows (Save view, then View saved), so what people see is what voice control and screen readers use.")
 
 
 # ------------------------------------------------------------------ inline edit

@@ -136,9 +136,10 @@ PATTERNS = [
 .alert-toast-progress__action:hover {{ background: var(--bg-2, #f4f5f7); }}
 .alert-toast-progress__action:focus-visible {{ {_FOCUS} outline-offset: -2px; }}
 .alert-toast-progress__bar {{ display: block; height: 3px; background: var(--accent, #2f62e8); transform-origin: left; animation: alert-toast-progress-drain 6s linear forwards; }}
+.alert-toast-progress:hover .alert-toast-progress__bar, .alert-toast-progress:focus-within .alert-toast-progress__bar {{ animation-play-state: paused; }}
 @keyframes alert-toast-progress-drain {{ to {{ transform: scaleX(0); }} }}
 @media (prefers-reduced-motion: reduce) {{ .alert-toast-progress__bar {{ animation: none; }} }}''',
-        note="The bar drains over the same 6 seconds your code waits before removing the toast. Under reduced motion it stays full, so pair auto-dismiss with a visible close or a longer timeout.",
+        note="The bar drains over 6 seconds and stops while the pointer or focus is on the toast, so there's time to reach View (WCAG 2.2.1). Remove the toast on the bar's animationend rather than a separate timer, and the pause comes for free. Under reduced motion the bar stays full and never ends: keep the toast until it's closed, or use a longer timeout.",
     ),
     dict(
         id="toast-stack",

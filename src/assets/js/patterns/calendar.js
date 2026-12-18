@@ -7,7 +7,8 @@
    Home and End to the ends of the week row. Below 400px the grid is drawn as a list: then the arrows move to the
    previous and next day shown. Enter or Space on a day marks it selected (aria-selected on the cell) and sends a
    bubbling calendar:day event with detail.date, for your app to show the day. +more shows the day's other events in
-   place; Esc, a click outside or Tab out of the day hides them again. Changing the month, the week or the view is your
+   place and moves focus to the first of them (they sit before the button in the markup, so Tab alone would skip
+   back past them); Esc returns focus to +more, and Esc, a click outside or Tab out of the day hides them again. Changing the month, the week or the view is your
    app's job: re-render the grid and call UGCalendar.wire(root) on the new markup. */
 (function () {
   function each(list, f) { Array.prototype.forEach.call(list, f); }
@@ -90,7 +91,10 @@
       var b = e.target.closest(DATE);
       if (b) { openDay(b); return; }
       var more = e.target.closest(MORE);
-      if (more) expand(more, more.getAttribute('aria-expanded') !== 'true');
+      if (!more) return;
+      var opening = more.getAttribute('aria-expanded') !== 'true';
+      expand(more, opening);
+      if (opening) { var first = cellOf(more).querySelector('.' + c + '__item--extra .' + c + '__event'); if (first && shown(first)) first.focus(); }
     });
     /* focus that lands in another day (a click on an event) moves the tab stop with it */
     grid.addEventListener('focusin', function (e) {

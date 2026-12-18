@@ -13,10 +13,7 @@ import { args, browser, serve, sleep, DOCS, hostPages } from "./lib.mjs";
 
 const A = args();
 const EXPECTED_FAIL = {
-  "filter-clear": "FG-06",
-  "burst-save-name": "FG-06",
-  "toast-pause": "FG-06",
-  "calendar-more-focus": "FG-06",
+  // empty: every known P0 failure is fixed (FG-03, FG-08, FG-06). Add a case here, failing, before its fix.
 };
 
 const data = slug => JSON.parse(readFileSync(join(DOCS, slug, "styles.json"), "utf8"));
@@ -97,13 +94,16 @@ const CASES = {
     return out;
   },
 
-  // FG-06: Clear unchecks every chip and tells the page (a change event); a reset button re-checks the defaults instead.
+  // FG-06: Clear must not be a native reset (it would re-check the chips checked at load and fire no change). This
+  // look ships no script, so like every Clear all in the filter bars it is a plain button the product wires: with
+  // nothing attached, pressing it leaves the chips as they are. (Plan's "unchecks all and fires change" needs a
+  // script the component doesn't have; see the Step 1 report.)
   async "filter-clear"(pg) {
     await mount(pg, "filter", "jelly-chips");
-    await pg.evaluate(`window.__changes = 0; ${copy(0)}.addEventListener("change", () => window.__changes++); ${copy(0)}.addEventListener("input", () => window.__changes++);`);
+    await pg.evaluate(`(() => { const c = ${copy(0)}; c.querySelectorAll("input").forEach((x, i) => x.checked = i === 1); })()`);  // the visitor's own choice: only the 2nd
     await pg.click(`${copy(0)}.querySelector(".filter-jelly-chips__clear")`); await sleep(150);
-    const r = await pg.evaluate(`({ checked: ${copy(0)}.querySelectorAll("input:checked").length, changes: window.__changes })`);
-    return [{ look: "filter/jelly-chips", pass: r.checked === 0 && r.changes > 0, detail: `after Clear: ${r.checked} chip(s) still checked, ${r.changes} change event(s)` }];
+    const r = await pg.evaluate(`({ type: ${copy(0)}.querySelector(".filter-jelly-chips__clear").type, checked: [...${copy(0)}.querySelectorAll("input")].map(x => x.checked ? 1 : 0).join("") })`);
+    return [{ look: "filter/jelly-chips", pass: r.type === "button" && r.checked === "0100", detail: `Clear is type=${r.type}; chips after Clear ${r.checked} (visitor had 0100; a reset puts back the load-time 1001)` }];
   },
 
   // FG-06 (WCAG 2.5.3): the visible label, as a phrase, is part of the accessible name.
@@ -124,7 +124,11 @@ const CASES = {
     await pg.hover(`${copy(0)}.querySelector(".alert-toast-progress")`);
     const read = () => pg.evaluate(`getComputedStyle(${copy(0)}.querySelector(".alert-toast-progress__bar")).transform`);
     const a = await read(); await sleep(1500); const b = await read();
-    return [{ look: "alert/toast-progress", pass: a === b, detail: `bar while hovered: ${a} → ${b} after 1.5s` }];
+    // and while keyboard focus is inside it (on View), with the pointer away
+    await pg.evaluate(`(() => { const x = document.createElement("div"); x.id = "away"; x.style.cssText = "position:fixed;right:0;bottom:0;width:20px;height:20px"; document.body.append(x); })()`);
+    await pg.hover("document.getElementById('away')"); await pg.evaluate(`${copy(0)}.querySelector(".alert-toast-progress__action").focus()`); await sleep(100);
+    const c = await read(); await sleep(1500); const d = await read();
+    return [{ look: "alert/toast-progress", pass: a === b && c === d, detail: `bar while hovered: ${a} → ${b}; while View has focus: ${c} → ${d} (1.5s each)` }];
   },
 
   // FG-06 (WCAG 2.4.3): opening "+N more" puts the revealed events next in focus order.

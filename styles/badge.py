@@ -100,11 +100,12 @@ PATTERNS = [
         name="Count on icon",
         family="Pattern",
         tags=["notification", "bell", "counter", "bubble"],
-        html='<span class="badge-icon-count">' + _BELL.format(c="badge-icon-count__icon") + '<span class="badge-icon-count__count">3</span></span>',
+        html='<span class="badge-icon-count">' + _BELL.format(c="badge-icon-count__icon") + '<span class="badge-icon-count__count">3</span><span class="badge-icon-count__sr"> unread notifications</span></span>',
         css='''.badge-icon-count { position: relative; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; color: var(--fg, #111318); font: inherit; }
 .badge-icon-count__icon { flex: none; }
-.badge-icon-count__count { box-sizing: border-box; position: absolute; top: -4px; right: -6px; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; border: 2px solid var(--bg, #fff); border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }''',
-        note="The 2px border in the page colour cuts the bubble out of the icon so it stays legible over the bell on both themes.",
+.badge-icon-count__count { box-sizing: border-box; position: absolute; top: -4px; right: -6px; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; border: 2px solid var(--bg, #fff); border-radius: 999px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.badge-icon-count__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }''',
+        note="The 2px border in the page colour cuts the bubble out of the icon so it stays legible over the bell on both themes. Hidden text says what the number counts (“3 unread notifications”); the bell is decoration.",
     ),
     dict(
         id="overflow-count",
@@ -154,12 +155,15 @@ PATTERNS = [
         family="Pattern",
         tags=["filter", "toggle", "selected", "interactive"],
         html='<button class="badge-filter-chip" type="button" aria-pressed="true">' + _CHECK.format(c="badge-filter-chip__icon") + 'Last 30 days</button>',
-        css='''.badge-filter-chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border: 1px solid color-mix(in srgb, var(--accent, #2f62e8) 40%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent, #2f62e8) 10%, transparent); color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }
+        css='''.badge-filter-chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.badge-filter-chip[aria-pressed="true"] { border-color: color-mix(in srgb, var(--accent, #2f62e8) 40%, transparent); background: color-mix(in srgb, var(--accent, #2f62e8) 10%, transparent); color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); }
 .badge-filter-chip__icon { flex: none; }
-.badge-filter-chip:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 16%, transparent); }
-.badge-filter-chip:active { background: color-mix(in srgb, var(--accent, #2f62e8) 24%, transparent); }
+.badge-filter-chip:not([aria-pressed="true"]) .badge-filter-chip__icon { display: none; }
+.badge-filter-chip:hover { background: var(--bg-2, #f4f5f7); }
+.badge-filter-chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 16%, transparent); }
+.badge-filter-chip[aria-pressed="true"]:active { background: color-mix(in srgb, var(--accent, #2f62e8) 24%, transparent); }
 .badge-filter-chip:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
-        note="aria-pressed carries the state; the check icon and tint show it. The unselected twin is the Outlined tag with a cursor.",
+        note="aria-pressed carries the state, and the look follows it: the check and tint show only while it is \"true\", so an unselected chip never looks selected.",
     ),
     dict(
         id="icon-chip",

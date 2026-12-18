@@ -98,7 +98,7 @@ PATTERNS = [
         family="Pattern",
         tags=["comparison", "checks", "plans"],
         wide=True,
-        html=table("pricing-compare", ["Feature", ("Starter", "mid"), ("Team", "mid hi")], [["Projects", ("3", "mid"), ("Unlimited", "mid hi")], ["Version history", ("7 days", "mid"), ("90 days", "mid hi")], ["Single sign-on", ("<span class=\"table-pricing-compare__dash\">—</span>", "mid"), (ico("check", 16), "mid hi")]]),
+        html=table("pricing-compare", ["Feature", ("Starter", "mid"), ("Team", "mid hi")], [["Projects", ("3", "mid"), ("Unlimited", "mid hi")], ["Version history", ("7 days", "mid"), ("90 days", "mid hi")], ["Single sign-on", ("<span class=\"table-pricing-compare__dash\" aria-hidden=\"true\">—</span><span class=\"table-pricing-compare__sr\">Not included</span>", "mid"), (ico("check", 16) + "<span class=\"table-pricing-compare__sr\">Included</span>", "mid hi")]]),
         css='''.table-pricing-compare { width: min(100%, 540px); border-collapse: collapse; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
 .table-pricing-compare__th { padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); font-size: 13px; font-weight: 600; text-align: left; }
 .table-pricing-compare__td { padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); }
@@ -106,6 +106,7 @@ PATTERNS = [
 .table-pricing-compare__th--hi, .table-pricing-compare__td--hi { background: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #fff)); font-weight: 600; }
 .table-pricing-compare__th--hi { color: var(--accent, #2f62e8); }
 .table-pricing-compare__td--hi svg { vertical-align: -3px; color: var(--accent, #2f62e8); }
+.table-pricing-compare__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .table-pricing-compare__dash { color: var(--muted, #666e7b); }''',
         note="The recommended column is tinted with 8% accent so the whole plan reads as one block. Dashes mark absence; checks get the accent and sit on the text baseline.",
     ),

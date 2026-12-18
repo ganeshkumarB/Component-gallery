@@ -177,14 +177,15 @@ PATTERNS = [
         html='''<div class="card-stat-delta">
   <p class="card-stat-delta__label">Active users</p>
   <p class="card-stat-delta__value">24,318</p>
-  <p class="card-stat-delta__delta"><span class="card-stat-delta__chip"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>12.4%</span> vs last 30 days</p>
+  <p class="card-stat-delta__delta"><span class="card-stat-delta__chip"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="card-stat-delta__sr">Up </span>12.4%</span> vs last 30 days</p>
 </div>''',
         css='''.card-stat-delta { box-sizing: border-box; width: 240px; padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); }
 .card-stat-delta__label { margin: 0 0 6px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #666e7b); }
 .card-stat-delta__value { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .card-stat-delta__delta { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
-.card-stat-delta__chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px 1px 4px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }''',
-        note="The delta sits in a tinted chip so the green keeps 4.5:1 on both canvases; a bare green number fails on dark.",
+.card-stat-delta__chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 6px 1px 4px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; }
+.card-stat-delta__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }''',
+        note="The delta sits in a tinted chip so the green keeps 4.5:1 on both canvases; a bare green number fails on dark. The arrow is decoration, so hidden text says the direction: “Up 12.4%”.",
     ),
     dict(
         id="progress-bar",

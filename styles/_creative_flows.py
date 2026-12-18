@@ -737,6 +737,7 @@ def _bar_drop():
     b = "bar-drop-count"
     html = _bar_html(b)
     css = f'''{_bar_base(b)}
+.{b}__link[aria-current="page"]::after {{ content: ""; position: absolute; right: 10px; bottom: 0; left: 10px; height: 0; border-top: 2px solid var(--accent, #2f62e8); border-radius: 2px 2px 0 0; }}
 .{b}__count {{ animation: {b}-drop .5s ease-out both; }}
 .{b}__count::after {{ content: ""; position: absolute; inset: -2px; border: 2px solid var(--accent, #2f62e8); border-radius: inherit; opacity: 0; pointer-events: none; animation: {b}-ripple .55s .3s ease-out; }}
 .{b}__bell {{ transform-origin: 50% 3px; animation: {b}-swing .6s .3s {EASE}; }}
@@ -745,7 +746,7 @@ def _bar_drop():
 @keyframes {b}-swing {{ 0%, 100% {{ rotate: 0deg; }} 20% {{ rotate: 14deg; }} 40% {{ rotate: -10deg; }} 60% {{ rotate: 6deg; }} 80% {{ rotate: -3deg; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__link {{ transition: none; }} .{b}__count, .{b}__count::after, .{b}__bell {{ animation: none; }} }}'''
     return dict(id="drop-count", name="Drop-in count", family="Creative", wide=True, tags=["motion", "playful", "notifications", "ripple"], html=html, css=css,
-                note="When a new notification arrives, the count drops onto the bell like a water drop, ripples once and the bell gives a small swing. It plays when the badge is inserted; the button's label carries the number, so the badge itself is hidden from screen readers.")
+                note="The current page has an accent bar under it, not only darker ink (hover darkens too). When a new notification arrives, the count drops onto the bell like a water drop, ripples once and the bell gives a small swing. It plays when the badge is inserted; the button's label carries the number, so the badge itself is hidden from screen readers.")
 
 
 def _bar_spring():
@@ -765,6 +766,7 @@ def _bar_route():
     b = "bar-route-progress"
     html = _bar_html(b, mods=f" {b}--done", tail=f'\n  <span class="{b}__progress" aria-hidden="true"></span>')
     css = f'''{_bar_base(b)}
+.{b}__link[aria-current="page"]::after {{ content: ""; position: absolute; right: 10px; bottom: 0; left: 10px; height: 0; border-top: 2px solid var(--accent, #2f62e8); border-radius: 2px 2px 0 0; }}
 .{b}__progress {{ position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--accent, #2f62e8); transform-origin: 0 50%; scale: 0 1; opacity: 0; pointer-events: none; }}
 .{b}:dir(rtl) .{b}__progress {{ transform-origin: 100% 50%; }}
 .{b}--loading .{b}__progress {{ opacity: 1; animation: {b}-go .7s {EASE} forwards; }}
@@ -773,7 +775,7 @@ def _bar_route():
 @keyframes {b}-end {{ 60% {{ scale: 1 1; opacity: 1; }} 100% {{ scale: 1 1; opacity: 0; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__link {{ transition: none; }} .{b}--loading .{b}__progress {{ animation: none; scale: .85 1; }} .{b}--done .{b}__progress {{ animation: none; opacity: 0; }} }}'''
     return dict(id="route-progress", name="Route progress", family="Creative", wide=True, tags=["motion", "playful", "loading", "navigation"], html=html, css=css,
-                note="A hairline along the bar's bottom edge runs to 85% while the next page loads (--loading), then finishes and fades (--done). Set aria-busy on the main region while it runs; the line itself is hidden from screen readers.")
+                note="The current page has an accent bar under it, not only darker ink. A hairline along the bar's bottom edge runs to 85% while the next page loads (--loading), then finishes and fades (--done). Set aria-busy on the main region while it runs; the line itself is hidden from screen readers.")
 
 
 CREATIVE = {

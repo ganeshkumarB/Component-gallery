@@ -3,6 +3,7 @@ styles/_stepper_model.py; tools/build.py renders them into the complete componen
 each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
 copied as they are."""
 import importlib.util as _u
+import re as _re
 from pathlib import Path as _P
 
 _spec = _u.spec_from_file_location("_stepper_model", _P(__file__).with_name("_stepper_model.py"))
@@ -277,6 +278,20 @@ PATTERNS = [
         note="Dates above, names below, dots on one line: a roadmap strip rather than a form stepper. The dot is the list item's ::before placed with flex order, so the markup is the same as every other stepper here.",
     ),
 ]
+
+# Done steps say so in words (the model's done-sr rule): a check, a fill or a coloured rail alone reads as four plain
+# items to a screen reader. Hidden text goes at the end of each done step: "Account, completed".
+def _done_sr(p):
+    sid = p["id"]
+    p["html"] = _re.sub(r'(<li class="[^"]*step-' + sid + r'--done"[^>]*>.*?)(</li>)',
+                        lambda m: m.group(1) + f'<span class="step-{sid}__sr">, completed</span>' + m.group(2), p["html"], flags=_re.S)
+    if f".step-{sid}__sr" not in p["css"]:
+        p["css"] = p["css"].rstrip() + f"\n.step-{sid}__sr {{ {SR} }}"
+
+
+for _p in PATTERNS:
+    if _p["id"] in ("chevron-arrows", "wizard-header", "icon-steps", "rail-substeps", "timeline-dates", "order-tracker", "milestone-line"):
+        _done_sr(_p)
 
 STYLES = LOOK_STYLES + PATTERNS
 

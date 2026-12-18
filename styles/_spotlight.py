@@ -165,7 +165,7 @@ b = "stat-spotlight"
 _add("stat", "spotlight", "Spotlight", ["dark", "glow", "sparkline", "trend"],
      f'''<article class="{b}">
   <div class="{b}__head"><h3 class="{b}__label">Today’s revenue</h3><button class="{b}__more" type="button" aria-label="More for today’s revenue"><svg class="{b}__dots" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
-  <div class="{b}__row"><div><p class="{b}__value">$1,380</p><p class="{b}__change"><span class="{b}__up">{svg(b, "up", 13)}16%</span> on last month</p></div>
+  <div class="{b}__row"><div><p class="{b}__value">$1,380</p><p class="{b}__change"><span class="{b}__up">{svg(b, "up", 13)}<span class="{b}__sr">Up </span>16%</span> on last month</p></div>
     <svg class="{b}__spark" aria-hidden="true" viewBox="0 0 120 48"><path d="M2 42l8-6 7 3 9-12 8 5 8-9 9 6 10-17 9 8 9-5 9 6 10-13 10-6v38H2z" fill="#34d399" fill-opacity=".14"/><path d="M2 42l8-6 7 3 9-12 8 5 8-9 9 6 10-17 9 8 9-5 9 6 10-13 10-6" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
 </article>''',
      f'''.{b} {{ {ROOT} box-sizing: border-box; width: 100%; max-width: 300px; padding: 16px 18px 18px; border-radius: 16px; {PLATE} font-size: 14px; line-height: 1.45; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }}
@@ -178,8 +178,9 @@ _add("stat", "spotlight", "Spotlight", ["dark", "glow", "sparkline", "trend"],
 .{b}__value {{ margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }}
 .{b}__change {{ margin: 8px 0 0; color: #a1a1aa; font-size: 13px; }}
 .{b}__up {{ display: inline-flex; align-items: center; gap: 3px; color: #34d399; font-weight: 500; }}
+.{b}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}
 .{b}__spark {{ flex: none; width: 112px; height: 46px; }}''',
-     "A figure, its change and a sparkline on one lit tile. The change has an arrow as well as green, so it doesn't rest on colour alone.")
+     "A figure, its change and a sparkline on one lit tile. The change has an arrow as well as green, so it doesn't rest on colour alone, and hidden text says “Up” for screen readers.")
 
 # ------------------------------------------------------------------ menu
 

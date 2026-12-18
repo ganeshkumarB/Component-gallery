@@ -57,6 +57,11 @@ Styles (the theme panel's Crisp and Soft depth) work through two more: `tools/de
 
 Styles that should follow the theme read these **with the light value as fallback**, e.g. `var(--fg, #111318)`, so copied CSS works anywhere. `check.py` enforces it: an unknown shared variable, a missing fallback or a fallback that differs from the token is an error. Variables private to one style start with `--_`. Styles with their own colour identity (gradients, brand colours, retro palettes, neumorphic) may hard-code colours; then they must still read well on both canvases (give them their own background or a soft shadow/border so they don't vanish on dark).
 
+**Pair each fill with its ink from one mechanism** (R1 in `tools/rules.py`, an error). Many products switch dark mode with a class and never set `color-scheme`, so `light-dark()` keeps its light value while `var(--fg)` turns light: the two must never meet. Either
+- the fill follows the tokens, like the ink: a tinted surface is a mix of a token, `color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05)` (the Brutalist cream: exactly `#fffdf5` with the light tokens, a warm near-black with dark ones); a muted ink is a mix of `--fg`; or
+- the fill is fixed (a bright yellow, a pinned blue, a white thumb), and every ink, tick or thumb on it is fixed too, written as the light value (`#111318`, `#666e7b`) so light mode doesn't move. A look variable such as `--_sel: #ffd23f` needs that ink wherever it's painted (`.row:has(:checked) { --_fg: #111318; }`); or
+- both sides are a `light-dark()` pair (`background: light-dark(#ffe066, …); color: light-dark(#111318, var(--fg, #111318))`): they resolve together, whichever way.
+
 ## Quality bar
 
 - **Distinct.** Twenty styles are twenty different ideas, not one button in twenty colours. Vary shape, fill, border, depth, motion, typography, and composition (icon placement, counters, split buttons, loading states).

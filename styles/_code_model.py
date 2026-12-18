@@ -94,13 +94,13 @@ LOOKS = [
          note="A line under each character: the lightest segmented look, for branded sign-in pages with room to breathe. The 2px lines use --muted, so they keep 3:1 on the page."),
     dict(id="brutalist", name="Brutalist", family="Playful", seg=("fill", "edge", "shadow", "card"),
          vars="",
-         rules=[".{c}__field { --_edge: var(--fg, #111318); --_fill: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); --_shadow: var(--fg, #111318); --_card: var(--bg, #ffffff); --_bw: 2px; color: var(--fg, #111318); caret-color: var(--fg, #111318); }",
+         rules=[".{c}__field { --_edge: var(--fg, #111318); --_fill: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); --_shadow: var(--fg, #111318); --_card: var(--bg, #ffffff); --_bw: 2px; color: var(--fg, #111318); caret-color: var(--fg, #111318); }",
                 ".{c}__field:hover { --_edge: var(--fg, #111318); --_fill: #fde68a; }",
                 ".{c}__field:focus-visible { --_edge: var(--fg, #111318); --_fill: #fde047; }",
                 ".{c}__field[aria-invalid=\"true\"] { --_edge: var(--danger, #b42318); --_shadow: var(--danger, #b42318); }",
                 ".{c}--success .{c}__field { --_edge: var(--success, #067647); --_shadow: var(--success, #067647); }",
-                ".{c}__field[readonly] { --_fill: light-dark(#f3f4f6, var(--bg-2, #f4f5f7)); }",
-                ".{c}__field:disabled { --_edge: #6b7280; --_fill: var(--line, #e5e7eb); --_shadow: transparent; color: light-dark(#4b5563, var(--muted, #666e7b)); }"],
+                ".{c}__field[readonly] { --_fill: color-mix(in srgb, var(--bg-2, #f4f5f7) 99%, #909193); }",
+                ".{c}__field:disabled { --_edge: #6b7280; --_fill: var(--line, #e5e7eb); --_shadow: transparent; color: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); }"],
          note="Black-framed yellow cells with a hard shadow on a white card. Its own colours in light mode and the page's in dark mode; for playful products and internal tools."),
 ]
 FAMILIES = ["Single", "Dense", "Touch", "Segmented", "Playful"]

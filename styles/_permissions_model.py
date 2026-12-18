@@ -79,9 +79,10 @@ LOOKS = [
         ".{c}__scroll { border-radius: 8px; }"],
      note="Its own dark panel and palette, so it reads the same on light and dark pages: security settings and admin consoles in a dark product."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_bg: light-dark(#fffdf5, var(--bg, #ffffff)); --_bg2: light-dark(#f1ead2, var(--bg-2, #f4f5f7)); --_fg: var(--fg, #111318); --_muted: light-dark(#4d4a42, var(--muted, #666e7b)); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: light-dark(#fffdf5, var(--bg, #ffffff)); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_head: #111111; --_band: #ffd60a; --_r: 0; padding: calc(16px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_bg: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 82%, #b18a05); --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 56%, #999077); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_head: #111111; --_band: #ffd60a; --_r: 0; padding: calc(16px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__title { font-size: 17px; letter-spacing: .03em; text-transform: uppercase; }",
         ".{c} .{c}__grow > * { color: #111111; }",
+        ".{c} .{c}__grow .{c}__check { --_accent: #111318; --_edge: #111318; --_fg: #111318; --_on: #fffdf5; --_bg: #fffdf5; --_muted: #4d4a42; }",
         ".{c} :is(.{c}__corner, .{c}__role, .{c}__rolename, .{c}__rolenote) { color: #fffdf5; }",
         ".{c} :is(.{c}__perm, .{c}__cell, .{c}__gh) { border-bottom: 2px solid var(--fg, #111318); }",
         ".{c}__scroll { border: 2px solid var(--fg, #111318); }",

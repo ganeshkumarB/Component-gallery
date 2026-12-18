@@ -59,9 +59,9 @@ LOOKS = [
         ".{c} { --_panel: var(--bg, #ffffff); --_ink: #111; background: var(--bg, #ffffff); box-shadow: inset 0 0 0 2px var(--fg, #111318), 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); }",
         '.{c}__title { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__icon { border-radius: 0; background: #ffe14d; box-shadow: inset 0 0 0 2px var(--fg, #111318); color: #111; }",
-        ".{c}__help { color: light-dark(#3d3d3d, var(--muted, #666e7b)); }",
+        ".{c}__help { color: color-mix(in srgb, var(--fg, #111318) 61%, #827f77); }",
         ".{c}__action { border-radius: 0; background: var(--fg, #111318); color: var(--bg, #ffffff); box-shadow: 3px 3px 0 #ffe14d; }",
-        ".{c}__action:hover { background: #333; }",
+        ".{c}__action:hover { background: color-mix(in srgb, var(--fg, #111318) 70%, #827e72); }",
         ".{c}__link { color: var(--fg, #111318); }"],
      note="A 2px frame and a hard shadow, a yellow icon square and a black button, in mono; its own colours in light mode and the page's in dark mode."),
 ]

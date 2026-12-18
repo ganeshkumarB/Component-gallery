@@ -77,14 +77,14 @@ LOOKS = [
      note="No boxes: numbers in muted ink, the current one bold with a short rule under it. For editorial pages and search results."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(34, 0, 12, 6), rules=[
         '.{c} { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__link { border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); font-weight: 700; box-shadow: 3px 3px 0 var(--fg, #111318); }",
+        ".{c}__link { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); font-weight: 700; box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__link:hover{L} { background: #ffd23f; color: #111111; }",
         ".{c}__link:active{L} { transform: translate(3px, 3px); box-shadow: none; }",
-        '.{c}__link[aria-current="page"] { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }',
+        '.{c}__link[aria-current="page"] { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }',
         '.{c}__link[aria-disabled="true"] { box-shadow: none; }',
         ".{c}__link:focus-visible { outline-offset: 4px; }",
         ".{c}__gap { color: inherit; }",
-        ".{c} :is(.{c}__select, .{c}__input) { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); }"],
+        ".{c} :is(.{c}__select, .{c}__input) { border: 2px solid var(--fg, #111318); border-radius: 0; background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); }"],
      note="Its own cream boxes, 2px rules and a hard shadow that presses in. Loud on purpose, for campaigns and playful products."),
 ]
 FAMILIES = ["Numbered", "Pill", "Minimal", "Playful"]

@@ -57,8 +57,8 @@ LOOKS = [
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
         '.{c} { border: 2px solid var(--fg, #111318); background: var(--_p); color: #111318; box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c} :is(.{c}__title, .{c}__text, .{c}__icon, .{c}__link, .{c}__close) { color: #111318; }",
-        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); }",
-        ".{c}__action:hover:not(:disabled) { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); }",
+        ".{c}__action:hover:not(:disabled) { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
         ".{c}__close { border-radius: 0; }",
         ".{c}__close:hover { background: rgba(0, 0, 0, .1); }"],
      note="A pastel panel per tone with a 2px frame and a hard shadow; its own colours in light mode and the page's in dark mode."),

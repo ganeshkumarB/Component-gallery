@@ -88,12 +88,13 @@ LOOKS = [
      note="No avatars, a serif body and heavy rules between threads: a discussion that reads as part of the record. For disputes, approvals and audits that get exported or printed; pair it with Exact time."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(32, 0, 24), rules=[
         '.{c} { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__avatar { border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
+        ".{c}__avatar { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
         ".{c}__badge, .{c}__new { border: 2px solid var(--fg, #111318); border-radius: 0; background: #ffd23f; color: #111; }",
         ".{c}__replies { border-inline-start: 2px solid var(--fg, #111318); } .{c}__thread + .{c}__thread { border-block-start: 2px solid var(--fg, #111318); }",
         ".{c}__field, .{c}__button, .{c}__opt, .{c}__menu, .{c}__locked, .{c}__empty { border: 2px solid var(--fg, #111318); border-radius: 0; }",
         ".{c}__button--primary { background: #ffd23f; color: #111; box-shadow: 3px 3px 0 var(--fg, #111318); }",
-        ".{c}__button--primary:active { box-shadow: 1px 1px 0 var(--fg, #111318); transform: translate(2px, 2px); }"],
+        ".{c}__button--primary:active { box-shadow: 1px 1px 0 var(--fg, #111318); transform: translate(2px, 2px); }",
+        ".{c}__button--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: #ffe07a; }"],
      note="Monospace, square cream initials with a hard shadow and a yellow Comment button. Lines follow the theme's ink, so it holds on light and dark; for internal tools with a personality."),
 ]
 FAMILIES = ["Thread", "Desk", "Chat", "Card", "Document", "Playful"]

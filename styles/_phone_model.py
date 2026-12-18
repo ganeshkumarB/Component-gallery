@@ -110,11 +110,11 @@ LOOKS = [
          focus=RING,
          open="box-shadow: 4px 4px 0 var(--fg, #111318);",
          error="border-color: var(--danger, #b42318); box-shadow: 3px 3px 0 var(--danger, #b42318);",
-         rules=[".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#f4f4f5, #151518); color: var(--fg, #111318); }",
+         rules=[".{c}__control, .{c}__pop {  --muted: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); --line: var(--fg, #111318); --bg-2: color-mix(in srgb, var(--bg, #ffffff) 91%, #858590); color: var(--fg, #111318); }",
                 ".{c}__cc { background: #fde047; border-inline-end: 2px solid var(--fg, #111318); color: #111111; }",
                 ".{c}__cc:hover { background: #facc15; color: #111111; }",
                 ".{c}__pop { border: 2px solid var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); }",
-                ".{c}__control:has(.{c}__field:disabled) .{c}__cc { background: light-dark(#f4f4f5, var(--bg-2, #f4f5f7)); }"],
+                ".{c}__control:has(.{c}__field:disabled) .{c}__cc { background: color-mix(in srgb, var(--bg-2, #f4f5f7) 99%, #f4912f); color: color-mix(in srgb, var(--fg, #111318) 70%, #110c01); }"],
          note="A white box with a hard shadow and a yellow code block, for playful sign-up and event pages. Its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Outline", "Filled", "Underline", "Add-on", "Developer", "Playful"]

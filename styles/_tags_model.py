@@ -78,7 +78,7 @@ LOOKS = [
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { background: var(--bg, #ffffff); }"],
      note="Monospace, square and a little denser (36px), for values that are code: environment keys, IP ranges, webhook events."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        ".{c} { --_field: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_ink: var(--fg, #111318); --_muted: light-dark(#3f3f46, var(--muted, #666e7b)); --_tag: #fde68a; --_tagline: var(--fg, #111318); --_tagfg: #111111; --_danger: var(--danger, #b42318); --_off: light-dark(#e7e5e4, var(--bg-2, #f4f5f7)); --_offfg: light-dark(#57534e, var(--muted, #666e7b)); --_ro: light-dark(#fffdf5, var(--bg, #ffffff)); --_r: 0px; --_tr: 0px; }",
+        ".{c} { --_field: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_ink: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 60%, #84818b); --_tag: #fde68a; --_tagline: var(--fg, #111318); --_tagfg: #111111; --_danger: var(--danger, #b42318); --_off: color-mix(in srgb, var(--bg-2, #f4f5f7) 92%, #512d09); --_offfg: color-mix(in srgb, var(--fg, #111318) 52%, #a39888); --_ro: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_r: 0px; --_tr: 0px; }",
         ".{c}__control { border-width: 2px; box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__control:hover { border-color: var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); }",
         ".{c}__tag { border-width: 2px; font-weight: 600; }",

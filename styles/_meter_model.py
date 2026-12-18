@@ -56,14 +56,18 @@ LOOKS = [
         ".{c}__track { -webkit-mask: repeating-linear-gradient(90deg, black 0 calc(10% - 3px), transparent 0 10%); mask: repeating-linear-gradient(90deg, black 0 calc(10% - 3px), transparent 0 10%); }"],
      note="The track cut into ten cells, so tenths can be counted at a glance: for seats and licences that people think of in units."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_ink: var(--fg, #111318); --_muted: light-dark(#3d3d3d, var(--muted, #666e7b)); --_track: #ffe14d; --_fill: #111111; --_near: var(--warning, #b54708); --_over: var(--danger, #b42318); --_s1: var(--fg, #111318); --_s2: #2f62e8; --_s3: repeating-linear-gradient(45deg, var(--fg, #111318) 0 2px, var(--bg, #ffffff) 2px 5px); --_hatch: var(--bg, #ffffff); --_btn: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_ring: var(--fg, #111318); --_link: var(--fg, #111318); --_hover: #ffe14d; --_h: 14px; --_r: 0px; padding: calc(14px * var(--_k)); background: var(--bg, #ffffff); box-shadow: inset 0 0 0 2px var(--fg, #111318), 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_ink: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 61%, #827f77); --_track: #ffe14d; --_fill: #111111; --_near: var(--warning, #b54708); --_over: var(--danger, #b42318); --_s1: var(--fg, #111318); --_s2: #2f62e8; --_s3: repeating-linear-gradient(45deg, var(--fg, #111318) 0 2px, var(--bg, #ffffff) 2px 5px); --_hatch: var(--bg, #ffffff); --_btn: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_ring: var(--fg, #111318); --_link: var(--fg, #111318); --_hover: #ffe14d; --_h: 14px; --_r: 0px; padding: calc(14px * var(--_k)); background: var(--bg, #ffffff); box-shadow: inset 0 0 0 2px var(--fg, #111318), 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__track { border: 2px solid var(--fg, #111318); }",
+        # the fill sits on the fixed yellow track, so its colours are fixed too (the light values); text keeps the tokens
+        ".{c}.{c}--near { --_fill: #b54708; }",
+        ".{c}:is(.{c}--full, .{c}--over) { --_fill: #b42318; }",
         ".{c}__flag { border-radius: 0; background: var(--_tone); color: var(--bg, #ffffff); }",
         ".{c}--unlimited .{c}__flag { background: #111111; color: #ffe14d; box-shadow: none; }",
         ".{c}__action, .{c}__retry { border-radius: 0; }",
         ".{c}__retry { border-width: 2px; }",
         ".{c}--near .{c}__action, .{c}--full .{c}__action, .{c}--over .{c}__action { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
-        ".{c}--near .{c}__action:hover, .{c}--full .{c}__action:hover, .{c}--over .{c}__action:hover { background: #3d3d3d; }"],
+        ".{c}__action:hover, .{c}__retry:hover { color: #111318; }",
+        ".{c}--near .{c}__action:hover, .{c}--full .{c}__action:hover, .{c}--over .{c}__action:hover { background: color-mix(in srgb, var(--fg, #111318) 70%, #a49f93); color: var(--bg, #ffffff); }"],
      note="A black bar on a yellow track in a framed white panel, in mono; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Line", "Panel", "Playful"]

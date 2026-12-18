@@ -79,8 +79,8 @@ LOOKS = [
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + FOCUS + " }",
         ".{c}__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }"],
      note="Monospace digits that line up, for audit logs, filters and settings where dates sit next to IDs and timestamps."),
-    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_dr: 0px; --_sel: #111111; --_on: #fde047; --_band: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff)));", rules=[
-        ".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); color: var(--fg, #111318); }",
+    dict(id="brutalist", name="Brutalist", family="Playful", vars="--_dr: 0px; --_sel: #111111; --_on: #fde047; --_band: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800);", rules=[
+        ".{c}__control, .{c}__pop {  --muted: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); --line: var(--fg, #111318); --bg-2: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); color: var(--fg, #111318); }",
         ".{c}__control { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__control:hover { box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { " + FOCUS + " }",

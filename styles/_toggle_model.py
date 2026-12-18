@@ -37,7 +37,7 @@ def icon(name, size=14, cls="", width=2):
 LOOKS = [
     dict(id="pill", name="Pill", family="Pill", geo=(44, 26, 22, 2, 0, 26), radius="13px",
          track="background: var(--line, #e5e7eb); box-shadow: inset 0 0 0 1px var(--muted, #666e7b);",
-         thumb="background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);",
+         thumb="background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);", ic="#666e7b",  # the thumb is white in every theme
          on_track="background: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8);",
          hover_thumb="box-shadow: 0 2px 6px rgba(0, 0, 0, .35);",
          note="The reference switch: 44 × 26, white thumb, accent when on. The 1px muted inset keeps the off track at 3:1 against the page."),
@@ -51,7 +51,7 @@ LOOKS = [
          note="No fill, so it sits quietly in dense settings lists; the border and the small thumb take the accent when on."),
     dict(id="material", name="Material", family="Classic", geo=(34, 14, 20, -3, 0, 20), radius="7px",
          track="background: var(--muted, #666e7b);",
-         thumb="background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4);",
+         thumb="background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4);", ic="#666e7b",  # the thumb is white in every theme
          on_track="background: color-mix(in srgb, var(--accent, #2f62e8) 45%, var(--bg, #fff));",
          on_thumb="background: var(--accent, #2f62e8);",
          hover_thumb="box-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 0 0 8px color-mix(in srgb, var(--muted, #666e7b) 18%, transparent);",
@@ -86,7 +86,7 @@ LOOKS = [
          track="border: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 2px 2px 0 var(--fg, #111318);",
          thumb="background: var(--fg, #111318);",
          on_track="background: #ffd60a; color: #111111;",
-         on_thumb="background: var(--fg, #111318); color: var(--bg, #ffffff);",
+         on_thumb="background: #111318; color: #ffffff;",
          hover_track="box-shadow: 3px 3px 0 var(--fg, #111318);",
          ic="var(--bg, #fff)", ic_on="#ffd60a",
          note="Hard shadow, square thumb and a yellow track. Loud on purpose: campaigns and playful products, one or two per screen."),

@@ -5,7 +5,10 @@ fixes its last violation: flip its entry in LEVEL. The rules are heuristics, tun
 is caught; the rendered checks in tools/sweep/ are the acceptance test, these only stop the same mistake coming back.
 
   R1  a fixed fill (hex, rgb, a named colour, or light-dark() whose light value is a literal) under theme ink, in the
-      same rule or through the look's --_fill / --_sel / --_bg-style custom properties next to --_fg: var(--fg)
+      same rule or through the look's --_fill / --_sel / --_bg-style custom properties next to --_fg: var(--fg).
+      Theme ink is a token, or a look variable set from one (a look that sets --_fg to a literal has its own ink).
+      A fill variable counts only where it is painted behind text, unless a rule for that element and state (or a
+      less specific one) gives it a fixed ink
   R2  a look styles a state (:checked, aria-selected/pressed/checked/current) but has no forced-colors rule
   R3  focus drawn only with box-shadow, an invalid state that also sets box-shadow, and no rule for both at once
   R4  a CSS-wide keyword (inherit, initial, unset, revert) inside a shorthand: the browser drops the declaration
@@ -20,6 +23,7 @@ import re
 
 LEVEL = {f"R{i}": "warn" for i in range(1, 11)}
 LEVEL["R10"] = "error"  # FG-01 fixed its one violation
+LEVEL["R1"] = "error"  # FG-02 fixed the last fixed fill under theme ink
 
 TITLE = {
     "R1": "fixed light fill under theme ink",
@@ -91,22 +95,94 @@ def _ms(t):
     return float(t[:-2]) if t.endswith("ms") else float(t[:-1]) * 1000
 
 
+def _split(sel):
+    """Split a selector list on top-level commas (commas inside :has() and :is() stay)."""
+    out, depth, cur = [], 0, ""
+    for ch in sel:
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()] if cur.strip() else out
+
+
 def look(slug, sid, html, css, hand_built):
     """{rule: detail} for one shipped style."""
     found = {}
     bl = blocks(css)
     raw = strip(css)
     # R1
+    defs, own = {}, {}
+    for sel, body in bl:
+        for k, v in decls(body).items():
+            if k.startswith("--"):
+                defs.setdefault(k, []).append(v)
+                if re.fullmatch(r"\.[\w-]+", sel.strip()):  # set on the look's root: the last one wins
+                    own[k] = v
+
+    def theme(ink, seen=()):
+        """The ink follows the page's tokens: a token, or a look variable set from one (a look that sets --_fg to a
+        literal, like the Dark looks, has its own fixed ink)."""
+        m = re.search(r"var\(\s*(--[\w-]+)", ink or "")
+        if not m or not re.match(INK, m.group(0)):
+            return False
+        name = m.group(1)
+        if name not in defs or name in seen:
+            return name not in defs
+        if name in own:
+            return theme(own[name], seen + (name,))
+        return any(theme(v, seen + (name,)) for v in defs[name])
+
+    def has_text(u):
+        """Some element with the selector's last class holds text in the look's HTML (unknown: assume it does)."""
+        cls = re.findall(r"\.([\w-]+)", u)
+        if not cls:
+            return True
+        tags = [m.end() for m in re.finditer(r'class="[^"]*(?<![\w-])' + re.escape(cls[-1]) + r'(?![\w-])[^"]*"[^>]*>', html)]
+        return not tags or any(re.sub(r"<[^>]+>", "", html[e:html.find("</", e)]).strip() for e in tags)
+
+    def fixed(v, seen=()):
+        """A literal colour, or a look variable set to one on the root (--_cur: #111111)."""
+        if re.match(LITERAL, v or ""):
+            return True
+        m = re.fullmatch(r"var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)", (v or "").strip())
+        return bool(m) and m.group(1) in own and m.group(1) not in seen and fixed(own[m.group(1)], seen + (m.group(1),))
+
+    STATEBITS = re.compile(r":(?:hover|active|checked|focus-visible|focus-within|focus|indeterminate)|\[[^\]]+\]")
+
+    def inked(u):
+        """A rule with a fixed ink covers this use of the fill: same element class and the same state bits."""
+        cls = re.findall(r"\.([\w-]+)", u)
+        bits = set(STATEBITS.findall(u))
+        for sel, body in bl:
+            d = decls(body)
+            if not any(k in d and fixed(d[k]) for k in ("color", "--_fg", "--_ink", "--_text")):
+                continue
+            for v in _split(sel):
+                if cls and cls[-1] in re.findall(r"\.([\w-]+)", v) and set(STATEBITS.findall(v)) <= bits:
+                    return True
+        return False
+
     for sel, body in bl:
         d = decls(body)
         bg = d.get("background-color") or d.get("background")
         ink = d.get("color", "")
-        if _fixed_fill(bg) and re.search(INK, ink):
+        if _fixed_fill(bg) and theme(ink):
             found.setdefault("R1", f"{sel[:60]} {{ background: {bg[:40]}; color: {ink[:30]} }}")
         fills = {k: v for k, v in d.items() if re.fullmatch(r"--_\w*(?:bg|sel|selhover|hover|press|fill|paper|panel|surface|card|mark|hi)", k) and _fixed_fill(v)}
-        if fills and re.search(INK, d.get("--_fg", "") + d.get("--_ink", "")):
-            k = next(iter(fills))
-            found.setdefault("R1", f"{sel[:60]} {{ {k}: {fills[k][:30]} with theme ink }}")
+        if not fills or not (theme(d.get("--_fg", "")) or theme(d.get("--_ink", ""))):
+            continue
+        for k, v in fills.items():  # where the fill is painted, text on it must get a fixed ink
+            for usel, ubody in bl:
+                ud = decls(ubody)
+                if not any(re.search(r"var\(\s*" + re.escape(k) + r"\b", ud.get(p, "")) for p in ("background", "background-color")):
+                    continue
+                for u in _split(usel):
+                    if has_text(u) and not inked(u):
+                        found.setdefault("R1", f"{u[:60]} {{ background: var({k}) = {v[:20]} under theme ink }}")
     # R2
     if STATE.search(raw) and "forced-colors" not in raw:
         found["R2"] = STATE.search(raw).group(0)

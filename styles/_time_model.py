@@ -84,7 +84,7 @@ LOOKS = [
         ".{c}__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .2); }"],
      note="Monospace times aligned on the colon (9:30 sits under 10:30), for on-call rotas, maintenance windows and job schedules where times sit next to IDs and logs."),
     dict(id="brutalist", name="Brutalist", family="Playful", vars="--_fr: 0px; --_or: 0px; --_sel: #fde047; --_on: #111; --_ring: var(--fg, #111318);", rules=[
-        ".{c}__control, .{c}__pop {  --muted: light-dark(#4b5563, #9a9aa3); --line: var(--fg, #111318); --bg-2: light-dark(#fef3c7, color-mix(in srgb, #fbcf1f 16%, var(--bg, #ffffff))); color: var(--fg, #111318); }",
+        ".{c}__control, .{c}__pop {  --muted: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); --line: var(--fg, #111318); --bg-2: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); color: var(--fg, #111318); }",
         ".{c}__control { border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__control:hover { box-shadow: 4px 4px 0 var(--fg, #111318); }",
         '.{c}:has(.{c}__field[aria-expanded="true"]) .{c}__control { box-shadow: 1px 1px 0 var(--fg, #111318); }',

@@ -82,9 +82,9 @@ LOOKS = [
      note="Mono counters and a hairline, with serif labels: a stepper for long-form, editorial flows like applications."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(30, 0, 2), rules=[
         '.{c} { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__marker { border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
+        ".{c}__marker { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
         ".{c}__item--current .{c}__marker { background: #ffd23f; color: #111111; }",
-        ".{c}__item--done .{c}__marker { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__item--done .{c}__marker { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
         ".{c}__item::after { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
         ".{c}__label { text-transform: uppercase; letter-spacing: .06em; font-size: calc(12px * var(--_fk)); }"],
      note="Its own cream squares, a hard shadow and a black rail. The current step is the yellow one."),

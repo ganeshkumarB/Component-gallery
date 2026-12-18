@@ -52,7 +52,7 @@ LOOKS = [
          on="border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8);",
          hover="border-color: var(--fg, #111318);",
          note="Reads as done rather than selected: onboarding steps and task completion. As a radio it matches Classic."),
-    dict(id="brutalist", name="Brutalist", family="Playful", radius="0", vars="--_tick: var(--fg, #111318);",
+    dict(id="brutalist", name="Brutalist", family="Playful", radius="0", vars="--_tick: #111318;",
          box="border: 2px solid var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318);",
          on="border-color: var(--fg, #111318); background: #ffd60a; color: #111111;",
          hover="box-shadow: 3px 3px 0 var(--fg, #111318);",

@@ -67,10 +67,10 @@ LOOKS = [
         ".{c} :is(.{c}__action, .{c}__close) { border-radius: 999px; }"],
      note="Fully rounded and compact: short confirmations in consumer and mobile-first products."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c}__toast { border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c} :is(.{c}__detail, .{c}__close) { color: light-dark(#333, var(--muted, #666e7b)); }",
+        '.{c}__toast { border: 2px solid var(--fg, #111318); border-radius: 0; background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        ".{c} :is(.{c}__detail, .{c}__close) { color: color-mix(in srgb, var(--fg, #111318) 66%, #757167); }",
         ".{c}__icon { color: var(--fg, #111318); }",
-        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__action { border: 2px solid var(--fg, #111318); border-radius: 0; background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
         ".{c}__action:hover { background: #333; color: #fffdf5; }",
         ".{c}__action:active { transform: translate(2px, 2px); }",
         ".{c}__close { border-radius: 0; }",

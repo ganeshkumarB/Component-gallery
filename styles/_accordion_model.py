@@ -80,14 +80,14 @@ LOOKS = [
      note="18px questions, 64px heads and answers held to a readable measure, for help centres and pricing pages."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(48, 14, 13, 0), rules=[
         '.{c} { display: grid; gap: 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__item { border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); }",
+        ".{c}__item { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}__head { color: var(--fg, #111318); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }",
         ".{c}__item[open] > .{c}__head { background: #ffd23f; border-bottom: 2px solid var(--fg, #111318); color: #111111; }",
         ".{c}__head:hover{L} { background: #ffd23f; color: #111111; }",
-        ".{c}__head:active{L} { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }",
+        ".{c}__head:active{L} { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
         ".{c} :is(.{c}__marker, .{c}__icon, .{c}__desc, .{c}__lock, .{c}__reason) { color: var(--fg, #111318); }",
-        ".{c}__body { padding-top: 12px; color: light-dark(#333, var(--muted, #666e7b)); }",
-        ".{c}__count { background: var(--fg, #111318); color: light-dark(#fffdf5, var(--bg, #ffffff)); }"],
+        ".{c}__body { padding-top: 12px; color: color-mix(in srgb, var(--fg, #111318) 66%, #757167); }",
+        ".{c}__count { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }"],
      note="Its own cream boxes, 2px frames, a hard shadow and a yellow open head that always carries black text."),
 ]
 FAMILIES = ["Classic", "Bordered", "Card", "Minimal", "FAQ", "Playful"]

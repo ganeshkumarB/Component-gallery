@@ -67,11 +67,11 @@ LOOKS = [
         ".{c}[data-state=\"dirty\"] .{c}__status { color: var(--_fg); }"],
      note="The save bar floats in inverted colours and sticks to the bottom of the screen while the section scrolls: long sections where Save would otherwise be out of sight."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_bg: light-dark(#fffdf5, var(--bg, #ffffff)); --_bg2: light-dark(#f1ead2, var(--bg-2, #f4f5f7)); --_fg: var(--fg, #111318); --_muted: light-dark(#4d4a42, var(--muted, #666e7b)); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: light-dark(#fffdf5, var(--bg, #ffffff)); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_r: 0; padding: calc(20px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_bg: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 82%, #b18a05); --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 56%, #999077); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_r: 0; padding: calc(20px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__title { font-size: 18px; text-transform: uppercase; letter-spacing: .03em; }",
         ".{c}__input { border-width: 2px; }",
         ".{c}__input:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--fg, #111318); }",
-        ".{c}__summary { border: 2px solid var(--fg, #111318); border-inline-start-width: 8px; border-inline-start-color: var(--_danger); background: light-dark(#ffe8e1, color-mix(in srgb, #ffa387 16%, var(--bg, #ffffff))); }",
+        ".{c}__summary { border: 2px solid var(--fg, #111318); border-inline-start-width: 8px; border-inline-start-color: var(--_danger); background: color-mix(in srgb, var(--bg, #ffffff) 81%, #ff8661); }",
         ".{c}__bar { border-top-width: 2px; }",
         ".{c}__btn { border: 2px solid var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318); }",
         ".{c}__btn--primary { background: #ffd60a; color: #111111; }",

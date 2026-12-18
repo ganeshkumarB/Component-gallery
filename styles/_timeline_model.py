@@ -97,7 +97,7 @@ LOOKS = [
      note="Day headings in their own sticky column beside the events, so the date never scrolls out of sight on wide screens. Below about 420px the heading goes back on top."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(30, 0, 2), rules=[
         '.{c} { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__icon { border: 2px solid var(--fg, #111318); background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
+        ".{c}__icon { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 2px 2px 0 var(--fg, #111318); }",
         ".{c}__entry--system .{c}__icon { background: #ffd23f; color: #111111; }",
         ".{c}__list > .{c}__entry:not(:last-child)::before { background: var(--fg, #111318); }",
         ".{c}__date { text-transform: uppercase; letter-spacing: .08em; color: var(--fg, #111318); }",

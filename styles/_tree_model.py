@@ -50,8 +50,9 @@ LOOKS = [
         SEL + " .{c}__icon { color: inherit; }"],
      note="No fills at rest: the selected name turns accent and bold. For dense navigation trees where boxes would be noise."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} {  --bg-2: light-dark(#efefef, #151518); --muted: light-dark(#4a4a4a, #9a9aa3); --line: var(--fg, #111318); --accent: #2f62e8; --_r: 0px; padding: 6px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        SEL + " { background: #ffe066; box-shadow: inset 0 0 0 1.5px var(--fg, #111318); color: #111111; }"],
+        '.{c} {  --bg-2: color-mix(in srgb, var(--bg, #ffffff) 89%, #6e6e6e); --muted: color-mix(in srgb, var(--fg, #111318) 56%, #93908a); --line: var(--fg, #111318); --accent: #2f62e8; --_r: 0px; padding: 6px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        SEL + " { background: #ffe066; box-shadow: inset 0 0 0 1.5px var(--fg, #111318); color: #111111; }",
+        SEL + " .{c}__count { color: #575e69; }"],
      note="A framed panel with a hard shadow and a yellow selection; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Soft", "Accent", "Bold", "Outline", "Minimal", "Playful"]

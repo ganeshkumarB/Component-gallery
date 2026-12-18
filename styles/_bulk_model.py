@@ -46,9 +46,10 @@ LOOKS = [
         ".{c} { --_line: transparent; --_btn: transparent; padding-inline: 0; border-block: 1px solid var(--line, #e5e7eb); border-radius: 0; }"],
      note="No box: the count and text buttons between two hairlines, for dense screens where a panel would be too heavy."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_fg: var(--fg, #111318); --_muted: light-dark(#3f3f46, var(--muted, #666e7b)); --_btn: var(--bg, #ffffff); --_line: var(--fg, #111318); --_hover: #fde68a; --_danger: var(--danger, #b42318); --_link: var(--fg, #111318); border: 2px solid var(--fg, #111318); border-radius: 0; background: light-dark(#fffdf5, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 60%, #84818b); --_btn: var(--bg, #ffffff); --_line: var(--fg, #111318); --_hover: #fde68a; --_danger: var(--danger, #b42318); --_link: var(--fg, #111318); border: 2px solid var(--fg, #111318); border-radius: 0; background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c} :is(.{c}__action, .{c}__clear) { border-width: 2px; border-radius: 0; }",
-        ".{c}__all { text-decoration: underline; }"],
+        ".{c}__all { text-decoration: underline; }",
+        ".{c}__all:hover, .{c}__action:not(.{c}__danger):hover:not(:disabled), .{c}__clear:hover { color: #111318; }"],
      note="A cream bar with 2px frames and a hard shadow; its own colours in light mode and the page's in dark mode."),
 ]
 FAMILIES = ["Tinted", "Neutral", "Dark", "Bold", "Minimal", "Playful"]

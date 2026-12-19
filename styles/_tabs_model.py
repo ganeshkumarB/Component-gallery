@@ -379,7 +379,7 @@ SPEC = dict(
              ("Reason", "__why", "Optional", "Why a tab is unavailable, linked to it with aria-describedby."),
              ("Panel", "__panel", "Required", "role=\"tabpanel\", labelled by its tab, tabindex=\"0\" so it can be reached. Hidden when not selected.")],
     keys=[("Tab", "Moves to the selected tab, then into its panel. The other tabs are skipped."),
-          ("← →", "Move to the previous or next tab and select it, following the reading direction. ↑ ↓ on vertical tabs."),
+          ("← →", "Move to the previous or next tab and select it, following the reading direction. ↑ ↓ on vertical tabs. An unavailable tab takes focus, so its reason is read, but isn't selected."),
           ("Home / End", "Jump to the first or last tab."),
           ("Enter / Space", "Select the focused tab when activation is manual.")],
     sr=[("Selected tab", "“Overview, tab, selected, 1 of 4.”"),

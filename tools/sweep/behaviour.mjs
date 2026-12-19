@@ -399,6 +399,34 @@ const CASES = {
     return out;
   },
 
+  // FG-21: the spec says what the code does. An unavailable tab takes arrow focus (so its linked reason is read)
+  // without being selected; sentences the code doesn't back are gone from the pages.
+  async "spec-truth"(pg) {
+    const out = [];
+    for (const id of ["underline", "boxed"]) {
+      const ok = await mountState(pg, "tabs", `.tabs-${id} [role="tab"][aria-disabled="true"]`);
+      if (!ok) { out.push({ look: `tabs/${id}`, pass: false, detail: "no disabled-tab specimen" }); continue; }
+      out.push(await pg.evaluate(`(() => {
+        const list = document.querySelector('.copy [role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')];
+        const dis = tabs.find(t => t.getAttribute("aria-disabled") === "true"), sel = tabs.find(t => t.getAttribute("aria-selected") === "true");
+        sel.focus(); let n = 0;
+        while (document.activeElement !== dis && n++ < tabs.length) document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        const reached = document.activeElement === dis, notSel = dis.getAttribute("aria-selected") !== "true";
+        const panel = document.getElementById(dis.getAttribute("aria-controls") || ""), shut = !panel || panel.hidden;
+        const why = (dis.getAttribute("aria-describedby") || "").split(/\\s+/).map(i => document.getElementById(i)).filter(Boolean).map(e => e.textContent.trim()).join(" ");
+        const still = tabs.filter(t => t.getAttribute("aria-selected") === "true").length === 1;
+        return { look: "tabs/${id}", pass: reached && notSel && shut && !!why && still,
+          detail: "arrows reach the unavailable tab " + reached + "; selected " + !notSel + "; its panel shown " + !shut + "; reason \\"" + why + "\\"" };
+      })()`));
+    }
+    const gone = [["datepicker", "opens as a full-width sheet"], ["select", "Open upward"], ["select", "at least 44px tall at size L"], ["toggle", "further presses are ignored until it settles"]];
+    for (const [slug, text] of gone) {
+      const has = readFileSync(join(DOCS, slug, "index.html"), "utf8").includes(text);
+      out.push({ look: `${slug} spec`, pass: !has, detail: has ? `still claims “${text}”` : `no “${text}”` });
+    }
+    return out;
+  },
+
   async semantics(pg) {
     const out = [];
     await mount(pg, "tabs", "closable-tabs");

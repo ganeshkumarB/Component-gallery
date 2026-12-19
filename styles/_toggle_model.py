@@ -141,7 +141,7 @@ def look_css(L):
         # disabled and locked: the value still shows (the thumb keeps its side); only the control is off
         f".{c}__control:has(.{c}__input:disabled) {{ color: var(--muted, #666e7b); cursor: not-allowed; }}",
         f".{c}__input:disabled + .{c}__track {{ opacity: .5; }}",
-        # saving: the switch shows the new value, can't be changed again until the save settles, and says so
+        # saving: the switch shows the new value and says so; the app's save code ignores presses while aria-busy is set (FG-21)
         f".{c}__control:has(.{c}__input[aria-busy=\"true\"]) {{ cursor: progress; }}",
         f".{c}__input[aria-busy=\"true\"] + .{c}__track {{ opacity: .7; }}",
         f".{c}__msg {{ display: flex; gap: 6px; margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }}",
@@ -360,7 +360,7 @@ SPEC = dict(
     keys=[("Tab / Shift+Tab", "Moves to and from the switch. Each switch is one tab stop."),
           ("Space", "Turns it on or off."),
           ("Enter", "Nothing on its own; in a form it submits. Don't make Enter toggle."),
-          ("While saving", "Focus stays on the switch; further presses are ignored until it settles.")],
+          ("While saving", "Focus stays on the switch. The copied code only shows the state: your save code ignores presses while the input has aria-busy=\"true\".")],
     sr=[("On", "“Email notifications, switch, on. Weekly digest and mentions.”"),
         ("Off", "“Email notifications, switch, off.”"),
         ("Without role=switch", "“Email notifications, checkbox, checked.” It works, but it sounds like a form answer, not a live setting."),

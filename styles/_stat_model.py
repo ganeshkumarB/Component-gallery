@@ -62,7 +62,7 @@ LOOKS = [
         ".{c}__label { color: var(--_fg); font-weight: 600; }",
         ".{c}__unit { font-size: calc(16px * var(--_fk)); }",
         ".{c}--link:hover .{c}__value { color: var(--_link); }",
-        ".{c}--link:active { opacity: .8; }"],
+        ".{c}--link:active { scale: .985; }"],  # FG-34: fading to show the press took the text under 4.5:1
      note="The figure leads at 40px with the label under it and a 2px rule on top. For executive summaries and reports where two or three numbers carry the page."),
     dict(id="dark", name="Wallboard", family="Surface", geo=(18, 18, 14), vs=34, rules=[
         ".{c} { --_fg: #eef1f6; --_muted: #a7afbc; --_line: rgba(255, 255, 255, .16); --_soft: rgba(255, 255, 255, .08); --_link: #9db4ff; --_good: #5fd897; --_bad: #ff8b7b; --_warn: #fdb022; background: #11151d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px -14px rgba(0, 0, 0, .5); transition: box-shadow .15s, background-color .15s; }",
@@ -92,6 +92,9 @@ def look_css(L):
     py, px, r = L["geo"]
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_vs: {L['vs']}px; --_r: {r}px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_soft: var(--bg-2, #f4f5f7); --_link: var(--accent, #2f62e8); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_warn: var(--warning, #b54708); position: relative; display: flex; flex-direction: column; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 320px; min-width: 0; margin: 0; padding: calc({py}px * var(--_k)) calc({px}px * var(--_k)); border-radius: var(--_r); color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: break-word; }}",
+        # FG-34: muted and good/bad/warning text on a pressed card stays at 4.5:1 (each moved toward the look's text ink)
+        f".{c} {{ --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); --_goodon: color-mix(in srgb, var(--_good) 80%, var(--_fg)); --_badon: color-mix(in srgb, var(--_bad) 80%, var(--_fg)); --_warnon: color-mix(in srgb, var(--_warn) 80%, var(--_fg)); }}",
+        f".{c}--link:active {{ --_muted: var(--_mutedon); --_good: var(--_goodon); --_bad: var(--_badon); --_warn: var(--_warnon); }}",
         f".{c}__label {{ margin: 0; color: var(--_muted); font-size: calc(13px * var(--_fk)); font-weight: 500; line-height: 1.4; }}",
         # one link per tile, on the label, stretched over the tile: the whole tile is the target
         f".{c}__link {{ color: inherit; text-decoration: none; }}",

@@ -65,7 +65,7 @@ LOOKS = [
         '.{c}__tab[aria-selected="true"] { color: var(--fg, #111318); }',
         '.{c}__tab[aria-selected="true"]::after { transform: scaleX(1); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
-        ".{c}__tab:active{L} { background: var(--line, #e5e7eb); }",
+        ".{c}__tab:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",
         ".{c}__panel { font-family: inherit; font-size: 13px; }"],
      note="12px mono caps with .08em tracking, for developer tools and consoles. The line grows from the reading start, left or right."),
     dict(id="pill", name="Pill", family="Contained", geo=(32, 14, 14), rules=[
@@ -90,7 +90,7 @@ LOOKS = [
         ".{c}__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }",
         '.{c}__tab[aria-selected="true"] { border-color: var(--muted, #666e7b); background: var(--bg, #fff); color: var(--fg, #111318); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
-        ".{c}__tab:active{L} { background: var(--line, #e5e7eb); }",
+        ".{c}__tab:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",
         ".{c}__panel { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg, #fff); }",
         ".{c}__why { margin: 0; padding: 12px 16px 0; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }"],
      note="The selected tab covers the row's rule and opens into the panel below, like a file folder. For editors and dense detail views."),

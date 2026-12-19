@@ -72,7 +72,7 @@ LOOKS = [
         ".{c}__link { color: var(--muted, #666e7b); }",
         ".{c}__link--prev, .{c}__link--next, .{c}__link--first, .{c}__link--last { color: var(--fg, #111318); }",
         ".{c}__link:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
-        ".{c}__link:active{L} { background: var(--line, #e5e7eb); }",
+        ".{c}__link:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",  # FG-34: full ink on the pressed tint
         '.{c}__link[aria-current="page"] { color: var(--fg, #111318); font-weight: 700; background: linear-gradient(currentColor, currentColor) center bottom 3px / 14px 2px no-repeat; }'],
      note="No boxes: numbers in muted ink, the current one bold with a short rule under it. For editorial pages and search results."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(34, 0, 12, 6), rules=[

@@ -204,6 +204,9 @@ def look_css(L):
         f".{c}__item--unread {{ --_rowbg: var(--_new); }}",
         f".{c}__item:has(.{c}__link):hover {{ background: var(--_hover); }}",
         f".{c}__item:has(.{c}__link:active) {{ background: var(--_press); }}",
+        # FG-34: muted text on the pressed tint stays at 4.5:1
+        f".{c} {{ --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); }}",
+        f".{c}__item:has(.{c}__link:active) {{ --_muted: var(--_mutedon); }}",
         f".{c}__link {{ color: inherit; font-weight: 600; text-decoration: none; }}",
         f'.{c}__link::after {{ content: ""; position: absolute; inset: 0; border-radius: var(--_rowr); }}',
         f".{c}__link:focus-visible {{ outline: none; }}",

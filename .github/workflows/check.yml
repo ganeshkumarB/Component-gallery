@@ -30,7 +30,7 @@ jobs:
   # Phase 2 plan, D6): a total above that baseline or a failing behaviour case fails the check.
   sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       UG_BASELINE: tools/sweep/baseline.linux.json
     steps:
@@ -58,6 +58,14 @@ jobs:
       - name: Contrast confirmed from pixels
         if: ${{ !cancelled() }}
         run: node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare
+      # FG-35: every tab of every page (States, Edge cases, Guidelines), where state-level contrast and busy/status
+      # problems live, compared with the gallery+tabs and gallery-tabs-pixel entries of baseline.linux.json.
+      - name: Gallery pages, every tab
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/sweep.mjs --tabs --runs light,dark --out tools/sweep/out/gallery-tabs.json --compare
+      - name: Contrast confirmed from pixels, every tab
+        if: ${{ !cancelled() }}
+        run: node tools/sweep/pixel.mjs tools/sweep/out/gallery-tabs.json --compare
       - uses: actions/upload-artifact@v4
         if: always()
         with:

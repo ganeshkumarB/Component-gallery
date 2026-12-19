@@ -363,6 +363,42 @@ const CASES = {
   // Delete); a progress stepper is a list with aria-current, not radios; jelly tabs fit any count; a copied menu starts
   // closed; a menu holds only items; Add filter announces its menu; a multi-select tree says so; a reveal button has a
   // state; a meter's numbers match its words.
+  // FG-22: a field's hint or message is never part of its name, and is linked with aria-describedby. Every look of
+  // every component, from the copied HTML. Exempt: keyboard-shortcut footers (a hint holding <kbd>), and a --modifier
+  // variant of a linked hint (Upload burst's "Ready" line, shown in its place once a file is chosen).
+  async "field-hints"(pg) {
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const out = [];
+    for (const slug of COMPONENTS()) {
+      const looks = Object.entries(data(slug).styles);
+      const bad = await pg.evaluate(`(() => {
+        const HINT = /__(hint|msg|error|help|note)(\\s|$)/, res = {};
+        for (const [id, html] of ${JSON.stringify(looks.map(([id, s]) => [id, s.html]))}) {
+          const d = document.createElement("div"); d.innerHTML = html;
+          const ctrls = [...d.querySelectorAll("input, select, textarea")].filter(c => !/^(hidden|radio|checkbox)$/.test(c.type));
+          if (!ctrls.length) continue;
+          const linked = new Set([...d.querySelectorAll("[aria-describedby]")].flatMap(e => e.getAttribute("aria-describedby").split(/\\s+/)));
+          const hints = [...d.querySelectorAll("[class]")].filter(h => HINT.test(h.className) && h.getAttribute("aria-hidden") !== "true" && !h.querySelector("kbd"));
+          const isLinked = h => h.id && linked.has(h.id);
+          const probs = [];
+          for (const h of hints) {
+            const cls = h.className.split(/\\s+/)[0];
+            const lab = h.closest("label");
+            if (lab && [...lab.querySelectorAll("input, select, textarea")].some(c => !c.hasAttribute("aria-labelledby") && !c.hasAttribute("aria-label")))
+              probs.push(cls.split("__")[1] + " inside the label");
+            const variant = h.className.split(/\\s+/).some(c => c.includes("--")) && hints.some(o => o !== h && isLinked(o));
+            if (!isLinked(h) && !variant) probs.push(cls.split("__")[1] + " not linked");
+          }
+          if (probs.length) res[id] = probs.join(", ");
+        }
+        return res;
+      })()`);
+      for (const [id, why] of Object.entries(bad)) out.push({ look: `${slug}/${id}`, pass: false, detail: why });
+    }
+    if (!out.length) out.push({ look: "every look", pass: true, detail: "hints and messages are descriptions, not part of the name" });
+    return out;
+  },
+
   async semantics(pg) {
     const out = [];
     await mount(pg, "tabs", "closable-tabs");

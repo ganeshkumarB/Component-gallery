@@ -36,7 +36,7 @@ LOOKS = [
         ".{c} { border-radius: 10px; background: var(--_s); color: var(--_on); }",
         ".{c} :is(.{c}__title, .{c}__text, .{c}__icon, .{c}__link, .{c}__close) { color: var(--_on); }",
         ".{c}__action { border-color: color-mix(in srgb, var(--_on) 45%, transparent); background: transparent; color: var(--_on); }",
-        ".{c}__action:hover:not(:disabled) { background: color-mix(in srgb, var(--_on) 14%, transparent); }",
+        ".{c}__action:hover:not(:disabled) { border-color: var(--_on); background: transparent; }",  # FG-34: a lighter fill took the text under 4.5:1
         ".{c}__close:hover { background: color-mix(in srgb, var(--_on) 14%, transparent); }",
         ".{c} :is(.{c}__action, .{c}__close, .{c}__link):focus-visible { outline-color: var(--_on); }",
         ".{c}__action:first-child:focus-visible { outline-color: var(--_on); }"],

@@ -373,7 +373,7 @@ def _filter_water():
 .{b}__radio:checked + .{b}__pill::before {{ clip-path: circle(80% at 50% 62%); transition: clip-path .36s .28s {EASE}; }}
 .{b}__radio:checked + .{b}__pill::after {{ animation: {b}-ripple .5s .28s ease-out; }}
 .{b}__radio:checked + .{b}__pill .{b}__drop {{ animation: {b}-fall .32s cubic-bezier(.5, 0, .9, .5); }}
-.{b}__radio:checked + .{b}__pill .{b}__n {{ background: color-mix(in srgb, var(--on-accent, #fff) 22%, transparent); color: var(--on-accent, #fff); transition-delay: .28s; }}
+.{b}__radio:checked + .{b}__pill .{b}__n {{ background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-accent, #fff) 55%, transparent); color: var(--on-accent, #fff); transition-delay: .28s; }}
 .{b}__radio:focus-visible + .{b}__pill {{ {RING} }}
 {_kf(b + "-fall", FALL)}
 @keyframes {b}-ripple {{ from {{ opacity: .6; scale: 1; }} to {{ opacity: 0; scale: 1.25 1.6; }} }}

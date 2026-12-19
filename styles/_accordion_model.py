@@ -65,7 +65,7 @@ LOOKS = [
      note="Filled heads on a soft surface; the open head takes an accent tint while its text stays ink, so contrast holds."),
     dict(id="minimal", name="Minimal", family="Minimal", geo=(40, 0, 14, 4), rules=[
         ".{c}__head:hover{L} .{c}__label { text-decoration: underline; text-underline-offset: 3px; }",
-        ".{c}__head:active{L} { opacity: .7; }",
+        ".{c}__head:active{L} { color: var(--fg, #111318); }",  # FG-34: press shows in full ink, not by fading
         ".{c}__item[open] > .{c}__head { color: var(--fg, #111318); }",
         ".{c}__item:not([open]) > .{c}__head { color: var(--muted, #666e7b); }"],
      note="No lines and no fills: closed sections in muted ink, the open one in full ink. For dense side panels and inspectors."),

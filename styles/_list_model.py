@@ -146,6 +146,9 @@ def look_css(L):
         f".{c}__row:has(.{c}__link, .{c}__pick):hover {{ background: var(--_hover); }}",
         f".{c}__row:has(:is(.{c}__link, .{c}__pick):active) {{ background: var(--_press); }}",
         f".{c}__row:has(.{c}__check:checked) {{ background: var(--_sel); }}",
+        # FG-34: muted text on the hover, pressed and selected tints stays at 4.5:1 (the look's own muted ink, 30% toward its text)
+        f".{c} {{ --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); }}",
+        f".{c}__row:has(.{c}__link, .{c}__pick):hover, .{c}__row:has(:is(.{c}__link, .{c}__pick):active), .{c}__row:has(.{c}__check:checked) {{ --_muted: var(--_mutedon); }}",
         f".{c}__row:has(.{c}__check:checked):hover {{ background: var(--_selhover); }}",
         f".{c}__box {{ position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_box); height: var(--_box); margin-inline-start: calc((16px - var(--_box)) / 2); cursor: pointer; }}",
         f".{c}__check {{ width: 16px; height: 16px; margin: 0; accent-color: {A}; cursor: pointer; }} .{c}__check:disabled {{ opacity: .5; cursor: not-allowed; }} .{c}__box:has(.{c}__check:disabled) {{ cursor: not-allowed; }}",

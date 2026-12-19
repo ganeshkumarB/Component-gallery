@@ -59,7 +59,7 @@ LOOKS = [
         '.{c}__title { font-family: ui-serif, Georgia, serif; font-size: calc(18px * var(--_fk)); font-weight: 600; letter-spacing: -.01em; }',
         ".{c}__tag { padding: 0; background: none; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }",
         ".{c}--link:hover .{c}__title, .{c}--select:hover .{c}__title { color: var(--accent, #2f62e8); }",
-        ".{c}--link:active, .{c}--select:active { opacity: .8; }"],
+        ".{c}--link:active, .{c}--select:active { scale: .985; }"],  # FG-34: no fade on press (text stays at 4.5:1)
      note="No box at all: a 2px rule on top and a serif title. For articles, reports and resource libraries."),
     dict(id="dark", name="Dark", family="Elevated", geo=(16, 14), rules=[
         ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); background: #14161c; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px -12px rgba(0, 0, 0, .5); transition: box-shadow .15s; }",

@@ -71,15 +71,16 @@ PATTERNS = [
         family="Pattern",
         tags=["cookies", "privacy", "two-actions"],
         wide=True,
-        html='''<dialog class="modal-consent-choice" aria-label="Cookie preferences">
+        html='''<dialog class="modal-consent-choice" aria-label="Cookie preferences"><form class="modal-consent-choice__form" method="dialog">
   <h2 class="modal-consent-choice__title">Cookies on this site</h2>
   <p class="modal-consent-choice__text">We use necessary cookies to keep you signed in. Analytics cookies are optional and help us see which pages are useful.</p>
   <div class="modal-consent-choice__footer">
-    <button class="modal-consent-choice__btn" type="button">Only necessary</button>
-    <button class="modal-consent-choice__btn modal-consent-choice__btn--primary" type="button">Accept all</button>
+    <button class="modal-consent-choice__btn" type="submit" value="necessary">Only necessary</button>
+    <button class="modal-consent-choice__btn modal-consent-choice__btn--primary" type="submit" value="all">Accept all</button>
   </div>
-</dialog>''',
-        css=f'''.modal-consent-choice {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
+</form></dialog>''',
+        css=f'''.modal-consent-choice__form {{ display: contents; }}
+.modal-consent-choice {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
 .modal-consent-choice__title {{ margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }}
 .modal-consent-choice__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }}
 .modal-consent-choice__footer {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
@@ -92,16 +93,17 @@ PATTERNS = [
         family="Pattern",
         tags=["share", "copy", "readonly"],
         wide=True,
-        html=f'''<dialog class="modal-share-link" aria-label="Share Roadmap 2026">
-  <div class="modal-share-link__head"><h2 class="modal-share-link__title">Share “Roadmap 2026”</h2><button class="modal-share-link__close" type="button" aria-label="Close">{ico("x", 16)}</button></div>
+        html=f'''<dialog class="modal-share-link" aria-label="Share Roadmap 2026"><form class="modal-share-link__form" method="dialog">
+  <div class="modal-share-link__head"><h2 class="modal-share-link__title">Share “Roadmap 2026”</h2><button class="modal-share-link__close" type="submit" value="close" aria-label="Close">{ico("x", 16)}</button></div>
   <p class="modal-share-link__text">Anyone with the link can view. Editing stays with the 6 members.</p>
   <div class="modal-share-link__row">
     <label class="modal-share-link__field"><span class="modal-share-link__label">Link</span><input class="modal-share-link__input" type="text" value="example.app/s/8f2k1qz" readonly></label>
     <button class="modal-share-link__btn modal-share-link__btn--primary" type="button">{ico("copy", 14)}Copy</button>
   </div>
   <p class="modal-share-link__meta">Link expires in 7 days.</p>
-</dialog>''',
-        css=f'''.modal-share-link {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
+</form></dialog>''',
+        css=f'''.modal-share-link__form {{ display: contents; }}
+.modal-share-link {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-share-link__head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }}
 .modal-share-link__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 {close_css("share-link")}
@@ -148,15 +150,16 @@ PATTERNS = [
         tags=["mobile", "handle", "options"],
         wide=True,
         html=f'''<div class="modal-bottom-sheet">
-  <dialog class="modal-bottom-sheet__panel" aria-label="Sort by">
+  <dialog class="modal-bottom-sheet__panel" aria-label="Sort by"><form class="modal-bottom-sheet__form" method="dialog">
     <span class="modal-bottom-sheet__handle" aria-hidden="true"></span>
     <h2 class="modal-bottom-sheet__title">Sort by</h2>
-    <button class="modal-bottom-sheet__option" type="button" aria-pressed="true">Last edited{ico("check", 16)}</button>
-    <button class="modal-bottom-sheet__option" type="button" aria-pressed="false">Date created</button>
-    <button class="modal-bottom-sheet__option" type="button" aria-pressed="false">Name</button>
-  </dialog>
+    <button class="modal-bottom-sheet__option" type="submit" value="edited" aria-pressed="true">Last edited{ico("check", 16)}</button>
+    <button class="modal-bottom-sheet__option" type="submit" value="created" aria-pressed="false">Date created</button>
+    <button class="modal-bottom-sheet__option" type="submit" value="name" aria-pressed="false">Name</button>
+  </form></dialog>
 </div>''',
-        css='''.modal-bottom-sheet { box-sizing: border-box; width: 400px; max-width: 100%; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
+        css='''.modal-bottom-sheet__form { display: contents; }
+.modal-bottom-sheet { box-sizing: border-box; width: 400px; max-width: 100%; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
 .modal-bottom-sheet__panel { box-sizing: border-box; padding: 8px 8px 12px; border-radius: 16px 16px 0 0; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 -8px 24px -12px rgba(16, 24, 40, .4); }
 .modal-bottom-sheet__handle { display: block; width: 36px; height: 4px; margin: 0 auto 10px; border-radius: 2px; background: var(--line, #e5e7eb); }
 .modal-bottom-sheet__title { margin: 0 12px 6px; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--muted, #666e7b); }
@@ -174,17 +177,18 @@ PATTERNS = [
         tags=["panel", "filters", "right"],
         wide=True,
         html=f'''<div class="modal-side-drawer">
-  <dialog class="modal-side-drawer__panel" aria-label="Filters">
-    <div class="modal-side-drawer__head"><h2 class="modal-side-drawer__title">Filters</h2><button class="modal-side-drawer__close" type="button" aria-label="Close">{ico("x", 16)}</button></div>
+  <dialog class="modal-side-drawer__panel" aria-label="Filters"><form class="modal-side-drawer__form" method="dialog">
+    <div class="modal-side-drawer__head"><h2 class="modal-side-drawer__title">Filters</h2><button class="modal-side-drawer__close" type="submit" value="close" aria-label="Close">{ico("x", 16)}</button></div>
     <dl class="modal-side-drawer__list">
       <div class="modal-side-drawer__row"><dt class="modal-side-drawer__key">Status</dt><dd class="modal-side-drawer__val">Open, In review</dd></div>
       <div class="modal-side-drawer__row"><dt class="modal-side-drawer__key">Assignee</dt><dd class="modal-side-drawer__val">Anyone</dd></div>
       <div class="modal-side-drawer__row"><dt class="modal-side-drawer__key">Updated</dt><dd class="modal-side-drawer__val">Last 7 days</dd></div>
     </dl>
-    <button class="modal-side-drawer__apply" type="button">Show 128 results</button>
-  </dialog>
+    <button class="modal-side-drawer__apply" type="submit" value="apply">Show 128 results</button>
+  </form></dialog>
 </div>''',
-        css='''.modal-side-drawer { box-sizing: border-box; display: flex; justify-content: flex-end; width: 400px; max-width: 100%; padding: 10px 0 10px 110px; border-radius: 14px; background: rgba(16, 24, 40, .45); }
+        css='''.modal-side-drawer__form { display: contents; }
+.modal-side-drawer { box-sizing: border-box; display: flex; justify-content: flex-end; width: 400px; max-width: 100%; padding: 10px 0 10px 110px; border-radius: 14px; background: rgba(16, 24, 40, .45); }
 .modal-side-drawer__panel { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 14px 16px 16px; border-radius: 12px 0 0 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: -8px 0 24px -12px rgba(16, 24, 40, .4); }
 .modal-side-drawer__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .modal-side-drawer__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
@@ -205,15 +209,16 @@ PATTERNS = [
         family="Pattern",
         tags=["progress", "spinner", "busy"],
         wide=True,
-        html='''<dialog class="modal-loading-wait" aria-label="Exporting rows" aria-busy="true">
+        html='''<dialog class="modal-loading-wait" aria-label="Exporting rows" aria-busy="true"><form class="modal-loading-wait__form" method="dialog">
   <span class="modal-loading-wait__spinner" aria-hidden="true"></span>
   <div class="modal-loading-wait__body">
     <h2 class="modal-loading-wait__title">Exporting 1,284 rows…</h2>
     <p class="modal-loading-wait__text">Usually under a minute. You can keep working; we’ll notify you.</p>
   </div>
-  <button class="modal-loading-wait__btn" type="button">Cancel</button>
-</dialog>''',
-        css=f'''.modal-loading-wait {{ box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; max-width: 100%; padding: 16px 16px 16px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
+  <button class="modal-loading-wait__btn" type="submit" value="cancel">Cancel</button>
+</form></dialog>''',
+        css=f'''.modal-loading-wait__form {{ display: contents; }}
+.modal-loading-wait {{ box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; max-width: 100%; padding: 16px 16px 16px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-loading-wait__spinner {{ flex: none; width: 24px; height: 24px; border: 3px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: modal-loading-wait-spin .8s linear infinite; }}
 @keyframes modal-loading-wait-spin {{ to {{ transform: rotate(360deg); }} }}
 .modal-loading-wait__body {{ flex: 1; min-width: 0; }}
@@ -229,14 +234,15 @@ PATTERNS = [
         family="Pattern",
         tags=["plain", "discard", "ghost"],
         hero=True,
-        html='''<dialog class="modal-text-only" aria-label="Discard unsaved changes">
+        html='''<dialog class="modal-text-only" aria-label="Discard unsaved changes"><form class="modal-text-only__form" method="dialog">
   <p class="modal-text-only__text">Discard unsaved changes to this page?</p>
   <div class="modal-text-only__footer">
-    <button class="modal-text-only__btn" type="button">Keep editing</button>
-    <button class="modal-text-only__btn modal-text-only__btn--danger" type="button">Discard</button>
+    <button class="modal-text-only__btn" type="submit" value="keep">Keep editing</button>
+    <button class="modal-text-only__btn modal-text-only__btn--danger" type="submit" value="discard">Discard</button>
   </div>
-</dialog>''',
-        css='''.modal-text-only { box-sizing: border-box; width: 252px; padding: 16px 16px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 8px 24px -10px rgba(16, 24, 40, .25); }
+</form></dialog>''',
+        css='''.modal-text-only__form { display: contents; }
+.modal-text-only { box-sizing: border-box; width: 252px; padding: 16px 16px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 8px 24px -10px rgba(16, 24, 40, .25); }
 .modal-text-only__text { margin: 0 0 10px; font-size: 14px; font-weight: 500; line-height: 20px; }
 .modal-text-only__footer { display: flex; justify-content: flex-end; gap: 4px; margin-right: -8px; }
 .modal-text-only__btn { height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
@@ -252,17 +258,18 @@ PATTERNS = [
         family="Pattern",
         tags=["gradient", "upgrade", "header"],
         wide=True,
-        html=f'''<dialog class="modal-image-band" aria-label="Welcome to Team">
+        html=f'''<dialog class="modal-image-band" aria-label="Welcome to Team"><form class="modal-image-band__form" method="dialog">
   <div class="modal-image-band__band"><h2 class="modal-image-band__title">You’re on Team</h2></div>
   <div class="modal-image-band__body">
     <p class="modal-image-band__text">Your workspace now has unlimited projects, 90-day version history and shared libraries.</p>
     <div class="modal-image-band__footer">
-      <button class="modal-image-band__btn" type="button">Later</button>
-      <button class="modal-image-band__btn modal-image-band__btn--primary" type="button">Explore features{ico("arrow", 14)}</button>
+      <button class="modal-image-band__btn" type="submit" value="later">Later</button>
+      <button class="modal-image-band__btn modal-image-band__btn--primary" type="submit" value="explore">Explore features{ico("arrow", 14)}</button>
     </div>
   </div>
-</dialog>''',
-        css=f'''.modal-image-band {{ box-sizing: border-box; width: 360px; max-width: 100%; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; {SHADOW} }}
+</form></dialog>''',
+        css=f'''.modal-image-band__form {{ display: contents; }}
+.modal-image-band {{ box-sizing: border-box; width: 360px; max-width: 100%; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; {SHADOW} }}
 .modal-image-band__band {{ display: flex; align-items: flex-end; height: 84px; padding: 16px 20px; background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 55%, #6d28d9 100%); }}
 .modal-image-band__title {{ margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #fff; }}
 .modal-image-band__body {{ padding: 16px 20px 20px; }}

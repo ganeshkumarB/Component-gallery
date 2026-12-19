@@ -684,7 +684,7 @@ SPEC = dict(
              ("Time and tag", "__meta", "Required", "A <time> with its datetime, and System or Failed in words."),
              ("Unread dot", "__dot", "Optional", "With bold text and “Unread:” for screen readers; never colour alone."),
              ("Inline actions", "__do", "Optional", "Approve and Decline, or Retry, described by the notification; then the result in words."),
-             ("Row actions", "__acts", "Optional", "Mark as read and More actions, always visible, above the stretched link."),
+             ("Row actions", "__acts", "Optional", "Mark as read and More actions, always visible, above the stretched link. More actions opens your menu: the copy ships the button only, so add aria-haspopup=\"menu\", aria-expanded and aria-controls when you attach one (menu.js wires it)."),
              ("View all", "__foot", "Optional", "A link to the full notifications page.")],
     keys=[("Tab", "Moves in reading order: Mark all as read, settings, the filter (one stop), Undo or Show when the status line has one, then each notification's link, Approve, Decline or Retry, Mark as read and More actions; then View all."),
           ("Arrow keys", "Choose All, Unread or Mentions in the filter (native radios)."),

@@ -44,7 +44,7 @@
           out.push('    <button class="' + c + '__action" type="button">' + icon + esc(label) + "</button>");
         }
       });
-      if (m.more_on) out.push('    <button class="' + c + "__action " + c + '__more" type="button" aria-haspopup="menu" aria-expanded="false">' + esc(m.more) + svg(c + "__icon", 16, D.icons.more) + "</button>");
+      if (m.more_on) out.push('    <button class="' + c + "__action " + c + '__more" type="button">' + esc(m.more) + svg(c + "__icon", 16, D.icons.more) + "</button>");
       if (m.delete_on) {
         var dicon = m.icons ? svg(c + "__icon", 16, D.icons["delete"]) : "";
         out.push('    <span class="' + c + '__sep" aria-hidden="true"></span><button class="' + c + "__action " + c + '__danger" type="button">' + dicon + esc(m["delete"]) + "</button>");

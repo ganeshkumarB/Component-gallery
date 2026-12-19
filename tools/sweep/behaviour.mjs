@@ -34,6 +34,23 @@ async function mount(pg, slug, id, copies = 1, width = "") {
 }
 const copy = i => `document.querySelectorAll(".copy")[${i}]`;
 
+// A state that only the complete page draws (a clear button, bulk's More): its specimen markup, mounted alone with the
+// component's styles.css and script.
+async function mountState(pg, slug, sel) {
+  if (pg.errors.length) pageErrors.push(...pg.errors.map(e => `${slug}: ${e}`));
+  const d = data(slug);
+  await pg.goto(BASE + "_host/blank.html", 50);
+  return pg.evaluate(`(async () => {
+    const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
+    const hit = doc.querySelector(${JSON.stringify(sel)}); if (!hit) return false;
+    const spec = hit.closest(".specimen") || hit.parentElement;
+    await new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "../${slug}/styles.css"; l.onload = ok; l.onerror = ok; document.head.append(l); });
+    const c = document.createElement("div"); c.className = "copy"; c.innerHTML = spec.innerHTML; document.getElementById("host").append(c);
+    ${d.script ? `await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../assets/js/patterns/${d.script}"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });` : ""}
+    return true;
+  })()`, true);
+}
+
 const CASES = {
   // FG-03: each copy's trigger opens its own menu; Esc returns focus to that trigger. Copied looks share fixed ids.
   async "menu-repeat"(pg) {
@@ -416,6 +433,94 @@ const CASES = {
     }
     await mount(pg, "meter", "spotlight");
     out.push(await pg.evaluate(`(() => { const e = ${copy(0)}.querySelector('[aria-label="Tasks done"]'); return { look: "meter/spotlight role", pass: e && e.getAttribute("role") === "progressbar", detail: "tasks done is role=" + (e && e.getAttribute("role")) }; })()`));
+    return out;
+  },
+  // FG-14: copied looks whose behaviour was broken or faked. Each row fails on the FG-15 build and passes after.
+  async "fake-behaviour"(pg) {
+    const out = [];
+    // 1. stagger custom property: --_i was "2s", so calc(var(--_i) * 45ms) was invalid and the transition dropped
+    for (const [slug, id, sel, sub, pseudo, want] of [["table", "water-select", '[class$="__input"]', "tr", '[class$="__td"]:nth-child(3)', ""],
+        ["stepper", "water-fill", "", "", '[class$="__step"]:nth-child(2)', "::after"], ["stepper", "burst-finish", "", "", '[class$="__step"]:nth-child(2) [class$="__bar"]', "::before"]]) {
+      await mount(pg, slug, id);
+      const r = await pg.evaluate(`(() => { const c = ${copy(0)}; ${sel ? `const i = c.querySelector(${JSON.stringify(sel)}); i.checked = true;` : ""}
+        const el = c.querySelector(${JSON.stringify(pseudo)}); const cs = getComputedStyle(el, ${JSON.stringify(want || null)});
+        return cs.transitionDuration + " delay " + cs.transitionDelay; })()`);
+      out.push({ look: `${slug}/${id} stagger`, pass: !/^0s(,|\s|$)/.test(r), detail: "transition " + r });
+    }
+    // 2. tree.js: a lazy folder opens into a loading group and says so; selection, opening and "Show more" fire events
+    const treeId = Object.entries(data("tree").styles).find(([, s]) => /data-ug="tree"/.test(s.html))[0];
+    await mount(pg, "tree", treeId);
+    out.push(await pg.evaluate(`(() => { const t = ${copy(0)}.querySelector('[role="tree"]'), got = [];
+      ["ug-tree-open", "ug-tree-select", "ug-tree-more"].forEach(n => t.addEventListener(n, e => got.push(n + (e.detail && e.detail.lazy ? "(lazy)" : ""))));
+      const lazy = [...t.querySelectorAll('[role="treeitem"][aria-expanded="false"]')].find(i => ![...i.children].some(k => k.getAttribute("role") === "group"));
+      let busy = false, row = false, said = "";
+      if (lazy) { lazy.querySelector('[class$="__toggle"]').click(); const g = [...lazy.children].find(k => k.getAttribute("role") === "group");
+        busy = !!g && g.getAttribute("aria-busy") === "true"; row = !!g && !!g.querySelector('[role="treeitem"]');
+        const st = t.parentElement.querySelector('[role="status"]'); said = st ? st.textContent : ""; }
+      const file = [...t.querySelectorAll('[role="treeitem"]')].find(i => !i.hasAttribute("aria-expanded") && i.getAttribute("aria-disabled") !== "true" && !/__item--/.test(i.className));
+      file && file.click();
+      const grp = t.querySelector('[role="group"]:not([aria-busy])'), more = document.createElement("li");
+      more.className = t.querySelector('[role="treeitem"]').className.split(" ")[0] + " " + t.querySelector('[role="treeitem"]').className.split(" ")[0] + "--more";
+      more.setAttribute("role", "treeitem"); more.tabIndex = -1; more.innerHTML = '<span class="x__label">Show 240 more</span>'; grp && grp.append(more); more.click();
+      const ok = got.includes("ug-tree-open(lazy)") && got.includes("ug-tree-select") && got.includes("ug-tree-more") && busy && row && !!said;
+      return { look: "tree/" + ${JSON.stringify(treeId)} + " events", pass: ok, detail: "events " + (got.join(", ") || "none") + "; lazy group busy " + busy + ", loading row " + row + ", status \\"" + said + "\\"" }; })()`));
+    // 3. a control that announces a menu must open one: bulk More (complete page state)
+    if (await mountState(pg, "bulk", 'button[class$="__more"]')) {
+      out.push(await pg.evaluate(`(() => { const b = ${copy(0)}.querySelector('[class$="__more"]'); const claims = b.hasAttribute("aria-haspopup");
+        b.click(); const id = b.getAttribute("aria-controls"), m = id && document.getElementById(id);
+        const opens = b.getAttribute("aria-expanded") === "true" && m && !m.hidden;
+        return { look: "bulk/More", pass: !claims || !!opens, detail: claims ? "announces a menu; opens one " + !!opens : "no menu announced (a plain button for your menu)" }; })()`));
+    } else out.push({ look: "bulk/More", pass: false, detail: "no More state on the complete page" });
+    // 4. D3: fake affordances relabelled
+    { const s = data("kanban").styles["jelly-lift"]; out.push({ look: "kanban/jelly-lift", pass: !/Pick up/i.test(s.html) && /visual demo/i.test(s.note || ""), detail: `"Pick up" in markup ${/Pick up/i.test(s.html)}; note says visual demo ${/visual demo/i.test(s.note || "")}` }); }
+    for (const [id, s] of Object.entries(data("palette").styles).filter(([, s]) => !/data-ug="palette"/.test(s.html)))
+      out.push({ look: `palette/${id}`, pass: /^visual demo/i.test(s.note || ""), detail: "unwired; note starts " + JSON.stringify((s.note || "").slice(0, 30)) });
+    // 5. a dialog's closing buttons close it with no script (method="dialog")
+    const CLOSE = /^(close|cancel|later|discard|keep editing|only necessary|accept all|explore features|show \d+ results|last edited|date created|name)$/i;
+    for (const id of Object.keys(data("modal").styles)) {
+      await mount(pg, "modal", id);
+      const r = await pg.evaluate(`(() => { const d = ${copy(0)}.querySelector("dialog"); if (!d) return null; const res = [];
+        for (const b of d.querySelectorAll("button")) { const n = (b.getAttribute("aria-label") || b.textContent).trim(); if (!${CLOSE}.test(n)) continue;
+          d.showModal(); b.click(); res.push(n + (d.open ? " stays open" : " closes")); d.open && d.close(); }
+        return res; })()`);
+      if (r && r.length) out.push({ look: `modal/${id}`, pass: r.every(x => x.endsWith("closes")), detail: r.join("; ") });
+    }
+    // 6. [hidden] wins over the look's display: input's clear button while empty, number's empty message
+    if (await mountState(pg, "input", '[data-ug="clear"]')) {
+      out.push(await pg.evaluate(`(() => { const b = ${copy(0)}.querySelector('[data-ug="clear"]'), f = b.parentElement.querySelector("input, textarea");
+        f.value = ""; f.dispatchEvent(new Event("input", { bubbles: true })); const empty = getComputedStyle(b).display;
+        f.value = "Acme"; f.dispatchEvent(new Event("input", { bubbles: true })); const full = getComputedStyle(b).display;
+        return { look: "input/clear button", pass: empty === "none" && full !== "none", detail: "empty field: display " + empty + "; with text: " + full }; })()`));
+    } else out.push({ look: "input/clear button", pass: false, detail: "no clear state on the complete page" });
+    for (const id of Object.keys(data("number").styles)) {
+      await mount(pg, "number", id);
+      // wrong, then right again: number.js hides the message it showed (when the field has no helper text)
+      const r = await pg.evaluate(`(() => { const f = ${copy(0)}.querySelector("input"); const good = f.value;
+        const m = ${copy(0)}.querySelector('[class$="__msg"]'); if (m) m.textContent = "";  // a field without helper text
+        f.value = "abc"; f.dispatchEvent(new Event("change", { bubbles: true })); const shown = f.getAttribute("aria-invalid") === "true";
+        f.value = good; f.dispatchEvent(new Event("input", { bubbles: true }));
+        const drawn = [...${copy(0)}.querySelectorAll("[hidden]")].filter(e => getComputedStyle(e).display !== "none").map(e => e.className.split(" ")[0]);
+        return shown ? (drawn.length ? "hidden but drawn: " + drawn.join(", ") : "") : null; })()`);  // null: no number.js message (range-pair)
+      if (r !== null) out.push({ look: `number/${id}`, pass: !r, detail: r || "error shown, then its message hidden again" });
+    }
+    // 7. comments: Cancel never wipes a draft in one press
+    for (const id of looksWith("comments", h => /type="reset"/.test(h))) {
+      await mount(pg, "comments", id);
+      out.push(await pg.evaluate(`(async () => { const f = ${copy(0)}.querySelector('form textarea'), b = f.form.querySelector('[type="reset"]');
+        f.value = "A long draft reply"; f.dispatchEvent(new Event("input", { bubbles: true })); b.click(); await new Promise(r => setTimeout(r, 30));
+        const kept = f.value, label = b.textContent; b.click(); await new Promise(r => setTimeout(r, 30));
+        return { look: "comments/${id}", pass: kept === "A long draft reply" && f.value === "", detail: "after one Cancel \\"" + kept + "\\" (button \\"" + label + "\\"); after two \\"" + f.value + "\\"" }; })()`, true));
+    }
+    // 8. permissions: one save at a time
+    for (const id of Object.keys(data("permissions").styles)) {
+      await mount(pg, "permissions", id);
+      const r = await pg.evaluate(`(() => { const form = ${copy(0)}.querySelector('form[data-ug="permissions"]'); if (!form) return null; let n = 0;
+        form.addEventListener("submit", e => { e.preventDefault(); n++; form.setAttribute("data-state", "saving"); });
+        const box = form.querySelector('input[type="checkbox"][data-perm]:not(:disabled)');
+        form.requestSubmit(); form.requestSubmit(); const was = box.checked; box.click(); const edited = box.checked !== was;
+        return { n, edited }; })()`);
+      if (r) out.push({ look: `permissions/${id}`, pass: r.n === 1 && !r.edited, detail: `submits reaching the handler: ${r.n} of 2; box changed mid-save ${r.edited}` });
+    }
     return out;
   },
 };

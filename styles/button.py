@@ -44,7 +44,7 @@ PATTERNS = [
 .btn-split-action__main:hover, .btn-split-action__more:hover { background: var(--fg-hover, #2a2d36); }
 .btn-split-action__main:active, .btn-split-action__more:active { background: var(--fg, #111318); }
 .btn-split-action__main:focus-visible, .btn-split-action__more:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
-        note="Two real buttons in a group: the main action and a labelled trigger for the rest. The divider is the page colour at 25%, so it works on both themes.",
+        note="Two real buttons in a group: the main action and a labelled trigger for the rest. The caret opens your menu of save options: the copy ships the trigger only, so add aria-haspopup=\"menu\", aria-expanded and aria-controls when you attach one (menu.js wires it). The divider is the page colour at 25%, so it works on both themes.",
     ),
     dict(
         id="dashed-add",

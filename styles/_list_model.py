@@ -535,7 +535,7 @@ SPEC = dict(
              ("Unread dot", "__dot", "Optional", "With a bold name and “Unread:” for screen readers; never colour alone."),
              ("Secondary line", "__secondary", "Optional", "A preview or detail on one line; the link's description."),
              ("Meta", "__meta", "Optional", "Time, status word and count at the end; they never shrink."),
-             ("More actions", "__menu", "Optional", "A ⋯ button named “More actions for <name>”, above the stretched link."),
+             ("More actions", "__menu", "Optional", "A ⋯ button named “More actions for <name>”, above the stretched link. It opens your row menu: the copy ships the button only, so add aria-haspopup=\"menu\", aria-expanded and aria-controls when you attach one (menu.js wires it)."),
              ("Load more", "__foot", "Optional", "A status line and a button at the end of the list.")],
     keys=[("Tab", "Moves through the rows in order: each row's checkbox, its link, then its More actions button; then Load more."),
           ("Enter", "Follows the row's link, or presses the focused button."),

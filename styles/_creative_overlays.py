@@ -599,7 +599,7 @@ def _pal_water():
 @keyframes {b}-rise {{ from {{ opacity: 0; translate: 0 6px; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__drop {{ display: none; }} .{b}__item {{ animation: none; }} .{b}__pill, .{b}__pill::before, .{b}__radio:checked + .{b}__pill, .{b}__radio:checked + .{b}__pill::before {{ transition: none; }} }}'''
     return dict(id="water-drop", name="Water drop scopes", family="Creative", tags=["motion", "playful", "scope", "filter"], html=html, css=css, wide=True, js=False,
-                note="A palette with scopes: the chosen scope fills from a falling drop and the results narrow to it, the new ones rising in. CSS only, so results are real buttons reached with Tab; for typing to filter and arrow keys, use the palette.js looks above.")
+                note="Visual demo: the search field filters nothing and there is no palette.js wiring, so it does not run commands as pasted. A palette with scopes: the chosen scope fills from a falling drop and the results narrow to it, the new ones rising in. CSS only, so results are real buttons reached with Tab; for typing to filter and arrow keys, use the palette.js looks above.")
 
 
 def _pal_jelly():
@@ -626,7 +626,7 @@ def _pal_jelly():
 @keyframes {b}-land {{ 0% {{ opacity: 0; translate: 0 -12px; scale: 1 .97; }} 55% {{ opacity: 1; translate: 0 0; scale: 1.01 .985; }} 80% {{ scale: .997 1.004; }} 100% {{ scale: 1; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}[open], .{b}__item:is(:hover, :focus-visible) .{b}__ico {{ animation: none; }} .{b}__enter, .{b}__ico {{ transition: none; }} }}'''
     return dict(id="jelly", name="Jelly results", family="Creative", tags=["motion", "playful", "results", "spring"], html=html, css=css, wide=True, js=False,
-                note="The palette lands with a soft squash, and the result under the pointer or focus wobbles its icon and shows the Enter key, so you always see what Enter will run. Results are real buttons; pair it with palette.js markup for arrow keys.")
+                note="Visual demo: the search field filters nothing and there is no palette.js wiring, so it does not run commands as pasted. The palette lands with a soft squash, and the result under the pointer or focus wobbles its icon and shows the Enter key, so you always see what Enter will run. Results are real buttons; pair it with palette.js markup for arrow keys.")
 
 
 def _pal_burst():
@@ -662,7 +662,7 @@ def _pal_burst():
 @keyframes {b}-spark {{ 0% {{ opacity: 1; box-shadow: {_sparks(0)}; }} 100% {{ opacity: 0; box-shadow: {_sparks(18)}; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__check:checked + .{b}__icon .{b}__star, .{b}__check:checked + .{b}__icon::after {{ animation: none; }} }}'''
     return dict(id="burst-pin", name="Burst pin", family="Creative", tags=["motion", "playful", "favourites", "sparks"], html=html, css=css, wide=True, js=False,
-                note="Each command has a pin beside it, a real checkbox named Pin and the command: pinning fills the star with a small burst and tints the row. Pinned rows stay where they are, so focus and reading order never jump; your code lists them first next time.")
+                note="Visual demo: the search field filters nothing and there is no palette.js wiring, so it does not run commands as pasted. Each command has a pin beside it, a real checkbox named Pin and the command: pinning fills the star with a small burst and tints the row. Pinned rows stay where they are, so focus and reading order never jump; your code lists them first next time. For typing to filter and arrow keys, use the palette.js looks.")
 
 
 # ------------------------------------------------------------------ modals

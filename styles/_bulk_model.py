@@ -6,7 +6,7 @@ Anatomy:  <div class="bulk-{look}[ --floating][ --s|--l][ --all]" role="group" a
             <p __count role="status">12 selected</p>
             [<button __all>Select all 2,481 invoices</button>]
             <div __actions>
-              <button __action>[svg]Export</button> … [<button __action __more aria-haspopup="menu">More</button>]
+              <button __action>[svg]Export</button> … [<button __action __more>More</button>]
               [<span __sep></span><button __action __danger>Delete</button>]
             </div>
             [<span __why id>3 paid invoices can't be archived</span>]
@@ -141,7 +141,7 @@ def render(look, m, uid="bulk"):
         else:
             out.append(f'    <button class="{c}__action" type="button">{icon}{_h.escape(label)}</button>')
     if m.get("more_on"):
-        out.append(f'    <button class="{c}__action {c}__more" type="button" aria-haspopup="menu" aria-expanded="false">{_h.escape(m["more"])}{SVG.format(cls=c + "__icon", s=16, p=ICONS["more"])}</button>')
+        out.append(f'    <button class="{c}__action {c}__more" type="button">{_h.escape(m["more"])}{SVG.format(cls=c + "__icon", s=16, p=ICONS["more"])}</button>')
     if m.get("delete_on"):
         icon = SVG.format(cls=c + "__icon", s=16, p=ICONS["delete"]) if m.get("icons") else ""
         out.append(f'    <span class="{c}__sep" aria-hidden="true"></span><button class="{c}__action {c}__danger" type="button">{icon}{_h.escape(m["delete"])}</button>')
@@ -303,11 +303,11 @@ SPEC = dict(
     anatomy=[("Count", "__count", "Required", "How many are selected, in a role=\"status\" line."),
              ("Select all", "__all", "Optional", "Extends the selection from the page to every match."),
              ("Action", "__action", "Required", "A real button with a verb: Export, Assign, Archive."),
-             ("More", "__more", "Optional", "A menu button for the less-used actions."),
+             ("More", "__more", "Optional", "Opens your menu of the less-used actions. The copy ships the button only: when you attach the menu, add aria-haspopup=\"menu\", aria-expanded and aria-controls (menu.js wires one)."),
              ("Delete", "__danger", "Optional", "The destructive action, last and set apart."),
              ("Clear", "__clear", "Optional", "A ✕ named “Clear selection”.")],
     keys=[("Tab", "Select all, each action, More, Delete, then Clear selection; the count is skipped."),
-          ("Enter / Space", "Press the focused action; More opens its menu."),
+          ("Enter / Space", "Press the focused action; More opens your menu once you attach one."),
           ("Esc", "Wire it in the table: clear the selection and return focus to the table.")],
     sr=[("Selecting a row", "Announced politely: “12 selected.”"),
         ("Select all", "“Select all 2,481 invoices, button.”"),

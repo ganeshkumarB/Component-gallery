@@ -11,7 +11,10 @@
      the limit, either way, is written once into the section's role="status" line, which screen readers announce.
    - Ctrl+Enter or ⌘+Enter in the field submits its form with requestSubmit(), so the browser's required check and
      your submit handler run as they do for the Comment button.
-   - Cancel is a reset button: the count, aria-invalid and the validity message follow the cleared field. */
+   - Cancel is a reset button that never throws a draft away in one press: with text in the field, the first press
+     turns it into "Discard draft" (its data-discard text) and says so in the role="status" line; a second press
+     clears the field, and typing or moving focus away first keeps the draft and restores the label. The count,
+     aria-invalid and the validity message follow the cleared field. */
 (function () {
   var ROOT = '[data-ug="comments"]';
   var TOGGLE = ROOT + " [aria-expanded][aria-controls]";
@@ -96,9 +99,27 @@
     if (f && f.matches && f.matches(ROOT + " textarea[data-max]")) count(f, false);
   });
 
+  function disarm(form) {
+    var b = form && form.querySelector('[type="reset"][data-armed]'); if (!b) return;
+    b.textContent = b.getAttribute("data-label"); b.removeAttribute("data-armed"); b.removeAttribute("data-label");
+  }
+  document.addEventListener("input", function (e) { if (rootOf(e.target) && e.target.form) disarm(e.target.form); });
+  document.addEventListener("focusout", function (e) {
+    var b = e.target; if (b && b.matches && b.matches(ROOT + ' [type="reset"][data-armed]')) disarm(b.form);
+  });
   document.addEventListener("reset", function (e) {
     var form = e.target;
-    if (!rootOf(form)) return;
+    var root = rootOf(form); if (!root) return;
+    var b = form.querySelector('[type="reset"]');
+    var draft = Array.prototype.some.call(form.querySelectorAll("textarea, input[type=text]"), function (f) { return f.value.trim() !== ""; });
+    if (b && draft && !b.hasAttribute("data-armed")) {
+      e.preventDefault();
+      var text = b.getAttribute("data-discard") || "Discard draft";
+      b.setAttribute("data-label", b.textContent); b.setAttribute("data-armed", ""); b.textContent = text;
+      var status = root.querySelector('[role="status"]'); if (status) status.textContent = text + "?";
+      return;
+    }
+    if (b) { b.removeAttribute("data-armed"); if (b.hasAttribute("data-label")) { b.textContent = b.getAttribute("data-label"); b.removeAttribute("data-label"); } }
     setTimeout(function () {  // the browser clears the fields after the reset event
       Array.prototype.forEach.call(form.querySelectorAll("textarea[data-max]"), function (f) { count(f, false); });
     }, 0);

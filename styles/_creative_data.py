@@ -42,9 +42,12 @@ def _sr(base):
     return f".{base}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}"
 
 
-def _stagger(sel, n, step, start=0.0, prop="animation-delay"):
-    """nth-child delays for the 2nd..nth match of sel ('{i}' marks where :nth-child goes)."""
-    return "\n".join(f"{sel.format(i=f':nth-child({i})')} {{ {prop}: {round(start + (i - 1) * step, 3)}s; }}" for i in range(2, n + 1))
+def _stagger(sel, n, step, start=0.0, prop="animation-delay", unit=None):
+    """nth-child delays for the 2nd..nth match of sel ('{i}' marks where :nth-child goes). An index custom property
+    (--_i, multiplied by a time in calc()) is unitless; anything else is in seconds. FG-14: --_i was written as "2s",
+    which made calc(var(--_i) * 45ms) invalid and dropped the whole transition."""
+    u = ("" if prop == "--_i" else "s") if unit is None else unit
+    return "\n".join(f"{sel.format(i=f':nth-child({i})')} {{ {prop}: {round(start + (i - 1) * step, 3)}{u}; }}" for i in range(2, n + 1))
 
 
 def _box(b, r=5):
@@ -483,9 +486,9 @@ def _kb_lift():
     grip = _svg('<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>', 16)
     cards = CARDS[:3]
     html = (f'<section class="{b}" aria-label="To do">\n  <h3 class="{b}__head">To do<span class="{b}__tally">{len(cards)}</span></h3>\n  <ol class="{b}__list">' + "".join(
-        f'<li><article class="{b}__card"><div class="{b}__top"><span class="{b}__id">{i}</span><label class="{b}__grip"><input class="{b}__input" type="checkbox" aria-label="Pick up {i}">{grip}</label></div>'
+        f'<li><article class="{b}__card"><div class="{b}__top"><span class="{b}__id">{i}</span><label class="{b}__grip"><input class="{b}__input" type="checkbox" aria-label="Lift {i}">{grip}</label></div>'
         f'<h4 class="{b}__title">{t}</h4><p class="{b}__meta">{m}</p></article></li>' for i, t, m in cards)
-        + f'</ol>\n  <p class="{b}__hint">Space on a handle picks the card up; Space again puts it down.</p>\n</section>')
+        + f'</ol>\n  <p class="{b}__hint">Space on a handle lifts the card; Space again sets it down.</p>\n</section>')
     css = f'''.{b} {{ box-sizing: border-box; width: 100%; max-width: 300px; padding: 10px; border-radius: 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}
 .{b}__head {{ display: flex; align-items: baseline; justify-content: space-between; margin: 2px 4px 10px; font-size: 13px; font-weight: 600; }}
 .{b}__tally {{ color: var(--muted, #666e7b); font-weight: 500; }}
@@ -506,7 +509,7 @@ def _kb_lift():
 @keyframes {b}-pick {{ 0% {{ scale: 1; }} 25% {{ scale: 1.05 .92; }} 50% {{ scale: .98 1.04; }} 75% {{ scale: 1.01 .99; }} 100% {{ scale: 1; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__card, .{b}__card:has(.{b}__input:checked) {{ transition: none; animation: none; rotate: none; }} }}'''
     return dict(id="jelly-lift", name="Jelly lift", family="Creative", tags=["motion", "playful", "spring", "pick-up"], html=html, css=css,
-                note="Picking a card up squashes it like jelly as it lifts and tilts off the column; putting it down springs it back flat. The handle is a checkbox so Space toggles it; your board script does the moving.")
+                note="Visual demo, no behaviour: lifting a card squashes it like jelly as it tilts off the column, and setting it down springs it back flat. The handle is a checkbox that toggles the lifted look only; it moves nothing, so it is named Lift, not Pick up. For a board that really moves cards with the keyboard, use the kanban.js looks.")
 
 
 def _kb_limit():

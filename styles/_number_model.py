@@ -154,6 +154,7 @@ def look_css(L):
         lines.append(f".{c}--split .{c}__box:not(:has(.{c}__affix)) .{c}__field {{ text-align: center; }}")
     lines += [
         f".{c}__msg {{ display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
+        f".{c}__msg[hidden] {{ display: none; }}",  # FG-14: number.js hides the message when it has nothing to say
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
         # the alert icon is always in the message; it shows only while the value is invalid
         f".{c}:not(:has({inv})) .{c}__msg svg {{ display: none; }}",

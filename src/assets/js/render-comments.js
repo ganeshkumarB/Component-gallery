@@ -140,7 +140,7 @@
       var text = over ? fill(T.over, "n", num(n - mx, sep)) : fill(fill(T.count, "n", num(n, sep)), "max", num(mx, sep));
       out.push(ind + '    <p class="' + c + "__count" + (over ? " " + c + "__count--over" : "") + '" id="' + fid + '-count" data-count="' + esc(T.count) + '" data-over="' + esc(T.over) + '">' +
         icon("alert", 14, c + "__warn") + '<span class="' + c + '__num">' + esc(text) + "</span></p>");
-      out.push(ind + '    <div class="' + c + '__buttons"><button class="' + c + '__button" type="reset">' + esc(T.cancel) + "</button>" +
+      out.push(ind + '    <div class="' + c + '__buttons"><button class="' + c + '__button" type="reset" data-discard="' + esc(T.discard) + '">' + esc(T.cancel) + "</button>" +
         '<button class="' + c + "__button " + c + '__button--primary" type="submit">' + esc(reply ? T.send_reply : T.send) + "</button></div>");
       out.push(ind + "  </div>");
       out.push(ind + "</form>");

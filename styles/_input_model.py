@@ -116,6 +116,7 @@ def look_css(L):
         f".{c}__icon, .{c}__status {{ flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); }}",
         f".{c}__affix {{ flex: none; color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }}",
         f".{c}__action {{ flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }}",
+        f".{c}__action[hidden] {{ display: none; }}",  # FG-14: input.js hides the clear button while the field is empty
         f".{c}__action:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__action:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }}",
         f".{c}__action[aria-pressed=\"true\"] {{ color: var(--accent, #2f62e8); }}",

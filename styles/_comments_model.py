@@ -289,7 +289,7 @@ UI_EN = dict(
     deleted="This comment was deleted.", resolved="Resolved by {name}", count_n="{n} comments",
     label="Add a comment", reply_to="Reply to {name}", legend="Who can see it", opt_internal="Internal note", opt_customer="Visible to customer",
     hint="Ctrl+Enter or ⌘+Enter sends.", count="{n} of {max} characters", over="{n} characters over the limit",
-    cancel="Cancel", send="Comment", send_reply="Reply",
+    cancel="Cancel", discard="Discard draft", send="Comment", send_reply="Reply",
     empty="No comments yet. Ask a question or leave a note for the team working on INV-2041.", empty_ro="No comments on INV-2041 yet.",
     locked="You can read this discussion but not comment: you have view access to INV-2041.", access="Request edit access",
     loading="Loading comments…", st_new="New reply from {name}", st_failed="Your comment wasn't sent.", sep=",",
@@ -303,7 +303,7 @@ UI_DE = dict(
     deleted="Dieser Kommentar wurde gelöscht.", resolved="Abgeschlossen von {name}", count_n="{n} Kommentare",
     label="Kommentar hinzufügen", reply_to="Antwort an {name}", legend="Wer kann es sehen", opt_internal="Interne Notiz", opt_customer="Für Kunden sichtbar",
     hint="Strg+Eingabe oder ⌘+Eingabe sendet.", count="{n} von {max} Zeichen", over="{n} Zeichen über dem Limit",
-    cancel="Abbrechen", send="Kommentieren", send_reply="Antworten",
+    cancel="Abbrechen", discard="Entwurf verwerfen", send="Kommentieren", send_reply="Antworten",
     empty="Noch keine Kommentare. Stellen Sie eine Frage oder hinterlassen Sie dem Team eine Notiz zu INV-2041.", empty_ro="Noch keine Kommentare zu INV-2041.",
     locked="Sie können diese Diskussion lesen, aber nicht kommentieren: Sie haben Lesezugriff auf INV-2041.", access="Bearbeitungszugriff anfordern",
     loading="Kommentare werden geladen…", st_new="Neue Antwort von {name}", st_failed="Ihr Kommentar wurde nicht gesendet.", sep=".",
@@ -317,7 +317,7 @@ UI_AR = dict(
     deleted="تم حذف هذا التعليق.", resolved="حلّه {name}", count_n="{n} تعليقات",
     label="أضف تعليقًا", reply_to="الرد على {name}", legend="من يمكنه رؤيته", opt_internal="ملاحظة داخلية", opt_customer="مرئي للعميل",
     hint="Ctrl+Enter أو ⌘+Enter للإرسال.", count="{n} من {max} حرف", over="{n} حرفًا فوق الحد",
-    cancel="إلغاء", send="تعليق", send_reply="ردّ",
+    cancel="إلغاء", discard="تجاهل المسودة", send="تعليق", send_reply="ردّ",
     empty="لا توجد تعليقات بعد. اطرح سؤالًا أو اترك ملاحظة للفريق الذي يعمل على INV-2041.", empty_ro="لا توجد تعليقات على INV-2041 بعد.",
     locked="يمكنك قراءة هذا النقاش لكن لا يمكنك التعليق: لديك صلاحية عرض فقط على INV-2041.", access="طلب صلاحية التعديل",
     loading="جارٍ تحميل التعليقات…", st_new="ردّ جديد من {name}", st_failed="لم يُرسل تعليقك.", sep=",",
@@ -477,7 +477,7 @@ def _composer(c, p, m, T, ind, t=None):
     text = T["over"].replace("{n}", _num(n - mx, sep)) if over else T["count"].replace("{n}", _num(n, sep)).replace("{max}", _num(mx, sep))
     out.append(f'{ind}    <p class="{c}__count{f" {c}__count--over" if over else ""}" id="{fid}-count" data-count="{esc(T["count"])}" data-over="{esc(T["over"])}">'
                f'{icon("alert", 14, c + "__warn")}<span class="{c}__num">{esc(text)}</span></p>')
-    out.append(f'{ind}    <div class="{c}__buttons"><button class="{c}__button" type="reset">{esc(T["cancel"])}</button>'
+    out.append(f'{ind}    <div class="{c}__buttons"><button class="{c}__button" type="reset" data-discard="{esc(T["discard"])}">{esc(T["cancel"])}</button>'
                f'<button class="{c}__button {c}__button--primary" type="submit">{esc(T["send_reply"] if reply else T["send"])}</button></div>')
     out.append(f"{ind}  </div>")
     out.append(f"{ind}</form>")

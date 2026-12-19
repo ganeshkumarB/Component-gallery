@@ -26,12 +26,11 @@ jobs:
 
   # Rendered checks (tools/sweep/): the built site and the copied looks in headless Chrome. Totals are compared with
   # tools/sweep/baseline.linux.json: fonts differ from the Mac that records tools/sweep/baseline.json, so this runner
-  # keeps its own (how it was recorded is in the file's "$about"). Reports only until one run passes on it, then
-  # continue-on-error goes (Phase 2 plan, D6).
+  # keeps its own (how it was recorded is in the file's "$about"). Blocking since its first green run (50494210836,
+  # Phase 2 plan, D6): a total above that baseline or a failing behaviour case fails the check.
   sweep:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    continue-on-error: true
     env:
       UG_BASELINE: tools/sweep/baseline.linux.json
     steps:

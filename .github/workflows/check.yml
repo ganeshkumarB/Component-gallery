@@ -59,14 +59,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare
       # FG-35: every tab of every page (States, Edge cases, Guidelines), where state-level contrast and busy/status
-      # problems live. Measuring only until baseline.linux.json has the gallery+tabs and gallery-tabs-pixel entries
-      # recorded from this runner; then both steps gain --compare.
+      # problems live, compared with the gallery+tabs and gallery-tabs-pixel entries of baseline.linux.json.
       - name: Gallery pages, every tab
         if: ${{ !cancelled() }}
-        run: node tools/sweep/sweep.mjs --tabs --runs light,dark --out tools/sweep/out/gallery-tabs.json
+        run: node tools/sweep/sweep.mjs --tabs --runs light,dark --out tools/sweep/out/gallery-tabs.json --compare
       - name: Contrast confirmed from pixels, every tab
         if: ${{ !cancelled() }}
-        run: node tools/sweep/pixel.mjs tools/sweep/out/gallery-tabs.json
+        run: node tools/sweep/pixel.mjs tools/sweep/out/gallery-tabs.json --compare
       - uses: actions/upload-artifact@v4
         if: always()
         with:

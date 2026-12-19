@@ -65,16 +65,26 @@ function chromePath() {
   throw new Error("Chrome not found: set CHROME_PATH");
 }
 
-export async function browser() {
+// Start headless Chrome and wait for its DevTools port. A cold CI runner's first launch can take well over 10 s (it
+// builds font and profile caches), so wait up to 30 s, and try once more with a fresh profile before giving up. Only
+// the start is retried: nothing is measured until Chrome is up.
+async function launch() {
   const profile = mkdtempSync(join(tmpdir(), "ug-sweep-"));
   const proc = spawn(chromePath(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run",
     "--no-default-browser-check", "--disable-extensions", "--no-proxy-server", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"],
     { stdio: "ignore" });
   let port;
-  for (let i = 0; i < 100 && !port; i++) {
+  for (let i = 0; i < 300 && !port && proc.exitCode === null; i++) {
     try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch { await sleep(100); }
   }
-  if (!port) { proc.kill(); throw new Error("Chrome did not start"); }
+  if (!port) { proc.kill(); try { rmSync(profile, { recursive: true, force: true }); } catch { /* locked */ } }
+  return { profile, proc, port };
+}
+
+export async function browser() {
+  let { profile, proc, port } = await launch();
+  if (!port) { console.error("Chrome did not start; trying once more with a fresh profile"); ({ profile, proc, port } = await launch()); }
+  if (!port) throw new Error("Chrome did not start (two attempts, 30 s each)");
   // never leave a headless Chrome behind: on exit, Ctrl-C or a kill, take it (and its profile) down too
   const reap = () => { try { proc.kill(); } catch { /* gone */ } try { rmSync(profile, { recursive: true, force: true }); } catch { /* locked */ } };
   process.once("exit", reap);

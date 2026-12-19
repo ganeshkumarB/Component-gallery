@@ -396,20 +396,21 @@ def _tabs_rise():
             ("Notes", "5 notes", "Latest: asked for SSO setup before the renewal call.")]
     html = _tabs_html(b, "Customer", [d[0] for d in data],
                       [f'<p class="{b}__title">{t}</p><p class="{b}__text">{x}</p>' for _, t, x in data])
-    css = f'''.{b}__list {{ display: flex; gap: 4px; border-bottom: 1px solid var(--line, #e5e7eb); }}
-.{b}__tab {{ position: relative; height: 40px; padding: 0 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s; }}
-.{b}__tab::after {{ content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--accent, #2f62e8); scale: 0 1; transition: scale .25s {EASE}; }}
+    css = f'''.{b}__list {{ display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border-bottom: 1px solid var(--line, #e5e7eb); }}
+.{b}__tab {{ position: relative; flex: none; height: 40px; padding: 0 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s; }}
+.{b}__tab::after {{ content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent, #2f62e8); scale: 0 1; transition: scale .25s {EASE}; }}
 .{b}__tab:hover {{ color: var(--fg, #111318); }}
 .{b}__tab[aria-selected="true"] {{ color: var(--fg, #111318); }}
 .{b}__tab[aria-selected="true"]::after {{ scale: 1; }}
 {_tabs_common(b)}
+.{b}__tab:focus-visible {{ outline-offset: -2px; }}
 .{b}__panel {{ padding-top: 16px; }}
 .{b}__title {{ margin: 0 0 4px; font-weight: 600; animation: {b}-rise .4s {EASE} both; }}
 .{b}__text {{ margin: 0; color: var(--muted, #666e7b); animation: {b}-rise .4s .07s {EASE} both; }}
 @keyframes {b}-rise {{ from {{ opacity: 0; translate: 0 8px; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__tab::after {{ transition: none; }} .{b}__title, .{b}__text {{ animation: none; }} }}'''
     return dict(id="rise-in", name="Rise in", family="Creative", tags=["motion", "playful", "panel", "arrival"], html=html, css=css,
-                note="The underline grows under the chosen tab and the panel's heading, then its detail, rise into place. The motion is on the content, so it reads as the new view arriving rather than as decoration on the tab.")
+                note="The underline grows under the chosen tab and the panel's heading, then its detail, rise into place. The motion is on the content, so it reads as the new view arriving rather than as decoration on the tab. On a narrow screen the row of tabs scrolls sideways instead of widening the page.")
 
 
 # ------------------------------------------------------------------ breadcrumbs

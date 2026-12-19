@@ -197,10 +197,11 @@ _add("menu", "spotlight", "Spotlight", ["dark", "radio", "icons", "glow"],
 .{b}__item {{ display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #a1a1aa; font: inherit; font-size: 14px; line-height: 1; text-align: start; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .12s, color .12s; }}
 .{b}__item:hover {{ background: rgba(255, 255, 255, .06); color: #e4e4e7; }}
 .{b}__item[aria-checked="true"] {{ background: linear-gradient(90deg, {mix(28)}, {mix(12)}); color: {AT}; font-weight: 500; }}
+.{b}__item[aria-checked="true"]::after {{ content: ""; flex: none; box-sizing: border-box; width: 6px; height: 11px; margin-block-start: -3px; margin-inline: auto 4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }}
 .{b}__item:focus-visible {{ outline: 2px solid {AT}; outline-offset: -2px; }}
 .{b}__item[aria-disabled="true"], .{b}__item:disabled {{ color: #71717a; cursor: not-allowed; }}
 .{b}__item[aria-disabled="true"]:hover {{ background: none; color: #71717a; }}''',
-     "One choice out of five, each with its icon. The picked one gets a tint that fades to the right and coloured text; menu.js keeps one checked and handles the arrow keys.")
+     "One choice out of five, each with its icon. The picked one gets a tint that fades to the right, coloured text and a tick at the end, so it never rests on colour or weight alone; menu.js keeps one checked and handles the arrow keys.")
 
 # ------------------------------------------------------------------ side navigation
 

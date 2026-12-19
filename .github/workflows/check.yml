@@ -24,12 +24,16 @@ jobs:
       - name: Check the built scripts parse
         run: for f in docs/assets/js/*.js docs/assets/js/patterns/*.js figma-plugin/code.js; do node --check "$f" || exit 1; done
 
-  # Rendered checks (tools/sweep/): the built site and the copied looks in headless Chrome, compared with the totals in
-  # tools/sweep/baseline.json. Reports only for now: it becomes blocking once the P1 fixes ship (Phase 2 plan, D6).
+  # Rendered checks (tools/sweep/): the built site and the copied looks in headless Chrome. Totals are compared with
+  # tools/sweep/baseline.linux.json: fonts differ from the Mac that records tools/sweep/baseline.json, so this runner
+  # keeps its own (how it was recorded is in the file's "$about"). Reports only until one run passes on it, then
+  # continue-on-error goes (Phase 2 plan, D6).
   sweep:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     continue-on-error: true
+    env:
+      UG_BASELINE: tools/sweep/baseline.linux.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,16 @@
+/* UI Gallery · Segmented control · Theme switcher · https://gallery.ganeshuxcraft.in/segmented/#look-theme */
+.seg-theme { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.seg-theme__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.seg-theme__legend + * { clear: both; }
+.seg-theme__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg-theme__option:has(.seg-theme__input:focus-visible) { z-index: 2; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.seg-theme__track { display: flex; max-width: 100%; gap: 4px; padding: 4px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.seg-theme__option { position: relative; flex: 1 1 0; display: grid; place-items: center; min-width: 0; min-height: 44px; border-radius: calc(8px * var(--rounding, 1)); color: var(--muted, #666e7b); font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s; }
+.seg-theme__label { display: inline-flex; align-items: center; gap: 8px; }
+.seg-theme__label svg { flex: none; }
+.seg-theme__option:hover:not(:has(:checked)) { color: var(--fg, #111318); background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
+.seg-theme__option:has(:checked) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px var(--muted, #666e7b); }
+.seg-theme__input:checked + .seg-theme__label { color: var(--fg, #111318); }
+@media (max-width: 360px) { .seg-theme__label { flex-direction: column; gap: 2px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .seg-theme__option { transition: none; } }
+@media (forced-colors: active) { .seg-theme__option { forced-color-adjust: none; color: ButtonText; } .seg-theme__option:has(:checked) { background: Highlight; box-shadow: none; } .seg-theme__input:checked + .seg-theme__label { color: HighlightText; } }

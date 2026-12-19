@@ -1,0 +1,28 @@
+/* UI Gallery · Segmented control · Brutalist · https://gallery.ganeshuxcraft.in/segmented/#look-brutalist */
+.seg-brutalist { --_h: 34px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.seg-brutalist__legend { float: left; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.seg-brutalist__legend + * { clear: both; }
+.seg-brutalist__legend--hidden, .seg-brutalist__text--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.seg-brutalist__track { display: inline-flex; max-width: 100%; box-sizing: border-box; gap: 0px; padding: 0px; border-radius: 0; border: 2px solid var(--fg, #111318); box-shadow: 3px 3px 0 var(--fg, #111318); background: var(--bg, #fff); }
+.seg-brutalist__option { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: var(--_h); box-sizing: border-box; padding: 4px 14px; border-radius: 0; color: var(--fg, #111318); font-weight: 500; text-align: center; cursor: pointer; user-select: none; transition: background-color .15s, box-shadow .15s, color .15s, scale .1s; }
+.seg-brutalist__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg-brutalist__label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.seg-brutalist__label svg { flex: none; width: 16px; height: 16px; }
+.seg-brutalist__option:has(.seg-brutalist__input:checked) { color: #111111; background: #ffd60a; box-shadow: inset 0 0 0 2px #111318; }
+.seg-brutalist__input:checked + .seg-brutalist__label { color: #111111; }
+.seg-brutalist__option:hover:not(:has(.seg-brutalist__input:checked)):not(:has(.seg-brutalist__input:disabled)) { background: var(--bg-2, #f4f5f7); }
+.seg-brutalist__option:active:not(:has(.seg-brutalist__input:disabled)) { scale: .97; }
+.seg-brutalist__option:has(.seg-brutalist__input:focus-visible) { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.seg-brutalist--fill .seg-brutalist__track { display: flex; width: 100%; }
+.seg-brutalist--fill .seg-brutalist__option { flex: 1 1 0; }
+.seg-brutalist--s { --_h: 28px; font-size: 13px; }
+.seg-brutalist--s .seg-brutalist__option { padding-inline: 10px; }
+.seg-brutalist--l { --_h: 44px; font-size: 16px; }
+.seg-brutalist--l .seg-brutalist__option { padding-inline: 18px; }
+.seg-brutalist--l .seg-brutalist__label svg { width: 20px; height: 20px; }
+.seg-brutalist__option--icon { padding-inline: 0; min-width: calc(var(--_h) + 6px); }
+.seg-brutalist__option:has(.seg-brutalist__input:disabled) { cursor: not-allowed; opacity: .5; }
+.seg-brutalist__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .seg-brutalist__option { transition: none; } .seg-brutalist__option:active:not(:has(.seg-brutalist__input:disabled)) { scale: none; } }
+@media (forced-colors: active) { .seg-brutalist__track { border: 1px solid ButtonText; } .seg-brutalist__option { forced-color-adjust: none; background: Canvas; color: ButtonText; } .seg-brutalist__option:has(.seg-brutalist__input:checked) { background: Highlight; color: HighlightText; box-shadow: none; } .seg-brutalist__input:checked + .seg-brutalist__label { color: HighlightText; } .seg-brutalist__option:has(.seg-brutalist__input:disabled) { color: GrayText; } .seg-brutalist__option:has(.seg-brutalist__input:focus-visible) { outline-color: CanvasText; } }
+.seg-brutalist__option + .seg-brutalist__option { border-inline-start: 2px solid var(--fg, #111318); }

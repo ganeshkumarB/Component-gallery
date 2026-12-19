@@ -1,0 +1,22 @@
+/* UI Gallery · Radio buttons · Picture choice · https://gallery.ganeshuxcraft.in/radio/#look-layout-choice */
+.radio-layout-choice { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.radio-layout-choice__legend { float: inline-start; width: 100%; margin: 0 0 10px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.radio-layout-choice__legend + * { clear: both; }
+.radio-layout-choice__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); cursor: inherit; transition: border-color .12s; box-shadow: var(--lift, 0 0 #0000); }
+.radio-layout-choice__input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #2f62e8); transform: scale(0); transition: transform .12s ease-out; }
+.radio-layout-choice__input:checked { border-color: var(--accent, #2f62e8); }
+.radio-layout-choice__input:checked::before { transform: scale(1); }
+.radio-layout-choice__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.radio-layout-choice__list { display: flex; flex-wrap: wrap; gap: 10px; }
+.radio-layout-choice__item { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 8px; width: 120px; max-width: 100%; cursor: pointer; }
+.radio-layout-choice__art { grid-column: 1 / -1; order: -1; box-sizing: border-box; display: grid; gap: 4px; height: 72px; padding: 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); transition: border-color .15s, box-shadow .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.radio-layout-choice__art i { border-radius: calc(3px * var(--rounding, 1)); background: color-mix(in srgb, var(--muted, #666e7b) 35%, transparent); }
+.radio-layout-choice__art--list { grid-template-rows: repeat(3, 1fr); }
+.radio-layout-choice__art--board { grid-template-columns: repeat(3, 1fr); }
+.radio-layout-choice__art--grid { grid-template-columns: repeat(2, 1fr); }
+.radio-layout-choice__item:hover:not(:has(:checked)) .radio-layout-choice__art { border-color: var(--muted, #666e7b); }
+.radio-layout-choice__item:has(:checked) .radio-layout-choice__art { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
+.radio-layout-choice__item:has(:checked) .radio-layout-choice__art i { background: color-mix(in srgb, var(--accent, #2f62e8) 45%, transparent); }
+.radio-layout-choice__label { font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .radio-layout-choice__art, .radio-layout-choice__input, .radio-layout-choice__input::before { transition: none; } }
+@media (forced-colors: active) { .radio-layout-choice__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; } .radio-layout-choice__input::before { background: HighlightText; } .radio-layout-choice__input:checked { border-color: Highlight; background: Highlight; } .radio-layout-choice__art i { forced-color-adjust: none; background: GrayText; } .radio-layout-choice__item:has(:checked) .radio-layout-choice__art { border: 2px solid Highlight; } }

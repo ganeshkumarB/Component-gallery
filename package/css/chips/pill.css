@@ -1,0 +1,38 @@
+/* UI Gallery · Chips · Pill · https://gallery.ganeshuxcraft.in/chips/#look-pill */
+.chip-pill { --_h: 32px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.chip-pill__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.chip-pill__legend + * { clear: both; }
+.chip-pill__legend--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chip-pill__list { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chip-pill__chip { position: relative; display: inline-flex; align-items: center; max-width: 100%; min-height: var(--_h); box-sizing: border-box; padding: 0 12px; border-radius: 999px; color: var(--fg, #111318); font: inherit; font-weight: 500; text-align: start; cursor: pointer; user-select: none; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, scale .1s; border: 1px solid transparent; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.chip-pill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.chip-pill__label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.chip-pill__text { min-width: 0; overflow-wrap: anywhere; }
+.chip-pill__label svg { flex: none; width: 16px; height: 16px; }
+.chip-pill__check { display: none; }
+.chip-pill__input:checked + .chip-pill__label .chip-pill__check { display: block; }
+.chip-pill__count { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+.chip-pill__chip:has(.chip-pill__input:checked) { color: var(--on-accent, #fff); background: var(--accent, #2f62e8); box-shadow: none; }
+.chip-pill__input:checked + .chip-pill__label, .chip-pill__input:checked + .chip-pill__label .chip-pill__count { color: var(--on-accent, #fff); }
+.chip-pill__chip:hover:not(:has(.chip-pill__input:checked)):not(:has(:disabled)):not(:disabled) { box-shadow: inset 0 0 0 1px var(--muted, #666e7b); }
+.chip-pill__chip:active:not(:has(.chip-pill__input:checked)):not(:has(:disabled)):not(:disabled) { scale: .97; }
+.chip-pill__chip:has(.chip-pill__input:focus-visible), .chip-pill__chip--action:focus-visible, .chip-pill__remove:focus-visible, .chip-pill__clear:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chip-pill__chip--input { gap: 2px; padding-inline-end: 4px; cursor: default; }
+.chip-pill__remove { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.chip-pill__remove svg { width: 14px; height: 14px; }
+.chip-pill__remove:hover:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.chip-pill__clear { min-height: var(--_h); margin-block-start: 8px; padding: 0 4px; border: 0; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chip-pill__clear:hover { text-decoration-thickness: 2px; }
+.chip-pill__hint { margin: 8px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.chip-pill--scroll .chip-pill__list { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 8px; margin: -3px; scrollbar-width: thin; }
+.chip-pill--scroll .chip-pill__chip { flex: none; }
+.chip-pill--scroll .chip-pill__text { white-space: nowrap; }
+.chip-pill--s { --_h: 26px; font-size: 12px; }
+.chip-pill--s .chip-pill__chip { padding-inline: 8px; }
+.chip-pill--s .chip-pill__label svg { width: 14px; height: 14px; }
+.chip-pill--l { --_h: 44px; font-size: 15px; }
+.chip-pill--l .chip-pill__chip { padding-inline: 16px; }
+.chip-pill--l .chip-pill__remove { width: 32px; height: 32px; }
+.chip-pill__chip:has(:disabled), .chip-pill__chip--action:disabled { cursor: not-allowed; opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .chip-pill__chip, .chip-pill__remove { transition: none; } .chip-pill__chip:active:not(:has(.chip-pill__input:checked)):not(:has(:disabled)):not(:disabled) { scale: none; } }
+@media (forced-colors: active) { .chip-pill__chip { forced-color-adjust: none; border: 1px solid ButtonText; background: Canvas; color: ButtonText; box-shadow: none; } .chip-pill__chip:has(.chip-pill__input:checked) { border-color: Highlight; background: Highlight; color: HighlightText; } .chip-pill__input:checked + .chip-pill__label, .chip-pill__input:checked + .chip-pill__label .chip-pill__count { color: HighlightText; } .chip-pill__remove { forced-color-adjust: none; color: ButtonText; } .chip-pill__chip:has(:disabled), .chip-pill__chip--action:disabled { border-color: GrayText; color: GrayText; } }

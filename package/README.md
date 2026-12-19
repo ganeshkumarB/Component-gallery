@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.27.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.28.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -48,7 +48,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Date pickers | `css/datepicker.css` | 9 | `js/datepicker.js` |
 | Time pickers | `css/time.css` | 9 | `js/time.js` |
 | Checkboxes & radios | `css/checkbox.css` | 28 | `js/checkbox.js` |
+| Radio buttons | `css/radio.css` | 11 | – |
 | Toggles & switches | `css/toggle.css` | 16 | – |
+| Segmented control | `css/segmented.css` | 10 | – |
+| Chips | `css/chips.css` | 10 | `js/chips.js` |
 | Sliders | `css/slider.css` | 9 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
 | Form sections | `css/form.css` | 10 | `js/form.js` |

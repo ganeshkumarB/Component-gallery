@@ -1,0 +1,15 @@
+/* UI Gallery · Segmented control · With counts · https://gallery.ganeshuxcraft.in/segmented/#look-counts */
+.seg-counts { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.seg-counts__legend { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.seg-counts__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg-counts__option:has(.seg-counts__input:focus-visible) { z-index: 2; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.seg-counts__track { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 3px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(9px * var(--rounding, 1)); background: var(--bg, #fff); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.seg-counts__option { position: relative; display: flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); color: var(--muted, #666e7b); font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s; }
+.seg-counts__label { display: inline-flex; align-items: center; gap: 6px; }
+.seg-counts__n { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.seg-counts__option:hover:not(:has(:checked)) { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.seg-counts__option:has(:checked) { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); }
+.seg-counts__input:checked + .seg-counts__label { color: var(--fg, #111318); }
+.seg-counts__input:checked + .seg-counts__label .seg-counts__n { background: var(--fg, #111318); color: var(--bg, #fff); }
+@media (prefers-reduced-motion: reduce) { .seg-counts__option { transition: none; } }
+@media (forced-colors: active) { .seg-counts__option { forced-color-adjust: none; color: ButtonText; } .seg-counts__option:has(:checked) { background: Highlight; box-shadow: none; } .seg-counts__input:checked + .seg-counts__label, .seg-counts__input:checked + .seg-counts__label .seg-counts__n { color: HighlightText; background: transparent; } .seg-counts__n { border: 1px solid currentColor; } }

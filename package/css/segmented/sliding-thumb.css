@@ -1,0 +1,17 @@
+/* UI Gallery · Segmented control · Sliding thumb · https://gallery.ganeshuxcraft.in/segmented/#look-sliding-thumb */
+.seg-sliding-thumb { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.seg-sliding-thumb__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.seg-sliding-thumb__legend + * { clear: both; }
+.seg-sliding-thumb__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg-sliding-thumb__option:has(.seg-sliding-thumb__input:focus-visible) { z-index: 2; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.seg-sliding-thumb__track { --_i: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 280px; max-width: 100%; box-sizing: border-box; padding: 3px; border-radius: calc(10px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.seg-sliding-thumb__track::before { content: ""; position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / 3); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 0 0 1px var(--muted, #666e7b); transform: translateX(calc(var(--_i) * 100% * var(--_dir, 1))); transition: transform .22s cubic-bezier(.3, .7, .3, 1); }
+.seg-sliding-thumb:dir(rtl) .seg-sliding-thumb__track { --_dir: -1; }
+.seg-sliding-thumb__track:not(:has(:checked))::before { opacity: 0; }
+.seg-sliding-thumb__track:has(.seg-sliding-thumb__option:nth-child(2) :checked) { --_i: 1; }
+.seg-sliding-thumb__track:has(.seg-sliding-thumb__option:nth-child(3) :checked) { --_i: 2; }
+.seg-sliding-thumb__option { position: relative; z-index: 1; display: grid; place-items: center; min-height: 32px; border-radius: calc(7px * var(--rounding, 1)); color: var(--muted, #666e7b); font-weight: 500; cursor: pointer; transition: color .15s; }
+.seg-sliding-thumb__option:hover:not(:has(:checked)) { color: var(--fg, #111318); }
+.seg-sliding-thumb__input:checked + .seg-sliding-thumb__label { color: var(--fg, #111318); }
+@media (prefers-reduced-motion: reduce) { .seg-sliding-thumb__track::before, .seg-sliding-thumb__option { transition: none; } }
+@media (forced-colors: active) { .seg-sliding-thumb__track { border: 1px solid ButtonText; } .seg-sliding-thumb__track::before { display: none; } .seg-sliding-thumb__option { forced-color-adjust: none; background: Canvas; color: ButtonText; } .seg-sliding-thumb__option:has(:checked) { background: Highlight; } .seg-sliding-thumb__input:checked + .seg-sliding-thumb__label { color: HighlightText; } }

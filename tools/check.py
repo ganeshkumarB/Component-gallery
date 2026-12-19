@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -179,6 +179,21 @@ COMPLETE = {
         states={"default", "hover", "focus", "pressed", "disabled", "loading"},
         edges={"long-label", "translation", "rtl", "many-tabs", "keyboard", "activation", "tabs-or-links", "tabs-or-segmented",
                "disabled-tab", "loading", "deep-link", "not-colour", "touch", "forced-colors", "reduced-motion"},
+    ),
+    "radio": dict(
+        states={"default", "none", "hover", "focus", "pressed", "disabled", "error"},
+        edges={"long-label", "translation", "rtl", "arrow-keys", "no-default", "required", "disabled-option", "other",
+               "choose-control", "many-options", "inline", "card-hit-area", "consequence", "forced-colors", "reduced-motion"},
+    ),
+    "segmented": dict(
+        states={"default", "none", "hover", "focus", "pressed", "disabled"},
+        edges={"long-label", "translation", "rtl", "arrow-keys", "segmented-or-tabs", "segmented-or-radios", "icon-only", "equal-width",
+               "many-options", "narrow", "disabled-option", "applies-now", "not-colour", "forced-colors", "reduced-motion"},
+    ),
+    "chips": dict(
+        states={"default", "none", "hover", "focus", "pressed", "disabled"},
+        edges={"long-label", "translation", "rtl", "chip-or-badge", "filter-or-choice", "chip-or-tag-input", "remove-name", "remove-focus",
+               "clear-all", "overflow", "zero-count", "touch", "not-colour", "forced-colors", "reduced-motion"},
     ),
     "toggle": dict(
         states={"default", "off", "hover", "focus", "pressed", "disabled", "saving", "error"},

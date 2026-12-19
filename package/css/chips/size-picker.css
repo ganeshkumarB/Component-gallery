@@ -1,0 +1,14 @@
+/* UI Gallery · Chips · Size picker · https://gallery.ganeshuxcraft.in/chips/#look-size-picker */
+.chip-size-picker { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.chip-size-picker__legend { float: inline-start; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.chip-size-picker__legend + * { clear: both; }
+.chip-size-picker__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.chip-size-picker__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-size-picker__chip { position: relative; display: grid; place-items: center; min-width: 48px; min-height: 44px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(6px * var(--rounding, 1)); font-weight: 600; cursor: pointer; transition: border-color .15s, box-shadow .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.chip-size-picker__chip:hover:not(:has(:checked)):not(:has(:disabled)) { border-color: var(--fg, #111318); }
+.chip-size-picker__chip:has(:checked) { border-color: var(--fg, #111318); box-shadow: inset 0 0 0 1px var(--fg, #111318); }
+.chip-size-picker__chip:has(:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chip-size-picker__chip:has(:disabled) { color: var(--muted, #666e7b); background: linear-gradient(to top right, transparent calc(50% - .5px), var(--line, #e5e7eb) 50%, transparent calc(50% + .5px)); cursor: not-allowed; }
+.chip-size-picker__out { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .chip-size-picker__chip { transition: none; } }
+@media (forced-colors: active) { .chip-size-picker__chip { forced-color-adjust: none; border-color: ButtonText; color: ButtonText; } .chip-size-picker__chip:has(:checked) { border-color: Highlight; box-shadow: inset 0 0 0 2px Highlight; } .chip-size-picker__input:checked + .chip-size-picker__label { color: Highlight; } .chip-size-picker__chip:has(:disabled) { color: GrayText; background: none; } }

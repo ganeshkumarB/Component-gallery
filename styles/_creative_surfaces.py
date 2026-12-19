@@ -663,11 +663,12 @@ def _avatar_burst():
 
 def _meter_liquid():
     b = "meter-liquid-fill"
-    items = [("Storage", 62, "62%", "62 GB of 100 GB", ""), ("Seats", 90, "90%", "27 of 30 · Almost full", f" {b}__item--near")]
+    # FG-15: aria-valuenow/max in the units the text gives (27 of 30), the fill as a percentage
+    items = [("Storage", 62, 100, 62, "62%", "62 GB of 100 GB", ""), ("Seats", 27, 30, 90, "90%", "27 of 30 · Almost full", f" {b}__item--near")]
     html = f'<div class="{b}">\n' + "\n".join(
-        f'  <div class="{b}__item{mod}"><div class="{b}__gauge" role="meter" aria-label="{lab}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{v}" '
+        f'  <div class="{b}__item{mod}"><div class="{b}__gauge" role="meter" aria-label="{lab}" aria-valuemin="0" aria-valuemax="{mx}" aria-valuenow="{now}" '
         f'aria-valuetext="{det}" style="--_v: {v}"><span class="{b}__liquid"></span></div><div class="{b}__info" aria-hidden="true">'
-        f'<span class="{b}__pct">{p}</span><span class="{b}__label">{lab}</span><span class="{b}__detail">{det}</span></div></div>' for lab, v, p, det, mod in items) + "\n</div>"
+        f'<span class="{b}__pct">{p}</span><span class="{b}__label">{lab}</span><span class="{b}__detail">{det}</span></div></div>' for lab, now, mx, v, p, det, mod in items) + "\n</div>"
     css = f'''.{b} {{ display: flex; flex-wrap: wrap; gap: 16px 32px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }}
 .{b}__item {{ --_c: var(--accent, #2f62e8); display: flex; align-items: center; gap: 14px; }}
 .{b}__item--near {{ --_c: var(--warning, #b54708); }}

@@ -133,7 +133,7 @@ def _value(c, rid, kind, m, unset):
     elif kind == "secret":
         out = (f'<span class="{c}__text {c}__text--mono"><span aria-hidden="true">{_h.escape(m["masked"])} {_h.escape(val)}</span>'
                f'<span class="{c}__sr">{_h.escape(m["masked_sr"].replace("{}", val))}</span></span>'
-               f'<button class="{c}__reveal" type="button" aria-label="{_h.escape(m["show_label"].replace("{}", term))}">{_h.escape(m["show"])}</button>')
+               f'<button class="{c}__reveal" type="button" aria-pressed="false" aria-label="{_h.escape(m["show_label"].replace("{}", term))}">{_h.escape(m["show"])}</button>')
     else:
         out = f'<span class="{c}__text">{_h.escape(val)}</span>'
     if m.get("edit_on") and rid in m["editable"]:
@@ -289,7 +289,7 @@ EDGES = [
          rule="Name it with its term (“Copy Account ID”), swap the icon to a check for a moment and announce “Account ID copied” in the status region.",
          ms=[dict(copied=True)]),
     dict(id="sensitive", title="Sensitive values", why="API keys and bank numbers shown in full end up in screenshots and screen shares.",
-         rule="Mask all but the last four characters, say “Hidden, ends in 7f3a” to screen readers, and reveal with a Show button named with its term.",
+         rule="Mask all but the last four characters, say “Hidden, ends in 7f3a” to screen readers, and reveal with a Show button named with its term; its aria-pressed says whether the value is showing.",
          ms=[dict(secret_on=True)]),
     dict(id="status", title="Status values", why="A green word alone doesn't tell colour-blind people it's a status, and a coloured cell with no word tells nobody.",
          rule="Show the status as a badge with a dot and the word; the term gives the context.",

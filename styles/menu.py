@@ -46,7 +46,9 @@ def sep(sid):
 
 LOOK_STYLES = [
     dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "menu", "actions"],
-         html=MODEL.render(L, {}, L["id"]), css=MODEL.look_css(L), note=L["note"], look=True)
+         # FG-15: the copied code starts closed (trigger aria-expanded="false", menu hidden); the gallery draws it open
+         html=MODEL.render(L, {"closed": True}, L["id"]), show=MODEL.render(L, {}, L["id"]),
+         css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]
 
@@ -57,10 +59,10 @@ PATTERNS = [
         family="Pattern",
         tags=["account", "avatar", "user"],
         html=menu("account-header", [
-            '<div class="menu-account-header__who"><span class="menu-account-header__avatar" aria-hidden="true">AK</span><span class="menu-account-header__id"><span class="menu-account-header__name">Asha Kapoor</span><span class="menu-account-header__mail">asha@northwind.co</span></span></div>',
+            '<div class="menu-account-header__who" aria-hidden="true"><span class="menu-account-header__avatar" aria-hidden="true">AK</span><span class="menu-account-header__id"><span class="menu-account-header__name">Asha Kapoor</span><span class="menu-account-header__mail">asha@northwind.co</span></span></div>',
             sep("account-header"),
             item("account-header", "Your profile"), item("account-header", "Preferences"), item("account-header", "Sign out"),
-        ], "Account"),
+        ], "Account: Asha Kapoor, asha@northwind.co"),
         css='''.menu-account-header { box-sizing: border-box; display: grid; gap: 1px; width: 240px; padding: 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25); }
 .menu-account-header__who { display: flex; align-items: center; gap: 10px; padding: 2px 6px 4px; }
 .menu-account-header__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
@@ -72,7 +74,7 @@ PATTERNS = [
 .menu-account-header__item:hover { background: var(--bg-2, #f4f5f7); }
 .menu-account-header__item:active { opacity: .8; }
 .menu-account-header__item:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
-        note="The header is not a menuitem: it is static identity, so it is a plain div outside the tab order. The email truncates with an ellipsis rather than widening the panel.",
+        note="The header is not a menuitem: a menu may only hold items, so the identity is hidden from assistive tech and carried in the menu's name instead (Account: Asha Kapoor, asha@northwind.co). The email truncates with an ellipsis rather than widening the panel.",
     ),
     dict(
         id="workspace-check",

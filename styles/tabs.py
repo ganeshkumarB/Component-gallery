@@ -72,9 +72,9 @@ PATTERNS = [
         family="Pattern",
         tags=["close", "documents", "editor"],
         html='''<div class="tabs-closable-tabs" role="tablist" aria-label="Open documents">
-<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="true">Q3 budget.xlsx</button><button class="tabs-closable-tabs__close" type="button" aria-label="Close tab">&times;</button></div>
-<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false">Roadmap.md</button><button class="tabs-closable-tabs__close" type="button" aria-label="Close tab">&times;</button></div>
-<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false">Notes</button><button class="tabs-closable-tabs__close" type="button" aria-label="Close tab">&times;</button></div>
+<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="true" aria-keyshortcuts="Delete">Q3 budget.xlsx</button><button class="tabs-closable-tabs__close" type="button" tabindex="-1" aria-hidden="true" title="Close Q3 budget.xlsx">&times;</button></div>
+<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false" aria-keyshortcuts="Delete">Roadmap.md</button><button class="tabs-closable-tabs__close" type="button" tabindex="-1" aria-hidden="true" title="Close Roadmap.md">&times;</button></div>
+<div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false" aria-keyshortcuts="Delete">Notes</button><button class="tabs-closable-tabs__close" type="button" tabindex="-1" aria-hidden="true" title="Close Notes">&times;</button></div>
 </div>''',
         css='''.tabs-closable-tabs { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: thin; padding: 4px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }
 .tabs-closable-tabs__item { position: relative; display: inline-flex; align-items: center; border-radius: 7px; transition: background-color .15s; }
@@ -85,7 +85,7 @@ PATTERNS = [
 .tabs-closable-tabs__close { display: grid; place-items: center; width: 24px; height: 24px; margin-right: 4px; border: 0; border-radius: 5px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background-color .12s, color .12s; }
 .tabs-closable-tabs__close:hover { background: var(--line, #e5e7eb); color: var(--fg, #111318); }
 .tabs-closable-tabs__tab:focus-visible, .tabs-closable-tabs__close:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
-        note="Close is a sibling button, not nested inside the tab (buttons cannot contain buttons). Both get their own focus ring; the × stays visible on every tab, not only on hover, so keyboard users can find it.",
+        note="The tablist holds only tabs: the × beside each is a pointer shortcut, out of the Tab order and the accessibility tree, and Delete closes the focused tab (announced through aria-keyshortcuts). tabs.js fires a cancelable ug-tab-close event, then removes the tab and its panel and selects the neighbour.",
     ),
     dict(
         id="icon-only",

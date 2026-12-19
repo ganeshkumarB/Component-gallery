@@ -340,7 +340,7 @@ _add("badge", "spotlight", "Spotlight", ["dark", "pill", "lit", "status"],
 
 b = "meter-spotlight"
 _add("meter", "spotlight", "Spotlight", ["dark", "glow", "progress", "inline"],
-     f'''<div class="{b}"><span class="{b}__count" aria-hidden="true">{svg(b, "done")}2/10</span><div class="{b}__bar" role="meter" aria-label="Tasks done" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" aria-valuetext="2 of 10 tasks" style="--_v: 20"><span class="{b}__fill"></span></div><span class="{b}__pct" aria-hidden="true">20%</span></div>''',
+     f'''<div class="{b}"><span class="{b}__count" aria-hidden="true">{svg(b, "done")}2/10</span><div class="{b}__bar" role="progressbar" aria-label="Tasks done" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" aria-valuetext="2 of 10 tasks" style="--_v: 20"><span class="{b}__fill"></span></div><span class="{b}__pct" aria-hidden="true">20%</span></div>''',
      f'''.{b} {{ {ROOT} display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: 280px; max-width: 100%; padding: 12px 14px; border-radius: 12px; {PLATE} font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }}
 .{b}__count {{ display: inline-flex; align-items: center; gap: 6px; color: #a1a1aa; }}
 .{b}__bar {{ flex: 1; min-width: 60px; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .13); }}

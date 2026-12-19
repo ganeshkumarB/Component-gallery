@@ -224,7 +224,8 @@ def render(look, m, uid="files"):
     stop = m["selected"] if (m["mode"] != "multi" and m["selected"] in vis) else vis[0]
     attrs = f'class="{c}{mods}"' + (f' dir="{m["dir"]}"' if m.get("dir") else "")
     status = m["status_loading"] if m["loading"] else ""
-    out = [f"<div {attrs}>", f'  <ul class="{c}__tree" role="tree" aria-label="{_h.escape(m["name"])}" data-ug="tree">']
+    multi_attr = ' aria-multiselectable="true"' if m["mode"] == "multi" else ""
+    out = [f"<div {attrs}>", f'  <ul class="{c}__tree" role="tree" aria-label="{_h.escape(m["name"])}"{multi_attr} data-ug="tree">']
     out += _items(c, uid, m["nodes"], 1, m, stop, "    ")
     out += ["  </ul>", f'  <span class="{c}__status" role="status">{_h.escape(status)}</span>', "</div>"]
     return "\n".join(out)

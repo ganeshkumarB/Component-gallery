@@ -342,6 +342,82 @@ const CASES = {
     }
     return out;
   },
+  // FG-15 (4.1.2, 1.3.1): structures say what they are. A tablist holds only tabs (and a close still works, by click and
+  // Delete); a progress stepper is a list with aria-current, not radios; jelly tabs fit any count; a copied menu starts
+  // closed; a menu holds only items; Add filter announces its menu; a multi-select tree says so; a reveal button has a
+  // state; a meter's numbers match its words.
+  async semantics(pg) {
+    const out = [];
+    await mount(pg, "tabs", "closable-tabs");
+    out.push(await pg.evaluate(`(() => {
+      const list = ${copy(0)}.querySelector('[role="tablist"]');
+      const stray = [...list.querySelectorAll("button, a, input")].filter(e => e.getAttribute("role") !== "tab" && !e.closest('[aria-hidden="true"]')).length;
+      const tabs = () => [...list.querySelectorAll('[role="tab"]')];
+      const before = tabs().length; tabs()[1].focus();
+      tabs()[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Delete", bubbles: true }));
+      const afterKey = tabs().length, focusOk = document.activeElement && document.activeElement.getAttribute("role") === "tab";
+      const x = list.querySelector('[class$="__close"]'); x && x.click(); const afterClick = tabs().length;
+      return { look: "tabs/closable-tabs", pass: stray === 0 && afterKey === before - 1 && focusOk && afterClick === before - 2,
+        detail: "non-tab controls in the tablist " + stray + "; tabs " + before + " → Delete " + afterKey + " (focus on a tab " + focusOk + ") → × " + afterClick };
+    })()`));
+    for (const id of ["water-fill", "jelly", "burst-finish"]) {
+      await mount(pg, "stepper", id);
+      out.push(await pg.evaluate(`(() => {
+        const r = ${copy(0)}; const radios = r.querySelectorAll('[role="radiogroup"], input[type="radio"]').length;
+        const steps = [...r.querySelectorAll('[class$="__step"]')], cur = steps.findIndex(s => s.getAttribute("aria-current") === "step");
+        const done = steps.filter(s => { const sr = s.querySelector('[class$="__sr"]'); return sr && getComputedStyle(sr).display !== "none"; }).length;
+        return { look: "stepper/${id}", pass: radios === 0 && r.querySelector("ol") && cur > -1 && done === cur,
+          detail: "radios/radiogroups " + radios + "; list " + !!r.querySelector("ol") + "; current step " + cur + ", steps read done " + done };
+      })()`));
+    }
+    await mount(pg, "tabs", "jelly");
+    await pg.evaluate(`(() => { const l = ${copy(0)}.querySelector('[role="tablist"]'), t = l.querySelector('[role="tab"]');
+      for (const w of ["Year", "All time"]) { const c = t.cloneNode(true); c.textContent = w; c.removeAttribute("id"); c.removeAttribute("aria-controls"); l.append(c); }
+      l.querySelectorAll('[role="tab"]').forEach((x, i, a) => x.setAttribute("aria-selected", String(i === a.length - 1))); })()`);
+    await sleep(900);
+    out.push(await pg.evaluate(`(() => { const l = ${copy(0)}.querySelector('[role="tablist"]'), tabs = l.querySelectorAll('[role="tab"]'), last = tabs[tabs.length - 1].getBoundingClientRect();
+      const lr = l.getBoundingClientRect(), cs = getComputedStyle(l, "::before"), w = parseFloat(cs.width), tx = cs.translate === "none" ? "0px" : cs.translate.split(" ")[0];
+      const left = lr.left + 3 + (tx.endsWith("%") ? w * parseFloat(tx) / 100 : parseFloat(tx));
+      return { look: "tabs/jelly (6 tabs)", pass: Math.abs(left - last.left) < 3 && Math.abs(w - last.width) < 3,
+        detail: "card " + Math.round(left - lr.left) + "px +" + Math.round(w) + "px, last tab " + Math.round(last.left - lr.left) + "px +" + Math.round(last.width) + "px" }; })()`));
+    for (const [id, s] of Object.entries(data("menu").styles).filter(([, s]) => s.look)) {
+      await mount(pg, "menu", id);
+      out.push(await pg.evaluate(`(() => { const t = ${copy(0)}.querySelector('[aria-haspopup="menu"]'), m = ${copy(0)}.querySelector('[role="menu"]');
+        const shut = t && t.getAttribute("aria-expanded") === "false" && m && m.hidden; t && t.click();
+        const opens = t && t.getAttribute("aria-expanded") === "true" && !m.hidden;
+        return { look: "menu/${id}", pass: !!(shut && opens), detail: "copied closed " + !!shut + "; trigger opens it " + !!opens }; })()`));
+    }
+    await mount(pg, "menu", "account-header");
+    out.push(await pg.evaluate(`(() => { const m = ${copy(0)}.querySelector('[role="menu"]');
+      const odd = [...m.children].filter(c => c.getAttribute("aria-hidden") !== "true" && !/^(menuitem|menuitemradio|menuitemcheckbox|separator|group)$/.test(c.getAttribute("role") || "")).length;
+      const name = m.getAttribute("aria-label") || "";
+      return { look: "menu/account-header", pass: odd === 0 && name.includes("Asha Kapoor"), detail: "non-item children " + odd + "; menu named \\"" + name + "\\"" }; })()`));
+    for (const id of looksWith("filter", h => /__add"/.test(h))) {
+      const r = await pg.evaluate(`(() => { const d = document.createElement("div"); d.innerHTML = ${JSON.stringify(data("filter").styles[id].html)};
+        const b = [...d.querySelectorAll('button[class$="__add"]')]; return b.map(x => !!x.getAttribute("aria-expanded")).every(Boolean) ? "" : b.length + " Add filter button(s), " + b.filter(x => !x.getAttribute("aria-expanded")).length + " without aria-expanded"; })()`);
+      out.push({ look: `filter/${id}`, pass: !r, detail: r || "Add filter announces its menu" });
+    }
+    for (const [id, s] of Object.entries(data("tree").styles)) {
+      const r = await pg.evaluate(`(() => { const d = document.createElement("div"); d.innerHTML = ${JSON.stringify(s.html)}; const t = d.querySelector('[role="tree"]'); if (!t) return null;
+        const many = t.querySelector('[role="treeitem"][aria-checked]') || t.querySelectorAll('[role="treeitem"][aria-selected="true"]').length > 1;
+        return many ? (t.getAttribute("aria-multiselectable") === "true" ? "" : "selects many, no aria-multiselectable") : null; })()`);
+      if (r !== null) out.push({ look: `tree/${id}`, pass: !r, detail: r || "aria-multiselectable" });
+    }
+    for (const [id, s] of Object.entries(data("description").styles)) {
+      const r = await pg.evaluate(`(() => { const d = document.createElement("div"); d.innerHTML = ${JSON.stringify(s.html)}; const b = d.querySelectorAll('button[class$="__reveal"]');
+        return b.length ? [...b].filter(x => !x.hasAttribute("aria-pressed")).length + "/" + b.length : null; })()`);
+      if (r !== null) out.push({ look: `description/${id}`, pass: r.startsWith("0/"), detail: "reveal buttons without a state " + r });
+    }
+    for (const [id, s] of Object.entries(data("meter").styles)) {
+      const bad = await pg.evaluate(`(() => { const d = document.createElement("div"); d.innerHTML = ${JSON.stringify(s.html)}; const num = x => parseFloat(String(x).replace(/,/g, ""));
+        return [...d.querySelectorAll('[role="meter"], [role="progressbar"]')].map(e => { const m = (e.getAttribute("aria-valuetext") || "").match(/([\\d][\\d,.]*)\\s*(?:[A-Za-z]+\\s+)?of\\s+([\\d][\\d,.]*)/);
+          return m && (num(m[1]) !== num(e.getAttribute("aria-valuenow")) || num(m[2]) !== num(e.getAttribute("aria-valuemax"))) ? (e.getAttribute("aria-label") || "?") + ": " + e.getAttribute("aria-valuenow") + "/" + e.getAttribute("aria-valuemax") + " vs \\"" + e.getAttribute("aria-valuetext") + "\\"" : ""; }).filter(Boolean); })()`);
+      out.push({ look: `meter/${id}`, pass: !bad.length, detail: bad.join("; ") || "numbers match the words" });
+    }
+    await mount(pg, "meter", "spotlight");
+    out.push(await pg.evaluate(`(() => { const e = ${copy(0)}.querySelector('[aria-label="Tasks done"]'); return { look: "meter/spotlight role", pass: e && e.getAttribute("role") === "progressbar", detail: "tasks done is role=" + (e && e.getAttribute("role")) }; })()`));
+    return out;
+  },
 };
 
 async function main() {

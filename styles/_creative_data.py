@@ -31,6 +31,9 @@ def _sparks(r, ry=None, c1="var(--accent, #2f62e8)", c2="#f59e0b"):
     return ", ".join(f"{round(x * r)}px {round(y * ry)}px 0 {'0' if r else '-1px'} {c1 if i % 2 == 0 else c2}" for i, (x, y) in enumerate(pts))
 
 
+CUR_STEP = ' aria-current="step"'
+
+
 def _hide(base):
     return f".{base}__input {{ position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }}"
 
@@ -792,19 +795,20 @@ STEPS = [("Account", "Your name and work email"), ("Workspace", "Name it and pic
 
 
 def _step_states(b):
-    """A step is done when a later step's radio is checked, current when its own is."""
-    return f".{b}__step:has(~ .{b}__step .{b}__input:checked)", f".{b}__step:has(.{b}__input:checked)"
+    """FG-15 (D3): a progress list, not radios. A step is done when a later step is the current one
+    (aria-current="step"), current when it is."""
+    return f'.{b}__step:has(~ .{b}__step[aria-current="step"])', f'.{b}__step[aria-current="step"]'
 
 
 def _step_water():
     b = "step-water-fill"
     done, cur = _step_states(b)
-    html = (f'<div class="{b}" role="radiogroup" aria-label="Workspace setup">' + "".join(
-        f'<label class="{b}__step"><input class="{b}__input" type="radio" name="{b}"{" checked" if i == 1 else ""}><span class="{b}__marker" aria-hidden="true">'
-        f'<span class="{b}__n">{i + 1}</span>{TICK.format(b=b)}</span><span class="{b}__label">{t}<span class="{b}__sr">, done</span></span></label>'
-        for i, (t, _) in enumerate(STEPS)) + "</div>")
-    css = f'''.{b} {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 520px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }}
-.{b}__step {{ position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; text-align: center; cursor: pointer; }}
+    html = (f'<ol class="{b}" aria-label="Workspace setup">' + "".join(
+        f'<li class="{b}__step"{CUR_STEP if i == 1 else ""}><span class="{b}__marker" aria-hidden="true">'
+        f'<span class="{b}__n">{i + 1}</span>{TICK.format(b=b)}</span><span class="{b}__label">{t}<span class="{b}__sr">, done</span></span></li>'
+        for i, (t, _) in enumerate(STEPS)) + "</ol>")
+    css = f'''.{b} {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }}
+.{b}__step {{ position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; text-align: center; }}
 .{b}__step + .{b}__step::before, .{b}__step + .{b}__step::after {{ content: ""; position: absolute; top: 17px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 4px; border-radius: 2px; background: var(--line, #e5e7eb); }}
 .{b}__step + .{b}__step::after {{ background: var(--accent, #2f62e8); transform-origin: left; scale: 0 1; transition: scale .12s; }}
 .{b}__marker {{ position: relative; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }}
@@ -814,10 +818,8 @@ def _step_water():
 {_sr(b)}
 .{b}__sr {{ display: none; }}
 {_hide(b)}
-.{b}__step:hover .{b}__marker {{ border-color: var(--accent, #2f62e8); }}
-.{b}__step:has(:focus-visible) .{b}__marker {{ {FOCUS} }}
-.{b}__step:has(:disabled) {{ opacity: .45; cursor: not-allowed; }}
 {done}::after, {cur}::after {{ scale: 1 1; transition: scale .2s calc(var(--_i, 0) * .14s) ease-in-out; }}
+@starting-style {{ {done}::after, {cur}::after {{ scale: 0 1; }} }}
 {_stagger(f".{b}__step{{i}}", 4, 1, 0, "--_i")}
 {done} .{b}__marker {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }}
 {done} .{b}__n {{ display: none; }}
@@ -830,20 +832,20 @@ def _step_water():
 @keyframes {b}-ripple {{ from {{ opacity: .6; scale: 1; }} to {{ opacity: 0; scale: 1.8; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__step + .{b}__step::after, {done}::after, {cur}::after, .{b}__marker, {cur} .{b}__marker {{ transition: none; }} {cur} .{b}__marker::after {{ animation: none; }} }}'''
     return dict(id="water-fill", name="Water fill", family="Creative", tags=["motion", "playful", "progress", "ripple"], html=html, css=css,
-                note="Moving on fills each connector in turn, like water running along a pipe, and the step it reaches ripples. Going back drains at once. The steps are radios so the demo can move; in a product they're links or buttons with aria-current=\"step\".")
+                note="When it appears, each connector fills in turn up to the current step, like water running along a pipe, and that step ripples. A progress list: aria-current=\"step\" marks where the person is and finished steps read \"done\". Move aria-current on and the next connector fills; move it back and it drains at once.")
 
 
 def _step_jelly():
     b = "step-jelly"
     done, cur = _step_states(b)
-    html = (f'<ol class="{b}" role="radiogroup" aria-label="Workspace setup">' + "".join(
-        f'<li class="{b}__step"><label class="{b}__row"><input class="{b}__input" type="radio" name="{b}"{" checked" if i == 2 else ""}><span class="{b}__marker" aria-hidden="true">'
+    html = (f'<ol class="{b}" aria-label="Workspace setup">' + "".join(
+        f'<li class="{b}__step"{CUR_STEP if i == 2 else ""}><div class="{b}__row"><span class="{b}__marker" aria-hidden="true">'
         f'<span class="{b}__n">{i + 1}</span>{TICK.format(b=b)}</span><span class="{b}__text"><span class="{b}__label">{t}<span class="{b}__sr">, done</span></span>'
-        f'<span class="{b}__desc">{d}</span></span></label></li>' for i, (t, d) in enumerate(STEPS)) + "</ol>")
+        f'<span class="{b}__desc">{d}</span></span></div></li>' for i, (t, d) in enumerate(STEPS)) + "</ol>")
     css = f'''.{b} {{ width: 100%; max-width: 340px; margin: 0; padding: 0; list-style: none; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}
 .{b}__step {{ position: relative; padding-bottom: 18px; }}
 .{b}__step:not(:last-child)::before {{ content: ""; position: absolute; left: 14px; top: 34px; bottom: 2px; width: 2px; border-radius: 1px; background: var(--line, #e5e7eb); transition: background-color .3s; }}
-.{b}__row {{ display: flex; gap: 12px; cursor: pointer; }}
+.{b}__row {{ display: flex; gap: 12px; }}
 .{b}__marker {{ position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-size: 13px; font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }}
 .{b}__tick {{ display: none; width: 14px; height: 14px; }}
 .{b}__path {{ stroke-dasharray: 1; stroke-dashoffset: 1; }}
@@ -853,10 +855,8 @@ def _step_jelly():
 {_sr(b)}
 .{b}__sr {{ display: none; }}
 {_hide(b)}
-.{b}__row:hover .{b}__marker {{ border-color: var(--accent, #2f62e8); }}
-.{b}__row:has(:focus-visible) .{b}__marker {{ {FOCUS} }}
-.{b}__row:has(:disabled) {{ opacity: .45; cursor: not-allowed; }}
 {done}::before {{ background: var(--accent, #2f62e8); }}
+@starting-style {{ {done}::before {{ background: var(--line, #e5e7eb); }} {done} .{b}__path {{ stroke-dashoffset: 1; }} }}
 {done} .{b}__marker {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }}
 {done} .{b}__n {{ display: none; }}
 {done} .{b}__tick {{ display: block; }}
@@ -867,7 +867,7 @@ def _step_jelly():
 @keyframes {b}-jelly {{ 0% {{ scale: 1; }} 20% {{ scale: 1.3 .72; }} 38% {{ scale: .82 1.2; }} 56% {{ scale: 1.1 .92; }} 74% {{ scale: .96 1.04; }} 100% {{ scale: 1; }} }}
 @media (prefers-reduced-motion: reduce) {{ .{b}__step::before, .{b}__marker, {done} .{b}__path {{ transition: none; }} {cur} .{b}__marker {{ animation: none; }} }}'''
     return dict(id="jelly", name="Jelly", family="Creative", tags=["motion", "playful", "vertical", "squash"], html=html, css=css,
-                note="The step you arrive at squashes and wobbles back like jelly, while finished steps fill and draw their ticks. Vertical, with a line of help under each step, for setups where people need to know what each step asks of them.")
+                note="The current step (aria-current=\"step\") squashes and wobbles back like jelly when it appears, while finished steps fill and draw their ticks; it is a progress list, so nothing in it is clickable. Vertical, with a line of help under each step, for setups where people need to know what each step asks of them.")
 
 
 def _step_burst():
@@ -875,15 +875,15 @@ def _step_burst():
     done, cur = _step_states(b)
     steps = ["Details", "Shipping", "Payment", "Confirm"]
     html = (f'<div class="{b}">\n  <p class="{b}__title">Purchase order PO-7731<span class="{b}__ready">Ready to submit</span></p>\n'
-            f'  <div class="{b}__steps" role="radiogroup" aria-label="Purchase order steps">' + "".join(
-                f'<label class="{b}__step"><input class="{b}__input" type="radio" name="{b}"{" checked" if i == 2 else ""}><span class="{b}__bar" aria-hidden="true"></span>'
-                f'<span class="{b}__label">{t}<span class="{b}__sr">, done</span></span></label>' for i, t in enumerate(steps)) + "</div>\n</div>")
-    last = f".{b}__step:last-child:has(.{b}__input:checked)"
+            f'  <ol class="{b}__steps" aria-label="Purchase order steps">' + "".join(
+                f'<li class="{b}__step"{CUR_STEP if i == 2 else ""}><span class="{b}__bar" aria-hidden="true"></span>'
+                f'<span class="{b}__label">{t}<span class="{b}__sr">, done</span></span></li>' for i, t in enumerate(steps)) + "</ol>\n</div>")
+    last = f'.{b}__step:last-child[aria-current="step"]'
     css = f'''.{b} {{ width: 100%; max-width: 480px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }}
 .{b}__title {{ display: flex; align-items: center; gap: 10px; min-height: 22px; margin: 0 0 12px; font-size: 14px; font-weight: 600; }}
 .{b}__ready {{ display: none; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #fff)); color: var(--success, #067647); font-size: 12px; line-height: 22px; }}
-.{b}__steps {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }}
-.{b}__step {{ position: relative; display: grid; gap: 8px; padding-top: 2px; cursor: pointer; }}
+.{b}__steps {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }}
+.{b}__step {{ position: relative; display: grid; gap: 8px; padding-top: 2px; }}
 .{b}__bar {{ position: relative; height: 6px; border-radius: 3px; background: var(--line, #e5e7eb); }}
 .{b}__bar::before {{ content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent, #2f62e8); transform-origin: left; scale: 0 1; transition: scale .12s; }}
 .{b}__bar::after {{ content: ""; position: absolute; right: 0; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; opacity: 0; pointer-events: none; }}
@@ -891,22 +891,20 @@ def _step_burst():
 {_sr(b)}
 .{b}__sr {{ display: none; }}
 {_hide(b)}
-.{b}__step:hover .{b}__label {{ color: var(--fg, #111318); }}
-.{b}__step:has(:focus-visible) {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; border-radius: 4px; }}
-.{b}__step:has(:disabled) {{ opacity: .45; cursor: not-allowed; }}
 {done} .{b}__bar::before, {cur} .{b}__bar::before {{ scale: 1 1; transition: scale .18s calc(var(--_i, 0) * .12s) ease-in-out; }}
+@starting-style {{ {done} .{b}__bar::before, {cur} .{b}__bar::before {{ scale: 0 1; }} }}
 {_stagger(f".{b}__step{{i}}", 4, 1, 1, "--_i")}
 {done} .{b}__label, {cur} .{b}__label {{ color: var(--fg, #111318); }}
 {done} .{b}__sr {{ display: inline; }}
 {cur} .{b}__label {{ font-weight: 600; }}
 {last} .{b}__bar::before {{ background: var(--success, #067647); }}
 {last} .{b}__bar::after {{ animation: {b}-spark .6s .5s ease-out; }}
-.{b}:has(.{b}__step:last-child .{b}__input:checked) .{b}__ready {{ display: inline-block; animation: {b}-pop .4s .5s {EASE} both; }}
+.{b}:has({last}) .{b}__ready {{ display: inline-block; animation: {b}-pop .4s .5s {EASE} both; }}
 @keyframes {b}-spark {{ 0% {{ opacity: 1; box-shadow: {_sparks(0, c1="var(--success, #067647)")}; }} 100% {{ opacity: 0; box-shadow: {_sparks(24, c1="var(--success, #067647)")}; }} }}
 @keyframes {b}-pop {{ 0% {{ scale: .6; opacity: 0; }} 60% {{ scale: 1.1; opacity: 1; }} 100% {{ scale: 1; opacity: 1; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__bar::before, {done} .{b}__bar::before, {cur} .{b}__bar::before {{ transition: none; }} {last} .{b}__bar::after, .{b}:has(.{b}__step:last-child .{b}__input:checked) .{b}__ready {{ animation: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__bar::before, {done} .{b}__bar::before, {cur} .{b}__bar::before {{ transition: none; }} {last} .{b}__bar::after, .{b}:has({last}) .{b}__ready {{ animation: none; }} }}'''
     return dict(id="burst-finish", name="Burst finish", family="Creative", tags=["motion", "playful", "sparks", "complete"], html=html, css=css,
-                note="Segments fill one after another as you move forward; reaching the last step turns the bar green, sparks fly off its end and Ready to submit pops in. The steps are radios so the demo can move; in a product, use links or buttons with aria-current=\"step\".")
+                note="Segments fill one after another as you move forward; reaching the last step turns the bar green, sparks fly off its end and Ready to submit pops in. A progress list: aria-current=\"step\" marks the current step and finished ones read \"done\"; the fill plays when it appears and runs on as aria-current moves.")
 
 
 # ------------------------------------------------------------------ stat tiles

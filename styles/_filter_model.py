@@ -15,7 +15,8 @@ Anatomy:  <div class="filter-{look}[ --compact][ --s|--l][ --empty]" role="searc
              </ul>]
             [<p __count role="status">248 invoices</p>]
           </div>
-The markup is plain HTML and CSS: the product's own script applies the filters, opens the field menu from Add filter,
+The markup is plain HTML and CSS: the product's own script applies the filters, opens the field menu from Add filter
+(which says so with aria-haspopup="menu" and keeps aria-expanded in step),
 moves focus after a chip is removed and updates the count, which the status role announces.
 """
 import html as _h
@@ -155,7 +156,7 @@ def render(look, m, uid="filters"):
         n = f' <span class="{c}__n">{len(shown)}<span class="{c}__sr">{_h.escape(m["applied_sr"])}</span></span>' if applied else ""
         out.append(f'    <button class="{c}__add" type="button" aria-expanded="false">{SVG.format(cls=c + "__icon", s=16, p=ICONS["funnel"])}{_h.escape(m["toggle"])}{n}</button>')
     else:
-        out.append(f'    <button class="{c}__add" type="button">{SVG.format(cls=c + "__icon", s=16, p=ICONS["plus"])}{_h.escape(m["add"])}</button>')
+        out.append(f'    <button class="{c}__add" type="button" aria-haspopup="menu" aria-expanded="false">{SVG.format(cls=c + "__icon", s=16, p=ICONS["plus"])}{_h.escape(m["add"])}</button>')
     if m.get("sort_on"):
         out.append("    " + _select(c, "sort", m["sort_label"], m["sorts"]))
     out.append("  </div>")

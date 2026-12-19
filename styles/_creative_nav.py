@@ -368,23 +368,24 @@ def _tabs_jelly():
     html = _tabs_html(b, "Usage period", ["Day", "Week", "Month", "Quarter"],
                       ["Today: 1,284 API calls, 12 failed.", "This week: 8,930 API calls, 0.4% failed.",
                        "This month: 36,410 API calls, 0.3% failed.", "This quarter: 104,775 API calls, 0.3% failed."], sel=1)
-    css = f'''.{b}__list {{ --_s: 1; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); box-sizing: border-box; width: 100%; max-width: 360px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }}
+    # FG-15: any count from 2 to 8 tabs. The card is 1/n wide (n read from the last tab's position) and moves by
+    # its own width; each position keeps its own keyframes name, so the wobble replays on every change.
+    counts = "\n".join(f".{b}__list:has(> .{b}__tab:nth-child({n}):last-child) {{ --_n: {n}; }}" for n in range(2, 9))
+    moves = "\n".join(f'.{b}__list:has(.{b}__tab:nth-child({k})[aria-selected="true"])::before {{ translate: calc(var(--_s) * {(k - 1) * 100}%) 0; animation-name: {b}-j{k}; }}' for k in range(2, 9))
+    frames = "\n".join(f"@keyframes {b}-j{k} {{ 0% {{ scale: 1; }} 30% {{ scale: 1.18 .82; }} 55% {{ scale: .94 1.06; }} 80% {{ scale: 1.02 .98; }} 100% {{ scale: 1; }} }}" for k in range(1, 9))
+    css = f'''.{b}__list {{ --_s: 1; --_n: 4; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); box-sizing: border-box; width: 100%; max-width: 360px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }}
 .{b}__list:dir(rtl) {{ --_s: -1; }}
-.{b}__list::before {{ content: ""; position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / 4); border-radius: 8px; background: var(--bg, #fff); box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 0 0 1px var(--line, #e5e7eb); transition: translate .5s {SPRING}; animation: {b}-j1 .55s; }}
-.{b}__list:has(.{b}__tab:nth-child(2)[aria-selected="true"])::before {{ translate: calc(var(--_s) * 100%) 0; animation-name: {b}-j2; }}
-.{b}__list:has(.{b}__tab:nth-child(3)[aria-selected="true"])::before {{ translate: calc(var(--_s) * 200%) 0; animation-name: {b}-j3; }}
-.{b}__list:has(.{b}__tab:nth-child(4)[aria-selected="true"])::before {{ translate: calc(var(--_s) * 300%) 0; animation-name: {b}-j4; }}
+.{b}__list::before {{ content: ""; position: absolute; top: 3px; bottom: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / var(--_n)); border-radius: 8px; background: var(--bg, #fff); box-shadow: 0 1px 3px rgba(0, 0, 0, .16), 0 0 0 1px var(--line, #e5e7eb); transition: translate .5s {SPRING}; animation: {b}-j1 .55s; }}
+{counts}
+{moves}
 .{b}__tab {{ position: relative; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .15s; }}
 .{b}__tab:hover {{ color: var(--fg, #111318); }}
 .{b}__tab[aria-selected="true"] {{ color: var(--fg, #111318); font-weight: 600; }}
 {_tabs_common(b)}
-@keyframes {b}-j1 {{ 0% {{ scale: 1; }} 30% {{ scale: 1.18 .82; }} 55% {{ scale: .94 1.06; }} 80% {{ scale: 1.02 .98; }} 100% {{ scale: 1; }} }}
-@keyframes {b}-j2 {{ 0% {{ scale: 1; }} 30% {{ scale: 1.18 .82; }} 55% {{ scale: .94 1.06; }} 80% {{ scale: 1.02 .98; }} 100% {{ scale: 1; }} }}
-@keyframes {b}-j3 {{ 0% {{ scale: 1; }} 30% {{ scale: 1.18 .82; }} 55% {{ scale: .94 1.06; }} 80% {{ scale: 1.02 .98; }} 100% {{ scale: 1; }} }}
-@keyframes {b}-j4 {{ 0% {{ scale: 1; }} 30% {{ scale: 1.18 .82; }} 55% {{ scale: .94 1.06; }} 80% {{ scale: 1.02 .98; }} 100% {{ scale: 1; }} }}
+{frames}
 @media (prefers-reduced-motion: reduce) {{ .{b}__list::before {{ transition: none; animation: none; }} .{b}__list:has(.{b}__tab[aria-selected="true"])::before {{ animation: none; }} }}'''
     return dict(id="jelly", name="Jelly", family="Creative", tags=["motion", "playful", "spring", "segmented"], html=html, css=css,
-                note="One soft card slides to the chosen tab, overshoots and wobbles to rest. Four equal columns, because the card moves by its own width; for labels of different lengths use the Underline look. Each tab has its own keyframes name so the wobble replays on every change.")
+                note="One soft card slides to the chosen tab, overshoots and wobbles to rest. Equal columns for 2 to 8 tabs, because the card moves by its own width; for labels of different lengths use the Underline look. Each tab has its own keyframes name so the wobble replays on every change.")
 
 
 def _tabs_rise():

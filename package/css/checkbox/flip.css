@@ -1,0 +1,17 @@
+/* UI Gallery · Checkboxes & radios · Flip · https://gallery.ganeshuxcraft.in/checkbox/#look-flip */
+.check-flip { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-flip__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-flip__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-flip__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-flip__card { position: relative; display: grid; width: 22px; height: 22px; border-radius: calc(7px * var(--rounding, 1)); transform: perspective(120px) rotateY(0deg); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.35, .5, 1), scale .15s; }
+.check-flip__face { grid-area: 1 / 1; display: grid; place-items: center; box-sizing: border-box; border-radius: calc(7px * var(--rounding, 1)); backface-visibility: hidden; }
+.check-flip__face--off { border: 1.5px solid var(--_edge); background: var(--_well); transition: border-color .15s; }
+.check-flip__face--on { background: var(--_ink); color: var(--_paper); transform: rotateY(180deg); }
+.check-flip__tick { width: 14px; height: 14px; }
+.check-flip__item:hover .check-flip__face--off { border-color: var(--_ink); }
+.check-flip__item:active .check-flip__card { scale: .9; }
+.check-flip__input:checked + .check-flip__card { transform: perspective(120px) rotateY(180deg); }
+.check-flip__input:focus-visible + .check-flip__card { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-flip__input:disabled + .check-flip__card { opacity: .45; }
+@media (forced-colors: active) { .check-flip__face--off { border-color: CanvasText; } .check-flip__face--on { forced-color-adjust: none; background: Highlight; color: HighlightText; } .check-flip__input:checked + .check-flip__card { color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-flip__card { transition: none; } }

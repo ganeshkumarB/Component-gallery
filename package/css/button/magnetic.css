@@ -1,0 +1,26 @@
+/* UI Gallery · Buttons · Magnetic · https://gallery.ganeshuxcraft.in/button/#look-magnetic */
+.btn-magnetic { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-magnetic:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-magnetic:disabled { opacity: .45; cursor: not-allowed; }
+.btn-magnetic__face { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-magnetic { --_mx: 0; --_my: 0; --_flip: 1; }
+.btn-magnetic:dir(rtl) { --_flip: -1; }
+.btn-magnetic__face { position: relative; z-index: 0; translate: calc(var(--_mx) * var(--_flip) * 6px) calc(var(--_my) * 4px); transition: translate .2s ease-out, border-color .15s, box-shadow .2s; }
+.btn-magnetic__icon { translate: calc(var(--_mx) * var(--_flip) * 2px) calc(var(--_my) * 2px); transition: translate .2s ease-out; }
+.btn-magnetic__field { position: absolute; inset: -14px -18px; z-index: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+@media (hover: hover) {
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(1):hover) { --_mx: -1; --_my: -1; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(2):hover) { --_mx: 0; --_my: -1; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(3):hover) { --_mx: 1; --_my: -1; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(4):hover) { --_mx: -1; --_my: 0; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(5):hover) { --_mx: 0; --_my: 0; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(6):hover) { --_mx: 1; --_my: 0; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(7):hover) { --_mx: -1; --_my: 1; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(8):hover) { --_mx: 0; --_my: 1; }
+  .btn-magnetic:has(.btn-magnetic__z:nth-child(9):hover) { --_mx: 1; --_my: 1; }
+}
+.btn-magnetic:hover:not(:disabled) .btn-magnetic__face { border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--fg, #111318) 35%, transparent); }
+.btn-magnetic:active:not(:disabled) .btn-magnetic__face { scale: .97; }
+.btn-magnetic:disabled .btn-magnetic__face, .btn-magnetic:disabled .btn-magnetic__icon { translate: none; }
+@media (forced-colors: active) { .btn-magnetic__face { border-color: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .btn-magnetic__face, .btn-magnetic__icon { translate: none; transition: none; } }

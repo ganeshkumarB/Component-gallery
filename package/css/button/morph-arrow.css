@@ -1,0 +1,14 @@
+/* UI Gallery · Buttons · Morphing · https://gallery.ganeshuxcraft.in/button/#look-morph-arrow */
+.btn-morph-arrow { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-morph-arrow:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-morph-arrow:disabled { opacity: .45; cursor: not-allowed; }
+.btn-morph-arrow__pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-morph-arrow__pill { padding-inline: 22px 40px; transition: border-color .15s, padding .25s cubic-bezier(.2, .8, .2, 1); }
+.btn-morph-arrow__dot { display: grid; place-items: center; width: 32px; height: 32px; margin-inline-start: -38px; border-radius: 50%; background: color-mix(in srgb, var(--fg, #111318) 22%, var(--bg-2, #f4f5f7)); color: var(--fg, #111318); transition: translate .25s cubic-bezier(.2, .8, .2, 1), background-color .2s, color .2s; }
+.btn-morph-arrow:hover:not(:disabled) .btn-morph-arrow__pill { padding-inline-end: 24px; border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); }
+.btn-morph-arrow:hover:not(:disabled) .btn-morph-arrow__dot { translate: calc(var(--_flip, 1) * 22px) 0; background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.btn-morph-arrow:dir(rtl) { --_flip: -1; }
+.btn-morph-arrow:dir(rtl) .btn-morph-arrow__dot svg { scale: -1 1; }
+.btn-morph-arrow:active:not(:disabled) .btn-morph-arrow__dot { scale: .9; }
+@media (forced-colors: active) { .btn-morph-arrow__pill, .btn-morph-arrow__dot { border: 1px solid ButtonText; } .btn-morph-arrow:hover:not(:disabled) .btn-morph-arrow__dot { background: Highlight; color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .btn-morph-arrow__pill, .btn-morph-arrow__dot { transition: none; } }

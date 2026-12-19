@@ -1,0 +1,25 @@
+/* UI Gallery · Checkboxes & radios · Cascade · https://gallery.ganeshuxcraft.in/checkbox/#look-cascade */
+.check-cascade { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: grid; gap: 8px; box-sizing: border-box; min-inline-size: 0; width: 220px; max-width: 100%; margin: 0; padding: 12px 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.check-cascade__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.check-cascade__kids { display: grid; gap: 8px; padding-inline-start: 4px; }
+.check-cascade__item { --_d: 0s; position: relative; display: flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-cascade__item--all { padding-bottom: 8px; border-bottom: 1px solid var(--line, #e5e7eb); font-weight: 600; }
+.check-cascade__kids .check-cascade__item:nth-child(1) { --_d: .07s; }
+.check-cascade__kids .check-cascade__item:nth-child(2) { --_d: .14s; }
+.check-cascade__kids .check-cascade__item:nth-child(3) { --_d: .21s; }
+.check-cascade__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-cascade__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-cascade__box { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 18px; height: 18px; border: 1.5px solid var(--_edge); border-radius: calc(5px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); transition: background-color .18s var(--_d), border-color .18s var(--_d), scale .4s cubic-bezier(.34, 1.8, .64, 1) var(--_d); }
+.check-cascade__tick { position: relative; width: 12px; height: 12px; }
+.check-cascade__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s var(--_d); }
+.check-cascade__box::after { content: ""; position: absolute; width: 10px; height: 2px; border-radius: calc(1px * var(--rounding, 1)); background: var(--_paper); scale: 0 1; transition: scale .15s; }
+.check-cascade__input:indeterminate + .check-cascade__box, .check-cascade__input[data-mixed] + .check-cascade__box { border-color: var(--_ink); background: var(--_ink); }
+.check-cascade__input:indeterminate + .check-cascade__box::after, .check-cascade__input[data-mixed] + .check-cascade__box::after { scale: 1 1; transition: scale .25s .05s cubic-bezier(.34, 1.8, .64, 1); }
+.check-cascade__item:hover .check-cascade__box { border-color: var(--_ink); }
+.check-cascade__item:active .check-cascade__box { scale: .88; }
+.check-cascade__input:checked + .check-cascade__box { border-color: var(--_ink); background: var(--_ink); }
+.check-cascade__input:checked + .check-cascade__box .check-cascade__path { stroke-dashoffset: 0; transition: stroke-dashoffset .2s calc(var(--_d) + .06s) ease-out; }
+.check-cascade__input:focus-visible + .check-cascade__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-cascade__input:disabled + .check-cascade__box { opacity: .45; }
+@media (forced-colors: active) { .check-cascade__box { border-color: CanvasText; } .check-cascade__input:checked + .check-cascade__box, .check-cascade__input:indeterminate + .check-cascade__box, .check-cascade__input[data-mixed] + .check-cascade__box { background: Highlight; color: HighlightText; } .check-cascade__box::after { background: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-cascade__box, .check-cascade__box::after, .check-cascade__path, .check-cascade__input:checked + .check-cascade__box .check-cascade__path { transition: none; } }

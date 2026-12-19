@@ -1,0 +1,14 @@
+/* UI Gallery · Buttons · Border chase · https://gallery.ganeshuxcraft.in/button/#look-border-chase */
+.btn-border-chase { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-border-chase:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-border-chase:disabled { opacity: .45; cursor: not-allowed; }
+.btn-border-chase { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-border-chase:hover:not(:disabled) { border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); }
+.btn-border-chase__ring { position: absolute; inset: -1px; z-index: -1; box-sizing: border-box; padding: 1.5px; border-radius: inherit; overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.btn-border-chase__ring::before { content: ""; position: absolute; inset-inline-start: 50%; top: 50%; width: 200%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(from 333deg, transparent 0 78%, var(--fg, #111318) 95%, transparent); animation: btn-border-chase-spin 2.2s linear infinite paused; }
+.btn-border-chase:dir(rtl) .btn-border-chase__ring::before { translate: 50% -50%; }
+.btn-border-chase:hover:not(:disabled) .btn-border-chase__ring::before, .btn-border-chase:focus-visible .btn-border-chase__ring::before { animation-play-state: running; }
+.btn-border-chase:active:not(:disabled) { scale: .97; }
+@keyframes btn-border-chase-spin { to { rotate: 360deg; } }
+@media (forced-colors: active) { .btn-border-chase { border: 1px solid ButtonText; } .btn-border-chase__ring { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-border-chase__ring::before { animation: none; } .btn-border-chase:hover:not(:disabled) .btn-border-chase__ring::before { background: var(--fg, #111318); } }

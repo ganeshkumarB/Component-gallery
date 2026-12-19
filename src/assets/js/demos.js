@@ -489,6 +489,22 @@
     flash(caps, "is-down", 260); flash(rows, "is-hit", 1100);
   }, true);
 
+  /* 22 · state buttons: a button with a __bar part runs 0 to 100% (data-state="busy" and --_p), one with a __done part shows
+     data-state="done"; both go back by themselves. The copied looks only style these states: the app sets them */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b || !spec(b) || b !== rootOf(b) || b.disabled || b.dataset.ugBusy) return;
+    var c = b.classList[0], bar = b.querySelector("." + c + "__bar"), fin = b.querySelector("." + c + "__done"); if (!bar && !fin) return;
+    b.dataset.ugBusy = "1"; b.setAttribute("aria-disabled", "true");
+    function reset() { b.removeAttribute("data-state"); b.style.removeProperty("--_p"); b.removeAttribute("aria-disabled"); delete b.dataset.ugBusy; }
+    if (fin) { b.setAttribute("data-state", "done"); say(words(fin)); setTimeout(reset, 1800); return; }
+    b.setAttribute("data-state", "busy"); b.style.setProperty("--_p", "0");
+    var t0 = Date.now(), D = 2400, tick = setInterval(function () {
+      var p = Math.min(100, Math.floor((Date.now() - t0) / D * 100)); if (still()) p = Math.min(100, Math.floor(p / 25) * 25);
+      b.style.setProperty("--_p", String(p));
+      if (p >= 100) { clearInterval(tick); say("Download complete"); setTimeout(reset, 600); }
+    }, 40);
+  });
+
   /* 20 · Replay on a Creative card: restart every CSS animation in its demo (the markup stays, so scripts stay bound) */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-replay]"), card = b && b.closest(".card"), sp = card && card.querySelector(".specimen");

@@ -1,0 +1,19 @@
+/* UI Gallery · Checkboxes & radios · Border trace · https://gallery.ganeshuxcraft.in/checkbox/#look-border-trace */
+.check-border-trace { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-border-trace__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-border-trace__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-border-trace__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-border-trace__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 1px solid var(--_edge); border-radius: calc(6px * var(--rounding, 1)); background: var(--_well); color: var(--_ink); transition: border-color .15s, scale .15s; }
+.check-border-trace__frame { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; fill: none; stroke: var(--_ink); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--fg, #111318) 50%, transparent)); }
+.check-border-trace__edge { stroke-dasharray: .06 .94; stroke-dashoffset: .03; transition: stroke-dasharray .45s cubic-bezier(.6, 0, .4, 1), stroke-dashoffset .45s cubic-bezier(.6, 0, .4, 1); }
+.check-border-trace__tick { position: relative; width: 14px; height: 14px; }
+.check-border-trace__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-border-trace__input:checked + .check-border-trace__box .check-border-trace__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .38s ease-out; }
+.check-border-trace__item:hover .check-border-trace__box { border-color: var(--_ink); }
+.check-border-trace__item:active .check-border-trace__box { scale: .9; }
+.check-border-trace__input:checked + .check-border-trace__box { border-color: transparent; }
+.check-border-trace__input:checked + .check-border-trace__box .check-border-trace__edge { stroke-dasharray: 1 0; stroke-dashoffset: 0; transition-duration: .6s; }
+.check-border-trace__input:focus-visible + .check-border-trace__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-border-trace__input:disabled + .check-border-trace__box { opacity: .45; }
+@media (forced-colors: active) { .check-border-trace__box { border-color: CanvasText; } .check-border-trace__frame { stroke: Highlight; filter: none; } .check-border-trace__tick { color: CanvasText; } .check-border-trace__input:checked + .check-border-trace__box { forced-color-adjust: none; background: Highlight; } .check-border-trace__input:checked + .check-border-trace__box .check-border-trace__tick { color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-border-trace__edge, .check-border-trace__path { transition: none; } }

@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.26.1; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.27.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -36,7 +36,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 18 | – |
+| Buttons | `css/button.css` | 30 | – |
 | Split buttons | `css/split.css` | 10 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 10 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 16 | `js/input.js` |
@@ -47,7 +47,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Code inputs | `css/code.css` | 11 | `js/code.js` |
 | Date pickers | `css/datepicker.css` | 9 | `js/datepicker.js` |
 | Time pickers | `css/time.css` | 9 | `js/time.js` |
-| Checkboxes & radios | `css/checkbox.css` | 16 | `js/checkbox.js` |
+| Checkboxes & radios | `css/checkbox.css` | 28 | `js/checkbox.js` |
 | Toggles & switches | `css/toggle.css` | 16 | – |
 | Sliders | `css/slider.css` | 9 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |

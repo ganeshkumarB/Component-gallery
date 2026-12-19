@@ -1,0 +1,18 @@
+/* UI Gallery · Buttons · Success transition · https://gallery.ganeshuxcraft.in/button/#look-success-swap */
+.btn-success-swap { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-success-swap:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-success-swap:disabled { opacity: .45; cursor: not-allowed; }
+.btn-success-swap { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-success-swap:hover:not(:disabled) { border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); }
+.btn-success-swap { min-width: 148px; overflow: hidden; }
+.btn-success-swap__label, .btn-success-swap__done { display: inline-flex; align-items: center; gap: 8px; transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s; }
+.btn-success-swap__done { position: absolute; inset: 0; justify-content: center; translate: 0 100%; opacity: 0; visibility: hidden; transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s .3s; }
+.btn-success-swap__mark { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--fg, #111318); color: var(--bg, #ffffff); scale: 0; transition: scale .1s; }
+.btn-success-swap__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.btn-success-swap[data-state="done"] .btn-success-swap__label { translate: 0 -100%; opacity: 0; visibility: hidden; transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s .3s; }
+.btn-success-swap[data-state="done"] .btn-success-swap__done { translate: 0 0; opacity: 1; visibility: visible; transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s; }
+.btn-success-swap[data-state="done"] .btn-success-swap__mark { scale: 1; transition: scale .45s .15s cubic-bezier(.34, 1.8, .64, 1); }
+.btn-success-swap[data-state="done"] .btn-success-swap__path { stroke-dashoffset: 0; transition: stroke-dashoffset .25s .35s ease-out; }
+.btn-success-swap:active:not(:disabled) { scale: .97; }
+@media (forced-colors: active) { .btn-success-swap { border: 1px solid ButtonText; } .btn-success-swap__mark { background: ButtonText; color: ButtonFace; } }
+@media (prefers-reduced-motion: reduce) { .btn-success-swap__label, .btn-success-swap__done, .btn-success-swap__mark, .btn-success-swap__path { translate: none; transition: none; } }

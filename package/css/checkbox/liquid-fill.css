@@ -1,0 +1,19 @@
+/* UI Gallery · Checkboxes & radios · Liquid fill · https://gallery.ganeshuxcraft.in/checkbox/#look-liquid-fill */
+.check-liquid-fill { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-liquid-fill__item { position: relative; display: inline-flex; align-items: center; gap: 12px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-liquid-fill__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-liquid-fill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-liquid-fill__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 28px; height: 28px; border: 1.5px solid var(--_edge); border-radius: calc(8px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); overflow: hidden; isolation: isolate; transition: border-color .15s, scale .15s; }
+.check-liquid-fill__wave { position: absolute; inset-inline-start: -50%; top: 135%; width: 200%; aspect-ratio: 1; border-radius: 42%; background: var(--_ink); animation: check-liquid-fill-spin 2.4s linear infinite; transition: top .6s cubic-bezier(.4, 0, .2, 1); }
+.check-liquid-fill__tick { position: relative; width: 16px; height: 16px; }
+.check-liquid-fill__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-liquid-fill__input:checked + .check-liquid-fill__box .check-liquid-fill__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .42s ease-out; }
+.check-liquid-fill__item:hover .check-liquid-fill__box { border-color: var(--_ink); }
+.check-liquid-fill__item:active .check-liquid-fill__box { scale: .94; }
+.check-liquid-fill__input:checked + .check-liquid-fill__box { border-color: var(--_ink); }
+.check-liquid-fill__input:checked + .check-liquid-fill__box .check-liquid-fill__wave { top: -75%; }
+.check-liquid-fill__input:focus-visible + .check-liquid-fill__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-liquid-fill__input:disabled + .check-liquid-fill__box { opacity: .45; }
+@keyframes check-liquid-fill-spin { to { rotate: 360deg; } }
+@media (forced-colors: active) { .check-liquid-fill__box { border-color: CanvasText; } .check-liquid-fill__wave, .check-liquid-fill__tick { forced-color-adjust: none; } .check-liquid-fill__input:checked + .check-liquid-fill__box { color: HighlightText; } .check-liquid-fill__wave { background: Highlight; } .check-liquid-fill__tick { color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-liquid-fill__wave { border-radius: 0; animation: none; transition: none; } .check-liquid-fill__path { transition: none; } }

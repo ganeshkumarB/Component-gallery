@@ -314,7 +314,7 @@ def _form_jelly():
 def _form_nudge():
     b = "form-head-shake"
     html = f'''<form class="{b}" aria-label="Invite a teammate">
-  <label class="{b}__field"><span class="{b}__label">Email address</span><span class="{b}__control"><input class="{b}__input" type="email" required placeholder="name@company.com" autocomplete="off">{TICK.format(b=b)}</span><span class="{b}__error">Enter an email address like name@company.com.</span></label>
+  <label class="{b}__field"><span class="{b}__label" id="{b}-email">Email address</span><span class="{b}__control"><input class="{b}__input" type="email" required aria-labelledby="{b}-email" aria-describedby="{b}-error" placeholder="name@company.com" autocomplete="off">{TICK.format(b=b)}</span><span class="{b}__error" id="{b}-error">Enter an email address like name@company.com.</span></label>
   <label class="{b}__field"><span class="{b}__label">Role</span><span class="{b}__pick"><select class="{b}__input"><option>Member</option><option>Admin</option><option>Viewer</option></select>{_svg("chev", 16, b + "__caret")}</span></label>
   <button class="{b}__submit" type="submit">Send invite</button>
 </form>'''

@@ -210,11 +210,11 @@ def _otp_field(b, extra):
 
 def _otp_water():
     b = "otp-water-fill"
-    field = _otp_field(b, ' pattern="[0-9]{6}" required value="4829"')
-    html = (f'<div class="{b}" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label">Verification code</span>\n'
+    field = _otp_field(b, ' aria-labelledby="{b}-label" aria-describedby="{b}-msg" pattern="[0-9]{{6}}" required value="4829"'.format(b=b))
+    html = (f'<div class="{b}" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label" id="{b}-label">Verification code</span>\n'
             f'  <span class="{b}__control"><span class="{b}__drop" aria-hidden="true"></span>{field}'
             f'<span class="{b}__done" aria-hidden="true">{TICK.format(b=b)}</span></span>\n'
-            f'  <span class="{b}__msg">Enter the 6-digit code from your authenticator app.</span></label>\n</div>')
+            f'  <span class="{b}__msg" id="{b}-msg">Enter the 6-digit code from your authenticator app.</span></label>\n</div>')
     css = f'''{_otp_base(b)}
 .{b}__field {{ background: repeating-linear-gradient(90deg, var(--line, #e5e7eb) 0 1ch, transparent 0 calc(1ch + .4em)) 16px calc(100% - 11px) / calc(6 * (1ch + .4em)) 2px no-repeat; }}
 .{b}__control::before {{ content: ""; position: absolute; inset: 0; border-radius: 8.5px; background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); clip-path: inset(100% 0 0 0); transition: clip-path .15s ease-in; }}
@@ -236,11 +236,11 @@ def _otp_water():
 
 def _otp_jelly():
     b = "otp-jelly-shake"
-    field = _otp_field(b, ' aria-invalid="true" value="481920"')
+    field = _otp_field(b, f' aria-labelledby="{b}-label" aria-describedby="{b}-msg" aria-invalid="true" value="481920"')
     alert = _svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>', 14)
-    html = (f'<div class="{b}" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label">Verification code</span>\n'
+    html = (f'<div class="{b}" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label" id="{b}-label">Verification code</span>\n'
             f'  <span class="{b}__control">{field}</span>\n'
-            f'  <span class="{b}__msg">{alert}That code didn&#x27;t match. Codes expire after 10 minutes, so use the newest email.</span></label>\n'
+            f'  <span class="{b}__msg" id="{b}-msg">{alert}That code didn&#x27;t match. Codes expire after 10 minutes, so use the newest email.</span></label>\n'
             f'  <button class="{b}__resend" type="button">Send a new code</button>\n</div>')
     css = f'''{_otp_base(b)}
 .{b}__control:has(.{b}__field[aria-invalid="true"]) {{ border-color: var(--danger, #b42318); animation: {b}-shake .5s {EASE}; }}
@@ -257,10 +257,10 @@ def _otp_jelly():
 
 def _otp_burst():
     b = "otp-verified"
-    field = _otp_field(b, ' readonly value="481920"')
-    html = (f'<div class="{b} {b}--success" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label">Verification code</span>\n'
+    field = _otp_field(b, f' aria-labelledby="{b}-label" aria-describedby="{b}-msg" readonly value="481920"')
+    html = (f'<div class="{b} {b}--success" data-ug="code">\n  <label class="{b}__wrap"><span class="{b}__label" id="{b}-label">Verification code</span>\n'
             f'  <span class="{b}__control">{field}<span class="{b}__ok" aria-hidden="true">{TICK.format(b=b)}</span></span></label>\n'
-            f'  <p class="{b}__msg" role="status">Verified. Signing you in…</p>\n</div>')
+            f'  <p class="{b}__msg" id="{b}-msg" role="status">Verified. Signing you in…</p>\n</div>')
     css = f'''{_otp_base(b)}
 .{b}__field[readonly] {{ cursor: default; }}
 .{b}--success .{b}__control {{ border-color: {GREEN}; }}

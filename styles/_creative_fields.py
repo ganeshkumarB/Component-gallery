@@ -341,13 +341,13 @@ MINUS, PLUS = ["M5 12h14"], ["M12 5v14M5 12h14"]
 
 
 def _num_html(b, name, v, lo, hi, affix, hint, noun):
-    field = (f'<input class="{b}__field" type="text" inputmode="numeric" role="spinbutton" value="{v}" aria-valuenow="{v}" '
+    field = (f'<input class="{b}__field" type="text" inputmode="numeric" role="spinbutton" aria-describedby="{b}-hint" value="{v}" aria-valuenow="{v}" '
              f'aria-valuemin="{lo}" aria-valuemax="{hi}" aria-valuetext="{v} {affix}" autocomplete="off" spellcheck="false" data-step="1">')
     return (f'<div class="{b}" data-ug="number"><label class="{b}__label"><span class="{b}__name">{name}</span>'
             f'<span class="{b}__box">{field}<span class="{b}__affix">{affix}</span></span></label>'
             f'<button class="{b}__step {b}__step--down" type="button" tabindex="-1" aria-label="Decrease {noun}">{_svg(f"{b}__si", MINUS)}</button>'
             f'<button class="{b}__step {b}__step--up" type="button" tabindex="-1" aria-label="Increase {noun}">{_svg(f"{b}__si", PLUS)}</button>'
-            f'<p class="{b}__hint">{hint}</p></div>')
+            f'<p class="{b}__hint" id="{b}-hint">{hint}</p></div>')
 
 
 def _num_base(b, cols="40px 1fr 40px", w=240):
@@ -430,8 +430,8 @@ def _tags_html(b, label, tags, placeholder, hint, kind=None, max_=8, noun="label
                     f'<button class="{b}__x" type="button" aria-label="Remove {t}">{_svg(f"{b}__xi", X, 12)}</button></li>' for t in tags)
     return (f'<div class="{b}" {data}><span class="{b}__label" aria-hidden="true">{label}</span><div class="{b}__control">'
             f'<ul class="{b}__list" role="list" aria-label="{label}">{items}</ul>'
-            f'<input class="{b}__field" type="text" aria-label="{label}" placeholder="{placeholder}" autocomplete="off" spellcheck="false"></div>'
-            f'<p class="{b}__msg">{hint}</p><p class="{b}__live" role="status"></p></div>')
+            f'<input class="{b}__field" type="text" aria-label="{label}" aria-describedby="{b}-msg" placeholder="{placeholder}" autocomplete="off" spellcheck="false"></div>'
+            f'<p class="{b}__msg" id="{b}-msg">{hint}</p><p class="{b}__live" role="status"></p></div>')
 
 
 def _tags_base(b):
@@ -520,10 +520,10 @@ def _upload_base(b, w=380):
 
 def _upload_water():
     b = "upload-water-drop"
-    html = (f'<label class="{b}"><span class="{b}__label">Signed contract</span><span class="{b}__zone">'
-            f'<input class="{b}__input" type="file" accept=".pdf,application/pdf" required><span class="{b}__drop" aria-hidden="true"></span>'
+    html = (f'<label class="{b}"><span class="{b}__label" id="{b}-label">Signed contract</span><span class="{b}__zone">'
+            f'<input class="{b}__input" type="file" aria-labelledby="{b}-label" aria-describedby="{b}-hint" accept=".pdf,application/pdf" required><span class="{b}__drop" aria-hidden="true"></span>'
             f'{_svg(f"{b}__icon", UPLOAD, 20)}{_svg(f"{b}__done", CHECK, 20)}</span>'
-            f'<span class="{b}__hint">One PDF, up to 20 MB. It uploads when you save.</span></label>')
+            f'<span class="{b}__hint" id="{b}-hint">One PDF, up to 20 MB. It uploads when you save.</span></label>')
     on = f".{b}__zone:has(.{b}__input:valid)"
     css = f'''{_upload_base(b)}
 .{b}__zone::before {{ content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--accent, #2f62e8) 9%, var(--bg, #fff)); clip-path: circle(0 at 28px 32px); pointer-events: none; }}
@@ -550,9 +550,9 @@ def _upload_jelly():
     b = "upload-jelly-tray"
     tray = _svg(f"{b}__tray", [f'<path class="{b}__doc" d="M8 3h5.5L16 5.5V12H8z"/>',
                                f'<path class="{b}__base" d="M3 12h5l1.5 2.5h5L16 12h5v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'], 30)
-    html = (f'<label class="{b}"><span class="{b}__label">Expense receipts</span><span class="{b}__zone">'
-            f'<input class="{b}__input" type="file" accept="image/*,.pdf" multiple required>{tray}</span>'
-            f'<span class="{b}__hint">Photos or PDFs. Drop them on the tray or choose them.</span></label>')
+    html = (f'<label class="{b}"><span class="{b}__label" id="{b}-label">Expense receipts</span><span class="{b}__zone">'
+            f'<input class="{b}__input" type="file" aria-labelledby="{b}-label" aria-describedby="{b}-hint" accept="image/*,.pdf" multiple required>{tray}</span>'
+            f'<span class="{b}__hint" id="{b}-hint">Photos or PDFs. Drop them on the tray or choose them.</span></label>')
     on = f".{b}__zone:has(.{b}__input:valid)"
     css = f'''{_upload_base(b)}
 .{b}__zone {{ transform-origin: 50% 100%; }}
@@ -573,10 +573,10 @@ def _upload_jelly():
 
 def _upload_burst():
     b = "upload-burst"
-    html = (f'<label class="{b}"><span class="{b}__label">Company logo</span><span class="{b}__zone">'
-            f'<input class="{b}__input" type="file" accept="image/png,image/svg+xml" required>'
+    html = (f'<label class="{b}"><span class="{b}__label" id="{b}-label">Company logo</span><span class="{b}__zone">'
+            f'<input class="{b}__input" type="file" aria-labelledby="{b}-label" aria-describedby="{b}-hint" accept="image/png,image/svg+xml" required>'
             f'<span class="{b}__badge" aria-hidden="true">{_svg(f"{b}__tick", CHECK, 14)}</span></span>'
-            f'<span class="{b}__hint">PNG or SVG, square, at least 256 px.</span><span class="{b}__hint {b}__hint--ready">Ready. It uploads when you save.</span></label>')
+            f'<span class="{b}__hint" id="{b}-hint">PNG or SVG, square, at least 256 px.</span><span class="{b}__hint {b}__hint--ready">Ready. It uploads when you save.</span></label>')
     ok = f".{b}__input:valid + .{b}__badge"
     css = f'''{_upload_base(b, 360)}
 .{b}__input {{ padding: 5px 44px 5px 5px; border-style: solid; border-radius: 999px; }}
@@ -599,7 +599,7 @@ def _phone_html(b, field, after="", hint="We text sign-in codes to this number."
     cc = "".join(f'<option value="+{v}"{" selected" if v == 44 else ""}>{"".join(chr(0x1F1E6 + ord(ch) - 65) for ch in iso)} +{v}</option>' for iso, v in (("GB", 44), ("US", 1), ("IN", 91), ("SG", 65)))
     return (f'<div class="{b}"><select class="{b}__cc" aria-label="Country code" autocomplete="tel-country-code">{cc}</select>'
             f'{_svg(f"{b}__caret", CARET, 14)}<label class="{b}__label"><span class="{b}__name">Mobile number</span>'
-            f'<span class="{b}__box">{field}{after}</span></label><p class="{b}__hint">{hint}</p></div>')
+            f'<span class="{b}__box">{field}{after}</span></label><p class="{b}__hint" id="{b}-hint">{hint}</p></div>')
 
 
 def _phone_base(b, cc=92):
@@ -622,7 +622,7 @@ def _phone_base(b, cc=92):
 
 def _phone_seam():
     b = "phone-water-seam"
-    html = _phone_html(b, f'<input class="{b}__field" type="tel" autocomplete="tel-national" placeholder="20 7946 0958">'
+    html = _phone_html(b, f'<input class="{b}__field" type="tel" aria-describedby="{b}-hint" autocomplete="tel-national" placeholder="20 7946 0958">'
                           f'<span class="{b}__drop" aria-hidden="true"></span>')
     on = f".{b}:focus-within .{b}__box"
     css = f'''{_phone_base(b)}
@@ -642,7 +642,7 @@ def _phone_seam():
 
 def _phone_lift():
     b = "phone-example-lift"
-    html = _phone_html(b, f'<input class="{b}__field" type="tel" autocomplete="tel-national" placeholder="20 7946 0958">'
+    html = _phone_html(b, f'<input class="{b}__field" type="tel" aria-describedby="{b}-hint" autocomplete="tel-national" placeholder="20 7946 0958">'
                           f'<span class="{b}__ex" aria-hidden="true">e.g. 20 7946 0958</span>', hint="Mobile or landline. We never call it.")
     up = f".{b}__field:not(:placeholder-shown) + .{b}__ex"
     css = f'''{_phone_base(b)}
@@ -657,7 +657,7 @@ def _phone_lift():
 
 def _phone_burst():
     b = "phone-complete-burst"
-    html = _phone_html(b, f'<input class="{b}__field" type="tel" autocomplete="tel-national" placeholder="20 7946 0958" required pattern="[0-9]{{2}} ?[0-9]{{4}} ?[0-9]{{4}}">',
+    html = _phone_html(b, f'<input class="{b}__field" type="tel" aria-describedby="{b}-hint" autocomplete="tel-national" placeholder="20 7946 0958" required pattern="[0-9]{{2}} ?[0-9]{{4}} ?[0-9]{{4}}">',
                        f'<span class="{b}__ok" aria-hidden="true">{_svg(f"{b}__tick", CHECK, 14)}</span>', hint="10 digits after +44, like 20 7946 0958.")
     ok = f".{b}__field:valid + .{b}__ok"
     css = f'''{_phone_base(b)}
@@ -740,8 +740,8 @@ def _time_glide():
 def _time_clock():
     b = "time-clock-sweep"
     clock = _svg(f"{b}__clock", ['<circle cx="12" cy="12" r="9"/>', f'<path class="{b}__hour" d="M12 12h3.5"/>', f'<path class="{b}__min" d="M12 12V6.5"/>'], 18)
-    html = (f'<label class="{b}"><span class="{b}__label">Send the report at</span><span class="{b}__box">{clock}'
-            f'<input class="{b}__field" type="time" required></span><span class="{b}__hint">Every weekday, in your time zone (UTC+5:30).</span></label>')
+    html = (f'<label class="{b}"><span class="{b}__label" id="{b}-label">Send the report at</span><span class="{b}__box">{clock}'
+            f'<input class="{b}__field" type="time" required aria-labelledby="{b}-label" aria-describedby="{b}-hint"></span><span class="{b}__hint" id="{b}-hint">Every weekday, in your time zone (UTC+5:30).</span></label>')
     on = f".{b}__box:has(.{b}__field:valid)"
     css = f'''{_root(b, 260)}
 .{b}__label {{ font-weight: 600; }}

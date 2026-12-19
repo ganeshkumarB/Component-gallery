@@ -2,6 +2,178 @@
   "$description": "UI Gallery releases, newest first. Versions follow semver: minor for new components and features, patch for fixes; a change that renames a class or token a copied style relies on is called out under Changed. A release with date null is not live yet: set the date when it is pushed. 'components' lists the slugs an entry touches, or [\"*\"] for every component (their pages say 'Updated in').",
   "releases": [
     {
+      "version": "0.26.0",
+      "date": null,
+      "title": "High contrast, reachable tooltips, honest controls",
+      "entries": [
+        {
+          "type": "Fixed",
+          "text": "Windows high contrast (forced colours): every look now shows which item is selected, checked, pressed or current, and where focus is. Before, 46 looks lost their state or their focus ring there. Copied CSS carries the rules, in a block marked /* + forced.py */.",
+          "components": [
+            "*"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Selected and current states, slider rails, field edges, dots and rings now reach 3:1 against what is around them, in light and dark. The rule behind it: a selected or control edge uses the muted ink, not the line colour.",
+          "components": [
+            "tabs",
+            "toolbar",
+            "pagination",
+            "stat",
+            "bottomnav",
+            "calendar",
+            "slider",
+            "filter",
+            "input",
+            "toggle",
+            "avatar",
+            "select",
+            "datepicker",
+            "list",
+            "loader",
+            "alert"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "A focused field that is also invalid shows a focus ring over its red edge, so you can tell it has focus. Six looks drew the same line for both.",
+          "components": [
+            "input",
+            "select",
+            "tags",
+            "phone",
+            "datepicker",
+            "time"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Tooltips stay open while the pointer moves onto them, and Esc hides them at once. Popover and coachmark open on click, close with their own button or Esc, and send focus back to the button that opened them.",
+          "components": [
+            "tooltip"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Every target is at least 24px, or has enough space around it to count (WCAG 2.5.8): tree toggles, pagination range arrows, description buttons at size S, closable-tab and popover close buttons.",
+          "components": [
+            "tree",
+            "pagination",
+            "description",
+            "tabs",
+            "tooltip"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Every look fits a 320px screen: fixed widths give way, rows wrap, long log lines break and kanban columns stack, instead of making the page scroll sideways.",
+          "components": [
+            "alert",
+            "card",
+            "datepicker",
+            "time",
+            "empty",
+            "inline",
+            "modal",
+            "tabs",
+            "pagination",
+            "table",
+            "input",
+            "kanban",
+            "filter",
+            "stepper"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Text sizes written as a font shorthand with inherit, which browsers ignore, are now plain longhands, so these looks keep their intended size and line height.",
+          "components": [
+            "tooltip",
+            "loader",
+            "empty"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "Closable tabs: the tab list holds only tabs. The × beside each is a pointer shortcut, and Delete closes the focused tab. tabs.js removes the tab and its panel, selects the neighbour and fires a cancelable ug-tab-close event.",
+          "components": [
+            "tabs"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "Steppers Water fill, Jelly and Burst finish are progress lists marked with aria-current=\"step\", not clickable radio buttons, so they no longer misreport progress. Their fills play when they appear. The markup changed (an ol of steps with aria-current instead of labels around radios), so copy the new HTML and CSS together. Jelly tabs now take 2 to 8 tabs.",
+          "components": [
+            "stepper",
+            "tabs"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "Copied menus start closed (aria-expanded=\"false\", menu hidden); the gallery still shows them open. Account header keeps only items inside the menu and puts the person's name and email in the menu's name.",
+          "components": [
+            "menu"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Smaller semantics fixes: Add filter says it opens a menu, multi-select trees say so (aria-multiselectable), the Show button that reveals a hidden value has a pressed state, the Liquid fill seats meter reads 27 of 30, and the Spotlight tasks bar is a progress bar.",
+          "components": [
+            "filter",
+            "tree",
+            "description",
+            "meter"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Behaviour that didn't work: the staggered fills in Table water select and two steppers now animate (a unit bug dropped them); the clear button hides while the field is empty; the number field's message hides once an error is fixed; seven pattern dialogs (Consent choice, Share link, Bottom sheet, Side drawer, Loading wait, Text only, Image band) close from their own buttons with no script.",
+          "components": [
+            "table",
+            "stepper",
+            "input",
+            "number",
+            "modal"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "tree.js fires ug-tree-select, ug-tree-open and ug-tree-more. A folder whose files aren't loaded opens to a loading row and says so; Show N more turns into a loading row; UGTree.loaded(group) tidies up once your items are in.",
+          "components": [
+            "tree"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "Comments: Cancel never throws a draft away in one press. With text in the field it first turns into Discard draft, and the next press clears it. Permissions: while saving, a second submit and any edit are blocked.",
+          "components": [
+            "comments",
+            "permissions"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "Controls that promised something they didn't do: bulk More no longer announces a menu it doesn't have. Bulk More, list ⋯, notifications More actions and the split-button caret are plain buttons whose notes say how to attach your menu. Kanban Jelly lift's handle is named Lift, not Pick up, and it and the three Creative palettes are labelled visual demos.",
+          "components": [
+            "bulk",
+            "list",
+            "notifications",
+            "button",
+            "kanban",
+            "palette"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Gallery frame: the search field shows focus in high contrast, and the Mascots drawings no longer repeat ids.",
+          "components": [
+            "*"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.25.1",
       "date": "2026-12-19",
       "title": "Dropdown arrows",

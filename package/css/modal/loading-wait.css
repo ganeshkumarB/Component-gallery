@@ -1,6 +1,7 @@
 /* UI Gallery · Dialogs & modals · Loading wait · https://gallery.ganeshuxcraft.in/modal/#look-loading-wait */
 .modal-loading-wait { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; }
-.modal-loading-wait { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; padding: 16px 16px 16px 20px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 20px 48px -16px rgba(16, 24, 40, .32), 0 0 0 1px var(--line, #e5e7eb); }
+.modal-loading-wait__form { display: contents; }
+.modal-loading-wait { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; max-width: 100%; padding: 16px 16px 16px 20px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 20px 48px -16px rgba(16, 24, 40, .32), 0 0 0 1px var(--line, #e5e7eb); }
 .modal-loading-wait__spinner { flex: none; width: 24px; height: 24px; border: 3px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: modal-loading-wait-spin .8s linear infinite; }
 @keyframes modal-loading-wait-spin { to { transform: rotate(360deg); } }
 .modal-loading-wait__body { flex: 1; min-width: 0; }
@@ -24,3 +25,4 @@
   .modal-loading-wait:is(dialog):not([open])::backdrop { opacity: 0; }
   @starting-style { .modal-loading-wait:is(dialog)[open]::backdrop { opacity: 0; } }
 }
+@media (forced-colors: active) { :is(.modal-loading-wait, [class*="modal-loading-wait__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.modal-loading-wait, [class*="modal-loading-wait__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.modal-loading-wait, [class*="modal-loading-wait__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.modal-loading-wait, [class*="modal-loading-wait__"]):focus-visible, :is(.modal-loading-wait, [class*="modal-loading-wait__"]) :focus-visible, :is(.modal-loading-wait, [class*="modal-loading-wait__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

@@ -28,7 +28,7 @@
       else if (kind === "secret") {
         out = '<span class="' + c + "__text " + c + '__text--mono"><span aria-hidden="true">' + esc(m.masked) + " " + esc(val) + "</span>" +
           '<span class="' + c + '__sr">' + esc(m.masked_sr.replace("{}", val)) + "</span></span>" +
-          '<button class="' + c + '__reveal" type="button" aria-label="' + esc(m.show_label.replace("{}", term)) + '">' + esc(m.show) + "</button>";
+          '<button class="' + c + '__reveal" type="button" aria-pressed="false" aria-label="' + esc(m.show_label.replace("{}", term)) + '">' + esc(m.show) + "</button>";
       } else out = '<span class="' + c + '__text">' + esc(val) + "</span>";
       if (m.edit_on && m.editable.indexOf(rid) > -1) out += '<button class="' + c + '__edit" type="button" aria-label="' + esc(m.edit_label.replace("{}", term)) + '">' + esc(m.edit) + "</button>";
       return out;

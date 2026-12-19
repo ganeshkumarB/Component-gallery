@@ -1,9 +1,9 @@
 /* UI Gallery · Date pickers · Jelly glide · https://gallery.ganeshuxcraft.in/datepicker/#look-glide */
-.date-glide { --_i: 0; --_d: 1; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; }
+.date-glide { --_i: 0; --_d: 1; --_c: min(44px, calc((100vw - 64px) / 7 - 4px)); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; }
 .date-glide:dir(rtl) { --_d: -1; }
 .date-glide__legend { margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }
-.date-glide__strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 44px; gap: 4px; }
-.date-glide__glide { position: absolute; top: 0; inset-inline-start: 0; width: 44px; height: 100%; border-radius: calc(12px * var(--rounding, 1)); background: var(--accent, #2f62e8); translate: calc(var(--_i) * 48px * var(--_d)) 0; transition: translate .5s cubic-bezier(.34, 1.4, .64, 1); }
+.date-glide__strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_c); gap: 4px; }
+.date-glide__glide { position: absolute; top: 0; inset-inline-start: 0; width: var(--_c); height: 100%; border-radius: calc(12px * var(--rounding, 1)); background: var(--accent, #2f62e8); translate: calc(var(--_i) * (var(--_c) + 4px) * var(--_d)) 0; transition: translate .5s cubic-bezier(.34, 1.4, .64, 1); }
 .date-glide:has(.date-glide__day:nth-of-type(2) .date-glide__input:checked) { --_i: 1; }
 .date-glide:has(.date-glide__day:nth-of-type(3) .date-glide__input:checked) { --_i: 2; }
 .date-glide:has(.date-glide__day:nth-of-type(4) .date-glide__input:checked) { --_i: 3; }
@@ -22,3 +22,4 @@
 .date-glide__input:checked ~ .date-glide__num { animation: date-glide-jelly .55s .12s; }
 @keyframes date-glide-jelly { 0% { scale: 1; } 22% { scale: 1.18 .84; } 40% { scale: .9 1.1; } 58% { scale: 1.06 .95; } 76% { scale: .98 1.02; } 100% { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .date-glide__glide, .date-glide__wd, .date-glide__num { transition: none; } .date-glide__input:checked ~ .date-glide__num { animation: none; } }
+@media (forced-colors: active) { :is(.date-glide, [class*="date-glide__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.date-glide, [class*="date-glide__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.date-glide, [class*="date-glide__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.date-glide, [class*="date-glide__"]):focus-visible, :is(.date-glide, [class*="date-glide__"]) :focus-visible, :is(.date-glide, [class*="date-glide__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

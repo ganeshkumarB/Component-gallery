@@ -4,8 +4,9 @@
 .tip-pressed-keys__trigger:hover { background: var(--bg-2, #f4f5f7); }
 .tip-pressed-keys__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .tip-pressed-keys__trigger:disabled { opacity: .45; cursor: not-allowed; }
-.tip-pressed-keys__bubble { position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, visibility .15s; }
+.tip-pressed-keys__bubble { position: absolute; left: 50%; z-index: 2; width: max-content; max-width: 240px; padding: 6px 10px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; translate: -50% 0; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
 .tip-pressed-keys:hover .tip-pressed-keys__bubble, .tip-pressed-keys:focus-within .tip-pressed-keys__bubble { opacity: 1; visibility: visible; }
+.tip-pressed-keys__bubble::before { content: ""; position: absolute; inset: -14px; z-index: -1; }
 .tip-pressed-keys__bubble { bottom: calc(100% + 10px); display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; }
 .tip-pressed-keys__bubble::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--fg, #111318); }
 .tip-pressed-keys__keys { display: inline-flex; gap: 3px; }
@@ -15,3 +16,4 @@
 .tip-pressed-keys:hover .tip-pressed-keys__key + .tip-pressed-keys__key, .tip-pressed-keys:focus-within .tip-pressed-keys__key + .tip-pressed-keys__key { animation-delay: .34s; }
 @keyframes tip-pressed-keys-press { 0%, 100% { translate: 0 0; } 45% { translate: 0 2px; box-shadow: 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .tip-pressed-keys:hover .tip-pressed-keys__key, .tip-pressed-keys:focus-within .tip-pressed-keys__key { animation: none; } }
+@media (forced-colors: active) { :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]):focus-visible, :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]) :focus-visible, :is(.tip-pressed-keys, [class*="tip-pressed-keys__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

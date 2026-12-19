@@ -6,7 +6,15 @@
    Single selection moves aria-selected; with aria-checked (multiple selection) Space and Enter toggle the item,
    checking a folder checks everything inside it, and folders show "mixed" when only some of their files are checked.
    Items with aria-disabled="true" stay focusable but can't be opened or selected. Clicking the chevron opens and
-   closes; clicking the row selects. */
+   closes; clicking the row selects.
+   Events, for the product's own code (all bubble from the item):
+     ug-tree-select  after a selection changes. detail: { item, selected } (single) or { item, checked } (multiple).
+     ug-tree-open    when a folder opens. detail: { item, group, lazy }. A folder with no group yet (children not
+                     loaded) gets one at once, marked aria-busy="true" with a "Loading…" row (the tree's
+                     data-loading, if set), and the tree's role="status" says so; lazy is true. Fill the group with
+                     treeitems and remove aria-busy; UGTree.loaded(group) does the clean-up and keeps focus.
+     ug-tree-more    when a "Show N more" row (class __item--more) is chosen. detail: { item, group }. The row turns
+                     into a loading row; replace it with the next items, then call UGTree.loaded(group). */
 (function () {
   var ITEM = '[role="treeitem"]', typed = '', typedAt = 0;
   function off(i) { return i.getAttribute('aria-disabled') === 'true'; }
@@ -14,15 +22,49 @@
   function parent(t, i) { var g = i.parentElement && i.parentElement.closest('[role="group"]'); return g && t.contains(g) ? g.closest(ITEM) : null; }
   function shown(t, i) { var p = i; while ((p = parent(t, p))) if (p.getAttribute('aria-expanded') !== 'true') return false; return true; }
   function visible(t) { return Array.prototype.filter.call(t.querySelectorAll(ITEM), function (i) { return shown(t, i); }); }
-  function label(i) { var l = i.querySelector('[class$="__label"]'); return (l ? l.textContent : i.textContent).trim().toLowerCase(); }
+  function label(i, keep) { var l = i.querySelector('[class$="__label"]'), s = (l ? l.textContent : i.textContent).trim(); return keep ? s : s.toLowerCase(); }
   function rove(t, i) {
     Array.prototype.forEach.call(t.querySelectorAll(ITEM), function (x) { x.tabIndex = x === i ? 0 : -1; });
     if (i) i.focus();
   }
+  function fire(i, name, detail) { detail.item = i; i.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
+  function tree(i) { return i.closest('[role="tree"]'); }
+  function say(t, text) { var s = t.parentElement && t.parentElement.querySelector('[role="status"]'); if (s) s.textContent = text; }
+  function loadingRow(t, level, cls) {
+    var li = document.createElement('li'), c = cls.replace(/__item.*$/, '');
+    li.className = c + '__item ' + c + '__item--note'; li.setAttribute('role', 'treeitem'); li.setAttribute('aria-level', String(level));
+    li.setAttribute('aria-disabled', 'true'); li.tabIndex = -1; li.style.setProperty('--_d', String(level - 1));
+    li.innerHTML = '<span class="' + c + '__row"><span class="' + c + '__toggle" aria-hidden="true"></span><span class="' + c + '__spin" aria-hidden="true"></span><span class="' + c + '__label"></span></span>';
+    li.querySelector('[class$="__label"]').textContent = t.getAttribute('data-loading') || 'Loading…';
+    return li;
+  }
   function setOpen(i, open) {
     if (!i.hasAttribute('aria-expanded') || off(i)) return;
     i.setAttribute('aria-expanded', String(open));
-    var g = group(i); if (g) g.hidden = !open;
+    var g = group(i), lazy = false;
+    if (open && !g) {
+      var t = tree(i), cls = i.className.split(' ')[0];
+      g = document.createElement('ul'); g.className = cls.replace(/__item$/, '__group'); g.setAttribute('role', 'group'); g.setAttribute('aria-busy', 'true');
+      g.appendChild(loadingRow(t, (+i.getAttribute('aria-level') || 1) + 1, cls)); i.appendChild(g); lazy = true;
+      say(t, (t.getAttribute('data-loading') || 'Loading…').replace(/…$/, '') + ' ' + label(i, true));
+    }
+    if (g) g.hidden = !open;
+    if (open) fire(i, 'ug-tree-open', { group: g, lazy: lazy });
+  }
+  function more(t, i) {
+    var g = i.parentElement; if (i.getAttribute('aria-busy') === 'true') return;
+    i.setAttribute('aria-busy', 'true'); i.setAttribute('aria-disabled', 'true');
+    var l = i.querySelector('[class$="__label"]'); if (l) l.textContent = t.getAttribute('data-loading') || 'Loading…';
+    say(t, l ? l.textContent : '');
+    fire(i, 'ug-tree-more', { group: g });
+  }
+  function loaded(g) {
+    var t = tree(g); if (!t) return;
+    g.removeAttribute('aria-busy');
+    var had = g.contains(document.activeElement);
+    Array.prototype.forEach.call(g.querySelectorAll('[class*="__item--more"][aria-busy="true"]'), function (x) { x.remove(); });
+    say(t, '');
+    if (had || !t.querySelector(ITEM + '[tabindex="0"]')) { var first = Array.prototype.filter.call(g.children, function (x) { return x.getAttribute('role') === 'treeitem' && !off(x); })[0]; if (first) rove(t, first); }
   }
   function kidsOf(i) { var g = group(i); return g ? Array.prototype.filter.call(g.children, function (x) { return x.getAttribute('role') === 'treeitem'; }) : []; }
   function settle(t, i) { /* a folder's checkbox follows its children: all, none or mixed */
@@ -41,14 +83,17 @@
       (s === 'mixed' ? '<path d="M6 12h12"/>' : '<path d="m5 12.5 4.5 4.5L19 7.5"/>') + '</svg>';
   }
   function choose(t, i) {
+    if (/__item--more/.test(i.className)) { more(t, i); return; }
     if (off(i)) return;
     if (i.hasAttribute('aria-checked')) {
       var v = i.getAttribute('aria-checked') === 'true' ? 'false' : 'true';
       [i].concat(Array.prototype.slice.call(i.querySelectorAll(ITEM + '[aria-checked]'))).forEach(function (x) { if (!off(x)) { x.setAttribute('aria-checked', v); paint(x); } });
       settle(t, i);
+      fire(i, 'ug-tree-select', { checked: i.getAttribute('aria-checked') });
     } else if (i.hasAttribute('aria-selected')) {
       Array.prototype.forEach.call(t.querySelectorAll(ITEM + '[aria-selected="true"]'), function (x) { x.setAttribute('aria-selected', 'false'); });
       i.setAttribute('aria-selected', 'true');
+      fire(i, 'ug-tree-select', { selected: true });
     }
   }
   function wire(t) {
@@ -91,6 +136,6 @@
     });
   }
   function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-ug="tree"]'), wire); }
-  window.UGTree = { wire: wire, init: init };
+  window.UGTree = { wire: wire, init: init, loaded: loaded };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

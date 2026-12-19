@@ -1,6 +1,6 @@
 /* UI Gallery · Time pickers · Underline · https://gallery.ganeshuxcraft.in/time/#look-underline */
 .time-underline { --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: calc(8px * var(--rounding, 1)); --_or: 6px; --_fr: 0px; --_or: 0px; --_sel: var(--fg, #111318); --_on: var(--bg, #fff); position: relative; display: inline-grid; gap: 6px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.time-underline--range { width: 320px; }
+.time-underline--range { width: 320px; max-width: 100%; }
 .time-underline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .time-underline__control { display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: calc(12px * var(--_k)); border-radius: var(--_fr); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }
 .time-underline__icon { flex: none; color: var(--muted, #666e7b); transition: color .15s; }
@@ -44,6 +44,7 @@
 .time-underline__control:hover { border-bottom-color: var(--fg, #111318); }
 .time-underline:has(.time-underline__field[aria-expanded="true"]) .time-underline__control { border-bottom-color: var(--fg, #111318); }
 .time-underline:has(.time-underline__field:focus-visible) .time-underline__control { border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
+.time-underline:has(.time-underline__field[aria-invalid="true"]:focus-visible) .time-underline__control { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); outline: 2px solid var(--danger, #b42318); outline-offset: 2px; }
 .time-underline:has(.time-underline__field[readonly]) .time-underline__control, .time-underline:has(.time-underline__field:disabled) .time-underline__control { background: transparent; border-bottom: 1px dashed var(--muted, #666e7b); }
 .time-underline__pop { border-top: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 0 14px 30px -10px rgba(16, 24, 40, .22); }
 @media (prefers-reduced-motion: reduce) { .time-underline__pop { animation: none; } .time-underline__control, .time-underline__icon { transition: none; } }

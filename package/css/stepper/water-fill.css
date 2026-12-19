@@ -1,6 +1,6 @@
 /* UI Gallery · Steppers & progress steps · Water fill · https://gallery.ganeshuxcraft.in/stepper/#look-water-fill */
-.step-water-fill { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 520px; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
-.step-water-fill__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; text-align: center; cursor: pointer; }
+.step-water-fill { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.step-water-fill__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; text-align: center; }
 .step-water-fill__step + .step-water-fill__step::before, .step-water-fill__step + .step-water-fill__step::after { content: ""; position: absolute; top: 17px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 4px; border-radius: calc(2px * var(--rounding, 1)); background: var(--line, #e5e7eb); }
 .step-water-fill__step + .step-water-fill__step::after { background: var(--accent, #2f62e8); transform-origin: left; scale: 0 1; transition: scale .12s; }
 .step-water-fill__marker { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px; border: 2px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-weight: 600; transition: background-color .2s, border-color .2s, color .2s; }
@@ -10,20 +10,19 @@
 .step-water-fill__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .step-water-fill__sr { display: none; }
 .step-water-fill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.step-water-fill__step:hover .step-water-fill__marker { border-color: var(--accent, #2f62e8); }
-.step-water-fill__step:has(:focus-visible) .step-water-fill__marker { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.step-water-fill__step:has(:disabled) { opacity: .45; cursor: not-allowed; }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked)::after, .step-water-fill__step:has(.step-water-fill__input:checked)::after { scale: 1 1; transition: scale .2s calc(var(--_i, 0) * .14s) ease-in-out; }
-.step-water-fill__step:nth-child(2) { --_i: 1s; }
-.step-water-fill__step:nth-child(3) { --_i: 2s; }
-.step-water-fill__step:nth-child(4) { --_i: 3s; }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked) .step-water-fill__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked) .step-water-fill__n { display: none; }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked) .step-water-fill__tick { display: block; }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked) .step-water-fill__sr { display: inline; }
-.step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked) .step-water-fill__label, .step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__label { color: var(--fg, #111318); }
-.step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__label { font-weight: 600; }
-.step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__marker { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); transition-delay: .3s; }
-.step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__marker::after { animation: step-water-fill-ripple .55s .34s ease-out; }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"])::after, .step-water-fill__step[aria-current="step"]::after { scale: 1 1; transition: scale .2s calc(var(--_i, 0) * .14s) ease-in-out; }
+@starting-style { .step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"])::after, .step-water-fill__step[aria-current="step"]::after { scale: 0 1; } }
+.step-water-fill__step:nth-child(2) { --_i: 1; }
+.step-water-fill__step:nth-child(3) { --_i: 2; }
+.step-water-fill__step:nth-child(4) { --_i: 3; }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"]) .step-water-fill__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"]) .step-water-fill__n { display: none; }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"]) .step-water-fill__tick { display: block; }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"]) .step-water-fill__sr { display: inline; }
+.step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"]) .step-water-fill__label, .step-water-fill__step[aria-current="step"] .step-water-fill__label { color: var(--fg, #111318); }
+.step-water-fill__step[aria-current="step"] .step-water-fill__label { font-weight: 600; }
+.step-water-fill__step[aria-current="step"] .step-water-fill__marker { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); transition-delay: .3s; }
+.step-water-fill__step[aria-current="step"] .step-water-fill__marker::after { animation: step-water-fill-ripple .55s .34s ease-out; }
 @keyframes step-water-fill-ripple { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 1.8; } }
-@media (prefers-reduced-motion: reduce) { .step-water-fill__step + .step-water-fill__step::after, .step-water-fill__step:has(~ .step-water-fill__step .step-water-fill__input:checked)::after, .step-water-fill__step:has(.step-water-fill__input:checked)::after, .step-water-fill__marker, .step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__marker { transition: none; } .step-water-fill__step:has(.step-water-fill__input:checked) .step-water-fill__marker::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .step-water-fill__step + .step-water-fill__step::after, .step-water-fill__step:has(~ .step-water-fill__step[aria-current="step"])::after, .step-water-fill__step[aria-current="step"]::after, .step-water-fill__marker, .step-water-fill__step[aria-current="step"] .step-water-fill__marker { transition: none; } .step-water-fill__step[aria-current="step"] .step-water-fill__marker::after { animation: none; } }
+@media (forced-colors: active) { :is(.step-water-fill, [class*="step-water-fill__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.step-water-fill, [class*="step-water-fill__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.step-water-fill, [class*="step-water-fill__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.step-water-fill, [class*="step-water-fill__"]):focus-visible, :is(.step-water-fill, [class*="step-water-fill__"]) :focus-visible, :is(.step-water-fill, [class*="step-water-fill__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

@@ -5,7 +5,7 @@
 .slider-water-drop__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .slider-water-drop__name { font-weight: 600; }
 .slider-water-drop__control { position: relative; display: block; height: var(--_h); }
-.slider-water-drop__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-water-drop__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); }
 .slider-water-drop__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
 .slider-water-drop__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .slider-water-drop__input::-moz-range-track { height: 100%; background: transparent; }
@@ -28,3 +28,5 @@
 @media (prefers-reduced-motion: reduce) { .slider-water-drop__control::after { display: none; } .slider-water-drop__input::-webkit-slider-thumb { transition: none }
 .slider-water-drop__input::-moz-range-thumb { transition: none } .slider-water-drop__input:active::-webkit-slider-thumb { transform: none; border-radius: 50% }
 .slider-water-drop__input:active::-moz-range-thumb { transform: none; border-radius: 50% } }
+@media (forced-colors: active) { /* + forced.py */ .slider-water-drop { --_fill: Highlight; --_rail: Canvas; } .slider-water-drop__control::before { forced-color-adjust: none; outline: 1px solid CanvasText; } .slider-water-drop__control::after { display: none; } }
+@media (forced-colors: active) { :is(.slider-water-drop, [class*="slider-water-drop__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-water-drop, [class*="slider-water-drop__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-water-drop, [class*="slider-water-drop__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.slider-water-drop, [class*="slider-water-drop__"]):focus-visible, :is(.slider-water-drop, [class*="slider-water-drop__"]) :focus-visible, :is(.slider-water-drop, [class*="slider-water-drop__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

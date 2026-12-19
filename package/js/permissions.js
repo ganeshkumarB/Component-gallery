@@ -10,7 +10,9 @@
      note that describes the box; the role="status" line counts them and the list under it says each in words. Discard
      (a reset button) returns every box to its saved value.
    Saving, saved and failed are yours to set: data-state="saving" (with aria-disabled on Save), "saved" or "error",
-   and the status line's text. The narrow role picker needs no script (CSS :has() on the chosen option). */
+   and the status line's text. While the form is saving, or Save has aria-disabled="true", this script stops a
+   second submit (a double click, Enter again) before your handler sees it, and boxes can't be changed or
+   discarded until you set "saved" or "error", so nothing edited mid-save is silently lost. The narrow role picker needs no script (CSS :has() on the chosen option). */
 (function () {
   var SEL = 'form[data-ug="permissions"]';
   function $$(sel, el) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
@@ -131,9 +133,22 @@
     sync(form, said);
   });
 
+  /* One save at a time: no second submit, no edits and no discard while saving */
+  function saving(form) { return form.getAttribute("data-state") === "saving"; }
+  document.addEventListener("submit", function (e) {
+    var form = e.target; if (!form.matches || !form.matches(SEL)) return;
+    var by = e.submitter;
+    if (saving(form) || (by && by.getAttribute("aria-disabled") === "true")) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest('input[type="checkbox"]'), form = b && b.closest(SEL);
+    if (form && saving(form)) e.preventDefault();
+  }, true);
+
   /* Discard: back to the saved values */
   document.addEventListener("reset", function (e) {
     var form = e.target; if (!form.matches || !form.matches(SEL)) return;
+    if (saving(form)) { e.preventDefault(); return; }
     prime(form);
     setTimeout(function () {
       boxes(form).forEach(function (b) { if (!b.disabled) { b.checked = b._saved; b.removeAttribute("data-by"); } });

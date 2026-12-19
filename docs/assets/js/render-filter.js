@@ -34,7 +34,7 @@
         var n = applied ? ' <span class="' + c + '__n">' + shown.length + '<span class="' + c + '__sr">' + esc(m.applied_sr) + "</span></span>" : "";
         out.push('    <button class="' + c + '__add" type="button" aria-expanded="false">' + svg(c + "__icon", 16, D.icons.funnel) + esc(m.toggle) + n + "</button>");
       } else {
-        out.push('    <button class="' + c + '__add" type="button">' + svg(c + "__icon", 16, D.icons.plus) + esc(m.add) + "</button>");
+        out.push('    <button class="' + c + '__add" type="button" aria-haspopup="menu" aria-expanded="false">' + svg(c + "__icon", 16, D.icons.plus) + esc(m.add) + "</button>");
       }
       if (m.sort_on) out.push("    " + select(c, "sort", m.sort_label, m.sorts));
       out.push("  </div>");

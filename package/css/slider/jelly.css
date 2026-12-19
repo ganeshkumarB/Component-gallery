@@ -5,7 +5,7 @@
 .slider-jelly__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .slider-jelly__name { font-weight: 600; }
 .slider-jelly__control { position: relative; display: block; height: var(--_h); }
-.slider-jelly__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-jelly__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); }
 .slider-jelly__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
 .slider-jelly__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .slider-jelly__input::-moz-range-track { height: 100%; background: transparent; }
@@ -32,3 +32,5 @@
 @media (prefers-reduced-motion: reduce) { .slider-jelly__control::before, .slider-jelly__control:has(.slider-jelly__input:active)::before { scale: none; transition: none; } .slider-jelly__input::-webkit-slider-thumb { transition: none }
 .slider-jelly__input::-moz-range-thumb { transition: none } .slider-jelly__input:active::-webkit-slider-thumb { transform: none }
 .slider-jelly__input:active::-moz-range-thumb { transform: none } }
+@media (forced-colors: active) { /* + forced.py */ .slider-jelly { --_fill: Highlight; --_rail: Canvas; } .slider-jelly__control::before { forced-color-adjust: none; outline: 1px solid CanvasText; } .slider-jelly__control::after { display: none; } }
+@media (forced-colors: active) { :is(.slider-jelly, [class*="slider-jelly__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-jelly, [class*="slider-jelly__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-jelly, [class*="slider-jelly__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.slider-jelly, [class*="slider-jelly__"]):focus-visible, :is(.slider-jelly, [class*="slider-jelly__"]) :focus-visible, :is(.slider-jelly, [class*="slider-jelly__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

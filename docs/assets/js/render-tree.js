@@ -96,7 +96,7 @@
       var stop = (m.mode !== "multi" && vis.indexOf(m.selected) > -1) ? m.selected : vis[0];
       var attrs = 'class="' + c + mods + '"' + (m.dir ? ' dir="' + m.dir + '"' : "");
       var status = m.loading ? m.status_loading : "";
-      var out = ["<div " + attrs + ">", '  <ul class="' + c + '__tree" role="tree" aria-label="' + esc(m.name) + '" data-ug="tree">'];
+      var out = ["<div " + attrs + ">", '  <ul class="' + c + '__tree" role="tree" aria-label="' + esc(m.name) + '"' + (m.mode === "multi" ? ' aria-multiselectable="true"' : "") + ' data-loading="' + esc(m.loading_label) + '" data-ug="tree">'];
       out = out.concat(items(c, uid, m.nodes, 1, m, stop, "    "));
       out.push("  </ul>", '  <span class="' + c + '__status" role="status">' + esc(status) + "</span>", "</div>");
       return out.join("\n");

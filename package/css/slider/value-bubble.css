@@ -5,7 +5,7 @@
 .slider-value-bubble__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .slider-value-bubble__name { font-weight: 600; }
 .slider-value-bubble__control { position: relative; display: block; height: var(--_h); }
-.slider-value-bubble__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-value-bubble__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); }
 .slider-value-bubble__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
 .slider-value-bubble__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .slider-value-bubble__input::-moz-range-track { height: 100%; background: transparent; }
@@ -27,3 +27,4 @@
 .slider-value-bubble__input:active::-webkit-slider-thumb { transform: scale(1.12); cursor: grabbing }
 .slider-value-bubble__input:active::-moz-range-thumb { transform: scale(1.12); cursor: grabbing }
 @media (prefers-reduced-motion: reduce) { .slider-value-bubble__value { transition: none; } .slider-value-bubble__control:has(.slider-value-bubble__input:active) .slider-value-bubble__value, .slider-value-bubble__control:has(.slider-value-bubble__input:focus-visible) .slider-value-bubble__value { translate: var(--_dx) 0; scale: none; } }
+@media (forced-colors: active) { :is(.slider-value-bubble, [class*="slider-value-bubble__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-value-bubble, [class*="slider-value-bubble__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.slider-value-bubble, [class*="slider-value-bubble__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.slider-value-bubble, [class*="slider-value-bubble__"]):focus-visible, :is(.slider-value-bubble, [class*="slider-value-bubble__"]) :focus-visible, :is(.slider-value-bubble, [class*="slider-value-bubble__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

@@ -2,6 +2,44 @@
   "$description": "UI Gallery releases, newest first. Versions follow semver: minor for new components and features, patch for fixes; a change that renames a class or token a copied style relies on is called out under Changed. A release with date null is not live yet: set the date when it is pushed. 'components' lists the slugs an entry touches, or [\"*\"] for every component (their pages say 'Updated in').",
   "releases": [
     {
+      "version": "0.25.1",
+      "date": "2026-12-19",
+      "title": "Dropdown arrows",
+      "entries": [
+        {
+          "type": "Fixed",
+          "text": "Every select now draws the gallery's chevron instead of the browser's arrow, which sat against the right edge and changed from browser to browser. The select drops its native arrow (appearance: none), keeps room on its end for the icon, and a 14px chevron in the muted colour sits over it, centred, and follows the theme. Covers Filters (saved view, sort), the Kanban Move panel, Pagination (rows per page, Classic and Table footer), Permissions (Show role), Inline edit (Record) and the three Form patterns (Water drop, Jelly bar, Head shake).",
+          "components": [
+            "filter",
+            "kanban",
+            "pagination",
+            "permissions",
+            "inline",
+            "form"
+          ]
+        },
+        {
+          "type": "Changed",
+          "text": "The new chevron adds markup a copied style relies on: Kanban and Form patterns wrap the select in __pick, Permissions and Inline edit in __selbox, and Filters and Pagination add an svg __caret (Kanban, Permissions and Inline edit use a plain svg inside the wrapper). Copy the new HTML and CSS together.",
+          "components": [
+            "filter",
+            "kanban",
+            "pagination",
+            "permissions",
+            "inline",
+            "form"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "The gallery's own selects (the inspector and the States switcher) share one chevron in each theme's muted colour; the States chevron was pale grey on white.",
+          "components": [
+            "*"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.25.0",
       "date": "2026-12-18",
       "title": "Safer copies, Brutalist in any dark mode, state in words",

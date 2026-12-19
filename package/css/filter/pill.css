@@ -7,7 +7,9 @@
 .filter-pill__icon { flex: none; width: 16px; height: 16px; }
 .filter-pill__input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--fg, #111318); font: inherit; outline: none; }
 .filter-pill__input::placeholder { color: var(--_muted); opacity: 1; }
-.filter-pill__select { box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding: 0 6px 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }
+.filter-pill__view, .filter-pill__sort { position: relative; display: inline-flex; max-width: 100%; }
+.filter-pill__caret { position: absolute; inset-inline-end: 10px; top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }
+.filter-pill__select { appearance: none; box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding-block: 0; padding-inline: 10px 30px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }
 .filter-pill__select:hover { border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }
 .filter-pill__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .filter-pill__add { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
@@ -35,6 +37,6 @@
 .filter-pill--l .filter-pill__remove { width: 32px; height: 32px; }
 .filter-pill { --_r: 999px; }
 .filter-pill__chip { --_chip: var(--accent, #2f62e8); --_chipline: var(--accent, #2f62e8); --_chipfg: var(--on-accent, #fff); }
-.filter-pill__select { padding-inline: 14px 10px; }
+.filter-pill__select { padding-inline: 14px 32px; }
 @media (prefers-reduced-motion: reduce) { .filter-pill__add { transition: none; } .filter-pill__add:active { transform: none; } .filter-pill__spin { animation-duration: 2.4s; } }
 @media (forced-colors: active) { .filter-pill :is(.filter-pill__search, .filter-pill__select, .filter-pill__add, .filter-pill__chip) { border: 1px solid CanvasText; } .filter-pill__n { border: 1px solid CanvasText; } .filter-pill :is(.filter-pill__search:focus-within, .filter-pill__add:focus-visible, .filter-pill__remove:focus-visible, .filter-pill__clear:focus-visible) { outline-color: Highlight; } }

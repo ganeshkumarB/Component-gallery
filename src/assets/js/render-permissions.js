@@ -59,7 +59,7 @@
       if (m.one) {
         var opts = "";
         roles.forEach(function (r, i) { opts += '<option value="' + r.id + '"' + (i === m.pick ? " selected" : "") + ">" + esc(r.name) + "</option>"; });
-        out.push('  <div class="' + c + '__pick"><label class="' + c + '__picklabel" for="' + uid + '-role">' + esc(m.pick_label) + '</label><select class="' + c + '__select" id="' + uid + '-role">' + opts + "</select></div>");
+        out.push('  <div class="' + c + '__pick"><label class="' + c + '__picklabel" for="' + uid + '-role">' + esc(m.pick_label) + '</label><span class="' + c + '__selbox"><select class="' + c + '__select" id="' + uid + '-role">' + opts + "</select>" + icon("chev", 14) + "</span></div>");
       }
       out.push('  <div class="' + c + '__scroll" role="region" aria-labelledby="' + uid + '-caption" tabindex="0"' + (busy ? BUSY : "") + ">");
       if (busy) out.push('    <p class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</p>");

@@ -12,7 +12,7 @@ Anatomy:  <nav class="pager-{look}[ --s|--l]" aria-label [dir] [aria-busy]>
               <li __item><a __link href="?page=5" aria-label="Page 5" aria-current="page">5</a></li>   (or __status: Page 5 of 12)
               ...  next, [last]
             </ul>
-            [<label __per>Rows per page <select __select></select></label>]
+            [<label __per>Rows per page <select __select></select> <svg __caret></label>]
             [<form __jump method="get"><label __field>Go to page <input __input name="page"></label></form>]
           </nav>
 Pages are links, so they work without JavaScript, open in a new tab and keep their place in history. The first
@@ -23,7 +23,7 @@ import html as _h
 import re as _re
 
 SVG = '<svg{cls} aria-hidden="true" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
-ICONS = {"prev": '<path d="m15 6-6 6 6 6"/>', "next": '<path d="m9 6 6 6-6 6"/>',
+ICONS = {"chev": '<path d="m6 9 6 6 6-6"/>', "prev": '<path d="m15 6-6 6 6 6"/>', "next": '<path d="m9 6 6 6-6 6"/>',
          "first": '<path d="m11 6-6 6 6 6M18 6l-6 6 6 6"/>', "last": '<path d="m13 6 6 6-6 6M6 6l6 6-6 6"/>'}
 
 
@@ -113,6 +113,7 @@ def look_css(L):
         f".{c}__jump {{ margin: 0; }}",
         f".{c}__select, .{c}__input {{ box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); }}",
         f".{c}__input {{ width: calc(60px * var(--_k)); text-align: center; }}",
+        f".{c}__per {{ position: relative; }} .{c}__select {{ appearance: none; padding-inline: 8px 28px; cursor: pointer; }} .{c}__caret {{ position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }}",
         f".{c}__select:focus-visible, .{c}__input:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}",
         f".{c}__spinner {{ box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
@@ -221,7 +222,7 @@ def render(look, m, uid="pages"):
     out.append("  </ul>")
     if m.get("per_page"):
         opts = "".join(f'<option value="{v}"{" selected" if v == per else ""}>{v}</option>' for v in (10, 25, 50))
-        out.append(f'  <label class="{c}__per">{_h.escape(m["per_label"])} <select class="{c}__select" name="per">{opts}</select></label>')
+        out.append(f'  <label class="{c}__per">{_h.escape(m["per_label"])} <select class="{c}__select" name="per">{opts}</select>{icon("chev", 14, c + "__caret")}</label>')
     if m.get("jump"):
         out.append(f'  <form class="{c}__jump" method="get"><label class="{c}__field">{_h.escape(m["jump_label"])} '
                    f'<input class="{c}__input" name="page" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="{_h.escape(num(page, sep))}"></label></form>')

@@ -13,7 +13,7 @@
     }
     function select(c, cls, label, items) {
       var opts = items.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join("");
-      return '<label class="' + c + "__" + cls + '"><span class="' + c + '__sr">' + esc(label) + '</span><select class="' + c + '__select">' + opts + "</select></label>";
+      return '<label class="' + c + "__" + cls + '"><span class="' + c + '__sr">' + esc(label) + '</span><select class="' + c + '__select">' + opts + "</select>" + svg(c + "__caret", 14, D.icons.chev) + "</label>";
     }
     function render(look, m0) {
       var m = Object.assign({}, D.base, m0);

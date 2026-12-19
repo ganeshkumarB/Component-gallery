@@ -61,7 +61,7 @@
       if (multi) field = "<textarea " + fa.join(" ") + ">" + esc(val) + "</textarea>";
       else if (opts) {
         var blank = !val ? '<option value="" selected>' + esc(m.empty) + "</option>" : "";
-        field = "<select " + fa.join(" ") + ">" + blank + opts.map(function (o) { return "<option" + (o === val ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
+        field = '<span class="' + c + '__selbox"><select ' + fa.join(" ") + ">" + blank + opts.map(function (o) { return "<option" + (o === val ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>" + icon("chev", 14) + "</span>";
       } else field = "<input " + fa.join(" ") + ">";
       var dis = st === "saving" ? ' aria-disabled="true"' : "";
 

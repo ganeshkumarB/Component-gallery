@@ -74,7 +74,7 @@
       out.push("  </ul>");
       if (m.per_page) {
         var opts = [10, 25, 50].map(function (v) { return '<option value="' + v + '"' + (v === per ? " selected" : "") + ">" + v + "</option>"; }).join("");
-        out.push('  <label class="' + c + '__per">' + esc(m.per_label) + ' <select class="' + c + '__select" name="per">' + opts + "</select></label>");
+        out.push('  <label class="' + c + '__per">' + esc(m.per_label) + ' <select class="' + c + '__select" name="per">' + opts + "</select>" + icon("chev", 14, c + "__caret") + "</label>");
       }
       if (m.jump) {
         out.push('  <form class="' + c + '__jump" method="get"><label class="' + c + '__field">' + esc(m.jump_label) + " " +

@@ -78,11 +78,13 @@ PATTERNS = [
 .step-chevron-arrows__item { flex: 1; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 26px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-weight: 500; white-space: nowrap; overflow: hidden; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
 .step-chevron-arrows__item:first-child { padding-left: 16px; border-radius: 6px 0 0 6px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
 .step-chevron-arrows__item:last-child { border-radius: 0 6px 6px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); }
-.step-chevron-arrows__n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; line-height: 1; }
+.step-chevron-arrows__n { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fff); color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; line-height: 1; }
 .step-chevron-arrows--done { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); }
 .step-chevron-arrows--done .step-chevron-arrows__n { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
 .step-chevron-arrows--current { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
-.step-chevron-arrows--current .step-chevron-arrows__n { background: var(--on-accent, #fff); color: var(--accent, #2f62e8); }''',
+.step-chevron-arrows--current .step-chevron-arrows__n { background: var(--on-accent, #fff); color: var(--accent, #2f62e8); }
+.step-chevron-arrows__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .step-chevron-arrows__item { gap: 6px; padding: 0 8px 0 20px; } }''',
         note="Breadcrumb-style arrows cut with clip-path; the 4px gap lets the canvas show through the notch, which is what makes the arrows read. First and last keep a 6px radius on their flat side.",
     ),
     dict(

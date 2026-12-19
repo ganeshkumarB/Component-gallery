@@ -196,7 +196,7 @@ PATTERNS = [
             '<span class="pager-dense-footer__range">Showing 51–75 of 1,240</span>',
             '<span class="pager-dense-footer__cells">', arrow("dense-footer", "prev"), *pages("dense-footer", [1, 2, 3, None, 50], 3), arrow("dense-footer", "next"), "</span>",
         ]),
-        css=f'''.pager-dense-footer {{ box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 560px; max-width: 100%; height: 30px; padding: 0 2px 0 10px; border-top: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); }}
+        css=f'''.pager-dense-footer {{ box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 560px; max-width: 100%; min-height: 30px; padding: 0 2px 0 10px; border-top: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); }}
 .pager-dense-footer__range {{ color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .pager-dense-footer__cells {{ display: inline-flex; align-items: center; gap: 1px; }}
 {_cell("dense-footer", 26, 4, 12)}

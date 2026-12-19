@@ -103,7 +103,7 @@ def look_css(L):
     sel = SELECTED.replace("{c}", c)
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: 8px; --_or: 6px; {L['vars']} position: relative; display: inline-grid; gap: 6px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}--range {{ width: 320px; }}",
+        f".{c}--range {{ width: 320px; max-width: 100%; }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__control {{ display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: calc(12px * var(--_k)); border-radius: var(--_fr); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
         f".{c}__icon {{ flex: none; color: var(--muted, #666e7b); transition: color .15s; }}",

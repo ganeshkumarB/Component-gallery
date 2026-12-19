@@ -96,7 +96,7 @@ def look_css(L):
     A = f".{c}__link"
     lines = [
         f".{c} {{ --_h: {h}px; --_k: var(--density, 1); --_fk: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }}",
-        f".{c}__list {{ display: flex; align-items: center; gap: {gap}px; margin: 0; padding: 0; list-style: none; }}",
+        f".{c}__list {{ display: flex; flex-wrap: wrap; align-items: center; gap: {gap}px; margin: 0; padding: 0; list-style: none; }}",
         f".{c}__item {{ display: flex; }}",
         f"{A} {{ display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; min-width: calc(var(--_h) * var(--_k)); height: calc(var(--_h) * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: {r}px; color: var(--fg, #111318); font-size: calc({fs}px * var(--_fk)); font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s, box-shadow .12s; }}",
         f"{A}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

@@ -64,7 +64,7 @@ LOOKS = [
         ".{c}__status, .{c}__reason { padding: 0 calc(10px * var(--_k)) calc(4px * var(--_k)); }"],
      note="For a column in a data table: 32px rows, the label stands in for the column header, the pencil shows on row hover or focus (always on touch), and Save and Cancel shrink to a named check and cross. Hiding the pencil keeps 50 rows calm, at the cost of discoverability."),
     dict(id="seamless", name="Seamless title", family="Seamless", rules=[
-        ".{c} { --_h: calc(40px * var(--_k)); width: 360px; }",
+        ".{c} { --_h: calc(40px * var(--_k)); width: 360px; max-width: 100%; }",
         ".{c}__label { padding-inline: calc(8px * var(--_k)); }",
         ".{c}__value { padding-inline: calc(8px * var(--_k)); border-radius: 6px; font-size: 20px; font-weight: 600; line-height: 28px; transition: background-color .15s; }",
         ".{c}[data-open=\"value\"] .{c}__value:hover { background: var(--_bg2); }",
@@ -74,7 +74,7 @@ LOOKS = [
         ".{c}__actions { margin-inline-start: auto; }"],
      note="For the record's own name at the top of its page: the value is set like a heading and the field keeps the same type and padding, so nothing jumps when editing starts. Clicking the value opens it, so keep it to one per page."),
     dict(id="settings", name="Settings row", family="Surface", word=True, rules=[
-        ".{c} { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12px * var(--_k)); row-gap: calc(2px * var(--_k)); width: 440px; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--_line); border-radius: 10px; background: var(--_bg); }",
+        ".{c} { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12px * var(--_k)); row-gap: calc(2px * var(--_k)); width: 440px; max-width: 100%; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--_line); border-radius: 10px; background: var(--_bg); }",
         ".{c}__label { grid-column: 1; color: var(--_fg); font-size: 13px; font-weight: 600; line-height: 18px; }",
         ".{c}__view { display: contents; }",
         ".{c}__value { grid-column: 1; padding-block: 0; color: var(--_muted); }",
@@ -86,14 +86,14 @@ LOOKS = [
         ".{c}__actions { margin-inline-start: auto; }"],
      note="Each value in its own bordered row with a worded Edit button at the end, like account settings. The editor opens inside the row; use it where people edit rarely and must be sure what they're changing."),
     dict(id="mono", name="Mono", family="Developer", icons=True, rules=[
-        '.{c} { --_h: calc(32px * var(--_k)); --_r: 4px; width: 320px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }',
+        '.{c} { --_h: calc(32px * var(--_k)); --_r: 4px; width: 320px; max-width: 100%; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }',
         ".{c}__label { font-family: inherit; letter-spacing: .02em; }",
         ".{c}__field { border-width: 0 0 1px; border-radius: 0; background: var(--_bg2); font-family: inherit; font-size: 13px; }",
         ".{c}__field:focus-visible { outline-offset: 0; }",
         ".{c}__key { font-family: inherit; }"],
      note="Monospace values and an underlined field for IDs, keys, paths and config values in developer settings, with check and cross buttons and the key hint drawn as keycaps."),
     dict(id="brutalist", name="Brutalist", family="Playful", word=True, rules=[
-        '.{c} { --_bg: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 82%, #b18a05); --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 56%, #999077); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_r: 0; width: 340px; padding: calc(14px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_bg: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 82%, #b18a05); --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 56%, #999077); --_line: var(--fg, #111318); --_accent: var(--fg, #111318); --_on: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--fg, #111318); --_ring: #2f62e8; --_r: 0; width: 340px; max-width: 100%; padding: calc(14px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--_bg); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__label { color: var(--_fg); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }",
         ".{c}__edit { gap: 6px; padding-inline: calc(10px * var(--_k)); border: 2px solid var(--fg, #111318); color: var(--_fg); font-weight: 700; }",
         ".{c}__view:hover .{c}__edit, .{c}__edit:hover { background: #ffd60a; color: #111111; }",

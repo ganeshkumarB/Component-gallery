@@ -71,6 +71,7 @@ PATTERNS = [
         css='''.table-mono-log { width: min(100%, 560px); border-collapse: collapse; border: 1px solid #262b36; border-radius: 8px; overflow: hidden; background: #0b0e14; color: #d1d5db; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 16px; }
 .table-mono-log__th { padding: 8px 12px; border-bottom: 1px solid #262b36; color: #8b93a3; font-weight: 500; text-align: left; }
 .table-mono-log__td { padding: 6px 12px; white-space: nowrap; }
+.table-mono-log__td:last-child { white-space: normal; overflow-wrap: anywhere; }
 .table-mono-log__td--info { color: #60a5fa; }
 .table-mono-log__td--warn { color: #fbbf24; }
 .table-mono-log__td--error { color: #f87171; }

@@ -80,7 +80,7 @@ PATTERNS = [
   <span class="alert-banner-maintenance__icon">{_ico("wrench", s=16)}</span>
   <p class="alert-banner-maintenance__text"><strong>Scheduled maintenance</strong> Saturday 14 Dec, 02:00 to 04:00 UTC. Reports and exports will be unavailable. <button class="alert-banner-maintenance__link" type="button">See what is affected</button></p>
 </div>''',
-        css=f'''.alert-banner-maintenance {{ box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 560px; padding: 12px 16px; border-top: 1px solid #fcd34d; border-bottom: 1px solid #fcd34d; background: #fef3c7; color: #78350f; font: inherit; }}
+        css=f'''.alert-banner-maintenance {{ box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; width: 560px; max-width: 100%; padding: 12px 16px; border-top: 1px solid #fcd34d; border-bottom: 1px solid #fcd34d; background: #fef3c7; color: #78350f; font: inherit; }}
 .alert-banner-maintenance__icon {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #fde68a; color: #78350f; }}
 .alert-banner-maintenance__text {{ margin: 0; padding-top: 4px; font-size: 13px; line-height: 20px; }}
 .alert-banner-maintenance__text strong {{ font-weight: 600; }}
@@ -100,7 +100,7 @@ PATTERNS = [
   <p class="alert-banner-offline__text"><strong>You are offline.</strong> Edits are saved on this device and will sync when the connection returns.</p>
   <span class="alert-banner-offline__state"><span class="alert-banner-offline__dot"></span>Reconnecting</span>
 </div>''',
-        css='''.alert-banner-offline { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 560px; min-height: 48px; padding: 10px 16px; border-bottom: 2px solid #fca5a5; background: #fee2e2; color: #7f1d1d; font: inherit; }
+        css='''.alert-banner-offline { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 560px; max-width: 100%; min-height: 48px; padding: 10px 16px; border-bottom: 2px solid #fca5a5; background: #fee2e2; color: #7f1d1d; font: inherit; }
 .alert-banner-offline__icon { flex: none; color: #b91c1c; }
 .alert-banner-offline__text { flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; }
 .alert-banner-offline__text strong { font-weight: 600; }

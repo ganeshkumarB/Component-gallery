@@ -76,7 +76,7 @@ PATTERNS = [
 <div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false">Roadmap.md</button><button class="tabs-closable-tabs__close" type="button" aria-label="Close tab">&times;</button></div>
 <div class="tabs-closable-tabs__item"><button class="tabs-closable-tabs__tab" role="tab" type="button" aria-selected="false">Notes</button><button class="tabs-closable-tabs__close" type="button" aria-label="Close tab">&times;</button></div>
 </div>''',
-        css='''.tabs-closable-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }
+        css='''.tabs-closable-tabs { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: thin; padding: 4px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }
 .tabs-closable-tabs__item { position: relative; display: inline-flex; align-items: center; border-radius: 7px; transition: background-color .15s; }
 .tabs-closable-tabs__item:hover { background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
 .tabs-closable-tabs__item:has(.tabs-closable-tabs__tab[aria-selected="true"]) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--muted, #666e7b); }
@@ -113,7 +113,7 @@ PATTERNS = [
         family="Pattern",
         tags=["dot", "minimal", "quiet"],
         html=tabs("dot-indicator", ["Today", "This week", "This month", "All time"], 1, "Period"),
-        css='''.tabs-dot-indicator { display: flex; gap: 12px; }
+        css='''.tabs-dot-indicator { display: flex; flex-wrap: wrap; gap: 12px; }
 .tabs-dot-indicator__tab { position: relative; padding: 8px 6px 18px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
 .tabs-dot-indicator__tab::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #2f62e8); transform: translate(-50%, 4px); opacity: 0; transition: opacity .15s, transform .15s; }
 .tabs-dot-indicator__tab:hover { color: var(--fg, #111318); }
@@ -130,7 +130,7 @@ PATTERNS = [
         family="Pattern",
         tags=["gradient", "underline", "brand"],
         html=tabs("gradient-underline", ["Highlights", "Stats", "Media", "Sources"], 0, "Report"),
-        css='''.tabs-gradient-underline { display: flex; gap: 6px; border-bottom: 1px solid var(--line, #e5e7eb); }
+        css='''.tabs-gradient-underline { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .tabs-gradient-underline__tab { position: relative; padding: 10px 12px 12px; border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s; }
 .tabs-gradient-underline__tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #2f62e8, #9b4de3 60%, #e8458b); opacity: 0; transition: opacity .15s; }
 .tabs-gradient-underline__tab:hover { color: var(--fg, #111318); }

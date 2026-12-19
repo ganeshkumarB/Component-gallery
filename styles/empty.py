@@ -107,7 +107,7 @@ PATTERNS = [
   <p class="empty-drop-zone__help">PDF, PNG or CSV up to 25 MB each.</p>
   <button class="empty-drop-zone__button" type="button">Browse files</button>
 </div>''',
-        css=f'''.empty-drop-zone {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; padding: 24px; border: 2px dashed var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; text-align: center; transition: border-color .2s, background-color .2s; }}
+        css=f'''.empty-drop-zone {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; max-width: 100%; padding: 24px; border: 2px dashed var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; text-align: center; transition: border-color .2s, background-color .2s; }}
 .empty-drop-zone:hover {{ border-color: var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 4%, var(--bg, #fff)); }}
 .empty-drop-zone__icon {{ margin-bottom: 10px; color: var(--accent, #2f62e8); }}
 .empty-drop-zone__title {{ {_H3} }}
@@ -132,7 +132,7 @@ PATTERNS = [
   <p class="empty-ghost-rows__help">Tasks you create or get assigned will line up here.</p>
   <button class="empty-ghost-rows__button" type="button">Add a task</button>
 </div>''',
-        css=f'''.empty-ghost-rows {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 460px; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
+        css=f'''.empty-ghost-rows {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 460px; max-width: 100%; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
 .empty-ghost-rows__row {{ display: block; width: 240px; height: 28px; margin-bottom: 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) 10px 50% / 10px 10px no-repeat, linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) 30px 50% / 90px 6px no-repeat, var(--bg, #fff); }}
 .empty-ghost-rows__row:nth-child(1) {{ opacity: .95; }}
 .empty-ghost-rows__row:nth-child(2) {{ opacity: .6; }}
@@ -180,7 +180,7 @@ PATTERNS = [
     <button class="empty-table-body__button" type="button">Create invoice</button>
   </div>
 </div>''',
-        css=f'''.empty-table-body {{ box-sizing: border-box; width: 520px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; overflow: hidden; }}
+        css=f'''.empty-table-body {{ box-sizing: border-box; width: 520px; max-width: 100%; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; overflow: hidden; }}
 .empty-table-body__head {{ display: grid; grid-template-columns: 1fr 1.4fr .8fr; gap: 12px; padding: 0 14px; height: 36px; align-items: center; border-bottom: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); font-size: 12px; font-weight: 600; line-height: 16px; color: var(--muted, #666e7b); }}
 .empty-table-body__cell {{ display: flex; flex-direction: column; align-items: center; padding: 22px 16px 24px; text-align: center; }}
 .empty-table-body__icon {{ margin-bottom: 8px; color: var(--muted, #666e7b); }}
@@ -208,10 +208,10 @@ PATTERNS = [
   </ol>
   <button class="empty-first-run-steps__button" type="button">Invite your team</button>
 </div>''',
-        css=f'''.empty-first-run-steps {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 540px; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
+        css=f'''.empty-first-run-steps {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 540px; max-width: 100%; padding: 8px 16px; color: var(--fg, #111318); font: inherit; text-align: center; }}
 .empty-first-run-steps__title {{ {_H3} font-size: 16px; }}
 .empty-first-run-steps__help {{ {_HELP} margin: 4px 0 16px; }}
-.empty-first-run-steps__steps {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin: 0 0 16px; padding: 0; list-style: none; }}
+.empty-first-run-steps__steps {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; width: 100%; margin: 0 0 16px; padding: 0; list-style: none; }}
 .empty-first-run-steps__step {{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); font-size: 13px; font-weight: 500; line-height: 18px; text-align: left; color: var(--muted, #666e7b); }}
 .empty-first-run-steps__step--current {{ border-color: var(--accent, #2f62e8); color: var(--fg, #111318); }}
 .empty-first-run-steps__num {{ display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-2, #f4f5f7); font-size: 12px; font-weight: 600; }}
@@ -236,11 +236,11 @@ PATTERNS = [
   </div>
   <button class="empty-invite-team__button" type="button">Invite people</button>
 </div>''',
-        css=f'''.empty-invite-team {{ box-sizing: border-box; display: flex; align-items: center; gap: 20px; width: 520px; padding: 16px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; }}
+        css=f'''.empty-invite-team {{ box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; width: 520px; max-width: 100%; padding: 16px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; }}
 .empty-invite-team__avatars {{ display: flex; flex: none; }}
 .empty-invite-team__avatar {{ display: grid; place-items: center; width: 36px; height: 36px; margin-left: -10px; border: 2px dashed var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); }}
 .empty-invite-team__avatar--you {{ margin-left: 0; border: 2px solid var(--bg, #fff); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 600; z-index: 1; }}
-.empty-invite-team__body {{ flex: 1; min-width: 0; }}
+.empty-invite-team__body {{ flex: 1 1 200px; min-width: 0; }}
 .empty-invite-team__title {{ {_H3} }}
 .empty-invite-team__help {{ {_HELP} margin-top: 2px; }}
 .empty-invite-team__button {{ {_PRIMARY} flex: none; }}
@@ -263,12 +263,12 @@ PATTERNS = [
   </div>
   <button class="empty-integrations__button" type="button">Browse apps</button>
 </div>''',
-        css=f'''.empty-integrations {{ box-sizing: border-box; display: flex; align-items: center; gap: 20px; width: 540px; padding: 16px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; }}
+        css=f'''.empty-integrations {{ box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; width: 540px; max-width: 100%; padding: 16px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; }}
 .empty-integrations__art {{ display: flex; flex: none; align-items: center; }}
 .empty-integrations__node {{ display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }}
 .empty-integrations__node--accent {{ border-color: var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); color: var(--accent, #2f62e8); }}
 .empty-integrations__wire {{ width: 28px; border-top: 2px dashed var(--muted, #666e7b); opacity: .6; }}
-.empty-integrations__body {{ flex: 1; min-width: 0; }}
+.empty-integrations__body {{ flex: 1 1 200px; min-width: 0; }}
 .empty-integrations__title {{ {_H3} }}
 .empty-integrations__help {{ {_HELP} margin-top: 2px; }}
 .empty-integrations__button {{ {_SECONDARY} flex: none; }}
@@ -289,7 +289,7 @@ PATTERNS = [
   <p class="empty-clear-filters__help">You have 24 projects in total. Widen a filter or start over.</p>
   <button class="empty-clear-filters__button" type="button">{_ico("filter", s=14)}Clear filters</button>
 </div>''',
-        css=f'''.empty-clear-filters {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; padding: 16px 24px; border: 1px dashed var(--line, #e5e7eb); border-radius: 12px; color: var(--fg, #111318); font: inherit; text-align: center; }}
+        css=f'''.empty-clear-filters {{ box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: 520px; max-width: 100%; padding: 16px 24px; border: 1px dashed var(--line, #e5e7eb); border-radius: 12px; color: var(--fg, #111318); font: inherit; text-align: center; }}
 .empty-clear-filters__chips {{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }}
 .empty-clear-filters__chip {{ padding: 3px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 999px; background: var(--bg-2, #f4f5f7); font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #666e7b); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted, #666e7b) 60%, transparent); }}
 .empty-clear-filters__title {{ {_H3} }}

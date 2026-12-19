@@ -223,7 +223,7 @@ PATTERNS = [
   </div>
   <svg class="card-list-row__chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
 </div>''',
-        css='''.card-list-row { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 520px; padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); }
+        css='''.card-list-row { box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 520px; max-width: 100%; padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); }
 .card-list-row__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--accent, #2f62e8); }
 .card-list-row__body { flex: 1; min-width: 0; }
 .card-list-row__title { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 20px; }

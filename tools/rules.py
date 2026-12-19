@@ -28,6 +28,7 @@ LEVEL["R4"] = "error"  # FG-12 rewrote the last font shorthand with inherit
 LEVEL["R3"] = "error"  # FG-10: every invalid field keeps a visible focus ring
 LEVEL["R2"] = "error"  # FG-09: tools/forced.py gives every look without a rule one; the forced-state behaviour case checks it shows
 LEVEL["R5"] = "error"  # FG-13: every tooltip bubble is reachable (bridge, no pointer-events: none)
+LEVEL["R6"] = "error"  # FG-17: every fixed width of 320px or more gives way (max-width: 100%)
 
 TITLE = {
     "R1": "fixed light fill under theme ink",

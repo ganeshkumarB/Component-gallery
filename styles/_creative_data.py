@@ -424,6 +424,7 @@ def _tree_branch():
 
 def _kb_base(b, cols=2):
     return f'''.{b} {{ display: grid; grid-template-columns: repeat({cols}, minmax(220px, 1fr)); gap: 12px; width: 100%; max-width: {300 * cols}px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}
+@media (max-width: {220 * cols + 12 * cols + 40}px) {{ .{b} {{ grid-template-columns: minmax(0, 1fr); }} }}  /* FG-17: columns stack when they can't sit side by side */
 .{b}__col {{ min-width: 0; padding: 10px; border-radius: 12px; background: var(--bg-2, #f4f5f7); }}
 .{b}__head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 2px 4px 10px; font-size: 13px; font-weight: 600; }}
 .{b}__tally {{ color: var(--muted, #666e7b); font-weight: 500; font-variant-numeric: tabular-nums; }}

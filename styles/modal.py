@@ -79,7 +79,7 @@ PATTERNS = [
     <button class="modal-consent-choice__btn modal-consent-choice__btn--primary" type="button">Accept all</button>
   </div>
 </dialog>''',
-        css=f'''.modal-consent-choice {{ box-sizing: border-box; width: 400px; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
+        css=f'''.modal-consent-choice {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .25); }}
 .modal-consent-choice__title {{ margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 20px; }}
 .modal-consent-choice__text {{ margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--muted, #666e7b); }}
 .modal-consent-choice__footer {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }}
@@ -101,7 +101,7 @@ PATTERNS = [
   </div>
   <p class="modal-share-link__meta">Link expires in 7 days.</p>
 </dialog>''',
-        css=f'''.modal-share-link {{ box-sizing: border-box; width: 400px; padding: 18px 20px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
+        css=f'''.modal-share-link {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px 16px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-share-link__head {{ display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }}
 .modal-share-link__title {{ margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; }}
 {close_css("share-link")}
@@ -130,7 +130,7 @@ PATTERNS = [
     <button class="modal-wizard-step__btn modal-wizard-step__btn--primary" type="button">Next</button>
   </div>
 </dialog>''',
-        css=f'''.modal-wizard-step {{ box-sizing: border-box; width: 400px; padding: 18px 20px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
+        css=f'''.modal-wizard-step {{ box-sizing: border-box; width: 400px; max-width: 100%; padding: 18px 20px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-wizard-step__kicker {{ margin: 0 0 8px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted, #666e7b); }}
 .modal-wizard-step__track {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 16px; }}
 .modal-wizard-step__seg {{ height: 4px; border-radius: 2px; background: var(--line, #e5e7eb); }}
@@ -156,7 +156,7 @@ PATTERNS = [
     <button class="modal-bottom-sheet__option" type="button" aria-pressed="false">Name</button>
   </dialog>
 </div>''',
-        css='''.modal-bottom-sheet { box-sizing: border-box; width: 400px; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
+        css='''.modal-bottom-sheet { box-sizing: border-box; width: 400px; max-width: 100%; padding: 32px 10px 0; border-radius: 16px; background: rgba(16, 24, 40, .45); }
 .modal-bottom-sheet__panel { box-sizing: border-box; padding: 8px 8px 12px; border-radius: 16px 16px 0 0; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: 0 -8px 24px -12px rgba(16, 24, 40, .4); }
 .modal-bottom-sheet__handle { display: block; width: 36px; height: 4px; margin: 0 auto 10px; border-radius: 2px; background: var(--line, #e5e7eb); }
 .modal-bottom-sheet__title { margin: 0 12px 6px; font-size: 13px; font-weight: 600; line-height: 16px; color: var(--muted, #666e7b); }
@@ -184,7 +184,7 @@ PATTERNS = [
     <button class="modal-side-drawer__apply" type="button">Show 128 results</button>
   </dialog>
 </div>''',
-        css='''.modal-side-drawer { box-sizing: border-box; display: flex; justify-content: flex-end; width: 400px; padding: 10px 0 10px 110px; border-radius: 14px; background: rgba(16, 24, 40, .45); }
+        css='''.modal-side-drawer { box-sizing: border-box; display: flex; justify-content: flex-end; width: 400px; max-width: 100%; padding: 10px 0 10px 110px; border-radius: 14px; background: rgba(16, 24, 40, .45); }
 .modal-side-drawer__panel { box-sizing: border-box; display: flex; flex-direction: column; width: 100%; padding: 14px 16px 16px; border-radius: 12px 0 0 12px; background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: -8px 0 24px -12px rgba(16, 24, 40, .4); }
 .modal-side-drawer__head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--line, #e5e7eb); }
 .modal-side-drawer__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
@@ -213,7 +213,7 @@ PATTERNS = [
   </div>
   <button class="modal-loading-wait__btn" type="button">Cancel</button>
 </dialog>''',
-        css=f'''.modal-loading-wait {{ box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; padding: 16px 16px 16px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
+        css=f'''.modal-loading-wait {{ box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 400px; max-width: 100%; padding: 16px 16px 16px 20px; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); {SHADOW} }}
 .modal-loading-wait__spinner {{ flex: none; width: 24px; height: 24px; border: 3px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: modal-loading-wait-spin .8s linear infinite; }}
 @keyframes modal-loading-wait-spin {{ to {{ transform: rotate(360deg); }} }}
 .modal-loading-wait__body {{ flex: 1; min-width: 0; }}
@@ -262,7 +262,7 @@ PATTERNS = [
     </div>
   </div>
 </dialog>''',
-        css=f'''.modal-image-band {{ box-sizing: border-box; width: 360px; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; {SHADOW} }}
+        css=f'''.modal-image-band {{ box-sizing: border-box; width: 360px; max-width: 100%; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); overflow: hidden; {SHADOW} }}
 .modal-image-band__band {{ display: flex; align-items: flex-end; height: 84px; padding: 16px 20px; background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 55%, #6d28d9 100%); }}
 .modal-image-band__title {{ margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; color: #fff; }}
 .modal-image-band__body {{ padding: 16px 20px 20px; }}

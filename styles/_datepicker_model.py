@@ -98,7 +98,7 @@ def look_css(L):
     band = "var(--_band, color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)))"
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_cell: 36px; --_h: 40px; --_fr: 8px; --_dr: 8px; {L['vars']} position: relative; display: inline-grid; gap: 6px; width: 240px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}--range {{ width: 320px; }}",
+        f".{c}--range {{ width: 320px; max-width: 100%; }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__control {{ display: flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: 12px 4px; border-radius: var(--_fr); transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
         f".{c}__field {{ flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 2px) * var(--_k)); margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }}",

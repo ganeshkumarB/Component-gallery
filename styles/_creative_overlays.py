@@ -162,11 +162,11 @@ def _date_glide():
   </div>
 </fieldset>'''
     idx = "\n".join(f".{b}:has(.{b}__day:nth-of-type({i + 1}) .{b}__input:checked) {{ --_i: {i}; }}" for i in range(1, 7))
-    css = f'''.{b} {{ --_i: 0; --_d: 1; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; }}
+    css = f'''.{b} {{ --_i: 0; --_d: 1; --_c: min(44px, calc((100vw - 64px) / 7 - 4px)); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; }}
 .{b}:dir(rtl) {{ --_d: -1; }}
 .{b}__legend {{ margin-bottom: 8px; padding: 0; font-size: 13px; font-weight: 600; }}
-.{b}__strip {{ position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 44px; gap: 4px; }}
-.{b}__glide {{ position: absolute; top: 0; inset-inline-start: 0; width: 44px; height: 100%; border-radius: 12px; background: var(--accent, #2f62e8); translate: calc(var(--_i) * 48px * var(--_d)) 0; transition: translate .5s {SOFT}; }}
+.{b}__strip {{ position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_c); gap: 4px; }}
+.{b}__glide {{ position: absolute; top: 0; inset-inline-start: 0; width: var(--_c); height: 100%; border-radius: 12px; background: var(--accent, #2f62e8); translate: calc(var(--_i) * (var(--_c) + 4px) * var(--_d)) 0; transition: translate .5s {SOFT}; }}
 {idx}
 .{b}__day {{ position: relative; display: grid; justify-items: center; gap: 2px; padding: 8px 0; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }}
 .{b}__day:not(:has(:checked)):not(:has(:disabled)):hover {{ background: var(--bg-2, #f4f5f7); }}
@@ -351,7 +351,7 @@ def _filter_water():
 .{b}__icon {{ flex: none; }}
 .{b}__input {{ flex: 1; min-width: 0; height: 34px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--fg, #111318); font: inherit; }}
 .{b}__input::placeholder {{ color: var(--muted, #666e7b); opacity: 1; }}
-.{b}__seg {{ display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }}
+.{b}__seg {{ display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }}
 .{b}__opt {{ position: relative; display: flex; cursor: pointer; -webkit-tap-highlight-color: transparent; }}
 {_hide(b, "__radio")}
 .{b}__pill {{ position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 8px; font-weight: 500; white-space: nowrap; transition: background-color .15s, color .15s; }}
@@ -717,7 +717,7 @@ def _modal_water():
   </form>
 </dialog>'''
     css = f'''{_modal_head(b)}
-.{b} {{ width: 460px; }}
+.{b} {{ width: 460px; max-width: 100%; }}
 .{b}__set {{ display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }}
 .{b}__title {{ margin-bottom: 10px; padding: 0; font-size: 16px; }}
 .{b}__scale {{ display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }}

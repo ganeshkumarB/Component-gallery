@@ -1,0 +1,17 @@
+/* UI Gallery · Buttons · Copy with tick · https://gallery.ganeshuxcraft.in/button/#look-copy-tick */
+.btn-copy-tick { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; line-height: 1; white-space: nowrap; cursor: pointer; user-select: none; display: inline-grid; grid-template-areas: "a"; box-sizing: border-box; height: 36px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font-size: 14px; font-weight: 500; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.btn-copy-tick__idle, .btn-copy-tick__done { grid-area: a; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-copy-tick svg { flex: none; }
+.btn-copy-tick__done { visibility: hidden; }
+.btn-copy-tick__tick { color: var(--success, #067647); }
+.btn-copy-tick:hover { background: var(--bg-2, #f4f5f7); }
+.btn-copy-tick[data-state="done"] { border-color: var(--success, #067647); }
+.btn-copy-tick[data-state="done"] .btn-copy-tick__idle { visibility: hidden; }
+.btn-copy-tick[data-state="done"] .btn-copy-tick__done { visibility: visible; }
+.btn-copy-tick[data-state="done"] .btn-copy-tick__tick { animation: btn-copy-tick-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes btn-copy-tick-in { from { scale: .4; opacity: 0; } }
+.btn-copy-tick:active { scale: .97; }
+.btn-copy-tick:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .btn-copy-tick { transition: none; } .btn-copy-tick:active { scale: none; } .btn-copy-tick[data-state="done"] .btn-copy-tick__tick { animation: none; } }
+@media (forced-colors: active) { .btn-copy-tick[data-state="done"] { border-color: Highlight; } .btn-copy-tick__tick { color: Highlight; } }
+.btn-copy-tick:disabled, .btn-copy-tick[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; transform: none; }

@@ -505,6 +505,35 @@
     }, 40);
   });
 
+  /* 23 · a lone toggle button (aria-pressed, not one of a group) flips on click; a __count inside goes up or down by one */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[aria-pressed]"); if (!b || !spec(b) || b !== rootOf(b) || b.disabled) return;
+    var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+    var n = b.querySelector('[class$="__count"]');
+    if (n) { var v = parseInt(n.textContent.replace(/\D/g, ""), 10) || 0; n.textContent = String(v + (on ? 1 : -1)); }
+    say(words(b) + (on ? ", on" : ", off"));
+  });
+
+  /* 24 · hold to confirm: a button with data-hold="<ms>" fills while it is held (pointer, Space or Enter) and is done
+     when the time is up; letting go early cancels. */
+  var held = null;
+  function holdStart(b) {
+    if (held || b.disabled || b.getAttribute("data-state") === "done") return;
+    b.setAttribute("data-state", "holding");
+    held = { b: b, t: setTimeout(function () {
+      var h = held; held = null; h.b.setAttribute("data-state", "done");
+      var ok = h.b.querySelector('[class$="__ok"]'); say(ok ? words(ok) : "Done");
+      setTimeout(function () { h.b.removeAttribute("data-state"); }, 2000);
+    }, parseInt(b.getAttribute("data-hold"), 10) || 1200) };
+  }
+  function holdEnd() { if (!held) return; clearTimeout(held.t); held.b.removeAttribute("data-state"); held = null; }
+  function holdBtn(el) { var b = el.closest && el.closest("button[data-hold]"); return b && spec(b) ? b : null; }
+  document.addEventListener("pointerdown", function (e) { var b = e.button === 0 && holdBtn(e.target); if (b) { e.preventDefault(); b.focus(); holdStart(b); } });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { document.addEventListener(ev, function (e) { if (held && (ev !== "pointerleave" || e.target === held.b)) holdEnd(); }, true); });
+  document.addEventListener("keydown", function (e) { var b = (e.key === " " || e.key === "Enter") && !e.repeat && holdBtn(e.target); if (b) { e.preventDefault(); holdStart(b); } else if (held && (e.key === " " || e.key === "Enter")) e.preventDefault(); });
+  document.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") holdEnd(); });
+  document.addEventListener("contextmenu", function (e) { if (holdBtn(e.target)) e.preventDefault(); });
+
   /* 20 · Replay on a Creative card: restart every CSS animation in its demo (the markup stays, so scripts stay bound) */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-replay]"), card = b && b.closest(".card"), sp = card && card.querySelector(".specimen");

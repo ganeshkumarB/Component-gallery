@@ -121,6 +121,11 @@ _cspec = _u.spec_from_file_location("_creative", _P(__file__).with_name("_creati
 _creative = _u.module_from_spec(_cspec)
 _cspec.loader.exec_module(_creative)
 
+_mspec = _u.spec_from_file_location("_button_more", _P(__file__).with_name("_button_more.py"))
+_more = _u.module_from_spec(_mspec)
+_mspec.loader.exec_module(_more)
+PATTERNS = PATTERNS + _more.MORE
+
 STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"]
 
 # Spotlight set: styles/_spotlight.py

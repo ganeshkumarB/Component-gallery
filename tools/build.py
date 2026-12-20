@@ -26,6 +26,8 @@ import complete
 import templates
 import icons
 import tokens
+import sunny_facts
+import sync_sunny
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
@@ -76,13 +78,13 @@ SITE = dict(
 GROUPS = [
     ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
-    ("Forms", ["input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "slider", "upload", "form"]),
-    ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
+    ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
+    ("Surfaces", ["card", "carousel", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
     ("Workflows", ["comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -149,6 +151,9 @@ COMP_ICO = {
     "checkbox": '<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="m7 10.2 2.2 2.2L13.2 8"/>',
     "radio": '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor" stroke="none"/>',
     "toggle": '<rect x="2" y="5.5" width="16" height="9" rx="4.5"/><circle cx="13.5" cy="10" r="2"/>',
+    "searchbar": '<circle cx="8.5" cy="8.5" r="5.5"/><path d="m17 17-4.2-4.2"/>',
+    "carousel": '<rect x="5" y="4" width="10" height="9" rx="1.5"/><path d="M2.5 6v5M17.5 6v5M8 16.5h.01M10 16.5h.01M12 16.5h.01"/>',
+    "rating": '<path d="M10 2.8l2.1 4.4 4.8.7-3.5 3.3.9 4.8L10 13.7 5.7 16l.9-4.8-3.5-3.3 4.8-.7z"/>',
     "segmented": '<rect x="2" y="6" width="16" height="8" rx="2.5"/><rect x="3.5" y="7.5" width="6" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M13 10h2.5"/>',
     "chips": '<rect x="2" y="4" width="10" height="5" rx="2.5"/><rect x="8" y="11" width="10" height="5" rx="2.5"/><path d="m4.5 6.5 1.2 1.1L8 5.4"/>',
     "slider": '<path d="M2.5 10H7M12 10h5.5"/><circle cx="9.5" cy="10" r="2.5"/>',
@@ -416,6 +421,8 @@ def theme_panel(rel, comps):
   <fieldset class="tp__sec"><legend>Motion</legend><div class="insp__picks">{picks("tp-motion", [("full", "Full"), ("reduced", "Reduced")], "full")}</div>
     <label class="tp__speed"><span>Speed</span><input type="range" min="0.25" max="2" step="0.25" value="1" data-tp-speed aria-describedby="tp-speed-out"><output id="tp-speed-out" data-tp-speed-out>1×</output></label>
     <p class="tp__hint">Reduced plays every style the way people who turn on reduce motion see it. Speed slows the previews down to study a motion, or speeds them up.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Mascot</legend><div class="insp__picks">{picks("tp-mascot", [("sunny", "Sunny"), ("puppy", "Puppy"), ("together", "Together"), ("off", "Off")], "sunny")}</div>
+    <p class="tp__hint">Sunny, from the portfolio, in the corner of every page. Click it or press A to ask about the gallery.</p></fieldset>
   <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners, {r["lift"]} the style's edges and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
   <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-share>{ico("copy")}<span>Copy link</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
 </section>'''
@@ -511,6 +518,7 @@ def footer(rel):
   <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}quiz/">Which component fits?</a> is a short quiz on choosing. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
+<script src="{rel}assets/sunny/sunny-site.js?v={VER}" defer></script>
 '''
 
 
@@ -1414,6 +1422,8 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
+    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES, [t["name"] for t in templates.TEMPLATES])
+    sunny_facts.inject(OUT / "assets" / "sunny" / "knowledge.js", facts)
     (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
     (OUT / "assets" / "search.json").write_text(json.dumps(search_index(comps_all), ensure_ascii=False, separators=(",", ":")))
     write_tokens()
@@ -1458,8 +1468,12 @@ def main(argv):
     if not only:
         write_package(comps_all)
         write_kit(comps_all)
+        sunny_facts.write(OUT, facts)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
+    drift = sync_sunny.stale()
+    if drift:
+        print("Sunny: the engine copies differ from portfolio-motion (" + ", ".join(drift) + "): run tools/sync_sunny.py, then build again")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,28 @@
+/* Sunny on UI Gallery: where the portfolio's companion docks in the gallery frame. The rest is sunny.css, unchanged.
+   The gallery is full width, so sunny.js gives the dock its smallest size (64px) and phones get the edge tab. */
+
+/* sunny.css reads the portfolio's tokens; here they are the gallery's, so the Ask panel follows its light and dark */
+.sunny, .puppy, .ask { --ink: var(--fg); --card: var(--bg); --surface: var(--bg-2); }
+.ask :is(.ask__status, .ask__link, .ask__note, .ask__clear, .ask__sys) { font-family: "Geist Mono", ui-monospace, monospace; }
+.ask :is(.ask__chip, .ask__input, .ask__btn, .ask__retry, .ask__close) { font-family: Geist, system-ui, sans-serif; }
+[data-theme="dark"] .ask__link { background: var(--bg-2); }
+
+/* under the theme panel (70) and the toast (80); the Ask panel (75) still opens over the page */
+.sunny { z-index: 66; }
+.puppy { z-index: 65; }
+
+/* no extra page padding: only the footer makes room, so its last line is never under Sunny */
+html.has-sunny body { padding-bottom: 0; }
+html.has-sunny .foot { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+html.has-sunny.dock-tab .foot { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+
+/* Mascot: Off in the theme panel */
+html.no-sunny .sunny, html.no-sunny .puppy, html.no-sunny .ask, html.no-sunny .sun-rain { display: none !important; }
+
+/* out of the way while the phone menu sheet is open (the page behind it is inert) */
+html.ug-menu .sunny, html.ug-menu .puppy, html.ug-menu .ask, .ug-menu .sunny, .ug-menu .puppy, .ug-menu .ask { visibility: hidden; }
+
+/* the gallery's focus ring on Sunny's own controls */
+.sunny__ask:focus-visible, .sunny__nap:focus-visible, .ask button:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+
+@media print { .sunny, .puppy, .ask { display: none !important; } }

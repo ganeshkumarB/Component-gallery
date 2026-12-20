@@ -1,0 +1,41 @@
+/* UI Gallery · Rating · Hearts · https://gallery.ganeshuxcraft.in/rating/#look-hearts */
+.rate-hearts { --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.rate-hearts__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.rate-hearts__legend + * { clear: both; }
+.rate-hearts__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rate-hearts__stars { display: inline-flex; }
+.rate-hearts__option { position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: calc(4px * var(--rounding, 1)); cursor: pointer; }
+.rate-hearts__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.rate-hearts__text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rate-hearts__star { display: block; flex: none; box-sizing: content-box; width: var(--_star); height: var(--_star); fill: transparent; stroke: var(--muted, #666e7b); stroke-width: 1.5; stroke-linejoin: round; transition: fill .15s, stroke .15s, scale .15s; }
+.rate-hearts__option:has(.rate-hearts__input:checked) .rate-hearts__star, .rate-hearts__option:has(~ .rate-hearts__option .rate-hearts__input:checked) .rate-hearts__star, .rate-hearts__fill .rate-hearts__star { fill: light-dark(#e11d48, #fb7185); stroke: light-dark(#e11d48, #fb7185); }
+.rate-hearts__stars:hover:not(:has(.rate-hearts__input:disabled)) .rate-hearts__option .rate-hearts__star { fill: transparent; stroke: var(--muted, #666e7b); }
+.rate-hearts__stars:hover:not(:has(.rate-hearts__input:disabled)) .rate-hearts__option:hover .rate-hearts__star, .rate-hearts__stars:hover:not(:has(.rate-hearts__input:disabled)) .rate-hearts__option:has(~ .rate-hearts__option:hover) .rate-hearts__star { fill: light-dark(#e11d48, #fb7185); stroke: light-dark(#e11d48, #fb7185); }
+.rate-hearts__option:active:not(:has(.rate-hearts__input:disabled)) .rate-hearts__star { scale: .85; }
+.rate-hearts__option:has(.rate-hearts__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.rate-hearts__option:has(.rate-hearts__input:disabled), .rate-hearts__none:has(.rate-hearts__input:disabled) { cursor: not-allowed; opacity: .5; }
+.rate-hearts__words { color: var(--muted, #666e7b); font-size: 13px; }
+.rate-hearts__word { display: none; }
+.rate-hearts__row:has(.rate-hearts__option:nth-child(1) .rate-hearts__input:checked) .rate-hearts__word:nth-child(1) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-hearts__row:has(.rate-hearts__option:nth-child(2) .rate-hearts__input:checked) .rate-hearts__word:nth-child(2) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-hearts__row:has(.rate-hearts__option:nth-child(3) .rate-hearts__input:checked) .rate-hearts__word:nth-child(3) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-hearts__row:has(.rate-hearts__option:nth-child(4) .rate-hearts__input:checked) .rate-hearts__word:nth-child(4) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-hearts__row:has(.rate-hearts__option:nth-child(5) .rate-hearts__input:checked) .rate-hearts__word:nth-child(5) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-hearts__none { position: relative; display: inline-flex; align-items: center; min-height: 24px; color: var(--muted, #666e7b); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.rate-hearts__none:hover { color: var(--fg, #111318); }
+.rate-hearts__none:has(.rate-hearts__input:checked) { color: var(--fg, #111318); text-decoration: none; }
+.rate-hearts__input:focus-visible + .rate-hearts__nonetext { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(2px * var(--rounding, 1)); }
+.rate-hearts__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.rate-hearts__hint--error { color: var(--danger, #b42318); font-weight: 500; }
+.rate-hearts:has(.rate-hearts__hint--error) .rate-hearts__star { stroke: var(--danger, #b42318); }
+.rate-hearts--display { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.rate-hearts__meter { position: relative; display: inline-flex; flex: none; }
+.rate-hearts__track, .rate-hearts__fill { display: flex; }
+.rate-hearts__meter .rate-hearts__star { padding: var(--_pad); }
+.rate-hearts__fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--_v) / 5 * 100%); overflow: hidden; }
+.rate-hearts__value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rate-hearts__count { color: var(--muted, #666e7b); }
+.rate-hearts--s { --_star: 18px; --_pad: 3px; font-size: 13px; }
+.rate-hearts--l { --_star: 32px; --_pad: 6px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .rate-hearts__star { transition: none; } .rate-hearts__option:active:not(:has(.rate-hearts__input:disabled)) .rate-hearts__star { scale: none; } }
+@media (forced-colors: active) { .rate-hearts__star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; } .rate-hearts__option:has(.rate-hearts__input:checked) .rate-hearts__star, .rate-hearts__option:has(~ .rate-hearts__option .rate-hearts__input:checked) .rate-hearts__star, .rate-hearts__fill .rate-hearts__star, .rate-hearts__stars:hover:not(:has(.rate-hearts__input:disabled)) .rate-hearts__option:hover .rate-hearts__star, .rate-hearts__stars:hover:not(:has(.rate-hearts__input:disabled)) .rate-hearts__option:has(~ .rate-hearts__option:hover) .rate-hearts__star { fill: Highlight; stroke: Highlight; } .rate-hearts__option { forced-color-adjust: none; border-block-end: 2px solid transparent; } .rate-hearts__option:has(.rate-hearts__input:checked) { border-block-end-color: Highlight; } .rate-hearts__option:has(.rate-hearts__input:focus-visible) { outline-color: CanvasText; } }

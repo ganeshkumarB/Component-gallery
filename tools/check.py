@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -189,6 +189,21 @@ COMPLETE = {
         states={"default", "none", "hover", "focus", "pressed", "disabled"},
         edges={"long-label", "translation", "rtl", "arrow-keys", "segmented-or-tabs", "segmented-or-radios", "icon-only", "equal-width",
                "many-options", "narrow", "disabled-option", "applies-now", "not-colour", "forced-colors", "reduced-motion"},
+    ),
+    "searchbar": dict(
+        states={"default", "filled", "hover", "focus", "disabled", "loading", "noresults"},
+        edges={"long-label", "translation", "rtl", "label", "clear", "submit", "suggestions", "highlight", "announce",
+               "loading", "no-results", "scope", "shortcut", "forced-colors", "reduced-motion"},
+    ),
+    "carousel": dict(
+        states={"default", "hover", "focus", "pressed", "playing", "paused", "loading"},
+        edges={"long-title", "translation", "rtl", "autoplay", "keyboard", "screen-reader", "announce", "swipe", "ends",
+               "many-slides", "hidden-content", "loading", "narrow", "forced-colors", "reduced-motion"},
+    ),
+    "rating": dict(
+        states={"default", "none", "hover", "focus", "pressed", "disabled", "error"},
+        edges={"long-label", "translation", "rtl", "arrow-keys", "no-default", "required", "clear", "words", "half-points",
+               "read-only", "count", "touch", "not-colour", "forced-colors", "reduced-motion"},
     ),
     "chips": dict(
         states={"default", "none", "hover", "focus", "pressed", "disabled"},

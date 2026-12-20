@@ -543,26 +543,29 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
+    grp = B.group_of(comp["slug"])
+    crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
     title = f'{comp["name"]} · {len(all_styles)} styles, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
-  <h1 class="head__title cp__title">{esc(comp["name"])}</h1>
-  <aside class="rail" aria-label="About {esc(comp["name"])}">
+  <header class="head head--complete cph">
+    <nav class="cph__crumbs" aria-label="Breadcrumb">{crumbs}</nav>
+    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1>{download}</div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
-    {download}
-    <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-    <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label>
-    <p class="head__meta">{"".join(meta)}</p>
-  </aside>
+    <div class="head__base">
+      <ul class="head__stats" aria-label="Coverage">{stats}</ul>
+      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+    </div>
+  </header>
   <div class="tabsbar" data-tabsbar>
     {back_row}
     <nav class="jump" aria-label="Sections" data-jump>{jump}</nav>
   </div>
 
   <div class="styles-grid" id="looks" data-styles-grid>
-    <h2 class="sr">Styles</h2>
+    <h2 class="pane__title">Styles <span class="pane__n">{len(all_styles)}</span></h2>
     <ul class="{grid_cls(all_styles)}" aria-label="{esc(comp["name"])} styles">
 {all_cards}
     </ul>
@@ -574,7 +577,7 @@ def page(comp, comps, B):
   <div class="panes">
 {fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
-<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="looks";if(/^(look|style)-/.test(s[0])){{if(/^(states|edges|guidelines)$/.test(s[1]||""))t=s[1]}}else{{var e=h&&document.getElementById(h),p=e&&e.closest("[data-pane]");if(p)t=p.id}}document.getElementById("main").dataset.tab=t}})()</script>
+<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="all";if(/^(look|style)-/.test(s[0])){{t=/^(states|edges|guidelines)$/.test(s[1]||"")?s[1]:"looks"}}document.getElementById("main").dataset.tab=t}})()</script>
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}

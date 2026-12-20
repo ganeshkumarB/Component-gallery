@@ -353,6 +353,7 @@ def sidebar(rel, comps, current=None):
     is_comp = any(c["slug"] == current for c in comps)
     return f'''<header class="nav{" nav--rail" if is_comp else ""}">
   <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, all components">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
+  <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
     <a class="side__btn side__saved nav__wide" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link{ccur}>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
@@ -370,7 +371,6 @@ def sidebar(rel, comps, current=None):
 </div>
 <div class="nav__scrim" data-menu-scrim hidden></div>
 <div class="shell__main">
-{topbar(rel, comps, current)}
 {search_dialog(rel)}
 {theme_panel(rel, comps)}
 '''
@@ -606,10 +606,10 @@ def tile(comp, s, open_href="", view_href=""):
     copy = (f'<button class="act" type="button" data-copy="both" data-for="{sid}" aria-label="Copy HTML and CSS of {nm}" '
             f'title="Copy HTML and CSS">{ico("copy")}</button>')
     if open_href:
-        name = f'<a class="card__open" href="{esc(open_href)}" data-open-look="{sid}">{nm}</a>'
+        name = f'<button class="card__open" type="button" data-grow="{sid}" data-href="{esc(open_href)}" aria-expanded="false">{nm}</button>'
         acts = copy
     else:
-        name = (f'<a class="card__view" href="{esc(view_href)}" data-open-look="{sid}">{nm}</a>' if view_href else
+        name = (f'<button class="card__view" type="button" data-grow="{sid}" data-href="{esc(view_href)}" aria-expanded="false">{nm}</button>' if view_href else
                 f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>')
         acts = (f'<button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
                 f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      {replay(s)}'

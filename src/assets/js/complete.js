@@ -269,7 +269,7 @@
     var had = !!big; shrink(false);
     big = card; var id = card.dataset.id, b = $("[data-grow]", card), st = UG.styles[id] || {};
     card.dataset.name = b.textContent;
-    card.classList.add("is-big"); card.style.setProperty("--span", spanOf(card)); b.setAttribute("aria-expanded", "true");
+    card.style.setProperty("--span", 1); card.classList.add("is-big"); card.style.setProperty("--span", spanOf(card));  /* measured at one column (the CSS default span is 2) */ b.setAttribute("aria-expanded", "true");
     var cells = UG.inspect && UG.inspect.cells ? UG.inspect.cells(id) : [];
     var nav = document.createElement("span"); nav.className = "grow__nav";
     nav.innerHTML = '<button class="act" type="button" data-grow-step="-1" aria-label="Previous style">' + ICO.l + '</button><button class="act" type="button" data-grow-step="1" aria-label="Next style">' + ICO.r +

@@ -1582,7 +1582,7 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .page--complete:has(> [data-insp-view]:not([hidden])) > .cph { display: none; }
 
 /* the section links stay at the top of the page as it scrolls */
-.ug-js .page--complete > .tabsbar { position: sticky; top: var(--ug-nav); z-index: 20; margin: 0 calc(-1 * var(--ug-pad, 16px)); padding: 0 var(--ug-pad, 16px); background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ug-js .page--complete > .tabsbar { position: sticky; top: var(--ug-nav); z-index: 20; margin: 0 -16px; padding: 0 16px; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .page--complete[data-tab="all"] .jump a[aria-current="true"] { color: var(--fg); }
 .page--complete[data-tab="all"] .jump a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fg); }
 @media (forced-colors: active) { .page--complete[data-tab="all"] .jump a[aria-current="true"]::after { background: Highlight; } }
@@ -1621,3 +1621,4 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 @media (max-width: 700px) { .grow__acts { margin-left: 0; } .card--tile.is-big > .canvas { min-height: 220px; } }
 @media (prefers-reduced-motion: reduce) { .tb a { transition: none; } }
 @media (forced-colors: active) { .tb a[aria-current], .grow__states button[aria-checked="true"] { outline: 2px solid Highlight; } }
+@media (min-width: 1024px) { .ug-js .page--complete > .tabsbar { margin-inline: calc(-1 * var(--ug-pad)); padding-inline: var(--ug-pad); } }  /* wide: the section bar spans the column gutter */

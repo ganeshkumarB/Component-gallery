@@ -84,7 +84,7 @@ const EVAL = String.raw`(() => {
     else if (nm.startsWith("[placeholder]")) out.unnamed.push(where(el) + " placeholder-only " + tag(el));
     // WCAG 2.5.3: a visible text label must be part of the accessible name
     const al = el.getAttribute("aria-label"); const shown = plainText(el);
-    if (al && shown && el.matches(CONTROL) && /[a-z]{2}/i.test(shown) && missingWords(shown, al).length) out.labelInName.push(where(el) + " " + tag(el) + " shows \"" + shown.slice(0, 30) + "\", named \"" + al.slice(0, 30) + "\"");
+    if (al && shown && el.matches(CONTROL) && el.tagName !== "TEXTAREA" &&  /* a textarea's text is what was typed, not a label */ /[a-z]{2}/i.test(shown) && missingWords(shown, al).length) out.labelInName.push(where(el) + " " + tag(el) + " shows \"" + shown.slice(0, 30) + "\", named \"" + al.slice(0, 30) + "\"");
     const r = el.getBoundingClientRect(); const inline = el.tagName === "A" && getComputedStyle(el).display === "inline" && el.closest("p,li,td,dd");
     const srOnly = /inset\(50%\)|rect\(0/.test(getComputedStyle(el).clipPath + getComputedStyle(el).clip);  // visually hidden until focus (skip links)
     if (!inline && !srOnly && el.type !== "hidden" && !(el.tagName === "INPUT" && /^(checkbox|radio)$/.test(el.type) && el.labels && el.labels.length && el.labels[0].getBoundingClientRect().height >= 24)) {

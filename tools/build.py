@@ -82,9 +82,9 @@ GROUPS = [
     ("Surfaces", ["card", "carousel", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
-    ("Workflows", ["comments", "notifications", "inline", "permissions", "kanban"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -183,6 +183,8 @@ COMP_ICO = {
     "timeline": '<path d="M5 2.5v1.7M5 7.8v3.4M5 14.8v2.7M9 6h8M9 13h6"/><circle cx="5" cy="6" r="1.8"/><circle cx="5" cy="13" r="1.8"/>',
     "calendar": '<rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7.7 8v9M12.3 8v9M3 12.5h14"/>',
     # Workflows
+    "chat": '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h6A2.5 2.5 0 0 1 14 5.5v2A2.5 2.5 0 0 1 11.5 10H7l-3 2.5V10.3A2.5 2.5 0 0 1 3 8z"/><path d="M14 7.5h.5A2.5 2.5 0 0 1 17 10v2a2.5 2.5 0 0 1-1 2v2.5l-3-2h-2.5a2.5 2.5 0 0 1-2.4-1.8"/>',
+    "composer": '<rect x="2.5" y="5" width="15" height="10" rx="3"/><path d="M6 10h5M14 8.5 15.5 10 14 11.5"/>',
     "comments": '<path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3h-.5A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4z"/>',
     "notifications": '<path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5L16 15H4zM8.5 17.5h3"/>',
     "inline": '<path d="m3.5 16.5.8-3.6 9.3-9.3a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2l-9.3 9.3zM11.8 5.4l2.8 2.8"/>',

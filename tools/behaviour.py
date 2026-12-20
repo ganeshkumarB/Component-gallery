@@ -24,6 +24,7 @@ BEHAVIOUR = {
     "segmented": dict(keys="A native radio group under the segments: one tab stop, ← → move and choose, Space chooses the focused one."),
     "chips": dict(keys="Filter chips are native checkboxes (Space ticks), choice chips one radio group (one tab stop, arrow keys), action chips buttons. Input chips have a Remove button each; chips.js removes on Enter, Backspace or Delete and moves focus to the next."),
     "searchbar": dict(js="searchbar.js", keys="A labelled type=\"search\" field in a role=\"search\" form: Enter submits. searchbar.js adds Clear (focus returns to the field), Esc to close suggestions and then clear, and ↓ ↑ to move the highlighted suggestion while focus stays in the field; Enter picks it."),
+    "carousel": dict(js="carousel.js", keys="Real buttons, in order: Pause (with autoplay), Previous, the dots, Next, then each slide's link. Enter or Space on an arrow moves a slide, on a dot jumps to it, and carousel.js says the new position (“2 of 5”) in a polite status. Previous and Next stay focusable at the ends, marked aria-disabled. Focus or the pointer inside pauses autoplay; under reduced motion it starts paused."),
     "rating": dict(keys="Five native radios sharing one name: the rating is one tab stop, the arrow keys move and choose, Space chooses the focused point. A score is one named image, not a stop."),
     "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),

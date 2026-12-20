@@ -127,6 +127,7 @@ def look_css(L):
         f".{c}__option[hidden] {{ display: none; }}",
         f".{c}__option mark {{ background: transparent; color: inherit; font-weight: 700; }}",
         f".{c}__meta {{ margin-inline-start: auto; color: var(--muted, #666e7b); font-size: 12px; }}",
+        f'.{c}__option[aria-selected="true"] .{c}__meta {{ color: color-mix(in srgb, var(--muted, #666e7b) 60%, var(--fg, #111318)); }}',
         f".{c}__status {{ margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
         # sizes
         f".{c}--s {{ --_h: {L['h'] - 8}px; font-size: 13px; }}",

@@ -79,12 +79,12 @@ GROUPS = [
     ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
     ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
-    ("Surfaces", ["card", "table", "modal", "drawer", "alert", "toast"]),
+    ("Surfaces", ["card", "carousel", "table", "modal", "drawer", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
     ("Workflows", ["comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -152,6 +152,7 @@ COMP_ICO = {
     "radio": '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.5" fill="currentColor" stroke="none"/>',
     "toggle": '<rect x="2" y="5.5" width="16" height="9" rx="4.5"/><circle cx="13.5" cy="10" r="2"/>',
     "searchbar": '<circle cx="8.5" cy="8.5" r="5.5"/><path d="m17 17-4.2-4.2"/>',
+    "carousel": '<rect x="5" y="4" width="10" height="9" rx="1.5"/><path d="M2.5 6v5M17.5 6v5M8 16.5h.01M10 16.5h.01M12 16.5h.01"/>',
     "rating": '<path d="M10 2.8l2.1 4.4 4.8.7-3.5 3.3.9 4.8L10 13.7 5.7 16l.9-4.8-3.5-3.3 4.8-.7z"/>',
     "segmented": '<rect x="2" y="6" width="16" height="8" rx="2.5"/><rect x="3.5" y="7.5" width="6" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M13 10h2.5"/>',
     "chips": '<rect x="2" y="4" width="10" height="5" rx="2.5"/><rect x="8" y="11" width="10" height="5" rx="2.5"/><path d="m4.5 6.5 1.2 1.1L8 5.4"/>',

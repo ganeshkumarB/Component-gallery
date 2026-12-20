@@ -1,0 +1,21 @@
+/* UI Gallery · Carousel · Logo strip · https://gallery.ganeshuxcraft.in/carousel/#look-logos */
+.car-logos { display: grid; gap: 10px; width: 440px; max-width: 100%; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.car-logos__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.car-logos__title { margin: 0; color: var(--muted, #666e7b); }
+.car-logos__viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.car-logos__track { display: flex; width: max-content; animation: car-logos-drift 24s linear infinite; }
+.car-logos__list { display: flex; flex: none; align-items: center; gap: 36px; margin: 0; padding: 0 18px; list-style: none; }
+.car-logos__logo { color: var(--muted, #666e7b); font-size: 18px; line-height: 32px; white-space: nowrap; }
+.car-logos__viewport:hover .car-logos__track { animation-play-state: paused; }
+.car-logos:has(.car-logos__input:checked) .car-logos__track { animation-play-state: paused; }
+@keyframes car-logos-drift { to { translate: -50% 0; } }
+.car-logos__pause { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 8px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.car-logos__pause:hover { background: var(--bg-2, #f4f5f7); }
+.car-logos__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.car-logos__box { display: grid; place-items: center; width: 14px; height: 14px; border: 1.5px solid currentColor; border-radius: calc(4px * var(--rounding, 1)); }
+.car-logos__box svg { opacity: 0; }
+.car-logos__input:checked + .car-logos__box { background: var(--fg, #111318); color: var(--bg, #fff); border-color: var(--fg, #111318); }
+.car-logos__input:checked + .car-logos__box svg { opacity: 1; }
+.car-logos__pause:has(.car-logos__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .car-logos__viewport { mask-image: none; } .car-logos__track { width: auto; animation: none; } .car-logos__list { flex-wrap: wrap; flex: 1; gap: 8px 28px; padding: 0; } .car-logos__list + .car-logos__list, .car-logos__pause { display: none; } }
+@media (forced-colors: active) { .car-logos__input:checked + .car-logos__box { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }

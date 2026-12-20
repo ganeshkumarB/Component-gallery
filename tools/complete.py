@@ -131,6 +131,7 @@ GESTURES = {
     "radio": [("tap", "Tap", "Chooses the option and clears the one chosen before. The whole row or card is the target.")],
     "segmented": [("tap", "Tap", "Chooses a segment. Swiping along the control is not built in: tap the one you want.")],
     "searchbar": [("tap", "Tap", "Puts the cursor in the field and brings up the keyboard with a Search key; tap × to clear or a suggestion to pick it.")],
+    "carousel": [("swipe", "Swipe sideways", "Moves the track and it snaps to the next slide; the dots and counter follow. Tap an arrow or a dot to jump.")],
     "rating": [("tap", "Tap", "Chooses that point and fills the ones before it. Sliding a finger along the points is not built in: tap the one you mean.")],
     "chips": [("tap", "Tap", "Ticks a filter chip, chooses a choice chip, or runs an action. An input chip's × removes it."),
               ("swipe", "Swipe sideways", "A row set to Scroll moves sideways under your finger; rows that wrap don't scroll.")],

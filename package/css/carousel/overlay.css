@@ -1,0 +1,58 @@
+/* UI Gallery · Carousel · Overlay · https://gallery.ganeshuxcraft.in/carousel/#look-overlay */
+.car-overlay { --_n: 1; --_gap: 16px; position: relative; width: 640px; max-width: 100%; container-type: inline-size; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.car-overlay--1 { --_n: 1; }
+.car-overlay--2 { --_n: 2; }
+.car-overlay--3 { --_n: 3; }
+.car-overlay__title { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 22px; }
+.car-overlay__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--_n) - 1) * var(--_gap)) / var(--_n)); gap: var(--_gap); margin: -6px; padding: 6px; scroll-padding-inline: 6px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.car-overlay__track::-webkit-scrollbar { display: none; }
+.car-overlay__slide { min-width: 0; scroll-snap-align: start; }
+.car-overlay__card { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border-radius: calc(16px * var(--rounding, 1)); overflow: hidden; background: #111318; color: #ffffff; transition: box-shadow .15s, translate .15s; }
+.car-overlay__media { aspect-ratio: 16 / 10; background: linear-gradient(135deg, #4f46e5, #a855f7); }
+.car-overlay__slide:nth-child(5n+2) .car-overlay__media { background: linear-gradient(135deg, #0284c7, #16a34a); }
+.car-overlay__slide:nth-child(5n+3) .car-overlay__media { background: linear-gradient(135deg, #ea580c, #dc2626); }
+.car-overlay__slide:nth-child(5n+4) .car-overlay__media { background: linear-gradient(135deg, #0d9488, #0284c7); }
+.car-overlay__slide:nth-child(5n+5) .car-overlay__media { background: linear-gradient(135deg, #ca8a04, #ea580c); }
+.car-overlay__body { display: grid; gap: 2px; padding: 12px 14px 14px; }
+.car-overlay__name { color: inherit; font-weight: 600; line-height: 24px; text-decoration: none; }
+.car-overlay__name::after { content: ""; position: absolute; inset: 0; }
+.car-overlay__card:hover .car-overlay__name { text-decoration: underline; text-underline-offset: 2px; }
+.car-overlay__name:focus-visible { outline: none; }
+.car-overlay__card:has(.car-overlay__name:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.car-overlay__text { margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.car-overlay__bar { display: block; height: 10px; border-radius: calc(4px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); animation: car-overlay-pulse 1.4s ease-in-out infinite; }
+.car-overlay__bar + .car-overlay__bar { width: 70%; margin-top: 6px; }
+.car-overlay__card--loading .car-overlay__media { background: var(--bg-2, #f4f5f7); animation: car-overlay-pulse 1.4s ease-in-out infinite; }
+@keyframes car-overlay-pulse { 50% { opacity: .55; } }
+.car-overlay__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.car-overlay__dots { display: flex; flex-wrap: wrap; align-items: center; }
+.car-overlay__dot { display: grid; place-items: center; min-width: 24px; height: 24px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer; }
+.car-overlay__dot::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); transition: width .2s, background-color .2s, scale .2s; }
+.car-overlay__dot[aria-current="true"]::before { width: 20px; border-radius: calc(4px * var(--rounding, 1)); background: #ffffff; }
+.car-overlay__dot:hover::before { scale: 1.2; }
+.car-overlay__dot[hidden] { display: none; }
+.car-overlay__count { color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.car-overlay__arrow { display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin: 0; padding: 0; cursor: pointer; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #111318; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); transition: background-color .15s, opacity .15s, scale .1s; }
+.car-overlay__arrow:hover:not([aria-disabled="true"]) { background: #ffffff; }
+.car-overlay__arrow:active:not([aria-disabled="true"]) { scale: .94; }
+.car-overlay__arrow[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.car-overlay:dir(rtl) .car-overlay__arrow svg { scale: -1 1; }
+.car-overlay__rotate { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 0 12px 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.car-overlay__rotate:hover { background: var(--bg-2, #f4f5f7); }
+.car-overlay__arrow:focus-visible, .car-overlay__dot:focus-visible, .car-overlay__rotate:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.car-overlay__controls { position: absolute; inset-inline: 0; inset-block-end: 0; height: 0; margin: 0; }
+.car-overlay__card { justify-content: flex-end; min-height: 260px; }
+.car-overlay__media { position: absolute; inset: 0; aspect-ratio: auto; }
+.car-overlay__body { position: relative; padding: 48px 20px 44px; background: linear-gradient(transparent, rgba(0, 0, 0, .78) 45%); }
+.car-overlay__name { font-size: 18px; line-height: 24px; }
+.car-overlay__text { color: rgba(255, 255, 255, .88); }
+.car-overlay__prev, .car-overlay__next { position: absolute; inset-block-end: 130px; }
+.car-overlay__prev { inset-inline-start: 12px; }
+.car-overlay__next { inset-inline-end: 12px; }
+.car-overlay__dots { position: absolute; inset-inline: 0; inset-block-end: 10px; justify-content: center; }
+.car-overlay__count, .car-overlay__rotate { position: absolute; inset-block-end: 12px; inset-inline-end: 14px; color: #ffffff; }
+.car-overlay__rotate { inset-inline-end: auto; inset-inline-start: 14px; border-color: rgba(255, 255, 255, .7); background: rgba(0, 0, 0, .6); }
+.car-overlay__rotate:hover { background: rgba(0, 0, 0, .75); }
+@container (max-width: 480px) { .car-overlay__track { grid-auto-columns: 84%; } }
+@media (prefers-reduced-motion: reduce) { .car-overlay__track { scroll-behavior: auto; } .car-overlay__card, .car-overlay__arrow, .car-overlay__dot::before { transition: none; } .car-overlay__arrow:active:not([aria-disabled="true"]) { scale: none; } .car-overlay__bar, .car-overlay__card--loading .car-overlay__media { animation: none; } }
+@media (forced-colors: active) { .car-overlay__card { border: 1px solid CanvasText; } .car-overlay__arrow { border: 1px solid ButtonText; } .car-overlay__dot::before { forced-color-adjust: none; background: CanvasText; } .car-overlay__dot[aria-current="true"]::before { background: Highlight; } .car-overlay__card:has(.car-overlay__name:focus-visible) { outline-color: Highlight; } }

@@ -1,0 +1,47 @@
+/* UI Gallery · Carousel · Peek · https://gallery.ganeshuxcraft.in/carousel/#look-peek */
+.car-peek { --_n: 1; --_gap: 16px; position: relative; width: 640px; max-width: 100%; container-type: inline-size; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.car-peek--1 { --_n: 1; }
+.car-peek--2 { --_n: 2; }
+.car-peek--3 { --_n: 3; }
+.car-peek__title { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 22px; }
+.car-peek__track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--_n) - 1) * var(--_gap)) / var(--_n)); gap: var(--_gap); margin: -6px; padding: 6px; scroll-padding-inline: 6px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.car-peek__track::-webkit-scrollbar { display: none; }
+.car-peek__slide { min-width: 0; scroll-snap-align: start; }
+.car-peek__card { position: relative; display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border-radius: calc(14px * var(--rounding, 1)); overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); background: var(--bg, #fff); transition: box-shadow .15s, translate .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.car-peek__media { aspect-ratio: 16 / 10; background: linear-gradient(135deg, #4f46e5, #a855f7); }
+.car-peek__slide:nth-child(5n+2) .car-peek__media { background: linear-gradient(135deg, #0284c7, #16a34a); }
+.car-peek__slide:nth-child(5n+3) .car-peek__media { background: linear-gradient(135deg, #ea580c, #dc2626); }
+.car-peek__slide:nth-child(5n+4) .car-peek__media { background: linear-gradient(135deg, #0d9488, #0284c7); }
+.car-peek__slide:nth-child(5n+5) .car-peek__media { background: linear-gradient(135deg, #ca8a04, #ea580c); }
+.car-peek__body { display: grid; gap: 2px; padding: 12px 14px 14px; }
+.car-peek__name { color: inherit; font-weight: 600; line-height: 24px; text-decoration: none; }
+.car-peek__name::after { content: ""; position: absolute; inset: 0; }
+.car-peek__card:hover .car-peek__name { text-decoration: underline; text-underline-offset: 2px; }
+.car-peek__name:focus-visible { outline: none; }
+.car-peek__card:has(.car-peek__name:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.car-peek__text { margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.car-peek__bar { display: block; height: 10px; border-radius: calc(4px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); animation: car-peek-pulse 1.4s ease-in-out infinite; }
+.car-peek__bar + .car-peek__bar { width: 70%; margin-top: 6px; }
+.car-peek__card--loading .car-peek__media { background: var(--bg-2, #f4f5f7); animation: car-peek-pulse 1.4s ease-in-out infinite; }
+@keyframes car-peek-pulse { 50% { opacity: .55; } }
+.car-peek__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.car-peek__dots { display: flex; flex-wrap: wrap; align-items: center; }
+.car-peek__dot { display: grid; place-items: center; min-width: 24px; height: 24px; margin: 0; padding: 0 2px; border: 0; background: transparent; cursor: pointer; }
+.car-peek__dot::before { content: ""; display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted, #666e7b); transition: width .2s, background-color .2s, scale .2s; }
+.car-peek__dot[aria-current="true"]::before { background: var(--accent, #2f62e8); scale: 1.25; }
+.car-peek__dot:hover::before { scale: 1.2; }
+.car-peek__dot[hidden] { display: none; }
+.car-peek__count { color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.car-peek__arrow { display: grid; place-items: center; flex: none; width: 36px; height: 36px; margin: 0; padding: 0; cursor: pointer; border: 1px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); color: var(--fg, #111318); transition: background-color .15s, opacity .15s, scale .1s; box-shadow: var(--lift, 0 0 #0000); }
+.car-peek__arrow:hover:not([aria-disabled="true"]) { background: var(--bg-2, #f4f5f7); }
+.car-peek__arrow:active:not([aria-disabled="true"]) { scale: .94; }
+.car-peek__arrow[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.car-peek:dir(rtl) .car-peek__arrow svg { scale: -1 1; }
+.car-peek__rotate { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0; padding: 0 12px 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.car-peek__rotate:hover { background: var(--bg-2, #f4f5f7); }
+.car-peek__arrow:focus-visible, .car-peek__dot:focus-visible, .car-peek__rotate:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.car-peek__controls { justify-content: center; }
+.car-peek:not(.car-peek--2):not(.car-peek--3) .car-peek__track { grid-auto-columns: 84%; }
+@container (max-width: 480px) { .car-peek__track { grid-auto-columns: 84%; } }
+@media (prefers-reduced-motion: reduce) { .car-peek__track { scroll-behavior: auto; } .car-peek__card, .car-peek__arrow, .car-peek__dot::before { transition: none; } .car-peek__arrow:active:not([aria-disabled="true"]) { scale: none; } .car-peek__bar, .car-peek__card--loading .car-peek__media { animation: none; } }
+@media (forced-colors: active) { .car-peek__card { border: 1px solid CanvasText; } .car-peek__arrow { border: 1px solid ButtonText; } .car-peek__dot::before { forced-color-adjust: none; background: CanvasText; } .car-peek__dot[aria-current="true"]::before { background: Highlight; } .car-peek__card:has(.car-peek__name:focus-visible) { outline-color: Highlight; } }

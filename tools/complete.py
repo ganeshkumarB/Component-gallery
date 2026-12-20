@@ -404,10 +404,9 @@ def page(comp, comps, B):
         narrow = " edge__demo--narrow" if any(m.get("width") for m in e["ms"]) else ""
         def stack(L):
             return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
-        tpls = "".join(f'<template data-look="{L["id"]}">{stack(L)}</template>' for L in looks)
         span = " edge--wide" if e.get("wide") else ""  # demos that need the full row, like an open submenu
         edge_items.append(f'''<li class="edge{span}" id="edge-{e["id"]}">
-  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div>{tpls}</div>
+  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div></div>
   <div class="edge__body">
     <h3 class="edge__title">{esc(e["title"])}</h3>
     <p class="edge__rule">{esc(e["rule"])}</p>
@@ -459,6 +458,9 @@ def page(comp, comps, B):
                    content={x["id"]: x["m"] for x in inspect_content},
                    controls={k["id"]: {o["id"]: o["m"] for o in k["options"]} for k in controls},
                    jsParts=js["parts"] if js else [],
+                   # FG-24A: edge cases and the anatomy in another look are drawn on demand by the renderer (held to
+                   # render() by check.py), not shipped as a template of every case in every look
+                   edges={e["id"]: e["ms"] for e in edges}, anatomy=M.ANATOMY_DEMO,
                    free={s["id"]: free_meta(comp, s, B) for s in free})
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
 
@@ -511,7 +513,6 @@ def page(comp, comps, B):
       <label class="state"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
     <ul class="edges">{"".join(edge_items)}</ul>
 '''
-    anat_tpls = "".join(f'<template data-look="{L["id"]}">{B.demo(M.render(L, full, uid()))}</template>' for L in looks)
     guide_body = f'''    <div class="gl gl--style" data-style-note hidden><h3 class="sub"><span data-style-note-name></span><span class="sub__note">About this style</span></h3><p class="gl__about" data-style-note-text></p></div>
 {a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
       <h3 class="sub">When to use</h3>
@@ -523,7 +524,7 @@ def page(comp, comps, B):
     <div class="gl" id="anatomy">
       <h3 class="sub">Anatomy <span class="sub__note">Point at a part to find it.</span></h3>
       <div class="anat">
-        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" data-base="{prefix}-" data-look="{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}{anat_tpls}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
+        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" data-base="{prefix}-" data-look="{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
         <ol class="anat__list">{anat}</ol>
       </div>
     </div>

@@ -20,11 +20,22 @@
     return html.replace(/<dialog\b/g, "<dialog open").replace(/ autofocus(?=[\s>])/g, "").replace(/<h([1-6])\b/g, '<h$1 role="presentation"');
   }
 
-  function show(canvas, tpl) {
-    var spec = $(".specimen", canvas);
-    spec.innerHTML = tpl.innerHTML;
-    if (tpl.dataset.force) spec.dataset.force = tpl.dataset.force; else delete spec.dataset.force;
+  /* FG-24A: an edge case or the anatomy in another look, drawn on demand by the component's renderer (check.py holds
+     it to render(), case by case), not shipped as a template of every case in every look. Ids and field names get a
+     suffix, as in States, so every drawing is unique on the page. */
+  var RD = null, LOOKDATA = {}, lkN = 0;
+  function redraw(canvas, id, ms) {
+    var I0 = UG.inspect;
+    if (!RD && I0 && I0.model && window.UGRender && UGRender[UG.component]) {
+      RD = UGRender[UG.component](I0.model);
+      I0.model.looks.forEach(function (L) { LOOKDATA[L.id] = L; });
+    }
+    var L = LOOKDATA[id], spec = $(".specimen", canvas); if (!RD || !L || !spec) return false;
+    lkN++;
+    spec.innerHTML = ms.map(function (m, i) { return asDemo(scopeIds(RD.render(L, m), "lk" + lkN + "-" + i)); }).join("");
+    delete spec.dataset.force;
     rewire();
+    return true;
   }
   /* redrawn specimens are new elements: let the component's script (tabs.js) wire them as it does on load */
   function rewire() { if (window.UGTabs) UGTabs.init(); if (window.UGMenu) UGMenu.init(); if (window.UGTooltip) UGTooltip.init(); if (window.UGSelect) UGSelect.init(); if (window.UGPalette) UGPalette.init(); if (window.UGTree) UGTree.init(); if (window.UGDatepicker) UGDatepicker.init(); if (window.UGTime) UGTime.init(); if (window.UGCalendar) UGCalendar.init(); if (window.UGToolbar) UGToolbar.init(); }
@@ -90,7 +101,7 @@
     var nw = function (i) { return ids[i] ? i + "--" + tag : i; };
     return html.replace(/(\sname=")([^"]+)(")/g, function (_, a, b, c) { return a + b + "--" + tag + c; })
       .replace(/(\sid=")([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; })
-      .replace(/(\s(?:for|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|aria-owns|aria-errormessage|aria-details|aria-flowto|list|form|headers|popovertarget|commandfor)=")([^"]*)(")/g,
+      .replace(/(\s(?:for|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|aria-owns|aria-errormessage|aria-details|aria-flowto|list|form|headers|popovertarget|commandfor|data-option)=")([^"]*)(")/g,
         function (_, a, b, c) { return a + b.split(/\s+/).map(nw).join(" ") + c; })
       .replace(/(\shref="#)([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; });
   };
@@ -498,8 +509,10 @@
   /* ---- edge cases in any look */
   var pick = $("[data-edge-look]");
   if (pick) pick.addEventListener("change", function () {
-    $$(".edge__demo").forEach(function (canvas) {
-      var tpl = $('template[data-look="' + pick.value + '"]', canvas); if (tpl) show(canvas, tpl);
+    var E = (UG.inspect && UG.inspect.edges) || {};
+    $$(".edges > li.edge[id^='edge-']").forEach(function (li) {
+      var ms = E[li.id.slice(5)], canvas = $(".edge__demo", li);
+      if (ms && canvas) redraw(canvas, pick.value, ms);
     });
   });
 
@@ -549,9 +562,11 @@
     place();
     /* the anatomy in another look (the open one), or back in the page's own */
     UG.anat = function (id) {
-      var look = id || demo.dataset.look, tpl = $('template[data-look="' + look + '"]', demo);
-      if (!tpl || (demo.dataset.now || demo.dataset.look) === look) return;
-      demo.dataset.now = look; pre = demo.dataset.base + look; outline(null); show(demo, tpl); place();
+      var look = id || demo.dataset.look, A = UG.inspect && UG.inspect.anatomy;
+      if (!A || (demo.dataset.now || demo.dataset.look) === look) return;
+      outline(null);
+      if (!redraw(demo, look, [A])) return;
+      demo.dataset.now = look; pre = demo.dataset.base + look; place();
     };
   }
 

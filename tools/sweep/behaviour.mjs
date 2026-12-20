@@ -461,6 +461,55 @@ const CASES = {
     return out;
   },
 
+  // FG-24A: page weight. Edge cases and the anatomy are drawn in another look on demand by the component's renderer
+  // (the one check.py holds to render()), not shipped as a prebuilt copy of every case in every look. Every page stays
+  // under 3 MB, and picking a look still redraws every edge case and the anatomy, with unique ids.
+  async "look-on-demand"(pg) {
+    const out = [], MAX = 3e6, comps = COMPONENTS();
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const heavy = [];
+    for (const slug of comps) {
+      const r = await pg.evaluate(`(async () => {
+        const t = await (await fetch("../${slug}/index.html")).text();
+        return { bytes: new TextEncoder().encode(t).length, tpl: (t.match(/<template data-look=/g) || []).length };
+      })()`, true);
+      if (r.bytes > MAX || r.tpl) heavy.push(`${slug} ${(r.bytes / 1e6).toFixed(2)} MB, ${r.tpl} look templates`);
+    }
+    out.push({ look: "every page", pass: !heavy.length, detail: heavy.length ? heavy.slice(0, 6).join("; ") + (heavy.length > 6 ? ` (+${heavy.length - 6})` : "") : `${comps.length} pages under 3 MB, no look templates` });
+    for (const slug of comps) {
+      await pg.goto(BASE + slug + "/index.html", 300);
+      out.push(await pg.evaluate(`(async () => {
+        const pick = document.querySelector("[data-edge-look]"), anat = document.querySelector(".anat__demo");
+        if (!pick) return { look: "${slug}", pass: true, detail: "no edge cases" };
+        const looks = [...pick.options].map(o => o.value), bad = [];
+        for (const look of [looks[looks.length - 1], looks[0]]) {
+          pick.value = look; pick.dispatchEvent(new Event("change"));
+          const base = anat ? anat.dataset.base : "";
+          document.querySelectorAll(".edges > li.edge .edge__demo").forEach(cv => {
+            const sp = cv.querySelector(".specimen");
+            if (!sp || !sp.children.length) bad.push(look + ": " + cv.closest("li").id + " empty");
+            else if (base && !sp.querySelector("." + base + look)) bad.push(look + ": " + cv.closest("li").id + " not in this look");
+          });
+          if (anat && window.UG && UG.anat) {
+            UG.anat(look === anat.dataset.look ? "" : look);
+            const sp = anat.querySelector(".specimen");
+            if (!sp || !sp.querySelector("." + base + look)) bad.push(look + ": anatomy not in this look");
+          }
+          const seen = {}, dup = [];
+          document.querySelectorAll("[id]").forEach(el => { if (seen[el.id]) dup.push(el.id); seen[el.id] = 1; });
+          if (dup.length) bad.push(look + ": duplicate ids " + dup.slice(0, 3).join(", "));
+          const lost = [];  /* a redrawn demo's references still reach their targets (a Select chip's data-option, say) */
+          document.querySelectorAll(".edges .specimen [for], .edges .specimen [aria-controls], .edges .specimen [data-option], .anat__demo [for], .anat__demo [aria-controls], .anat__demo [data-option]").forEach(el => {
+            ["for", "aria-controls", "data-option"].forEach(a => { const v = el.getAttribute(a); if (v && v.split(" ").some(i => !document.getElementById(i))) lost.push(a + "=" + v); });
+          });
+          if (lost.length) bad.push(look + ": references with no target " + lost.slice(0, 3).join(", "));
+        }
+        return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : looks.length + " looks; edges and anatomy follow the pick" };
+      })()`, true));
+    }
+    return out;
+  },
+
   // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
   // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
   async "script-robustness"(pg) {

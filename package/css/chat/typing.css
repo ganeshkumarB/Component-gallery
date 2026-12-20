@@ -1,0 +1,18 @@
+/* UI Gallery · Chat bubbles · Typing indicator · https://gallery.ganeshuxcraft.in/chat/#look-typing */
+.chat-typing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; box-sizing: border-box; width: 420px; max-width: 100%; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.chat-typing__who { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+.chat-typing__faces { display: flex; flex: none; }
+.chat-typing__face { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-2, #f4f5f7); box-shadow: 0 0 0 2px var(--bg, #ffffff); color: var(--fg, #111318); font-size: 10px; font-weight: 600; }
+.chat-typing__face + .chat-typing__face { margin-inline-start: -6px; }
+.chat-typing__dots { display: inline-flex; flex: none; gap: 3px; }
+.chat-typing__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: chat-typing-dot 1.2s ease-in-out infinite; }
+.chat-typing__dot:nth-child(2) { animation-delay: .15s; }
+.chat-typing__dot:nth-child(3) { animation-delay: .3s; }
+@keyframes chat-typing-dot { 0%, 60%, 100% { opacity: .45; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+.chat-typing__jump { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 32px; padding-inline: 10px 12px; border: 0; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.chat-typing__jump:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.chat-typing__jump:active { transform: translateY(1px); }
+.chat-typing__jump:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chat-typing__jump:disabled { opacity: .5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .chat-typing__dot { animation: none; } .chat-typing__dot:nth-child(2) { opacity: .7; } .chat-typing__jump { transition: none; } .chat-typing__jump:active { transform: none; } }
+@media (forced-colors: active) { .chat-typing__dot { forced-color-adjust: none; background: CanvasText; } .chat-typing__jump { border: 1px solid ButtonText; } }

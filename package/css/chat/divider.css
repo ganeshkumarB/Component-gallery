@@ -1,0 +1,14 @@
+/* UI Gallery · Chat bubbles · Day divider + unread line · https://gallery.ganeshuxcraft.in/chat/#look-divider */
+.chat-divider { display: grid; gap: 8px; box-sizing: border-box; width: 420px; max-width: 100%; margin: 0; padding: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; list-style: none; }
+.chat-divider__day, .chat-divider__new { display: flex; align-items: center; gap: 12px; margin-block-start: 8px; }
+.chat-divider__day::before, .chat-divider__day::after, .chat-divider__new::after { content: ""; flex: 1 1 0; border-block-start: 1px solid var(--line, #e5e7eb); }
+.chat-divider__label { margin: 0; padding: 2px 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.chat-divider__new { color: var(--accent, #2f62e8); font-size: 12px; font-weight: 700; }
+.chat-divider__new::after { order: 1; border-block-start: 1px solid var(--accent, #2f62e8); }
+.chat-divider__mark { order: 2; display: inline-flex; align-items: center; min-height: 24px; padding-inline: 6px; border: 0; border-radius: calc(4px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; cursor: pointer; }
+.chat-divider__mark:hover { text-decoration-thickness: 2px; }
+.chat-divider__mark:active { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, transparent); }
+.chat-divider__mark:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chat-divider__mark:disabled { opacity: .5; cursor: not-allowed; }
+.chat-divider__msg b { margin-inline-end: 6px; }
+@media (forced-colors: active) { .chat-divider__day::before, .chat-divider__day::after, .chat-divider__new::after { border-color: CanvasText; } .chat-divider__label { border-color: CanvasText; } }

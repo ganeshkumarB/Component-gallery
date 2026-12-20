@@ -1,0 +1,27 @@
+/* UI Gallery · Message composer · Formatting toolbar · https://gallery.ganeshuxcraft.in/composer/#look-format */
+.compose-format { --_k: var(--density, 1); position: relative; box-sizing: border-box; width: 480px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.compose-format__box { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; padding: calc(4px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); transition: border-color .15s, box-shadow .15s; box-shadow: var(--lift, 0 0 #0000); }
+.compose-format__box:hover { border-color: var(--fg, #111318); }
+.compose-format__box:focus-within { border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8); }
+.compose-format__field { flex: 1 1 100%; box-sizing: border-box; min-width: 0; min-height: calc(2 * 20px + 12px * var(--_k)); max-height: calc(10 * 20px + 12px * var(--_k)); margin: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; line-height: 20px; resize: none; overflow-y: auto; field-sizing: content; }
+.compose-format__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.compose-format__field:focus-visible { outline: none; }
+.compose-format__tools { display: flex; flex: 1 1 100%; align-items: center; gap: 2px; }
+.compose-format__tool { display: grid; flex: none; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.compose-format__tool:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.compose-format__send { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 32px; margin: 0; margin-inline-start: auto; padding: 0 calc(12px * var(--_k)); border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.compose-format__send:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.compose-format__send:active { scale: .96; }
+.compose-format:has(.compose-format__field:placeholder-shown) .compose-format__send, .compose-format__send[aria-disabled="true"] { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); cursor: not-allowed; scale: none; }
+.compose-format__tool:focus-visible, .compose-format__send:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.compose-format:dir(rtl) .compose-format__sendicon { scale: -1 1; }
+.compose-format__bar { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 2px; padding-block-end: 4px; border-block-end: 1px solid var(--line, #e5e7eb); }
+.compose-format__fmt { display: grid; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.compose-format__fmt:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.compose-format__fmt:active { background: color-mix(in srgb, var(--fg, #111318) 14%, transparent); }
+.compose-format__fmt[aria-pressed="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff)); color: var(--fg, #111318); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
+.compose-format__fmt:disabled { opacity: .5; cursor: not-allowed; }
+.compose-format__fmt:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.compose-format__hint { margin: 6px 2px 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .compose-format__box { transition: none; } .compose-format__send:active { scale: none; } }
+@media (forced-colors: active) { .compose-format__box { border: 1px solid CanvasText; } .compose-format__box:focus-within { outline: 2px solid Highlight; } .compose-format__fmt[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }

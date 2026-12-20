@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -30,6 +30,16 @@ def strip_comments(css):
 
 # The completeness standard: what a complete component's page must demonstrate.
 COMPLETE = {
+    "popover": dict(
+        states={"default", "hover", "focus", "open", "pressed", "disabled", "loading"},
+        edges={"long-content", "translation", "rtl", "placement", "flip", "scroll-container", "nested", "focus-return",
+               "light-dismiss", "esc", "mobile-sheet", "narrow", "announce", "forced-colors", "reduced-motion"},
+    ),
+    "coachmark": dict(
+        states={"default", "hover", "focus", "first", "last", "single", "beacon"},
+        edges={"translation", "rtl", "long-text", "progress", "skip", "keyboard", "focus-return", "target-offscreen",
+               "target-missing", "small-screen", "spotlight", "dont-show-again", "announce", "forced-colors", "reduced-motion"},
+    ),
     "chat": dict(
         states={"default", "hover", "focus", "sending", "sent", "read", "failed", "typing", "edited", "deleted"},
         edges={"long-word", "translation", "rtl", "emoji-only", "long-message", "code", "grouping", "day-divider",

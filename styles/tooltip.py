@@ -1,4 +1,4 @@
-"""Tooltips & popovers, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
+"""Tooltips, covered end to end. The anatomy, the looks, the panel controls, every state and the edge cases live in
 styles/_tooltip_model.py; tools/build.py renders them into the complete component page. STYLES keeps the default of
 each look (for counts, the home tile and styles.css) plus the one-job patterns below, which are hand-built and
 copied as they are."""
@@ -11,7 +11,7 @@ _spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="tooltip",
-    name='Tooltips & popovers',
+    name='Tooltips',
     short='Tooltips',
     prefix="tip",
     blurb='Tooltips covered end to end: seven looks, four placements that mirror in right-to-left, names for icon buttons and descriptions for text buttons, shortcuts, and disabled triggers that still explain themselves.',
@@ -149,7 +149,7 @@ PATTERNS = [
 .tip-popover__close:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}
 .tip-popover__text {{ color: var(--muted, #666e7b); padding-right: 4px; }}
 .tip-popover:has(> .tip-popover__trigger[aria-expanded="true"]) .tip-popover__bubble, .tip-popover--open .tip-popover__bubble {{ opacity: 1; visibility: visible; }}''',
-        note="Opens on click, not hover, because it holds a button: the trigger carries aria-expanded (set it to false to ship it closed). tooltip.js toggles it, and the close button or Esc shuts it and returns focus to the trigger. Uses role=dialog, not tooltip.",
+        note="Opens on click, not hover, because it holds a button: the trigger carries aria-expanded (set it to false to ship it closed). tooltip.js toggles it, and the close button or Esc shuts it and returns focus to the trigger. Uses role=dialog, not tooltip. For a panel with a form, a list of actions or more than a sentence, use Popovers.",
     ),
     dict(
         id="coachmark",
@@ -171,7 +171,7 @@ PATTERNS = [
 .tip-coachmark__cta:hover {{ opacity: .9; }}
 .tip-coachmark__cta:focus-visible {{ outline: 2px solid var(--on-accent, #fff); outline-offset: 2px; }}
 .tip-coachmark:has(> .tip-coachmark__trigger[aria-expanded="true"]) .tip-coachmark__bubble, .tip-coachmark--open .tip-coachmark__bubble {{ opacity: 1; visibility: visible; }}''',
-        note="Opens on click, not hover: the trigger carries aria-expanded (ship it false, or set it true once for a new user). tooltip.js toggles it; Got it or Esc closes it and returns focus to the trigger. Show once per user and record the dismissal.",
+        note="Opens on click, not hover: the trigger carries aria-expanded (ship it false, or set it true once for a new user). tooltip.js toggles it; Got it or Esc closes it and returns focus to the trigger. Show once per user and record the dismissal. For a tip that points at part of a screen, or a tour of several, use Coachmarks.",
     ),
     dict(
         id="step-counter",

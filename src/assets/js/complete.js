@@ -9,6 +9,9 @@
    - Notes shows what each style is for; the choice is kept.
    - Edge cases redraw in the chosen look.
    - Anatomy: pointing at a part in the list outlines it on the example. */
+/* Gallery demos of coachmark.js may store "don't show tips again" (coachmark-off:<id>); clear it so a demo never stays hidden here. */
+try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStorage.key(ck); if (kk && kk.indexOf("coachmark-off:") === 0) localStorage.removeItem(kk); } } catch (e) {}
+
 (function () {
   "use strict";
   var UG = window.UG; if (!UG || !UG.inspect) return;

@@ -69,19 +69,28 @@
     var form = e.target; if (!isForm(form)) return;
     lastSubmit = Date.now();
     setTimeout(function () { if (form.isConnected) focusSummary(form); }, 0);
+    watch();
   });
-  /* a summary shown a moment after the submit (validated on the server, or a re-rendered form) */
-  new MutationObserver(function (list) {
-    if (Date.now() - lastSubmit > 5000) return;
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i], nodes = r.type === "attributes" ? [r.target] : r.addedNodes;
-      for (var j = 0; j < nodes.length; j++) {
-        var el = nodes[j]; if (el.nodeType !== 1) continue;
-        var s = el.matches('[data-ug="form-summary"]') ? el : el.querySelector('[data-ug="form-summary"]');
-        if (s && !s.hidden) { s.focus(); lastSubmit = 0; return; }
+  /* a summary shown a moment after the submit (validated on the server, or a re-rendered form): watched for 5 seconds
+     after each submit only, so the host page's other changes cost nothing */
+  var watcher = null, stop = 0;
+  function quit() { if (watcher) watcher.disconnect(); watcher = null; clearTimeout(stop); }
+  function watch() {
+    clearTimeout(stop);
+    stop = setTimeout(quit, 5000);
+    if (watcher) return;
+    watcher = new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i], nodes = r.type === "attributes" ? [r.target] : r.addedNodes;
+        for (var j = 0; j < nodes.length; j++) {
+          var el = nodes[j]; if (el.nodeType !== 1) continue;
+          var s = el.matches('[data-ug="form-summary"]') ? el : el.querySelector('[data-ug="form-summary"]');
+          if (s && !s.hidden) { s.focus(); lastSubmit = 0; quit(); return; }
+        }
       }
-    }
-  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    });
+    watcher.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  }
 
   /* summary links: focus the field, show its label */
   document.addEventListener("click", function (e) {

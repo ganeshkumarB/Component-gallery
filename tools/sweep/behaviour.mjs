@@ -461,6 +461,114 @@ const CASES = {
     return out;
   },
 
+  // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
+  // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
+  async "script-robustness"(pg) {
+    const out = [];
+    const spec = async (slug, sel) => `(async () => {
+      const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
+      const hit = doc.querySelector(${JSON.stringify(sel)}); return (hit.closest(".specimen") || hit.parentElement).innerHTML;
+    })()`;
+    // the component, its styles and its script on a blank page, with document-wide searches and observer callbacks counted
+    async function stage(slug, htmlExpr) {
+      const d = data(slug);
+      await pg.goto(BASE + "_host/blank.html", 50);
+      await pg.evaluate(`(async () => {
+        window.__q = 0; window.__cb = 0; window.__count = false;
+        const qsa = Document.prototype.querySelectorAll;
+        Document.prototype.querySelectorAll = function (s) { if (window.__count && this === document) window.__q++; return qsa.call(this, s); };
+        const MO = window.MutationObserver;
+        window.MutationObserver = class extends MO { constructor(f) { super((l, o) => { if (window.__count) window.__cb++; f(l, o); }); } };
+        window.__html = await ${htmlExpr};
+        await new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "../${slug}/styles.css"; l.onload = ok; l.onerror = ok; document.head.append(l); });
+        const c = document.createElement("div"); c.className = "copy"; c.innerHTML = window.__html; document.getElementById("host").append(c);
+        await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../assets/js/patterns/${d.script}"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+      })()`, true);
+      await sleep(150);
+    }
+    const busyHost = `(async () => {
+      window.__count = true;
+      for (let i = 0; i < 30; i++) { const x = document.createElement("div"); x.innerHTML = "<span>row " + i + "</span>"; document.body.append(x); await new Promise(ok => setTimeout(ok, 0)); }
+      await new Promise(ok => setTimeout(ok, 50)); window.__count = false;
+      return { q: window.__q, cb: window.__cb };
+    })()`;
+    const later = `(async () => {
+      const c = document.createElement("div"); c.className = "copy late"; c.innerHTML = window.__html; document.getElementById("host").append(c);
+      await new Promise(ok => setTimeout(ok, 50)); return c;
+    })()`;
+    const apple = await pg.evaluate(`/mac|iphone|ipad|ipod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "")`);
+
+    const hosts = [
+      ["checkbox", await spec("checkbox", 'input[data-ug="all"]'),
+        `(() => { const a = document.querySelector('.late input[data-ug="all"]'), box = [...a.closest("fieldset").querySelectorAll('input[type="checkbox"]:not([data-ug="all"])')].filter(i => !i.disabled);
+          const n = box.filter(i => i.checked).length; return { ok: !a.hasAttribute("data-mixed") && a.indeterminate === (n > 0 && n < box.length), what: "Select all synced " + !a.hasAttribute("data-mixed") }; })()`],
+      ["permissions", `Promise.resolve(${JSON.stringify(data("permissions").styles.ruled.html)})`,
+        `(() => { const a = [...document.querySelectorAll('.late input[data-ug="perm-all"]')]; return { ok: a.length > 0 && a.every(x => !x.hasAttribute("data-mixed")), what: a.length + " Select all boxes synced " + a.every(x => !x.hasAttribute("data-mixed")) }; })()`],
+      ["appbar", `Promise.resolve(${JSON.stringify(data("appbar").styles.quiet.html)})`,
+        `(() => { const b = document.querySelector('.late [aria-keyshortcuts]'); const want = ${apple} ? "Meta+K" : "Control+K"; return { ok: !!b && b.getAttribute("aria-keyshortcuts") === want, what: "shortcut " + (b && b.getAttribute("aria-keyshortcuts")) + " (want " + want + ")" }; })()`],
+      ["form", `Promise.resolve(${JSON.stringify(data("form").styles.classic.html)})`,
+        `(async () => { const f = document.querySelector('.late form'); f.addEventListener("submit", e => e.preventDefault()); f.requestSubmit ? f.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true })) : 0;
+          await new Promise(ok => setTimeout(ok, 30)); const s = document.createElement("div"); s.setAttribute("data-ug", "form-summary"); s.tabIndex = -1; s.textContent = "Fix 1 error"; f.prepend(s);
+          await new Promise(ok => setTimeout(ok, 50)); return { ok: document.activeElement === s, what: "summary shown after submit focused " + (document.activeElement === s) }; })()`],
+    ];
+    for (const [slug, html, check] of hosts) {
+      await stage(slug, html);
+      const cost = await pg.evaluate(busyHost, true);
+      await pg.evaluate(later, true);
+      const late = await pg.evaluate(check, true);
+      const idle = slug === "form" ? cost.cb === 0 : true;
+      out.push({ look: `${slug}.js`, pass: cost.q === 0 && idle && late.ok,
+        detail: `30 host changes: ${cost.q} whole-page searches, ${cost.cb} observer calls; added later: ${late.what}` });
+    }
+
+    // palette: ⌘K typed in a text field stays with the field, unless the palette opts in
+    await stage("palette", `Promise.resolve(${JSON.stringify(data("palette").styles.classic.html)})`);
+    out.push(await pg.evaluate(`(async () => {
+      const d = document.querySelector('dialog[data-ug="palette"]'); if (d.open) d.close();
+      const f = document.createElement("textarea"); document.body.append(f); f.focus();
+      const press = t => t.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, ctrlKey: false, bubbles: true, cancelable: true }));
+      const kept = press(f), inField = d.open;
+      if (d.open) d.close(); d.setAttribute("data-keys", "anywhere"); press(f); const optIn = d.open; d.close(); d.removeAttribute("data-keys");
+      document.body.focus(); press(document.body); const outside = d.open; d.close();
+      return { look: "palette.js", pass: !inField && kept && optIn && outside,
+        detail: "in a field: opened " + inField + "; opted in: opened " + optIn + "; elsewhere: opened " + outside };
+    })()`, true));
+
+    // slider: the sign and the decimals stay out of the thousands grouping
+    await stage("slider", `Promise.resolve(${JSON.stringify(data("slider").styles.accent.html)})`);
+    out.push(await pg.evaluate(`(() => {
+      const r = document.querySelector('[data-ug="slider"]'), i = r.querySelector('input[type="range"]');
+      r.setAttribute("data-format", "{v}"); i.min = "-5000"; i.max = "5000"; i.step = "0.5";
+      const got = ["-123", "1234.5", "-1234", "4321"].map(v => { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); return i.getAttribute("aria-valuetext"); });
+      const want = ["-123", "1,234.5", "-1,234", "4,321"];
+      return { look: "slider.js", pass: got.join("|") === want.join("|"), detail: "got " + got.join(" ") + "; want " + want.join(" ") };
+    })()`));
+
+    // calendar: a grid redrawn inside the same root and wired again answers the arrow keys
+    await stage("calendar", `Promise.resolve(${JSON.stringify(data("calendar").styles.ruled.html)})`);
+    out.push(await pg.evaluate(`(() => {
+      const root = document.querySelector('[data-ug="calendar"]'), g = root.querySelector('[role="grid"]');
+      g.replaceWith(g.cloneNode(true)); window.UGCalendar.wire(root);
+      const ds = [...root.querySelectorAll('[role="grid"] button[data-date]')], a = ds.find(b => b.tabIndex === 0) || ds[0];
+      a.focus(); a.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+      const moved = document.activeElement !== a && document.activeElement.hasAttribute("data-date");
+      return { look: "calendar.js", pass: moved, detail: "redrawn grid: ArrowRight moved focus " + moved };
+    })()`));
+
+    // time: Esc closes the open list only, not the dialog the picker sits in
+    await stage("time", `Promise.resolve(${JSON.stringify(data("time").styles.outline.html)})`);
+    await pg.evaluate(`(() => {
+      const c = document.querySelector(".copy"), dlg = document.createElement("dialog"); dlg.append(...c.childNodes); c.append(dlg); dlg.showModal();
+      dlg.querySelector('[role="combobox"]').focus();
+    })()`);
+    await pg.key("ArrowDown"); await sleep(80);   // real key input: only a trusted Esc can close a dialog
+    const opened = await pg.evaluate(`document.querySelector('dialog [role="combobox"]').getAttribute("aria-expanded") === "true"`);
+    await pg.key("Escape"); await sleep(80);
+    const [shut, still] = await pg.evaluate(`[document.querySelector('dialog [role="combobox"]').getAttribute("aria-expanded") !== "true", document.querySelector("dialog").open]`);
+    out.push({ look: "time.js", pass: opened && shut && still, detail: "list opened " + opened + ", closed by Esc " + shut + "; dialog still open " + still });
+    return out;
+  },
+
   async semantics(pg) {
     const out = [];
     await mount(pg, "tabs", "closable-tabs");

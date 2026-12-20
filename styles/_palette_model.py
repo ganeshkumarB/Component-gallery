@@ -475,7 +475,7 @@ SPEC = dict(
              ("Description", "__desc", "Optional", "Where it lives or what it does; it truncates first."),
              ("Shortcut", "__keys", "Optional", "Shown per platform and announced through aria-keyshortcuts."),
              ("Key hints", "__foot", "Optional", "How to move, open and close.")],
-    keys=[("⌘K / Ctrl K", "Opens the palette from anywhere; focus lands in the search field."),
+    keys=[("⌘K / Ctrl K", "Opens the palette from anywhere except a text field or editor, where the shortcut stays with the field (often “insert link”); add data-keys=\"anywhere\" to take it there too. Focus lands in the search field."),
           ("↑ ↓", "Move the active result; the list scrolls to keep it in view."),
           ("Home / End", "Jump to the first or last result."),
           ("Enter", "Opens the active result and closes the palette."),

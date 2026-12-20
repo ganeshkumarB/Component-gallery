@@ -1,0 +1,29 @@
+/* UI Gallery · Popovers · Quick settings · https://gallery.ganeshuxcraft.in/popover/#look-settings */
+.pop-settings { --_k: var(--density, 1); anchor-scope: all; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pop-settings__panel { box-sizing: border-box; width: 280px; max-width: calc(100vw - 16px); padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)), 0 16px 32px -16px rgba(16, 24, 40, .25); font: inherit; text-align: start; backdrop-filter: var(--blur, none); }
+.pop-settings__panel:popover-open { display: block; }
+@supports (position-area: block-end) { .pop-settings__panel { inset: auto; margin: 0; margin-block-start: 8px; position-anchor: --pop; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; } }
+/* drawn in place for the gallery; in your product remove --open, give the panel an id and the button popovertarget="that-id" */
+.pop-settings--open > .pop-settings__panel:not(:popover-open) { display: block; position: relative; inset: auto; margin: 0; max-inline-size: 100%; }
+@media (max-width: 480px) { .pop-settings__panel:popover-open { position: fixed; inset: auto 0 0; width: auto; max-inline-size: none; margin: 0; position-area: none; border-end-start-radius: 0; border-end-end-radius: 0; padding-block-end: max(12px, env(safe-area-inset-bottom)); } .pop-settings__panel:popover-open::backdrop { background: rgba(15, 17, 21, .4); } }
+@media (prefers-reduced-motion: no-preference) { .pop-settings__panel:popover-open { transition: opacity .15s, scale .15s; } @starting-style { .pop-settings__panel:popover-open { opacity: 0; scale: .97; } } }
+.pop-settings__trigger { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding-block: 0; padding-inline: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; anchor-name: --pop; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pop-settings__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.pop-settings__trigger:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.pop-settings__trigger[aria-expanded="true"] { border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.pop-settings__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pop-settings__trigger > svg { color: var(--muted, #666e7b); }
+.pop-settings__panel { padding-block: 6px 12px; }
+.pop-settings__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-block-end: 1px solid var(--line, #e5e7eb); cursor: pointer; }
+.pop-settings__switch { position: relative; flex: none; width: 36px; height: 20px; margin: 0; border: 1px solid var(--muted, #666e7b); border-radius: 999px; background: var(--bg-2, #f4f5f7); appearance: none; cursor: pointer; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pop-settings__switch::before { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--muted, #666e7b); transition: translate .15s; }
+.pop-settings__switch:checked { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.pop-settings__switch:checked::before { background: var(--on-accent, #ffffff); translate: 16px 0; }
+.pop-settings:dir(rtl) .pop-settings__switch:checked::before { translate: -16px 0; }
+.pop-settings__switch:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pop-settings__field { display: grid; gap: 4px; margin-block-start: 10px; }
+.pop-settings__flabel { font-size: 13px; font-weight: 500; }
+.pop-settings__select { box-sizing: border-box; width: 100%; min-height: 36px; margin: 0; padding-block: 0; padding-inline: 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; box-shadow: var(--lift, 0 0 #0000); }
+.pop-settings__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pop-settings__trigger, .pop-settings__switch, .pop-settings__switch::before { transition: none; } }
+@media (forced-colors: active) { .pop-settings__panel { border-color: CanvasText; } .pop-settings__switch { border-color: ButtonText; } .pop-settings__switch::before { background: ButtonText; } .pop-settings__switch:checked { background: Highlight; } .pop-settings__switch:checked::before { background: HighlightText; } .pop-settings__trigger[aria-expanded="true"] { outline: 2px solid Highlight; } }

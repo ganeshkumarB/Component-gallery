@@ -1,0 +1,32 @@
+/* UI Gallery · Popovers · Date range quick picks · https://gallery.ganeshuxcraft.in/popover/#look-dates */
+.pop-dates { --_k: var(--density, 1); anchor-scope: all; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pop-dates__panel { box-sizing: border-box; width: 260px; max-width: calc(100vw - 16px); padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)), 0 16px 32px -16px rgba(16, 24, 40, .25); font: inherit; text-align: start; backdrop-filter: var(--blur, none); }
+.pop-dates__panel:popover-open { display: block; }
+@supports (position-area: block-end) { .pop-dates__panel { inset: auto; margin: 0; margin-block-start: 8px; position-anchor: --pop; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; } }
+/* drawn in place for the gallery; in your product remove --open, give the panel an id and the button popovertarget="that-id" */
+.pop-dates--open > .pop-dates__panel:not(:popover-open) { display: block; position: relative; inset: auto; margin: 0; max-inline-size: 100%; }
+@media (max-width: 480px) { .pop-dates__panel:popover-open { position: fixed; inset: auto 0 0; width: auto; max-inline-size: none; margin: 0; position-area: none; border-end-start-radius: 0; border-end-end-radius: 0; padding-block-end: max(12px, env(safe-area-inset-bottom)); } .pop-dates__panel:popover-open::backdrop { background: rgba(15, 17, 21, .4); } }
+@media (prefers-reduced-motion: no-preference) { .pop-dates__panel:popover-open { transition: opacity .15s, scale .15s; } @starting-style { .pop-dates__panel:popover-open { opacity: 0; scale: .97; } } }
+.pop-dates__trigger { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding-block: 0; padding-inline: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; anchor-name: --pop; transition: background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pop-dates__trigger:hover { background: var(--bg-2, #f4f5f7); }
+.pop-dates__trigger:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.pop-dates__trigger[aria-expanded="true"] { border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.pop-dates__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pop-dates__trigger > svg { flex: none; color: var(--muted, #666e7b); }
+.pop-dates__trigger[aria-expanded="true"] .pop-dates__chev { rotate: 180deg; }
+.pop-dates__panel { padding: 4px; }
+.pop-dates__list { margin: 0; padding: 0; list-style: none; }
+.pop-dates__pick { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; min-height: 36px; margin: 0; padding-block: 0; padding-inline: 8px 10px; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; text-align: start; cursor: pointer; }
+.pop-dates__pick:hover { background: var(--bg-2, #f4f5f7); }
+.pop-dates__pick:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.pop-dates__pick:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.pop-dates__tick { flex: none; color: var(--accent, #2f62e8); visibility: hidden; }
+.pop-dates__name { flex: 1 1 auto; }
+.pop-dates__range { flex: none; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pop-dates__next { flex: none; color: var(--muted, #666e7b); }
+.pop-dates:dir(rtl) .pop-dates__next { scale: -1 1; }
+.pop-dates__pick[aria-pressed="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); font-weight: 600; }
+.pop-dates__pick[aria-pressed="true"] .pop-dates__tick { visibility: visible; }
+.pop-dates__pick[aria-pressed="true"] .pop-dates__range { color: color-mix(in srgb, var(--fg, #111318) 80%, var(--bg, #ffffff)); }
+@media (prefers-reduced-motion: reduce) { .pop-dates__trigger { transition: none; } }
+@media (forced-colors: active) { .pop-dates__panel { border-color: CanvasText; } .pop-dates__pick[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .pop-dates__pick[aria-pressed="true"] .pop-dates__range, .pop-dates__pick[aria-pressed="true"] .pop-dates__tick { color: HighlightText; } .pop-dates__trigger[aria-expanded="true"] { outline: 2px solid Highlight; } }

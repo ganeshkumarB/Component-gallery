@@ -1,0 +1,21 @@
+/* UI Gallery · Popovers · Info popover · https://gallery.ganeshuxcraft.in/popover/#look-info */
+.pop-info { --_k: var(--density, 1); anchor-scope: all; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pop-info__panel { box-sizing: border-box; width: 280px; max-width: calc(100vw - 16px); padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)), 0 16px 32px -16px rgba(16, 24, 40, .25); font: inherit; text-align: start; backdrop-filter: var(--blur, none); }
+.pop-info__panel:popover-open { display: block; }
+@supports (position-area: block-end) { .pop-info__panel { inset: auto; margin: 0; margin-block-start: 8px; position-anchor: --pop; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; } }
+/* drawn in place for the gallery; in your product remove --open, give the panel an id and the button popovertarget="that-id" */
+.pop-info--open > .pop-info__panel:not(:popover-open) { display: block; position: relative; inset: auto; margin: 0; max-inline-size: 100%; }
+@media (max-width: 480px) { .pop-info__panel:popover-open { position: fixed; inset: auto 0 0; width: auto; max-inline-size: none; margin: 0; position-area: none; border-end-start-radius: 0; border-end-end-radius: 0; padding-block-end: max(12px, env(safe-area-inset-bottom)); } .pop-info__panel:popover-open::backdrop { background: rgba(15, 17, 21, .4); } }
+@media (prefers-reduced-motion: no-preference) { .pop-info__panel:popover-open { transition: opacity .15s, scale .15s; } @starting-style { .pop-info__panel:popover-open { opacity: 0; scale: .97; } } }
+.pop-info__row { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.pop-info__trigger { display: grid; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted, #666e7b); cursor: pointer; anchor-name: --pop; transition: background-color .15s, color .15s; }
+.pop-info__trigger:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.pop-info__trigger:active { background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #ffffff)); }
+.pop-info__trigger[aria-expanded="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); color: var(--accent, #2f62e8); }
+.pop-info__trigger:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.pop-info__text { margin: 0 0 8px; color: var(--fg, #111318); font-size: 13px; }
+.pop-info__link { color: var(--accent, #2f62e8); font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.pop-info__link:hover { text-decoration-thickness: 2px; }
+.pop-info__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(2px * var(--rounding, 1)); }
+@media (prefers-reduced-motion: reduce) { .pop-info__trigger { transition: none; } }
+@media (forced-colors: active) { .pop-info__panel { border-color: CanvasText; } .pop-info__trigger[aria-expanded="true"] { outline: 2px solid Highlight; } }

@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.33.1; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.34.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -71,12 +71,14 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Tables | `css/table.css` | 16 | – |
 | Dialogs & modals | `css/modal.css` | 18 | – |
 | Drawers & side sheets | `css/drawer.css` | 9 | – |
+| Popovers | `css/popover.css` | 10 | – |
 | Alerts & toasts | `css/alert.css` | 18 | – |
 | Toasts | `css/toast.css` | 9 | – |
 | Badges & chips | `css/badge.css` | 22 | – |
 | Avatars | `css/avatar.css` | 20 | – |
 | Stat cards | `css/stat.css` | 12 | – |
-| Tooltips & popovers | `css/tooltip.css` | 19 | `js/tooltip.js` |
+| Tooltips | `css/tooltip.css` | 19 | `js/tooltip.js` |
+| Coachmarks | `css/coachmark.css` | 10 | `js/coachmark.js` |
 | Loaders & progress | `css/loader.css` | 21 | – |
 | Usage meters | `css/meter.css` | 12 | – |
 | Empty states | `css/empty.css` | 21 | – |

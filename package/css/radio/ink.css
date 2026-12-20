@@ -1,0 +1,37 @@
+/* UI Gallery · Radio buttons · Ink · https://gallery.ganeshuxcraft.in/radio/#look-ink */
+.radio-ink { --_dot: var(--bg, #fff); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.radio-ink__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.radio-ink__legend + * { clear: both; }
+.radio-ink__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.radio-ink__list { display: grid; gap: 2px; }
+.radio-ink__option { display: flex; align-items: flex-start; gap: 10px; padding-block: 5px; cursor: pointer; }
+.radio-ink__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, border-width .12s, box-shadow .12s, transform .12s; box-shadow: var(--lift, 0 0 #0000); }
+.radio-ink__input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--_dot); transform: scale(0); transition: transform .12s ease-out; }
+.radio-ink__input:checked { border-color: var(--fg, #111318); background: var(--fg, #111318); }
+.radio-ink__input:checked::before { transform: scale(1); }
+.radio-ink__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.radio-ink__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.radio-ink__meta { flex: none; margin-inline-start: auto; padding-inline-start: 12px; color: var(--fg, #111318); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.radio-ink__option:hover .radio-ink__input:not(:disabled) { border-color: var(--fg, #111318); }
+.radio-ink__option:active .radio-ink__input:not(:disabled) { transform: scale(.9); }
+.radio-ink__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.radio-ink__other { display: none; padding-inline-start: 28px; padding-block: 2px 6px; }
+.radio-ink__option:has(.radio-ink__input:checked) + .radio-ink__other { display: block; }
+.radio-ink__field { box-sizing: border-box; width: 100%; max-width: 320px; height: 36px; padding-inline: 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-family: inherit; font-size: 14px; box-shadow: var(--lift, 0 0 #0000); }
+.radio-ink__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.radio-ink--row .radio-ink__list { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.radio-ink--grid .radio-ink__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 4px 16px; }
+.radio-ink--s .radio-ink__option { gap: 8px; font-size: 13px; }
+.radio-ink--s .radio-ink__input { width: 16px; height: 16px; margin-top: 2px; }
+.radio-ink--s .radio-ink__input::before { width: 6px; height: 6px; }
+.radio-ink--l .radio-ink__option { align-items: center; min-height: 44px; box-sizing: border-box; gap: 12px; padding-block: 8px; font-size: 16px; }
+.radio-ink--l .radio-ink__input { width: 24px; height: 24px; margin: 0; }
+.radio-ink--l .radio-ink__input::before { width: 10px; height: 10px; }
+.radio-ink__option:has(.radio-ink__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.radio-ink__input:disabled { --_dot: var(--muted, #666e7b); border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.radio-ink__input:disabled:checked { border-color: var(--muted, #666e7b); }
+.radio-ink__input[aria-invalid="true"] { border-color: var(--danger, #b42318); }
+.radio-ink__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.radio-ink__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .radio-ink__input, .radio-ink__input::before, .radio-ink__option { transition: none; } .radio-ink__option:active .radio-ink__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .radio-ink__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_dot: HighlightText; box-shadow: none; } .radio-ink__input:checked { border-color: Highlight; background: Highlight; } .radio-ink__input:disabled { border-color: GrayText; } .radio-ink__input:focus-visible { outline-color: Highlight; } }

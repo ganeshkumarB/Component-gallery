@@ -1,0 +1,33 @@
+/* UI Gallery · Checkboxes & radios · Magnetic · https://gallery.ganeshuxcraft.in/checkbox/#look-magnetic */
+.check-magnetic { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-magnetic__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; box-sizing: border-box; padding-block: 10px; padding-inline: 12px 16px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.check-magnetic__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-magnetic__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-magnetic { --_flip: 1; }
+.check-magnetic__item { --_mx: 0; --_my: 0; --_s: 1; }
+.check-magnetic:dir(rtl) { --_flip: -1; }
+.check-magnetic__mag { position: relative; display: grid; place-items: center; width: 22px; height: 22px; }
+.check-magnetic__field { position: absolute; inset: -14px; z-index: 1; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(1):hover) { --_mx: -1; --_my: -1; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(2):hover) { --_mx: 0; --_my: -1; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(3):hover) { --_mx: 1; --_my: -1; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(4):hover) { --_mx: -1; --_my: 0; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(5):hover) { --_mx: 0; --_my: 0; --_s: 1.08; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(6):hover) { --_mx: 1; --_my: 0; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(7):hover) { --_mx: -1; --_my: 1; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(8):hover) { --_mx: 0; --_my: 1; }
+.check-magnetic__item:has(.check-magnetic__z:nth-child(9):hover) { --_mx: 1; --_my: 1; }
+.check-magnetic__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 1.5px solid var(--_edge); border-radius: calc(7px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); overflow: hidden; translate: calc(var(--_mx) * var(--_flip) * 3px) calc(var(--_my) * 3px); rotate: calc(var(--_mx) * var(--_flip) * 6deg); scale: var(--_s); transition: translate .18s ease-out, rotate .18s ease-out, scale .18s ease-out, border-color .15s; }
+.check-magnetic__box::before { content: ""; position: absolute; inset: 0; background: var(--_ink); clip-path: circle(0 at calc(50% + var(--_mx) * var(--_flip) * 30%) calc(50% + var(--_my) * 30%)); transition: clip-path .2s ease-in; }
+.check-magnetic__tick { position: relative; width: 14px; height: 14px; }
+.check-magnetic__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .16s ease-out; }
+.check-magnetic__item:hover .check-magnetic__box { border-color: var(--_ink); }
+.check-magnetic__item:active .check-magnetic__box { scale: .88; }
+.check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box { border-color: var(--_ink); }
+.check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box::before { clip-path: circle(80% at calc(50% + var(--_mx) * var(--_flip) * 30%) calc(50% + var(--_my) * 30%)); transition: clip-path .36s cubic-bezier(.2, .8, .2, 1); }
+.check-magnetic__input:focus-visible + .check-magnetic__mag .check-magnetic__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-magnetic__input:disabled + .check-magnetic__mag { opacity: .45; pointer-events: none; }
+.check-magnetic__item:has(:disabled) .check-magnetic__box { translate: none; rotate: none; scale: 1; }
+@media (forced-colors: active) { .check-magnetic__box { border-color: CanvasText; } .check-magnetic__box::before, .check-magnetic__tick { forced-color-adjust: none; } .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box { color: HighlightText; } .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box::before { background: Highlight; } .check-magnetic__tick { color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-magnetic__box { translate: none; rotate: none; transition: none; } .check-magnetic__box::before, .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box::before, .check-magnetic__path { transition: none; } }

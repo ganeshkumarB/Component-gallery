@@ -1,0 +1,20 @@
+/* UI Gallery · Checkboxes & radios · Ripple · https://gallery.ganeshuxcraft.in/checkbox/#look-ripple */
+.check-ripple { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-ripple__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-ripple__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-ripple__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-ripple__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 1.5px solid var(--_edge); border-radius: calc(7px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); transition: background-color .2s, border-color .15s, scale .15s; }
+.check-ripple__box::before, .check-ripple__box::after { content: ""; position: absolute; inset: -2px; border: 1.5px solid var(--_ink); border-radius: 50%; opacity: 0; scale: 2.4; transition: scale .6s ease-out, opacity .6s ease-out; pointer-events: none; }
+.check-ripple__box::after { scale: 3.3; transition-delay: .08s; }
+.check-ripple__tick { position: relative; width: 14px; height: 14px; }
+.check-ripple__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-ripple__input:checked + .check-ripple__box .check-ripple__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .1s ease-out; }
+.check-ripple__item:hover .check-ripple__box { border-color: var(--_ink); }
+.check-ripple__item:active .check-ripple__box { scale: .9; }
+.check-ripple__item:active .check-ripple__box::before, .check-ripple__item:active .check-ripple__box::after { scale: .9; opacity: .6; transition: none; }
+.check-ripple__input:checked + .check-ripple__box { border-color: var(--_ink); background: var(--_ink); }
+.check-ripple__input:focus-visible + .check-ripple__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-ripple__input:disabled + .check-ripple__box { opacity: .45; }
+.check-ripple__item:has(:disabled) .check-ripple__box::before, .check-ripple__item:has(:disabled) .check-ripple__box::after { display: none; }
+@media (forced-colors: active) { .check-ripple__box { border-color: CanvasText; } .check-ripple__input:checked + .check-ripple__box { background: Highlight; color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-ripple__box::before, .check-ripple__box::after { display: none; } .check-ripple__box, .check-ripple__path { transition: none; } }

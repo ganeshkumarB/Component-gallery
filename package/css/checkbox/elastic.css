@@ -1,0 +1,16 @@
+/* UI Gallery · Checkboxes & radios · Elastic · https://gallery.ganeshuxcraft.in/checkbox/#look-elastic */
+.check-elastic { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-elastic__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-elastic__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-elastic__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-elastic__box { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; border: 1.5px solid var(--_edge); border-radius: calc(7px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); transition: scale .55s cubic-bezier(.34, 1.8, .64, 1), rotate .55s cubic-bezier(.34, 1.8, .64, 1), background-color .15s, border-color .15s; }
+.check-elastic__tick { position: relative; width: 14px; height: 14px; scale: 0; transition: scale .2s; }
+.check-elastic__item:hover .check-elastic__box { border-color: var(--_ink); }
+.check-elastic__item:active .check-elastic__box { scale: 1.28 .72; rotate: -5deg; transition: scale .12s ease-out, rotate .12s ease-out; }
+.check-elastic__item:active .check-elastic__input:checked + .check-elastic__box { scale: .7 1.25; rotate: 7deg; }
+.check-elastic__input:checked + .check-elastic__box { border-color: var(--_ink); background: var(--_ink); }
+.check-elastic__input:checked + .check-elastic__box .check-elastic__tick { scale: 1; transition: scale .45s .06s cubic-bezier(.34, 1.8, .64, 1); }
+.check-elastic__input:focus-visible + .check-elastic__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-elastic__input:disabled + .check-elastic__box { opacity: .45; scale: 1; rotate: none; }
+@media (forced-colors: active) { .check-elastic__box { border-color: CanvasText; } .check-elastic__input:checked + .check-elastic__box { background: Highlight; color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-elastic__box, .check-elastic__item:active .check-elastic__box { scale: 1; rotate: none; transition: none; } .check-elastic__tick, .check-elastic__input:checked + .check-elastic__box .check-elastic__tick { transition: none; } }

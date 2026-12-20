@@ -1,0 +1,38 @@
+/* UI Gallery · Chips · Brutalist · https://gallery.ganeshuxcraft.in/chips/#look-brutalist */
+.chip-brutalist { --_h: 32px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.chip-brutalist__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.chip-brutalist__legend + * { clear: both; }
+.chip-brutalist__legend--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chip-brutalist__list { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chip-brutalist__chip { position: relative; display: inline-flex; align-items: center; max-width: 100%; min-height: var(--_h); box-sizing: border-box; padding: 0 12px; border-radius: 0; color: var(--fg, #111318); font: inherit; font-weight: 500; text-align: start; cursor: pointer; user-select: none; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, scale .1s; border: 2px solid var(--fg, #111318); background: var(--bg, #fff); box-shadow: 2px 2px 0 var(--fg, #111318); }
+.chip-brutalist__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.chip-brutalist__label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.chip-brutalist__text { min-width: 0; overflow-wrap: anywhere; }
+.chip-brutalist__label svg { flex: none; width: 16px; height: 16px; }
+.chip-brutalist__check { display: none; }
+.chip-brutalist__input:checked + .chip-brutalist__label .chip-brutalist__check { display: block; }
+.chip-brutalist__count { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+.chip-brutalist__chip:has(.chip-brutalist__input:checked) { color: #111111; background: #ffd60a; }
+.chip-brutalist__input:checked + .chip-brutalist__label, .chip-brutalist__input:checked + .chip-brutalist__label .chip-brutalist__count { color: #111111; }
+.chip-brutalist__chip:hover:not(:has(.chip-brutalist__input:checked)):not(:has(:disabled)):not(:disabled) { box-shadow: 3px 3px 0 var(--fg, #111318); }
+.chip-brutalist__chip:active:not(:has(.chip-brutalist__input:checked)):not(:has(:disabled)):not(:disabled) { scale: .97; }
+.chip-brutalist__chip:has(.chip-brutalist__input:focus-visible), .chip-brutalist__chip--action:focus-visible, .chip-brutalist__remove:focus-visible, .chip-brutalist__clear:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chip-brutalist__chip--input { gap: 2px; padding-inline-end: 4px; cursor: default; }
+.chip-brutalist__remove { display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.chip-brutalist__remove svg { width: 14px; height: 14px; }
+.chip-brutalist__remove:hover:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); color: var(--fg, #111318); }
+.chip-brutalist__clear { min-height: var(--_h); margin-block-start: 8px; padding: 0 4px; border: 0; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chip-brutalist__clear:hover { text-decoration-thickness: 2px; }
+.chip-brutalist__hint { margin: 8px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.chip-brutalist--scroll .chip-brutalist__list { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 8px; margin: -3px; scrollbar-width: thin; }
+.chip-brutalist--scroll .chip-brutalist__chip { flex: none; }
+.chip-brutalist--scroll .chip-brutalist__text { white-space: nowrap; }
+.chip-brutalist--s { --_h: 26px; font-size: 12px; }
+.chip-brutalist--s .chip-brutalist__chip { padding-inline: 8px; }
+.chip-brutalist--s .chip-brutalist__label svg { width: 14px; height: 14px; }
+.chip-brutalist--l { --_h: 44px; font-size: 15px; }
+.chip-brutalist--l .chip-brutalist__chip { padding-inline: 16px; }
+.chip-brutalist--l .chip-brutalist__remove { width: 32px; height: 32px; }
+.chip-brutalist__chip:has(:disabled), .chip-brutalist__chip--action:disabled { cursor: not-allowed; opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .chip-brutalist__chip, .chip-brutalist__remove { transition: none; } .chip-brutalist__chip:active:not(:has(.chip-brutalist__input:checked)):not(:has(:disabled)):not(:disabled) { scale: none; } }
+@media (forced-colors: active) { .chip-brutalist__chip { forced-color-adjust: none; border: 1px solid ButtonText; background: Canvas; color: ButtonText; box-shadow: none; } .chip-brutalist__chip:has(.chip-brutalist__input:checked) { border-color: Highlight; background: Highlight; color: HighlightText; } .chip-brutalist__input:checked + .chip-brutalist__label, .chip-brutalist__input:checked + .chip-brutalist__label .chip-brutalist__count { color: HighlightText; } .chip-brutalist__remove { forced-color-adjust: none; color: ButtonText; } .chip-brutalist__chip:has(:disabled), .chip-brutalist__chip--action:disabled { border-color: GrayText; color: GrayText; } }

@@ -1,0 +1,17 @@
+/* UI Gallery · Checkboxes & radios · Key press · https://gallery.ganeshuxcraft.in/checkbox/#look-key-press */
+.check-key-press { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-key-press__item { position: relative; display: inline-flex; align-items: center; gap: 12px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-key-press__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-key-press__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-key-press { --_base: color-mix(in srgb, var(--fg, #111318) 30%, var(--bg-2, #f4f5f7)); padding-bottom: 4px; }
+.check-key-press__key { position: relative; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1.5px solid var(--_edge); border-radius: calc(7px * var(--rounding, 1)); background: var(--_well); color: var(--_paper); box-shadow: 0 4px 0 var(--_base); translate: 0 -2px; transition: translate .35s cubic-bezier(.34, 1.8, .64, 1), box-shadow .35s cubic-bezier(.34, 1.8, .64, 1), background-color .18s, border-color .15s; }
+.check-key-press__tick { position: relative; width: 14px; height: 14px; }
+.check-key-press__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-key-press__input:checked + .check-key-press__key .check-key-press__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .08s ease-out; }
+.check-key-press__item:hover .check-key-press__key { border-color: var(--_ink); }
+.check-key-press__item:active .check-key-press__key { translate: 0 2px; box-shadow: 0 0 0 var(--_base); transition: translate .08s ease-out, box-shadow .08s ease-out; }
+.check-key-press__input:checked + .check-key-press__key { border-color: var(--_ink); background: var(--_ink); }
+.check-key-press__input:focus-visible + .check-key-press__key { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-key-press__input:disabled + .check-key-press__key { opacity: .45; translate: 0 2px; box-shadow: none; }
+@media (forced-colors: active) { .check-key-press__key { border-color: CanvasText; box-shadow: 0 4px 0 CanvasText; } .check-key-press__input:checked + .check-key-press__key { background: Highlight; color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-key-press__key, .check-key-press__item:active .check-key-press__key, .check-key-press__path { transition: none; } }

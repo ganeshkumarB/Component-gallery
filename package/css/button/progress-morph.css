@@ -1,0 +1,20 @@
+/* UI Gallery · Buttons · Progress morph · https://gallery.ganeshuxcraft.in/button/#look-progress-morph */
+.btn-progress-morph { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-progress-morph:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-progress-morph:disabled { opacity: .45; cursor: not-allowed; }
+.btn-progress-morph { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-progress-morph:hover:not(:disabled) { border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); }
+.btn-progress-morph { min-width: 172px; overflow: hidden; }
+.btn-progress-morph__label { display: inline-flex; align-items: center; gap: 8px; transition: translate .25s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s; }
+.btn-progress-morph__busy, .btn-progress-morph__bar { position: absolute; inset-inline: 18px; visibility: hidden; opacity: 0; transition: opacity .2s, translate .25s cubic-bezier(.2, .8, .2, 1), visibility 0s .25s; }
+.btn-progress-morph__busy { top: 8px; display: flex; justify-content: space-between; font-size: 12px; translate: 0 8px; }
+.btn-progress-morph__pct { counter-reset: btn-progress-morph var(--_p, 0); }
+.btn-progress-morph__pct::after { content: counter(btn-progress-morph) "%"; font-variant-numeric: tabular-nums; }
+.btn-progress-morph__bar { bottom: 10px; height: 3px; border-radius: calc(2px * var(--rounding, 1)); background: color-mix(in srgb, var(--fg, #111318) 18%, transparent); }
+.btn-progress-morph__bar::before { content: ""; display: block; width: calc(var(--_p, 0) * 1%); height: 100%; border-radius: inherit; background: var(--fg, #111318); transition: width .08s linear; }
+.btn-progress-morph[data-state="busy"] { cursor: progress; }
+.btn-progress-morph[data-state="busy"] .btn-progress-morph__label { translate: 0 -10px; opacity: 0; visibility: hidden; transition: translate .25s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility 0s .25s; }
+.btn-progress-morph[data-state="busy"] .btn-progress-morph__busy, .btn-progress-morph[data-state="busy"] .btn-progress-morph__bar { translate: 0 0; opacity: 1; visibility: visible; transition: opacity .2s .1s, translate .25s .1s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+.btn-progress-morph:active:not(:disabled) { scale: .97; }
+@media (forced-colors: active) { .btn-progress-morph { border: 1px solid ButtonText; } .btn-progress-morph__bar { background: GrayText; } .btn-progress-morph__bar::before { background: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .btn-progress-morph__label, .btn-progress-morph__busy, .btn-progress-morph__bar, .btn-progress-morph__bar::before { translate: none; transition: none; } }

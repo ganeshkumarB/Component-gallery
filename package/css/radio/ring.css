@@ -1,0 +1,37 @@
+/* UI Gallery · Radio buttons · Ring · https://gallery.ganeshuxcraft.in/radio/#look-ring */
+.radio-ring { --_dot: var(--accent, #2f62e8); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.radio-ring__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.radio-ring__legend + * { clear: both; }
+.radio-ring__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.radio-ring__list { display: grid; gap: 2px; }
+.radio-ring__option { display: flex; align-items: flex-start; gap: 10px; padding-block: 5px; cursor: pointer; }
+.radio-ring__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, border-width .12s, box-shadow .12s, transform .12s; box-shadow: var(--lift, 0 0 #0000); }
+.radio-ring__input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--_dot); transform: scale(0); transition: transform .12s ease-out; }
+.radio-ring__input:checked { border-color: var(--accent, #2f62e8); }
+.radio-ring__input:checked { border-width: 5.5px; }
+.radio-ring__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.radio-ring__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.radio-ring__meta { flex: none; margin-inline-start: auto; padding-inline-start: 12px; color: var(--fg, #111318); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.radio-ring__option:hover .radio-ring__input:not(:disabled) { border-color: var(--fg, #111318); }
+.radio-ring__option:active .radio-ring__input:not(:disabled) { transform: scale(.9); }
+.radio-ring__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.radio-ring__other { display: none; padding-inline-start: 28px; padding-block: 2px 6px; }
+.radio-ring__option:has(.radio-ring__input:checked) + .radio-ring__other { display: block; }
+.radio-ring__field { box-sizing: border-box; width: 100%; max-width: 320px; height: 36px; padding-inline: 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font-family: inherit; font-size: 14px; box-shadow: var(--lift, 0 0 #0000); }
+.radio-ring__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.radio-ring--row .radio-ring__list { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.radio-ring--grid .radio-ring__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 4px 16px; }
+.radio-ring--s .radio-ring__option { gap: 8px; font-size: 13px; }
+.radio-ring--s .radio-ring__input { width: 16px; height: 16px; margin-top: 2px; }
+.radio-ring--s .radio-ring__input::before { width: 6px; height: 6px; }
+.radio-ring--l .radio-ring__option { align-items: center; min-height: 44px; box-sizing: border-box; gap: 12px; padding-block: 8px; font-size: 16px; }
+.radio-ring--l .radio-ring__input { width: 24px; height: 24px; margin: 0; }
+.radio-ring--l .radio-ring__input::before { width: 10px; height: 10px; }
+.radio-ring__option:has(.radio-ring__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.radio-ring__input:disabled { --_dot: var(--muted, #666e7b); border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.radio-ring__input:disabled:checked { border-color: var(--muted, #666e7b); }
+.radio-ring__input[aria-invalid="true"] { border-color: var(--danger, #b42318); }
+.radio-ring__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.radio-ring__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .radio-ring__input, .radio-ring__input::before, .radio-ring__option { transition: none; } .radio-ring__option:active .radio-ring__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .radio-ring__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_dot: HighlightText; box-shadow: none; } .radio-ring__input:checked { border-color: Highlight; background: Highlight; } .radio-ring__input:disabled { border-color: GrayText; } .radio-ring__input:focus-visible { outline-color: Highlight; } }

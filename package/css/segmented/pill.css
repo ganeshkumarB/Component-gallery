@@ -1,0 +1,27 @@
+/* UI Gallery · Segmented control · Pill · https://gallery.ganeshuxcraft.in/segmented/#look-pill */
+.seg-pill { --_h: 30px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.seg-pill__legend { float: left; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.seg-pill__legend + * { clear: both; }
+.seg-pill__legend--hidden, .seg-pill__text--hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.seg-pill__track { display: inline-flex; max-width: 100%; box-sizing: border-box; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.seg-pill__option { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: var(--_h); box-sizing: border-box; padding: 4px 14px; border-radius: 999px; color: var(--muted, #666e7b); font-weight: 500; text-align: center; cursor: pointer; user-select: none; transition: background-color .15s, box-shadow .15s, color .15s, scale .1s; }
+.seg-pill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg-pill__label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.seg-pill__label svg { flex: none; width: 16px; height: 16px; }
+.seg-pill__option:has(.seg-pill__input:checked) { color: var(--on-accent, #fff); background: var(--accent, #2f62e8); }
+.seg-pill__input:checked + .seg-pill__label { color: var(--on-accent, #fff); }
+.seg-pill__option:hover:not(:has(.seg-pill__input:checked)):not(:has(.seg-pill__input:disabled)) { color: var(--fg, #111318); }
+.seg-pill__option:active:not(:has(.seg-pill__input:disabled)) { scale: .97; }
+.seg-pill__option:has(.seg-pill__input:focus-visible) { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.seg-pill--fill .seg-pill__track { display: flex; width: 100%; }
+.seg-pill--fill .seg-pill__option { flex: 1 1 0; }
+.seg-pill--s { --_h: 24px; font-size: 13px; }
+.seg-pill--s .seg-pill__option { padding-inline: 10px; }
+.seg-pill--l { --_h: 44px; font-size: 16px; }
+.seg-pill--l .seg-pill__option { padding-inline: 18px; }
+.seg-pill--l .seg-pill__label svg { width: 20px; height: 20px; }
+.seg-pill__option--icon { padding-inline: 0; min-width: calc(var(--_h) + 6px); }
+.seg-pill__option:has(.seg-pill__input:disabled) { cursor: not-allowed; opacity: .5; }
+.seg-pill__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .seg-pill__option { transition: none; } .seg-pill__option:active:not(:has(.seg-pill__input:disabled)) { scale: none; } }
+@media (forced-colors: active) { .seg-pill__track { border: 1px solid ButtonText; } .seg-pill__option { forced-color-adjust: none; background: Canvas; color: ButtonText; } .seg-pill__option:has(.seg-pill__input:checked) { background: Highlight; color: HighlightText; box-shadow: none; } .seg-pill__input:checked + .seg-pill__label { color: HighlightText; } .seg-pill__option:has(.seg-pill__input:disabled) { color: GrayText; } .seg-pill__option:has(.seg-pill__input:focus-visible) { outline-color: CanvasText; } }

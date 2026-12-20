@@ -1,0 +1,21 @@
+/* UI Gallery · Radio buttons · Plan picker · https://gallery.ganeshuxcraft.in/radio/#look-plan-picker */
+.radio-plan-picker { min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.radio-plan-picker__legend { float: inline-start; width: 100%; margin: 0 0 10px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.radio-plan-picker__legend + * { clear: both; }
+.radio-plan-picker__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--muted, #666e7b); border-radius: 50%; background: var(--bg, #fff); cursor: inherit; transition: border-color .12s; box-shadow: var(--lift, 0 0 #0000); }
+.radio-plan-picker__input::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #2f62e8); transform: scale(0); transition: transform .12s ease-out; }
+.radio-plan-picker__input:checked { border-color: var(--accent, #2f62e8); }
+.radio-plan-picker__input:checked::before { transform: scale(1); }
+.radio-plan-picker__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.radio-plan-picker__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.radio-plan-picker__plan { position: relative; display: grid; align-content: start; gap: 4px; padding: 14px; padding-inline-end: 40px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); cursor: pointer; transition: border-color .15s, box-shadow .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.radio-plan-picker__plan .radio-plan-picker__input { position: absolute; top: 14px; inset-inline-end: 14px; }
+.radio-plan-picker__plan:hover:not(:has(:checked)) { border-color: var(--muted, #666e7b); }
+.radio-plan-picker__plan:has(:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
+.radio-plan-picker__name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; }
+.radio-plan-picker__tag { padding: 1px 6px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; line-height: 16px; }
+.radio-plan-picker__price { font-size: 22px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; }
+.radio-plan-picker__price small { color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; }
+.radio-plan-picker__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .radio-plan-picker__plan, .radio-plan-picker__input, .radio-plan-picker__input::before { transition: none; } }
+@media (forced-colors: active) { .radio-plan-picker__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; } .radio-plan-picker__input::before { background: HighlightText; } .radio-plan-picker__input:checked { border-color: Highlight; background: Highlight; } .radio-plan-picker__plan:has(:checked) { border: 2px solid Highlight; } }

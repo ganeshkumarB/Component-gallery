@@ -1,0 +1,16 @@
+/* UI Gallery · Buttons · Hold to confirm · https://gallery.ganeshuxcraft.in/button/#look-hold-confirm */
+.btn-hold-confirm { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; line-height: 1; white-space: nowrap; cursor: pointer; user-select: none; position: relative; display: inline-grid; grid-template-areas: "a"; place-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--danger, #b42318); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: color-mix(in srgb, var(--danger, #b42318) 80%, var(--fg, #111318)); font-size: 14px; font-weight: 600; overflow: hidden; isolation: isolate; touch-action: none; transition: background-color .15s; }
+.btn-hold-confirm > * { grid-area: a; }
+.btn-hold-confirm__text, .btn-hold-confirm__fill, .btn-hold-confirm__ok { display: inline-flex; align-items: center; gap: 8px; }
+.btn-hold-confirm__icon { flex: none; }
+.btn-hold-confirm__fill, .btn-hold-confirm__ok { position: absolute; inset: 0; justify-content: center; background: var(--danger, #b42318); color: var(--on-danger, #fff); }
+.btn-hold-confirm__fill { clip-path: inset(0 100% 0 0); transition: clip-path .2s ease-out; }
+.btn-hold-confirm:dir(rtl) .btn-hold-confirm__fill { clip-path: inset(0 0 0 100%); }
+.btn-hold-confirm__ok { visibility: hidden; }
+.btn-hold-confirm:hover { background: color-mix(in srgb, var(--danger, #b42318) 8%, transparent); }
+.btn-hold-confirm[data-state="holding"] .btn-hold-confirm__fill { clip-path: inset(0); transition: clip-path 1.2s linear; }
+.btn-hold-confirm[data-state="done"] .btn-hold-confirm__ok { visibility: visible; }
+.btn-hold-confirm[data-state="done"] .btn-hold-confirm__text { visibility: hidden; }
+.btn-hold-confirm:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (forced-colors: active) { .btn-hold-confirm { border-color: ButtonText; } .btn-hold-confirm__fill, .btn-hold-confirm__ok { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+.btn-hold-confirm:disabled, .btn-hold-confirm[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; transform: none; }

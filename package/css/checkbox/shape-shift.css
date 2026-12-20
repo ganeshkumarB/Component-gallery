@@ -1,0 +1,18 @@
+/* UI Gallery · Checkboxes & radios · Shape shift · https://gallery.ganeshuxcraft.in/checkbox/#look-shape-shift */
+.check-shape-shift { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.check-shape-shift__item { position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: 24px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.check-shape-shift__item:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-shape-shift__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.check-shape-shift__box { position: relative; display: grid; place-items: center; width: 22px; height: 22px; border-radius: calc(6px * var(--rounding, 1)); color: var(--_paper); }
+.check-shape-shift__input:checked + .check-shape-shift__box { border-radius: 50%; }
+.check-shape-shift__shape { position: absolute; inset: 0; box-sizing: border-box; border: 1.5px solid var(--_edge); border-radius: calc(6px * var(--rounding, 1)); background: var(--_well); transition: rotate .55s cubic-bezier(.5, 0, .2, 1), border-radius .55s cubic-bezier(.5, 0, .2, 1), background-color .25s, border-color .2s, scale .15s; }
+.check-shape-shift__tick { position: relative; width: 14px; height: 14px; }
+.check-shape-shift__path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .1s; }
+.check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__path { stroke-dashoffset: 0; transition: stroke-dashoffset .22s .34s ease-out; }
+.check-shape-shift__item:hover .check-shape-shift__shape { border-color: var(--_ink); }
+.check-shape-shift__item:active .check-shape-shift__shape { scale: .88; }
+.check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__shape { rotate: 90deg; border-radius: 50%; border-color: var(--_ink); background: var(--_ink); }
+.check-shape-shift__input:focus-visible + .check-shape-shift__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-shape-shift__input:disabled + .check-shape-shift__box { opacity: .45; }
+@media (forced-colors: active) { .check-shape-shift__shape { border-color: CanvasText; } .check-shape-shift__shape, .check-shape-shift__tick { forced-color-adjust: none; } .check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__shape { background: Highlight; } .check-shape-shift__tick { color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .check-shape-shift__shape, .check-shape-shift__path { transition: none; } .check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__shape { rotate: none; } }

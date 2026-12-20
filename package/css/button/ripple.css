@@ -1,0 +1,18 @@
+/* UI Gallery · Buttons · Ripple · https://gallery.ganeshuxcraft.in/button/#look-ripple */
+.btn-ripple { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; transition: border-color .15s; }
+.btn-ripple:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-ripple:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ripple { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; padding-block: 0; padding-inline: 22px; border: 1px solid color-mix(in srgb, var(--fg, #111318) 16%, transparent); border-radius: 999px; background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 7%, var(--bg-2, #f4f5f7)), var(--bg-2, #f4f5f7)); color: var(--fg, #111318); }
+.btn-ripple:hover:not(:disabled) { border-color: color-mix(in srgb, var(--fg, #111318) 45%, transparent); }
+.btn-ripple { --_rx: 50%; overflow: hidden; }
+.btn-ripple__field { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(5, 1fr); }
+.btn-ripple:has(.btn-ripple__z:nth-child(1):hover) { --_rx: 10%; }
+.btn-ripple:has(.btn-ripple__z:nth-child(2):hover) { --_rx: 30%; }
+.btn-ripple:has(.btn-ripple__z:nth-child(3):hover) { --_rx: 50%; }
+.btn-ripple:has(.btn-ripple__z:nth-child(4):hover) { --_rx: 70%; }
+.btn-ripple:has(.btn-ripple__z:nth-child(5):hover) { --_rx: 90%; }
+.btn-ripple::before, .btn-ripple::after { content: ""; position: absolute; inset-inline-start: var(--_rx); top: 50%; z-index: -1; width: 24px; height: 24px; margin: -12px; border: 1.5px solid var(--fg, #111318); border-radius: 50%; opacity: 0; scale: 9; transition: scale .7s cubic-bezier(.2, .8, .2, 1), opacity .7s ease-out; pointer-events: none; }
+.btn-ripple::after { transition-delay: .09s; }
+.btn-ripple:active:not(:disabled)::before, .btn-ripple:active:not(:disabled)::after { scale: .3; opacity: .7; transition: none; }
+@media (forced-colors: active) { .btn-ripple { border: 1px solid ButtonText; } .btn-ripple::before, .btn-ripple::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-ripple::before, .btn-ripple::after { display: none; } }

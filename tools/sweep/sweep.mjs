@@ -121,6 +121,7 @@ const EVAL = String.raw`(() => {
     if (inactiveCell(el)) { out.counts.inactiveText = (out.counts.inactiveText || 0) + 1; continue; }  // same, for a States cell showing the whole look inactive
     const s = getComputedStyle(el); nText++;
     const fg0 = rgba(s.color); const { bg, unknown, op } = bgOf(el);
+    if (op < 0.05) { out.counts.fadedText = (out.counts.fadedText || 0) + 1; continue; }  // faded out by an ancestor (a hover-only tag at opacity 0): nothing on screen to read, so no contrast to measure
     const fg = over([fg0[0], fg0[1], fg0[2], fg0[3] * op], bg);
     const r = ratio(fg, bg); const px = parseFloat(s.fontSize), wt = +s.fontWeight || 400;
     const need = (px >= 24 || (px >= 18.66 && wt >= 700)) ? 3 : 4.5;

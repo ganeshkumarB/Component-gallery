@@ -36,7 +36,7 @@
         var isOpen = m.all_open || (i === 0 && !m.closed);
         var attrs = 'class="' + c + '__item"' + (isOpen ? " open" : "") + (m.exclusive ? ' name="' + uid + '"' : "");
         var body = m.loading && i === 0
-          ? '<div class="' + c + '__body" aria-busy="true"><span class="' + c + '__loading" role="status"><span class="' + c + '__spinner" aria-hidden="true"></span>' + esc(m.loading_text) + "</span></div>"
+          ? '<div class="' + c + '__body"><span class="' + c + '__loading" role="status"><span class="' + c + '__spinner" aria-hidden="true"></span>' + esc(m.loading_text) + "</span></div>"
           : '<div class="' + c + '__body"><p class="' + c + '__text">' + esc(it.body) + "</p></div>";
         out.push("  <details " + attrs + ">",
           '    <summary class="' + c + '__head">' + lead + '<span class="' + c + '__title">' + title + "</span>" + count + '<span class="' + c + '__marker" aria-hidden="true"></span></summary>',

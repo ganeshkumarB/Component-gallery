@@ -427,6 +427,40 @@ const CASES = {
     return out;
   },
 
+  // FG-20: VoiceOver (checked by hand, 2026-12-20) stays silent about a status line inside an aria-busy element. No
+  // States page may draw one, and inline edit still ignores a second Enter while saving without marking its root busy.
+  async "busy-status"(pg) {
+    const out = [];
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const comps = COMPONENTS();
+    for (const slug of comps) {
+      const n = await pg.evaluate(`(async () => {
+        const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
+        return [...doc.querySelectorAll('[role=status],[role=alert],[aria-live]')].filter(el => el.parentElement && el.parentElement.closest('[aria-busy="true"]')).length;
+      })()`, true);
+      if (n) out.push({ look: `${slug} page`, pass: false, detail: `${n} status regions inside aria-busy` });
+    }
+    out.push({ look: "every page", pass: !out.length, detail: `${comps.length} pages scanned` });
+    const id = looksWith("inline", h => /__edit/.test(h))[0];
+    await mount(pg, "inline", id);
+    out.push(await pg.evaluate(`(async () => {
+      const r = ${copy(0)}.querySelector('[data-ug="inline"]'), c = r.classList[0];
+      let saves = 0; r.addEventListener("inline:save", e => { saves++; e.preventDefault(); window.__done = e.detail.done; });
+      r.querySelector("." + c + "__edit").click();
+      await new Promise(ok => setTimeout(ok, 50));
+      const f = r.querySelector("." + c + "__editor input, ." + c + "__editor textarea, ." + c + "__editor select");
+      if (!f) return { look: "inline/${id}", pass: false, detail: "no field after Edit" };
+      f.focus();
+      for (let i = 0; i < 2; i++) f.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, metaKey: true, bubbles: true }));
+      await new Promise(ok => setTimeout(ok, 150));  /* say() writes the status line 60ms later */
+      const st = r.querySelector("." + c + "__status").textContent.trim(), busyRoot = r.closest('[aria-busy="true"]') !== null;
+      window.__done && window.__done();
+      return { look: "inline/${id}", pass: saves === 1 && !busyRoot && /\\S/.test(st),
+        detail: "saves " + saves + "; root busy " + busyRoot + "; status \\"" + st + "\\"" };
+    })()`, true));
+    return out;
+  },
+
   async semantics(pg) {
     const out = [];
     await mount(pg, "tabs", "closable-tabs");

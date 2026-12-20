@@ -2,7 +2,7 @@
 containers, every state and the edge cases real data hits. Rendered by render() here and, in the browser, by
 src/assets/js/render-table.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <div class="table-{look}[ --s|--l][ --sticky][ --stack]" role="region" aria-labelledby|aria-label tabindex="0" [aria-busy] [dir]>
+Anatomy:  <div class="table-{look}[ --s|--l][ --sticky][ --stack]" role="region" aria-labelledby|aria-label tabindex="0" [dir]>
             [<div __bar><p __count>2 selected</p><button __btn>…</button></div>]
             <table __table>
               [<caption __caption id>]
@@ -217,8 +217,6 @@ def render(look, m, uid="invoices"):
     attrs = [f'class="{c}{mods}"', 'role="region"']
     attrs.append(f'aria-labelledby="{uid}-caption"' if m.get("caption_on") else f'aria-label="{_h.escape(m["caption"])}"')
     attrs.append('tabindex="0"')
-    if busy:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<div {" ".join(attrs)}>']
@@ -227,7 +225,7 @@ def render(look, m, uid="invoices"):
     if sel:
         btns = "".join(f'<button class="{c}__btn" type="button">{_h.escape(b)}</button>' for b in m["bulk"])
         out.append(f'  <div class="{c}__bar"><p class="{c}__count" aria-live="polite">{_h.escape(fill(m["selected_text"], n=str(len(sel))))}</p>{btns}</div>')
-    out.append(f'  <table class="{c}__table">')
+    out.append(f'  <table class="{c}__table"' + (' aria-busy="true"' if busy else "") + '>')
     if m.get("caption_on"):
         out.append(f'    <caption class="{c}__caption" id="{uid}-caption">{_h.escape(m["caption"])}</caption>')
     head = []
@@ -438,7 +436,7 @@ EDGES = [
          rule="Keep the headers, span one cell across the table, say why it's empty and offer the one action that fills it.",
          ms=[dict(empty=True, select=True)]),
     dict(id="loading", title="Loading", why="Rows that pop in shift everything below the table and announce nothing.",
-         rule="Show skeleton rows at the final row height, set aria-busy on the region and announce loading once.",
+         rule="Show skeleton rows at the final row height, set aria-busy on the table, keep the status line outside it and announce loading once.",
          ms=[dict(loading=True, select=True)]),
     dict(id="forced-colors", title="Windows high contrast", why="Forced colours remove the selection tint and the status colours.",
          rule="Keep every cell rule in CanvasText and the focus ring in Highlight. Status words carry the meaning, not the dot.",

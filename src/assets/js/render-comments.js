@@ -182,7 +182,6 @@
       var c = "cmt-" + look.id, p = uid || "discussion", T = m.ui, Dt = m.data;
       var mods = m.size && m.size !== "m" ? " " + c + "--" + m.size : "";
       var attrs = 'class="' + c + mods + '" aria-labelledby="' + p + '-title" data-ug="comments"';
-      if (m.loading) attrs += ' aria-busy="true"';
       if (m.lang) attrs += ' lang="' + m.lang + '"';
       if (m.dir) attrs += ' dir="' + m.dir + '"';
       var busy = !!(m.loading || m.empty);
@@ -202,7 +201,7 @@
       else if (m["new"] && shown.some(function (t) { return t.id === "c2"; })) status = fill(T.st_new, "name", Dt.new_by);
       out.push('  <p class="' + c + '__status" role="status">' + esc(status) + "</p>");
       if (m.loading) {
-        out.push('  <div class="' + c + '__skeleton" aria-hidden="true"><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span></div>');
+        out.push('  <div class="' + c + '__skeleton" aria-hidden="true" aria-busy="true"><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span></div>');
       } else if (m.list === false) {
         // the list is left out (the composer on its own)
       } else if (!shown.length && !mine) {

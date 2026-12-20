@@ -7,8 +7,8 @@ line-for-line port; tools/check.py compares the two).
 Anatomy:  <form class="perm-{look}[ --s|--l][ --sticky][ --one]" aria-labelledby aria-describedby data-ug="permissions" novalidate data-… [data-state] [dir]>
             <div __head><h2 __title id>…</h2><p __desc id>…</p></div>
             [<div __pick><label __picklabel for>Show role</label><span __selbox><select __select id>…</select><svg></span></div>]   one role at a time when narrow
-            <div __scroll role="region" aria-labelledby tabindex="0" [aria-busy]>
-              <table __table><caption __caption id>…</caption>
+            <div __scroll role="region" aria-labelledby tabindex="0">
+              <table __table[ aria-busy]><caption __caption id>…</caption>
                 <thead><tr><th __corner scope="col">Permission</th><th __role scope="col"><span __rolename>Owner</span>[<span __rolenote id>Locked</span>]</th>…</tr></thead>
                 <tbody __area>
                   <tr __grow><th __gh scope="rowgroup">Invoices</th>[<td __cell __cell--all><label __hit><input __check data-ug="perm-all" [data-mixed]></label></td>…]</tr>
@@ -274,10 +274,10 @@ def render(look, m, uid="roles"):
         for i, r in enumerate(roles):
             opts += f'<option value="{r["id"]}"{" selected" if i == m["pick"] else ""}>{esc(r["name"])}</option>'
         out.append(f'  <div class="{c}__pick"><label class="{c}__picklabel" for="{uid}-role">{esc(m["pick_label"])}</label><span class="{c}__selbox"><select class="{c}__select" id="{uid}-role">{opts}</select>{icon("chev", 14)}</span></div>')
-    out.append(f'  <div class="{c}__scroll" role="region" aria-labelledby="{uid}-caption" tabindex="0"{BUSY if busy else ""}>')
+    out.append(f'  <div class="{c}__scroll" role="region" aria-labelledby="{uid}-caption" tabindex="0">')
     if busy:
         out.append(f'    <p class="{c}__sr" role="status">{esc(m["loading_text"])}</p>')
-    out.append(f'    <table class="{c}__table">')
+    out.append(f'    <table class="{c}__table"{BUSY if busy else ""}>')
     out.append(f'      <caption class="{c}__caption" id="{uid}-caption">{esc(m["caption"])}</caption>')
     head = f'<th class="{c}__corner" scope="col">{esc(m["corner"])}</th>'
     for r in roles:

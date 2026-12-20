@@ -42,7 +42,6 @@
         if (i) a.push("hidden");
         var body;
         if (i === 0 && m.loading) {
-          a.push('aria-busy="true"');
           body = '<p class="' + c + '__loading" role="status"><span class="' + c + '__spinner" aria-hidden="true"></span>' + esc(m.loading_text) + "</p>";
         } else {
           body = '<p class="' + c + '__text">' + esc(t.text) + "</p>";

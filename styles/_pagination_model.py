@@ -2,7 +2,7 @@
 edge cases real product screens hit. Rendered by render() here and, in the browser, by
 src/assets/js/render-pagination.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <nav class="pager-{look}[ --s|--l]" aria-label [dir] [aria-busy]>
+Anatomy:  <nav class="pager-{look}[ --s|--l]" aria-label [dir]>
             [<p __range><b>41–50</b> of 118</p>]
             <ul __list role="list">
               [<li __item><a __link __link--first></a></li>]
@@ -194,8 +194,6 @@ def render(look, m, uid="pages"):
     attrs = [f'class="{c}{mods}"', f'aria-label="{_h.escape(m["aria"])}"']
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
-    if m.get("loading"):
-        attrs.append('aria-busy="true"')
     out = [f'<nav {" ".join(attrs)}>']
     if m.get("range"):
         r = num((page - 1) * per + 1, sep) + "–" + num(min(page * per, count), sep)
@@ -350,7 +348,7 @@ EDGES = [
          rule="Size L gives 44px cells. On touch screens pair it with the compact layout so the row still fits.",
          ms=[dict(size="l", layout="compact")]),
     dict(id="loading", title="Loading the next page", why="If nothing changes after a click, people click again, and a slow page loads twice.",
-         rule="Mark the new page current at once, show a spinner in its cell and set aria-busy on the nav. Announce “Loading page 6” in a status region.",
+         rule="Mark the new page current at once, show a spinner in its cell and set aria-busy on the results it loads, not on the nav. Announce “Loading page 6” in a status region.",
          ms=[dict(loading=True, page=6)]),
     dict(id="focus-after", title="Where focus goes", why="After a client-side page change, focus left on the pager means a screen reader user hears nothing of the new results.",
          rule="Without a full page load, move focus to the results heading (tabindex=\"-1\") and update the range text. With a page load, the browser does this.",

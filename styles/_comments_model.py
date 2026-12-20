@@ -2,7 +2,7 @@
 and the edge cases a discussion on a record hits. Rendered by render() here and, in the browser, by
 src/assets/js/render-comments.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <section class="cmt-{look}[ --s|--l]" aria-labelledby="{uid}-title" data-ug="comments" [aria-busy] [lang] [dir]>
+Anatomy:  <section class="cmt-{look}[ --s|--l]" aria-labelledby="{uid}-title" data-ug="comments" [lang] [dir]>
             <h2 __title id>Comments <span __total>5</span></h2>
             <p __status role="status"></p>                                  (visually hidden; announces new and failed comments)
             <ol __list>
@@ -522,8 +522,6 @@ def render(look, m, uid="discussion"):
     D = m["data"]
     mods = f" {c}--{m['size']}" if m.get("size") and m["size"] != "m" else ""
     attrs = f'class="{c}{mods}" aria-labelledby="{p}-title" data-ug="comments"'
-    if m.get("loading"):
-        attrs += ' aria-busy="true"'
     if m.get("lang"):
         attrs += f' lang="{m["lang"]}"'
     if m.get("dir"):
@@ -549,7 +547,7 @@ def render(look, m, uid="discussion"):
         status = T["st_new"].replace("{name}", D["new_by"])
     out.append(f'  <p class="{c}__status" role="status">{esc(status)}</p>')
     if m.get("loading"):
-        out.append(f'  <div class="{c}__skeleton" aria-hidden="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
+        out.append(f'  <div class="{c}__skeleton" aria-hidden="true" aria-busy="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
     elif m.get("list") is False:
         pass
     elif not shown and not mine:

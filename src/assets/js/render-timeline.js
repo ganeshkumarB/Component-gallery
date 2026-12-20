@@ -64,7 +64,6 @@
       T.types.forEach(function (o) { if (o.id === flt) opt = o; });
       var mods = m.size && m.size !== "m" ? " " + c + "--" + m.size : "";
       var attrs = 'class="' + c + mods + '" aria-labelledby="' + p + '-title"';
-      if (m.loading) attrs += ' aria-busy="true"';
       if (m.lang) attrs += ' lang="' + m.lang + '"';
       if (m.dir) attrs += ' dir="' + m.dir + '"';
       var out = ["<section " + attrs + ">", '  <div class="' + c + '__head">', '    <h2 class="' + c + '__title" id="' + p + '-title">' + esc(T.title) + "</h2>"];
@@ -98,7 +97,7 @@
       else if (flt !== "all" && !m.error) status = opt.status.split("{n}").join(String(n));
       out.push('  <p class="' + c + '__status" role="status">' + esc(status) + "</p>");
       if (m.loading) {
-        out.push('  <div class="' + c + '__skeleton" aria-hidden="true"><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span></div>');
+        out.push('  <div class="' + c + '__skeleton" aria-hidden="true" aria-busy="true"><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span><span class="' + c + '__bone"></span></div>');
       } else if (m.error) {
         out.push("  " + error(c, T.error, T.retry, ""));
       } else if (!days.length) {

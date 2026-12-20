@@ -2,7 +2,7 @@
 state and the edge cases audit trails hit. Rendered by render() here and, in the browser, by
 src/assets/js/render-timeline.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <section class="tl-{look}[ --s|--l]" aria-labelledby="{uid}-title" [aria-busy] [lang] [dir]>
+Anatomy:  <section class="tl-{look}[ --s|--l]" aria-labelledby="{uid}-title" [lang] [dir]>
             <div __head>
               <h2 __title id>Activity</h2>
               [<fieldset __filter><legend __legend>Show</legend><label __chip><input __radio type="radio">All</label>…</fieldset>]
@@ -384,8 +384,6 @@ def render(look, m, uid="activity"):
             opt = o
     mods = f" {c}--{m['size']}" if m.get("size") and m["size"] != "m" else ""
     attrs = f'class="{c}{mods}" aria-labelledby="{p}-title"'
-    if m.get("loading"):
-        attrs += ' aria-busy="true"'
     if m.get("lang"):
         attrs += f' lang="{m["lang"]}"'
     if m.get("dir"):
@@ -418,7 +416,7 @@ def render(look, m, uid="activity"):
         status = opt["status"].replace("{n}", str(n))
     out.append(f'  <p class="{c}__status" role="status">{esc(status)}</p>')
     if m.get("loading"):
-        out.append(f'  <div class="{c}__skeleton" aria-hidden="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
+        out.append(f'  <div class="{c}__skeleton" aria-hidden="true" aria-busy="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
     elif m.get("error"):
         out.append("  " + _error(c, T["error"], T["retry"], ""))
     elif not days:

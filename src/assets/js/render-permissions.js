@@ -61,9 +61,9 @@
         roles.forEach(function (r, i) { opts += '<option value="' + r.id + '"' + (i === m.pick ? " selected" : "") + ">" + esc(r.name) + "</option>"; });
         out.push('  <div class="' + c + '__pick"><label class="' + c + '__picklabel" for="' + uid + '-role">' + esc(m.pick_label) + '</label><span class="' + c + '__selbox"><select class="' + c + '__select" id="' + uid + '-role">' + opts + "</select>" + icon("chev", 14) + "</span></div>");
       }
-      out.push('  <div class="' + c + '__scroll" role="region" aria-labelledby="' + uid + '-caption" tabindex="0"' + (busy ? BUSY : "") + ">");
+      out.push('  <div class="' + c + '__scroll" role="region" aria-labelledby="' + uid + '-caption" tabindex="0">');
       if (busy) out.push('    <p class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</p>");
-      out.push('    <table class="' + c + '__table">');
+      out.push('    <table class="' + c + '__table"' + (busy ? BUSY : "") + ">");
       out.push('      <caption class="' + c + '__caption" id="' + uid + '-caption">' + esc(m.caption) + "</caption>");
       var head = '<th class="' + c + '__corner" scope="col">' + esc(m.corner) + "</th>";
       roles.forEach(function (r) {

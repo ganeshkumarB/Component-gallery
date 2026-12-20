@@ -208,7 +208,6 @@ def render(look, m, uid="project"):
         if i:
             a.append("hidden")
         if i == 0 and m.get("loading"):
-            a.append('aria-busy="true"')
             body = f'<p class="{c}__loading" role="status"><span class="{c}__spinner" aria-hidden="true"></span>{_h.escape(m["loading_text"])}</p>'
         else:
             body = f'<p class="{c}__text">{_h.escape(t["text"])}</p>'
@@ -344,7 +343,7 @@ EDGES = [
          rule="Prefer hiding a tab the person can never use. If it's temporary or permission-based, mark it aria-disabled=\"true\" and say why, linked with aria-describedby.",
          ms=[dict(disabled=True)]),
     dict(id="loading", title="A panel that's still loading", why="If switching tabs shows an empty panel, people think the section has no data.",
-         rule="Switch the tab at once, mark the panel aria-busy=\"true\", and show a loading line in a role=\"status\" element. Never block switching back.",
+         rule="Switch the tab at once and show a loading line in a role=\"status\" element. Don't mark the panel aria-busy: a status inside a busy element isn't announced. Never block switching back.",
          ms=[dict(loading=True)]),
     dict(id="deep-link", title="Keep the tab in the URL", why="People share links and press Back. If the URL doesn't hold the tab, both land on the first tab.",
          rule="Write the selected tab to the URL (#activity or ?tab=activity) with history.replaceState, and select it on load. Don't add a history entry per tab.",
@@ -386,7 +385,7 @@ SPEC = dict(
         ("Another tab", "“Activity 12, tab, 2 of 4.” The count is read with the label, so keep it a plain number."),
         ("Unavailable", "“Settings, tab, dimmed, 4 of 4. Only project admins can open Settings.”"),
         ("Into the panel", "“Overview, tab panel,” then its content."),
-        ("Loading", "“Loading overview…” is read from the status line while the panel is busy.")],
+        ("Loading", "“Loading overview…” is read from the status line while the panel loads.")],
     responsive=[("Narrow screens", "The row scrolls sideways; it never wraps to a second row. The far edge fades when there's more."),
                 ("Touch", "Size L gives 44px tabs; Fill makes each tab as wide as it can be."),
                 ("Labels", "Never truncated. Shorten the wording instead."),

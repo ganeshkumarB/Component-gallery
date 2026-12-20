@@ -2,7 +2,7 @@
 button layouts, every state and the edge cases real products hit. Rendered by render() here and, in the browser,
 by src/assets/js/render-modal.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <dialog class="modal-{look}[ --danger][ --s|--l][ --stack][ --busy]" aria-labelledby aria-describedby [aria-busy] [dir]>
+Anatomy:  <dialog class="modal-{look}[ --danger][ --s|--l][ --stack][ --busy]" aria-labelledby aria-describedby [dir]>
             <form __form method="dialog">
               <div __header>[<span __icon>]<h2 __title id>…</h2>[<button __close type="submit" value="cancel" formnovalidate aria-label="Close">]</div>
               <div __body><p __text id>…</p>[<p __alert role="alert">]  [<div __field><label __label for><input __input id>[<p __error id>]</div>]</div>
@@ -189,8 +189,6 @@ def render(look, m, uid="archive"):
     if busy:
         mods += f" {c}--busy"
     attrs = [f'class="{c}{mods}"', f'aria-labelledby="{uid}-title"', f'aria-describedby="{uid}-text"']
-    if busy:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<dialog {" ".join(attrs)}>', f'  <form class="{c}__form" method="dialog">']

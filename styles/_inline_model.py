@@ -215,8 +215,6 @@ def render(look, m, uid="customer-name"):
         attrs.append('data-ug="inline"')
         if st:
             attrs.append(f'data-state="{st}"')
-        if st == "saving":
-            attrs.append('aria-busy="true"')
         if m.get("click"):
             attrs.append('data-open="value"')
         attrs += [f'data-{k}="{esc(m[w])}"' for k, w in WORDS]
@@ -448,7 +446,7 @@ EDGES = [
          rule="After Save, Cancel, Esc or Use theirs, inline.js moves focus to the field's Edit button, so the next Tab carries on from there. It never takes focus that has already moved elsewhere.",
          ms=[dict(state="saved")]),
     dict(id="saving", title="Saving keeps focus", why="Disabling Save while the request runs drops keyboard focus, and a second Enter on a slow network sends the change twice.",
-         rule="While saving, the field is read-only, Save and Cancel get aria-disabled (not disabled) so focus stays on them, the root gets aria-busy and the status line says Saving…. Presses and Enter are ignored until it ends.",
+         rule="While saving, the field is read-only, Save and Cancel get aria-disabled (not disabled) so focus stays on them, and the status line says Saving…. Presses and Enter are ignored until it ends. The root isn't marked aria-busy: that would silence the status line.",
          ms=[dict(state="saving")]),
     dict(id="saved", title="Saved is announced, then fades", why="A silent save leaves people unsure it worked, and a toast in a corner of the screen is far from the field and often missed by screen reader users.",
          rule="Saved appears under the value with a check, announced from a role=\"status\" line that was in the page from the start. It fades after 4 seconds; with reduced motion it disappears without the fade or the highlight.",

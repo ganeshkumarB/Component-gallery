@@ -2,7 +2,7 @@
 spacing, three densities, every state and the edge cases real records hit. Rendered by render() here and, in the
 browser, by src/assets/js/render-list.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <div class="list-{look}[ --compact|--comfortable][ --spacing]" data-ug="list" [aria-busy] [dir]>
+Anatomy:  <div class="list-{look}[ --compact|--comfortable][ --spacing]" data-ug="list" [dir]>
             [<div __head><h3 __title id>Inbox</h3><p __total>4 conversations</p></div>]
             <ul __list role="list" aria-labelledby|aria-label>
               <li __row[ __row--unread][ __row--off]>
@@ -245,8 +245,6 @@ def render(look, m, uid="inbox"):
     if m.get("sep") == "spacing":
         mods += f" {c}--spacing"
     attrs = [f'class="{c}{mods}"', 'data-ug="list"']
-    if busy:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<div {" ".join(attrs)}>']
@@ -254,7 +252,7 @@ def render(look, m, uid="inbox"):
         out.append(f'  <div class="{c}__head"><h3 class="{c}__title" id="{uid}-title">{e(m["title"])}</h3><p class="{c}__total">{e(m["total"])}</p></div>')
     if busy:
         out.append(f'  <p class="{c}__sr" role="status">{e(m["loading_text"])}</p>')
-        out.append(f'  <ul class="{c}__list" aria-hidden="true">')
+        out.append(f'  <ul class="{c}__list" aria-hidden="true" aria-busy="true">')
         box = f'<span class="{c}__skel {c}__skel--box"></span>' if sel_on else ""
         lead = f'<span class="{c}__skel {c}__skel--lead"></span>' if m["lead"] != "none" else ""
         sec = f'<span class="{c}__skel {c}__skel--b"></span>' if m["secondary"] else ""
@@ -512,7 +510,7 @@ EDGES = [
          rule="Keep the header, say why it's empty in words, and offer the one action that fills it. A filter with no matches says so and offers to clear the filter instead.",
          ms=[dict(empty=True, header=True)]),
     dict(id="loading", title="Loading", why="Rows that pop in one by one move everything below the list, and a screen reader hears nothing.",
-         rule="Show skeleton rows at the final row height, hide them from screen readers, set aria-busy and announce loading once in a status line. Skeletons hold still under reduced motion.",
+         rule="Show skeleton rows at the final row height, hide them from screen readers, set aria-busy on them and announce loading once in a status line outside them. Skeletons hold still under reduced motion.",
          ms=[dict(loading=True, header=True)]),
     dict(id="load-more", title="Load more at the end", why="Infinite scroll hides the footer, loses people's place, and a failed fetch at the bottom fails silently.",
          rule="End with a Load more button and a status line (“Showing 4 of 86”) it's described by. Move focus to the first new row after it loads. If it fails, keep the rows, say so and offer Try again.",

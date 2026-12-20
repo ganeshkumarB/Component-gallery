@@ -3,7 +3,7 @@ sizes, an edit form or a read-only details view, every state and the edge cases 
 render() here and, in the browser, by src/assets/js/render-drawer.js (a line-for-line port; tools/check.py compares
 the two).
 
-Anatomy:  <dialog class="drawer-{look}[ --start|--bottom][ --s|--l][ --busy]" aria-labelledby [aria-describedby] [aria-busy] [dir]>
+Anatomy:  <dialog class="drawer-{look}[ --start|--bottom][ --s|--l][ --busy]" aria-labelledby [aria-describedby] [dir]>
             <form __form method="dialog">
               [<span __handle>]  (bottom sheets)
               <div __header><div __heading><h2 __title id>…</h2>[<p __meta id>…</p>]</div>
@@ -191,8 +191,6 @@ def render(look, m, uid="invoice"):
     attrs = [f'class="{c}{mods}"', f'aria-labelledby="{uid}-title"']
     if m.get("meta_on"):
         attrs.append(f'aria-describedby="{uid}-meta"')
-    if busy or loading:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     dis = " disabled" if busy else ""
@@ -211,7 +209,7 @@ def render(look, m, uid="invoice"):
     out.append(f'    <div class="{c}__header">{head}</div>')
     out.append(f'    <div class="{c}__body">')
     if loading:
-        out.append(f'      <div class="{c}__skeleton" aria-hidden="true"><span></span><span></span><span></span></div>')
+        out.append(f'      <div class="{c}__skeleton" aria-hidden="true" aria-busy="true"><span></span><span></span><span></span></div>')
         out.append(f'      <p class="{c}__sr" role="status">{_h.escape(m["loading_text"])}</p>')
     else:
         if err:
@@ -381,7 +379,7 @@ EDGES = [
          rule="Don't stack drawers. Replace the content in place with a back button, or open the record as a full page.",
          ms=[dict(meta_on=True)]),
     dict(id="loading", title="Loading the record", why="An empty drawer that fills in a second later looks broken, and the layout jumps under the cursor.",
-         rule="Open it at once with the title, hold the space with a skeleton, set aria-busy and announce “Loading invoice…” once. Save stays disabled until the data is there.",
+         rule="Open it at once with the title, hold the space with a skeleton marked aria-busy and announce “Loading invoice…” once, outside it. Save stays disabled until the data is there.",
          ms=[dict(loading=True, meta_on=True)]),
     dict(id="error", title="When saving fails", why="A drawer that closes on failure loses the edits; a red toast elsewhere doesn't say which record failed.",
          rule="Keep it open with the edits, say what failed and what to do in a role=\"alert\" message at the top of the body, and leave Save ready to try again.",

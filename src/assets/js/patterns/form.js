@@ -9,7 +9,7 @@
      focus when the page loads.
    - A link in the summary puts focus in its field (the checked or first option of a group) and scrolls the
      field's label into view, instead of jumping the field to the top edge with its label cut off.
-   Saving, saved and failed are yours to set: data-state="saving" (with aria-busy and aria-disabled on Save),
+   Saving, saved and failed are yours to set: data-state="saving" (with aria-disabled on Save; no aria-busy on the form, which would silence the status line),
    "saved" or "error", and the status line's text. */
 (function () {
   var lastSubmit = 0;

@@ -57,7 +57,6 @@
       if (m.size && m.size !== "m") mods += " " + c + "--" + m.size;
       if (mode === "loading") mods += " " + c + "--busy";
       var attrs = ['class="' + c + mods + '"', 'aria-label="' + esc(m.title) + '"', 'data-ug="palette"'];
-      if (mode === "loading") attrs.push('aria-busy="true"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var out = ["<dialog " + attrs.join(" ") + ">"];
       var row = svg(c + "__glass", 18, "search");
@@ -76,7 +75,7 @@
       out.push('  <div class="' + c + '__search">' + row + "</div>");
       if (n) {
         var flat = !!m.flat;
-        out.push('  <div class="' + c + '__list" role="listbox" id="' + uid + '-list" aria-label="' + esc(m.list_label) + '">');
+        out.push('  <div class="' + c + '__list" role="listbox" id="' + uid + '-list" aria-label="' + esc(m.list_label) + '"' + (mode === "loading" ? ' aria-busy="true"' : "") + ">");
         var k = 0;
         groups.forEach(function (g, i) {
           var gi = i + 1;

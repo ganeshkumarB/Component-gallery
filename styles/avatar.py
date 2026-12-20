@@ -163,7 +163,7 @@ PATTERNS = [
         name="Pressable",
         family="Pattern",
         tags=["button", "interactive", "hover"],
-        html='<button class="avatar-pressable" type="button" aria-label="Open profile: Priya Nair">PN</button>',
+        html='<button class="avatar-pressable" type="button" aria-label="PN, open Priya Nair’s profile">PN</button>',
         css='''.avatar-pressable { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #e0e7ff; color: #3730a3; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .02em; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
 .avatar-pressable:hover { transform: translateY(-2px); box-shadow: 0 6px 14px -6px rgba(16, 24, 40, .35); }
 .avatar-pressable:active { transform: translateY(0); box-shadow: none; }

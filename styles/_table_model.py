@@ -103,7 +103,6 @@ def look_css(L):
     A = f"var(--accent, #2f62e8)"
     lines = [
         f".{c} {{ --_py: 10px; --_px: 12px; --_fs: 14px; position: relative; box-sizing: border-box; width: 100%; overflow-x: auto; color: var(--fg, #111318); font-size: var(--_fs); line-height: 20px; }}",
-        f".{c}:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__table {{ width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; }}",
         f".{c}__caption {{ padding: 0 var(--_px) 10px; color: var(--fg, #111318); font-size: 15px; font-weight: 600; text-align: start; }}",
         f".{c}__th {{ padding: 8px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
@@ -116,7 +115,6 @@ def look_css(L):
         f".{c}__row:hover .{c}__td {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__row:has(.{c}__check:checked) .{c}__td {{ background: color-mix(in srgb, {A} 9%, var(--bg, #fff)); }}",
         f".{c}__check {{ width: 16px; height: 16px; margin: 0; accent-color: {A}; vertical-align: middle; cursor: pointer; }}",
-        f".{c}__check:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__check:disabled {{ opacity: .5; cursor: not-allowed; }}",
         f".{c}__sort {{ display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }}",
         f".{c}__th--num .{c}__sort {{ flex-direction: row-reverse; }}",
@@ -143,7 +141,7 @@ def look_css(L):
         f".{c}__btn {{ box-sizing: border-box; height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }}",
         f".{c}__btn:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__btn:active {{ transform: translateY(1px); }}",
-        f".{c}__btn:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
+        f".{c}:focus-visible, .{c}__check:focus-visible, .{c}__btn:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__btn--primary {{ border-color: {A}; background: {A}; color: var(--on-accent, #fff); }}",
         f".{c}__btn--primary:hover {{ background: color-mix(in srgb, {A} 88%, #000); }}",
         f".{c}__state {{ padding: 36px 16px; text-align: center; }}",

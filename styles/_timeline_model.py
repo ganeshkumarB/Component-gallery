@@ -125,13 +125,10 @@ def look_css(L):
         f".{c}__chip {{ position: relative; display: inline-flex; align-items: center; box-sizing: border-box; min-height: max(24px, calc(28px * var(--_k))); padding-inline: calc(10px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 999px; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s; }}",
         f".{c}__radio {{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }}",
         f".{c}__chip:hover {{ border-color: var(--muted, #666e7b); color: var(--fg, #111318); }}",
-        f".{c}__chip:active {{ transform: translateY(1px); }}",
         f".{c}__chip:has(:checked) {{ border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #ffffff); }}",
-        f".{c}__chip:has(:focus-visible) {{ {ring} }}",
         f".{c}__status {{ margin: 0 0 calc(8px * var(--_k)); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 500; }}",
         f".{c}__status:empty {{ margin: 0; }}",  # stays in the page (empty), so screen readers announce what is written into it
         f".{c}__days, .{c}__list, .{c}__sub, .{c}__line {{ margin: 0; padding: 0; list-style: none; }}",
-        f".{c}__day + .{c}__day {{ margin-block-start: calc(8px * var(--_k)); }}",
         # the day heading sticks while its own day scrolls past, then gives way to the next one
         f".{c}__date {{ position: sticky; top: 0; z-index: 2; margin: 0; padding-block: calc(6px * var(--_k)); background: var(--_surface); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; letter-spacing: .02em; line-height: 16px; }}",
         # the icon hangs in its own column; the sentence and the time share a row that wraps on narrow panels
@@ -146,8 +143,6 @@ def look_css(L):
         f".{c}__value--empty {{ color: var(--muted, #666e7b); font-style: italic; font-weight: 400; }}",
         f".{c}__comment {{ max-width: 68ch; margin: 6px 0 0; padding: calc(8px * var(--_k)) calc(12px * var(--_k)); border-radius: 8px; background: var(--bg-2, #f4f5f7); }}",
         f".{c}__file {{ display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; max-width: 100%; min-height: calc(32px * var(--_k)); margin-block-start: 6px; padding-inline: 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; color: var(--fg, #111318); text-decoration: none; }}",
-        f".{c}__file:hover .{c}__filename {{ text-decoration: underline; text-underline-offset: 2px; }}",
-        f".{c}__file:focus-visible {{ {ring} }}",
         f".{c}__meta {{ color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); white-space: nowrap; }}",
         # the time: relative, with the exact time in title, read by screen readers and shown on focus
         f".{c}__when {{ flex: 0 0 auto; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-variant-numeric: tabular-nums; white-space: nowrap; }}",
@@ -161,8 +156,7 @@ def look_css(L):
         f".{c}__run {{ flex: 1 1 100%; margin-block-start: 2px; }}",
         f".{c}__more {{ display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding-inline: 2px 6px; border-radius: 4px; color: var(--accent, #2f62e8); font-size: calc(13px * var(--_fk)); font-weight: 500; list-style: none; cursor: pointer; }}",
         f".{c}__more::-webkit-details-marker {{ display: none; }}",
-        f".{c}__more:hover {{ text-decoration: underline; text-underline-offset: 2px; }}",
-        f".{c}__more:focus-visible {{ {ring} }}",
+        f".{c}__file:hover .{c}__filename, .{c}__more:hover {{ text-decoration: underline; text-underline-offset: 2px; }}",
         f".{c}__more svg {{ flex: none; transition: transform .15s; }}",
         f".{c}:dir(rtl) .{c}__more svg {{ transform: scaleX(-1); }}",
         f".{c}__run[open] > .{c}__more svg {{ transform: rotate(90deg); }}",
@@ -170,10 +164,10 @@ def look_css(L):
         # load earlier, errors, the end of the history, empty and loading
         f".{c}__button {{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding-inline: calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__button:hover:not([aria-disabled=\"true\"]) {{ background: var(--bg-2, #f4f5f7); }}",
-        f".{c}__button:active {{ transform: translateY(1px); }}",
-        f".{c}__button:focus-visible {{ {ring} }}",
+        f".{c}__chip:active, .{c}__button:active {{ transform: translateY(1px); }}",
+        f":is(.{c}__chip:has(:focus-visible), .{c}__file:focus-visible, .{c}__more:focus-visible, .{c}__button:focus-visible) {{ {ring} }}",
         f".{c}__button[aria-disabled=\"true\"] {{ color: var(--muted, #666e7b); cursor: progress; transform: none; }}",
-        f".{c}__days + * {{ margin-block-start: calc(8px * var(--_k)); }}",
+        f".{c}__day + .{c}__day, .{c}__days + * {{ margin-block-start: calc(8px * var(--_k)); }}",
         f".{c}__button--load {{ width: 100%; }}",
         f".{c}__note {{ margin: 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); }}",
         f".{c}__note--end {{ padding-block: calc(8px * var(--_k)); padding-inline-start: calc({M} + var(--_gap)); }}",

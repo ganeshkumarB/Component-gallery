@@ -26,6 +26,8 @@ import complete
 import templates
 import icons
 import tokens
+import sunny_facts
+import sync_sunny
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
@@ -418,6 +420,8 @@ def theme_panel(rel, comps):
   <fieldset class="tp__sec"><legend>Motion</legend><div class="insp__picks">{picks("tp-motion", [("full", "Full"), ("reduced", "Reduced")], "full")}</div>
     <label class="tp__speed"><span>Speed</span><input type="range" min="0.25" max="2" step="0.25" value="1" data-tp-speed aria-describedby="tp-speed-out"><output id="tp-speed-out" data-tp-speed-out>1×</output></label>
     <p class="tp__hint">Reduced plays every style the way people who turn on reduce motion see it. Speed slows the previews down to study a motion, or speeds them up.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Mascot</legend><div class="insp__picks">{picks("tp-mascot", [("sunny", "Sunny"), ("puppy", "Puppy"), ("together", "Together"), ("off", "Off")], "sunny")}</div>
+    <p class="tp__hint">Sunny, from the portfolio, in the corner of every page. Click it or press A to ask about the gallery.</p></fieldset>
   <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners, {r["lift"]} the style's edges and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
   <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-share>{ico("copy")}<span>Copy link</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
 </section>'''
@@ -513,6 +517,7 @@ def footer(rel):
   <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}quiz/">Which component fits?</a> is a short quiz on choosing. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
+<script src="{rel}assets/sunny/sunny-site.js?v={VER}" defer></script>
 '''
 
 
@@ -1416,6 +1421,8 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
+    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES, [t["name"] for t in templates.TEMPLATES])
+    sunny_facts.inject(OUT / "assets" / "sunny" / "knowledge.js", facts)
     (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
     (OUT / "assets" / "search.json").write_text(json.dumps(search_index(comps_all), ensure_ascii=False, separators=(",", ":")))
     write_tokens()
@@ -1460,8 +1467,12 @@ def main(argv):
     if not only:
         write_package(comps_all)
         write_kit(comps_all)
+        sunny_facts.write(OUT, facts)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
+    drift = sync_sunny.stale()
+    if drift:
+        print("Sunny: the engine copies differ from portfolio-motion (" + ", ".join(drift) + "): run tools/sync_sunny.py, then build again")
 
 
 if __name__ == "__main__":

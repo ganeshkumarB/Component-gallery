@@ -36,6 +36,18 @@ python3 -m http.server 8795 -d docs    # preview at http://localhost:8795/
 
 How to add a look, and what every look must do: [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests run the checker and the build.
 
+## Sunny
+
+Sunny, the mascot from [the portfolio](https://ganeshuxcraft.in/), sits in the corner of every page and answers questions about the gallery (click it or press A). Its engine is the portfolio's own, copied unchanged into `src/assets/sunny/` by `tools/sync_sunny.py`; `sunny-site.js` and `sunny-gallery.css` beside it are the gallery's part (lines, dock, the Mascot setting in the theme panel). Never edit the copied files here: change them in `portfolio-motion/assets/sunny/` and sync.
+
+What Sunny knows about the gallery comes from the build, not from hand-written text: every full build writes `docs/sunny.json` (counts, groups, sets, the latest release, features; `tools/sunny_facts.py`) and puts the same facts into the gallery's copy of `knowledge.js`. The portfolio's Sunny reads the live `sunny.json` when its chat opens, so a release here reaches it without a portfolio deploy.
+
+On every release:
+
+1. `python3 tools/build.py` as usual. It refreshes `docs/sunny.json`, and says so if Sunny's engine copies are behind the portfolio's (then run `python3 tools/sync_sunny.py` and build again).
+2. A new feature or page that Sunny should mention: add a line to `FEATURES` in `tools/sunny_facts.py` with the path it lives at (the build fails if that path is missing). New components, styles, sets and releases need nothing.
+3. Push. Sunny on the portfolio picks up the new facts on its next chat. The portfolio's fallback copy refreshes on its next release (`tools/s/release.py` runs `tools/sync_gallery.py`).
+
 ## Licence
 
 MIT for the code and the styles. The gallery's own type is Geist and Geist Mono (SIL Open Font License), loaded from Google Fonts; the styles themselves use your page's font.

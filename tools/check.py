@@ -567,4 +567,12 @@ if __name__ == "__main__":
         for w in warnings:
             print("  warn   ", w)
         failed |= bool(errors)
+    if not sys.argv[1:]:  # FG-36: the README and the Figma listing say the counts the build makes
+        import doc_counts
+        mods = [load(p) for p in paths]
+        drift = doc_counts.stale(len(mods), sum(len(getattr(m, "STYLES", [])) for m in mods))
+        print(f"== docs: README.md and LISTING.md counts · {len(drift)} errors")
+        for d in drift:
+            print("  ERROR  ", d)
+        failed |= bool(drift)
     sys.exit(1 if failed else 0)

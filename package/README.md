@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.29.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.30.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -40,6 +40,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Split buttons | `css/split.css` | 10 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 10 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 16 | `js/input.js` |
+| Search bar | `css/searchbar.css` | 10 | `js/searchbar.js` |
 | Number inputs | `css/number.css` | 10 | `js/number.js` |
 | Selects & comboboxes | `css/select.css` | 9 | `js/select.js` |
 | Tag inputs | `css/tags.css` | 10 | `js/tags.js` |
@@ -52,6 +53,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Toggles & switches | `css/toggle.css` | 16 | – |
 | Segmented control | `css/segmented.css` | 10 | – |
 | Chips | `css/chips.css` | 10 | `js/chips.js` |
+| Rating | `css/rating.css` | 10 | – |
 | Sliders | `css/slider.css` | 9 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
 | Form sections | `css/form.css` | 10 | `js/form.js` |

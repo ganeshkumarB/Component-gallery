@@ -1,0 +1,46 @@
+/* UI Gallery · Search bar · Hero · https://gallery.ganeshuxcraft.in/searchbar/#look-hero */
+.search-hero { --_h: 52px; position: relative; width: 320px; max-width: 100%; box-sizing: border-box; color: var(--fg, #111318); font-size: 16px; line-height: 20px; }
+.search-hero--fill { width: 100%; }
+.search-hero__label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; line-height: 18px; }
+.search-hero__label--hidden, .search-hero__scopelabel { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.search-hero__box { display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: var(--_h); padding-inline: 12px 5px; border-radius: calc(14px * var(--rounding, 1)); border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 10px 30px -14px rgba(0, 0, 0, .35); transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.search-hero__icon { flex: none; color: var(--muted, #666e7b); }
+.search-hero__input { flex: 1 1 auto; min-width: 0; height: calc(var(--_h) - 4px); margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; outline: none; appearance: none; }
+.search-hero__input::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.search-hero__input::-webkit-search-cancel-button { appearance: none; }
+.search-hero__clear { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.search-hero__clear:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.search-hero__input:placeholder-shown ~ .search-hero__clear { display: none; }
+.search-hero__kbd { flex: none; min-width: 22px; padding: 0 5px; box-sizing: border-box; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(4px * var(--rounding, 1)); color: var(--muted, #666e7b); font: 500 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.search-hero__box:focus-within .search-hero__kbd { display: none; }
+.search-hero__input:not(:placeholder-shown) ~ .search-hero__kbd { display: none; }
+.search-hero__scopebox { position: relative; display: flex; flex: none; align-self: stretch; align-items: center; margin-inline-start: -6px; border-inline-end: 1px solid var(--line, #e5e7eb); }
+.search-hero__scope { height: 100%; margin: 0; padding-block: 0; padding-inline: 6px 26px; border: 0; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 500; cursor: pointer; appearance: none; }
+.search-hero__caret { position: absolute; inset-inline-end: 6px; pointer-events: none; color: var(--muted, #666e7b); }
+.search-hero__submit { flex: none; height: calc(var(--_h) - 12px); margin: 0; padding: 0 14px; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: calc(10px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); transition: background-color .15s, scale .1s; }
+.search-hero__submit:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 85%, #000); }
+.search-hero__submit:active { scale: .97; }
+.search-hero__clear:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.search-hero__submit:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.search-hero__scope:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: calc(4px * var(--rounding, 1)); }
+.search-hero__box:hover:not(:has(.search-hero__input:disabled)) { box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .45); }
+.search-hero__box:focus-within { border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8), 0 10px 30px -14px rgba(0, 0, 0, .35); }
+.search-hero__box:has(.search-hero__input:disabled) { opacity: .5; cursor: not-allowed; }
+.search-hero__input:disabled { cursor: not-allowed; }
+.search-hero__spin { flex: none; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid color-mix(in srgb, var(--muted, #666e7b) 40%, transparent); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: search-hero-spin .7s linear infinite; }
+@keyframes search-hero-spin { to { rotate: 1turn; } }
+.search-hero__list { margin: 6px 0 0; padding: 4px; list-style: none; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 8px 24px -10px rgba(0, 0, 0, .3); backdrop-filter: var(--blur, none); }
+.search-hero__list[hidden] { display: none; }
+.search-hero__option { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); cursor: pointer; }
+.search-hero__option:hover { background: var(--bg-2, #f4f5f7); }
+.search-hero__option[aria-selected="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
+.search-hero__option[hidden] { display: none; }
+.search-hero__option mark { background: transparent; color: inherit; font-weight: 700; }
+.search-hero__meta { margin-inline-start: auto; color: var(--muted, #666e7b); font-size: 12px; }
+.search-hero__status { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.search-hero--s { --_h: 44px; font-size: 13px; }
+.search-hero--s .search-hero__submit { padding-inline: 10px; font-size: 13px; }
+.search-hero--l { --_h: 56px; font-size: 16px; }
+.search-hero--l .search-hero__submit { padding-inline: 18px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .search-hero__box, .search-hero__submit { transition: none; } .search-hero__submit:active { scale: none; } .search-hero__spin { animation-duration: 2s; } }
+@media (forced-colors: active) { .search-hero__box { border: 1px solid CanvasText; } .search-hero__box:focus-within { outline: 2px solid Highlight; outline-offset: 1px; } .search-hero__submit { border: 1px solid ButtonText; } .search-hero__option[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .search-hero__spin { border-top-color: Highlight; } }

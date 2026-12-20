@@ -1,0 +1,42 @@
+/* UI Gallery · Rating · Brutalist · https://gallery.ganeshuxcraft.in/rating/#look-brutalist */
+.rate-brutalist { --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.rate-brutalist__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
+.rate-brutalist__legend + * { clear: both; }
+.rate-brutalist__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rate-brutalist__stars { display: inline-flex; }
+.rate-brutalist__option { position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: calc(4px * var(--rounding, 1)); cursor: pointer; }
+.rate-brutalist__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.rate-brutalist__text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rate-brutalist__star { display: block; flex: none; box-sizing: content-box; width: var(--_star); height: var(--_star); fill: transparent; stroke: #111111; stroke-width: 1.75; stroke-linejoin: round; transition: fill .15s, stroke .15s, scale .15s; }
+.rate-brutalist__option:has(.rate-brutalist__input:checked) .rate-brutalist__star, .rate-brutalist__option:has(~ .rate-brutalist__option .rate-brutalist__input:checked) .rate-brutalist__star, .rate-brutalist__fill .rate-brutalist__star { fill: #111111; stroke: #111111; }
+.rate-brutalist__stars:hover:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__option .rate-brutalist__star { fill: transparent; stroke: #111111; }
+.rate-brutalist__stars:hover:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__option:hover .rate-brutalist__star, .rate-brutalist__stars:hover:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__option:has(~ .rate-brutalist__option:hover) .rate-brutalist__star { fill: #111111; stroke: #111111; }
+.rate-brutalist__option:active:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__star { scale: .85; }
+.rate-brutalist__option:has(.rate-brutalist__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.rate-brutalist__option:has(.rate-brutalist__input:disabled), .rate-brutalist__none:has(.rate-brutalist__input:disabled) { cursor: not-allowed; opacity: .5; }
+.rate-brutalist__words { color: var(--muted, #666e7b); font-size: 13px; }
+.rate-brutalist__word { display: none; }
+.rate-brutalist__row:has(.rate-brutalist__option:nth-child(1) .rate-brutalist__input:checked) .rate-brutalist__word:nth-child(1) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-brutalist__row:has(.rate-brutalist__option:nth-child(2) .rate-brutalist__input:checked) .rate-brutalist__word:nth-child(2) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-brutalist__row:has(.rate-brutalist__option:nth-child(3) .rate-brutalist__input:checked) .rate-brutalist__word:nth-child(3) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-brutalist__row:has(.rate-brutalist__option:nth-child(4) .rate-brutalist__input:checked) .rate-brutalist__word:nth-child(4) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-brutalist__row:has(.rate-brutalist__option:nth-child(5) .rate-brutalist__input:checked) .rate-brutalist__word:nth-child(5) { display: inline; color: var(--fg, #111318); font-weight: 600; }
+.rate-brutalist__none { position: relative; display: inline-flex; align-items: center; min-height: 24px; color: var(--muted, #666e7b); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.rate-brutalist__none:hover { color: var(--fg, #111318); }
+.rate-brutalist__none:has(.rate-brutalist__input:checked) { color: var(--fg, #111318); text-decoration: none; }
+.rate-brutalist__input:focus-visible + .rate-brutalist__nonetext { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(2px * var(--rounding, 1)); }
+.rate-brutalist__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.rate-brutalist__hint--error { color: var(--danger, #b42318); font-weight: 500; }
+.rate-brutalist:has(.rate-brutalist__hint--error) .rate-brutalist__star { stroke: var(--danger, #b42318); }
+.rate-brutalist--display { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.rate-brutalist__meter { position: relative; display: inline-flex; flex: none; }
+.rate-brutalist__track, .rate-brutalist__fill { display: flex; }
+.rate-brutalist__meter .rate-brutalist__star { padding: var(--_pad); }
+.rate-brutalist__fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--_v) / 5 * 100%); overflow: hidden; }
+.rate-brutalist__value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rate-brutalist__count { color: var(--muted, #666e7b); }
+.rate-brutalist--s { --_star: 18px; --_pad: 3px; font-size: 13px; }
+.rate-brutalist--l { --_star: 32px; --_pad: 6px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .rate-brutalist__star { transition: none; } .rate-brutalist__option:active:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__star { scale: none; } }
+@media (forced-colors: active) { .rate-brutalist__star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; } .rate-brutalist__option:has(.rate-brutalist__input:checked) .rate-brutalist__star, .rate-brutalist__option:has(~ .rate-brutalist__option .rate-brutalist__input:checked) .rate-brutalist__star, .rate-brutalist__fill .rate-brutalist__star, .rate-brutalist__stars:hover:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__option:hover .rate-brutalist__star, .rate-brutalist__stars:hover:not(:has(.rate-brutalist__input:disabled)) .rate-brutalist__option:has(~ .rate-brutalist__option:hover) .rate-brutalist__star { fill: Highlight; stroke: Highlight; } .rate-brutalist__option { forced-color-adjust: none; border-block-end: 2px solid transparent; } .rate-brutalist__option:has(.rate-brutalist__input:checked) { border-block-end-color: Highlight; } .rate-brutalist__option:has(.rate-brutalist__input:focus-visible) { outline-color: CanvasText; } }
+.rate-brutalist__stars, .rate-brutalist__meter { padding: 3px; border: 2px solid var(--fg, #111318); background: #ffd60a; box-shadow: 3px 3px 0 var(--fg, #111318); color: #111111; }

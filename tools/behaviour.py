@@ -23,6 +23,8 @@ BEHAVIOUR = {
     "radio": dict(keys="Native radios sharing one name: the group is one tab stop, the arrow keys move and choose, Space chooses the focused one."),
     "segmented": dict(keys="A native radio group under the segments: one tab stop, ← → move and choose, Space chooses the focused one."),
     "chips": dict(keys="Filter chips are native checkboxes (Space ticks), choice chips one radio group (one tab stop, arrow keys), action chips buttons. Input chips have a Remove button each; chips.js removes on Enter, Backspace or Delete and moves focus to the next."),
+    "searchbar": dict(js="searchbar.js", keys="A labelled type=\"search\" field in a role=\"search\" form: Enter submits. searchbar.js adds Clear (focus returns to the field), Esc to close suggestions and then clear, and ↓ ↑ to move the highlighted suggestion while focus stays in the field; Enter picks it."),
+    "rating": dict(keys="Five native radios sharing one name: the rating is one tab stop, the arrow keys move and choose, Space chooses the focused point. A score is one named image, not a stop."),
     "toggle": dict(keys="Built on a native checkbox: Space toggles it."),
     "tabs": dict(js="tabs.js", keys="← → move between tabs (↑ ↓ on vertical ones), Home and End jump, Tab moves into the panel."),
     "menu": dict(js="menu.js", keys="The button opens it; ↑ ↓ move, Home and End jump, typing jumps to an item, → and ← open and close submenus, Esc closes and returns focus to the button."),

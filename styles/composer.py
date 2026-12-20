@@ -164,7 +164,7 @@ PATTERNS.append(dict(
 .{c}__keys kbd {{ display: inline-block; min-width: 18px; margin-inline-end: 2px; padding: 0 4px; box-sizing: border-box; border: 1px solid var(--line, #e5e7eb); border-radius: 4px; font: 500 11px/16px ui-monospace, Menlo, monospace; text-align: center; }}
 .{c}__status {{ {_HIDE} }}
 @media (prefers-reduced-motion: reduce) {{ .{c}__box {{ transition: none; }} .{c}__send:active {{ scale: none; }} }}
-@media (forced-colors: active) {{ .{c}__box, .{c}__pop {{ border: 1px solid CanvasText; }} .{c}__box:focus-within {{ outline: 2px solid Highlight; }} .{c}__option[aria-selected="true"] {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} }}''',
+@media (forced-colors: active) {{ .{c}__box, .{c}__pop {{ border: 1px solid CanvasText; }} .{c}__box:focus-within {{ outline: 2px solid Highlight; }} .{c}__option[aria-selected="true"] {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} .{c}__option[aria-selected="true"] .{c}__role, .{c}__option[aria-selected="true"] .{c}__keys {{ color: HighlightText; }} }}''',
     note="The @ list floats over the conversation, anchored to the field, with avatars, roles and the keys it answers to. Focus stays in the field: in your product give the list an id and point aria-controls and aria-activedescendant at the highlighted person (the gallery shows many copies, so it can't), and say the count in the status line.",
 ))
 

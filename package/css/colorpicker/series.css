@@ -1,0 +1,27 @@
+/* UI Gallery · Colour pickers · Chart series · https://gallery.ganeshuxcraft.in/colorpicker/#look-series */
+.color-series { --_k: var(--density, 1); box-sizing: border-box; display: grid; gap: calc(10px * var(--_k)); width: 320px; max-width: 100%; margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.color-series__set { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.color-series__title { margin-block-end: 6px; padding: 0; font-size: 13px; font-weight: 500; }
+.color-series__list { display: grid; margin: 0; padding: 0; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); list-style: none; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.color-series__row { display: flex; align-items: center; gap: 10px; min-height: calc(44px * var(--_k)); padding-inline: 12px 6px; }
+.color-series__row + .color-series__row { border-top: 1px solid var(--line, #e5e7eb); }
+.color-series__mark { flex: none; width: 12px; height: 12px; background: var(--fg, #111318); }
+.color-series__mark--circle { border-radius: 50%; }
+.color-series__mark--triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.color-series__mark--diamond { scale: .8; rotate: 45deg; }
+.color-series__mark--bar { height: 4px; border-radius: calc(2px * var(--rounding, 1)); }
+.color-series__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.color-series__pick { flex: none; box-sizing: border-box; width: 52px; height: 32px; margin: 0; padding: 3px; border: 1px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.color-series__pick::-webkit-color-swatch-wrapper { padding: 0; }
+.color-series__pick::-webkit-color-swatch { border: 0; border-radius: calc(3px * var(--rounding, 1)); }
+.color-series__pick::-moz-color-swatch { border: 0; border-radius: calc(3px * var(--rounding, 1)); }
+.color-series__pick:hover { border-color: var(--fg, #111318); }
+.color-series__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.color-series__note { flex: 1 1 160px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.color-series__reset { min-height: 32px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #fff); color: inherit; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; box-shadow: var(--lift, 0 0 #0000); }
+.color-series__reset:hover { background: var(--bg-2, #f4f5f7); }
+.color-series__reset:active { translate: 0 1px; }
+.color-series__pick:focus-visible, .color-series__reset:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.color-series__pick:disabled, .color-series__reset:disabled { opacity: .5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .color-series__reset:active { translate: none; } }
+@media (forced-colors: active) { .color-series__mark { background: CanvasText; } .color-series__pick { forced-color-adjust: none; border-color: CanvasText; } .color-series__pick:focus-visible { outline-color: Highlight; } }

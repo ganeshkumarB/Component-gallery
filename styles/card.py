@@ -76,7 +76,7 @@ PATTERNS = [
 .card-pricing-plan__button:hover { filter: brightness(.94); }
 .card-pricing-plan__button:active { transform: translateY(1px); }
 .card-pricing-plan__button:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
-        note="Taller than the others by design (about 185px). Trim to two features if the grid is tight.",
+        note="Taller than the others by design (about 185px). Trim to two features if the grid is tight. For a full plan row with a billing switch, use Pricing cards.",
     ),
     dict(
         id="glass-on-gradient",

@@ -1,0 +1,56 @@
+/* UI Gallery · Lightboxes · Album with filmstrip · https://gallery.ganeshuxcraft.in/lightbox/#look-album */
+.lb-album { --_k: var(--density, 1); box-sizing: border-box; width: 440px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.lb-album__cover { position: relative; display: block; width: 280px; max-width: 100%; overflow: hidden; border-radius: calc(12px * var(--rounding, 1)); color: #ffffff; text-decoration: none; cursor: zoom-in; }
+.lb-album__art { display: block; width: 100%; height: auto; transition: scale .2s; }
+.lb-album__cover:hover .lb-album__art { scale: 1.04; }
+.lb-album__cover:active .lb-album__art { scale: 1.01; }
+.lb-album__cover:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.lb-album__meta { position: absolute; inset-inline: 0; inset-block-end: 0; display: grid; padding: 28px 12px 10px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .78) 40%); }
+.lb-album__name { font-weight: 600; }
+.lb-album__n { color: #d5d8de; font-size: 13px; }
+.lb-album__view { --_fc: #ffffff; position: static; box-sizing: border-box; width: 100%; max-width: none; margin: 12px 0 0; padding: 0; border: 0; --_sub: #b4b9c2; --_well: #1d2026; border-radius: calc(12px * var(--rounding, 1)); background: #0b0c0f; color: #ffffff; }
+.lb-album .lb-album__view:modal { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; margin: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 0; }
+.lb-album__view:not([open]) { display: none; }
+.lb-album__view[hidden] { display: none; }
+.lb-album__view::backdrop { background: rgba(11, 12, 15, .92); }
+.lb-album__form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "bar bar bar" "prev fig next" "strip strip strip"; align-items: center; gap: calc(10px * var(--_k)) calc(8px * var(--_k)); box-sizing: border-box; min-height: 100%; margin: 0; padding: calc(12px * var(--_k)); }
+.lb-album__bar { grid-area: bar; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.lb-album__count { margin: 0; margin-inline-end: auto; color: var(--_sub); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lb-album__fig { grid-area: fig; display: grid; justify-items: center; gap: calc(10px * var(--_k)); min-width: 0; margin: 0; }
+.lb-album__stage { display: grid; place-items: center; width: 100%; touch-action: pan-y pinch-zoom; }
+.lb-album__img { display: block; width: 100%; height: auto; aspect-ratio: auto 4 / 3; object-fit: contain; border-radius: calc(4px * var(--rounding, 1)); }
+.lb-album__view:modal .lb-album__img { width: min(100%, calc((100dvh - 260px) * 4 / 3)); }
+.lb-album__wait, .lb-album__fail { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: 100%; aspect-ratio: 4 / 3; margin: 0; padding: 16px; border-radius: calc(6px * var(--rounding, 1)); background: var(--_well); text-align: center; }
+.lb-album__wait[hidden], .lb-album__fail[hidden], .lb-album__img[hidden] { display: none; }
+.lb-album__spin { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: lb-album-spin .8s linear infinite; }
+@keyframes lb-album-spin { to { rotate: 1turn; } }
+.lb-album__cap { max-width: 60ch; max-height: 80px; margin: 0; overflow-y: auto; overflow-wrap: anywhere; text-align: center; }
+.lb-album__prev { grid-area: prev; }
+.lb-album__next { grid-area: next; }
+.lb-album__prev, .lb-album__next, .lb-album__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0; padding: 0; font: inherit; cursor: pointer; transition: background-color .15s, opacity .15s, scale .1s; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #ffffff; }
+.lb-album__prev:hover:not([aria-disabled="true"]), .lb-album__next:hover:not([aria-disabled="true"]), .lb-album__close:hover { background: rgba(255, 255, 255, .24); }
+.lb-album__prev:active:not([aria-disabled="true"]), .lb-album__next:active:not([aria-disabled="true"]), .lb-album__close:active { scale: .94; }
+.lb-album__prev[aria-disabled="true"], .lb-album__next[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.lb-album:dir(rtl) .lb-album__prev svg, .lb-album:dir(rtl) .lb-album__next svg { scale: -1 1; }
+.lb-album__prev:focus-visible, .lb-album__next:focus-visible, .lb-album__close:focus-visible, .lb-album__cap:focus-visible { outline: 2px solid var(--_fc); outline-offset: 2px; }
+.lb-album__live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) { .lb-album .lb-album__form { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "bar bar" "fig fig" "prev next" "strip strip"; padding-inline: 0; } .lb-album .lb-album__bar, .lb-album .lb-album__cap { padding-inline: 12px; } .lb-album .lb-album__img { border-radius: 0; } .lb-album .lb-album__prev { justify-self: start; margin-inline-start: 12px; } .lb-album .lb-album__next { justify-self: end; margin-inline-end: 12px; } }
+.lb-album__grid { grid-area: strip; display: flex; justify-content: safe center; gap: 6px; min-width: 0; margin: 0; padding: 4px; overflow-x: auto; list-style: none; }
+.lb-album__cell { flex: none; }
+.lb-album__thumb { display: block; border-radius: calc(6px * var(--rounding, 1)); opacity: .6; cursor: pointer; transition: opacity .15s; }
+.lb-album__thumb:hover { opacity: 1; }
+.lb-album__thumb:active { opacity: .85; }
+.lb-album__thumb[aria-current="true"] { opacity: 1; outline: 2px solid #ffffff; outline-offset: 2px; }
+.lb-album__thumb:focus-visible { opacity: 1; outline: 3px solid #8ab4ff; outline-offset: 2px; }
+.lb-album__pic { display: block; width: 56px; height: 42px; border-radius: calc(6px * var(--rounding, 1)); }
+@media (prefers-reduced-motion: reduce) { .lb-album__spin { animation: none; } .lb-album__art, .lb-album__thumb, .lb-album__prev, .lb-album__next, .lb-album__close { transition: none; } .lb-album__cover:hover .lb-album__art { scale: none; } }
+@media (forced-colors: active) { .lb-album__view { border: 1px solid CanvasText; } .lb-album__pic, .lb-album__img { forced-color-adjust: none; } .lb-album__prev, .lb-album__next, .lb-album__close { border: 1px solid ButtonText; } .lb-album__art { forced-color-adjust: none; } .lb-album__thumb { opacity: 1; } .lb-album__thumb[aria-current="true"] { outline-color: Highlight; } .lb-album__thumb:focus-visible, .lb-album__cover:focus-visible { outline-color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .lb-album__view { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .lb-album__view:not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .lb-album__view[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .lb-album__view::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .lb-album__view:not([open])::backdrop { opacity: 0; }
+  @starting-style { .lb-album__view[open]::backdrop { opacity: 0; } }
+}

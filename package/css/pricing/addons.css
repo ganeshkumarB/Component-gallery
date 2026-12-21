@@ -1,0 +1,16 @@
+/* UI Gallery · Pricing cards · Add-ons · https://gallery.ganeshuxcraft.in/pricing/#look-addons */
+.price-addons { display: grid; gap: 8px; box-sizing: border-box; width: 400px; max-width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.price-addons__legend { float: inline-start; width: 100%; margin: 0; padding: 0; font-size: 15px; font-weight: 600; }
+.price-addons__hint { margin: 0 0 4px; color: var(--muted, #666e7b); font-size: 13px; }
+.price-addons__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 8px 14px; box-sizing: border-box; border: 1px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); cursor: pointer; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.price-addons__item:hover { background: var(--bg-2, #f4f5f7); }
+.price-addons__item:active { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #ffffff)); }
+.price-addons__item:has(.price-addons__check:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #ffffff)); }
+.price-addons__check { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, #2f62e8); }
+.price-addons__check:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.price-addons__name { font-weight: 500; }
+.price-addons__cost { color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; text-align: end; }
+.price-addons__item:has(.price-addons__check:checked) .price-addons__cost { color: color-mix(in srgb, var(--fg, #111318) 80%, var(--bg, #ffffff)); }
+.price-addons__item:has(.price-addons__check:disabled) { cursor: not-allowed; opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .price-addons__item { transition: none; } }
+@media (forced-colors: active) { .price-addons__item { border-color: CanvasText; } .price-addons__item:has(.price-addons__check:checked) { border: 3px solid Highlight; } }

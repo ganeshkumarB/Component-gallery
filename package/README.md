@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.34.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.35.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -67,7 +67,9 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Bottom navigation | `css/bottomnav.css` | 9 | `js/bottomnav.js` |
 | Command palettes | `css/palette.css` | 9 | `js/palette.js` |
 | Cards | `css/card.css` | 23 | – |
+| Pricing cards | `css/pricing.css` | 10 | – |
 | Carousel | `css/carousel.css` | 10 | `js/carousel.js` |
+| Lightboxes | `css/lightbox.css` | 10 | `js/lightbox.js` |
 | Tables | `css/table.css` | 16 | – |
 | Dialogs & modals | `css/modal.css` | 18 | – |
 | Drawers & side sheets | `css/drawer.css` | 9 | – |

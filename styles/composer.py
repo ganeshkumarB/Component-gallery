@@ -180,10 +180,10 @@ PATTERNS.append(dict(
     <div class="{c}__bar" role="toolbar" aria-label="Formatting">
 ''' + "\n".join(f'      <button class="{c}__fmt" type="button" aria-label="{label}" aria-pressed="{on}">{_i(icon, 16)}</button>' for icon, label, on in _FMT) + f'''
     </div>
-    {_field(c, "Write a message…", "**Recount done** for dock 3:&#10;- 40 pallets signed for&#10;- 8 never left the warehouse")}
+    {_field(c, "Write a message…", "**Recount done** for dock 3:&#10;- 40 pallets signed for&#10;- 8 never left the warehouse", ' aria-describedby="compose-format-hint"')}
     {_tools(c)}
   </div>
-  <p class="{c}__hint">Markdown works too: **bold**, _italic_, - list.</p>
+  <p class="{c}__hint" id="compose-format-hint">Markdown works too: **bold**, _italic_, - list.</p>
 </form>''',
     css=_base(c) + f'''
 .{c}__bar {{ display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 2px; padding-block-end: 4px; border-block-end: 1px solid var(--line, #e5e7eb); }}

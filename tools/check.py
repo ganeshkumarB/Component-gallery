@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -30,6 +30,11 @@ def strip_comments(css):
 
 # The completeness standard: what a complete component's page must demonstrate.
 COMPLETE = {
+    "colorpicker": dict(
+        states={"default", "empty", "filled", "hover", "focus", "disabled", "readonly", "error"},
+        edges={"typing", "formats", "alpha", "presets", "recent", "eyedropper", "contrast-hint", "keyboard", "announce",
+               "translation", "rtl", "invalid", "mobile", "no-js", "forced-colors", "reduced-motion"},
+    ),
     "pricing": dict(
         states={"default", "hover", "focus", "pressed", "recommended", "current", "disabled"},
         edges={"billing-toggle", "announce", "long-name", "translation", "rtl", "currency", "tax-note", "many-features",

@@ -78,13 +78,13 @@ SITE = dict(
 GROUPS = [
     ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
-    ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
+    ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
     ("Surfaces", ["card", "pricing", "carousel", "lightbox", "table", "modal", "drawer", "popover", "alert", "toast"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
     ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "carousel", "lightbox", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "carousel", "lightbox", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -146,6 +146,7 @@ COMP_ICO = {
     "tags": '<path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h5.1a1.5 1.5 0 0 1 1.06.44l6 6a1.5 1.5 0 0 1 0 2.12l-5.1 5.1a1.5 1.5 0 0 1-2.12 0l-6-6A1.5 1.5 0 0 1 3 9.6z"/><circle cx="7" cy="7" r="1"/>',
     "phone": '<rect x="5.5" y="2.5" width="9" height="15" rx="2.5"/><path d="M9 14.5h2"/>',
     "code": '<rect x="2" y="6.5" width="4.5" height="7" rx="1.2"/><rect x="7.75" y="6.5" width="4.5" height="7" rx="1.2"/><rect x="13.5" y="6.5" width="4.5" height="7" rx="1.2"/>',
+    "colorpicker": '<path d="M10 3a7 7 0 1 0 0 14c1.2 0 1.6-.9 1.2-1.8-.5-1-.1-2.2 1.2-2.2H15a2 2 0 0 0 2-2A7 7 0 0 0 10 3z"/><circle cx="6.5" cy="9" r="1"/><circle cx="9" cy="6.2" r="1"/><circle cx="12.6" cy="6.8" r="1"/>',
     "datepicker": '<rect x="3" y="4" width="14" height="13" rx="2.5"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/>',
     "time": '<circle cx="10" cy="10" r="7.5"/><path d="M10 6v4h3"/>',
     "checkbox": '<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="m7 10.2 2.2 2.2L13.2 8"/>',

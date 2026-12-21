@@ -135,7 +135,7 @@ def look_css(L):
         f".{c}--l {{ --_h: {max(L['h'], 48) + 4}px; font-size: 16px; }}",
         f".{c}--l .{c}__submit {{ padding-inline: 18px; font-size: 15px; }}",
         f"@media (prefers-reduced-motion: reduce) {{ {B}, .{c}__submit {{ transition: none; }} .{c}__submit:active {{ scale: none; }} .{c}__spin {{ animation-duration: 2s; }} }}",
-        f'@media (forced-colors: active) {{ {B} {{ border: 1px solid CanvasText; }} {B}:focus-within {{ outline: 2px solid Highlight; outline-offset: 1px; }} .{c}__submit {{ border: 1px solid ButtonText; }} .{c}__option[aria-selected="true"] {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} .{c}__spin {{ border-top-color: Highlight; }} }}',
+        f'@media (forced-colors: active) {{ {B} {{ border: 1px solid CanvasText; }} {B}:focus-within {{ outline: 2px solid Highlight; outline-offset: 1px; }} .{c}__submit {{ border: 1px solid ButtonText; }} .{c}__option[aria-selected="true"] {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} .{c}__option[aria-selected="true"] .{c}__meta {{ color: HighlightText; }} .{c}__spin {{ border-top-color: Highlight; }} }}',
     ]
     lines += [x.replace("{c}", c) for x in L.get("extra", [])]
     return "\n".join(lines)

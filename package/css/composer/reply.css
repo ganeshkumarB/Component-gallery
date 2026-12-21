@@ -1,0 +1,34 @@
+/* UI Gallery · Message composer · Reply banner · https://gallery.ganeshuxcraft.in/composer/#look-reply */
+.compose-reply { --_k: var(--density, 1); position: relative; box-sizing: border-box; width: 480px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.compose-reply__box { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; padding: calc(4px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); transition: border-color .15s, box-shadow .15s; box-shadow: var(--lift, 0 0 #0000); }
+.compose-reply__box:hover { border-color: var(--fg, #111318); }
+.compose-reply__box:focus-within { border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8); }
+.compose-reply__field { flex: 1 1 100%; box-sizing: border-box; min-width: 0; min-height: calc(2 * 20px + 12px * var(--_k)); max-height: calc(10 * 20px + 12px * var(--_k)); margin: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); border: 0; background: transparent; color: inherit; font: inherit; line-height: 20px; resize: none; overflow-y: auto; field-sizing: content; }
+.compose-reply__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.compose-reply__field:focus-visible { outline: none; }
+.compose-reply__tools { display: flex; flex: 1 1 100%; align-items: center; gap: 2px; }
+.compose-reply__tool { display: grid; flex: none; place-items: center; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.compose-reply__tool:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.compose-reply__send { display: inline-flex; flex: none; align-items: center; gap: 6px; height: 32px; margin: 0; margin-inline-start: auto; padding: 0 calc(12px * var(--_k)); border: 0; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.compose-reply__send:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.compose-reply__send:active { scale: .96; }
+.compose-reply:has(.compose-reply__field:placeholder-shown) .compose-reply__send, .compose-reply__send[aria-disabled="true"] { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); cursor: not-allowed; scale: none; }
+.compose-reply__tool:focus-visible, .compose-reply__send:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.compose-reply:dir(rtl) .compose-reply__sendicon { scale: -1 1; }
+.compose-reply__quote { display: flex; align-items: flex-start; gap: 8px; margin-block-end: -1px; padding: 8px 4px 10px 10px; border: 1px solid var(--muted, #666e7b); border-block-end: 0; border-radius: calc(12px * var(--rounding, 1)) calc(12px * var(--rounding, 1)) 0 0; background: var(--bg-2, #f4f5f7); font-size: 13px; line-height: 18px; box-shadow: var(--lift, 0 0 #0000); }
+.compose-reply__quote + .compose-reply__box { border-start-start-radius: 0; border-start-end-radius: 0; }
+.compose-reply__icon { flex: none; margin-block-start: 1px; color: var(--accent, #2f62e8); }
+.compose-reply:dir(rtl) .compose-reply__icon { scale: -1 1; }
+.compose-reply__text { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; margin: 0; }
+.compose-reply__who { font-weight: 600; }
+.compose-reply__when, .compose-reply__said, .compose-reply__file { color: var(--muted, #666e7b); font-weight: 400; }
+.compose-reply__said { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.compose-reply__file { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.compose-reply__cancel { display: grid; flex: none; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; }
+.compose-reply__cancel:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.compose-reply__cancel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.compose-reply__also { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; margin-block-start: 4px; color: var(--muted, #666e7b); font-size: 13px; cursor: pointer; }
+.compose-reply__check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); }
+.compose-reply__check:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .compose-reply__box { transition: none; } .compose-reply__send:active { scale: none; } }
+@media (forced-colors: active) { .compose-reply__box, .compose-reply__quote { border: 1px solid CanvasText; } .compose-reply__box:focus-within { outline: 2px solid Highlight; } }

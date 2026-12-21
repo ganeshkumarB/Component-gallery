@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.31.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.33.1; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -91,6 +91,8 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Inline edit | `css/inline.css` | 9 | `js/inline.js` |
 | Permission matrices | `css/permissions.css` | 10 | `js/permissions.js` |
 | Notification centres | `css/notifications.css` | 10 | – |
+| Chat bubbles | `css/chat.css` | 10 | – |
+| Message composer | `css/composer.css` | 10 | `js/composer.js` |
 | Comment threads | `css/comments.css` | 11 | `js/comments.js` |
 | Kanban boards | `css/kanban.css` | 9 | `js/kanban.js` |
 

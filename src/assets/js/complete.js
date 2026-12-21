@@ -55,9 +55,9 @@
     if (!view || !grid) return;
     var was = !view.hidden; view.hidden = true; grid.hidden = false;
     scope("");
-    if (was && lastLook && !quiet) { var a = $('[data-open-look="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
+    if (was && lastLook && !quiet) { var a = $('[data-open-look="' + lastLook + '"]') || $('[data-grow="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
   };
-  var toGrid = function () { history.pushState(null, "", "#looks"); setTab("looks"); closeLook(); };
+  var toGrid = function () { history.pushState(null, "", location.pathname + location.search); setTab("all"); closeLook(); };
   if (grid && view) {
     view.hidden = true;
     document.addEventListener("click", function (e) {
@@ -77,18 +77,24 @@
   /* ---- tabs: Styles, States, Edge cases and Guidelines show one at a time. data-tab on the page picks the panel
      (gallery.css); a small script in the page sets it before the first paint, and this keeps it in step. */
   var jump = $("[data-jump]"), tabs = jump ? $$("a", jump) : [], TABS = tabs.map(function (t) { return t.dataset.tab; });
+  var asTabs = null;
+  var roles = function (on) {
+    if (!jump || asTabs === on) return; asTabs = on;
+    if (on) jump.setAttribute("role", "tablist"); else jump.removeAttribute("role");
+    jump.setAttribute("aria-label", on ? "Sections" : "On this page");
+    tabs.forEach(function (t) {
+      var id = t.dataset.tab, p = document.getElementById(id); t.id = "tab-" + id;
+      ["role", "aria-controls", "aria-selected"].forEach(function (a) { t.removeAttribute(a); }); t.removeAttribute("tabindex");
+      if (on) { t.setAttribute("role", "tab"); t.setAttribute("aria-controls", id); }
+      if (p) { if (on) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); } else { p.removeAttribute("role"); p.removeAttribute("aria-labelledby"); } }
+    });
+  };
   var setTab = function (id) {
     if (pg) pg.dataset.tab = id;
-    tabs.forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    roles(id !== "all");
+    if (id === "all") { setTimeout(function () { if (typeof spy === "function") spy(); }, 0); return; }
+    tabs.forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; t.removeAttribute("aria-current"); });
   };
-  if (jump && tabs.length) {
-    jump.setAttribute("role", "tablist");
-    tabs.forEach(function (t) {
-      var id = t.dataset.tab, p = document.getElementById(id);
-      t.setAttribute("role", "tab"); t.id = "tab-" + id; t.setAttribute("aria-controls", id);
-      if (p) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); }
-    });
-  }
 
   /* ---- the tabs follow the open style. #look-solid is its preview; #look-solid/states, /edges and /guidelines
      are the other three, about that style. With none open (#states and the rest) they cover the whole component. */
@@ -170,7 +176,7 @@
   /* ---- the hash: a look or style opens (on the tab the hash names); anything inside another tab shows that tab first */
   var route = function (first) {
     var hash = decodeURIComponent(location.hash.slice(1)), cut = hash.indexOf("/"), base = cut < 0 ? hash : hash.slice(0, cut), sub = cut < 0 ? "" : hash.slice(cut + 1);
-    var was = (pg && pg.dataset.tab) || "looks";
+    var was = (pg && pg.dataset.tab) || "all";
     var up = function () { if (first !== true && bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); };
     var m = /^(look|style)-(.+)$/.exec(base), look = m && m[2];
     if (look && (m[1] === "look" ? LOOKS : FIXED)[look]) {
@@ -184,11 +190,12 @@
     /* links from before the styles shared one grid: #patterns, #creative and #spotlight lead to the first such card */
     var old = !el && { patterns: ".card--view", creative: '.card[data-family="Creative"]', spotlight: '.card[data-family="Spotlight"]' }[hash];
     if (old) el = $(old);
-    var pane = el && el.closest("[data-pane]"), tab = pane ? pane.id : "looks";
-    setTab(tab); closeLook(tab !== "looks");
+    /* no style open: every section is on the page, so a link to one scrolls to it */
+    var back = was !== "all";
+    setTab("all"); closeLook(!!el);
     if (old) el.scrollIntoView({ block: "center" });
-    else if (el && el !== pane && el !== grid && (pane || first !== true)) el.scrollIntoView({ block: "start" });
-    else if (tab !== was) up();
+    else if (el) el.scrollIntoView({ block: "start" });  /* not smooth: previews below render as they come into view, so a smooth scroll lands short */
+    else if (back && first !== true) window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
@@ -213,12 +220,118 @@
       e.preventDefault(); go(t, true);
     });
     jump.addEventListener("keydown", function (e) {
-      var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      var i = tabs.indexOf(document.activeElement); if (i < 0 || !asTabs) return;
       if (e.key === " ") { e.preventDefault(); go(tabs[i], true); return; }
       var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (n === undefined) return;
       e.preventDefault(); n = (n + tabs.length) % tabs.length; go(tabs[n], false); tabs[n].focus();
     });
+  }
+
+
+  /* ---- the whole page, no style open: the section links mark the section in view */
+  var calm = function () { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  if (jump && tabs.length) {
+    var secs = tabs.map(function (t) { return document.getElementById(t.dataset.tab); }).filter(Boolean), ticking = false;
+    var spy = function () {
+      ticking = false; if (asTabs) return;
+      var line = jump.getBoundingClientRect().bottom + 24, cur = secs[0];
+      secs.forEach(function (x) { if (x.getBoundingClientRect().top <= line) cur = x; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = secs[secs.length - 1];
+      tabs.forEach(function (t) { if (t.dataset.tab === cur.id) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    window.addEventListener("resize", spy);
+    setTimeout(spy, 0);
+  }
+
+  /* ---- a style grows in place: two columns wide and two tiles tall, with its states, its code and the way to the full Inspector.
+     One grows at a time; Esc, the close button or its name again puts it back. */
+  var gridList = grid && $(".grid", grid), big = null;
+  var colsOf = function () { return gridList ? getComputedStyle(gridList).gridTemplateColumns.split(" ").filter(Boolean).length : 1; };
+  var cards = function () { return gridList ? $$(":scope > .card--tile", gridList).filter(function (c) { return !c.hidden && c.offsetParent; }) : []; };
+  var ICO = {
+    l: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m12 5-5 5 5 5"/></svg>',
+    r: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m8 5 5 5-5 5"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>',
+    o: '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11 4h5v5M16 4l-7 7M14 11v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg>'
+  };
+  var spanOf = function (card) { var c = colsOf(); return Math.max(1, Math.min(card.classList.contains("card--wide") ? c : 2, c)); };
+  var showState = function (card, cell) {
+    var sp = $(":scope > .canvas > .specimen", card); if (!sp) return;
+    if (sp.dataset.orig === undefined) sp.dataset.orig = sp.innerHTML;
+    sp.innerHTML = cell ? asDemo(scopeIds(cell.html, "g-" + cell.id)) : sp.dataset.orig;
+    if (cell && cell.force) sp.dataset.force = cell.force; else delete sp.dataset.force;
+    $$('[data-ug="clear"]', sp).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
+    rewire();
+  };
+  var shrink = function (focus) {
+    if (!big) return; var card = big, id = card.dataset.id; big = null;
+    showState(card, null); delete $(":scope > .canvas > .specimen", card).dataset.orig;
+    card.classList.remove("is-big"); card.style.removeProperty("--span");
+    var bar = $(".grow", card); if (bar) bar.remove();
+    var nav = $(".grow__nav", card); if (nav) nav.remove();
+    var b = $("[data-grow]", card); b.setAttribute("aria-expanded", "false");
+    if (focus) { b.focus({ preventScroll: true }); card.scrollIntoView({ block: "nearest" }); }
+    say(card.dataset.name + " closed");
+  };
+  var grow = function (card, how) {
+    if (big === card) return shrink(true);
+    var had = !!big; shrink(false);
+    big = card; var id = card.dataset.id, b = $("[data-grow]", card), st = UG.styles[id] || {};
+    card.dataset.name = b.textContent;
+    card.style.setProperty("--span", 1); card.classList.add("is-big"); card.style.setProperty("--span", spanOf(card));  /* measured at one column (the CSS default span is 2) */ b.setAttribute("aria-expanded", "true");
+    var cells = UG.inspect && UG.inspect.cells ? UG.inspect.cells(id) : [];
+    var nav = document.createElement("span"); nav.className = "grow__nav";
+    nav.innerHTML = '<button class="act" type="button" data-grow-step="-1" aria-label="Previous style">' + ICO.l + '</button><button class="act" type="button" data-grow-step="1" aria-label="Next style">' + ICO.r +
+      '</button><button class="act" type="button" data-grow-close aria-label="Close ' + card.dataset.name + '">' + ICO.x + "</button>";
+    $(".card__act", card).appendChild(nav);
+    var bar = document.createElement("div"); bar.className = "grow";
+    bar.innerHTML = (cells.length > 1 ? '<div class="grow__states" role="radiogroup" aria-label="State"></div>' : "") +
+      (st.note ? '<p class="grow__note"></p>' : "") +
+      '<div class="grow__acts"><button class="act act--text" type="button" data-copy="html" data-for="' + id + '">HTML</button><button class="act act--text" type="button" data-copy="css" data-for="' + id + '">CSS</button>' +
+      '<a class="act act--text grow__insp" href="' + b.dataset.href + '" data-open-look="' + id + '">' + ICO.o + "<span>Open inspector</span></a></div>";
+    if (st.note) $(".grow__note", bar).textContent = st.note;
+    var sg = $(".grow__states", bar);
+    if (sg) cells.forEach(function (c, i) {
+      var r = document.createElement("button"); r.type = "button"; r.setAttribute("role", "radio"); r.setAttribute("aria-checked", String(!i)); r.tabIndex = i ? -1 : 0;
+      r.textContent = c.name; r.addEventListener("click", function () { pick(i, false); });
+      sg.appendChild(r);
+    });
+    var pick = function (i, focus) {
+      var rs = $$("[role=radio]", sg); i = (i + rs.length) % rs.length;
+      rs.forEach(function (r, k) { r.setAttribute("aria-checked", String(k === i)); r.tabIndex = k === i ? 0 : -1; });
+      if (focus) rs[i].focus();
+      showState(card, i ? cells[i] : null);
+    };
+    if (sg) sg.addEventListener("keydown", function (e) {
+      var rs = $$("[role=radio]", sg), i = rs.indexOf(document.activeElement), n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: rs.length - 1 }[e.key];
+      if (i < 0 || n === undefined) return; e.preventDefault(); pick(n, true);
+    });
+    card.appendChild(bar);
+    if (how !== "step") card.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+    say(card.dataset.name + " open" + (had ? "" : ", Escape closes"));
+  };
+  var live = document.createElement("p"); live.className = "sr"; live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
+  var say = function (t) { live.textContent = ""; setTimeout(function () { live.textContent = t; }, 30); };
+  if (gridList) {
+    gridList.addEventListener("click", function (e) {
+      var t = e.target, card = t.closest(".card--tile");
+      if (!card || t.closest(".card__act .act:not([data-grow-step]):not([data-grow-close]), .grow a, .grow [data-copy]")) return;
+      if (t.closest("[data-grow-close]")) return shrink(true);
+      var st = t.closest("[data-grow-step]");
+      if (st) { var all = cards(), i = all.indexOf(card), next = all[(i + +st.dataset.growStep + all.length) % all.length]; grow(next, "step");
+        var nb = $('[data-grow-step="' + st.dataset.growStep + '"]', next); if (nb) nb.focus({ preventScroll: true }); next.scrollIntoView({ block: "nearest" }); return; }
+      var b = t.closest("[data-grow]");
+      if (b) { e.preventDefault(); grow(card); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !big || e.defaultPrevented || (view && !view.hidden)) return;
+      if (e.target.closest && e.target.closest('.specimen, input[type="search"], dialog, [data-menu]')) return;
+      e.preventDefault(); shrink(true);
+    });
+    var span = function () { if (!big) return; big.style.setProperty("--span", 1); big.style.setProperty("--span", spanOf(big)); };  /* measured at one column, so its own span never adds a column */
+    if ("ResizeObserver" in window) new ResizeObserver(span).observe(gridList); else window.addEventListener("resize", span);
   }
 
   /* ---- Notes: what each style is for, off until asked, and kept */

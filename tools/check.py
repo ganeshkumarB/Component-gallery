@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -30,6 +30,16 @@ def strip_comments(css):
 
 # The completeness standard: what a complete component's page must demonstrate.
 COMPLETE = {
+    "chat": dict(
+        states={"default", "hover", "focus", "sending", "sent", "read", "failed", "typing", "edited", "deleted"},
+        edges={"long-word", "translation", "rtl", "emoji-only", "long-message", "code", "grouping", "day-divider",
+               "unread", "attachment", "reply", "reactions", "announce", "forced-colors", "reduced-motion"},
+    ),
+    "composer": dict(
+        states={"default", "hover", "focus", "filled", "sending", "disabled", "error"},
+        edges={"translation", "rtl", "auto-grow", "max-lines", "enter-send", "ime", "empty-send", "counter",
+               "attachments", "upload-progress", "mention", "reply", "safe-area", "forced-colors", "reduced-motion"},
+    ),
     "input": dict(
         states={"default", "hover", "focus", "filled", "disabled", "readonly", "error", "success", "loading"},
         edges={"long-label", "translation", "rtl", "affix", "numbers", "required", "hint-error", "counter",

@@ -131,6 +131,10 @@ GESTURES = {
     "radio": [("tap", "Tap", "Chooses the option and clears the one chosen before. The whole row or card is the target.")],
     "segmented": [("tap", "Tap", "Chooses a segment. Swiping along the control is not built in: tap the one you want.")],
     "searchbar": [("tap", "Tap", "Puts the cursor in the field and brings up the keyboard with a Search key; tap × to clear or a suggestion to pick it.")],
+    "chat": [("tap", "Tap a message", "Shows its React, Reply and More actions: the bubble takes focus (tabindex=\"-1\"). Tap a reaction to add or remove yours."),
+             ("none", "Long-press or swipe to reply", "Not built in: use the Reply action. Add a long-press menu in your app if your users expect one.")],
+    "composer": [("tap", "Tap", "Puts the cursor in the field and brings up the keyboard; tap Send to send. On a touch-only screen Enter adds a new line instead of sending."),
+                 ("none", "Swipe a message to reply", "Not built in. Use the message's Reply action; the banner's Cancel reply undoes it.")],
     "carousel": [("swipe", "Swipe sideways", "Moves the track and it snaps to the next slide; the dots and counter follow. Tap an arrow or a dot to jump.")],
     "rating": [("tap", "Tap", "Chooses that point and fills the ones before it. Sliding a finger along the points is not built in: tap the one you mean.")],
     "chips": [("tap", "Tap", "Ticks a filter chip, chooses a choice chip, or runs an action. An input chip's × removes it."),
@@ -550,26 +554,29 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
+    grp = B.group_of(comp["slug"])
+    crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
     title = f'{comp["name"]} · {len(all_styles)} styles, {len(states)} states, {len(edges)} edge cases · {B.SITE["name"]}'
     desc = f'{comp["blurb"]} Plain HTML and CSS, light and dark.'
     css_links = f'<link rel="stylesheet" href="styles.css?v={B.VER}">\n<link rel="stylesheet" href="forced.css?v={B.VER}">\n'
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
-  <h1 class="head__title cp__title">{esc(comp["name"])}</h1>
-  <aside class="rail" aria-label="About {esc(comp["name"])}">
+  <header class="head head--complete cph">
+    <nav class="cph__crumbs" aria-label="Breadcrumb">{crumbs}</nav>
+    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1>{download}</div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
-    {download}
-    <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-    <label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label>
-    <p class="head__meta">{"".join(meta)}</p>
-  </aside>
+    <div class="head__base">
+      <ul class="head__stats" aria-label="Coverage">{stats}</ul>
+      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+    </div>
+  </header>
   <div class="tabsbar" data-tabsbar>
     {back_row}
     <nav class="jump" aria-label="Sections" data-jump>{jump}</nav>
   </div>
 
   <div class="styles-grid" id="looks" data-styles-grid>
-    <h2 class="sr">Styles</h2>
+    <h2 class="pane__title">Styles <span class="pane__n">{len(all_styles)}</span></h2>
     <ul class="{grid_cls(all_styles)}" aria-label="{esc(comp["name"])} styles">
 {all_cards}
     </ul>
@@ -581,7 +588,7 @@ def page(comp, comps, B):
   <div class="panes">
 {fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
-<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="looks";if(/^(look|style)-/.test(s[0])){{if(/^(states|edges|guidelines)$/.test(s[1]||""))t=s[1]}}else{{var e=h&&document.getElementById(h),p=e&&e.closest("[data-pane]");if(p)t=p.id}}document.getElementById("main").dataset.tab=t}})()</script>
+<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="all";if(/^(look|style)-/.test(s[0])){{t=/^(states|edges|guidelines)$/.test(s[1]||"")?s[1]:"looks"}}document.getElementById("main").dataset.tab=t}})()</script>
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}

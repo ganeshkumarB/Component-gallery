@@ -1,5 +1,5 @@
 /* Sunny on UI Gallery: where the portfolio's companion docks in the gallery frame. The rest is sunny.css, unchanged.
-   The gallery is full width, so sunny.js gives the dock its smallest size (64px) and phones get the edge tab. */
+   Size and corner margin are set below; phones get the edge tab. */
 
 /* sunny.css reads the portfolio's tokens; here they are the gallery's, so the Ask panel follows its light and dark */
 .sunny, .puppy, .ask { --ink: var(--fg); --card: var(--bg); --surface: var(--bg-2); }
@@ -11,10 +11,52 @@
 .sunny { z-index: 66; }
 .puppy { z-index: 65; }
 
+/* The dock. The gallery is full width, so sunny.js's fitDock finds no free column and picks its smallest size (64px).
+   Here the size and the corner margin are fixed instead: 80px, 20px in from the corner (phones: 68px, 16px), plus the
+   safe areas. Setting --dock on the companions themselves wins over the value fitDock writes on <html>. */
+html:not(.dock-tab) .sunny:not(.sunny--perch), html:not(.dock-tab) .puppy:not(.puppy--perch) { --dock: 80px; --dock-pup: 54px; }
+html:not(.dock-tab) .sunny:not(.sunny--perch) {
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+/* Together: the pup sits on Sunny's head line, centred over it */
+html:not(.dock-tab) .puppy.is-duo:not(.puppy--perch) {
+  right: calc(33px + env(safe-area-inset-right, 0px));
+  bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+}
+/* Puppy alone takes Sunny's place in the corner */
+html:not(.dock-tab) .puppy:not(.is-duo):not(.puppy--perch) {
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+/* the Ask tag: beside Sunny, level with the face (a touch below centre: the sprout is the top of the box), 12px clear of the rays (the tag is 30px tall) */
+html:not(.dock-tab) .sunny:not(.sunny--perch):not(.is-silent) .sunny__ask { right: calc(100% + 12px); top: calc((var(--dock) - 30px) / 2 + 4px); }
+/* the speech bubble sits just above the face; it climbs over the pup only when the pup is stacked on top (Together) */
+html.dock-stack .sunny:not(.sunny--perch):not(.is-duo) .sunny__bubble { bottom: calc(100% + 14px); }
+html.dock-stack .sunny.is-duo:not(.sunny--perch) .sunny__bubble { bottom: calc(100% + var(--dock-pup) + 12px); }
+/* the nap button: up and to the left of the face, above the Ask tag, never on Sunny */
+.sunny:not(.sunny--perch) .sunny__nap { top: -6px; left: -36px; }
+/* a hover bridge across the gap, so the pointer can reach the button without the hover dropping */
+.sunny:not(.sunny--perch) .sunny__nap::before { content: ""; position: absolute; top: -4px; bottom: -4px; left: 0; right: -14px; }
+
+/* while the theme panel is open: on wide screens it is a 320px column on the right, so the companions step to its left
+   (and a Mascot pick shows at once); below 1024px it is a sheet over the bottom, so they wait behind it, hidden */
+@media (min-width: 1024px) {
+  html:has(#ug-theme:not([hidden])) .sunny:not(.sunny--perch),
+  html:has(#ug-theme:not([hidden])) .puppy:not(.is-duo):not(.puppy--perch) { right: calc(var(--ug-edge, 12px) + 336px + env(safe-area-inset-right, 0px)); }
+  html:has(#ug-theme:not([hidden])) .puppy.is-duo:not(.puppy--perch) { right: calc(var(--ug-edge, 12px) + 349px + env(safe-area-inset-right, 0px)); }
+}
+@media (max-width: 1023px) {
+  html:has(#ug-theme:not([hidden])) :is(.sunny, .puppy) { visibility: hidden; }
+}
+
+/* phones and small tablets: the edge tab, a little bigger and the same distance from both edges */
+html.dock-tab .sunny:not(.sunny--perch) { --dock: 68px; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+
 /* no extra page padding: only the footer makes room, so its last line is never under Sunny */
 html.has-sunny body { padding-bottom: 0; }
-html.has-sunny .foot { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
-html.has-sunny.dock-tab .foot { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+html.has-sunny .foot { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+html.has-sunny.dock-tab .foot { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 
 /* Mascot: Off in the theme panel */
 html.no-sunny .sunny, html.no-sunny .puppy, html.no-sunny .ask, html.no-sunny .sun-rain { display: none !important; }

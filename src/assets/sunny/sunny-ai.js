@@ -484,7 +484,7 @@
     root = global.Sunny && Sunny.el;
     if (!root) return false;
     var charEl = root.querySelector(".sunny__char");
-    askBtn = el('<button type="button" class="sunny__ask" aria-label="Ask Sunny a question" aria-expanded="false"><span class="sunny__ask-ic" aria-hidden="true">✦</span><span class="sunny__ask-txt">Ask me</span><kbd class="sunny__ask-key" aria-hidden="true">A</kbd></button>');
+    askBtn = el('<button type="button" class="sunny__ask" aria-label="Ask me, chat with Sunny" aria-expanded="false"><span class="sunny__ask-ic" aria-hidden="true">✦</span><span class="sunny__ask-txt">Ask me</span><kbd class="sunny__ask-key" aria-hidden="true">A</kbd></button>');
     panel = el(
       '<div class="ask" hidden role="dialog" aria-label="Ask Sunny">' +
         '<div class="ask__head">' + AVA + '<span class="ask__who"><span class="ask__title">Ask Sunny</span><span class="ask__status' + (AI_ENDPOINT ? " is-ai" : "") + '"><span class="ask__status-txt">' + (AI_ENDPOINT ? "AI · answers about " + HIM + "’s work" : "scripted · from the site") + '</span><span class="ask__status-busy">thinking…</span></span></span>' +

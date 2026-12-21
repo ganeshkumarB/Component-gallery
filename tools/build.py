@@ -80,12 +80,12 @@ GROUPS = [
     ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
     ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
-    ("Surfaces", ["card", "carousel", "table", "modal", "drawer", "alert", "toast"]),
-    ("Display", ["badge", "avatar", "stat", "tooltip", "loader", "meter", "empty"]),
+    ("Surfaces", ["card", "carousel", "table", "modal", "drawer", "popover", "alert", "toast"]),
+    ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
     ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "alert", "toast", "badge", "avatar", "stat", "tooltip", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "carousel", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -163,6 +163,8 @@ COMP_ICO = {
     # Surfaces
     "card": '<rect x="3" y="3.5" width="14" height="13" rx="2.5"/><path d="M3 9h14M6 12.75h5"/>',
     "table": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8"/>',
+    "popover": '<rect x="3" y="6.5" width="14" height="10" rx="2"/><path d="M8.5 6.5 10 4l1.5 2.5M6.5 10.5h7M6.5 13h4"/>',
+    "coachmark": '<circle cx="6" cy="6" r="2.5"/><path d="M6 1.5v1M6 9.5v1M1.5 6h1M9.5 6h1"/><rect x="8.5" y="10" width="9" height="7" rx="1.5"/>',
     "modal": '<rect x="3" y="4.5" width="14" height="11" rx="2.5"/><path d="M6 8h5M11.5 12.5H14"/>',
     "drawer": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M11.5 4v12"/>',
     "alert": '<path d="M10 3.5 17.5 16h-15z"/><path d="M10 8.5V12M10 14h.01"/>',

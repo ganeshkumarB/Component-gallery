@@ -1,0 +1,31 @@
+/* UI Gallery · Coachmarks · Inline hint · https://gallery.ganeshuxcraft.in/coachmark/#look-inline-hint */
+.coach-inline-hint { --_k: var(--density, 1); display: grid; justify-items: start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 380px; max-width: 100%; padding: calc(18px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.coach-inline-hint__heading { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+.coach-inline-hint__fold { box-sizing: border-box; width: 100%; border: 1px solid color-mix(in srgb, var(--accent, #2f62e8) 35%, var(--bg, #ffffff)); border-radius: calc(8px * var(--rounding, 1)); background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #ffffff)); }
+.coach-inline-hint__sum { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: calc(7px * var(--rounding, 1)); font-size: 13px; font-weight: 600; list-style: none; cursor: pointer; }
+.coach-inline-hint__sum::-webkit-details-marker { display: none; }
+.coach-inline-hint__sum > svg { flex: none; color: var(--accent, #2f62e8); }
+.coach-inline-hint__lead { flex: 1 1 auto; min-width: 0; }
+.coach-inline-hint__hide, .coach-inline-hint__show { flex: none; color: var(--accent, #2f62e8); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.coach-inline-hint__show, .coach-inline-hint__fold[open] .coach-inline-hint__hide { display: inline; }
+.coach-inline-hint__fold[open] .coach-inline-hint__show, .coach-inline-hint__hide { display: none; }
+.coach-inline-hint__sum:hover .coach-inline-hint__hide, .coach-inline-hint__sum:hover .coach-inline-hint__show { text-decoration-thickness: 2px; }
+.coach-inline-hint__sum:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.coach-inline-hint__text { margin: 0; padding: 0 10px 10px 34px; font-size: 13px; }
+.coach-inline-hint__field { display: grid; gap: 6px; width: 100%; font-size: 13px; font-weight: 600; }
+.coach-inline-hint__select { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); color: inherit; font: inherit; font-weight: 400; box-shadow: var(--lift, 0 0 #0000); }
+.coach-inline-hint__select:hover { border-color: var(--fg, #111318); }
+.coach-inline-hint__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.coach-inline-hint__save { min-height: calc(32px * var(--_k)); margin: 0; padding: 0 calc(14px * var(--_k)); border-radius: calc(8px * var(--rounding, 1)); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, scale .1s; }
+.coach-inline-hint__save { border: 0; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.coach-inline-hint__save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.coach-inline-hint__save:active { scale: .97; }
+.coach-inline-hint__save:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .coach-inline-hint__save { transition: none; } .coach-inline-hint__save:active { scale: none; } }
+@media (forced-colors: active) { .coach-inline-hint, .coach-inline-hint__fold { border: 1px solid CanvasText; } .coach-inline-hint__sum > svg { color: CanvasText; } .coach-inline-hint__save { border: 1px solid ButtonText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .coach-inline-hint__fold { interpolate-size: allow-keywords; }
+  .coach-inline-hint__fold::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .coach-inline-hint__fold[open]::details-content { block-size: auto; }
+}

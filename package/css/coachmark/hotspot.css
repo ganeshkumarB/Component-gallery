@@ -1,0 +1,32 @@
+/* UI Gallery · Coachmarks · Hotspot · https://gallery.ganeshuxcraft.in/coachmark/#look-hotspot */
+.coach-hotspot { --_k: var(--density, 1); container-type: inline-size; position: relative; box-sizing: border-box; width: 480px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.coach-hotspot__stage { position: relative; }
+.coach-hotspot__shot { display: block; width: 100%; height: auto; border-radius: calc(10px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }
+.coach-hotspot__bars { stroke: color-mix(in srgb, var(--accent, #2f62e8) 55%, var(--bg-2, #f4f5f7)); }
+.coach-hotspot:dir(rtl) .coach-hotspot__shot { scale: -1 1; }
+.coach-hotspot__spot { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px; padding: 0; border: 2px solid var(--bg, #ffffff); border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: scale .15s; }
+.coach-hotspot__spot::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--accent, #2f62e8); animation: coach-hotspot-ping 2s ease-out infinite; }
+@keyframes coach-hotspot-ping { to { scale: 1.9; opacity: 0; } }
+.coach-hotspot__spot--1 { inset-block-start: 9%; inset-inline-start: 45.8%; }
+.coach-hotspot__spot--2 { inset-block-start: 37%; inset-inline-start: 47.5%; }
+.coach-hotspot__spot--3 { inset-block-start: 37%; inset-inline-start: 74.2%; }
+.coach-hotspot__spot:hover { scale: 1.12; }
+.coach-hotspot__spot:active { scale: .95; }
+.coach-hotspot__spot:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.coach-hotspot__spot[aria-expanded="true"] { background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.coach-hotspot__spot[aria-expanded="true"]::after { animation: none; opacity: 0; }
+.coach-hotspot__tip { position: absolute; inset-block-start: calc(37% + 22px); inset-inline-start: clamp(8px, calc(47.5% - 36px), calc(100% - 248px)); z-index: 1; box-sizing: border-box; width: min(240px, calc(100% - 16px)); margin: 0; padding: 0; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), 0 12px 32px -8px rgba(17, 19, 24, .3); backdrop-filter: var(--blur, none); }
+.coach-hotspot__tip:not([open]) { display: none; }
+.coach-hotspot__form { display: grid; gap: 6px; margin: 0; padding: calc(14px * var(--_k)); }
+.coach-hotspot__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
+.coach-hotspot__count { display: block; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }
+.coach-hotspot__body { margin: 0; font-size: 13px; }
+.coach-hotspot__foot { display: flex; justify-content: flex-end; }
+.coach-hotspot__ok { min-height: calc(32px * var(--_k)); margin: 0; padding: 0 calc(14px * var(--_k)); border-radius: calc(8px * var(--rounding, 1)); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, scale .1s; }
+.coach-hotspot__ok { border: 0; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.coach-hotspot__ok:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.coach-hotspot__ok:active { scale: .97; }
+.coach-hotspot__ok:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@container (max-width: 440px) { .coach-hotspot__tip { position: static; width: 100%; margin-block-start: 12px; } }
+@media (prefers-reduced-motion: reduce) { .coach-hotspot__spot::after { animation: none; opacity: .4; } .coach-hotspot__spot, .coach-hotspot__ok { transition: none; } .coach-hotspot__ok:active, .coach-hotspot__spot:active { scale: none; } }
+@media (forced-colors: active) { .coach-hotspot__spot { forced-color-adjust: none; border-color: Canvas; background: ButtonText; color: ButtonFace; } .coach-hotspot__spot[aria-expanded="true"] { background: Highlight; color: HighlightText; } .coach-hotspot__tip { border: 1px solid CanvasText; } .coach-hotspot__ok { border: 1px solid ButtonText; } }

@@ -326,6 +326,7 @@
   function count(el) {
     var tn = null; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { tn = n; break; }
     if (!tn) return; var orig = tn.nodeValue, m = orig.trim().match(NUM); if (!m) return;
+    if (/\d\s+of\s+\d/.test(orig)) return;  /* a position ("2 of 4"), not an amount: counting it up would show "0 of 4" */
     var dec = m[3] ? m[3].length - 1 : 0, sep = m[2].indexOf(",") > -1, to = parseFloat(m[2].replace(/,/g, "") + (m[3] || ""));
     if (!(to > 0)) return;
     var t0 = performance.now(), dur = to < 20 ? 500 : 1000, fv = el.style.fontVariantNumeric; el.style.fontVariantNumeric = "tabular-nums";

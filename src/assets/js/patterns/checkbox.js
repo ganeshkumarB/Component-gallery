@@ -21,8 +21,12 @@
   });
   function scan() { Array.prototype.forEach.call(document.querySelectorAll('input[data-ug="all"]'), function (a) { sync(a.closest("fieldset")); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
-  /* groups drawn later (a gallery redrawing its preview) */
+  /* groups drawn later (a gallery redrawing its preview): only the added nodes are searched, never the whole page */
   new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) if (list[i].addedNodes.length) { scan(); return; }
+    for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+      var n = list[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+      if (n.matches('input[data-ug="all"]')) sync(n.closest("fieldset"));
+      else if (n.firstElementChild) Array.prototype.forEach.call(n.querySelectorAll('input[data-ug="all"]'), function (a) { sync(a.closest("fieldset")); });
+    }
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();

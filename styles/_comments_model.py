@@ -2,7 +2,7 @@
 and the edge cases a discussion on a record hits. Rendered by render() here and, in the browser, by
 src/assets/js/render-comments.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <section class="cmt-{look}[ --s|--l]" aria-labelledby="{uid}-title" data-ug="comments" [aria-busy] [lang] [dir]>
+Anatomy:  <section class="cmt-{look}[ --s|--l]" aria-labelledby="{uid}-title" data-ug="comments" [lang] [dir]>
             <h2 __title id>Comments <span __total>5</span></h2>
             <p __status role="status"></p>                                  (visually hidden; announces new and failed comments)
             <ol __list>
@@ -127,14 +127,12 @@ def look_css(L):
         f".{c}__body {{ max-width: 68ch; margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }} .{c}__body--deleted {{ color: var(--muted, #666e7b); font-style: italic; }} .{c}__comment--pending .{c}__body {{ color: var(--muted, #666e7b); }}",
         f".{c}__mention, .{c}__link {{ border-radius: 3px; color: var(--accent, #2f62e8); font-weight: 500; text-underline-offset: 2px; }} .{c}__mention {{ font-weight: 600; text-decoration: none; }}",
         f".{c}__mention:hover, .{c}__link:hover {{ text-decoration: underline; text-decoration-thickness: 2px; }} .{c}__mention:active, .{c}__link:active {{ color: var(--fg-hover, #2a2d36); }}",
-        f".{c}__mention:focus-visible, .{c}__link:focus-visible {{ {ring} }}",
         # actions: quiet text buttons, a More actions disclosure, the failed comment's Retry
         f".{c}__bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-block-start: calc(4px * var(--_k)); margin-inline-start: -6px; }}",
         f".{c}__head {{ display: flex; align-items: flex-start; gap: 8px; }} .{c}__head > .{c}__meta {{ flex: 1 1 auto; min-width: 0; }} .{c}__more {{ position: relative; flex: none; margin-block: -4px; margin-inline-end: -6px; }}",
         f".{c}__act {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-width: max(24px, calc(28px * var(--_k))); min-height: max(24px, calc(28px * var(--_k))); padding-inline: calc(6px * var(--_k)); border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s; }}",
         f".{c}__act:hover:not(:disabled):not([aria-disabled=\"true\"]) {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__act:active:not(:disabled):not([aria-disabled=\"true\"]) {{ background: color-mix(in srgb, var(--fg, #111318) 12%, transparent); color: var(--fg, #111318); transform: translateY(1px); }}",
-        f".{c}__act:focus-visible {{ {ring} }}",
         f".{c}__act[aria-expanded=\"true\"] {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }} .{c}__act--retry {{ color: var(--danger, #b42318); text-decoration: underline; text-underline-offset: 2px; }}",
         f".{c}__act:disabled, .{c}__act[aria-disabled=\"true\"] {{ opacity: .55; cursor: not-allowed; }} .{c}__menu {{ position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 0; z-index: 3; box-sizing: border-box; min-width: 168px; padding: 4px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #ffffff); box-shadow: 0 8px 24px color-mix(in srgb, var(--fg, #111318) 14%, transparent); }}",
         f".{c}__item {{ display: flex; align-items: center; box-sizing: border-box; width: 100%; min-height: max(24px, calc(32px * var(--_k))); padding-inline: calc(10px * var(--_k)); border: 0; border-radius: 4px; background: none; color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); text-align: start; white-space: nowrap; cursor: pointer; }} .{c}__item--danger {{ color: var(--danger, #b42318); }}",
@@ -147,7 +145,6 @@ def look_css(L):
         f".{c}__summary {{ display: flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: max(24px, calc(32px * var(--_k))); padding-inline: calc(8px * var(--_k)); border-radius: 6px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); list-style: none; cursor: pointer; }}",
         f".{c}__summary::-webkit-details-marker {{ display: none; }} .{c}__summary > svg {{ flex: none; }} .{c}__summary > svg:first-child {{ color: var(--success, #067647); }} .{c}__sum {{ flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }}",
         f".{c}__summary:hover {{ color: var(--fg, #111318); }} .{c}__summary:active {{ background: var(--line, #e5e7eb); }}",
-        f".{c}__summary:focus-visible {{ {ring} }}",
         f".{c}__chev {{ transition: transform .15s; }} .{c}:dir(rtl) .{c}__fold:not([open]) .{c}__chev {{ transform: scaleX(-1); }} .{c}__fold[open] .{c}__chev {{ transform: rotate(90deg); }} .{c}__fold[open] > .{c}__summary {{ margin-block-end: calc(12px * var(--_k)); }}",
         # sending and failed comments stay in place
         f".{c}__sending {{ display: inline-flex; align-items: center; gap: 6px; font-style: italic; }} .{c}__spinner {{ box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
@@ -171,7 +168,7 @@ def look_css(L):
         f".{c}__button {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: max(24px, calc(32px * var(--_k))); padding-inline: calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__button:hover:not(:disabled):not([aria-disabled=\"true\"]) {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__button:active:not(:disabled):not([aria-disabled=\"true\"]) {{ transform: translateY(1px); }}",
-        f".{c}__button:focus-visible {{ {ring} }}",
+        f".{c}__mention:focus-visible, .{c}__link:focus-visible, .{c}__act:focus-visible, .{c}__summary:focus-visible, .{c}__button:focus-visible {{ {ring} }}",
         f".{c}__button--primary {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }}",
         f".{c}__button--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) {{ background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }}",
         f".{c}__button:disabled, .{c}__button[aria-disabled=\"true\"] {{ opacity: .55; cursor: not-allowed; }}",
@@ -522,8 +519,6 @@ def render(look, m, uid="discussion"):
     D = m["data"]
     mods = f" {c}--{m['size']}" if m.get("size") and m["size"] != "m" else ""
     attrs = f'class="{c}{mods}" aria-labelledby="{p}-title" data-ug="comments"'
-    if m.get("loading"):
-        attrs += ' aria-busy="true"'
     if m.get("lang"):
         attrs += f' lang="{m["lang"]}"'
     if m.get("dir"):
@@ -549,7 +544,7 @@ def render(look, m, uid="discussion"):
         status = T["st_new"].replace("{name}", D["new_by"])
     out.append(f'  <p class="{c}__status" role="status">{esc(status)}</p>')
     if m.get("loading"):
-        out.append(f'  <div class="{c}__skeleton" aria-hidden="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
+        out.append(f'  <div class="{c}__skeleton" aria-hidden="true" aria-busy="true"><span class="{c}__bone"></span><span class="{c}__bone"></span><span class="{c}__bone"></span></div>')
     elif m.get("list") is False:
         pass
     elif not shown and not mine:

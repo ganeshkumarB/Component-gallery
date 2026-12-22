@@ -59,7 +59,7 @@ LOOKS = [
         '.{c}__title { font-family: ui-serif, Georgia, serif; font-size: calc(18px * var(--_fk)); font-weight: 600; letter-spacing: -.01em; }',
         ".{c}__tag { padding: 0; background: none; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }",
         ".{c}--link:hover .{c}__title, .{c}--select:hover .{c}__title { color: var(--accent, #2f62e8); }",
-        ".{c}--link:active, .{c}--select:active { opacity: .8; }"],
+        ".{c}--link:active, .{c}--select:active { scale: .985; }"],  # FG-34: no fade on press (text stays at 4.5:1)
      note="No box at all: a 2px rule on top and a serif title. For articles, reports and resource libraries."),
     dict(id="dark", name="Dark", family="Elevated", geo=(16, 14), rules=[
         ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); background: #14161c; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px -12px rgba(0, 0, 0, .5); transition: box-shadow .15s; }",
@@ -191,19 +191,20 @@ def render(look, m, uid="project"):
     if err:
         mods += f" {c}--error"
     attrs = [f'class="{c}{mods}"']
-    attrs.append('aria-busy="true"' if busy else f'aria-labelledby="{uid}-title"')
+    if not busy:
+        attrs.append(f'aria-labelledby="{uid}-title"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<article {" ".join(attrs)}>']
     if m.get("media"):
         out.append(f'  <div class="{c}__media{" " + c + "__media--skel" if busy else ""}" aria-hidden="true"></div>')
-    out.append(f'  <div class="{c}__body">')
+    out.append(f'  <div class="{c}__body" aria-busy="true">' if busy else f'  <div class="{c}__body">')
     if busy:
         out += [f'    <span class="{c}__skel {c}__skel--title" aria-hidden="true"></span>',
                 f'    <span class="{c}__skel" aria-hidden="true"></span>',
                 f'    <span class="{c}__skel {c}__skel--short" aria-hidden="true"></span>',
-                f'    <span class="{c}__sr" role="status">{_h.escape(m["loading_text"])}</span>',
-                "  </div>", "</article>"]
+                "  </div>",
+                f'  <span class="{c}__sr" role="status">{_h.escape(m["loading_text"])}</span>', "</article>"]
         return "\n".join(out)
     if err:
         out += [f'    <div class="{c}__header">{icon("alert", 18, c + "__alert")}<h3 class="{c}__title" id="{uid}-title">{_h.escape(m["error_title"])}</h3></div>',
@@ -366,7 +367,7 @@ EDGES = [
          rule="Dim it, drop its link, disable its buttons and say why, with what to do next.",
          ms=[dict(disabled=True, footer=True, interaction="link")]),
     dict(id="loading", title="Loading", why="Cards that pop in one by one move the whole grid as they arrive.",
-         rule="Show skeletons at the card's final size, set aria-busy and announce loading once in a status region, not per card.",
+         rule="Show skeletons at the card's final size, set aria-busy on them and announce loading once in a status region outside them, not per card.",
          ms=[dict(loading=True, media=True)]),
     dict(id="error", title="A card that failed to load", why="A blank gap in a grid gives no clue that something went wrong, or what to do.",
          rule="Keep the card's place, say what failed in words with an icon, and offer Try again.",

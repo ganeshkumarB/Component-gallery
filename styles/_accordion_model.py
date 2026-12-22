@@ -65,7 +65,7 @@ LOOKS = [
      note="Filled heads on a soft surface; the open head takes an accent tint while its text stays ink, so contrast holds."),
     dict(id="minimal", name="Minimal", family="Minimal", geo=(40, 0, 14, 4), rules=[
         ".{c}__head:hover{L} .{c}__label { text-decoration: underline; text-underline-offset: 3px; }",
-        ".{c}__head:active{L} { opacity: .7; }",
+        ".{c}__head:active{L} { color: var(--fg, #111318); }",  # FG-34: press shows in full ink, not by fading
         ".{c}__item[open] > .{c}__head { color: var(--fg, #111318); }",
         ".{c}__item:not([open]) > .{c}__head { color: var(--muted, #666e7b); }"],
      note="No lines and no fills: closed sections in muted ink, the open one in full ink. For dense side panels and inspectors."),
@@ -189,7 +189,7 @@ def render(look, m, uid="settings"):
         is_open = m.get("all_open") or (i == 0 and not m.get("closed"))
         attrs = f'class="{c}__item"' + (" open" if is_open else "") + (f' name="{uid}"' if m.get("exclusive") else "")
         if m.get("loading") and i == 0:
-            body = f'<div class="{c}__body" aria-busy="true"><span class="{c}__loading" role="status"><span class="{c}__spinner" aria-hidden="true"></span>{_h.escape(m["loading_text"])}</span></div>'
+            body = f'<div class="{c}__body"><span class="{c}__loading" role="status"><span class="{c}__spinner" aria-hidden="true"></span>{_h.escape(m["loading_text"])}</span></div>'
         else:
             body = f'<div class="{c}__body"><p class="{c}__text">{_h.escape(it["body"])}</p></div>'
         out += [f"  <details {attrs}>",
@@ -323,7 +323,7 @@ EDGES = [
          rule="Don't render it as <details>. Show a plain row with a lock and say who can use it.",
          ms=[dict(disabled=True)]),
     dict(id="loading", title="Bodies that load on demand", why="Opening a section onto blank space looks broken while its content is fetched.",
-         rule="Open at once and show a spinner with a status message in the body; set aria-busy until the content arrives.",
+         rule="Open at once and show a spinner with a status message in the body until the content arrives. Don't mark the body aria-busy: a status inside a busy element isn't announced.",
          ms=[dict(loading=True)]),
     dict(id="nested", title="Nested accordions", why="Sections inside sections hide content two clicks deep and make the indent unreadable on phones.",
          rule="Keep to one level. If a section needs its own sections, it needs its own page.",

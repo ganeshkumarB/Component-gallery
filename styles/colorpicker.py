@@ -97,9 +97,9 @@ PATTERNS.append(dict(
     html=f"""<div class="{c}" data-ug="colorpicker" style="--_c: #1e6fd9; --_o: #1e6fd9; --_on: #ffffff">
   <div class="{c}__control">
     <input class="{c}__native" type="color" value="#1e6fd9" aria-label="Pick the accent colour">
-    <label class="{c}__label"><span class="{c}__name">Accent colour</span>
-      <input class="{c}__field" type="text" dir="ltr" value="#1E6FD9" spellcheck="false" autocomplete="off" autocapitalize="off" data-invalid="{{v}} isn't a colour. Try #1E6FD9 or rgb(30 111 217).">
-      <span class="{c}__msg"></span></label>
+    <label class="{c}__label"><span class="{c}__name" id="color-accent-name">Accent colour</span>
+      <input class="{c}__field" type="text" dir="ltr" value="#1E6FD9" aria-labelledby="color-accent-name" aria-describedby="color-accent-msg" spellcheck="false" autocomplete="off" autocapitalize="off" data-invalid="{{v}} isn't a colour. Try #1E6FD9 or rgb(30 111 217).">
+      <span class="{c}__msg" id="color-accent-msg"></span></label>
   </div>
   <div class="{c}__preview" role="group" aria-label="Preview">
     <span class="{c}__btn">Save changes</span><span class="{c}__link">View all invoices</span><span class="{c}__badge">3 new</span>
@@ -140,7 +140,7 @@ PATTERNS.append(dict(
 c = "color-series"
 _SER = [("Revenue", "1e6fd9", "circle"), ("Costs", "f26b1d", "square"), ("Refunds", "c8332b", "triangle"), ("Trials", "0e9384", "diamond"), ("Churn", "475467", "bar")]
 _ROWS = "\n".join(f'      <li class="{c}__row"><span class="{c}__mark {c}__mark--{k}" aria-hidden="true"></span><span class="{c}__name">{n}</span>'
-                  f'<input class="{c}__pick" type="color" value="#{hx}" aria-label="{n} colour"></li>' for n, hx, k in _SER)
+                  f'<input class="{c}__pick" type="color" value="#{hx}" aria-label="{n} colour" aria-describedby="color-series-note"></li>' for n, hx, k in _SER)
 PATTERNS.append(dict(
     id="series",
     name="Chart series",
@@ -154,7 +154,7 @@ PATTERNS.append(dict(
 {_ROWS}
     </ul>
   </fieldset>
-  <div class="{c}__foot"><p class="{c}__note">Each series keeps its own marker shape, so the chart still reads without colour.</p><button class="{c}__reset" type="reset">Reset palette</button></div>
+  <div class="{c}__foot"><p class="{c}__note" id="color-series-note">Each series keeps its own marker shape, so the chart still reads without colour.</p><button class="{c}__reset" type="reset">Reset palette</button></div>
 </form>""",
     css="\n".join([
         f".{c} {{ --_k: var(--density, 1); box-sizing: border-box; display: grid; gap: calc(10px * var(--_k)); width: 320px; max-width: 100%; margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
@@ -195,10 +195,11 @@ _TOK = [("--color-primary", "1e6fd9"), ("--color-success", "2e7d32"), ("--color-
 
 def _token(name, hx):
     I = _INFO[hx] if hx in _INFO else MODEL.info(hx)
+    tid = "color-tokens-" + name.lstrip("-")
     return f"""    <li class="{t}" data-ug="colorpicker" style="--_c: #{hx}; --_o: #{hx}">
       <details class="{t}__fold">
         <summary class="{t}__row"><span class="{t}__swatch" aria-hidden="true"></span><span class="{t}__text"><code class="{t}__name">{name}</code><span class="{t}__contrast" data-grades="AAA|AA|AA large|Fails"><span data-text="{{r}}:1 on white, {{g}}">{_ratio(hx, "{r}:1 on white, {g}").replace("AA large text", "AA large")}</span></span></span><span class="{t}__edit">Edit</span></summary>
-        <div class="{t}__editor"><input class="{t}__native" type="color" value="#{hx}" aria-label="Pick {name}"><label class="{t}__label"><span>Value of {name}</span><input class="{t}__field" type="text" dir="ltr" value="{I["hex"]}" spellcheck="false" autocomplete="off" autocapitalize="off" data-invalid="{{v}} isn't a colour."><span class="{t}__msg"></span></label></div>
+        <div class="{t}__editor"><input class="{t}__native" type="color" value="#{hx}" aria-label="Pick {name}"><label class="{t}__label"><span id="{tid}-name">Value of {name}</span><input class="{t}__field" type="text" dir="ltr" value="{I["hex"]}" aria-labelledby="{tid}-name" aria-describedby="{tid}-msg" spellcheck="false" autocomplete="off" autocapitalize="off" data-invalid="{{v}} isn't a colour."><span class="{t}__msg" id="{tid}-msg"></span></label></div>
       </details>
     </li>"""
 

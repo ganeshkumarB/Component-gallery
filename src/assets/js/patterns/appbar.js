@@ -30,16 +30,19 @@
     set(t, false); t.focus(); e.preventDefault();
   });
 
-  function scan() {
-    if (!apple) return;
-    Array.prototype.forEach.call(document.querySelectorAll(BAR + ' [aria-keyshortcuts="Control+K"]'), function (b) {
-      b.setAttribute("aria-keyshortcuts", "Meta+K");
-      var k = b.querySelector("kbd"); if (k) k.textContent = "⌘ K";
-    });
+  var HINT = BAR + ' [aria-keyshortcuts="Control+K"]';
+  function mac(b) {
+    b.setAttribute("aria-keyshortcuts", "Meta+K");
+    var k = b.querySelector("kbd"); if (k) k.textContent = "⌘ K";
   }
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll(HINT), mac); }
+  if (!apple) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
-  /* bars drawn later (a gallery redrawing its preview) */
+  /* bars drawn later (a gallery redrawing its preview): only the added nodes are searched, never the whole page */
   new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) if (list[i].addedNodes.length) { scan(); return; }
+    for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+      var n = list[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+      if (n.matches(HINT)) mac(n); else if (n.firstElementChild) Array.prototype.forEach.call(n.querySelectorAll(HINT), mac);
+    }
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();

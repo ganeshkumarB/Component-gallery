@@ -2,7 +2,7 @@
 containers, every state and the edge cases real data hits. Rendered by render() here and, in the browser, by
 src/assets/js/render-table.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <div class="table-{look}[ --s|--l][ --sticky][ --stack]" role="region" aria-labelledby|aria-label tabindex="0" [aria-busy] [dir]>
+Anatomy:  <div class="table-{look}[ --s|--l][ --sticky][ --stack]" role="region" aria-labelledby|aria-label tabindex="0" [dir]>
             [<div __bar><p __count>2 selected</p><button __btn>…</button></div>]
             <table __table>
               [<caption __caption id>]
@@ -103,7 +103,6 @@ def look_css(L):
     A = f"var(--accent, #2f62e8)"
     lines = [
         f".{c} {{ --_py: 10px; --_px: 12px; --_fs: 14px; position: relative; box-sizing: border-box; width: 100%; overflow-x: auto; color: var(--fg, #111318); font-size: var(--_fs); line-height: 20px; }}",
-        f".{c}:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__table {{ width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; }}",
         f".{c}__caption {{ padding: 0 var(--_px) 10px; color: var(--fg, #111318); font-size: 15px; font-weight: 600; text-align: start; }}",
         f".{c}__th {{ padding: 8px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
@@ -116,7 +115,6 @@ def look_css(L):
         f".{c}__row:hover .{c}__td {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__row:has(.{c}__check:checked) .{c}__td {{ background: color-mix(in srgb, {A} 9%, var(--bg, #fff)); }}",
         f".{c}__check {{ width: 16px; height: 16px; margin: 0; accent-color: {A}; vertical-align: middle; cursor: pointer; }}",
-        f".{c}__check:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__check:disabled {{ opacity: .5; cursor: not-allowed; }}",
         f".{c}__sort {{ display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }}",
         f".{c}__th--num .{c}__sort {{ flex-direction: row-reverse; }}",
@@ -143,7 +141,7 @@ def look_css(L):
         f".{c}__btn {{ box-sizing: border-box; height: 28px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }}",
         f".{c}__btn:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__btn:active {{ transform: translateY(1px); }}",
-        f".{c}__btn:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
+        f".{c}:focus-visible, .{c}__check:focus-visible, .{c}__btn:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__btn--primary {{ border-color: {A}; background: {A}; color: var(--on-accent, #fff); }}",
         f".{c}__btn--primary:hover {{ background: color-mix(in srgb, {A} 88%, #000); }}",
         f".{c}__state {{ padding: 36px 16px; text-align: center; }}",
@@ -217,8 +215,6 @@ def render(look, m, uid="invoices"):
     attrs = [f'class="{c}{mods}"', 'role="region"']
     attrs.append(f'aria-labelledby="{uid}-caption"' if m.get("caption_on") else f'aria-label="{_h.escape(m["caption"])}"')
     attrs.append('tabindex="0"')
-    if busy:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<div {" ".join(attrs)}>']
@@ -227,7 +223,7 @@ def render(look, m, uid="invoices"):
     if sel:
         btns = "".join(f'<button class="{c}__btn" type="button">{_h.escape(b)}</button>' for b in m["bulk"])
         out.append(f'  <div class="{c}__bar"><p class="{c}__count" aria-live="polite">{_h.escape(fill(m["selected_text"], n=str(len(sel))))}</p>{btns}</div>')
-    out.append(f'  <table class="{c}__table">')
+    out.append(f'  <table class="{c}__table"' + (' aria-busy="true"' if busy else "") + '>')
     if m.get("caption_on"):
         out.append(f'    <caption class="{c}__caption" id="{uid}-caption">{_h.escape(m["caption"])}</caption>')
     head = []
@@ -438,7 +434,7 @@ EDGES = [
          rule="Keep the headers, span one cell across the table, say why it's empty and offer the one action that fills it.",
          ms=[dict(empty=True, select=True)]),
     dict(id="loading", title="Loading", why="Rows that pop in shift everything below the table and announce nothing.",
-         rule="Show skeleton rows at the final row height, set aria-busy on the region and announce loading once.",
+         rule="Show skeleton rows at the final row height, set aria-busy on the table, keep the status line outside it and announce loading once.",
          ms=[dict(loading=True, select=True)]),
     dict(id="forced-colors", title="Windows high contrast", why="Forced colours remove the selection tint and the status colours.",
          rule="Keep every cell rule in CanvasText and the focus ring in Highlight. Status words carry the meaning, not the dot.",

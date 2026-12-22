@@ -2,7 +2,7 @@
 cases a real inbox of notifications hits. Rendered by render() here and, in the browser, by
 src/assets/js/render-notifications.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <section class="notif-{look}[ --compact|--comfortable]" aria-labelledby="{uid}-title" [aria-busy] [lang] [dir]>
+Anatomy:  <section class="notif-{look}[ --compact|--comfortable]" aria-labelledby="{uid}-title" [lang] [dir]>
             <div __head><h2 __title id>Notifications</h2>
               <div __tools><button __read-all [aria-disabled]>Mark all as read</button><a __set href aria-label>svg</a></div></div>
             [<fieldset __filter><legend __sr>Show</legend><label __chip><input __radio type="radio">All</label>…</fieldset>]
@@ -204,6 +204,9 @@ def look_css(L):
         f".{c}__item--unread {{ --_rowbg: var(--_new); }}",
         f".{c}__item:has(.{c}__link):hover {{ background: var(--_hover); }}",
         f".{c}__item:has(.{c}__link:active) {{ background: var(--_press); }}",
+        # FG-34: muted text on the pressed tint stays at 4.5:1
+        f".{c} {{ --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); }}",
+        f".{c}__item:has(.{c}__link:active) {{ --_muted: var(--_mutedon); }}",
         f".{c}__link {{ color: inherit; font-weight: 600; text-decoration: none; }}",
         f'.{c}__link::after {{ content: ""; position: absolute; inset: 0; border-radius: var(--_rowr); }}',
         f".{c}__link:focus-visible {{ outline: none; }}",
@@ -396,8 +399,6 @@ def render(look, m, uid="notifications"):
 
     mods = f" {c}--{m['size']}" if m.get("size") in ("compact", "comfortable") else ""
     attrs = f'class="{c}{mods}" aria-labelledby="{uid}-title"'
-    if busy:
-        attrs += ' aria-busy="true"'
     if m.get("lang"):
         attrs += f' lang="{m["lang"]}"'
     if m.get("dir"):
@@ -491,7 +492,7 @@ def render(look, m, uid="notifications"):
 
     if busy:
         lead = f'<span class="{c}__skel {c}__skel--lead"></span>' if m.get("lead") != "none" else ""
-        out.append(f'  <ul class="{c}__list" aria-hidden="true">')
+        out.append(f'  <ul class="{c}__list" aria-hidden="true" aria-busy="true">')
         for _ in range(3):
             out.append(f'    <li class="{c}__item">{lead}<div class="{c}__body"><span class="{c}__skel {c}__skel--a"></span><span class="{c}__skel {c}__skel--b"></span></div></li>')
         out.append("  </ul>")
@@ -651,7 +652,7 @@ EDGES = [
          rule="Say they're caught up, in words, with a calm check icon, and offer Show all to get back to what they've read. Mark all as read stays, disabled with aria-disabled, so the header doesn't shift.",
          ms=[dict(filter="unread", read_all=True)]),
     dict(id="loading", title="Loading", why="A panel that opens empty and fills in one row at a time jumps under the pointer, and a screen reader hears nothing at all.",
-         rule="Show skeleton rows at the final row height, hidden from screen readers, set aria-busy on the panel and write “Loading notifications…” into the status line once. Skeletons hold still under reduced motion.",
+         rule="Show skeleton rows at the final row height, hidden from screen readers, set aria-busy on the skeleton list (not the panel, which holds the status line) and write “Loading notifications…” into the status line once. Skeletons hold still under reduced motion.",
          ms=[dict(loading=True)]),
     dict(id="load-error", title="Failed to load", why="A blank panel or a red “Error” gives no next step, and people wonder whether their approvals went through.",
          rule="Say what failed and that nothing is lost, offer Try again, and write the failure into the status line so it's announced. The filter stays, so a retry can keep the view.",

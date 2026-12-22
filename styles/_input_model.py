@@ -71,7 +71,7 @@ LOOKS = [
          note="The label sits in the field and moves onto the border. It saves a row, but the label shrinks: keep labels short and never rely on the placeholder."),
     dict(id="float-filled", name="Floating filled", family="Floating", h=52, pad=12, radius="8px 8px 0 0", float="filled",
          box="border: 0; border-bottom: 1px solid var(--muted, #666e7b); background: var(--bg-2, #f4f5f7);",
-         hover="background: color-mix(in srgb, var(--bg-2, #f4f5f7) 88%, var(--fg, #111318));",
+         hover="border-bottom-color: var(--fg, #111318);",  # FG-34: a darker fill took the label under 4.5:1
          focus="border-bottom-color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8);",
          error=f"border-bottom-color: {ERR}; box-shadow: inset 0 -2px 0 {ERR};", err_focus=f"outline: 2px solid {ERR}; outline-offset: 2px;",
          success=f"border-bottom-color: {OK};",

@@ -3,7 +3,7 @@ sizes, an edit form or a read-only details view, every state and the edge cases 
 render() here and, in the browser, by src/assets/js/render-drawer.js (a line-for-line port; tools/check.py compares
 the two).
 
-Anatomy:  <dialog class="drawer-{look}[ --start|--bottom][ --s|--l][ --busy]" aria-labelledby [aria-describedby] [aria-busy] [dir]>
+Anatomy:  <dialog class="drawer-{look}[ --start|--bottom][ --s|--l][ --busy]" aria-labelledby [aria-describedby] [dir]>
             <form __form method="dialog">
               [<span __handle>]  (bottom sheets)
               <div __header><div __heading><h2 __title id>…</h2>[<p __meta id>…</p>]</div>
@@ -123,7 +123,6 @@ def look_css(L):
         f".{c}__label {{ color: var(--fg, #111318); font-size: calc(13px * var(--_fk)); font-weight: 500; }}",
         f".{c}__input {{ box-sizing: border-box; width: 100%; min-height: calc(38px * var(--_k)); padding: 8px 10px; border: 1px solid {FIELD}; border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; }}",
         f".{c}__input--area {{ min-height: calc(88px * var(--_k)); resize: vertical; }}",
-        f".{c}__input:disabled {{ opacity: .6; cursor: not-allowed; }}",
         f".{c}__alert {{ display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, {D} 9%, var(--bg, #fff)); color: color-mix(in srgb, {D} 65%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); }}",
         f".{c}__alert svg {{ flex: none; margin-top: 2px; }}",
         f".{c}__list {{ display: grid; margin: 0; }}",
@@ -143,10 +142,9 @@ def look_css(L):
         f".{c}__btn--primary {{ border-color: {A}; background: {A}; color: var(--on-accent, #fff); }}",
         f".{c}__btn--primary:hover {{ background: color-mix(in srgb, {A} 86%, var(--fg, #111318)); }}",
         f".{c}__btn--primary:active:not(:disabled) {{ transform: translateY(1px); background: color-mix(in srgb, {A} 76%, var(--fg, #111318)); }}",
-        f".{c}__btn:disabled {{ opacity: .6; cursor: not-allowed; }}",
+        f".{c}__input:disabled, .{c}__btn:disabled {{ opacity: .6; cursor: not-allowed; }}",
         f".{c}--busy .{c}__btn--primary:disabled {{ opacity: 1; cursor: progress; }}",
         f".{c} :is(.{c}__btn, .{c}__close, .{c}__step, .{c}__input):focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
-        f".{c}__btn--primary:focus-visible {{ outline: 2px solid {A}; outline-offset: 2px; }}",
         f".{c}__spin {{ width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
@@ -191,8 +189,6 @@ def render(look, m, uid="invoice"):
     attrs = [f'class="{c}{mods}"', f'aria-labelledby="{uid}-title"']
     if m.get("meta_on"):
         attrs.append(f'aria-describedby="{uid}-meta"')
-    if busy or loading:
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     dis = " disabled" if busy else ""
@@ -211,7 +207,7 @@ def render(look, m, uid="invoice"):
     out.append(f'    <div class="{c}__header">{head}</div>')
     out.append(f'    <div class="{c}__body">')
     if loading:
-        out.append(f'      <div class="{c}__skeleton" aria-hidden="true"><span></span><span></span><span></span></div>')
+        out.append(f'      <div class="{c}__skeleton" aria-hidden="true" aria-busy="true"><span></span><span></span><span></span></div>')
         out.append(f'      <p class="{c}__sr" role="status">{_h.escape(m["loading_text"])}</p>')
     else:
         if err:
@@ -381,7 +377,7 @@ EDGES = [
          rule="Don't stack drawers. Replace the content in place with a back button, or open the record as a full page.",
          ms=[dict(meta_on=True)]),
     dict(id="loading", title="Loading the record", why="An empty drawer that fills in a second later looks broken, and the layout jumps under the cursor.",
-         rule="Open it at once with the title, hold the space with a skeleton, set aria-busy and announce “Loading invoice…” once. Save stays disabled until the data is there.",
+         rule="Open it at once with the title, hold the space with a skeleton marked aria-busy and announce “Loading invoice…” once, outside it. Save stays disabled until the data is there.",
          ms=[dict(loading=True, meta_on=True)]),
     dict(id="error", title="When saving fails", why="A drawer that closes on failure loses the edits; a red toast elsewhere doesn't say which record failed.",
          rule="Keep it open with the edits, say what failed and what to do in a role=\"alert\" message at the top of the body, and leave Save ready to try again.",

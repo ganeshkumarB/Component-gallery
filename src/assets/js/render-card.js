@@ -28,17 +28,17 @@
       if (busy) mods += " " + c + "--loading";
       if (err) mods += " " + c + "--error";
       var attrs = ['class="' + c + mods + '"'];
-      attrs.push(busy ? 'aria-busy="true"' : 'aria-labelledby="' + uid + '-title"');
+      if (!busy) attrs.push('aria-labelledby="' + uid + '-title"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var out = ["<article " + attrs.join(" ") + ">"];
       if (m.media) out.push('  <div class="' + c + "__media" + (busy ? " " + c + "__media--skel" : "") + '" aria-hidden="true"></div>');
-      out.push('  <div class="' + c + '__body">');
+      out.push(busy ? '  <div class="' + c + '__body" aria-busy="true">' : '  <div class="' + c + '__body">');
       if (busy) {
         out.push('    <span class="' + c + "__skel " + c + '__skel--title" aria-hidden="true"></span>',
           '    <span class="' + c + '__skel" aria-hidden="true"></span>',
           '    <span class="' + c + "__skel " + c + '__skel--short" aria-hidden="true"></span>',
-          '    <span class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</span>",
-          "  </div>", "</article>");
+          "  </div>",
+          '  <span class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</span>", "</article>");
         return out.join("\n");
       }
       if (err) {

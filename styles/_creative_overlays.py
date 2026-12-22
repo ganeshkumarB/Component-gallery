@@ -314,7 +314,7 @@ def _form_jelly():
 def _form_nudge():
     b = "form-head-shake"
     html = f'''<form class="{b}" aria-label="Invite a teammate">
-  <label class="{b}__field"><span class="{b}__label">Email address</span><span class="{b}__control"><input class="{b}__input" type="email" required placeholder="name@company.com" autocomplete="off">{TICK.format(b=b)}</span><span class="{b}__error">Enter an email address like name@company.com.</span></label>
+  <label class="{b}__field"><span class="{b}__label" id="{b}-email">Email address</span><span class="{b}__control"><input class="{b}__input" type="email" required aria-labelledby="{b}-email" aria-describedby="{b}-error" placeholder="name@company.com" autocomplete="off">{TICK.format(b=b)}</span><span class="{b}__error" id="{b}-error">Enter an email address like name@company.com.</span></label>
   <label class="{b}__field"><span class="{b}__label">Role</span><span class="{b}__pick"><select class="{b}__input"><option>Member</option><option>Admin</option><option>Viewer</option></select>{_svg("chev", 16, b + "__caret")}</span></label>
   <button class="{b}__submit" type="submit">Send invite</button>
 </form>'''
@@ -373,7 +373,7 @@ def _filter_water():
 .{b}__radio:checked + .{b}__pill::before {{ clip-path: circle(80% at 50% 62%); transition: clip-path .36s .28s {EASE}; }}
 .{b}__radio:checked + .{b}__pill::after {{ animation: {b}-ripple .5s .28s ease-out; }}
 .{b}__radio:checked + .{b}__pill .{b}__drop {{ animation: {b}-fall .32s cubic-bezier(.5, 0, .9, .5); }}
-.{b}__radio:checked + .{b}__pill .{b}__n {{ background: color-mix(in srgb, var(--on-accent, #fff) 22%, transparent); color: var(--on-accent, #fff); transition-delay: .28s; }}
+.{b}__radio:checked + .{b}__pill .{b}__n {{ background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-accent, #fff) 55%, transparent); color: var(--on-accent, #fff); transition-delay: .28s; }}
 .{b}__radio:focus-visible + .{b}__pill {{ {RING} }}
 {_kf(b + "-fall", FALL)}
 @keyframes {b}-ripple {{ from {{ opacity: .6; scale: 1; }} to {{ opacity: 0; scale: 1.25 1.6; }} }}

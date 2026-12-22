@@ -265,20 +265,26 @@ def a11y_card(comp, B, tokens_ok):
     rows = [
         row("ok", "Keyboard", esc(b.get("keys", "")) + (f' Needs <code>{esc(b["js"])}</code>.' if b.get("js") else " Works without JavaScript.")),
         row("ok" if sem else "na", "Semantics", ("; ".join(sem) + ".") if sem else "Plain text and images; nothing to operate."),
-        (row("ok" if fv == n else "part", "Focus", f"A visible focus ring in {all_(fv)} {n} looks.") if interactive
+        (row("ok" if fv == n else "part", "Focus", f"A visible focus ring in {all_(fv)} {n} core looks.") if interactive
          else row("na", "Focus", "Not interactive, so nothing takes focus.")),
-        (row("ok" if rm == len(animated) else "part", "Motion", f"{'Every look that moves' if rm == len(animated) else f'{rm} of {len(animated)} moving looks'} stops or shortens with reduced motion.") if animated
+        (row("ok" if rm == len(animated) else "part", "Motion", f"{'Every core look that moves' if rm == len(animated) else f'{rm} of {len(animated)} moving core looks'} stops or shortens with reduced motion.") if animated
          else row("na", "Motion", "Nothing animates.")),
         *([creative_row(comp, row)] if any(s.get("family") == "Creative" for s in comp["styles"]) else []),
-        row("ok" if fc == n else "part", "High contrast", f"Windows high contrast (forced colours) rules in {all_(fc)} {n} looks."),
+        row("ok" if fc == n else "part", "High contrast", f"Windows high contrast (forced colours) rules in {all_(fc)} {n} core looks."),
         row("ok" if tokens_ok and themed == n else "part", "Colour",
             "The theme colours reach 4.5:1 for text in light and dark (checked at build)."
-            + (f" {n - themed} of {n} looks also use fixed colours, such as status reds and greens or a palette of their own; the build doesn't check those." if themed < n else " Every look uses only them.")),
+            + (f" {n - themed} of {n} core looks also use fixed colours, such as status reds and greens or a palette of their own; the build doesn't check those." if themed < n else " Every core look uses only them.")),
     ]
+    # FG-36: the rows count the core looks. Say which other styles they leave out (the Creative set has its own row)
+    fams = [s.get("family") for s in comp["styles"] if not s.get("look") and s.get("family") != "Creative"]
+    names = {"Pattern": "patterns", "Spotlight": "Spotlight styles"}
+    left = " and ".join(f"{fams.count(k)} {names[k] if fams.count(k) != 1 else names[k][:-1]}" for k in ("Pattern", "Spotlight") if k in fams)
+    others = (f'      <p class="ax__note">Counts are over the {n} core looks{"; the Creative set has its own row" if any(s.get("family") == "Creative" for s in comp["styles"]) else ""}.'
+              + (f" The {left} on this page aren\'t included." if left else "") + "</p>\n")
     return f'''    <div class="gl" id="a11y">
-      <h3 class="sub">Accessibility at a glance <span class="sub__note">What the build checks in every look.</span></h3>
+      <h3 class="sub">Accessibility at a glance <span class="sub__note">What the build checks in every core look.</span></h3>
       <dl class="rules rules--ax">{"".join(rows)}</dl>
-      <p class="ax__note">Not yet tested with a screen reader. <a href="#keyboard">Each key and what a screen reader says</a>.</p>
+{others}      <p class="ax__note">Not yet tested with a screen reader. <a href="#keyboard">Each key and what a screen reader says</a>.</p>
     </div>
 '''
 
@@ -420,10 +426,9 @@ def page(comp, comps, B):
         narrow = " edge__demo--narrow" if any(m.get("width") for m in e["ms"]) else ""
         def stack(L):
             return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
-        tpls = "".join(f'<template data-look="{L["id"]}">{stack(L)}</template>' for L in looks)
         span = " edge--wide" if e.get("wide") else ""  # demos that need the full row, like an open submenu
         edge_items.append(f'''<li class="edge{span}" id="edge-{e["id"]}">
-  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div>{tpls}</div>
+  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div></div>
   <div class="edge__body">
     <h3 class="edge__title">{esc(e["title"])}</h3>
     <p class="edge__rule">{esc(e["rule"])}</p>
@@ -475,6 +480,9 @@ def page(comp, comps, B):
                    content={x["id"]: x["m"] for x in inspect_content},
                    controls={k["id"]: {o["id"]: o["m"] for o in k["options"]} for k in controls},
                    jsParts=js["parts"] if js else [],
+                   # FG-24A: edge cases and the anatomy in another look are drawn on demand by the renderer (held to
+                   # render() by check.py), not shipped as a template of every case in every look
+                   edges={e["id"]: e["ms"] for e in edges}, anatomy=M.ANATOMY_DEMO,
                    free={s["id"]: free_meta(comp, s, B) for s in free})
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
 
@@ -527,7 +535,6 @@ def page(comp, comps, B):
       <label class="state"><span>Show in</span><select data-edge-look>{look_opts}</select></label></div>
     <ul class="edges">{"".join(edge_items)}</ul>
 '''
-    anat_tpls = "".join(f'<template data-look="{L["id"]}">{B.demo(M.render(L, full, uid()))}</template>' for L in looks)
     guide_body = f'''    <div class="gl gl--style" data-style-note hidden><h3 class="sub"><span data-style-note-name></span><span class="sub__note">About this style</span></h3><p class="gl__about" data-style-note-text></p></div>
 {a11y_card(comp, B, not B.tokens.contrast_problems(B.TOKENS))}    <div class="gl" id="overview">
       <h3 class="sub">When to use</h3>
@@ -539,7 +546,7 @@ def page(comp, comps, B):
     <div class="gl" id="anatomy">
       <h3 class="sub">Anatomy <span class="sub__note">Point at a part to find it.</span></h3>
       <div class="anat">
-        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" data-base="{prefix}-" data-look="{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}{anat_tpls}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
+        <div class="canvas anat__demo" data-prefix="{prefix}-{outline["id"]}" data-base="{prefix}-" data-look="{outline["id"]}" {anat_attrs}>{spec_html(outline, full)}<div class="anat__mark" aria-hidden="true" hidden></div><div class="anat__pins" aria-hidden="true"></div></div>
         <ol class="anat__list">{anat}</ol>
       </div>
     </div>

@@ -4,7 +4,8 @@
    One tab stays in the Tab order and the selected panel shows.
    Keys: ← → move (↑ ↓ when the tablist has aria-orientation="vertical"), following the reading direction,
    so → moves to the tab on the right in right-to-left pages too. Home and End jump.
-   Activation is automatic (arrows select). Add data-activation="manual" to the wrapper when panels load
+   Activation is automatic (arrows select). An unavailable tab (disabled or aria-disabled) takes focus, so its
+   reason is read, but is never selected and its panel never opens. Add data-activation="manual" to the wrapper when panels load
    data: arrows then only move focus, and Enter or Space selects.
    Closable tabs: a close button beside a tab (class ending in __close, or data-ug-close) is a pointer shortcut,
    kept out of the accessibility tree so the tablist holds only tabs; Delete on the focused tab does the same.
@@ -68,7 +69,8 @@
     list.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t && !off(t)) select(t); });
     list.addEventListener('keydown', function (e) {
       var at = tabs.indexOf(document.activeElement); if (at < 0) return;
-      var live = tabs.filter(function (t, j) { return !off(t) || j === at; }), i = live.indexOf(tabs[at]);
+      // Unavailable tabs take arrow focus (so their aria-describedby reason is read) but are never selected (FG-21).
+      var live = tabs, i = at;
       var rtl = !vertical && getComputedStyle(list).direction === 'rtl';
       var prev = vertical ? 'ArrowUp' : (rtl ? 'ArrowRight' : 'ArrowLeft'), next = vertical ? 'ArrowDown' : (rtl ? 'ArrowLeft' : 'ArrowRight');
       var to = null;
@@ -80,7 +82,7 @@
       else if (manual && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!off(tabs[at])) select(tabs[at]); return; }
       if (!to) return;
       e.preventDefault();
-      if (manual) focus(to); else { select(to); to.focus(); }
+      if (manual || off(to)) focus(to); else { select(to); to.focus(); }
     });
   }
   function init() { Array.prototype.forEach.call(document.querySelectorAll('[data-ug="tabs"]'), wire); }

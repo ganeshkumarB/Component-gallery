@@ -7,10 +7,13 @@
 (function () {
   function fmt(root, v) {
     var s = String(v), sep = root.getAttribute("data-sep") || "", f = root.getAttribute("data-format") || "{v}";
-    if (sep && s.length > 3) {
-      var out = "";
-      while (s.length > 3) { out = sep + s.slice(-3) + out; s = s.slice(0, -3); }
-      s = s + out;
+    if (sep) {   /* group the whole digits only: the sign and any decimals stay outside (-123, 1,234.5) */
+      var m = /^(-?)(\d+)(.*)$/.exec(s);
+      if (m && m[2].length > 3) {
+        var w = m[2], out = "";
+        while (w.length > 3) { out = sep + w.slice(-3) + out; w = w.slice(0, -3); }
+        s = m[1] + w + out + m[3];
+      }
     }
     return f.split("{v}").join(s);
   }

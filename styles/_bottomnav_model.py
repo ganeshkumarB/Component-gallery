@@ -57,7 +57,7 @@ LOOKS = [
     dict(id="filled", name="Filled icon", family="Indicator", rules=[
         ".{c} { box-shadow: inset 0 1px 0 var(--line, #e5e7eb); }",
         ".{c}__link:hover{L} { color: var(--fg, #111318); }",
-        ".{c}__link:active{L} { opacity: .6; }",
+        ".{c}__link:active{L} { color: var(--fg, #111318); }",  # FG-34: press shows in full ink, not by fading
         ".{c}__link[aria-current] { color: color-mix(in srgb, var(--accent, #2f62e8) 85%, var(--fg, #111318)); }",
         ".{c}__link[aria-current] .{c}__icon { fill: currentColor; fill-opacity: 1; stroke-width: 2.2; }  /* FG-11: a solid glyph marks the page at 3:1 */",
         ".{c}__fab { width: 44px; height: 44px; margin-top: -16px; box-shadow: 0 2px 6px -1px rgb(16 24 40 / .25), 0 0 0 4px var(--_bar); }"],
@@ -68,7 +68,7 @@ LOOKS = [
         ".{c} :is(.{c}__link, .{c}__action) { border-radius: 12px; }",
         ".{c}__status { margin: 0 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }",
         ".{c}__link:hover{L} { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }",
-        ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }",
+        ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); color: var(--fg, #111318); }",  # FG-34: full ink on the pressed tint
         ".{c}__link[aria-current] { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
         ".{c}__link[aria-current] .{c}__badge { border-color: var(--fg, #111318); }",
         ".{c}__fab { width: 40px; height: 40px; margin-top: 0; box-shadow: none; }"],

@@ -49,7 +49,6 @@
       var mods = m.size && m.size !== "m" ? " " + c + "--" + m.size : "";
       var attrs = ['class="' + c + mods + '"', 'aria-label="' + esc(m.aria) + '"'];
       if (m.dir) attrs.push('dir="' + m.dir + '"');
-      if (m.loading) attrs.push('aria-busy="true"');
       var out = ["<nav " + attrs.join(" ") + ">"];
       if (m.range) {
         var r = num((page - 1) * per + 1, sep) + "–" + num(Math.min(page * per, count), sep);

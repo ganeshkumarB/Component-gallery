@@ -24,7 +24,6 @@
       if (m.stack) mods += " " + c + "--stack";
       if (busy) mods += " " + c + "--busy";
       var attrs = ['class="' + c + mods + '"', 'aria-labelledby="' + uid + '-title"', 'aria-describedby="' + uid + '-text"'];
-      if (busy) attrs.push('aria-busy="true"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var out = ["<dialog " + attrs.join(" ") + ">", '  <form class="' + c + '__form" method="dialog">'];
       var head = "";

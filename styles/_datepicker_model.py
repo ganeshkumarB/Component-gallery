@@ -515,7 +515,6 @@ SPEC = dict(
         ("Unavailable day", "“8 March 2025, dimmed, button.”"),
         ("Error", "“Due date, edit text, invalid entry. There's no 31 February. Enter a date like 14/03/2025.”")],
     responsive=[("Placement", "Under the field, aligned to its start (its end in right-to-left); above it when there's no room below."),
-                ("Under 480px", "The calendar opens as a full-width sheet and days grow to 44px."),
                 ("Touch", "Use the native date input on phones when you need neither ranges nor unavailable days."),
                 ("Zoom 200%", "The calendar reflows inside the screen; the field stays typeable."),
                 ("High contrast", "Highlight marks the selected days; today and the range keep borders.")],

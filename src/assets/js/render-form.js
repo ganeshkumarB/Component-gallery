@@ -29,7 +29,6 @@
       if (!ro) {
         attrs.push("novalidate", 'data-ug="form"', 'data-unsaved="' + esc(m.unsaved) + '"');
         if (st) attrs.push('data-state="' + (st === "failed" ? "error" : st) + '"');
-        if (st === "saving") attrs.push('aria-busy="true"');
       }
       if (m.dir) attrs.push('dir="' + m.dir + '"');
 

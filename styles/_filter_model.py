@@ -120,7 +120,7 @@ def look_css(L):
 BASE = dict(
     label="Filter invoices", search_label="Search invoices", placeholder="Search invoices", query="",
     add="Add filter", toggle="Filters", applied_sr=" applied", clear="Clear all", chips_label="Active filters",
-    remove="Remove filter {f}", more="+{n} more", more_label="Show {n} more filters",
+    remove="Remove filter {f}", more="+{n} more", more_label="+{n} more filters",
     filters=[["Status", "is", "Paid"], ["Region", "is any of", "EMEA, APAC"], ["Amount", "is over", "$5,000"]],
     extra=[["Customer", "contains", "North"], ["Due date", "is before", "31 Mar 2026"], ["Owner", "is", "Me"]],
     count="1,284 invoices", count_filtered="248 invoices", count_none="No invoices match these filters", updating="Updating results…",
@@ -219,7 +219,7 @@ CONTENT = [
     dict(id="translated", name="Translated (+30%)", m=dict(
         label="Rechnungen filtern", search_label="Rechnungen durchsuchen", placeholder="Rechnungen durchsuchen",
         add="Filter hinzufügen", toggle="Filter", applied_sr=" aktiv", clear="Alle entfernen", chips_label="Aktive Filter",
-        remove="Filter entfernen: {f}", more="+{n} weitere", more_label="{n} weitere Filter anzeigen",
+        remove="Filter entfernen: {f}", more="+{n} weitere", more_label="+{n} weitere Filter",
         filters=[["Status", "ist", "Bezahlt"], ["Region", "ist eine von", "EMEA, APAC"], ["Betrag", "ist über", "5.000 $"]],
         extra=[["Kunde", "enthält", "Nord"], ["Fälligkeitsdatum", "ist vor", "31. März 2026"], ["Verantwortlich", "ist", "Ich"]],
         count="1.284 Rechnungen", count_filtered="248 Rechnungen", count_none="Keine Rechnungen passen zu diesen Filtern",
@@ -229,7 +229,7 @@ CONTENT = [
     dict(id="rtl", name="Right to left", m=dict(dir="rtl",
         label="تصفية الفواتير", search_label="البحث في الفواتير", placeholder="البحث في الفواتير",
         add="إضافة عامل تصفية", toggle="عوامل التصفية", applied_sr=" نشطة", clear="مسح الكل", chips_label="عوامل التصفية النشطة",
-        remove="إزالة عامل التصفية {f}", more="+{n} أخرى", more_label="عرض {n} عوامل تصفية أخرى",
+        remove="إزالة عامل التصفية {f}", more="+{n} أخرى", more_label="+{n} أخرى من عوامل التصفية",
         filters=[["الحالة", "هي", "مدفوعة"], ["المنطقة", "أي من", "EMEA، APAC"], ["المبلغ", "أكثر من", "5,000 $"]],
         extra=[["العميل", "يحتوي على", "نورث"], ["تاريخ الاستحقاق", "قبل", "31 مارس 2026"], ["المالك", "هو", "أنا"]],
         count="1,284 فاتورة", count_filtered="248 فاتورة", count_none="لا توجد فواتير تطابق عوامل التصفية هذه",

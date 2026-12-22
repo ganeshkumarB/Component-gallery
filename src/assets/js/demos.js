@@ -337,6 +337,7 @@
     })(t0);
   }
   function fill(el) { Array.prototype.filter.call(el.querySelectorAll("[class]"), function (f) { return /__(fill|seg)$/.test(f.classList[0]); }).forEach(function (f, i) { anim(f, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 900, delay: i * 60, easing: EASE, fill: "backwards" }); }); }
+  /* not inside a control: a number there is part of its label (a day, a page), and counting it up would show the wrong one */
   var COUNT = /__(num|used|count|total)$/;
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
@@ -349,7 +350,7 @@
     var seen = function () {
       Array.prototype.forEach.call(document.querySelectorAll(".specimen [class]"), function (el) {
         if (el.ugSeen) return;
-        if (el.matches('[role="meter"][aria-valuenow], [role="progressbar"][aria-valuenow]') || (COUNT.test(el.classList[0]) && !el.closest('[aria-live], [role="status"]'))) { el.ugSeen = true; io.observe(el); }
+        if (el.matches('[role="meter"][aria-valuenow], [role="progressbar"][aria-valuenow]') || (COUNT.test(el.classList[0]) && !el.closest('[aria-live], [role="status"]') && !el.closest('button, a[href], [role="button"], [role="link"], [role="tab"], [role="option"]'))) { el.ugSeen = true; io.observe(el); }
       });
     };
     document.addEventListener("DOMContentLoaded", seen); window.addEventListener("load", seen);

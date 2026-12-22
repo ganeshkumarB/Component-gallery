@@ -2,11 +2,11 @@
 shortcuts, three sizes, every state and the edge cases real products hit. Rendered by render() here and, in the
 browser, by src/assets/js/render-palette.js (a line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <dialog class="palette-{look}[ --s|--l][ --busy]" aria-label data-ug="palette" [aria-busy] [dir]>
+Anatomy:  <dialog class="palette-{look}[ --s|--l][ --busy]" aria-label data-ug="palette" [dir]>
             <div __search><svg __glass>[<span __scope aria-hidden data-label>Projects<svg __chev></span>]
               <input __input role="combobox" aria-label aria-expanded [aria-controls aria-activedescendant] aria-autocomplete="list">
               [<kbd __esc aria-hidden>Esc</kbd>]</div>
-            [<div __list role="listbox" id aria-label>
+            [<div __list role="listbox" id aria-label[ aria-busy]>
                <div __group role="group" aria-labelledby><div __glabel role="presentation" id>Recent</div>
                  <div __option role="option" id [aria-selected="true"] [aria-keyshortcuts]>
                    [<span __icon><svg __glyph></span>]<span __text><span __label>…[<mark __mark>]</span>[<span __desc>]</span>
@@ -231,8 +231,6 @@ def render(look, m, uid="cmd"):
     if mode == "loading":
         mods += f" {c}--busy"
     attrs = [f'class="{c}{mods}"', f'aria-label="{_esc(m["title"])}"', 'data-ug="palette"']
-    if mode == "loading":
-        attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
     out = [f'<dialog {" ".join(attrs)}>']
@@ -254,7 +252,7 @@ def render(look, m, uid="cmd"):
     out.append(f'  <div class="{c}__search">{row}</div>')
     if n:
         flat = bool(m.get("flat"))
-        out.append(f'  <div class="{c}__list" role="listbox" id="{uid}-list" aria-label="{_esc(m["list_label"])}">')
+        out.append(f'  <div class="{c}__list" role="listbox" id="{uid}-list" aria-label="{_esc(m["list_label"])}"' + (' aria-busy="true"' if mode == "loading" else "") + '>')
         k = 0
         for gi, g in enumerate(groups, 1):
             if not flat:
@@ -449,7 +447,7 @@ EDGES = [
          rule="Say what was searched and what to try next: fewer words, the spelling, or a wider search.",
          ms=[dict(mode="empty")]),
     dict(id="loading", title="Slow results", why="Server-side search takes a moment, and results that pop in under the pointer get opened by mistake.",
-         rule="Show “Searching…” with aria-busy, keep the active result still until the new results settle, and debounce requests by about 150ms.",
+         rule="Show “Searching…” in the status line with aria-busy on the results list (never on the dialog, which holds the status), keep the active result still until the new results settle, and debounce requests by about 150ms.",
          ms=[dict(mode="loading")]),
     dict(id="scope", title="Scoped search", why="Searching everything for “billing” returns pages, invoices and people; people often know they want a project.",
          rule="Offer scopes as a chip before the query (type “>” or pick one). Backspace in an empty field leaves the scope, and the field's label names it.",
@@ -477,7 +475,7 @@ SPEC = dict(
              ("Description", "__desc", "Optional", "Where it lives or what it does; it truncates first."),
              ("Shortcut", "__keys", "Optional", "Shown per platform and announced through aria-keyshortcuts."),
              ("Key hints", "__foot", "Optional", "How to move, open and close.")],
-    keys=[("⌘K / Ctrl K", "Opens the palette from anywhere; focus lands in the search field."),
+    keys=[("⌘K / Ctrl K", "Opens the palette from anywhere except a text field or editor, where the shortcut stays with the field (often “insert link”); add data-keys=\"anywhere\" to take it there too. Focus lands in the search field."),
           ("↑ ↓", "Move the active result; the list scrolls to keep it in view."),
           ("Home / End", "Jump to the first or last result."),
           ("Enter", "Opens the active result and closes the palette."),

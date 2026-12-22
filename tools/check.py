@@ -503,7 +503,10 @@ def check(path):
         if s.get("look"):
             errors += [f"{tag}: {e}" for e in pairing(html)]
         elif re.search(r"\s(id|for)=", html):
-            errors.append(f"{tag}: html uses id/for (would collide in the grid); wrap inputs in <label> instead")
+            # FG-22: ids are allowed so a hint can be linked with aria-describedby. The build suffixes every id in each
+            # drawn copy (build.scope_ids), so copies on a page never share one (the sweep's dupIds stays 0); here every
+            # reference must resolve inside the snippet and no id may repeat, as for templated looks.
+            errors += [f"{tag}: {e}" for e in pairing(html)]
         if "<style" in html:
             errors.append(f"{tag}: html contains a <style> tag; put CSS in 'css'")
         if re.search(r"https?://", html + css):
@@ -599,4 +602,12 @@ if __name__ == "__main__":
         for w in warnings:
             print("  warn   ", w)
         failed |= bool(errors)
+    if not sys.argv[1:]:  # FG-36: the README and the Figma listing say the counts the build makes
+        import doc_counts
+        mods = [load(p) for p in paths]
+        drift = doc_counts.stale(len(mods), sum(len(getattr(m, "STYLES", [])) for m in mods))
+        print(f"== docs: README.md and LISTING.md counts · {len(drift)} errors")
+        for d in drift:
+            print("  ERROR  ", d)
+        failed |= bool(drift)
     sys.exit(1 if failed else 0)

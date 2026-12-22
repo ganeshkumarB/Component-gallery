@@ -363,6 +363,261 @@ const CASES = {
   // Delete); a progress stepper is a list with aria-current, not radios; jelly tabs fit any count; a copied menu starts
   // closed; a menu holds only items; Add filter announces its menu; a multi-select tree says so; a reveal button has a
   // state; a meter's numbers match its words.
+  // FG-22: a field's hint or message is never part of its name, and is linked with aria-describedby. Every look of
+  // every component, from the copied HTML. Exempt: keyboard-shortcut footers (a hint holding <kbd>), and a --modifier
+  // variant of a linked hint (Upload burst's "Ready" line, shown in its place once a file is chosen).
+  async "field-hints"(pg) {
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const out = [];
+    for (const slug of COMPONENTS()) {
+      const looks = Object.entries(data(slug).styles);
+      const bad = await pg.evaluate(`(() => {
+        const HINT = /__(hint|msg|error|help|note)(\\s|$)/, res = {};
+        for (const [id, html] of ${JSON.stringify(looks.map(([id, s]) => [id, s.html]))}) {
+          const d = document.createElement("div"); d.innerHTML = html;
+          const ctrls = [...d.querySelectorAll("input, select, textarea")].filter(c => !/^(hidden|radio|checkbox)$/.test(c.type));
+          if (!ctrls.length) continue;
+          const linked = new Set([...d.querySelectorAll("[aria-describedby]")].flatMap(e => e.getAttribute("aria-describedby").split(/\\s+/)));
+          const hints = [...d.querySelectorAll("[class]")].filter(h => HINT.test(h.className) && h.getAttribute("aria-hidden") !== "true" && !h.querySelector("kbd"));
+          const isLinked = h => h.id && linked.has(h.id);
+          const probs = [];
+          for (const h of hints) {
+            const cls = h.className.split(/\\s+/)[0];
+            const lab = h.closest("label");
+            if (lab && [...lab.querySelectorAll("input, select, textarea")].some(c => !c.hasAttribute("aria-labelledby") && !c.hasAttribute("aria-label")))
+              probs.push(cls.split("__")[1] + " inside the label");
+            const variant = h.className.split(/\\s+/).some(c => c.includes("--")) && hints.some(o => o !== h && isLinked(o));
+            if (!isLinked(h) && !variant) probs.push(cls.split("__")[1] + " not linked");
+          }
+          if (probs.length) res[id] = probs.join(", ");
+        }
+        return res;
+      })()`);
+      for (const [id, why] of Object.entries(bad)) out.push({ look: `${slug}/${id}`, pass: false, detail: why });
+    }
+    if (!out.length) out.push({ look: "every look", pass: true, detail: "hints and messages are descriptions, not part of the name" });
+    return out;
+  },
+
+  // FG-21: the spec says what the code does. An unavailable tab takes arrow focus (so its linked reason is read)
+  // without being selected; sentences the code doesn't back are gone from the pages.
+  async "spec-truth"(pg) {
+    const out = [];
+    for (const id of ["underline", "boxed"]) {
+      const ok = await mountState(pg, "tabs", `.tabs-${id} [role="tab"][aria-disabled="true"]`);
+      if (!ok) { out.push({ look: `tabs/${id}`, pass: false, detail: "no disabled-tab specimen" }); continue; }
+      out.push(await pg.evaluate(`(() => {
+        const list = document.querySelector('.copy [role="tablist"]'), tabs = [...list.querySelectorAll('[role="tab"]')];
+        const dis = tabs.find(t => t.getAttribute("aria-disabled") === "true"), sel = tabs.find(t => t.getAttribute("aria-selected") === "true");
+        sel.focus(); let n = 0;
+        while (document.activeElement !== dis && n++ < tabs.length) document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        const reached = document.activeElement === dis, notSel = dis.getAttribute("aria-selected") !== "true";
+        const panel = document.getElementById(dis.getAttribute("aria-controls") || ""), shut = !panel || panel.hidden;
+        const why = (dis.getAttribute("aria-describedby") || "").split(/\\s+/).map(i => document.getElementById(i)).filter(Boolean).map(e => e.textContent.trim()).join(" ");
+        const still = tabs.filter(t => t.getAttribute("aria-selected") === "true").length === 1;
+        return { look: "tabs/${id}", pass: reached && notSel && shut && !!why && still,
+          detail: "arrows reach the unavailable tab " + reached + "; selected " + !notSel + "; its panel shown " + !shut + "; reason \\"" + why + "\\"" };
+      })()`));
+    }
+    const gone = [["datepicker", "opens as a full-width sheet"], ["select", "Open upward"], ["select", "at least 44px tall at size L"], ["toggle", "further presses are ignored until it settles"]];
+    for (const [slug, text] of gone) {
+      const has = readFileSync(join(DOCS, slug, "index.html"), "utf8").includes(text);
+      out.push({ look: `${slug} spec`, pass: !has, detail: has ? `still claims “${text}”` : `no “${text}”` });
+    }
+    return out;
+  },
+
+  // FG-20: VoiceOver (checked by hand, 2026-12-20) stays silent about a status line inside an aria-busy element. No
+  // States page may draw one, and inline edit still ignores a second Enter while saving without marking its root busy.
+  async "busy-status"(pg) {
+    const out = [];
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const comps = COMPONENTS();
+    for (const slug of comps) {
+      const n = await pg.evaluate(`(async () => {
+        const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
+        return [...doc.querySelectorAll('[role=status],[role=alert],[aria-live]')].filter(el => el.parentElement && el.parentElement.closest('[aria-busy="true"]')).length;
+      })()`, true);
+      if (n) out.push({ look: `${slug} page`, pass: false, detail: `${n} status regions inside aria-busy` });
+    }
+    out.push({ look: "every page", pass: !out.length, detail: `${comps.length} pages scanned` });
+    const id = looksWith("inline", h => /__edit/.test(h))[0];
+    await mount(pg, "inline", id);
+    out.push(await pg.evaluate(`(async () => {
+      const r = ${copy(0)}.querySelector('[data-ug="inline"]'), c = r.classList[0];
+      let saves = 0; r.addEventListener("inline:save", e => { saves++; e.preventDefault(); window.__done = e.detail.done; });
+      r.querySelector("." + c + "__edit").click();
+      await new Promise(ok => setTimeout(ok, 50));
+      const f = r.querySelector("." + c + "__editor input, ." + c + "__editor textarea, ." + c + "__editor select");
+      if (!f) return { look: "inline/${id}", pass: false, detail: "no field after Edit" };
+      f.focus();
+      for (let i = 0; i < 2; i++) f.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, metaKey: true, bubbles: true }));
+      await new Promise(ok => setTimeout(ok, 150));  /* say() writes the status line 60ms later */
+      const st = r.querySelector("." + c + "__status").textContent.trim(), busyRoot = r.closest('[aria-busy="true"]') !== null;
+      window.__done && window.__done();
+      return { look: "inline/${id}", pass: saves === 1 && !busyRoot && /\\S/.test(st),
+        detail: "saves " + saves + "; root busy " + busyRoot + "; status \\"" + st + "\\"" };
+    })()`, true));
+    return out;
+  },
+
+  // FG-24A: page weight. Edge cases and the anatomy are drawn in another look on demand by the component's renderer
+  // (the one check.py holds to render()), not shipped as a prebuilt copy of every case in every look. Every page stays
+  // under 3 MB, and picking a look still redraws every edge case and the anatomy, with unique ids.
+  async "look-on-demand"(pg) {
+    const out = [], MAX = 3e6, comps = COMPONENTS();
+    await pg.goto(BASE + "_host/blank.html", 50);
+    const heavy = [];
+    for (const slug of comps) {
+      const r = await pg.evaluate(`(async () => {
+        const t = await (await fetch("../${slug}/index.html")).text();
+        return { bytes: new TextEncoder().encode(t).length, tpl: (t.match(/<template data-look=/g) || []).length };
+      })()`, true);
+      if (r.bytes > MAX || r.tpl) heavy.push(`${slug} ${(r.bytes / 1e6).toFixed(2)} MB, ${r.tpl} look templates`);
+    }
+    out.push({ look: "every page", pass: !heavy.length, detail: heavy.length ? heavy.slice(0, 6).join("; ") + (heavy.length > 6 ? ` (+${heavy.length - 6})` : "") : `${comps.length} pages under 3 MB, no look templates` });
+    for (const slug of comps) {
+      await pg.goto(BASE + slug + "/index.html", 300);
+      out.push(await pg.evaluate(`(async () => {
+        const pick = document.querySelector("[data-edge-look]"), anat = document.querySelector(".anat__demo");
+        if (!pick) return { look: "${slug}", pass: true, detail: "no edge cases" };
+        const looks = [...pick.options].map(o => o.value), bad = [];
+        for (const look of [looks[looks.length - 1], looks[0]]) {
+          pick.value = look; pick.dispatchEvent(new Event("change"));
+          const base = anat ? anat.dataset.base : "";
+          document.querySelectorAll(".edges > li.edge .edge__demo").forEach(cv => {
+            const sp = cv.querySelector(".specimen");
+            if (!sp || !sp.children.length) bad.push(look + ": " + cv.closest("li").id + " empty");
+            else if (base && !sp.querySelector("." + base + look)) bad.push(look + ": " + cv.closest("li").id + " not in this look");
+          });
+          if (anat && window.UG && UG.anat) {
+            UG.anat(look === anat.dataset.look ? "" : look);
+            const sp = anat.querySelector(".specimen");
+            if (!sp || !sp.querySelector("." + base + look)) bad.push(look + ": anatomy not in this look");
+          }
+          const seen = {}, dup = [];
+          document.querySelectorAll("[id]").forEach(el => { if (seen[el.id]) dup.push(el.id); seen[el.id] = 1; });
+          if (dup.length) bad.push(look + ": duplicate ids " + dup.slice(0, 3).join(", "));
+          const lost = [];  /* a redrawn demo's references still reach their targets (a Select chip's data-option, say) */
+          document.querySelectorAll(".edges .specimen [for], .edges .specimen [aria-controls], .edges .specimen [data-option], .anat__demo [for], .anat__demo [aria-controls], .anat__demo [data-option]").forEach(el => {
+            ["for", "aria-controls", "data-option"].forEach(a => { const v = el.getAttribute(a); if (v && v.split(" ").some(i => !document.getElementById(i))) lost.push(a + "=" + v); });
+          });
+          if (lost.length) bad.push(look + ": references with no target " + lost.slice(0, 3).join(", "));
+        }
+        return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : looks.length + " looks; edges and anatomy follow the pick" };
+      })()`, true));
+    }
+    return out;
+  },
+
+  // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
+  // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
+  async "script-robustness"(pg) {
+    const out = [];
+    const spec = async (slug, sel) => `(async () => {
+      const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
+      const hit = doc.querySelector(${JSON.stringify(sel)}); return (hit.closest(".specimen") || hit.parentElement).innerHTML;
+    })()`;
+    // the component, its styles and its script on a blank page, with document-wide searches and observer callbacks counted
+    async function stage(slug, htmlExpr) {
+      const d = data(slug);
+      await pg.goto(BASE + "_host/blank.html", 50);
+      await pg.evaluate(`(async () => {
+        window.__q = 0; window.__cb = 0; window.__count = false;
+        const qsa = Document.prototype.querySelectorAll;
+        Document.prototype.querySelectorAll = function (s) { if (window.__count && this === document) window.__q++; return qsa.call(this, s); };
+        const MO = window.MutationObserver;
+        window.MutationObserver = class extends MO { constructor(f) { super((l, o) => { if (window.__count) window.__cb++; f(l, o); }); } };
+        window.__html = await ${htmlExpr};
+        await new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "../${slug}/styles.css"; l.onload = ok; l.onerror = ok; document.head.append(l); });
+        const c = document.createElement("div"); c.className = "copy"; c.innerHTML = window.__html; document.getElementById("host").append(c);
+        await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "../assets/js/patterns/${d.script}"; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+      })()`, true);
+      await sleep(150);
+    }
+    const busyHost = `(async () => {
+      window.__count = true;
+      for (let i = 0; i < 30; i++) { const x = document.createElement("div"); x.innerHTML = "<span>row " + i + "</span>"; document.body.append(x); await new Promise(ok => setTimeout(ok, 0)); }
+      await new Promise(ok => setTimeout(ok, 50)); window.__count = false;
+      return { q: window.__q, cb: window.__cb };
+    })()`;
+    const later = `(async () => {
+      const c = document.createElement("div"); c.className = "copy late"; c.innerHTML = window.__html; document.getElementById("host").append(c);
+      await new Promise(ok => setTimeout(ok, 50)); return c;
+    })()`;
+    const apple = await pg.evaluate(`/mac|iphone|ipad|ipod/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "")`);
+
+    const hosts = [
+      ["checkbox", await spec("checkbox", 'input[data-ug="all"]'),
+        `(() => { const a = document.querySelector('.late input[data-ug="all"]'), box = [...a.closest("fieldset").querySelectorAll('input[type="checkbox"]:not([data-ug="all"])')].filter(i => !i.disabled);
+          const n = box.filter(i => i.checked).length; return { ok: !a.hasAttribute("data-mixed") && a.indeterminate === (n > 0 && n < box.length), what: "Select all synced " + !a.hasAttribute("data-mixed") }; })()`],
+      ["permissions", `Promise.resolve(${JSON.stringify(data("permissions").styles.ruled.html)})`,
+        `(() => { const a = [...document.querySelectorAll('.late input[data-ug="perm-all"]')]; return { ok: a.length > 0 && a.every(x => !x.hasAttribute("data-mixed")), what: a.length + " Select all boxes synced " + a.every(x => !x.hasAttribute("data-mixed")) }; })()`],
+      ["appbar", `Promise.resolve(${JSON.stringify(data("appbar").styles.quiet.html)})`,
+        `(() => { const b = document.querySelector('.late [aria-keyshortcuts]'); const want = ${apple} ? "Meta+K" : "Control+K"; return { ok: !!b && b.getAttribute("aria-keyshortcuts") === want, what: "shortcut " + (b && b.getAttribute("aria-keyshortcuts")) + " (want " + want + ")" }; })()`],
+      ["form", `Promise.resolve(${JSON.stringify(data("form").styles.classic.html)})`,
+        `(async () => { const f = document.querySelector('.late form'); f.addEventListener("submit", e => e.preventDefault()); f.requestSubmit ? f.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true })) : 0;
+          await new Promise(ok => setTimeout(ok, 30)); const s = document.createElement("div"); s.setAttribute("data-ug", "form-summary"); s.tabIndex = -1; s.textContent = "Fix 1 error"; f.prepend(s);
+          await new Promise(ok => setTimeout(ok, 50)); return { ok: document.activeElement === s, what: "summary shown after submit focused " + (document.activeElement === s) }; })()`],
+    ];
+    for (const [slug, html, check] of hosts) {
+      await stage(slug, html);
+      const cost = await pg.evaluate(busyHost, true);
+      await pg.evaluate(later, true);
+      const late = await pg.evaluate(check, true);
+      const idle = slug === "form" ? cost.cb === 0 : true;
+      out.push({ look: `${slug}.js`, pass: cost.q === 0 && idle && late.ok,
+        detail: `30 host changes: ${cost.q} whole-page searches, ${cost.cb} observer calls; added later: ${late.what}` });
+    }
+
+    // palette: ⌘K typed in a text field stays with the field, unless the palette opts in
+    await stage("palette", `Promise.resolve(${JSON.stringify(data("palette").styles.classic.html)})`);
+    out.push(await pg.evaluate(`(async () => {
+      const d = document.querySelector('dialog[data-ug="palette"]'); if (d.open) d.close();
+      const f = document.createElement("textarea"); document.body.append(f); f.focus();
+      const press = t => t.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, ctrlKey: false, bubbles: true, cancelable: true }));
+      const kept = press(f), inField = d.open;
+      if (d.open) d.close(); d.setAttribute("data-keys", "anywhere"); press(f); const optIn = d.open; d.close(); d.removeAttribute("data-keys");
+      document.body.focus(); press(document.body); const outside = d.open; d.close();
+      return { look: "palette.js", pass: !inField && kept && optIn && outside,
+        detail: "in a field: opened " + inField + "; opted in: opened " + optIn + "; elsewhere: opened " + outside };
+    })()`, true));
+
+    // slider: the sign and the decimals stay out of the thousands grouping
+    await stage("slider", `Promise.resolve(${JSON.stringify(data("slider").styles.accent.html)})`);
+    out.push(await pg.evaluate(`(() => {
+      const r = document.querySelector('[data-ug="slider"]'), i = r.querySelector('input[type="range"]');
+      r.setAttribute("data-format", "{v}"); i.min = "-5000"; i.max = "5000"; i.step = "0.5";
+      const got = ["-123", "1234.5", "-1234", "4321"].map(v => { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); return i.getAttribute("aria-valuetext"); });
+      const want = ["-123", "1,234.5", "-1,234", "4,321"];
+      return { look: "slider.js", pass: got.join("|") === want.join("|"), detail: "got " + got.join(" ") + "; want " + want.join(" ") };
+    })()`));
+
+    // calendar: a grid redrawn inside the same root and wired again answers the arrow keys
+    await stage("calendar", `Promise.resolve(${JSON.stringify(data("calendar").styles.ruled.html)})`);
+    out.push(await pg.evaluate(`(() => {
+      const root = document.querySelector('[data-ug="calendar"]'), g = root.querySelector('[role="grid"]');
+      g.replaceWith(g.cloneNode(true)); window.UGCalendar.wire(root);
+      const ds = [...root.querySelectorAll('[role="grid"] button[data-date]')], a = ds.find(b => b.tabIndex === 0) || ds[0];
+      a.focus(); a.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+      const moved = document.activeElement !== a && document.activeElement.hasAttribute("data-date");
+      return { look: "calendar.js", pass: moved, detail: "redrawn grid: ArrowRight moved focus " + moved };
+    })()`));
+
+    // time: Esc closes the open list only, not the dialog the picker sits in
+    await stage("time", `Promise.resolve(${JSON.stringify(data("time").styles.outline.html)})`);
+    await pg.evaluate(`(() => {
+      const c = document.querySelector(".copy"), dlg = document.createElement("dialog"); dlg.append(...c.childNodes); c.append(dlg); dlg.showModal();
+      dlg.querySelector('[role="combobox"]').focus();
+    })()`);
+    await pg.key("ArrowDown"); await sleep(80);   // real key input: only a trusted Esc can close a dialog
+    const opened = await pg.evaluate(`document.querySelector('dialog [role="combobox"]').getAttribute("aria-expanded") === "true"`);
+    await pg.key("Escape"); await sleep(80);
+    const [shut, still] = await pg.evaluate(`[document.querySelector('dialog [role="combobox"]').getAttribute("aria-expanded") !== "true", document.querySelector("dialog").open]`);
+    out.push({ look: "time.js", pass: opened && shut && still, detail: "list opened " + opened + ", closed by Esc " + shut + "; dialog still open " + still });
+    return out;
+  },
+
   async semantics(pg) {
     const out = [];
     await mount(pg, "tabs", "closable-tabs");

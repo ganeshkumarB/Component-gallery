@@ -65,7 +65,7 @@ LOOKS = [
         '.{c}__tab[aria-selected="true"] { color: var(--fg, #111318); }',
         '.{c}__tab[aria-selected="true"]::after { transform: scaleX(1); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
-        ".{c}__tab:active{L} { background: var(--line, #e5e7eb); }",
+        ".{c}__tab:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",
         ".{c}__panel { font-family: inherit; font-size: 13px; }"],
      note="12px mono caps with .08em tracking, for developer tools and consoles. The line grows from the reading start, left or right."),
     dict(id="pill", name="Pill", family="Contained", geo=(32, 14, 14), rules=[
@@ -90,7 +90,7 @@ LOOKS = [
         ".{c}__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }",
         '.{c}__tab[aria-selected="true"] { border-color: var(--muted, #666e7b); background: var(--bg, #fff); color: var(--fg, #111318); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
-        ".{c}__tab:active{L} { background: var(--line, #e5e7eb); }",
+        ".{c}__tab:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",
         ".{c}__panel { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg, #fff); }",
         ".{c}__why { margin: 0; padding: 12px 16px 0; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }"],
      note="The selected tab covers the row's rule and opens into the panel below, like a file folder. For editors and dense detail views."),
@@ -208,7 +208,6 @@ def render(look, m, uid="project"):
         if i:
             a.append("hidden")
         if i == 0 and m.get("loading"):
-            a.append('aria-busy="true"')
             body = f'<p class="{c}__loading" role="status"><span class="{c}__spinner" aria-hidden="true"></span>{_h.escape(m["loading_text"])}</p>'
         else:
             body = f'<p class="{c}__text">{_h.escape(t["text"])}</p>'
@@ -344,7 +343,7 @@ EDGES = [
          rule="Prefer hiding a tab the person can never use. If it's temporary or permission-based, mark it aria-disabled=\"true\" and say why, linked with aria-describedby.",
          ms=[dict(disabled=True)]),
     dict(id="loading", title="A panel that's still loading", why="If switching tabs shows an empty panel, people think the section has no data.",
-         rule="Switch the tab at once, mark the panel aria-busy=\"true\", and show a loading line in a role=\"status\" element. Never block switching back.",
+         rule="Switch the tab at once and show a loading line in a role=\"status\" element. Don't mark the panel aria-busy: a status inside a busy element isn't announced. Never block switching back.",
          ms=[dict(loading=True)]),
     dict(id="deep-link", title="Keep the tab in the URL", why="People share links and press Back. If the URL doesn't hold the tab, both land on the first tab.",
          rule="Write the selected tab to the URL (#activity or ?tab=activity) with history.replaceState, and select it on load. Don't add a history entry per tab.",
@@ -379,14 +378,14 @@ SPEC = dict(
              ("Reason", "__why", "Optional", "Why a tab is unavailable, linked to it with aria-describedby."),
              ("Panel", "__panel", "Required", "role=\"tabpanel\", labelled by its tab, tabindex=\"0\" so it can be reached. Hidden when not selected.")],
     keys=[("Tab", "Moves to the selected tab, then into its panel. The other tabs are skipped."),
-          ("← →", "Move to the previous or next tab and select it, following the reading direction. ↑ ↓ on vertical tabs."),
+          ("← →", "Move to the previous or next tab and select it, following the reading direction. ↑ ↓ on vertical tabs. An unavailable tab takes focus, so its reason is read, but isn't selected."),
           ("Home / End", "Jump to the first or last tab."),
           ("Enter / Space", "Select the focused tab when activation is manual.")],
     sr=[("Selected tab", "“Overview, tab, selected, 1 of 4.”"),
         ("Another tab", "“Activity 12, tab, 2 of 4.” The count is read with the label, so keep it a plain number."),
         ("Unavailable", "“Settings, tab, dimmed, 4 of 4. Only project admins can open Settings.”"),
         ("Into the panel", "“Overview, tab panel,” then its content."),
-        ("Loading", "“Loading overview…” is read from the status line while the panel is busy.")],
+        ("Loading", "“Loading overview…” is read from the status line while the panel loads.")],
     responsive=[("Narrow screens", "The row scrolls sideways; it never wraps to a second row. The far edge fades when there's more."),
                 ("Touch", "Size L gives 44px tabs; Fill makes each tab as wide as it can be."),
                 ("Labels", "Never truncated. Shorten the wording instead."),

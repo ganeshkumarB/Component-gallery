@@ -27,6 +27,7 @@ import templates
 import icons
 import tokens
 import sunny_facts
+import doc_counts
 import sync_sunny
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -396,7 +397,7 @@ FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif")]
 def theme_reach(comps):
     """How many looks follow each theme setting: said in the panel so nobody expects every look to change."""
     looks = [s for c in comps for s in c["styles"] if s.get("look")]
-    return dict(n=len(looks), accent=sum("var(--accent" in s["css"] for s in looks),
+    return dict(n=len(looks), others=sum(len(c["styles"]) for c in comps) - len(looks), accent=sum("var(--accent" in s["css"] for s in looks),
                 density=sum("var(--density" in s["css"] for s in looks),
                 rounding=sum("var(--rounding" in s["css"] for s in looks),
                 lift=sum("var(--lift" in s["css"] for s in looks),
@@ -434,7 +435,7 @@ def theme_panel(rel, comps):
     <p class="tp__hint">Reduced plays every style the way people who turn on reduce motion see it. Speed slows the previews down to study a motion, or speeds them up.</p></fieldset>
   <fieldset class="tp__sec"><legend>Mascot</legend><div class="insp__picks">{picks("tp-mascot", [("sunny", "Sunny"), ("puppy", "Puppy"), ("together", "Together"), ("off", "Off")], "sunny")}</div>
     <p class="tp__hint">Sunny, from the portfolio, in the corner of every page. Click it or press A to ask about the gallery.</p></fieldset>
-  <p class="tp__note">Changes every preview in the gallery. Of {r["n"]} looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners, {r["lift"]} the style's edges and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. Copied code keeps the defaults; export your tokens to carry this theme.</p>
+  <p class="tp__note">Changes every preview in the gallery. Of the {r["n"]} core looks, {r["accent"]} follow the accent, {r["density"]} the density, {r["rounding"]} the corners, {r["lift"]} the style's edges and {r["font"]} the font; the rest keep a palette, spacing, shape or type of their own. The other {r["others"]:,} styles (patterns, Creative and Spotlight) aren't counted. Copied code keeps the defaults; export your tokens to carry this theme.</p>
   <div class="tp__acts"><button class="act act--code" type="button" data-tp-copy>{ico("copy")}<span>Copy tokens.css</span></button><button class="act" type="button" data-tp-download>{ico("download")}<span>Download</span></button><button class="act" type="button" data-tp-share>{ico("copy")}<span>Copy link</span></button><button class="act" type="button" data-tp-reset>Reset</button></div>
 </section>'''
 
@@ -1483,6 +1484,9 @@ def main(argv):
         sunny_facts.write(OUT, facts)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")
+    if not only:  # FG-36: the README and the Figma listing say what the build made (check.py fails if they drift)
+        for f in doc_counts.sync(len(comps_all), total):
+            print(f"{f}: counts updated to {len(comps_all)} components, {total:,} styles")
     drift = sync_sunny.stale()
     if drift:
         print("Sunny: the engine copies differ from portfolio-motion (" + ", ".join(drift) + "): run tools/sync_sunny.py, then build again")

@@ -27,7 +27,7 @@ Paste any UI Gallery style as auto layout, or a look with every state as an inte
 
 ## Description
 
-UI Gallery is a free library of copy-paste interface styles: 51 components, nearly 500 looks, each with every state
+UI Gallery is a free library of copy-paste interface styles: 64 components and 822 styles, each with every state
 and the edge cases real products hit. This plugin brings them into Figma as proper design work, not flat pictures.
 
 - **Auto layout, not a screenshot.** Click Figma on any card in UI Gallery, paste here, and get nested auto layout

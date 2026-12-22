@@ -3,7 +3,7 @@ six looks, one or two columns, every state (unsaved, saving, saved, errors, disa
 real settings pages hit. Rendered by render() here and, in the browser, by src/assets/js/render-form.js (a
 line-for-line port; tools/check.py compares the two).
 
-Anatomy:  <form class="form-{look}[ --cols]" aria-labelledby [aria-describedby] novalidate data-ug="form" data-unsaved [data-state] [aria-busy] [dir]>
+Anatomy:  <form class="form-{look}[ --cols]" aria-labelledby [aria-describedby] novalidate data-ug="form" data-unsaved [data-state] [dir]>
             <div __head><h2 __title id>…</h2>[<p __desc id>…</p>]</div>
             <div __body>
               [<div __summary role="alert" tabindex="-1" data-ug="form-summary"><h3 __sumtitle>…</h3><ul __sumlist><li><a __sumlink href="#field">…</a></li>…</ul></div>]
@@ -216,8 +216,6 @@ def render(look, m, uid="workspace"):
         attrs += ["novalidate", 'data-ug="form"', f'data-unsaved="{esc(m["unsaved"])}"']
         if st:
             attrs.append(f'data-state="{"error" if st == "failed" else st}"')
-        if st == "saving":
-            attrs.append('aria-busy="true"')
     if m.get("dir"):
         attrs.append(f'dir="{m["dir"]}"')
 
@@ -513,7 +511,7 @@ EDGES = [
          rule="As soon as a value differs from the saved one, the status line says “Unsaved changes” and Discard appears; form.js does both, and clears them when the value goes back. Your app asks before leaving the page or switching sections while it shows.",
          ms=[dict(state="dirty")]),
     dict(id="saving", title="Saving and saved", why="A Save button that becomes disabled drops keyboard focus to the top of the page, and a silent save leaves people unsure it worked.",
-         rule="While saving, keep Save in place with aria-disabled (not disabled) so focus stays, set aria-busy and say “Saving…” in the status line. Then say “All changes saved” until the next edit.",
+         rule="While saving, keep Save in place with aria-disabled (not disabled) so focus stays, and say “Saving…” in the status line (don't mark the form aria-busy: it silences that line). Then say “All changes saved” until the next edit.",
          ms=[dict(state="saving"), dict(state="saved")]),
     dict(id="save-failed", title="When saving fails", why="A failed request that empties the form, or a toast that disappears before it's read, throws away the person's work.",
          rule="Keep every value, say in the status line that nothing was saved and what to do, and leave Save ready to try again. Discard stays available.",

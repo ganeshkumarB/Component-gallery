@@ -2,7 +2,7 @@
 //
 //   node tools/sweep/sweep.mjs                           gallery pages: light@1440, dark@1440, light@390
 //   node tools/sweep/sweep.mjs --runs forced,narrow      forced colours (Windows high contrast) @1440, light@320
-//   node tools/sweep/sweep.mjs --tabs                    also open every section tab (States, Edge cases, Guidelines)
+//   node tools/sweep/sweep.mjs --tabs                    also open every section tab (States, Edge cases, Guidelines) that is hidden on load; a section already on the page is measured once, with it
 //   node tools/sweep/sweep.mjs --host                    copied code alone (docs/_host/): light, dark without
 //                                                        color-scheme, and no tokens; @1440 and @320
 //   node tools/sweep/sweep.mjs --host --regen            rewrite docs/_host/ first (it is also rewritten whenever a styles.json is newer)
@@ -185,7 +185,7 @@ async function main() {
       for (const p of PAGES) {
         await pg.goto(urlOf(srv.base, run, p), HOST ? 600 : 1200);
         const views = [""];
-        if (A.tabs && !HOST) views.push(...(await pg.evaluate(`[...document.querySelectorAll("[data-jump] a[data-tab]")].map(a => a.dataset.tab).filter(t => t !== "looks")`) || []));
+        if (A.tabs && !HOST) views.push(...(await pg.evaluate(`[...document.querySelectorAll("[data-jump] a[data-tab]")].map(a => a.dataset.tab).filter(t => { if (t === "looks") return false; const s = document.getElementById(t); return !s || s.hidden || !s.getClientRects().length; })`) || []));
         for (const view of views) {
           // the gallery counts numbers up for 0.5-1s when they first come into view: wait past that before measuring
           if (view) { await pg.evaluate(`location.hash = ${JSON.stringify(view)}`); await sleep(1200); }

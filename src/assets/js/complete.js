@@ -34,8 +34,11 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     spec.innerHTML = ms.map(function (m, i) { return asDemo(scopeIds(RD.render(L, m), "lk" + lkN + "-" + i)); }).join("");
     delete spec.dataset.force;
     rewire();
+    announce();
     return true;
   }
+  /* new specimens on the page: demos.js wires their count-ups and typing, as it does for those there at load */
+  function announce() { document.dispatchEvent(new CustomEvent("ug:drawn")); }
   /* FG-24B: States holds one look's row, picked like Edge cases; the sweep (window.__ugAllStates) gets every look's row.
      Each cell as complete.py draws it: the state's content in the look, forced into its state where it has one. */
   function stateRow(id) {
@@ -55,6 +58,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     var rows = ids.map(stateRow).filter(Boolean); if (!rows.length) return false;
     body.textContent = ""; rows.forEach(function (r) { body.appendChild(r); });
     rewire();
+    announce();
     return true;
   }
   function ready() {
@@ -213,6 +217,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   var route = function (first) {
     var hash = decodeURIComponent(location.hash.slice(1)), cut = hash.indexOf("/"), base = cut < 0 ? hash : hash.slice(0, cut), sub = cut < 0 ? "" : hash.slice(cut + 1);
     var was = (pg && pg.dataset.tab) || "all";
+    if (/^edge-/.test(base) && typeof drawPending === "function") drawPending();  /* nothing above the case moves after landing */
     var up = function () { if (first !== true && bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); };
     var m = /^(look|style)-(.+)$/.exec(base), look = m && m[2];
     if (look && (m[1] === "look" ? LOOKS : FIXED)[look]) {
@@ -660,15 +665,29 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   if (spick) spick.addEventListener("change", function () { drawStateRows([spick.value]); });
   if (window.__ugAllStates && UG.inspect && UG.inspect.model) drawStateRows(UG.inspect.model.looks.map(function (L) { return L.id; }));
 
-  /* ---- edge cases in any look */
-  var pick = $("[data-edge-look]");
-  if (pick) pick.addEventListener("change", function () {
-    var E = (UG.inspect && UG.inspect.edges) || {};
-    $$(".edges > li.edge[id^='edge-']").forEach(function (li) {
-      var ms = E[li.id.slice(5)], canvas = $(".edge__demo", li);
-      if (ms && canvas) redraw(canvas, pick.value, ms);
-    });
-  });
+  /* ---- edge cases in any look. FG-24B: the demos ship empty and are drawn as they come near the screen, in the picked
+     look; picking a look draws them all. A link to a case, printing and the sweep's page draw every waiting one. */
+  var pick = $("[data-edge-look]"), EDG = (UG.inspect && UG.inspect.edges) || {}, eio = null;
+  var edgeLook = function () { return pick ? pick.value : ((UG.inspect && UG.inspect.model && UG.inspect.model.looks[0]) || {}).id; };
+  var drawEdge = function (li) {
+    var ms = EDG[li.id.slice(5)], cv = $(".edge__demo", li); if (!ms || !cv) return;
+    /* drawn above the screen (scrolling back up): it grows, so keep what's on screen still where the browser doesn't (Safari) */
+    var r0 = li.getBoundingClientRect(), above = r0.bottom <= 0, y0 = window.scrollY;
+    if (!redraw(cv, edgeLook(), ms)) return;
+    delete cv.dataset.pending; if (eio) eio.unobserve(li);
+    if (above) { var grew = li.getBoundingClientRect().height - r0.height; if (grew && window.scrollY === y0) window.scrollBy(0, grew); }
+  };
+  var edgeItems = function () { return $$(".edges > li.edge[id^='edge-']"); };
+  var drawPending = function () { edgeItems().forEach(function (li) { var cv = $(".edge__demo", li); if (cv && cv.dataset.pending !== undefined) drawEdge(li); }); };
+  if (pick) pick.addEventListener("change", function () { edgeItems().forEach(drawEdge); });
+  if ($(".edges .edge__demo[data-pending]")) {
+    if (window.__ugAllStates || !("IntersectionObserver" in window)) drawPending();
+    else {
+      eio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) drawEdge(en.target); }); }, { rootMargin: "900px 0px" });
+      edgeItems().forEach(function (li) { var cv = $(".edge__demo", li); if (cv && cv.dataset.pending !== undefined) eio.observe(li); });
+    }
+    window.addEventListener("beforeprint", drawPending);
+  }
 
   /* ---- anatomy: outline the part you point at */
   var demo = $(".anat__demo"), mark = demo && $(".anat__mark", demo);

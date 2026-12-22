@@ -354,6 +354,7 @@
       });
     };
     document.addEventListener("DOMContentLoaded", seen); window.addEventListener("load", seen);
+    document.addEventListener("ug:drawn", seen);  /* specimens drawn later (complete.js): an edge case near the screen, another look */
   }
 
   /* 15 · copy buttons in a demo copy the value and turn into a check */
@@ -442,7 +443,8 @@
         }, 1200);
       });
     }, { threshold: .5 });
-    document.addEventListener("DOMContentLoaded", function () { Array.prototype.forEach.call(document.querySelectorAll('.specimen > [data-ug="comments"]'), function (r) { tio.observe(r); }); });
+    var watch = function () { Array.prototype.forEach.call(document.querySelectorAll('.specimen > [data-ug="comments"]'), function (r) { if (!r.ugWatch) { r.ugWatch = true; tio.observe(r); } }); };
+    document.addEventListener("DOMContentLoaded", watch); document.addEventListener("ug:drawn", watch);
   }
 
   /* 18 · bulk selection: Shift-click a row checkbox to select a range; the bulk bar leaves on Clear and slides back */

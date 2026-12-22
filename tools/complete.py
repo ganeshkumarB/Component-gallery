@@ -421,15 +421,14 @@ def page(comp, comps, B):
         for L in looks[:1])
     look_opts = "".join(f'<option value="{L["id"]}">{esc(L["name"])}</option>' for L in looks)
 
-    # --- edge cases: the demo and the rule; the reason folds away
+    # --- edge cases: the demo and the rule; the reason folds away. FG-24B: the demo ships empty (data-pending) and
+    # complete.js draws it with the renderer as it comes near the screen, in the look the picker shows.
     edge_items = []
     for e in edges:
         narrow = " edge__demo--narrow" if any(m.get("width") for m in e["ms"]) else ""
-        def stack(L):
-            return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
         span = " edge--wide" if e.get("wide") else ""  # demos that need the full row, like an open submenu
         edge_items.append(f'''<li class="edge{span}" id="edge-{e["id"]}">
-  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div></div>
+  <div class="canvas edge__demo{narrow}" data-pending><div class="specimen specimen--stack"></div></div>
   <div class="edge__body">
     <h3 class="edge__title">{esc(e["title"])}</h3>
     <p class="edge__rule">{esc(e["rule"])}</p>

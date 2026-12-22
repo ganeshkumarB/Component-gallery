@@ -574,6 +574,51 @@ const CASES = {
     return out;
   },
 
+  // FG-24B step 2: edge case demos ship empty and are drawn as they come near the screen, in the picked look. A link to an
+  // edge case draws them all first, so nothing above it moves; the sweep's page (window.__ugAllStates) has them all drawn.
+  async "edges-near-screen"(pg, b) {
+    const out = [], comps = COMPONENTS(), NODES = 12000, nodes = [];
+    const plain = await b.page({ w: 1280, h: 900, allStates: false });
+    try {
+      for (const slug of comps) {
+        await plain.goto(BASE + slug + "/index.html", 300);
+        const r = await plain.evaluate(`(async () => {
+          const lis = [...document.querySelectorAll(".edges > li.edge[id^='edge-']")], n = document.getElementsByTagName("*").length;
+          if (!lis.length) return { look: "${slug}", pass: true, detail: "no edge cases", n };
+          const empty = cv => !cv.querySelector(".specimen").children.length, bad = [];
+          const pend = lis.filter(li => empty(li.querySelector(".edge__demo")));
+          if (!pend.length) bad.push("every demo drawn on load");
+          const pick = document.querySelector("[data-edge-look]"), anat = document.querySelector(".anat__demo"), base = anat ? anat.dataset.base : "";
+          if (pick) { pick.value = pick.options[pick.options.length - 1].value; pick.dispatchEvent(new Event("change")); }
+          const look = pick ? pick.value : "";
+          for (const li of lis) { li.scrollIntoView({ block: "center" }); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise(r => setTimeout(r, 30)); }
+          lis.forEach(li => { const sp = li.querySelector(".edge__demo .specimen");
+            if (!sp.children.length) bad.push(li.id + " not drawn when on screen");
+            else if (base && look && !sp.querySelector("." + base + look)) bad.push(li.id + " not in the picked look"); });
+          const seen = {}, dup = []; document.querySelectorAll("[id]").forEach(el => { if (seen[el.id]) dup.push(el.id); seen[el.id] = 1; });
+          if (dup.length) bad.push("duplicate ids " + dup.slice(0, 3).join(", "));
+          return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : pend.length + " of " + lis.length + " demos waited; each drawn on screen in " + (look || "the first look"), n };
+        })()`, true);
+        nodes.push([slug, r.n]); delete r.n; out.push(r);
+        // a link to the last edge case: everything above it is drawn before the page lands there
+        const last = await plain.evaluate(`(() => { const l = [...document.querySelectorAll(".edges > li.edge[id^='edge-']")].pop(); return l ? l.id : ""; })()`);
+        if (last) {
+          await plain.goto(BASE + slug + "/index.html#" + last, 300);
+          const left = await plain.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
+          if (left) out.push({ look: slug + " #" + last, pass: false, detail: left + " demos still empty after a link to an edge case" });
+        }
+      }
+    } finally { await plain.close(); }
+    const heavy = nodes.filter(([, n]) => n > NODES).sort((a, b) => b[1] - a[1]);
+    const k = nodes.find(([s]) => s === "kanban");
+    out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
+    // the sweep's page: every demo drawn
+    await pg.goto(BASE + "kanban/index.html", 300);
+    const sw = await pg.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
+    out.push({ look: "kanban (sweep)", pass: sw === 0, detail: sw + " empty demos on the sweep's page" });
+    return out;
+  },
+
   // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
   // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
   async "script-robustness"(pg) {

@@ -1415,8 +1415,22 @@ def embed_page():
     var by = document.querySelector("[data-ue-by]"); by.href = "../" + c + "/#" + (st.look ? "look-" + id : "styles"); by.textContent = st.name + " · {esc(SITE["name"])}";
     if (d.script) {{ var s = document.createElement("script"); s.src = "../assets/js/patterns/" + d.script + "?v={VER}"; document.body.appendChild(s); }}
     /* tell a parent page how tall the style is, so it can size the frame (the gallery's front page does) */
-    function tell() {{ if (parent !== window) parent.postMessage({{ ug: "embed-height", h: Math.ceil(box.getBoundingClientRect().height) + 48 }}, "*"); }}
+    /* a menu or popover that opens past the style (positioned, so it doesn't change the style's own height) grows
+       the frame by its overflow, added as bottom padding so the centred style stays put; kept once grown, so the
+       frame doesn't jump each time it opens and closes */
+    var extra = 0;
+    function reach() {{ var b = 0; box.querySelectorAll("*").forEach(function (el) {{ var r = el.getBoundingClientRect(); if (r.height && r.bottom > b && (el.checkVisibility ? el.checkVisibility({{ opacityProperty: true, visibilityProperty: true }}) : getComputedStyle(el).visibility !== "hidden")) b = r.bottom; }}); return b; }}
+    function tell() {{
+      if (parent === window) return;
+      /* the frame is base + extra tall with extra as bottom padding, so the centred style never moves */
+      var base = Math.max(160, Math.ceil(box.getBoundingClientRect().height) + 48), need = Math.ceil(reach() + 12) - base;
+      if (need > extra) {{ extra = need; document.body.style.paddingBottom = (24 + extra) + "px"; }}
+      parent.postMessage({{ ug: "embed-height", h: base + extra }}, "*");
+    }}
+    var raf; function soon() {{ cancelAnimationFrame(raf); raf = requestAnimationFrame(tell); }}
     css.addEventListener("load", tell); if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    new MutationObserver(soon).observe(box, {{ attributes: true, childList: true, subtree: true }});
+    box.addEventListener("transitionend", soon, true); box.addEventListener("animationend", soon, true);
   }}).catch(function () {{ fail("Couldn't load this style."); }});
 }})();
 </script>

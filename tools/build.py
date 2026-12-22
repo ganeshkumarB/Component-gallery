@@ -258,7 +258,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <script>(function(){{document.documentElement.classList.add("ug-js");try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 <script src="{rel}assets/js/search.js?v={VER}" defer></script>
@@ -348,13 +348,17 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{home}"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
-        f'<p class="side__label">{esc(label)}</p><ul>{"".join(link(c) for c in items)}</ul>' for label, items in groups)
+        f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
+        for label, items in groups)
     ccur = ' aria-current="page"' if current == "collection" else ""
     qcur = ' aria-current="page"' if current == "quiz" else ""
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
             f'<li class="side__sheet"><a href="{rel}collection/"{ccur} data-saved-link>{ico("star", "ico side__si")}<span>Your collection</span><span class="side__count" data-saved-count hidden></span></a></li>'
             f'<li class="side__sheet"><a href="{rel}quiz/"{qcur}>{ico("check", "ico side__si")}<span>Which component fits?</span></a></li></ul></nav>')
-    out = (f'<div class="side__out"><a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download kit</span></a>'
+    out = (f'<div class="side__kit"><p class="side__kit-h">The kit</p><p class="side__kit-p">Every look, the design tokens and the page templates in one zip. MIT licensed.</p>'
+           f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download the kit</span></a>'
+           f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
+           f'<div class="side__out">'
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
     is_comp = any(c["slug"] == current for c in comps)
@@ -850,6 +854,7 @@ def overview_page(comps):
     extra = f'<link rel="stylesheet" href="assets/css/overview.css?v={VER}">\n<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
     return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
   <section class="head">
+    <p class="head__eyebrow">Library</p>
     <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
     <p class="head__blurb">{total} styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered. Pick one to see its looks, states and edge cases.</p>
   </section>

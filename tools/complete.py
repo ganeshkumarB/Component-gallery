@@ -412,15 +412,16 @@ def page(comp, comps, B):
       </div>
     </div>'''
 
-    # --- states matrix
+    # --- states matrix (FG-24B): one look's row, the first; the picker draws any other look's row in the browser
+    # (complete.js, with the renderer check.py holds to render()). The sweep sets window.__ugAllStates and gets every row.
     head_row = "".join(f'<th scope="col">{esc(x["name"])}</th>' for x in states)
     rows = "".join(
         f'<tr><th scope="row">{esc(L["name"])}</th>' + "".join(
             f'<td><div class="canvas canvas--cell">{spec_html(L, x["m"], x.get("force", ""))}</div></td>' for x in states) + "</tr>"
-        for L in looks)
+        for L in looks[:1])
+    look_opts = "".join(f'<option value="{L["id"]}">{esc(L["name"])}</option>' for L in looks)
 
     # --- edge cases: the demo and the rule; the reason folds away
-    look_opts = "".join(f'<option value="{L["id"]}">{esc(L["name"])}</option>' for L in looks)
     edge_items = []
     for e in edges:
         narrow = " edge__demo--narrow" if any(m.get("width") for m in e["ms"]) else ""
@@ -527,7 +528,8 @@ def page(comp, comps, B):
 {body}    </div>
   </section>
 '''
-    states_body = f'''    <p class="panel__lead" data-states-lead>Every look in every state, side by side.</p>
+    states_body = f'''    <div class="panel__bar"><p class="panel__lead" data-states-lead>Every state of one look. Switch the look to compare.</p>
+      <label class="state"><span>Show in</span><select data-state-look>{look_opts}</select></label></div>
     <ul class="edges scards" data-state-cards aria-label="States" hidden></ul>
     <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
 '''

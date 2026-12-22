@@ -28,7 +28,6 @@
       var attrs = ['class="' + c + mods + '"', 'role="region"'];
       attrs.push(m.caption_on ? 'aria-labelledby="' + uid + '-caption"' : 'aria-label="' + esc(m.caption) + '"');
       attrs.push('tabindex="0"');
-      if (busy) attrs.push('aria-busy="true"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var out = ["<div " + attrs.join(" ") + ">"];
       if (busy) out.push('  <p class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</p>");
@@ -36,7 +35,7 @@
         var btns = m.bulk.map(function (b) { return '<button class="' + c + '__btn" type="button">' + esc(b) + "</button>"; }).join("");
         out.push('  <div class="' + c + '__bar"><p class="' + c + '__count" aria-live="polite">' + esc(fill(m.selected_text, { n: String(sel.length) })) + "</p>" + btns + "</div>");
       }
-      out.push('  <table class="' + c + '__table">');
+      out.push('  <table class="' + c + '__table"' + (busy ? ' aria-busy="true"' : "") + ">");
       if (m.caption_on) out.push('    <caption class="' + c + '__caption" id="' + uid + '-caption">' + esc(m.caption) + "</caption>");
       var head = [];
       if (m.select) {

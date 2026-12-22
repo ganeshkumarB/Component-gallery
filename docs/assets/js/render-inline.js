@@ -23,7 +23,6 @@
       if (!ro) {
         attrs.push('data-ug="inline"');
         if (st) attrs.push('data-state="' + st + '"');
-        if (st === "saving") attrs.push('aria-busy="true"');
         if (m.click) attrs.push('data-open="value"');
         D.words.forEach(function (w) { attrs.push("data-" + w[0] + '="' + esc(m[w[1]]) + '"'); });
         if (m.required) attrs.push('data-required="' + esc(m.required_msg) + '"');

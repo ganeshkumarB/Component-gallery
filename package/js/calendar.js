@@ -17,9 +17,9 @@
   function parse(s) { var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return p ? new Date(+p[1], p[2] - 1, +p[3]) : null; }
 
   function wire(root) {
-    if (root.dataset.ugReady) return;
     var c = root.classList[0], grid = root.querySelector('[role="grid"]');
-    if (!grid) return;
+    if (!grid || root.ugGrid === grid) return;   /* a grid redrawn inside the same root is wired again */
+    root.ugGrid = grid;
     root.dataset.ugReady = '1';
     var DATE = 'button.' + c + '__date[data-date]', DAY = '.' + c + '__day', MORE = '.' + c + '__more';
     function dates() { return Array.prototype.slice.call(grid.querySelectorAll(DATE)); }
@@ -105,10 +105,12 @@
       var open = grid.querySelector(MORE + '[aria-expanded="true"]');
       if (open && e.relatedTarget && !cellOf(open).contains(e.relatedTarget)) expand(open, false);
     });
-    document.addEventListener('pointerdown', function (e) {
+    if (root.ugDown) document.removeEventListener('pointerdown', root.ugDown);
+    root.ugDown = function (e) {
       var open = grid.querySelector(MORE + '[aria-expanded="true"]');
       if (open && !cellOf(open).contains(e.target)) expand(open, false);
-    });
+    };
+    document.addEventListener('pointerdown', root.ugDown);
   }
   function init() { each(document.querySelectorAll('[data-ug="calendar"]'), wire); }
   window.UGCalendar = { wire: wire, init: init };

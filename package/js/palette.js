@@ -5,7 +5,8 @@
    first and, pressed again, closes the dialog. Backspace in an empty field leaves a scope chip. The status region
    says how many results there are once typing pauses, using its data-results, data-one and data-none templates.
    ⌘K or Ctrl K opens the first closed palette on the page with showModal(); the browser traps focus and returns it
-   on close. Opening a result fires "ug-palette-choose" on the dialog (detail: the option) and closes it.
+   on close. In a text field or editor the shortcut is left to the field (often "insert link"), unless the dialog has
+   data-keys="anywhere". Opening a result fires "ug-palette-choose" on the dialog (detail: the option) and closes it.
    UGPalette.init() wires every palette not yet wired, so it is safe to call again after redrawing. */
 (function () {
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -123,10 +124,14 @@
 
   function init() { Array.prototype.forEach.call(document.querySelectorAll('dialog[data-ug="palette"]'), wire); }
 
+  var FIELD = 'input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=range]), textarea, select, [contenteditable]:not([contenteditable="false"])';
   /* ⌘K / Ctrl K opens the first palette that isn't already open */
   document.addEventListener('keydown', function (e) {
     if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || (e.key || '').toLowerCase() !== 'k') return;
     var d = Array.prototype.filter.call(document.querySelectorAll('dialog[data-ug="palette"]'), function (x) { return !x.open; })[0];
+    /* in a text field or editor the shortcut usually means "insert link": leave it there unless the palette opts in */
+    var t = e.target;
+    if (d && d.getAttribute('data-keys') !== 'anywhere' && t && t.closest && t.closest(FIELD)) return;
     if (!d || typeof d.showModal !== 'function') return;
     e.preventDefault();
     wire(d);

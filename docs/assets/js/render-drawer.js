@@ -23,7 +23,6 @@
       if (busy) mods += " " + c + "--busy";
       var attrs = ['class="' + c + mods + '"', 'aria-labelledby="' + uid + '-title"'];
       if (m.meta_on) attrs.push('aria-describedby="' + uid + '-meta"');
-      if (busy || loading) attrs.push('aria-busy="true"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var dis = busy ? " disabled" : "";
       var out = ["<dialog " + attrs.join(" ") + ">", '  <form class="' + c + '__form" method="dialog">'];
@@ -40,7 +39,7 @@
       out.push('    <div class="' + c + '__header">' + head + "</div>");
       out.push('    <div class="' + c + '__body">');
       if (loading) {
-        out.push('      <div class="' + c + '__skeleton" aria-hidden="true"><span></span><span></span><span></span></div>');
+        out.push('      <div class="' + c + '__skeleton" aria-hidden="true" aria-busy="true"><span></span><span></span><span></span></div>');
         out.push('      <p class="' + c + '__sr" role="status">' + esc(m.loading_text) + "</p>");
       } else {
         if (err) out.push('      <p class="' + c + '__alert" role="alert">' + icon("alert", 16) + esc(m.error_text) + "</p>");

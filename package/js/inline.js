@@ -8,7 +8,7 @@
    - Enter saves (Ctrl+Enter or ⌘+Enter in a textarea; never while an input method is composing). Esc cancels: the
      saved value comes back and focus returns to Edit. Clicking elsewhere does neither; the draft stays.
    - Save fires a cancelable "inline:save" event on the root, with detail { value, force, done(), fail(message),
-     invalid(message), conflict(theirs, message) }. While it runs the root has aria-busy, the field is read-only and
+     invalid(message), conflict(theirs, message) }. While it runs the field is read-only and
      the buttons are aria-disabled (focus stays). Call event.preventDefault() to save on your server, then call one of
      the detail functions. If nobody prevents it, the value is kept on the page as saved (the gallery demo).
    - done() shows the value, says Saved in the status line (announced), returns focus to Edit if it was in the editor,
@@ -25,7 +25,7 @@
   function field(r) { return q(r, "field"); }
   function state(r) { return r.getAttribute("data-state") || ""; }
   function setState(r, s) { if (s) r.setAttribute("data-state", s); else r.removeAttribute("data-state"); }
-  function busy(r) { return r.getAttribute("aria-busy") === "true"; }
+  function busy(r) { return r.ugBusy === true; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function text(f) { return f.tagName === "SELECT" ? (f.selectedIndex > -1 && f.value ? f.options[f.selectedIndex].text : "") : f.value; }
   function buttons(r) { var e = q(r, "editor"); return e ? Array.prototype.slice.call(e.querySelectorAll("button")) : []; }
@@ -79,7 +79,7 @@
 
   function setBusy(r, on) {
     var f = field(r);
-    if (on) r.setAttribute("aria-busy", "true"); else r.removeAttribute("aria-busy");
+    r.ugBusy = on; // not aria-busy: VoiceOver stays silent about the Saving… status inside a busy root (FG-20)
     if (f.tagName !== "SELECT") f.readOnly = on;
     buttons(r).forEach(function (b) { if (on) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); });
   }

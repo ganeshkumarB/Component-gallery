@@ -24,7 +24,6 @@
       if (m.size === "compact" || m.size === "comfortable") mods += " " + c + "--" + m.size;
       if (m.sep === "spacing") mods += " " + c + "--spacing";
       var attrs = ['class="' + c + mods + '"', 'data-ug="list"'];
-      if (busy) attrs.push('aria-busy="true"');
       if (m.dir) attrs.push('dir="' + m.dir + '"');
       var out = ["<div " + attrs.join(" ") + ">"];
       if (m.header) {
@@ -32,7 +31,7 @@
       }
       if (busy) {
         out.push('  <p class="' + c + '__sr" role="status">' + e(m.loading_text) + "</p>");
-        out.push('  <ul class="' + c + '__list" aria-hidden="true">');
+        out.push('  <ul class="' + c + '__list" aria-hidden="true" aria-busy="true">');
         var box = selOn ? '<span class="' + c + "__skel " + c + '__skel--box"></span>' : "";
         var lead = m.lead !== "none" ? '<span class="' + c + "__skel " + c + '__skel--lead"></span>' : "";
         var sec = m.secondary ? '<span class="' + c + "__skel " + c + '__skel--b"></span>' : "";

@@ -29,7 +29,6 @@
 
       var mods = (m.size === "compact" || m.size === "comfortable") ? " " + c + "--" + m.size : "";
       var attrs = 'class="' + c + mods + '" aria-labelledby="' + uid + '-title"';
-      if (busy) attrs += ' aria-busy="true"';
       if (m.lang) attrs += ' lang="' + m.lang + '"';
       if (m.dir) attrs += ' dir="' + m.dir + '"';
       var out = ["<section " + attrs + ">"];
@@ -114,7 +113,7 @@
 
       if (busy) {
         var sk = m.lead !== "none" ? '<span class="' + c + "__skel " + c + '__skel--lead"></span>' : "";
-        out.push('  <ul class="' + c + '__list" aria-hidden="true">');
+        out.push('  <ul class="' + c + '__list" aria-hidden="true" aria-busy="true">');
         for (var k = 0; k < 3; k++) {
           out.push('    <li class="' + c + '__item">' + sk + '<div class="' + c + '__body"><span class="' + c + "__skel " + c + '__skel--a"></span><span class="' + c + "__skel " + c + '__skel--b"></span></div></li>');
         }

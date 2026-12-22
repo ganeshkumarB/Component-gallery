@@ -161,7 +161,11 @@
   /* the mixed state, on load and for matrices drawn later (a gallery redrawing its preview) */
   function scan() { $$(SEL, document).forEach(syncAll); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
-  new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) if (list[i].addedNodes.length) { scan(); return; }
+  new MutationObserver(function (list) {   /* only the added nodes are searched, never the whole page */
+    for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+      var n = list[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+      var f = n.closest(SEL);
+      if (f) syncAll(f); else if (n.firstElementChild) $$(SEL, n).forEach(syncAll);
+    }
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();

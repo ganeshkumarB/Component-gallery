@@ -103,7 +103,7 @@ export async function browser() {
   });
   ws.onclose = () => { for (const [i, f] of pending) f({ error: { message: "Chrome connection closed" } }); pending.clear(); };
 
-  async function page({ w = 1440, h = 900, mobile = false, theme = "light", forced = false, reduce = false } = {}) {
+  async function page({ w = 1440, h = 900, mobile = false, theme = "light", forced = false, reduce = false, allStates = true } = {}) {
     const { result: { targetId } } = await send("Target.createTarget", { url: "about:blank" });
     const { result: { sessionId } } = await send("Target.attachToTarget", { targetId, flatten: true });
     const S = (m, p) => send(m, p, sessionId);
@@ -113,7 +113,8 @@ export async function browser() {
     if (forced) features.push({ name: "forced-colors", value: "active" });
     if (reduce) features.push({ name: "prefers-reduced-motion", value: "reduce" });
     await S("Emulation.setEmulatedMedia", { features });
-    await S("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("ug-theme","${theme}")}catch(e){}` });
+    await S("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("ug-theme","${theme}")}catch(e){}` + (allStates ? ";window.__ugAllStates=true" : "") });
+    // allStates: States draws every core look's row (a visitor sees one look at a time), so the sweep measures every look in every state
     let errors = [];
     const L = m => {
       if (m.sessionId !== sessionId) return;

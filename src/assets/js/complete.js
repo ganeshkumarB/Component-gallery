@@ -28,11 +28,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
      suffix, as in States, so every drawing is unique on the page. */
   var RD = null, LOOKDATA = {}, lkN = 0;
   function redraw(canvas, id, ms) {
-    var I0 = UG.inspect;
-    if (!RD && I0 && I0.model && window.UGRender && UGRender[UG.component]) {
-      RD = UGRender[UG.component](I0.model);
-      I0.model.looks.forEach(function (L) { LOOKDATA[L.id] = L; });
-    }
+    ready();
     var L = LOOKDATA[id], spec = $(".specimen", canvas); if (!RD || !L || !spec) return false;
     lkN++;
     spec.innerHTML = ms.map(function (m, i) { return asDemo(scopeIds(RD.render(L, m), "lk" + lkN + "-" + i)); }).join("");
@@ -40,6 +36,41 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     rewire();
     return true;
   }
+  /* FG-24B: States holds one look's row, picked like Edge cases; the sweep (window.__ugAllStates) gets every look's row.
+     Each cell as complete.py draws it: the state's content in the look, forced into its state where it has one. */
+  function stateRow(id) {
+    var I0 = UG.inspect, L = LOOKDATA[id], meta = I0 && I0.looks && I0.looks[id]; if (!RD || !L || !meta) return null;
+    var tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; th.textContent = meta.name; tr.appendChild(th);
+    lkN++;
+    Object.keys(I0.states).forEach(function (k, i) {
+      var st = I0.states[k], td = document.createElement("td");
+      td.innerHTML = '<div class="canvas canvas--cell"><div class="specimen"' + (st.force ? ' data-force="' + st.force + '"' : "") + "></div></div>";
+      $(".specimen", td).innerHTML = asDemo(scopeIds(RD.render(L, st.m), "sr" + lkN + "-" + i));
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+  function drawStateRows(ids) {
+    var body = $("#states .matrix tbody"); if (!body || !ready()) return false;
+    var rows = ids.map(stateRow).filter(Boolean); if (!rows.length) return false;
+    body.textContent = ""; rows.forEach(function (r) { body.appendChild(r); });
+    rewire();
+    return true;
+  }
+  function ready() {
+    var I0 = UG.inspect;
+    if (!RD && I0 && I0.model && window.UGRender && UGRender[UG.component]) {
+      RD = UGRender[UG.component](I0.model);
+      I0.model.looks.forEach(function (L) { LOOKDATA[L.id] = L; });
+    }
+    return !!RD;
+  }
+  /* the hover cursor's loading demo (demos.js) for a look whose row isn't on the page: that look's cells, in column order */
+  UG.stateCells = function (name) {
+    var I0 = UG.inspect, id = I0 && I0.looks && Object.keys(I0.looks).filter(function (k) { return I0.looks[k].name === name && LOOKDATA[k]; })[0];
+    if (!id && ready()) id = Object.keys(I0.looks).filter(function (k) { return I0.looks[k].name === name && LOOKDATA[k]; })[0];
+    var tr = id && stateRow(id); return tr ? [].slice.call(tr.cells, 1).map(function (td) { return $(".specimen", td).innerHTML; }) : null;
+  };
   /* redrawn specimens are new elements: let the component's script (tabs.js) wire them as it does on load */
   function rewire() { if (window.UGTabs) UGTabs.init(); if (window.UGMenu) UGMenu.init(); if (window.UGTooltip) UGTooltip.init(); if (window.UGSelect) UGSelect.init(); if (window.UGPalette) UGPalette.init(); if (window.UGTree) UGTree.init(); if (window.UGDatepicker) UGDatepicker.init(); if (window.UGTime) UGTime.init(); if (window.UGCalendar) UGCalendar.init(); if (window.UGToolbar) UGToolbar.init(); }
 
@@ -107,7 +138,8 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   var scopeIds = function (html, tag) {
     var ids = {}, m, re = /\sid="([^"]+)"/g;
     while ((m = re.exec(html))) ids[m[1]] = 1;
-    var nw = function (i) { return ids[i] ? i + "--" + tag : i; };
+    /* the tag goes in front, so an id keeps its ending: toolbar.js finds its More button by aria-controls$="-more" */
+    var nw = function (i) { return ids[i] ? tag + "--" + i : i; };
     return html.replace(/(\sname=")([^"]+)(")/g, function (_, a, b, c) { return a + b + "--" + tag + c; })
       .replace(/(\sid=")([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; })
       .replace(/(\s(?:for|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|aria-owns|aria-errormessage|aria-details|aria-flowto|list|form|headers|popovertarget|commandfor|data-option)=")([^"]*)(")/g,
@@ -120,6 +152,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     var box = $("[data-state-cards]"), id = scoped; if (!box) return;
     var mx = $("#states .matrix"), L = id && (FIXED[id] || LOOKS[id]);
     box.textContent = ""; box.hidden = !id; if (mx) mx.hidden = !!id;
+    var sp = $("[data-state-look]"); if (sp) sp.closest("label").hidden = !!id;
     if (!id) { lead($("[data-states-lead]"), ""); return; }
     var list = UG.inspect.cells ? UG.inspect.cells(id) : [];
     lead($("[data-states-lead]"), list.length > 1 ? L.name + " in each of its states." : L.name + " has no hover, focus or pressed styling of its own.");
@@ -621,6 +654,11 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     draw();
   }
+
+  /* ---- states in any look (FG-24B); every look's row for the sweep */
+  var spick = $("[data-state-look]");
+  if (spick) spick.addEventListener("change", function () { drawStateRows([spick.value]); });
+  if (window.__ugAllStates && UG.inspect && UG.inspect.model) drawStateRows(UG.inspect.model.looks.map(function (L) { return L.id; }));
 
   /* ---- edge cases in any look */
   var pick = $("[data-edge-look]");

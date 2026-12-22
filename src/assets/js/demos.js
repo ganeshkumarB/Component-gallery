@@ -550,7 +550,9 @@
     var heads = Array.prototype.map.call(mx.tHead.rows[0].cells, function (th) { return th.textContent.trim().toLowerCase(); });
     var col = -1; heads.forEach(function (h, i) { if (col < 0 && /^(loading|skeleton|saving|uploading|busy)$/.test(h)) col = i; }); if (col < 0) return null;
     var want = name.textContent.trim(), tr = Array.prototype.filter.call(mx.tBodies[0].rows, function (r) { return r.cells[0].textContent.trim() === want; })[0];
-    var sp = tr && tr.cells[col] && tr.cells[col].querySelector(".specimen"); return sp ? sp.innerHTML : null;
+    var sp = tr && tr.cells[col] && tr.cells[col].querySelector(".specimen"); if (sp) return sp.innerHTML;
+    /* States shows one look's row (FG-24B): draw this look's cells instead */
+    var cells = window.UG && UG.stateCells && UG.stateCells(want); return cells && cells[col - 1] != null ? cells[col - 1] : null;
   }
   function targetIn(sp) {
     var els = sp.querySelectorAll('button, a[href], input:not([type="hidden"]), [role="tab"], [role="switch"], summary, [tabindex="0"]');

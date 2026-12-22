@@ -28,6 +28,7 @@ import icons
 import tokens
 import sunny_facts
 import doc_counts
+import illus
 import sync_sunny
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -822,10 +823,11 @@ def overview_css(comps):
 
 
 def overview_tile(c, group):
-    s = overview_pick(c)
+    """A home tile: the component's illustration (tools/illus.py), not a live look; its page shows the real ones."""
+    if c["slug"] not in illus.D:
+        sys.exit(f'build: {c["slug"]} has no home illustration; add one to tools/illus.py')
     return (f'<li class="ov" data-group="{group}">\n'
-            f'    <div class="ov__canvas" role="img" aria-label="{esc(c["name"])}, shown in the {esc(s["name"])} look">'
-            f'<div class="specimen ov__spec">{picture(demo(shown(s), "ov-" + c["slug"]))}</div></div>\n'
+            f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>\n'
             f'    <p class="ov__foot"><a class="ov__name" href="{c["slug"]}/">{esc(short(c))}</a>'
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
 
@@ -852,7 +854,7 @@ def overview_page(comps):
         for label, _ in GROUPS if counts[label])
     tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower()) for c in order)
     title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
-    extra = f'<link rel="stylesheet" href="assets/css/overview.css?v={VER}">\n<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
+    extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
     return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
   <section class="head">
     <p class="head__eyebrow">Library</p>

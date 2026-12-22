@@ -826,7 +826,8 @@ def overview_tile(c, group):
     """A home tile: the component's illustration (tools/illus.py), not a live look; its page shows the real ones."""
     if c["slug"] not in illus.D:
         sys.exit(f'build: {c["slug"]} has no home illustration; add one to tools/illus.py')
-    return (f'<li class="ov" data-group="{group}">\n'
+    tone = illus.TONE.get(c["slug"])
+    return (f'<li class="ov" data-group="{group}"{f' data-tone="{tone}"' if tone else ""}>\n'
             f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>\n'
             f'    <p class="ov__foot"><a class="ov__name" href="{c["slug"]}/">{esc(short(c))}</a>'
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')

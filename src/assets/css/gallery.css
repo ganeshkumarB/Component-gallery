@@ -1733,13 +1733,9 @@ body:has(> .shell)::before { display: none; }
   .ov__grid:not(:has(> .ov[hidden])) > .ov:first-child { grid-column: span 2; }
 }
 @container (min-width: 900px) { .ov__grid:not(:has(> .ov[hidden])) > .ov:first-child { grid-row: span 2; } }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child { border-color: transparent; background: var(--kt-t1); }
 .ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__canvas { flex: 1; min-height: 216px; background: transparent; }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__name { color: var(--kt-t1-ink); }
 .ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__name { font-size: 20px; }
 .ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__spec { zoom: calc(var(--fit, .8) * 1.4); }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child::before { color: color-mix(in srgb, var(--kt-t1-ink) 78%, var(--kt-t1)); }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__n { color: color-mix(in srgb, var(--kt-t1-ink) 78%, var(--kt-t1)); }
 :root .today :is(.today__pick, .usage) { border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel); }
 :root .today__h { color: var(--kt-ink); font-weight: 800; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; }
 
@@ -1769,38 +1765,65 @@ body:has(> .shell)::before { display: none; }
   :root .side__nav a[aria-current="page"] { outline: 2px solid Highlight; }
 }
 
-/* ---------- Kit: home illustrations (tools/illus.py), chosen 2026-12-22 ----------
-   Each home tile draws its component as a small illustration in the frame's tokens; the group sets the tint. */
-:root .ov__canvas--il { padding: 6px; background: var(--kt-t1); }
-:root .ov[data-group="navigation"] .ov__canvas--il, :root .ov[data-group="surfaces"] .ov__canvas--il { background: var(--kt-t2); }
-:root .ov[data-group="forms"] .ov__canvas--il, :root .ov[data-group="data"] .ov__canvas--il { background: var(--kt-t3); }
+/* ---------- Kit: home illustrations (tools/illus.py), specimen style chosen 2026-12-22 ----------
+   Each home tile draws its component's essential element at its natural size, with real words. Colours are --il-*
+   variables: plain tiles use the frame tokens; data-tone="yellow|ink|accent" tiles recolour the whole card. */
+:root {
+  --kt-yel: #fde07e; --kt-yel-ink: #111114; --kt-yel-mut: #4a4535;
+  --kt-inv-bg: #111114; --kt-inv-ink: #f3f3f5; --kt-inv-mut: #a3a3ad; --kt-inv-acc: #fde07e; --kt-inv-onacc: #111114; --kt-inv-panel: #1d1d22; --kt-inv-edge: #3a3a43;
+  --kt-ok: #17803d; --kt-okbg: #dcf3e4; --kt-bad: #c4262e; --kt-badbg: #fde2e2;
+}
+:root[data-theme="dark"] {
+  --kt-yel: #f5d565;
+  --kt-inv-bg: #f3f3f5; --kt-inv-ink: #111114; --kt-inv-mut: #55555e; --kt-inv-acc: #3846e0; --kt-inv-onacc: #ffffff; --kt-inv-panel: #ffffff; --kt-inv-edge: #d0d0d6;
+  --kt-ok: #3ccf7d; --kt-okbg: #0f2f1d; --kt-bad: #ff6b6b; --kt-badbg: #3a1416;
+}
+.ov {
+  --il-ink: var(--kt-ink); --il-mut: var(--kt-mut); --il-acc: var(--kt-acc); --il-onacc: var(--kt-on-acc); --il-panel: var(--kt-panel);
+  --il-edge: var(--kt-line-2); --il-line: var(--kt-line); --il-quiet: color-mix(in srgb, var(--kt-ink) 10%, transparent); --il-tint: var(--kt-tint);
+  --il-inv: var(--kt-panel); --il-ok: var(--kt-ok); --il-okbg: var(--kt-okbg); --il-bad: var(--kt-bad); --il-badbg: var(--kt-badbg);
+}
+:root .ov[data-tone] { border-color: transparent; }
+:root .ov[data-tone="yellow"] {
+  background: var(--kt-yel); --il-ink: var(--kt-yel-ink); --il-mut: var(--kt-yel-mut); --il-acc: var(--kt-yel-ink); --il-onacc: var(--kt-yel);
+  --il-panel: #fff8dc; --il-edge: rgb(17 17 20 / .22); --il-line: rgb(17 17 20 / .14); --il-quiet: rgb(17 17 20 / .12); --il-tint: rgb(17 17 20 / .08); --il-inv: #ffffff;
+  --il-ok: #17803d; --il-okbg: #dcf3e4; --il-bad: #c4262e; --il-badbg: #fde2e2;
+}
+:root .ov[data-tone="ink"] {
+  background: var(--kt-inv-bg); --il-ink: var(--kt-inv-ink); --il-mut: var(--kt-inv-mut); --il-acc: var(--kt-inv-acc); --il-onacc: var(--kt-inv-onacc);
+  --il-panel: var(--kt-inv-panel); --il-edge: var(--kt-inv-edge); --il-line: var(--kt-inv-edge); --il-quiet: color-mix(in srgb, var(--kt-inv-ink) 14%, transparent);
+  --il-tint: color-mix(in srgb, var(--kt-inv-acc) 22%, transparent); --il-inv: var(--kt-inv-bg);
+}
+:root .ov[data-tone="accent"] {
+  background: var(--kt-acc); --il-ink: var(--kt-on-acc); --il-mut: color-mix(in srgb, var(--kt-on-acc) 80%, var(--kt-acc)); --il-acc: var(--kt-on-acc); --il-onacc: var(--kt-acc);
+  --il-panel: color-mix(in srgb, var(--kt-on-acc) 12%, var(--kt-acc)); --il-edge: color-mix(in srgb, var(--kt-on-acc) 40%, var(--kt-acc)); --il-line: color-mix(in srgb, var(--kt-on-acc) 30%, var(--kt-acc));
+  --il-quiet: color-mix(in srgb, var(--kt-on-acc) 22%, transparent); --il-tint: color-mix(in srgb, var(--kt-on-acc) 18%, transparent); --il-inv: var(--kt-acc);
+  --il-ok: var(--kt-on-acc); --il-okbg: color-mix(in srgb, var(--kt-on-acc) 18%, transparent);
+}
+:root .ov[data-tone] .ov__name { color: var(--il-ink); }
+:root .ov[data-tone] .ov__n, :root .ov[data-tone]::before { color: var(--il-mut); }
+:root .ov__canvas--il { padding: 0; background: transparent; }
 :root.ug-js .ov:not(.is-fit) .ov__canvas--il { animation: none; background-image: none; }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .ov__canvas--il { background: transparent; }
-.il { position: absolute; inset: 6px; display: block; width: calc(100% - 12px); height: calc(100% - 12px); margin: auto; overflow: visible; filter: drop-shadow(0 6px 10px rgb(17 17 20 / .09)); }
-:root[data-theme="dark"] .il { filter: drop-shadow(0 6px 12px rgb(0 0 0 / .45)); }
-.il-s { fill: var(--kt-panel); }
-.il-a { fill: var(--kt-acc); }
-.il-t { fill: var(--kt-tint); }
-.il-b { fill: var(--kt-ink); opacity: .22; }
-.il-k { fill: var(--kt-ink); opacity: .72; }
-.il-o { fill: var(--kt-on-acc); opacity: .9; }
-.il-g { fill: var(--kt-ink); opacity: .07; }
-.il-l { fill: none; stroke: var(--kt-line-2); stroke-width: 2.25; }
-.il-ring { fill: var(--kt-panel); stroke: var(--kt-line-2); stroke-width: 2.25; }
-.il-foc { fill: none; stroke: var(--kt-acc); stroke-width: 2.75; }
-.il-dash { fill: var(--kt-panel); stroke: var(--kt-line-2); stroke-width: 2.25; stroke-dasharray: 7 5; }
-.il-st, .il-sa, .il-so { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.il-st { stroke: var(--kt-ink); opacity: .72; }
-.il-sa { stroke: var(--kt-acc); }
-.il-so { stroke: var(--kt-on-acc); }
-.il-sp { fill: none; stroke: var(--kt-acc); stroke-width: 4; stroke-linecap: round; }
-.il-ringt { fill: none; stroke: var(--kt-ink); stroke-opacity: .1; stroke-width: 6; }
-.il-arc { fill: none; stroke: var(--kt-acc); stroke-width: 6; stroke-linecap: round; }
-.il-cur { fill: var(--kt-ink); stroke: var(--kt-panel); stroke-width: 2.5; stroke-linejoin: round; }
-.il-scrim { fill: var(--kt-ink); opacity: .16; }
-:root[data-theme="dark"] .il-scrim { fill: #000; opacity: .45; }
-.il-inv { fill: var(--kt-ink); }
-.il-invb { fill: var(--kt-page); opacity: .72; }
-.il-invb2 { fill: var(--kt-page); opacity: .22; }
-@media (forced-colors: active) { .il { filter: none; } }
-.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .il { max-width: 480px; max-height: 330px; margin: auto; }
+.il { position: absolute; inset: 0; width: 320px; height: 216px; max-width: 100%; max-height: 100%; margin: auto; overflow: visible; }
+.ov__grid:not(:has(> .ov[hidden])) > .ov:first-child .il { width: 440px; height: 297px; }
+.il text { font-family: var(--ug-sans, Geist, system-ui, sans-serif); }
+.il .t-ink { fill: var(--il-ink); } .il .t-mut { fill: var(--il-mut); } .il .t-acc { fill: var(--il-acc); } .il .t-onacc { fill: var(--il-onacc); }
+.il .t-inv { fill: var(--il-inv); } .il .t-invmut { fill: color-mix(in srgb, var(--il-inv) 75%, var(--il-ink)); } .il .t-white { fill: #fff; }
+.il .t-ok { fill: var(--il-ok); } .il .t-bad { fill: var(--il-bad); } .il .t-badinv { fill: #ff8a8a; }
+:root[data-theme="dark"] .il .t-badinv { fill: #c4262e; }
+.il .f-ink { fill: var(--il-ink); } .il .f-acc { fill: var(--il-acc); } .il .f-panel { fill: var(--il-panel); } .il .f-quiet { fill: var(--il-quiet); }
+.il .f-tint { fill: var(--il-tint); } .il .f-white { fill: #fff; } .il .f-none { fill: none; } .il .f-scrim { fill: rgb(10 10 14 / .78); }
+.il .f-ok { fill: var(--il-ok); } .il .f-okbg { fill: var(--il-okbg); } .il .f-bad { fill: var(--il-bad); } .il .f-badbg { fill: var(--il-badbg); }
+.il .f-av1 { fill: #7c5cf0; } .il .f-av2 { fill: #0e7fb5; } .il .f-av3 { fill: #17803d; } .il .f-av4 { fill: #d2531a; }
+.il [class*="s-"] { stroke-linecap: round; stroke-linejoin: round; }
+.il .s-edge { stroke: var(--il-edge); stroke-width: 1.25; } .il .s-edge2 { stroke: var(--il-edge); stroke-width: 1.75; }
+.il .s-line { stroke: var(--il-line); stroke-width: 1.5; fill: none; } .il .s-ink { stroke: var(--il-ink); stroke-width: 2; }
+.il .s-mut { stroke: var(--il-mut); stroke-width: 2; fill: none; } .il .s-acc { stroke: var(--il-acc); stroke-width: 2.5; fill: none; }
+.il .s-acc2 { stroke: var(--il-acc); stroke-width: 2; } .il .s-acc-soft { stroke: var(--il-acc); stroke-width: 2.5; fill: none; opacity: .55; }
+.il .s-onacc { stroke: var(--il-onacc); stroke-width: 2.25; fill: none; } .il .s-onacc-soft { stroke: var(--il-onacc); stroke-width: 1.5; opacity: .4; }
+.il .s-quiet { stroke: var(--il-quiet); stroke-width: 3; fill: none; } .il .s-ok { stroke: #3ccf7d; stroke-width: 2.25; fill: none; } .il .s-ok2 { stroke: var(--il-ok); stroke-width: 2.5; fill: none; }
+.il .s-white { stroke: #fff; stroke-width: 2.5; } .il .s-dark { stroke: #111114; stroke-width: 2; } .il .s-ring { stroke: var(--il-panel); stroke-width: 2.5; }
+.il .s-dash { stroke: var(--il-edge); stroke-width: 1.75; stroke-dasharray: 6 5; }
+.il .sh { filter: drop-shadow(0 2px 4px rgb(17 17 20 / .10)); } .il .sh2 { filter: drop-shadow(0 8px 14px rgb(17 17 20 / .22)); }
+:root[data-theme="dark"] .il .sh, :root[data-theme="dark"] .il .sh2 { filter: drop-shadow(0 6px 12px rgb(0 0 0 / .5)); }
+@media (forced-colors: active) { .il .sh, .il .sh2 { filter: none; } }

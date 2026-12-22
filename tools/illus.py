@@ -1,204 +1,222 @@
-"""Home grid illustrations: one small drawing per component, in the Kit frame's "Soft product" style (chosen 2026-12-22).
+"""Home grid illustrations: one specimen per component (chosen 2026-12-22 from the user's reference).
 
-Each drawing is plain SVG on a 320 x 216 box, made from a few shapes whose colours come from classes (`il-*`, styled
-in gallery.css with the frame tokens), so light, dark and the theme panel need no second copy. Text is drawn as soft
-bars, never words. Every component in the gallery needs a drawing: build.py stops if one is missing.
+Each tile draws just the component's essential element, small and centred, with real words, at its natural size
+(320 x 216 box; the featured tile draws it a little larger). Colours come from classes whose values are `--il-*`
+variables set per tile tone in gallery.css, so light, dark and the bold tiles (TONE) need no second copy.
+The drawings are decorative (aria-hidden): the tile's name is the label. Every component needs one: build.py stops
+if a component has no drawing.
 """
+import math
 
 W, H = 320, 216
 
+# a few bold tiles, spread through the grid; every other tile is plain
+TONE = {"button": "yellow", "palette": "ink", "datepicker": "ink", "rating": "accent", "pricing": "yellow", "modal": "ink",
+        "stat": "accent", "empty": "yellow", "timeline": "ink", "notifications": "accent"}
 
-def r(x, y, w, h, c, rx=None):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2 if rx is None else rx:g}" class="il-{c}"/>'
+
+def R(x, y, w, h, rx, c):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx:g}" class="{c}"/>'
 
 
-def S(x, y, w, h, rx=12): return r(x, y, w, h, "s", rx)        # a surface: white panel (dark: raised panel)
-def A(x, y, w, h, rx=None): return r(x, y, w, h, "a", rx)      # the accent
-def T(x, y, w, h, rx=8): return r(x, y, w, h, "t", rx)         # accent tint
-def B(x, y, w, h=8): return r(x, y, w, h, "b")                 # soft text
-def K(x, y, w, h=8): return r(x, y, w, h, "k")                 # strong text
-def O(x, y, w, h=8): return r(x, y, w, h, "o")                 # text on the accent
-def G(x, y, w, h, rx=None): return r(x, y, w, h, "g", rx)      # a quiet fill (track, placeholder)
-def L(x, y, w): return f'<path d="M{x} {y}h{w}" class="il-l"/>'
-def V(x, y, h): return f'<path d="M{x} {y}v{h}" class="il-l"/>'
-def C(cx, cy, rad, c="s"): return f'<circle cx="{cx}" cy="{cy}" r="{rad}" class="il-{c}"/>'
-def P(d, c="st"): return f'<path d="{d}" class="il-{c}"/>'
-def chev(x, y, up=False): return P(f"M{x - 5} {y + (3 if up else -3)}l5 {-5 if up else 5} 5 {5 if up else -5}")
-def chevR(x, y): return P(f"M{x - 3} {y - 5}l5 5-5 5")
-def check(x, y, c="sa"): return P(f"M{x - 6} {y}l4 4 8-9", c)
-def cursor(x, y): return P(f"M{x} {y}l0 26 7-6 5 11 5-2-5-11 9 0z", "cur")
-def plus(x, y, s=5, c="st"): return P(f"M{x - s} {y}h{s * 2}M{x} {y - s}v{s * 2}", c)
-def star(x, y, s=10, c="a"):
-    import math
-    pts = []
+def Ci(cx, cy, r, c):
+    return f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" class="{c}"/>'
+
+
+def Pa(d, c):
+    return f'<path d="{d}" class="{c}"/>'
+
+
+def T(x, y, s, size=13, w=500, c="t-ink", a="middle"):
+    return f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{w}" text-anchor="{a}" class="{c}">{s}</text>'
+
+
+def btn(x, y, w, h, label, kind="ink", size=14):
+    fill = {"ink": "f-ink", "acc": "f-acc", "out": "f-panel s-ink", "ghost": "f-quiet", "panel": "f-panel s-edge"}[kind]
+    tc = {"ink": "t-inv", "acc": "t-onacc", "out": "t-ink", "ghost": "t-ink", "panel": "t-ink"}[kind]
+    return R(x, y, w, h, 10, fill) + T(x + w / 2, y + h / 2 + size * .36, label, size, 600 if kind in ("ink", "acc") else 500, tc)
+
+
+def panel(x, y, w, h, rx=10, sh=True):
+    return R(x, y, w, h, rx, "f-panel s-edge" + (" sh" if sh else ""))
+
+
+def chev(x, y, up=False, c="s-mut"):
+    return Pa(f"M{x - 4} {y + (2 if up else -2)}l4 {-4 if up else 4} 4 {4 if up else -4}", c)
+
+
+def check(x, y, c="s-onacc"):
+    return Pa(f"M{x - 4.5} {y}l3 3 6-6.5", c)
+
+
+def box(x, y, on):
+    return (R(x, y, 18, 18, 5, "f-acc") + check(x + 9, y + 9)) if on else R(x, y, 18, 18, 5, "f-panel s-edge2")
+
+
+def star(x, y, s, c):
+    p = []
     for i in range(10):
         a = -math.pi / 2 + i * math.pi / 5
         d = s if i % 2 == 0 else s * .45
-        pts.append(f"{x + d * math.cos(a):.1f} {y + d * math.sin(a):.1f}")
-    return f'<path d="M{"L".join(pts)}Z" class="il-{c}"/>'
-def field(x, y, w, h=34, label=None, val=None, foc=False):
-    out = S(x, y, w, h, 9) + (r(x - 2, y - 2, w + 4, h + 4, "foc", 11) if foc else "")
-    if label: out += K(x, y - 16, label)
-    out += B(x + 14, y + h / 2 - 4, val or w * .45)
-    return out
+        p.append(f"{x + d * math.cos(a):.1f} {y + d * math.sin(a):.1f}")
+    return f'<path d="M{"L".join(p)}Z" class="{c}"/>'
+
+
+def av(cx, cy, r, letters, c):
+    return Ci(cx, cy, r, f"{c} s-ring") + T(cx, cy + 3.6, letters, 10, 600, "t-white")
 
 
 D = {}
 
 # ---- Actions ----
-D["button"] = A(72, 62, 176, 54) + O(116, 85, 88, 9) + S(96, 134, 128, 44, 22) + K(130, 151, 60, 9) + cursor(236, 104)
-D["split"] = (A(60, 56, 150, 46, 12) + O(84, 75, 80, 9) + A(214, 56, 46, 46, 12) + P("M232 76l5 5 5-5", "so")
-              + S(118, 112, 142, 80, 12) + B(134, 130, 90) + T(126, 146, 126, 24, 7) + K(138, 154, 72) + B(134, 178, 64))
-D["toolbar"] = (S(36, 78, 248, 60, 14) + "".join(G(52 + i * 34, 94, 26, 26, 7) for i in range(3)) + T(154, 92, 30, 30, 8)
-                + P("M161 107h16M169 99v16", "sa") + V(196, 92, 32) + "".join(B(208 + i * 22, 104, 14) for i in range(3)))
-D["menu"] = (S(58, 26, 120, 36, 10) + K(74, 40, 60) + chev(160, 44) + S(58, 70, 204, 124, 14)
-             + B(76, 90, 96) + T(66, 106, 188, 28, 8) + K(80, 116, 104) + B(222, 116, 20) + L(66, 146, 188) + B(76, 160, 80) + B(76, 176, 112))
-D["pagination"] = S(30, 86, 36, 36, 10) + P("M50 98l-5 6 5 6") + "".join(
-    (A(74 + i * 44, 86, 36, 36, 10) + O(86 + i * 44, 100, 12) if i == 1 else S(74 + i * 44, 86, 36, 36, 10) + B(86 + i * 44, 100, 12))
-    for i in range(4)) + S(254, 86, 36, 36, 10) + P("M270 98l5 6-5 6")
-D["tabs"] = (S(36, 40, 248, 136, 16) + K(60, 66, 44, 10) + B(124, 66, 44, 10) + B(188, 66, 44, 10) + A(56, 88, 52, 5)
-             + L(36, 96, 248) + B(60, 116, 160, 9) + B(60, 136, 112, 9))
-D["stepper"] = (A(40, 98, 104, 4, 2) + G(176, 98, 104, 4, 2) + C(48, 100, 16, "a") + check(54, 99, "so") + C(160, 100, 16, "a") + O(152, 96, 16)
-                + C(272, 100, 16, "ring") + B(264, 96, 16) + K(28, 130, 40) + K(140, 130, 40) + B(252, 130, 40))
-D["accordion"] = (S(48, 18, 224, 40, 12) + K(66, 34, 104) + chev(250, 38) + S(48, 66, 224, 96, 12) + K(66, 82, 120) + chev(250, 85, True)
-                  + B(66, 104, 180) + B(66, 120, 160) + B(66, 136, 120) + S(48, 170, 224, 36, 12) + K(66, 184, 88))
+D["button"] = btn(84, 88, 78, 40, "Publish") + btn(172, 88, 66, 40, "Cancel", "out")
+D["split"] = (R(100, 88, 120, 40, 10, "f-acc") + T(140, 113, "Export", 14, 600, "t-onacc") + Pa("M180 96v24", "s-onacc-soft")
+              + chev(200, 108, c="s-onacc"))
+D["toolbar"] = (panel(88, 86, 144, 44) + "".join(T(110 + i * 32, 113, g, 15, 700 if g == "B" else 500, "t-ink") for i, g in enumerate("BIU"))
+                + R(194, 94, 28, 28, 7, "f-tint") + Pa("M201 108h14M201 103h14M201 113h9", "s-acc"))
+D["menu"] = (panel(100, 52, 120, 112) + R(106, 58, 108, 28, 6, "f-tint") + T(116, 77, "Rename", 13, 500, "t-acc", "start")
+             + T(116, 107, "Duplicate", 13, 400, "t-ink", "start") + Pa("M106 122h108", "s-line") + T(116, 147, "Delete", 13, 400, "t-bad", "start"))
+D["pagination"] = (Pa("M90 102l-5 6 5 6", "s-mut")
+                   + "".join((R(100 + i * 32, 92, 28, 32, 8, "f-acc") + T(114 + i * 32, 113, n, 13, 600, "t-onacc")) if n == "2" else T(114 + i * 32, 113, n, 13, 500, "t-ink" if n != "…" else "t-mut")
+                             for i, n in enumerate(["1", "2", "3", "…"])) + T(242, 113, "9", 13, 500) + Pa("M258 102l5 6-5 6", "s-mut"))
+D["tabs"] = (T(118, 104, "Overview", 13, 600) + T(174, 104, "Activity", 13, 400, "t-mut") + T(228, 104, "Settings", 13, 400, "t-mut")
+             + Pa("M88 116h168", "s-line") + Pa("M90 116h56", "s-acc"))
+D["stepper"] = (Pa("M118 108h42", "s-acc") + Pa("M160 108h80", "s-quiet") + Ci(118, 108, 9, "f-acc") + check(118, 108) + Ci(160, 108, 9, "f-acc")
+                + Ci(202, 108, 8, "f-panel s-edge2") + Ci(240, 108, 8, "f-panel s-edge2") + T(118, 136, "Cart", 11, 500, "t-mut") + T(160, 136, "Ship", 11, 600)
+                + T(202, 136, "Pay", 11, 500, "t-mut") + T(240, 136, "Done", 11, 500, "t-mut"))
+D["accordion"] = (panel(80, 58, 160, 100) + T(94, 82, "Shipping", 13, 600, "t-ink", "start") + chev(222, 78, True) + T(94, 102, "Arrives in 2–3 days", 12, 400, "t-mut", "start")
+                  + Pa("M80 116h160", "s-line") + T(94, 141, "Returns", 13, 500, "t-ink", "start") + chev(222, 137))
 
 # ---- Navigation ----
-D["appbar"] = (S(24, 54, 272, 52, 14) + A(40, 68, 24, 24, 7) + K(74, 76, 56) + B(160, 76, 34) + K(204, 76, 34) + C(268, 80, 12, "t")
-               + A(204, 92, 34, 3, 1.5) + G(24, 122, 160, 50, 12) + G(196, 122, 100, 50, 12))
-D["sidenav"] = (S(40, 24, 104, 168, 14) + A(54, 40, 20, 20, 6) + K(82, 46, 40) + T(50, 74, 84, 26, 8) + K(62, 83, 56) + "".join(
-    B(62, 114 + i * 20, 52 - i * 6) for i in range(4)) + G(160, 24, 124, 76, 12) + G(160, 112, 124, 80, 12))
-D["breadcrumb"] = (S(30, 84, 260, 48, 14) + B(48, 104, 40) + chevR(100, 108) + B(112, 104, 54) + chevR(178, 108) + T(190, 96, 84, 24, 7) + K(202, 104, 60))
-D["bottomnav"] = (S(96, 20, 128, 196, 22) + G(110, 40, 100, 50, 10) + G(110, 100, 100, 50, 10) + L(96, 168, 128) + "".join(
-    (A(116 + i * 34, 178, 18, 18, 6) if i == 0 else G(116 + i * 34, 178, 18, 18, 6)) for i in range(3)) + A(114, 202, 22, 3, 1.5))
-D["palette"] = (S(52, 26, 216, 168, 16) + C(74, 50, 7, "ring") + P("M79 55l5 5", "st") + K(92, 46, 84) + L(52, 74, 216)
-                + T(62, 84, 196, 30, 8) + A(74, 93, 12, 12, 4) + K(96, 95, 90) + B(218, 95, 28) + "".join(
-    G(74, 128 + i * 26, 12, 12, 4) + B(96, 130 + i * 26, 110 - i * 20) for i in range(2)) + B(218, 176, 28))
+D["appbar"] = (panel(48, 86, 224, 44) + R(60, 98, 20, 20, 6, "f-acc") + T(88, 113, "Acme", 13, 700, "t-ink", "start") + T(150, 113, "Docs", 12, 500, "t-mut")
+               + T(192, 113, "Pricing", 12, 600) + Pa("M174 122h36", "s-acc") + Ci(252, 108, 10, "f-tint"))
+D["sidenav"] = (panel(104, 44, 112, 128) + R(110, 52, 100, 26, 6, "f-tint") + T(122, 70, "Home", 13, 600, "t-acc", "start")
+                + "".join(T(122, 102 + i * 24, n, 13, 400, "t-mut", "start") for i, n in enumerate(("Projects", "Team", "Settings"))))
+D["breadcrumb"] = (T(98, 113, "Home", 13, 400, "t-mut") + Pa("M122 102l5 6-5 6", "s-mut") + T(156, 113, "Projects", 13, 400, "t-mut")
+                   + Pa("M190 102l5 6-5 6", "s-mut") + T(220, 113, "Atlas", 13, 600))
+D["bottomnav"] = (panel(64, 84, 192, 52, 14) + "".join(Ci(96 + i * 44, 102, 5 if i else 6, "f-acc" if i == 0 else "f-quiet") + T(96 + i * 44, 125, n, 10, 600 if i == 0 else 500, "t-acc" if i == 0 else "t-mut")
+                                                     for i, n in enumerate(("Home", "Search", "Inbox", "Me"))))
+D["palette"] = (panel(72, 52, 176, 112) + Ci(90, 74, 5, "f-none s-mut") + Pa("M94 78l4 4", "s-mut") + T(106, 79, "Search commands…", 12, 400, "t-mut", "start")
+                + Pa("M72 92h176", "s-line") + R(78, 100, 164, 26, 6, "f-tint") + T(88, 117, "New project", 12, 600, "t-acc", "start") + T(232, 117, "⌘N", 11, 500, "t-acc", "end")
+                + T(88, 147, "Invite people", 12, 400, "t-ink", "start") + T(232, 147, "⌘I", 11, 500, "t-mut", "end"))
 
 # ---- Forms ----
-D["input"] = field(60, 66, 200, 40, label=48, val=96, foc=True) + B(60, 120, 120) + A(80, 78, 2, 16, 1)
-D["searchbar"] = (S(40, 80, 240, 48, 24) + C(66, 102, 8, "ring") + P("M72 108l6 6", "st") + B(86, 100, 100) + G(238, 92, 28, 24, 7) + B(245, 100, 14))
-D["number"] = (K(70, 70, 60) + S(70, 90, 180, 44, 10) + B(146, 108, 28) + S(78, 98, 28, 28, 8) + P("M86 112h12") + A(214, 98, 28, 28, 8) + P("M222 112h12M228 106v12", "so"))
-D["select"] = (S(70, 28, 180, 42, 12) + K(88, 45, 70, 9) + chev(232, 49) + S(70, 80, 180, 112, 14) + B(88, 98, 96, 9)
-               + T(80, 118, 160, 30, 9) + K(92, 129, 80, 9) + check(228, 133) + B(88, 164, 72, 9))
-D["tags"] = (S(40, 76, 240, 64, 12) + "".join(T(52 + x, 92, w, 30, 15) + K(64 + x, 103, w - 36) + P(f"M{52 + x + w - 18} 102l6 6m0-6l-6 6", "sa")
-                                                 for x, w in ((0, 76), (84, 64))) + A(212, 96, 2, 22, 1))
-D["phone"] = (K(40, 70, 64) + S(40, 90, 76, 44, 10) + T(52, 102, 20, 20, 5) + chev(98, 112) + S(124, 90, 156, 44, 10) + B(140, 108, 96))
-D["code"] = ("".join(S(42 + i * 40, 82, 32, 48, 10) + (K(52 + i * 40, 102, 12) if i < 2 else "") for i in range(6) if i != 2)
-             + S(122, 82, 32, 48, 10) + r(120, 80, 36, 52, "foc", 11) + A(137, 94, 2, 24, 1))
-D["datepicker"] = (field(64, 26, 192, 36, val=80) + G(226, 36, 16, 16, 4) + S(64, 72, 192, 128, 14) + K(80, 86, 60) + "".join(
-    (C(86 + c * 26, 116 + rr * 22, 9, "a") if (rr, c) == (1, 3) else B(80 + c * 26, 112 + rr * 22, 12)) for rr in range(4) for c in range(7)))
-D["time"] = (field(64, 30, 192, 36, val=64) + S(64, 78, 192, 116, 14) + "".join(
-    (T(76 + c * 60, 92 + rr * 26, 48, 22, 6) + K(88 + c * 60, 99 + rr * 26, 24) if rr == 1 else B(88 + c * 60, 99 + rr * 26, 24))
-    for c in range(3) for rr in range(4)))
-D["colorpicker"] = (S(70, 18, 180, 186, 16)
-                    + '<defs><linearGradient id="il-cp-h" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#3846e0"/></linearGradient>'
-                      '<linearGradient id="il-cp-v" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>'
-                      '<linearGradient id="il-cp-r" x2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset=".33" stop-color="#22c55e"/><stop offset=".66" stop-color="#3b82f6"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>'
-                      '<rect x="82" y="30" width="156" height="96" rx="9" fill="url(#il-cp-h)"/><rect x="82" y="30" width="156" height="96" rx="9" fill="url(#il-cp-v)"/>'
-                      '<rect x="82" y="138" width="156" height="10" rx="5" fill="url(#il-cp-r)"/>'
-                    + C(196, 60, 8, "ring") + C(176, 143, 8, "ring") + A(82, 162, 28, 28, 8) + S(118, 162, 120, 28, 8) + B(130, 172, 60))
-D["checkbox"] = "".join((A(92, y, 22, 22, 6) + check(103, y + 11, "so") if i != 1 else r(92, y, 22, 22, "ring", 6)) + (K if i != 1 else B)(126, y + 7, 96 - i * 16)
-                        for i, y in enumerate((60, 98, 136)))
-D["radio"] = "".join((C(103, y + 11, 11, "a") + C(103, y + 11, 4.5, "o") if i == 0 else C(103, y + 11, 11, "ring")) + (K if i == 0 else B)(126, y + 7, 100 - i * 14)
-                     for i, y in enumerate((60, 98, 136)))
-D["toggle"] = (A(88, 58, 80, 44) + C(146, 80, 16, "o") + K(188, 74, 64, 10) + B(188, 90, 44) + G(88, 120, 80, 44) + C(110, 142, 16, "s")
-               + K(188, 136, 56, 10) + B(188, 152, 40))
-D["segmented"] = (G(40, 82, 240, 52, 14) + S(46, 88, 76, 40, 10) + K(64, 104, 40) + B(144, 104, 40) + B(222, 104, 40))
-D["chips"] = "".join((A(x, y, w, 34) + O(x + 16, y + 13, w - 32) if on else S(x, y, w, 34, 17) + B(x + 16, y + 13, w - 32))
-                     for x, y, w, on in ((40, 70, 82, True), (130, 70, 70, False), (208, 70, 72, False), (60, 114, 92, False), (160, 114, 100, True)))
-D["rating"] = "".join(star(84 + i * 38, 100, 15, "a" if i < 3 else "g") for i in range(5)) + B(118, 134, 84)
-D["slider"] = (K(48, 62, 60) + B(244, 62, 28) + G(48, 106, 224, 6, 3) + A(48, 106, 128, 6, 3) + C(176, 109, 13, "s") + r(163, 96, 26, 26, "ring", 13) + "".join(
-    G(48 + i * 56, 136, 2, 8, 1) for i in range(5)))
-D["upload"] = (r(48, 30, 224, 156, "dash", 16) + C(160, 82, 22, "t") + P("M160 92V72M152 80l8-8 8 8", "sa") + K(112, 118, 96) + B(128, 136, 64)
-               + S(72, 152, 176, 26, 8) + A(82, 161, 80, 8, 4) + G(162, 161, 76, 8, 4))
-D["form"] = (S(60, 14, 200, 192, 16) + K(78, 30, 90, 10) + field(78, 66, 164, 26, label=40, val=72) + field(78, 120, 164, 26, label=56, val=60)
-             + A(78, 164, 72, 26, 9) + O(92, 173, 44) + B(160, 173, 40))
+D["input"] = (T(96, 82, "Email", 12, 600, "t-ink", "start") + R(94, 90, 132, 38, 9, "f-panel s-acc2") + T(108, 114, "you@acme.com", 13, 400, "t-ink", "start")
+              + T(96, 146, "We’ll never share it.", 11, 400, "t-mut", "start"))
+D["searchbar"] = (R(76, 88, 168, 40, 20, "f-panel s-edge2 sh") + Ci(98, 106, 6, "f-none s-mut") + Pa("M102.5 110.5l4 4", "s-mut") + T(114, 113, "Search", 13, 400, "t-mut", "start")
+                  + R(206, 98, 28, 20, 5, "f-quiet") + T(220, 112, "⌘K", 10, 600, "t-mut"))
+D["number"] = (R(104, 88, 112, 40, 10, "f-panel s-edge2") + Pa("M116 108h10", "s-mut") + T(160, 113, "12", 15, 600) + R(178, 94, 30, 28, 7, "f-acc") + Pa("M187 108h12M193 102v12", "s-onacc"))
+D["select"] = (R(104, 64, 112, 34, 8, "f-panel s-edge2") + T(116, 85, "Monthly", 13, 500, "t-ink", "start") + chev(201, 81) + panel(104, 104, 112, 60, 8)
+               + R(108, 108, 104, 24, 5, "f-tint") + T(116, 124, "Monthly", 12, 600, "t-acc", "start") + check(200, 120, "s-acc") + T(116, 152, "Yearly", 12, 400, "t-mut", "start"))
+D["tags"] = (R(70, 86, 180, 44, 10, "f-panel s-edge2") + R(80, 95, 72, 26, 13, "f-tint") + T(92, 112, "Design", 12, 600, "t-acc", "start") + Pa("M138 104l6 6m0-6l-6 6", "s-acc")
+             + R(158, 95, 76, 26, 13, "f-tint") + T(170, 112, "Research", 12, 600, "t-acc", "start") + Pa("M244 98v20", "s-acc"))
+D["phone"] = (R(70, 88, 64, 40, 10, "f-panel s-edge2") + T(92, 113, "+91", 13, 600) + chev(120, 106) + R(140, 88, 110, 40, 10, "f-panel s-edge2")
+              + T(152, 113, "98765 43210", 13, 400, "t-ink", "start"))
+D["code"] = "".join(R(82 + i * 28, 86, 22, 40, 7, "f-panel " + ("s-acc2" if i == 3 else "s-edge2")) + (T(93 + i * 28, 112, d, 16, 600) if d.strip() else "")
+                    for i, d in enumerate("482   ")) + Pa("M175 98v16", "s-acc")
+D["datepicker"] = (T(160, 70, "May 2024", 12, 600) + "".join(R(103 + c * 17, 80 + r * 17, 13, 13, 3.5, "f-acc" if (r, c) == (1, 3) else "f-quiet")
+                                                             for r in range(4) for c in range(7)))
+D["time"] = (T(136, 116, "09:30", 28, 700) + R(196, 88, 48, 40, 9, "f-quiet") + R(199, 91, 42, 17, 6, "f-panel") + T(220, 104, "AM", 10, 600)
+             + T(220, 122, "PM", 10, 500, "t-mut"))
+D["colorpicker"] = ('<defs><linearGradient id="il-cp-h" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#3846e0"/></linearGradient>'
+                    '<linearGradient id="il-cp-v" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>'
+                    '<linearGradient id="il-cp-r" x2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset=".33" stop-color="#22c55e"/><stop offset=".66" stop-color="#3b82f6"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>'
+                    '<rect x="104" y="52" width="112" height="70" rx="8" fill="url(#il-cp-h)"/><rect x="104" y="52" width="112" height="70" rx="8" fill="url(#il-cp-v)"/>'
+                    '<rect x="104" y="132" width="112" height="8" rx="4" fill="url(#il-cp-r)"/>'
+                    + Ci(186, 74, 6, "f-none s-white") + Ci(178, 136, 6, "f-white s-edge") + R(104, 150, 18, 18, 5, "f-acc") + T(130, 164, "#3846E0", 12, 500, "t-ink", "start"))
+D["checkbox"] = box(120, 86, True) + T(146, 100, "Email", 13, 500, "t-ink", "start") + box(120, 116, False) + T(146, 130, "SMS", 13, 400, "t-mut", "start")
+D["radio"] = (Ci(129, 95, 9, "f-acc") + Ci(129, 95, 3.5, "f-white") + T(146, 100, "Monthly", 13, 500, "t-ink", "start") + Ci(129, 125, 8.5, "f-panel s-edge2")
+              + T(146, 130, "Yearly", 13, 400, "t-mut", "start"))
+D["toggle"] = (R(136, 78, 48, 26, 13, "f-acc") + Ci(171, 91, 10, "f-white") + R(136, 114, 48, 26, 13, "f-quiet") + Ci(149, 127, 10, "f-white sh"))
+D["segmented"] = (R(82, 88, 156, 40, 11, "f-quiet") + R(134, 92, 52, 32, 8, "f-panel sh") + T(108, 113, "Day", 12, 500, "t-mut") + T(160, 113, "Week", 12, 600)
+                  + T(212, 113, "Month", 12, 500, "t-mut"))
+D["chips"] = (R(88, 92, 44, 32, 16, "f-ink") + T(110, 112, "All", 12, 600, "t-inv") + R(138, 92, 66, 32, 16, "f-panel s-edge2") + T(171, 112, "Design", 12, 500)
+              + R(210, 92, 54, 32, 16, "f-panel s-edge2") + T(237, 112, "Code", 12, 500))
+D["rating"] = "".join(star(112 + i * 24, 106, 9, "f-acc" if i < 4 else "f-none s-acc") for i in range(5)) + T(160, 136, "4.0 · 128 reviews", 11, 500, "t-mut")
+D["slider"] = (R(80, 110, 160, 6, 3, "f-quiet") + R(80, 110, 102, 6, 3, "f-acc") + Ci(182, 113, 10, "f-white s-edge sh") + R(167, 76, 30, 22, 6, "f-ink")
+               + T(182, 91, "64", 11, 600, "t-inv") + Pa("M178 98l4 5 4-5z", "f-ink"))
+D["upload"] = (R(88, 56, 144, 104, 12, "f-none s-dash") + Ci(160, 92, 16, "f-tint") + Pa("M160 99V85M154 90l6-6 6 6", "s-acc")
+               + T(160, 128, "Drop files here", 12, 600) + T(160, 144, "or browse", 11, 400, "t-acc"))
+D["form"] = (T(104, 66, "Name", 11, 600, "t-ink", "start") + R(102, 72, 116, 28, 7, "f-panel s-edge2") + T(112, 90, "Priya Nair", 12, 400, "t-ink", "start")
+             + T(104, 118, "Email", 11, 600, "t-ink", "start") + R(102, 124, 116, 28, 7, "f-panel s-edge2") + T(112, 142, "priya@acme.co", 12, 400, "t-mut", "start")
+             + btn(102, 160, 60, 28, "Submit", "acc", 12))
 
 # ---- Surfaces ----
-D["card"] = (S(84, 18, 152, 182, 16) + G(94, 28, 132, 76, 10) + C(124, 66, 12, "t") + P("M150 84l18-20 24 26", "sa") + K(98, 118, 96, 10)
-             + B(98, 136, 120) + B(98, 150, 96) + A(98, 170, 56, 20, 7) + O(108, 176, 36))
-D["pricing"] = (S(36, 34, 116, 160, 14) + B(52, 52, 48) + K(52, 72, 56, 16) + "".join(B(52, 104 + i * 18, 76) for i in range(3)) + S(52, 162, 84, 22, 8) + B(74, 169, 40)
-                + S(168, 22, 116, 184, 14) + T(168, 22, 116, 6, 3) + K(184, 42, 48) + K(184, 62, 64, 18) + "".join(B(184, 98 + i * 18, 80) for i in range(4))
-                + A(184, 170, 84, 24, 8) + O(204, 178, 44))
-D["carousel"] = (G(26, 50, 40, 116, 12) + S(78, 34, 164, 148, 14) + G(90, 46, 140, 88, 10) + K(92, 146, 96) + B(92, 162, 70) + G(254, 50, 40, 116, 12)
-                 + S(58, 94, 28, 28, 14) + P("M74 102l-5 6 5 6") + S(234, 94, 28, 28, 14) + P("M246 102l5 6-5 6")
-                 + A(144, 190, 18, 6, 3) + G(168, 190, 6, 6, 3) + G(180, 190, 6, 6, 3))
-D["lightbox"] = (r(0, 0, 320, 216, "scrim", 0) + S(64, 22, 192, 172, 14) + G(74, 32, 172, 118, 9) + C(130, 76, 14, "t") + P("M150 132l26-30 30 34", "sa")
-                 + K(78, 164, 80) + B(78, 178, 56) + C(234, 172, 11, "g") + P("M230 168l8 8m0-8-8 8", "st"))
-D["table"] = (S(28, 34, 264, 148, 16) + T(28, 34, 264, 34, 0) + K(48, 47, 56) + K(140, 47, 40) + K(224, 47, 44) + L(28, 102, 264) + L(28, 138, 264)
-              + B(48, 81, 72) + B(140, 81, 48) + T(222, 76, 52, 18, 9) + A(232, 83, 32, 4, 2) + B(48, 117, 60) + B(140, 117, 56) + B(224, 117, 40)
-              + B(48, 155, 80) + B(140, 155, 40) + T(222, 150, 52, 18, 9) + A(232, 157, 32, 4, 2))
-D["modal"] = (r(0, 0, 320, 216, "scrim", 0) + S(64, 34, 192, 148, 16) + K(84, 56, 100, 10) + C(232, 60, 9, "g") + B(84, 82, 148) + B(84, 98, 124)
-              + S(124, 140, 56, 28, 9) + B(138, 150, 28) + A(188, 140, 52, 28, 9) + O(200, 150, 28))
-D["drawer"] = (G(20, 24, 160, 168, 12) + r(20, 24, 280, 168, "scrim", 12) + S(160, 14, 146, 188, 14) + K(176, 34, 72, 10) + C(284, 38, 8, "g")
-               + field(176, 76, 114, 26, label=40, val=48) + field(176, 130, 114, 26, label=52, val=60) + A(176, 172, 114, 22, 8) + O(212, 179, 42))
-D["popover"] = (A(84, 152, 100, 36, 10) + O(106, 166, 56) + S(60, 30, 200, 106, 14) + P("M126 136l8 9 8-9z", "s") + K(78, 50, 96, 10)
-                + B(78, 72, 160) + B(78, 88, 120) + S(78, 106, 56, 18, 6) + B(92, 111, 28))
-D["alert"] = (S(28, 60, 264, 96, 14) + A(28, 60, 6, 96, 3) + C(64, 90, 14, "t") + P("M64 84v8M64 97v1", "sa") + K(90, 82, 120, 10)
-              + B(90, 102, 170) + B(90, 118, 128) + A(90, 132, 60, 2, 1))
-D["toast"] = (G(40, 24, 240, 92, 14) + S(64, 120, 216, 64, 14) + C(92, 152, 13, "a") + check(92, 152, "so") + K(116, 140, 96, 10) + B(116, 158, 120)
-              + B(244, 148, 22))
+D["card"] = (panel(104, 40, 112, 136, 12) + R(110, 46, 100, 62, 8, "f-tint") + Pa("M118 100l20-22 16 14 12-10 20 18", "s-acc-soft") + Ci(190, 64, 6, "f-acc")
+             + T(114, 128, "Weekend in Goa", 12, 600, "t-ink", "start") + T(114, 146, "3 nights · ₹18k", 11, 400, "t-mut", "start") + T(114, 166, "Book", 11, 600, "t-acc", "start"))
+D["pricing"] = (panel(108, 38, 104, 140, 12) + T(122, 62, "Pro", 12, 600, "t-mut", "start") + T(122, 92, "$12", 26, 700, "t-ink", "start") + T(170, 92, "/mo", 11, 500, "t-mut", "start")
+                + "".join(check(126, 110 + i * 16, "s-acc") + T(136, 114 + i * 16, n, 11, 400, "t-ink", "start") for i, n in enumerate(("10 projects", "Analytics")))
+                + btn(120, 144, 80, 24, "Choose", "ink", 12))
+D["carousel"] = (R(78, 70, 40, 64, 8, "f-quiet") + R(202, 70, 40, 64, 8, "f-quiet") + panel(110, 58, 100, 88, 10) + R(116, 64, 88, 52, 6, "f-tint")
+                 + T(120, 134, "Slide 2 of 5", 11, 500, "t-ink", "start") + R(148, 160, 14, 5, 2.5, "f-acc") + Ci(170, 162.5, 2.5, "f-quiet") + Ci(178, 162.5, 2.5, "f-quiet"))
+D["lightbox"] = (R(56, 38, 208, 140, 14, "f-scrim") + R(96, 54, 128, 92, 8, "f-tint") + Pa("M104 138l30-34 22 22 16-14 44 26", "s-acc-soft") + Ci(196, 76, 7, "f-acc")
+                 + Ci(246, 56, 10, "f-white") + Pa("M242 52l8 8m0-8l-8 8", "s-dark") + T(160, 166, "IMG_2048.jpg", 11, 500, "t-white"))
+D["table"] = (panel(72, 58, 176, 100, 10) + T(86, 80, "Name", 11, 600, "t-mut", "start") + T(186, 80, "Status", 11, 600, "t-mut", "start") + Pa("M72 90h176", "s-line")
+              + T(86, 112, "Atlas", 12, 500, "t-ink", "start") + R(184, 100, 48, 18, 9, "f-okbg") + T(208, 113, "Active", 10, 600, "t-ok")
+              + Pa("M72 124h176", "s-line") + T(86, 146, "Beacon", 12, 500, "t-ink", "start") + R(184, 134, 48, 18, 9, "f-quiet") + T(208, 147, "Draft", 10, 600, "t-mut"))
+D["modal"] = (panel(84, 56, 152, 104, 12) + T(100, 84, "Delete project?", 13, 700, "t-ink", "start") + T(100, 104, "This can’t be undone.", 11, 400, "t-mut", "start")
+              + btn(128, 122, 50, 26, "Cancel", "ghost", 11) + R(184, 122, 40, 26, 8, "f-bad") + T(204, 139, "Delete", 11, 600, "t-white"))
+D["drawer"] = (R(64, 44, 192, 128, 12, "f-quiet") + panel(156, 44, 100, 128, 12) + T(168, 68, "Filters", 13, 700, "t-ink", "start")
+               + "".join(box(168, 82 + i * 26, i < 2) + T(194, 96 + i * 26, n, 11, 500 if i < 2 else 400, "t-ink" if i < 2 else "t-mut", "start") for i, n in enumerate(("Open", "Mine", "Closed"))))
+D["popover"] = (panel(98, 52, 124, 56, 10) + T(112, 74, "Copy link", 12, 600, "t-ink", "start") + T(112, 92, "Anyone with it can view", 10, 400, "t-mut", "start")
+                + Pa("M154 108l6 7 6-7z", "f-panel") + btn(130, 124, 60, 32, "Share", "acc", 12))
+D["alert"] = (panel(64, 80, 192, 56, 10, False) + R(64, 80, 4, 56, 2, "f-bad") + Ci(90, 108, 10, "f-badbg") + T(90, 112, "!", 12, 800, "t-bad")
+              + T(108, 104, "Payment failed", 12, 700, "t-ink", "start") + T(108, 121, "Update your card to continue.", 10, 400, "t-mut", "start"))
+D["toast"] = R(96, 90, 128, 34, 8, "f-ink sh2") + Pa("M110 107l3.5 3.5 6.5-7", "s-ok") + T(128, 111, "Changes saved", 12, 500, "t-inv", "start")
 
 # ---- Display ----
-D["badge"] = (T(56, 70, 96, 30) + C(76, 85, 5, "a") + K(88, 81, 50) + S(168, 70, 96, 30, 15) + C(188, 85, 5, "g") + B(200, 81, 50)
-              + A(112, 118, 96, 30) + O(130, 129, 60))
-D["avatar"] = ("".join(C(118 + i * 36, 104, 28, "s") + C(118 + i * 36, 104, 24, ("t", "a", "g")[i]) for i in range(3))
-               + S(206, 86, 52, 36, 18) + K(220, 100, 24) + C(136, 124, 7, "s") + C(136, 124, 4.5, "a"))
-D["stat"] = (S(32, 40, 256, 136, 16) + B(52, 60, 72) + K(52, 80, 112, 24) + T(184, 82, 52, 20, 10) + A(194, 89, 32, 6, 3)
-             + P("M52 156c24-6 32-22 56-20s30 16 54 8 38-30 60-34 34 6 46 0", "sp"))
-D["tooltip"] = (S(96, 120, 128, 44, 12) + K(122, 138, 76) + r(100, 42, 120, 52, "inv", 10) + P("M152 94l8 9 8-9z", "inv") + r(116, 58, 88, 8, "invb") + r(116, 74, 60, 8, "invb"))
-D["coachmark"] = (G(36, 30, 248, 40, 10) + r(150, 36, 40, 28, "foc", 8) + A(160, 46, 20, 8, 4) + S(110, 86, 168, 104, 14) + P("M162 86l8-10 8 10z", "s")
-                  + K(126, 104, 96, 10) + B(126, 124, 130) + B(126, 138, 100) + B(126 , 166, 24) + A(210, 158, 52, 22, 8) + O(222, 165, 28))
-D["loader"] = (C(110, 104, 26, "ringt") + P("M110 78a26 26 0 0 1 26 26", "arc") + G(160, 84, 120, 10, 5) + A(160, 84, 72, 10, 5)
-               + G(160, 108, 96, 8, 4) + G(160, 124, 72, 8, 4))
-D["meter"] = (K(48, 58, 96, 10) + B(240, 58, 32) + G(48, 84, 224, 14, 7) + A(48, 84, 152, 14, 7) + B(48, 126, 60) + B(212, 126, 60)
-              + G(48, 146, 224, 8, 4) + A(48, 146, 64, 8, 4) + "".join(G(48 + i * 46, 168, 40, 6, 3) for i in range(5)))
-D["empty"] = (S(86, 26, 148, 100, 14) + G(98, 38, 124, 14, 7) + G(98, 60, 90, 10, 5) + G(98, 78, 110, 10, 5) + C(204, 108, 22, "t") + P("M196 108h16M204 100v16", "sa")
-              + K(108, 146, 104, 10) + B(100, 164, 120) + A(124, 182, 72, 24, 8) + O(138, 190, 44))
+D["badge"] = (R(88, 94, 64, 26, 13, "f-okbg") + Ci(101, 107, 3.5, "f-ok") + T(110, 111, "Active", 11, 600, "t-ok", "start") + R(158, 94, 50, 26, 13, "f-quiet")
+              + T(183, 111, "Draft", 11, 600, "t-mut") + R(214, 94, 26, 26, 13, "f-acc") + T(227, 111, "3", 11, 700, "t-onacc"))
+D["avatar"] = (av(122, 108, 17, "AB", "f-av1") + av(144, 108, 17, "CD", "f-av2") + av(166, 108, 17, "EF", "f-av4") + av(188, 108, 17, "+4", "f-av3"))
+D["stat"] = (panel(104, 60, 112, 96, 10) + T(116, 82, "Revenue", 11, 500, "t-mut", "start") + T(116, 106, "$48.2k", 18, 700, "t-ink", "start")
+             + T(204, 82, "+12%", 10, 700, "t-ok", "end") + Pa("M116 140l14-5 12 3 14-8 14 4 14-9 16 3", "s-ok2"))
+D["tooltip"] = (R(124, 64, 72, 30, 7, "f-ink") + T(160, 84, "Save · ⌘S", 11, 600, "t-inv") + Pa("M154 94l6 7 6-7z", "f-ink") + btn(128, 112, 64, 34, "Save", "panel", 13))
+D["coachmark"] = (R(76, 68, 64, 34, 9, "f-panel s-edge2") + T(108, 89, "Export", 12, 500) + R(71, 63, 74, 44, 13, "f-none s-acc2") + panel(132, 112, 120, 62, 10)
+                  + Pa("M150 112l8-8 8 8z", "f-panel") + T(144, 134, "New: export to CSV", 11, 600, "t-ink", "start") + T(144, 158, "Got it", 11, 700, "t-acc", "start")
+                  + T(240, 158, "1/3", 10, 500, "t-mut", "end"))
+D["loader"] = (Ci(124, 108, 12, "f-none s-quiet") + Pa("M124 96a12 12 0 0 1 12 12", "s-acc") + R(150, 105, 64, 6, 3, "f-quiet") + R(150, 105, 38, 6, 3, "f-acc")
+               + T(150, 132, "Uploading…", 11, 500, "t-mut", "start"))
+D["meter"] = (T(92, 94, "Storage", 12, 600, "t-ink", "start") + T(228, 94, "7.2 of 10 GB", 11, 400, "t-mut", "end") + R(92, 104, 136, 10, 5, "f-quiet")
+              + R(92, 104, 98, 10, 5, "f-acc") + T(92, 134, "72% used", 11, 500, "t-mut", "start"))
+D["empty"] = (Ci(160, 78, 20, "f-quiet") + Pa("M151 78h18M160 69v18", "s-ink") + T(160, 122, "No projects yet", 13, 700) + T(160, 140, "Create one to get started.", 11, 400, "t-mut")
+              + btn(118, 152, 84, 28, "New project", "ink", 11))
 
 # ---- Data ----
-D["filter"] = (S(28, 34, 140, 148, 14) + K(44, 52, 56) + "".join((A(44, y, 14, 14, 4) + check(51, y + 7, "so") if i < 2 else r(44, y, 14, 14, "ring", 4)) + B(66, y + 3, 72 - i * 8)
-                                                                for i, y in enumerate((76, 100, 124, 148))) + S(180, 34, 112, 40, 12) + K(194, 50, 50) + chev(274, 54)
-               + T(180, 86, 112, 30, 15) + K(194, 97, 60) + P("M270 96l6 6m0-6l-6 6", "sa") + S(180, 128, 72, 30, 15) + B(194, 139, 44))
-D["bulk"] = (r(40, 20, 240, 40, "inv", 12) + r(56, 36, 80, 8, "invb") + r(196, 30, 70, 20, "invb2", 7) + S(40, 72, 240, 124, 14) + "".join(
-    (A(56, 88 + i * 34, 14, 14, 4) + check(63, 95 + i * 34, "so") if i < 2 else r(56, 88 + i * 34, 14, 14, "ring", 4)) + B(82, 91 + i * 34, 120 - i * 16) + (L(40, 114 + i * 34, 240) if i < 2 else "")
-    for i in range(3)))
-D["tree"] = (S(64, 20, 192, 176, 14) + chev(84, 42) + K(98, 38, 64) + V(88, 52, 104) + L(88, 68, 14) + chev(112, 66) + K(124, 64, 56)
-             + V(116, 76, 52) + L(116, 92, 14) + B(138, 88, 60) + T(130, 104, 100, 24, 7) + L(116, 116, 14) + K(140, 112, 52) + L(88, 150, 14) + chevR(112, 150) + B(124, 146, 72)
-             + chevR(84, 176) + K(98, 172, 56))
-D["description"] = (S(40, 26, 240, 164, 14) + "".join(
-    B(58, 44 + i * 38, 56) + (T(136, 38 + i * 38, 70, 20, 10) + A(148, 46 + i * 38, 46, 4, 2) if i == 2 else K(138, 44 + i * 38, 100 - i * 10))
-    + (L(40, 64 + i * 38, 240) if i < 3 else "") for i in range(4)))
-D["list"] = (S(48, 22, 224, 172, 14) + "".join(C(72, 50 + i * 42, 13, ("t", "a", "g", "t")[i]) + K(94, 42 + i * 42, 88 - i * 10) + B(94, 54 + i * 42, 120 - i * 12)
-                                               + B(234, 44 + i * 42, 22) + (L(60, 71 + i * 42, 200) if i < 3 else "") for i in range(4)))
-D["timeline"] = (V(80, 34, 150) + "".join((C(80, 46 + i * 46, 8, "a") if i == 0 else C(80, 46 + i * 46, 7, "ring")) + S(100, 28 + i * 46, 168, 36, 10)
-                                         + (K if i == 0 else B)(114, 36 + i * 46, 92 - i * 10) + B(114, 50 + i * 46, 120 - i * 14) for i in range(4)))
-D["calendar"] = (S(40, 20, 240, 180, 16) + K(58, 36, 72, 10) + chev(248, 41) + "".join(L(40, 58 + rr * 28, 240) for rr in range(5)) + "".join(
-    V(40 + c * 48, 58, 142) for c in range(1, 5)) + "".join(B(48 + c * 48, 64 + rr * 28, 10, 6) for rr in range(5) for c in range(5))
-                 + T(92, 76, 40, 12, 4) + A(92, 76, 3, 12, 1.5) + T(188, 104, 44, 12, 4) + A(188, 104, 3, 12, 1.5) + T(44, 160, 40, 12, 4) + A(44, 160, 3, 12, 1.5)
-                 + C(158, 123, 9, "a") + O(154, 120, 8, 6))
+D["filter"] = (R(76, 86, 118, 32, 16, "f-tint") + T(90, 106, "Status: Active", 12, 600, "t-acc", "start") + Pa("M178 98l6 6m0-6l-6 6", "s-acc")
+               + R(200, 86, 44, 32, 16, "f-none s-dash") + Pa("M216 102h12M222 96v12", "s-mut") + T(160, 142, "12 of 48 results", 11, 500, "t-mut"))
+D["bulk"] = (R(58, 90, 204, 38, 10, "f-ink sh2") + T(72, 114, "3 selected", 12, 600, "t-inv", "start") + T(186, 114, "Archive", 12, 500, "t-invmut")
+             + T(250, 114, "Delete", 12, 600, "t-badinv", "end"))
+D["tree"] = (chev(98, 72) + T(108, 76, "src", 12, 600, "t-ink", "start") + Pa("M98 84v56", "s-line") + chev(114, 98) + T(124, 102, "components", 12, 500, "t-ink", "start")
+             + R(116, 112, 104, 24, 6, "f-tint") + T(128, 128, "Button.tsx", 12, 600, "t-acc", "start") + T(124, 154, "index.ts", 12, 400, "t-mut", "start"))
+D["description"] = "".join(T(100, 80 + i * 28, k, 12, 400, "t-mut", "start") + T(220, 80 + i * 28, v, 12, 600, "t-ink", "end") + (Pa(f"M100 {90 + i * 28}h120", "s-line") if i < 2 else "")
+                           for i, (k, v) in enumerate((("Plan", "Pro"), ("Seats", "12"), ("Renews", "4 Mar"))))
+D["list"] = "".join(Ci(104, 74 + i * 32, 11, ("f-av1", "f-av4", "f-av2")[i]) + T(124, 72 + i * 32, n, 12, 600, "t-ink", "start") + T(124, 86 + i * 32, r, 10, 400, "t-mut", "start")
+                    + T(222, 78 + i * 32, t, 10, 500, "t-mut", "end") for i, (n, r, t) in enumerate((("Priya Nair", "Design lead", "2m"), ("Marcus Lee", "Engineer", "1h"), ("Ana Ruiz", "PM", "3h"))))
+D["timeline"] = (Pa("M110 72v72", "s-quiet") + "".join(Ci(110, 72 + i * 36, 6, "f-acc" if i == 2 else "f-panel s-edge2") + T(126, 76 + i * 36, n, 12, 600 if i == 2 else 500, "t-ink", "start")
+                                                      + T(222, 76 + i * 36, t, 10, 400, "t-mut", "end") for i, (n, t) in enumerate((("Created", "Mon"), ("Reviewed", "Tue"), ("Shipped", "Today")))))
+D["calendar"] = ("".join(T(104 + i * 56, 62, d, 11, 600, "t-mut") for i, d in enumerate(("Mon", "Tue", "Wed")))
+                 + "".join(Pa(f"M{132 + i * 56} 72v96", "s-line") for i in range(2)) + R(80, 80, 48, 34, 6, "f-tint") + Pa("M80 84v26", "s-acc")
+                 + T(88, 101, "Sync", 11, 600, "t-acc", "start") + R(136, 108, 48, 46, 6, "f-acc") + T(144, 129, "Review", 11, 600, "t-onacc", "start")
+                 + R(192, 90, 48, 34, 6, "f-tint") + Pa("M192 94v26", "s-acc") + T(200, 111, "1:1", 11, 600, "t-acc", "start"))
 
 # ---- Workflows ----
-D["chat"] = (S(40, 24, 150, 44, 14) + B(56, 36, 110) + B(56, 50, 70) + A(130, 80, 150, 44, 14) + O(146, 92, 110) + O(146, 106, 64)
-             + S(40, 136, 120, 36, 14) + B(56, 150, 80) + C(52, 190, 4, "g") + C(64, 190, 4, "g") + C(76, 190, 4, "b"))
-D["composer"] = (S(36, 54, 248, 108, 16) + B(54, 74, 170) + B(54, 90, 120) + A(128, 72, 2, 26, 1) + L(36, 124, 248) + "".join(G(52 + i * 30, 134, 18, 18, 5) for i in range(3))
-                 + A(232, 132, 38, 22, 8) + P("M244 143h14M252 137l6 6-6 6", "so"))
-D["comments"] = (C(56, 44, 14, "t") + S(80, 28, 200, 60, 12) + K(94, 40, 64) + B(166, 40, 32) + B(94, 58, 150) + B(94, 70, 110)
-                 + V(56, 64, 60) + C(96, 124, 12, "a") + S(116, 108, 164, 52, 12) + K(130, 120, 56) + B(130, 138, 110)
-                 + S(80, 172, 200, 32, 10) + B(94, 184, 90))
-D["notifications"] = (S(56, 18, 208, 186, 16) + K(74, 36, 80, 10) + A(232, 34, 18, 14, 7) + "".join(
-    (T(64, 58 + i * 46, 192, 40, 9) if i == 0 else "") + C(86, 78 + i * 46, 11, ("a", "t", "g")[i]) + (K if i == 0 else B)(106, 68 + i * 46, 96 - i * 10)
-    + B(106, 82 + i * 46, 120 - i * 14) + (C(244, 78 + i * 46, 4, "a") if i == 0 else "") for i in range(3)))
-D["inline"] = (B(54, 66, 64) + S(54, 84, 212, 44, 10) + K(70, 102, 92) + r(52, 82, 216, 48, "foc", 11) + A(176, 140, 42, 28, 8) + check(197, 154, "so")
-               + S(224, 140, 42, 28, 8) + P("M240 149l10 10m0-10-10 10", "st"))
-D["permissions"] = (S(32, 30, 256, 156, 14) + T(32, 30, 256, 30, 0) + K(48, 41, 60) + K(170, 41, 30) + K(230, 41, 30) + "".join(
-    B(48, 76 + i * 34, 84 - i * 10) + (A(172, 72 + i * 34, 16, 16, 5) + check(180, 80 + i * 34, "so") if i < 3 else r(172, 72 + i * 34, 16, 16, "ring", 5))
-    + (A(232, 72 + i * 34, 16, 16, 5) + check(240, 80 + i * 34, "so") if i == 0 else r(232, 72 + i * 34, 16, 16, "ring", 5)) + (L(32, 96 + i * 34, 256) if i < 3 else "")
-    for i in range(4)))
-D["kanban"] = "".join(G(24 + c * 94, 22, 84, 176, 12) + K(36 + c * 94, 36, 44) + B(88 + c * 94, 36, 10) + "".join(
-    S(32 + c * 94, 54 + k * 50, 68, 42, 9) + (A if (c, k) == (1, 0) else T)(40 + c * 94, 62 + k * 50, 24, 6, 3) + B(40 + c * 94, 74 + k * 50, 48) + C(88 + c * 94, 85 + k * 50, 5, "t")
-    for k in range(3 - c)) for c in range(3))
+D["chat"] = (R(78, 64, 112, 32, 14, "f-quiet") + T(92, 84, "Is it live yet?", 12, 400, "t-ink", "start") + R(140, 104, 104, 32, 14, "f-acc")
+             + T(154, 124, "Shipping now", 12, 500, "t-onacc", "start") + T(242, 152, "Read 10:42", 10, 400, "t-mut", "end"))
+D["composer"] = (R(70, 84, 180, 48, 12, "f-panel s-edge2 sh") + T(84, 113, "Write a reply…", 12, 400, "t-mut", "start") + R(208, 94, 32, 28, 8, "f-acc")
+                 + Pa("M217 108h14M226 102l6 6-6 6", "s-onacc"))
+D["comments"] = (Ci(96, 82, 12, "f-av1") + T(96, 86, "PN", 9, 700, "t-white") + T(116, 80, "Priya", 12, 700, "t-ink", "start") + T(156, 80, "2m", 10, 400, "t-mut", "start")
+                 + T(116, 98, "Looks good to me.", 12, 400, "t-ink", "start") + T(116, 120, "Reply", 11, 600, "t-acc", "start") + T(154, 120, "Resolve", 11, 600, "t-mut", "start")
+                 + Pa("M96 100v34", "s-line") + Ci(116, 146, 9, "f-av2") + T(132, 150, "Ana", 11, 600, "t-ink", "start"))
+D["notifications"] = (Pa("M152 82a8 8 0 0 1 16 0c0 9 4 11 4 11h-24s4-2 4-11M157 98a3 3 0 0 0 6 0", "s-ink") + R(166, 70, 18, 14, 7, "f-bad") + T(175, 81, "3", 9, 700, "t-white")
+                      + panel(92, 112, 136, 40, 9) + Ci(110, 132, 7, "f-acc") + T(124, 129, "New comment", 11, 600, "t-ink", "start") + T(124, 143, "on Atlas · 2m", 10, 400, "t-mut", "start"))
+D["inline"] = (T(100, 82, "Project name", 11, 500, "t-mut", "start") + R(98, 90, 124, 34, 8, "f-panel s-acc2") + T(110, 112, "Atlas v2", 13, 500, "t-ink", "start")
+               + Pa("M163 99v16", "s-acc") + R(166, 132, 26, 24, 7, "f-acc") + check(179, 144) + R(196, 132, 26, 24, 7, "f-panel s-edge2") + Pa("M205 140l8 8m0-8l-8 8", "s-mut"))
+D["permissions"] = ("".join(T(170 + i * 34, 72, h, 10, 600, "t-mut") for i, h in enumerate(("View", "Edit")))
+                    + "".join(T(98, 102 + r * 30, n, 12, 500, "t-ink", "start") + box(161, 89 + r * 30, True) + box(195, 89 + r * 30, r == 0)
+                              for r, n in enumerate(("Owner", "Editor", "Guest"))))
+D["kanban"] = "".join(T(84 + c * 76, 62, h, 10, 700, "t-mut", "start") + "".join(panel(82 + c * 76, 72 + k * 40, 64, 32, 7) + R(88 + c * 76, 80 + k * 40, 22, 5, 2.5, "f-acc" if (c, k) == (1, 0) else "f-tint")
+                                                                                + R(88 + c * 76, 90 + k * 40, 40, 5, 2.5, "f-quiet") for k in range(3 - c))
+                      for c, h in enumerate(("TO DO", "DOING", "DONE")))
 
 
 def svg(slug):

@@ -106,6 +106,7 @@ ICO = {
     "check": '<path d="m4 10 4 4 8-8"/>',
     "replay": '<path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/>',
     "clock": '<circle cx="10" cy="10" r="7.5"/><path d="M10 5.8V10l2.8 1.8"/>',
+    "rows": '<path d="M7 5.5h10M7 10h10M7 14.5h10M3.5 5.5h.01M3.5 10h.01M3.5 14.5h.01"/>',
     "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
     "g-actions": '<path d="M7.5 7.5 16 10.6l-3.8 1.6-1.6 3.8z"/><path d="M3.5 3.5 5 5M7.5 2.5v2M2.5 7.5h2"/>',
@@ -836,13 +837,16 @@ def overview_css(comps):
     return "\n".join(out) + "\n"
 
 
-def overview_tile(c, group, rel=""):
+def overview_tile(c, group, rel="", fav=False, i=0):
     """A home tile: the component's illustration (tools/illus.py), not a live look; its page shows the real ones."""
     if c["slug"] not in illus.D:
         sys.exit(f'build: {c["slug"]} has no home illustration; add one to tools/illus.py')
     tone = illus.TONE.get(c["slug"])
-    return (f'<li class="ov" data-group="{group}"{f' data-tone="{tone}"' if tone else ""}>\n'
-            f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>\n'
+    star = (f'\n    <button class="ov__fav" type="button" data-fav="{c["slug"]}" data-name="{esc(short(c))}" aria-pressed="false" '
+            f'aria-label="Add {esc(short(c))} to favourites">{ico("star")}</button>') if fav else ""
+    data = f' data-slug="{c["slug"]}" data-name="{esc(short(c).lower())}" data-n="{len(c["styles"])}" data-i="{i}"' if fav else ""
+    return (f'<li class="ov" data-group="{group}"{f' data-tone="{tone}"' if tone else ""}{data}>\n'
+            f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>{star}\n'
             f'    <p class="ov__foot"><a class="ov__name" href="{rel}{c["slug"]}/">{esc(short(c))}</a>'
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
 
@@ -889,7 +893,7 @@ def overview_page(comps):
     chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
         f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
         for label, _ in GROUPS if counts[label])
-    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel) for c in order)
+    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel, True, i) for i, c in enumerate(order))
     desc = f"All {len(order)} components and {total} styles of {SITE['name']}, filtered by group."
     return head(f"Components · {SITE['name']}", desc, rel, "", SITE["url"] + "components/") + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
   <section class="head">
@@ -898,12 +902,23 @@ def overview_page(comps):
     <p class="head__blurb">{total} styles across {len(order)} components. Pick one to see its looks, states and edge cases.</p>
   </section>
   <div class="bar" role="region" aria-label="Filter components">
-    <div class="bar__chips" role="group" aria-label="Group">{chips}</div>
+    <div class="bar__chips" role="group" aria-label="Group">{chips}<button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" hidden>{ico("star")}Favourites<span class="chip__n" data-ov-favn>0</span></button></div>
+    <div class="bar__right ovt">
+      <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components" aria-label="Filter components by name" autocomplete="off" spellcheck="false"></label>
+      <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort aria-label="Sort components">
+        <option value="group">By group</option><option value="az">A to Z</option><option value="styles">Most styles</option>
+      </select>{ico("down")}</label>
+      <div class="ovt__view" role="group" aria-label="View">
+        <button type="button" data-ov-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">{ico("grid")}</button>
+        <button type="button" data-ov-view="list" aria-pressed="false" aria-label="List view" title="List view">{ico("rows")}</button>
+      </div>
+    </div>
   </div>
   <p class="count" aria-live="polite"><span data-ov-shown>{len(order)}</span> of {len(order)} components</p>
-  <ul class="ov__grid" aria-label="Components">
+  <ul class="ov__grid" aria-label="Components" data-ov-grid>
   {tiles}
   </ul>
+  <p class="ov__empty" data-ov-empty hidden>No components match. <button class="link" type="button" data-ov-reset>Clear filters</button></p>
 </main>
 {footer(rel)}
 </div></div>

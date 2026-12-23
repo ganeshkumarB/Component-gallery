@@ -18,12 +18,37 @@
   }
   function fitAll() { tiles.forEach(fit); }
 
+  /* the browser's tools (components/ only): a name filter, a sort, grid or list, and favourite components.
+     Favourites are whole components, kept in this browser (ug-fav); saved styles stay in the collection (ug-saved). */
+  var grid = document.querySelector("[data-ov-grid]"), qIn = document.querySelector("[data-ov-q]"), sortSel = document.querySelector("[data-ov-sort]"),
+      viewBtns = $$("[data-ov-view]"), favChip = document.querySelector("[data-ov-favs]"), favN = document.querySelector("[data-ov-favn]"),
+      empty = document.querySelector("[data-ov-empty]"), st = { group: "", q: "", fav: false, sort: "group", view: "grid" };
+  function favs() { try { var v = JSON.parse(localStorage.getItem("ug-fav") || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
+  function say(m) { if (window.UGCopy && UGCopy.say) UGCopy.say(m); }
+  function syncFavs() {
+    var list = favs();
+    $$("[data-fav]").forEach(function (b) {
+      var on = list.indexOf(b.dataset.fav) > -1;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", (on ? "Remove " + b.dataset.name + " from" : "Add " + b.dataset.name + " to") + " favourites");
+      b.title = on ? "Favourite · press to remove" : "Add to favourites";
+    });
+    if (favChip) { favChip.hidden = !list.length && !st.fav; if (favN) favN.textContent = list.length; }
+    return list;
+  }
+  function flat() { if (grid) grid.toggleAttribute("data-flat", st.sort !== "group" || st.view === "list"); }
+
   function apply(group) {
-    var n = 0;
-    tiles.forEach(function (t) { var ok = !group || t.dataset.group === group; t.hidden = !ok; if (ok) n++; });
+    st.group = group;
+    var n = 0, list = st.fav ? favs() : null;
+    tiles.forEach(function (t) {
+      var ok = (!group || t.dataset.group === group) && (!st.q || (t.dataset.name || "").indexOf(st.q) > -1) && (!list || list.indexOf(t.dataset.slug) > -1);
+      t.hidden = !ok; if (ok) n++;
+    });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String((c.dataset.group || "") === group)); });
     $$(".rail [data-rail]").forEach(function (a) { if (a.dataset.rail === group) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     if (shown) shown.textContent = n;
+    if (empty) empty.hidden = n > 0;
     var on = chips.filter(function (c) { return (c.dataset.group || "") === group; })[0];
     if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });  /* the chip row scrolls on narrow screens */
     fitAll();
@@ -40,6 +65,53 @@
     });
   });
   window.addEventListener("hashchange", function () { apply(fromHash()); });
+
+  if (grid) {
+    if (qIn) {
+      qIn.addEventListener("input", function () { st.q = qIn.value.trim().toLowerCase(); apply(st.group); });
+      qIn.addEventListener("keydown", function (e) { if (e.key === "Escape" && qIn.value) { qIn.value = ""; st.q = ""; apply(st.group); e.stopPropagation(); } });
+    }
+    if (sortSel) sortSel.addEventListener("change", function () {
+      st.sort = sortSel.value;
+      var key = st.sort === "az" ? function (a, b) { return a.dataset.name < b.dataset.name ? -1 : 1; }
+              : st.sort === "styles" ? function (a, b) { return b.dataset.n - a.dataset.n || (a.dataset.name < b.dataset.name ? -1 : 1); }
+              : function (a, b) { return a.dataset.i - b.dataset.i; };
+      tiles.slice().sort(key).forEach(function (t) { grid.appendChild(t); });
+      flat(); fitAll();
+      say("Sorted " + sortSel.options[sortSel.selectedIndex].text.toLowerCase());
+    });
+    function setView(v, quiet) {
+      st.view = v === "list" ? "list" : "grid";
+      grid.dataset.view = st.view;
+      viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ovView === st.view)); });
+      try { localStorage.setItem("ug-ov-view", st.view); } catch (e) {}
+      flat(); fitAll();
+      if (!quiet) say(st.view === "list" ? "List view" : "Grid view");
+    }
+    viewBtns.forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.ovView); }); });
+    var v0 = "grid"; try { v0 = localStorage.getItem("ug-ov-view") || "grid"; } catch (e) {}
+    setView(v0, true);
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-fav]"); if (!b) return;
+      var list = favs(), i = list.indexOf(b.dataset.fav);
+      if (i > -1) list.splice(i, 1); else list.push(b.dataset.fav);
+      try { localStorage.setItem("ug-fav", JSON.stringify(list)); } catch (err) {}
+      syncFavs();
+      say(i > -1 ? "Removed " + b.dataset.name + " from favourites" : "Added " + b.dataset.name + " to favourites · " + list.length + " in all");
+      if (st.fav) { if (!list.length) { st.fav = false; favChip.setAttribute("aria-pressed", "false"); syncFavs(); } apply(st.group); }
+    });
+    if (favChip) favChip.addEventListener("click", function () {
+      st.fav = !st.fav; favChip.setAttribute("aria-pressed", String(st.fav)); syncFavs(); apply(st.group);
+    });
+    var reset = document.querySelector("[data-ov-reset]");
+    if (reset) reset.addEventListener("click", function () {
+      st.q = ""; st.fav = false; if (qIn) qIn.value = ""; if (favChip) favChip.setAttribute("aria-pressed", "false");
+      history.replaceState(null, "", location.pathname + location.search); syncFavs(); apply("");
+      if (qIn) qIn.focus();
+    });
+    window.addEventListener("storage", function (e) { if (e.key === "ug-fav") { syncFavs(); if (st.fav) apply(st.group); } });
+    syncFavs();
+  }
 
   var g0 = fromHash();
   if (g0) apply(g0);

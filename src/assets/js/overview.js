@@ -36,13 +36,42 @@
     if (favChip) { favChip.hidden = !list.length && !st.fav; if (favN) favN.textContent = list.length; }
     return list;
   }
+  /* the filter also finds styles: the search index (loaded on first use) gives each look and pattern with its component */
+  var stylesBox = document.querySelector("[data-ov-styles]"), index = null, loading = null, hitSlugs = {};
+  function loadIndex() {
+    if (index || loading || !grid || !grid.dataset.index) return;
+    loading = fetch(grid.dataset.index).then(function (r) { return r.json(); }).then(function (d) {
+      index = d.filter(function (e) { return e.k === "Look" || e.k === "Pattern" || e.k === "Creative"; })
+               .map(function (e) { return { t: e.t, n: e.t.toLowerCase(), x: (e.x || "").toLowerCase(), c: e.c, u: e.u, s: e.u.split("/")[0] }; });
+      if (st.q) apply(st.group);
+    }, function () { index = []; });
+  }
+  function styleHits() {
+    hitSlugs = {};
+    if (!stylesBox) return;
+    var q = st.q, hits = [];
+    if (index && q.length >= 2) {
+      hits = index.filter(function (e) { return e.n.indexOf(q) > -1; });
+      if (!hits.length) hits = index.filter(function (e) { return e.x.indexOf(q) > -1; });  /* then families and tags */
+      hits.forEach(function (e) { hitSlugs[e.s] = true; });
+    }
+    stylesBox.hidden = !hits.length;
+    var ul = stylesBox.querySelector("ul"), more = stylesBox.querySelector("[data-ov-styles-more]"), n = stylesBox.querySelector("[data-ov-styles-n]");
+    ul.innerHTML = ""; if (n) n.textContent = hits.length;
+    hits.slice(0, 12).forEach(function (e) {
+      var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("span");
+      a.href = "../" + e.u; a.textContent = e.t + " "; c.textContent = e.c; a.appendChild(c); li.appendChild(a); ul.appendChild(li);
+    });
+    if (more) { more.hidden = hits.length <= 12; more.textContent = hits.length > 12 ? "and " + (hits.length - 12) + " more: keep typing to narrow them" : ""; }
+  }
   function flat() { if (grid) grid.toggleAttribute("data-flat", st.sort !== "group" || st.view === "list"); }
 
   function apply(group) {
     st.group = group;
     var n = 0, list = st.fav ? favs() : null;
+    styleHits();
     tiles.forEach(function (t) {
-      var ok = (!group || t.dataset.group === group) && (!st.q || (t.dataset.name || "").indexOf(st.q) > -1) && (!list || list.indexOf(t.dataset.slug) > -1);
+      var ok = (!group || t.dataset.group === group) && (!st.q || (t.dataset.name || "").indexOf(st.q) > -1 || hitSlugs[t.dataset.slug]) && (!list || list.indexOf(t.dataset.slug) > -1);
       t.hidden = !ok; if (ok) n++;
     });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String((c.dataset.group || "") === group)); });
@@ -68,7 +97,8 @@
 
   if (grid) {
     if (qIn) {
-      qIn.addEventListener("input", function () { st.q = qIn.value.trim().toLowerCase(); apply(st.group); });
+      qIn.addEventListener("focus", loadIndex);
+      qIn.addEventListener("input", function () { loadIndex(); st.q = qIn.value.trim().toLowerCase(); apply(st.group); });
       qIn.addEventListener("keydown", function (e) { if (e.key === "Escape" && qIn.value) { qIn.value = ""; st.q = ""; apply(st.group); e.stopPropagation(); } });
     }
     if (sortSel) sortSel.addEventListener("change", function () {
@@ -162,6 +192,15 @@
     u = UGUsage.read();
     var any = fill("[data-usage-v]", u.v, "visit") + fill("[data-usage-c]", u.c, "copy");
     wrap.hidden = !any; box.classList.toggle("today--solo", !any);
+    recent();
+  }
+  /* Pick up where you left off: the components opened last in this browser, newest first */
+  function recent() {
+    var sec = document.querySelector("[data-recent]"), ul = sec && sec.querySelector("[data-recent-list]"); if (!sec || !ul) return;
+    var list = (u.r || []).filter(function (k) { return names[k]; }).slice(0, 6);
+    ul.innerHTML = "";
+    list.forEach(function (k) { var li = document.createElement("li"), a = document.createElement("a"); a.href = k + "/"; a.textContent = names[k]; li.appendChild(a); ul.appendChild(li); });
+    sec.hidden = !list.length;
   }
   if (u) {
     show();

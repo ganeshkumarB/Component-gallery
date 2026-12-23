@@ -1,0 +1,28 @@
+/* UI Gallery · Time pickers · Day parts · https://gallery.ganeshuxcraft.in/time/#look-day-parts */
+.time-day-parts { box-sizing: border-box; width: min(100%, 320px); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.time-day-parts__legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.time-day-parts__parts { --_i: 0; --_x: 100%; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: calc(12px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.time-day-parts__parts:dir(rtl) { --_x: -100%; }
+.time-day-parts__parts:has(.time-day-parts__part:nth-of-type(2) .time-day-parts__input:checked) { --_i: 1; }
+.time-day-parts__parts:has(.time-day-parts__part:nth-of-type(3) .time-day-parts__input:checked) { --_i: 2; }
+.time-day-parts__glide { position: absolute; inset-block: 3px; inset-inline-start: 3px; width: calc((100% - 6px) / 3); border-radius: calc(9px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 1px 2px rgb(0 0 0 / .16); translate: calc(var(--_i) * var(--_x)) 0; transition: translate .35s cubic-bezier(.34, 1.3, .64, 1); }
+.time-day-parts__part { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border-radius: calc(9px * var(--rounding, 1)); color: var(--muted, #666e7b); font-size: 13px; font-weight: 600; cursor: pointer; transition: color .15s; }
+.time-day-parts__part:hover, .time-day-parts__part:has(.time-day-parts__input:checked) { color: var(--fg, #111318); }
+.time-day-parts__part:has(.time-day-parts__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.time-day-parts__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.time-day-parts__slots { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.time-day-parts:has(.time-day-parts__input[value="am"]:checked) .time-day-parts__slots--am, .time-day-parts:has(.time-day-parts__input[value="pm"]:checked) .time-day-parts__slots--pm, .time-day-parts:has(.time-day-parts__input[value="eve"]:checked) .time-day-parts__slots--eve { display: grid; }
+.time-day-parts__slot { position: relative; display: grid; cursor: pointer; animation: time-day-parts-in .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+.time-day-parts__slot:nth-child(3n + 2) { animation-delay: .04s; }
+.time-day-parts__slot:nth-child(3n) { animation-delay: .08s; }
+.time-day-parts__slot:has(:disabled) { cursor: not-allowed; }
+.time-day-parts__chip { display: grid; place-items: center; height: 38px; box-sizing: border-box; border: 1.5px solid var(--muted, #666e7b); border-radius: 999px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.time-day-parts__slot:hover .time-day-parts__input:not(:disabled) + .time-day-parts__chip { border-color: var(--fg, #111318); }
+.time-day-parts__input:checked + .time-day-parts__chip { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }
+.time-day-parts__input:focus-visible + .time-day-parts__chip { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.time-day-parts__input:disabled + .time-day-parts__chip { border-style: dashed; color: var(--muted, #666e7b); text-decoration: line-through; }
+.time-day-parts__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.time-day-parts__hint { margin: 10px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+@keyframes time-day-parts-in { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .time-day-parts__glide, .time-day-parts__chip { transition: none; } .time-day-parts__slot { animation: none; } }
+@media (forced-colors: active) { .time-day-parts__input:checked + .time-day-parts__chip { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .time-day-parts__part:has(.time-day-parts__input:checked) { outline: 2px solid Highlight; outline-offset: -2px; } }

@@ -1,0 +1,32 @@
+/* UI Gallery · Sliders · Histogram range · https://gallery.ganeshuxcraft.in/slider/#look-histogram */
+.slider-histogram { --_k: 24px; --_a: 0; --_b: 100; --_to: to right; --_fill: var(--accent, #2f62e8); --_rail: color-mix(in srgb, var(--muted, #666e7b) 30%, var(--bg, #fff)); display: grid; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.slider-histogram:dir(rtl) { --_to: to left; }
+.slider-histogram__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.slider-histogram__name, .slider-histogram__value { font-weight: 600; }
+.slider-histogram__value { font-variant-numeric: tabular-nums; }
+.slider-histogram__chart { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 52px; padding-inline: calc(var(--_k) / 2); }
+.slider-histogram__bar { flex: 1; height: calc(var(--_h) * 1%); border-radius: calc(3px * var(--rounding, 1)) calc(3px * var(--rounding, 1)) 0 0; background: var(--_fill); }
+.slider-histogram__chart::before, .slider-histogram__chart::after { content: ""; position: absolute; inset-block: 0; background: color-mix(in srgb, var(--bg, #fff) 80%, transparent); pointer-events: none; }
+.slider-histogram__chart::before { inset-inline-start: 0; width: calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_a) / 100); }
+.slider-histogram__chart::after { inset-inline-end: 0; width: calc(100% - calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100)); }
+.slider-histogram__control { position: relative; height: var(--_k); margin-top: -2px; }
+.slider-histogram__control::before { content: ""; position: absolute; inset-inline: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 999px; background: linear-gradient(var(--_to), var(--_rail) calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_a) / 100), var(--_fill) 0 calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100), var(--_rail) 0); }
+.slider-histogram__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; pointer-events: none; }
+.slider-histogram__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-histogram__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-histogram__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: var(--_k); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / .25); pointer-events: auto; cursor: grab; transition: scale .15s }
+.slider-histogram__input::-moz-range-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: var(--_k); height: var(--_k); border: 2px solid var(--_fill); border-radius: 50%; background: var(--bg, #fff); box-shadow: 0 1px 3px rgb(0 0 0 / .25); pointer-events: auto; cursor: grab; transition: scale .15s }
+.slider-histogram__input:hover::-webkit-slider-thumb { scale: 1.08 }
+.slider-histogram__input:hover::-moz-range-thumb { scale: 1.08 }
+.slider-histogram__input:active::-webkit-slider-thumb { scale: 1.14; cursor: grabbing }
+.slider-histogram__input:active::-moz-range-thumb { scale: 1.14; cursor: grabbing }
+.slider-histogram__input:focus-visible { outline: none; }
+.slider-histogram__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8) }
+.slider-histogram__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px var(--accent, #2f62e8) }
+.slider-histogram:has(.slider-histogram__input:disabled) { opacity: .5; }
+.slider-histogram__input:disabled::-webkit-slider-thumb { cursor: not-allowed }
+.slider-histogram__input:disabled::-moz-range-thumb { cursor: not-allowed }
+.slider-histogram__scale { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted, #666e7b); font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .slider-histogram__input::-webkit-slider-thumb { transition: none }
+.slider-histogram__input::-moz-range-thumb { transition: none } }
+@media (forced-colors: active) { .slider-histogram { --_fill: Highlight; --_rail: CanvasText; } .slider-histogram__bar, .slider-histogram__control::before { forced-color-adjust: none; } .slider-histogram__chart::before, .slider-histogram__chart::after { forced-color-adjust: none; background: color-mix(in srgb, Canvas 80%, transparent); } }

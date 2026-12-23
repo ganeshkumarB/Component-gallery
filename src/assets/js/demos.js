@@ -405,6 +405,7 @@
   document.addEventListener("change", function (e) {
     var inp = e.target; if (inp.type !== "file" || !spec(inp)) return;
     var r = rootOf(inp), c = r.classList[0], list = r.querySelector("." + c + "__list");
+    if (!r.querySelector("." + c + "__sr")) return;   /* a look with no status line shows its own state from the chosen file (:valid): keep the file */
     if (!list) { list = document.createElement("ul"); list.className = c + "__list"; list.setAttribute("aria-label", "Uploaded files"); var s = r.querySelector("." + c + "__sr"); r.insertBefore(list, s || null); }
     Array.prototype.slice.call(inp.files || [], 0, 5).forEach(function (f) {
       var li = document.createElement("li"); list.appendChild(li); var fail = !failedOnce; failedOnce = true; run(li, f.name, size(f.size), fail);

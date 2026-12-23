@@ -1,0 +1,33 @@
+/* UI Gallery · Selects & comboboxes · Rich options · https://gallery.ganeshuxcraft.in/select/#look-rich-options */
+.select-rich-options { display: grid; gap: 6px; box-sizing: border-box; width: min(100%, 300px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.select-rich-options__label { font-weight: 600; }
+.select-rich-options__field { box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; cursor: pointer; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.select-rich-options__field:hover { border-color: var(--fg, #111318); }
+.select-rich-options__field:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.select-rich-options__field:disabled { border-style: dashed; color: var(--muted, #666e7b); cursor: not-allowed; }
+@supports (appearance: base-select) {
+  .select-rich-options__field, .select-rich-options__field::picker(select) { appearance: base-select; }
+  .select-rich-options__field::picker-icon { display: none; }
+  .select-rich-options__field { display: flex; align-items: center; gap: 10px; }
+  .select-rich-options__button { display: contents; }
+  .select-rich-options__caret { flex: none; margin-inline-start: auto; color: var(--muted, #666e7b); transition: rotate .2s cubic-bezier(.2, .8, .2, 1); }
+  .select-rich-options__field:open .select-rich-options__caret { rotate: 180deg; }
+  .select-rich-options__field::picker(select) { margin-block: 6px; padding: 4px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), 0 12px 32px rgb(0 0 0 / .14); opacity: 0; translate: 0 -4px; transition: opacity .15s, translate .15s, display .15s allow-discrete, overlay .15s allow-discrete; backdrop-filter: var(--blur, none); }
+  .select-rich-options__field:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { .select-rich-options__field:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+  .select-rich-options__field option { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; padding: 8px; border-radius: calc(8px * var(--rounding, 1)); cursor: pointer; }
+  .select-rich-options__field option::checkmark { order: 3; color: var(--accent, #2f62e8); font-weight: 700; }
+  .select-rich-options__field option:hover, .select-rich-options__field option:focus-visible { background: var(--bg-2, #f4f5f7); }
+  .select-rich-options__field option:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+  .select-rich-options__field option:checked { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }
+  .select-rich-options__ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+  .select-rich-options__field option:checked .select-rich-options__ico { background: var(--bg, #fff); color: var(--accent, #2f62e8); }
+  .select-rich-options__text { display: grid; min-width: 0; }
+  .select-rich-options__name { font-weight: 600; }
+  .select-rich-options__desc { color: var(--muted, #666e7b); font-size: 13px; }
+  .select-rich-options__dash, .select-rich-options__field selectedcontent .select-rich-options__desc { display: none; }
+  .select-rich-options__field selectedcontent { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; }
+  .select-rich-options__field selectedcontent .select-rich-options__ico { width: 24px; height: 24px; background: none; }
+}
+@media (prefers-reduced-motion: reduce) { .select-rich-options__caret, .select-rich-options__field::picker(select) { transition: none; } }
+@media (forced-colors: active) { .select-rich-options__field option:checked { outline: 2px solid Highlight; outline-offset: -2px; } }

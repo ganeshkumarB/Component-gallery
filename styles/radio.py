@@ -157,3 +157,12 @@ PATTERNS = [
 ]
 
 STYLES = LOOK_STYLES + PATTERNS
+
+# Curation (styles/_retired.py): styles that are dated, repeat another style's idea or belong to another component
+# are taken off the page here. Their definitions stay above, so removing one line from the list brings one back.
+import importlib.util as _ru
+from pathlib import Path as _RP
+_rs = _ru.spec_from_file_location("_retired", _RP(__file__).with_name("_retired.py"))
+_retired = _ru.module_from_spec(_rs)
+_rs.loader.exec_module(_retired)
+STYLES = _retired.keep(COMPONENT["slug"], STYLES, globals().get("MODEL"), COMPONENT)

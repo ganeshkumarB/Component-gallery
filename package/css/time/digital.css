@@ -1,0 +1,28 @@
+/* UI Gallery · Time pickers · Digital · https://gallery.ganeshuxcraft.in/time/#look-digital */
+.time-digital { box-sizing: border-box; width: min(100%, 290px); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.time-digital__legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
+.time-digital__row { display: flex; align-items: stretch; gap: 8px; }
+.time-digital__part { display: grid; }
+.time-digital__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.time-digital__num { box-sizing: border-box; width: 78px; height: 78px; padding: 0; border: 1.5px solid transparent; border-radius: calc(16px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font: inherit; font-size: 38px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; transition: background-color .15s, border-color .15s, translate .2s cubic-bezier(.2, .8, .2, 1); }
+.time-digital__num:hover { border-color: var(--muted, #666e7b); }
+.time-digital__num:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); translate: 0 -2px; }
+.time-digital__num:user-invalid { border-color: var(--danger, #b42318); color: var(--danger, #b42318); text-decoration: underline; text-underline-offset: 6px; }
+.time-digital__colon { align-self: center; color: var(--muted, #666e7b); font-size: 32px; font-weight: 600; }
+.time-digital__ampm { display: grid; grid-template-rows: 1fr 1fr; margin-inline-start: 4px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); overflow: hidden; box-shadow: var(--lift, 0 0 #0000); }
+.time-digital__opt { position: relative; display: grid; cursor: pointer; }
+.time-digital__opt + .time-digital__opt { border-top: 1.5px solid var(--muted, #666e7b); }
+.time-digital__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.time-digital__tag { display: grid; place-items: center; min-width: 48px; padding: 0 8px; font-size: 13px; font-weight: 600; transition: background-color .15s, color .15s; }
+.time-digital__opt:hover .time-digital__tag { background: var(--bg-2, #f4f5f7); }
+.time-digital__input:checked + .time-digital__tag { background: var(--fg, #111318); color: var(--bg, #fff); }
+.time-digital__input:focus-visible + .time-digital__tag { outline: 2px solid var(--accent, #2f62e8); outline-offset: -3px; border-radius: calc(10px * var(--rounding, 1)); }
+.time-digital__hint, .time-digital__error { margin: 8px 0 0; font-size: 13px; }
+.time-digital__hint { color: var(--muted, #666e7b); }
+.time-digital__error { display: none; color: var(--danger, #b42318); }
+.time-digital:has(.time-digital__num:user-invalid) .time-digital__error { display: block; }
+.time-digital:has(.time-digital__num:user-invalid) .time-digital__hint { display: none; }
+.time-digital__num:disabled { opacity: .5; cursor: not-allowed; }
+.time-digital__opt:has(:disabled) { opacity: .5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .time-digital__num, .time-digital__tag { transition: none; } .time-digital__num:focus-visible { translate: none; } }
+@media (forced-colors: active) { .time-digital__input:checked + .time-digital__tag { forced-color-adjust: none; background: Highlight; color: HighlightText; } }

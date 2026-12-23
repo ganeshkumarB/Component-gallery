@@ -1,0 +1,25 @@
+/* UI Gallery · File uploads · Profile photo · https://gallery.ganeshuxcraft.in/upload/#look-avatar */
+.upload-avatar { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; cursor: pointer; }
+.upload-avatar__zone { position: relative; flex: none; width: 72px; height: 72px; border-radius: 50%; }
+.upload-avatar__input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 50%; opacity: 0; cursor: pointer; }
+.upload-avatar__input::file-selector-button { cursor: pointer; }
+.upload-avatar__face { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; border: 1.5px dashed var(--muted, #666e7b); border-radius: 50%; background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); color: var(--accent, #2f62e8); font-size: 22px; font-weight: 600; letter-spacing: .02em; transition: border-color .15s; }
+.upload-avatar__badge { position: absolute; z-index: 2; inset-inline-end: -2px; bottom: -2px; display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--bg, #fff); border-radius: 50%; background: var(--fg, #111318); color: var(--bg, #fff); pointer-events: none; transition: background-color .2s, translate .2s cubic-bezier(.2, .8, .2, 1); }
+.upload-avatar__cam, .upload-avatar__tick { grid-area: 1 / 1; transition: opacity .15s, scale .3s cubic-bezier(.34, 1.8, .64, 1); }
+.upload-avatar__tick { opacity: 0; scale: .3; }
+.upload-avatar:hover .upload-avatar__face { border-color: var(--accent, #2f62e8); }
+.upload-avatar:hover .upload-avatar__badge { translate: 0 -2px; }
+.upload-avatar__zone:has(.upload-avatar__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; }
+.upload-avatar__input:valid ~ .upload-avatar__face { border-style: solid; border-color: var(--accent, #2f62e8); }
+.upload-avatar__input:valid ~ .upload-avatar__badge { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.upload-avatar__input:valid ~ .upload-avatar__badge .upload-avatar__cam { opacity: 0; scale: .3; }
+.upload-avatar__input:valid ~ .upload-avatar__badge .upload-avatar__tick { opacity: 1; scale: 1; }
+.upload-avatar__text { display: grid; gap: 2px; min-width: 0; }
+.upload-avatar__title { font-weight: 600; }
+.upload-avatar__hint { color: var(--muted, #666e7b); font-size: 13px; }
+.upload-avatar__hint--ready, .upload-avatar:has(.upload-avatar__input:valid) .upload-avatar__hint { display: none; }
+.upload-avatar:has(.upload-avatar__input:valid) .upload-avatar__hint--ready { display: block; color: var(--fg, #111318); }
+.upload-avatar:has(.upload-avatar__input:disabled) { opacity: .55; cursor: not-allowed; }
+.upload-avatar__input:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .upload-avatar__face, .upload-avatar__badge, .upload-avatar__cam, .upload-avatar__tick { transition: none; } .upload-avatar:hover .upload-avatar__badge { translate: none; } }
+@media (forced-colors: active) { :is(.upload-avatar, [class*="upload-avatar__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.upload-avatar, [class*="upload-avatar__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.upload-avatar, [class*="upload-avatar__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.upload-avatar, [class*="upload-avatar__"]):focus-visible, :is(.upload-avatar, [class*="upload-avatar__"]) :focus-visible, :is(.upload-avatar, [class*="upload-avatar__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

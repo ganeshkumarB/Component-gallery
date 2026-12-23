@@ -1,4 +1,4 @@
-/* UI Gallery · Tree views · 9 styles · https://gallery.ganeshuxcraft.in/tree/
+/* UI Gallery · Tree views · 7 styles · https://gallery.ganeshuxcraft.in/tree/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -100,72 +100,6 @@
 .tree-filled__item[aria-selected="true"] > .tree-filled__row :is(.tree-filled__toggle, .tree-filled__icon, .tree-filled__count) { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .tree-filled__toggle svg { transition: none; } .tree-filled__spin { animation: none; } }
 @media (forced-colors: active) { .tree-filled__item[aria-selected="true"] > .tree-filled__row { outline: 2px solid Highlight; outline-offset: -2px; } .tree-filled__item:focus-visible > .tree-filled__row { outline: 2px dashed CanvasText; } .tree-filled__check { border-color: CanvasText; forced-color-adjust: none; } }
-
-/* Outline · .tree-outline */
-.tree-outline { --_k: var(--density, 1); --_fs: 14px; --_r: calc(6px * var(--rounding, 1)); --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }
-.tree-outline__tree, .tree-outline__group { margin: 0; padding: 0; list-style: none; }
-.tree-outline__item { display: block; }
-.tree-outline__item:focus-visible { outline: none; }
-.tree-outline__item:focus-visible > .tree-outline__row { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
-.tree-outline__row { display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px) 8px; border-radius: var(--_r); cursor: default; user-select: none; }
-.tree-outline__item:not([aria-disabled="true"]) > .tree-outline__row:hover { background: var(--bg-2, #f4f5f7); }
-.tree-outline__item:not([aria-disabled="true"]) > .tree-outline__row:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
-.tree-outline__toggle { display: inline-grid; flex: none; place-items: center; width: max(24px, calc(18px * var(--_k))); height: max(24px, calc(18px * var(--_k))); margin: min(0px, calc((18px * var(--_k) - 24px) / 2)); color: var(--muted, #666e7b); }
-.tree-outline__toggle svg { transition: transform .15s ease; }
-.tree-outline__toggle:dir(rtl) svg { transform: scaleX(-1); }
-.tree-outline__item[aria-expanded="true"] > .tree-outline__row .tree-outline__toggle svg { transform: rotate(90deg); }
-.tree-outline__icon { flex: none; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); color: var(--muted, #666e7b); }
-.tree-outline__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tree-outline__count { flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .86em; font-variant-numeric: tabular-nums; }
-.tree-outline__sr, .tree-outline__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tree-outline__item[aria-selected="true"] > .tree-outline__row { font-weight: 600; }
-.tree-outline__item[aria-disabled="true"] > .tree-outline__row { color: var(--muted, #666e7b); cursor: not-allowed; }
-.tree-outline__item--note > .tree-outline__row { font-style: italic; }
-.tree-outline__check { display: inline-grid; flex: none; place-items: center; box-sizing: border-box; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); box-shadow: var(--lift, 0 0 #0000); }
-.tree-outline__item[aria-checked]:not([aria-checked="false"]) > .tree-outline__row .tree-outline__check { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
-.tree-outline__spin { flex: none; box-sizing: border-box; width: calc(14px * var(--_k)); height: calc(14px * var(--_k)); border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: tree-outline-spin .8s linear infinite; }
-@keyframes tree-outline-spin { to { transform: rotate(360deg); } }
-.tree-outline--lines .tree-outline__group { background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) 0; }
-.tree-outline--lines .tree-outline__group:dir(rtl) { background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) top 0; }
-.tree-outline--s { --_k: calc(.875 * var(--density, 1)); --_fs: 13px; }
-.tree-outline--l { --_k: calc(1.125 * var(--density, 1)); --_fs: 15px; }
-.tree-outline__item[aria-selected="true"] > .tree-outline__row { box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
-@media (prefers-reduced-motion: reduce) { .tree-outline__toggle svg { transition: none; } .tree-outline__spin { animation: none; } }
-@media (forced-colors: active) { .tree-outline__item[aria-selected="true"] > .tree-outline__row { outline: 2px solid Highlight; outline-offset: -2px; } .tree-outline__item:focus-visible > .tree-outline__row { outline: 2px dashed CanvasText; } .tree-outline__check { border-color: CanvasText; forced-color-adjust: none; } }
-
-/* Minimal · .tree-minimal */
-.tree-minimal { --_k: var(--density, 1); --_fs: 14px; --_r: calc(6px * var(--rounding, 1)); --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }
-.tree-minimal__tree, .tree-minimal__group { margin: 0; padding: 0; list-style: none; }
-.tree-minimal__item { display: block; }
-.tree-minimal__item:focus-visible { outline: none; }
-.tree-minimal__item:focus-visible > .tree-minimal__row { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
-.tree-minimal__row { display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px) 8px; border-radius: var(--_r); cursor: default; user-select: none; }
-.tree-minimal__item:not([aria-disabled="true"]) > .tree-minimal__row:hover { background: var(--bg-2, #f4f5f7); }
-.tree-minimal__item:not([aria-disabled="true"]) > .tree-minimal__row:active { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
-.tree-minimal__toggle { display: inline-grid; flex: none; place-items: center; width: max(24px, calc(18px * var(--_k))); height: max(24px, calc(18px * var(--_k))); margin: min(0px, calc((18px * var(--_k) - 24px) / 2)); color: var(--muted, #666e7b); }
-.tree-minimal__toggle svg { transition: transform .15s ease; }
-.tree-minimal__toggle:dir(rtl) svg { transform: scaleX(-1); }
-.tree-minimal__item[aria-expanded="true"] > .tree-minimal__row .tree-minimal__toggle svg { transform: rotate(90deg); }
-.tree-minimal__icon { flex: none; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); color: var(--muted, #666e7b); }
-.tree-minimal__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tree-minimal__count { flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .86em; font-variant-numeric: tabular-nums; }
-.tree-minimal__sr, .tree-minimal__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tree-minimal__item[aria-selected="true"] > .tree-minimal__row { font-weight: 600; }
-.tree-minimal__item[aria-disabled="true"] > .tree-minimal__row { color: var(--muted, #666e7b); cursor: not-allowed; }
-.tree-minimal__item--note > .tree-minimal__row { font-style: italic; }
-.tree-minimal__check { display: inline-grid; flex: none; place-items: center; box-sizing: border-box; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--on-accent, #fff); box-shadow: var(--lift, 0 0 #0000); }
-.tree-minimal__item[aria-checked]:not([aria-checked="false"]) > .tree-minimal__row .tree-minimal__check { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
-.tree-minimal__spin { flex: none; box-sizing: border-box; width: calc(14px * var(--_k)); height: calc(14px * var(--_k)); border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: tree-minimal-spin .8s linear infinite; }
-@keyframes tree-minimal-spin { to { transform: rotate(360deg); } }
-.tree-minimal--lines .tree-minimal__group { background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) 0; }
-.tree-minimal--lines .tree-minimal__group:dir(rtl) { background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) top 0; }
-.tree-minimal--s { --_k: calc(.875 * var(--density, 1)); --_fs: 13px; }
-.tree-minimal--l { --_k: calc(1.125 * var(--density, 1)); --_fs: 15px; }
-.tree-minimal { --_r: 0px; }
-.tree-minimal__item[aria-selected="true"] > .tree-minimal__row { color: var(--accent, #2f62e8); }
-.tree-minimal__item[aria-selected="true"] > .tree-minimal__row .tree-minimal__icon { color: inherit; }
-@media (prefers-reduced-motion: reduce) { .tree-minimal__toggle svg { transition: none; } .tree-minimal__spin { animation: none; } }
-@media (forced-colors: active) { .tree-minimal__item[aria-selected="true"] > .tree-minimal__row { outline: 2px solid Highlight; outline-offset: -2px; } .tree-minimal__item:focus-visible > .tree-minimal__row { outline: 2px dashed CanvasText; } .tree-minimal__check { border-color: CanvasText; forced-color-adjust: none; } }
 
 /* Brutalist · .tree-brutalist */
 .tree-brutalist { --_k: var(--density, 1); --_fs: 14px; --_r: calc(6px * var(--rounding, 1)); --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }

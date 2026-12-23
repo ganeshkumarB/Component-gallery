@@ -1731,12 +1731,7 @@ body:has(> .shell)::before { display: none; }
 .ov__grid { container-type: inline-size; }
 @container (min-width: 600px) {
   .ov__grid { grid-auto-flow: dense; }
-  .ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child { grid-column: span 2; }
 }
-@container (min-width: 900px) { .ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child { grid-row: span 2; } }
-.ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child .ov__canvas { flex: 1; min-height: 216px; background: transparent; }
-.ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child .ov__name { font-size: 18px; }
-.ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child .ov__spec { zoom: calc(var(--fit, .8) * 1.4); }
 :root .today :is(.today__pick, .usage) { border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel); }
 :root .today__h { color: var(--kt-ink); font-weight: 650; font-size: 14px; }
 
@@ -1820,7 +1815,6 @@ body:has(> .shell)::before { display: none; }
 :root .ov__canvas--il { padding: 0; background: transparent; }
 :root.ug-js .ov:not(.is-fit) .ov__canvas--il { animation: none; background-image: none; }
 .il { position: absolute; inset: 0; width: 320px; height: 216px; max-width: 100%; max-height: 100%; margin: auto; overflow: visible; }
-.ov__grid:not(:has(> .ov[hidden])):not([data-flat]) > .ov:first-child .il { width: 440px; height: 297px; }
 .il text { font-family: var(--ug-sans, Geist, system-ui, sans-serif); }
 .il .t-ink { fill: var(--il-ink); } .il .t-mut { fill: var(--il-mut); } .il .t-acc { fill: var(--il-acc); } .il .t-onacc { fill: var(--il-onacc); }
 .il .t-inv { fill: var(--il-inv); } .il .t-invmut { fill: color-mix(in srgb, var(--il-inv) 75%, var(--il-ink)); } .il .t-white { fill: #fff; }
@@ -2059,3 +2053,52 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 :root .head__stats a { border-radius: var(--kt-r); }
 @media (prefers-reduced-motion: reduce) { :root .ov, :root .ov:hover, :root li.ov:hover, .dv__btn, .dv__btn:hover, .dv__btn:active { transform: none; transition: none; } }
 @media (forced-colors: active) { :root .ov, :root .card, .side__kit { border: 1px solid CanvasText; } }
+
+/* ---------- Spacious (2026-12-24): fewer things on a screen, more room around them ----------
+   The gallery pages have no component list at the left: the grid is the list. It stands on component pages only, folded
+   to the group you are in, and is still the Menu sheet on narrow screens. Tiles are one size, with wide gaps. */
+@media (min-width: 1024px) {
+  .shell--wide { grid-template-columns: minmax(0, 1fr); }
+  .shell--wide > .side { display: none; }
+  .shell--wide .shell__main > :is(.page, .foot) { width: min(1240px, 100%); margin-inline: auto; }
+  :root header.nav--wide { padding-inline: max(28px, (100% - 1240px) / 2); }   /* the bar's ends sit on the page's edges */
+  .shell__main > .page { padding-top: 56px; padding-bottom: 120px; }
+  .shell--wide.shell::before { inset: 0 0 auto 40%; }
+}
+/* tiles: three across at most, 32px apart */
+.ov__grid:not([data-view="list"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px; }
+:root .ov__grid:not([data-view="list"]) > .ov { padding: 8px; }
+.ov__grid:not([data-view="list"]) .ov__canvas { min-height: 232px; }
+.dv__row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 32px; }
+/* the front page: a hero and two shelves */
+.dv__hero { margin: 40px 0 96px; }
+.dv__sec { margin-bottom: 96px; }
+.dv__h { margin-bottom: 24px; }
+.page--ov .head { margin-bottom: 28px; }
+:root .bar { margin-bottom: 20px; }
+/* a component page: the title, one line, the tabs, then the styles. The three count boxes repeated the tabs */
+:root .head__stats { display: none; }
+:root .head__base { justify-content: flex-start; margin-top: 8px; }
+.head.cph { gap: 10px; margin-bottom: 20px; }
+:root .page.page--complete .head__title { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.02; letter-spacing: -.04em; }
+@media (min-width: 1024px) { .shell__main > .page.page--complete { padding-top: 36px; } }
+/* the Styles tab already says where you are: the heading stays for screen readers and the outline */
+:root .page.page--complete .styles-grid > .pane__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root .pane__title { margin-top: 40px; }
+.styles-grid > .grid, .page--complete .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 40px 28px; }
+:root .page--complete .styles-grid > .grid { margin-top: 28px; }
+/* a style card: no shell around it. The name sits above a white, hairline canvas */
+:root .card.card--tile { padding: 0; border: 0; border-radius: 0; background: none; }
+.card--tile .card__head { min-height: 32px; padding: 0 0 8px 2px; }
+.card--tile :is(.card__open, .card__view) { display: inline-flex; align-items: center; min-height: 24px; }
+:root .card--tile > .canvas, :root .card--tile:hover > .canvas { min-height: 208px; padding: 28px 16px; border: 1px solid var(--kt-line); border-radius: var(--kt-r); transition: border-color .15s; }
+:root:not([data-theme="dark"]) .card--tile > .canvas { background-color: #ffffff; }
+:root .card--tile:hover > .canvas, :root .card--tile:focus-within > .canvas { border-color: var(--kt-line-2); }
+.card--tile.card--open:has(.card__open:focus-visible) { border-radius: var(--kt-r); outline-offset: 6px; }
+:root .card--tile > .card__more { padding: 12px 2px 0; }
+@media (max-width: 1023px) {
+  .ov__grid:not([data-view="list"]), .dv__row { gap: 20px; }
+  .dv__hero { margin: 16px 0 56px; } .dv__sec { margin-bottom: 56px; }
+  .styles-grid > .grid, .page--complete .grid { gap: 28px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { :root .card--tile > .canvas { transition: none; } }

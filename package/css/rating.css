@@ -1,4 +1,4 @@
-/* UI Gallery · Rating · 10 styles · https://gallery.ganeshuxcraft.in/rating/
+/* UI Gallery · Rating · 8 styles · https://gallery.ganeshuxcraft.in/rating/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -43,90 +43,6 @@
 .rate-classic--l { --_star: 32px; --_pad: 6px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .rate-classic__star { transition: none; } .rate-classic__option:active:not(:has(.rate-classic__input:disabled)) .rate-classic__star { scale: none; } }
 @media (forced-colors: active) { .rate-classic__star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; } .rate-classic__option:has(.rate-classic__input:checked) .rate-classic__star, .rate-classic__option:has(~ .rate-classic__option .rate-classic__input:checked) .rate-classic__star, .rate-classic__fill .rate-classic__star, .rate-classic__stars:hover:not(:has(.rate-classic__input:disabled)) .rate-classic__option:hover .rate-classic__star, .rate-classic__stars:hover:not(:has(.rate-classic__input:disabled)) .rate-classic__option:has(~ .rate-classic__option:hover) .rate-classic__star { fill: Highlight; stroke: Highlight; } .rate-classic__option { forced-color-adjust: none; border-block-end: 2px solid transparent; } .rate-classic__option:has(.rate-classic__input:checked) { border-block-end-color: Highlight; } .rate-classic__option:has(.rate-classic__input:focus-visible) { outline-color: CanvasText; } }
-
-/* Ink · .rate-ink */
-.rate-ink { --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.rate-ink__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
-.rate-ink__legend + * { clear: both; }
-.rate-ink__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.rate-ink__stars { display: inline-flex; }
-.rate-ink__option { position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: calc(4px * var(--rounding, 1)); cursor: pointer; }
-.rate-ink__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.rate-ink__text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.rate-ink__star { display: block; flex: none; box-sizing: content-box; width: var(--_star); height: var(--_star); fill: transparent; stroke: var(--muted, #666e7b); stroke-width: 1.5; stroke-linejoin: round; transition: fill .15s, stroke .15s, scale .15s; }
-.rate-ink__option:has(.rate-ink__input:checked) .rate-ink__star, .rate-ink__option:has(~ .rate-ink__option .rate-ink__input:checked) .rate-ink__star, .rate-ink__fill .rate-ink__star { fill: var(--fg, #111318); stroke: var(--fg, #111318); }
-.rate-ink__stars:hover:not(:has(.rate-ink__input:disabled)) .rate-ink__option .rate-ink__star { fill: transparent; stroke: var(--muted, #666e7b); }
-.rate-ink__stars:hover:not(:has(.rate-ink__input:disabled)) .rate-ink__option:hover .rate-ink__star, .rate-ink__stars:hover:not(:has(.rate-ink__input:disabled)) .rate-ink__option:has(~ .rate-ink__option:hover) .rate-ink__star { fill: var(--fg, #111318); stroke: var(--fg, #111318); }
-.rate-ink__option:active:not(:has(.rate-ink__input:disabled)) .rate-ink__star { scale: .85; }
-.rate-ink__option:has(.rate-ink__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
-.rate-ink__option:has(.rate-ink__input:disabled), .rate-ink__none:has(.rate-ink__input:disabled) { cursor: not-allowed; opacity: .5; }
-.rate-ink__words { color: var(--muted, #666e7b); font-size: 13px; }
-.rate-ink__word { display: none; }
-.rate-ink__row:has(.rate-ink__option:nth-child(1) .rate-ink__input:checked) .rate-ink__word:nth-child(1) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-ink__row:has(.rate-ink__option:nth-child(2) .rate-ink__input:checked) .rate-ink__word:nth-child(2) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-ink__row:has(.rate-ink__option:nth-child(3) .rate-ink__input:checked) .rate-ink__word:nth-child(3) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-ink__row:has(.rate-ink__option:nth-child(4) .rate-ink__input:checked) .rate-ink__word:nth-child(4) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-ink__row:has(.rate-ink__option:nth-child(5) .rate-ink__input:checked) .rate-ink__word:nth-child(5) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-ink__none { position: relative; display: inline-flex; align-items: center; min-height: 24px; color: var(--muted, #666e7b); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-.rate-ink__none:hover { color: var(--fg, #111318); }
-.rate-ink__none:has(.rate-ink__input:checked) { color: var(--fg, #111318); text-decoration: none; }
-.rate-ink__input:focus-visible + .rate-ink__nonetext { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(2px * var(--rounding, 1)); }
-.rate-ink__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
-.rate-ink__hint--error { color: var(--danger, #b42318); font-weight: 500; }
-.rate-ink:has(.rate-ink__hint--error) .rate-ink__star { stroke: var(--danger, #b42318); }
-.rate-ink--display { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.rate-ink__meter { position: relative; display: inline-flex; flex: none; }
-.rate-ink__track, .rate-ink__fill { display: flex; }
-.rate-ink__meter .rate-ink__star { padding: var(--_pad); }
-.rate-ink__fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--_v) / 5 * 100%); overflow: hidden; }
-.rate-ink__value { font-weight: 700; font-variant-numeric: tabular-nums; }
-.rate-ink__count { color: var(--muted, #666e7b); }
-.rate-ink--s { --_star: 18px; --_pad: 3px; font-size: 13px; }
-.rate-ink--l { --_star: 32px; --_pad: 6px; font-size: 16px; }
-@media (prefers-reduced-motion: reduce) { .rate-ink__star { transition: none; } .rate-ink__option:active:not(:has(.rate-ink__input:disabled)) .rate-ink__star { scale: none; } }
-@media (forced-colors: active) { .rate-ink__star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; } .rate-ink__option:has(.rate-ink__input:checked) .rate-ink__star, .rate-ink__option:has(~ .rate-ink__option .rate-ink__input:checked) .rate-ink__star, .rate-ink__fill .rate-ink__star, .rate-ink__stars:hover:not(:has(.rate-ink__input:disabled)) .rate-ink__option:hover .rate-ink__star, .rate-ink__stars:hover:not(:has(.rate-ink__input:disabled)) .rate-ink__option:has(~ .rate-ink__option:hover) .rate-ink__star { fill: Highlight; stroke: Highlight; } .rate-ink__option { forced-color-adjust: none; border-block-end: 2px solid transparent; } .rate-ink__option:has(.rate-ink__input:checked) { border-block-end-color: Highlight; } .rate-ink__option:has(.rate-ink__input:focus-visible) { outline-color: CanvasText; } }
-
-/* Accent · .rate-accent */
-.rate-accent { --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
-.rate-accent__legend { float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }
-.rate-accent__legend + * { clear: both; }
-.rate-accent__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.rate-accent__stars { display: inline-flex; }
-.rate-accent__option { position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: calc(4px * var(--rounding, 1)); cursor: pointer; }
-.rate-accent__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.rate-accent__text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.rate-accent__star { display: block; flex: none; box-sizing: content-box; width: var(--_star); height: var(--_star); fill: transparent; stroke: var(--muted, #666e7b); stroke-width: 1.5; stroke-linejoin: round; transition: fill .15s, stroke .15s, scale .15s; }
-.rate-accent__option:has(.rate-accent__input:checked) .rate-accent__star, .rate-accent__option:has(~ .rate-accent__option .rate-accent__input:checked) .rate-accent__star, .rate-accent__fill .rate-accent__star { fill: var(--accent, #2f62e8); stroke: var(--accent, #2f62e8); }
-.rate-accent__stars:hover:not(:has(.rate-accent__input:disabled)) .rate-accent__option .rate-accent__star { fill: transparent; stroke: var(--muted, #666e7b); }
-.rate-accent__stars:hover:not(:has(.rate-accent__input:disabled)) .rate-accent__option:hover .rate-accent__star, .rate-accent__stars:hover:not(:has(.rate-accent__input:disabled)) .rate-accent__option:has(~ .rate-accent__option:hover) .rate-accent__star { fill: var(--accent, #2f62e8); stroke: var(--accent, #2f62e8); }
-.rate-accent__option:active:not(:has(.rate-accent__input:disabled)) .rate-accent__star { scale: .85; }
-.rate-accent__option:has(.rate-accent__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
-.rate-accent__option:has(.rate-accent__input:disabled), .rate-accent__none:has(.rate-accent__input:disabled) { cursor: not-allowed; opacity: .5; }
-.rate-accent__words { color: var(--muted, #666e7b); font-size: 13px; }
-.rate-accent__word { display: none; }
-.rate-accent__row:has(.rate-accent__option:nth-child(1) .rate-accent__input:checked) .rate-accent__word:nth-child(1) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-accent__row:has(.rate-accent__option:nth-child(2) .rate-accent__input:checked) .rate-accent__word:nth-child(2) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-accent__row:has(.rate-accent__option:nth-child(3) .rate-accent__input:checked) .rate-accent__word:nth-child(3) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-accent__row:has(.rate-accent__option:nth-child(4) .rate-accent__input:checked) .rate-accent__word:nth-child(4) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-accent__row:has(.rate-accent__option:nth-child(5) .rate-accent__input:checked) .rate-accent__word:nth-child(5) { display: inline; color: var(--fg, #111318); font-weight: 600; }
-.rate-accent__none { position: relative; display: inline-flex; align-items: center; min-height: 24px; color: var(--muted, #666e7b); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-.rate-accent__none:hover { color: var(--fg, #111318); }
-.rate-accent__none:has(.rate-accent__input:checked) { color: var(--fg, #111318); text-decoration: none; }
-.rate-accent__input:focus-visible + .rate-accent__nonetext { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: calc(2px * var(--rounding, 1)); }
-.rate-accent__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
-.rate-accent__hint--error { color: var(--danger, #b42318); font-weight: 500; }
-.rate-accent:has(.rate-accent__hint--error) .rate-accent__star { stroke: var(--danger, #b42318); }
-.rate-accent--display { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.rate-accent__meter { position: relative; display: inline-flex; flex: none; }
-.rate-accent__track, .rate-accent__fill { display: flex; }
-.rate-accent__meter .rate-accent__star { padding: var(--_pad); }
-.rate-accent__fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--_v) / 5 * 100%); overflow: hidden; }
-.rate-accent__value { font-weight: 700; font-variant-numeric: tabular-nums; }
-.rate-accent__count { color: var(--muted, #666e7b); }
-.rate-accent--s { --_star: 18px; --_pad: 3px; font-size: 13px; }
-.rate-accent--l { --_star: 32px; --_pad: 6px; font-size: 16px; }
-@media (prefers-reduced-motion: reduce) { .rate-accent__star { transition: none; } .rate-accent__option:active:not(:has(.rate-accent__input:disabled)) .rate-accent__star { scale: none; } }
-@media (forced-colors: active) { .rate-accent__star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; } .rate-accent__option:has(.rate-accent__input:checked) .rate-accent__star, .rate-accent__option:has(~ .rate-accent__option .rate-accent__input:checked) .rate-accent__star, .rate-accent__fill .rate-accent__star, .rate-accent__stars:hover:not(:has(.rate-accent__input:disabled)) .rate-accent__option:hover .rate-accent__star, .rate-accent__stars:hover:not(:has(.rate-accent__input:disabled)) .rate-accent__option:has(~ .rate-accent__option:hover) .rate-accent__star { fill: Highlight; stroke: Highlight; } .rate-accent__option { forced-color-adjust: none; border-block-end: 2px solid transparent; } .rate-accent__option:has(.rate-accent__input:checked) { border-block-end-color: Highlight; } .rate-accent__option:has(.rate-accent__input:focus-visible) { outline-color: CanvasText; } }
 
 /* Hearts · .rate-hearts */
 .rate-hearts { --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }

@@ -1,0 +1,26 @@
+/* UI Gallery · Date pickers · Split field · https://gallery.ganeshuxcraft.in/datepicker/#look-split-field */
+.date-split-field { box-sizing: border-box; width: min(100%, 300px); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.date-split-field__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
+.date-split-field__box { display: flex; align-items: flex-end; gap: 6px; padding: 8px 14px 10px; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.date-split-field__box:hover { border-color: var(--fg, #111318); }
+.date-split-field__box:focus-within { border-color: var(--accent, #2f62e8); }
+.date-split-field__part { display: grid; gap: 2px; }
+.date-split-field__cap { color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.date-split-field__input { box-sizing: border-box; width: 46px; height: 36px; padding: 0 4px; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.date-split-field__part--year .date-split-field__input { width: 72px; }
+.date-split-field__input::placeholder { color: var(--muted, #666e7b); font-weight: 400; }
+.date-split-field__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.date-split-field__input:user-invalid { color: var(--danger, #b42318); text-decoration: underline; text-underline-offset: 4px; }
+.date-split-field__sep { padding-bottom: 6px; color: var(--muted, #666e7b); font-size: 20px; }
+.date-split-field__done { margin-inline-start: auto; margin-bottom: 9px; color: var(--success, #067647); opacity: 0; scale: .4; transition: opacity .15s, scale .15s; }
+.date-split-field__box:not(:has(.date-split-field__input:invalid)) .date-split-field__done { opacity: 1; scale: 1; transition: opacity .2s, scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.date-split-field__hint, .date-split-field__error { margin: 6px 0 0; font-size: 13px; }
+.date-split-field__hint { color: var(--muted, #666e7b); }
+.date-split-field__error { display: none; color: var(--danger, #b42318); }
+.date-split-field:has(.date-split-field__input:user-invalid) .date-split-field__error { display: block; }
+.date-split-field:has(.date-split-field__input:user-invalid) .date-split-field__hint { display: none; }
+.date-split-field:has(.date-split-field__input:user-invalid) .date-split-field__box { border-color: var(--danger, #b42318); }
+.date-split-field__input:disabled { cursor: not-allowed; }
+.date-split-field__box:has(.date-split-field__input:disabled) { border-style: dashed; opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .date-split-field__done, .date-split-field__box:not(:has(.date-split-field__input:invalid)) .date-split-field__done { transition: none; } }
+@media (forced-colors: active) { :is(.date-split-field, [class*="date-split-field__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.date-split-field, [class*="date-split-field__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.date-split-field, [class*="date-split-field__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.date-split-field, [class*="date-split-field__"]):focus-visible, :is(.date-split-field, [class*="date-split-field__"]) :focus-visible, :is(.date-split-field, [class*="date-split-field__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

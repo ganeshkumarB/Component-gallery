@@ -1,0 +1,19 @@
+/* UI Gallery · Selects & comboboxes · Joined pair · https://gallery.ganeshuxcraft.in/select/#look-joined-pair */
+.select-joined-pair { box-sizing: border-box; width: min(100%, 300px); min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.select-joined-pair__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
+.select-joined-pair__group { display: grid; }
+.select-joined-pair__cell { position: relative; display: block; height: 56px; box-sizing: border-box; border: 1.5px solid var(--muted, #666e7b); background: var(--bg, #fff); cursor: pointer; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.select-joined-pair__cell:first-child { border-radius: calc(12px * var(--rounding, 1)) calc(12px * var(--rounding, 1)) 0 0; }
+.select-joined-pair__cell + .select-joined-pair__cell { margin-top: -1.5px; border-radius: 0 0 calc(12px * var(--rounding, 1)) calc(12px * var(--rounding, 1)); }
+.select-joined-pair__cell:hover { z-index: 1; border-color: var(--fg, #111318); }
+.select-joined-pair__cell:has(.select-joined-pair__field:focus-visible) { z-index: 2; border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.select-joined-pair__cap { position: absolute; z-index: 1; top: 7px; inset-inline-start: 12px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; pointer-events: none; }
+.select-joined-pair__field { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; padding-block: 24px 6px; padding-inline: 12px 36px; border: 0; border-radius: inherit; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 15px; font-weight: 500; appearance: none; cursor: pointer; outline: none; }
+.select-joined-pair__field option { color: var(--fg, #111318); background: var(--bg, #fff); }
+.select-joined-pair__caret { position: absolute; inset-inline-end: 12px; top: 50%; margin-top: -8px; color: var(--muted, #666e7b); pointer-events: none; transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
+.select-joined-pair__cell:hover .select-joined-pair__caret { translate: 0 2px; }
+.select-joined-pair__cell:has(.select-joined-pair__field:disabled) { border-style: dashed; cursor: not-allowed; }
+.select-joined-pair__field:disabled { color: var(--muted, #666e7b); cursor: not-allowed; }
+.select-joined-pair__hint { margin: 6px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .select-joined-pair__cell, .select-joined-pair__caret { transition: none; } .select-joined-pair__cell:hover .select-joined-pair__caret { translate: none; } }
+@media (forced-colors: active) { :is(.select-joined-pair, [class*="select-joined-pair__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.select-joined-pair, [class*="select-joined-pair__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.select-joined-pair, [class*="select-joined-pair__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.select-joined-pair, [class*="select-joined-pair__"]):focus-visible, :is(.select-joined-pair, [class*="select-joined-pair__"]) :focus-visible, :is(.select-joined-pair, [class*="select-joined-pair__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }

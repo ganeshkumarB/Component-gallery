@@ -1,0 +1,21 @@
+/* UI Gallery · Sliders · Level bar · https://gallery.ganeshuxcraft.in/slider/#look-level */
+.slider-level { --_b: 0; --_to: to right; --_fill: var(--fg, #111318); --_rail: color-mix(in srgb, var(--muted, #666e7b) 22%, var(--bg, #fff)); display: grid; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
+.slider-level:dir(rtl) { --_to: to left; }
+.slider-level__label { display: grid; gap: 8px; }
+.slider-level__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.slider-level__name, .slider-level__value { font-weight: 600; }
+.slider-level__value { font-variant-numeric: tabular-nums; }
+.slider-level__control { position: relative; display: block; height: 44px; border-radius: calc(14px * var(--rounding, 1)); overflow: hidden; background: linear-gradient(var(--_to), var(--_fill) calc(var(--_b) * 1%), var(--_rail) 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted, #666e7b) 75%, var(--bg, #fff)); transition: scale .45s cubic-bezier(.34, 1.8, .64, 1); }
+.slider-level__icon { position: absolute; z-index: 1; inset-inline-start: 14px; top: 50%; margin-top: -9px; color: #fff; mix-blend-mode: difference; pointer-events: none; }
+.slider-level__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: pointer; }
+.slider-level__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-level__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-level__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 44px; border: 0; border-radius: 0; background: transparent; box-shadow: none }
+.slider-level__input::-moz-range-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 44px; border: 0; border-radius: 0; background: transparent; box-shadow: none }
+.slider-level__input:focus-visible { outline: none; }
+.slider-level__control:has(.slider-level__input:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.slider-level__control:has(.slider-level__input:active) { scale: 1.02 1.1; transition: scale .12s ease-out; }
+.slider-level:has(.slider-level__input:disabled) { opacity: .5; }
+.slider-level__input:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .slider-level__control, .slider-level__control:has(.slider-level__input:active) { scale: none; transition: none; } }
+@media (forced-colors: active) { .slider-level { --_fill: Highlight; --_rail: Canvas; } .slider-level__control { forced-color-adjust: none; outline: 1px solid CanvasText; } .slider-level__icon { display: none; } }

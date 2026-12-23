@@ -368,7 +368,7 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{rel}components/"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
-        f'<details class="side__grp" open><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
+        f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
         for label, items in groups)
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
             "".join(f'<li class="side__sheet">{explink(*e)}</li>' for e in EXPLORE) + "</ul></nav>")
@@ -382,7 +382,7 @@ def sidebar(rel, comps, current=None):
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
     is_comp = any(c["slug"] == current for c in comps)
-    return f'''<header class="nav{" nav--rail" if is_comp else ""}">
+    return f'''<header class="nav{" nav--rail" if is_comp else " nav--wide"}">
   <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
@@ -393,7 +393,7 @@ def sidebar(rel, comps, current=None):
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="ug-side" data-menu>{ico("menu", "ico nav__open")}{ico("x", "ico nav__shut")}<span>Menu</span></button>
   </div>
 </header>
-<div class="shell">
+<div class="shell{"" if is_comp else " shell--wide"}">
 <div class="side" id="ug-side">
   {menu}
   <nav class="side__nav" aria-label="Components">{nav}</nav>
@@ -935,7 +935,7 @@ def overview_page(comps):
 '''
 
 
-FEATURED = ["button", "datepicker", "rating", "table", "palette", "toggle"]   # the first is drawn large (2 x 2); five more fill three rows of three
+FEATURED = ["button", "datepicker", "rating", "table", "palette", "toggle"]   # two rows of three, all the same size
 
 
 def recent(comps, n=4):
@@ -959,10 +959,6 @@ def discover_page(comps):
     grp = lambda c: group_of.get(c["slug"], "Other").lower()
     featured = "\n  ".join(overview_tile(by[x], grp(by[x])) for x in FEATURED if x in by)
     new = "\n  ".join(overview_tile(c, grp(c)) for c in recent(order))
-    most = "".join(f'<li><a href="{c["slug"]}/"><span class="dv__rank-i">{i + 1}</span><span class="dv__rank-n">{esc(short(c))}</span><span class="dv__rank-c">{len(c["styles"])} styles</span>{ico("chev")}</a></li>'
-                   for i, c in enumerate(sorted(order, key=lambda c: -len(c["styles"]))[:5]))
-    names = esc(json.dumps({c["slug"]: short(c) for c in order}, separators=(",", ":")))
-    today = TODAY_BLOCK.format(today=esc(json.dumps(today_list(order), separators=(",", ":"))), names=names)
     groups = json.dumps([label.lower() for label, _ in GROUPS])
     title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
     extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
@@ -974,7 +970,7 @@ def discover_page(comps):
       <p class="head__eyebrow">Release {VERSION} · MIT licence</p>
       <h1 class="head__title">{total} copy-paste UI styles for {len(order)} components.</h1>
       <p class="head__blurb">HTML and CSS you paste into any product. Every style comes with its states, edge cases and accessibility notes.</p>
-      <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="changelog/">See what's new</a></p>
+      <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="ui-gallery-kit.zip" download>{ico("download")}Download the kit</a></p>
     </div>
   </section>
   <section class="dv__sec" aria-labelledby="dv-featured">
@@ -983,23 +979,11 @@ def discover_page(comps):
   {featured}
     </ul>
   </section>
-{today}
   <section class="dv__sec" aria-labelledby="dv-new">
     <div class="dv__h"><h2 id="dv-new">Recently added</h2><a href="changelog/">Changelog{ico("chev")}</a></div>
     <ul class="dv__row" aria-labelledby="dv-new">
   {new}
     </ul>
-  </section>
-  <section class="dv__sec dv__two">
-    <div>
-      <div class="dv__h"><h2 id="dv-most">Most styles</h2></div>
-      <ol class="dv__rank" aria-labelledby="dv-most">{most}</ol>
-    </div>
-    <div class="dv__tiles">
-      <a class="dv__tile" href="templates/">{ico("g-templates")}<span class="dv__tile-h">Templates</span><span class="dv__tile-p">{len(templates.TEMPLATES)} whole pages built from the looks</span></a>
-      <a class="dv__tile" href="icons/">{ico("g-icons")}<span class="dv__tile-h">Icons</span><span class="dv__tile-p">{len(icons.icons()):,} icons in {len(icons.STYLES)} styles</span></a>
-      <a class="dv__tile" href="mascots/">{ico("g-mascots")}<span class="dv__tile-h">Mascots</span><span class="dv__tile-p">Sunny and Puppy, live</span></a>
-    </div>
   </section>
 </main>
 {footer(rel)}

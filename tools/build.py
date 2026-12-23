@@ -910,7 +910,7 @@ def overview_page(comps):
     <div class="bar__chips" role="group" aria-label="Group">{chips}<button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" hidden>{ico("star")}Favourites<span class="chip__n" data-ov-favn>0</span></button></div>
     <div class="bar__right ovt">
       <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components" aria-label="Filter components by name" autocomplete="off" spellcheck="false"></label>
-      <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort aria-label="Sort components">
+      <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort>
         <option value="group">By group</option><option value="az">A to Z</option><option value="styles">Most styles</option>
       </select>{ico("down")}</label>
       <div class="ovt__view" role="group" aria-label="View">

@@ -124,6 +124,9 @@ D["colorpicker"] = ('<defs><linearGradient id="il-cp-h" x2="1"><stop offset="0" 
                     '<rect x="104" y="52" width="112" height="70" rx="8" fill="url(#il-cp-h)"/><rect x="104" y="52" width="112" height="70" rx="8" fill="url(#il-cp-v)"/>'
                     '<rect x="104" y="132" width="112" height="8" rx="4" fill="url(#il-cp-r)"/>'
                     + Ci(186, 74, 6, "f-none s-white") + Ci(178, 136, 6, "f-white s-edge") + R(104, 150, 18, 18, 5, "f-acc") + T(130, 164, "#3846E0", 12, 500, "t-ink", "start"))
+D["password"] = (R(88, 70, 144, 38, 9, "f-panel s-acc2") + "".join(Ci(104 + i * 12, 89, 3.5, "f-ink") for i in range(7)) + T(220, 93, "Show", 11, 600, "t-acc", "end")
+                 + "".join(R(88 + i * 37.3, 118, 32, 5, 2.5, "f-ok" if i < 3 else "f-quiet") for i in range(4)) + T(88, 142, "Strong", 11, 600, "t-ok", "start")
+                 + T(232, 142, "3 of 4 rules", 11, 400, "t-mut", "end"))
 D["checkbox"] = box(120, 86, True) + T(146, 100, "Email", 13, 500, "t-ink", "start") + box(120, 116, False) + T(146, 130, "SMS", 13, 400, "t-mut", "start")
 D["radio"] = (Ci(129, 95, 9, "f-acc") + Ci(129, 95, 3.5, "f-white") + T(146, 100, "Monthly", 13, 500, "t-ink", "start") + Ci(129, 125, 8.5, "f-panel s-edge2")
               + T(146, 130, "Yearly", 13, 400, "t-mut", "start"))
@@ -178,6 +181,8 @@ D["loader"] = (Ci(124, 108, 12, "f-none s-quiet") + Pa("M124 96a12 12 0 0 1 12 1
                + T(150, 132, "Uploading…", 11, 500, "t-mut", "start"))
 D["meter"] = (T(92, 94, "Storage", 12, 600, "t-ink", "start") + T(228, 94, "7.2 of 10 GB", 11, 400, "t-mut", "end") + R(92, 104, 136, 10, 5, "f-quiet")
               + R(92, 104, 98, 10, 5, "f-acc") + T(92, 134, "72% used", 11, 500, "t-mut", "start"))
+D["countdown"] = ("".join(R(84 + i * 54, 74, 44, 48, 9, "f-panel s-edge2") + T(106 + i * 54, 106, n, 20, 700) + T(106 + i * 54, 138, l, 10, 500, "t-mut")
+                          for i, (n, l) in enumerate((("02", "days"), ("14", "hours"), ("36", "min")))) + T(160, 164, "Ends 4 Mar, 18:00", 11, 500, "t-mut"))
 D["empty"] = (Ci(160, 78, 20, "f-quiet") + Pa("M151 78h18M160 69v18", "s-ink") + T(160, 122, "No projects yet", 13, 700) + T(160, 140, "Create one to get started.", 11, 400, "t-mut")
               + btn(118, 152, 84, 28, "New project", "ink", 11))
 

@@ -87,8 +87,22 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     if (r && r.value !== id) { r.value = id; r.dispatchEvent(new Event("change", { bubbles: true })); }
     var was = view.hidden; grid.hidden = true; view.hidden = false; lastLook = id;
     scope(id);
-    if (was && !quiet) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } (bar || view).scrollIntoView({ block: "start" }); }
+    if (was && !quiet) { var t = $("[data-insp-title]"); if (t) { t.focus({ preventScroll: true }); } window.scrollTo(0, 0); }  /* the page head is hidden while a look is open, so the top of the page is the playground; scrolling the sticky tab bar into view left the toolbar under it */
   };
+  /* playground: the component list can step aside for a wider canvas (kept in this browser) */
+  (function () {
+    var tg = $("[data-side-toggle]"), lab = $("[data-side-label]"); if (!tg) return;
+    function set(off, quiet) {
+      document.documentElement.classList.toggle("side-off", off);
+      tg.setAttribute("aria-expanded", String(!off));
+      if (lab) lab.textContent = off ? "Show component list" : "Hide component list";
+      try { localStorage.setItem("ug-side-off", off ? "1" : ""); } catch (e) {}
+      if (!quiet) window.dispatchEvent(new Event("resize"));
+    }
+    var off0 = false; try { off0 = localStorage.getItem("ug-side-off") === "1"; } catch (e) {}
+    set(off0, true);
+    tg.addEventListener("click", function () { set(tg.getAttribute("aria-expanded") === "true"); });
+  })();
   var closeLook = function (quiet) {
     if (!view || !grid) return;
     var was = !view.hidden; view.hidden = true; grid.hidden = false;

@@ -1942,3 +1942,26 @@ body:has(> .shell)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ov__fav, .ovt__view button { transition: none; } }
 @media (forced-colors: active) { .ovt__view button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .ov__fav[aria-pressed="true"] { color: Highlight; } }
+
+/* ---------- Playground (redesign phase 4, 2026-12-23) ----------
+   The open look: component list (can step aside) · canvas with its toolbar and code · controls panel.
+   The inspector engine is unchanged; this is its frame. */
+.insp-back__side { display: inline-flex; align-items: center; gap: 6px; height: 30px; margin-left: auto; padding: 0 10px; border: 1px solid var(--kt-line-2); border-radius: 8px; background: var(--kt-panel); color: var(--kt-ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .18s; }
+.insp-back__side:hover { background: var(--kt-panel-2); }
+.insp-back__side:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.insp-back__side[aria-expanded="false"] { background: var(--kt-panel-2); }
+.insp-back__side .ico { width: 14px; height: 14px; }
+:root .insp { border-color: var(--kt-line); border-radius: 18px; }
+:root .insp__bar { padding: 10px 12px 10px 18px; border-color: var(--kt-line); }
+:root .insp__name { font-size: 15px; font-weight: 650; }
+:root .insp__panel { border-color: var(--kt-line); }
+:root .insp__codebar > .act { border-color: transparent; background: var(--kt-acc); color: var(--kt-on-acc); font-weight: 600; }
+:root .insp__codebar > .act:hover { background: color-mix(in srgb, var(--kt-acc) 88%, #000); }
+:root[data-theme="dark"] .insp__codebar > .act:hover { background: color-mix(in srgb, var(--kt-acc) 88%, #fff); }
+@media (min-width: 1024px) {
+  .insp-view .insp__canvas { min-height: max(360px, calc(100dvh - 470px)); }
+  :root.side-off body:has([data-insp-view]:not([hidden])) .shell { grid-template-columns: minmax(0, 1fr); }
+  :root.side-off body:has([data-insp-view]:not([hidden])) .side { display: none; }
+}
+@media (max-width: 1023px) { .insp-back__side { display: none; } }
+@media (prefers-reduced-motion: reduce) { .insp-back__side { transition: none; } }

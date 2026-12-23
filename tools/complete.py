@@ -344,7 +344,8 @@ def page(comp, comps, B):
                if js else "")
     # the open style's row: the way back to the grid and its name. It sits above the tabs, which are then about that style.
     back_row = (f'<div class="insp-back" data-sel-row hidden><a class="insp-back__link" href="#looks" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a>'
-                f'<span class="insp-back__hint">Esc</span><span class="insp-back__sel"><b data-sel-name></b><span data-sel-fam></span></span></div>')
+                f'<span class="insp-back__hint">Esc</span><span class="insp-back__sel"><b data-sel-name></b><span data-sel-fam></span></span>'
+                f'<button class="insp-back__side" type="button" data-side-toggle aria-expanded="true" aria-controls="ug-side">{ico("rows")}<span data-side-label>Hide component list</span></button></div>')
     inspector = f'''<div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">

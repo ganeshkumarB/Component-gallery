@@ -1841,3 +1841,50 @@ body:has(> .shell)::before { display: none; }
 .il .sh { filter: drop-shadow(0 2px 4px rgb(17 17 20 / .10)); } .il .sh2 { filter: drop-shadow(0 8px 14px rgb(17 17 20 / .22)); }
 :root[data-theme="dark"] .il .sh, :root[data-theme="dark"] .il .sh2 { filter: drop-shadow(0 6px 12px rgb(0 0 0 / .5)); }
 @media (forced-colors: active) { .il .sh, .il .sh2 { filter: none; } }
+
+/* ---------- Discover: the front page (redesign phase 2, 2026-12-23) ----------
+   Hero with the gallery's numbers, a featured bento (the .ov tiles), Component of the day, the newest components,
+   the components with most styles, and doors to Templates, Icons and Mascots. Frame tokens only. */
+.dv__hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px 48px; align-items: end; margin: 8px 0 40px; }
+:root .page--home .head__title { max-width: 14ch; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+:root .page--home .head__blurb { max-width: 46ch; margin: 14px 0 0; font-size: 18px; line-height: 1.5; }
+.dv__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.dv__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 20px; border: 1px solid var(--kt-line-2); border-radius: 12px; background: var(--kt-panel); color: var(--kt-ink); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; transition: background-color .18s, border-color .18s, transform .18s; }
+.dv__btn:hover { background: var(--kt-panel-2); }
+.dv__btn:active { transform: scale(.98); }
+.dv__btn--p { border-color: transparent; background: var(--kt-acc); color: var(--kt-on-acc); }
+.dv__btn--p:hover { background: color-mix(in srgb, var(--kt-acc) 88%, #000); }
+:root[data-theme="dark"] .dv__btn--p:hover { background: color-mix(in srgb, var(--kt-acc) 88%, #fff); }
+.dv__btn .ico { width: 16px; height: 16px; }
+.dv__btn:focus-visible, .dv__h a:focus-visible, .dv__rank a:focus-visible, .dv__tile:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.dv__stats { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border: 1px solid var(--kt-line); border-radius: 18px; background: var(--kt-panel); list-style: none; overflow: hidden; }
+.dv__stats li { display: grid; gap: 2px; padding: 18px 22px; border-right: 1px solid var(--kt-line); border-bottom: 1px solid var(--kt-line); }
+.dv__stats li:nth-child(2n) { border-right: 0; }
+.dv__stats li:nth-last-child(-n+2) { border-bottom: 0; }
+.dv__stats b { color: var(--kt-ink); font-size: 32px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.dv__stats span { color: var(--kt-mut); font-size: 13px; }
+.dv__sec { margin: 0 0 40px; }
+.dv__h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; }
+.dv__h h2 { margin: 0; color: var(--kt-ink); font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+.dv__h a { display: inline-flex; align-items: center; gap: 2px; min-height: 24px; margin-left: auto; color: var(--kt-acc-text); font-size: 14px; font-weight: 550; text-decoration: none; }
+.dv__h a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dv__h a .ico { width: 14px; height: 14px; }
+.dv__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.page--home .today { margin-bottom: 40px; }
+.dv__two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 16px 24px; align-items: start; }
+.dv__rank { display: grid; gap: 1px; margin: 0; padding: 6px; border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel); list-style: none; }
+.dv__rank a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 9px; color: var(--kt-ink); text-decoration: none; transition: background-color .18s; }
+.dv__rank a:hover { background: var(--kt-panel-2); }
+.dv__rank-i { width: 20px; color: var(--kt-mut); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dv__rank-n { flex: 1; font-weight: 550; }
+.dv__rank-c { color: var(--kt-mut); font-size: 13px; }
+.dv__rank .ico { width: 14px; height: 14px; color: var(--kt-mut); }
+.dv__tiles { display: grid; gap: 12px; margin-top: 43px; }
+.dv__tile { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel-2); color: var(--kt-ink); text-decoration: none; transition: border-color .18s, transform .18s; }
+.dv__tile:hover { border-color: var(--kt-line-2); transform: translateY(-2px); }
+.dv__tile .ico { grid-row: span 2; width: 22px; height: 22px; color: var(--kt-acc-text); }
+.dv__tile-h { font-weight: 650; font-size: 16px; }
+.dv__tile-p { color: var(--kt-mut); font-size: 14px; }
+@media (max-width: 900px) { .dv__hero, .dv__two { grid-template-columns: minmax(0, 1fr); } .dv__tiles { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .dv__btn, .dv__rank a, .dv__tile { transition: none; } .dv__btn:active, .dv__tile:hover { transform: none; } }
+@media (forced-colors: active) { .dv__btn--p { border-color: ButtonText; } }

@@ -59,7 +59,8 @@
   "use strict";
   var box = document.querySelector("[data-today]"); if (!box) return;
   var list = []; try { list = JSON.parse(box.dataset.today); } catch (e) {}
-  var names = {}; document.querySelectorAll(".ov__name").forEach(function (a) { names[a.getAttribute("href").replace(/\/$/, "")] = a.textContent; });
+  var names = {}; try { names = JSON.parse(box.dataset.names || "{}"); } catch (e) {}
+  document.querySelectorAll(".ov__name").forEach(function (a) { names[a.getAttribute("href").replace(/\/$/, "")] = a.textContent; });
   if (list.length) {
     var d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), p = list[day % list.length];
     var frame = box.querySelector("[data-today-frame]"), f = document.createElement("iframe");

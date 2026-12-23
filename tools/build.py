@@ -5,7 +5,8 @@
     python3 tools/build.py button     # one component (plus the entry redirect)
 
 Reads styles/*.py (see styles/SCHEMA.md) and src/ (frame CSS, JS, fonts). Output:
-    docs/index.html                   the overview: every component as a tile, filtered by group
+    docs/index.html                   Discover, the front page
+    docs/components/index.html        the component browser: every component as a tile, filtered by group
     docs/<slug>/index.html            one page per component
     docs/<slug>/styles.css            every style of that component, copy-ready
     docs/assets/…                     frame assets
@@ -321,10 +322,10 @@ def topbar(rel, comps, current):
         return ""
     home = rel or "./"
     sep = ico("chev", "ico top__sep")
-    crumbs = [f'<a href="{home}">Components</a>']
+    crumbs = [f'<a href="{rel}components/">Components</a>']
     g = group_of(current)
     if g:
-        crumbs.append(f'<a href="{home}#{g.lower()}">{esc(g)}</a>')
+        crumbs.append(f'<a href="{rel}components/#{g.lower()}">{esc(g)}</a>')
     crumbs.append(f'<span aria-current="page">{esc(comp["name"])}</span>')
     return f'<div class="top"><nav class="top__crumbs" aria-label="Breadcrumb">{sep.join(crumbs)}</nav></div>'
 
@@ -335,7 +336,7 @@ def sidebar(rel, comps, current=None):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": home, "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "collection": f"{rel}collection/",
+    hrefs = {"components": f"{rel}components/", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "collection": f"{rel}collection/",
              "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/"}
     SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "collection": "star"}
     def seclink(k, name):
@@ -362,7 +363,7 @@ def sidebar(rel, comps, current=None):
     if rest:
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
-    nav = f'<ul class="side__top"><li><a href="{home}"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
+    nav = f'<ul class="side__top"><li><a href="{rel}components/"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
         for label, items in groups)
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
@@ -378,7 +379,7 @@ def sidebar(rel, comps, current=None):
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
     is_comp = any(c["slug"] == current for c in comps)
     return f'''<header class="nav{" nav--rail" if is_comp else ""}">
-  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, all components">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
+  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
@@ -508,6 +509,7 @@ def search_index(comps):
     out = []
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
+    add("Page", "Components", None, "components/", "all components library browse groups " + " ".join(g for g, _ in GROUPS))
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
     add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
     for t in templates.TEMPLATES:
@@ -834,14 +836,14 @@ def overview_css(comps):
     return "\n".join(out) + "\n"
 
 
-def overview_tile(c, group):
+def overview_tile(c, group, rel=""):
     """A home tile: the component's illustration (tools/illus.py), not a live look; its page shows the real ones."""
     if c["slug"] not in illus.D:
         sys.exit(f'build: {c["slug"]} has no home illustration; add one to tools/illus.py')
     tone = illus.TONE.get(c["slug"])
     return (f'<li class="ov" data-group="{group}"{f' data-tone="{tone}"' if tone else ""}>\n'
             f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>\n'
-            f'    <p class="ov__foot"><a class="ov__name" href="{c["slug"]}/">{esc(short(c))}</a>'
+            f'    <p class="ov__foot"><a class="ov__name" href="{rel}{c["slug"]}/">{esc(short(c))}</a>'
             f'<span class="ov__n">{len(c["styles"])}<span class="ov__unit"> styles</span></span></p>\n  </li>')
 
 
@@ -855,26 +857,7 @@ def today_list(order):
     return out
 
 
-def overview_page(comps):
-    rel = ""
-    total = sum(len(c["styles"]) for c in comps)
-    group_of = {x: label for label, sl in GROUPS for x in sl}
-    by = {c["slug"]: c for c in comps}
-    order = [by[x] for _, sl in GROUPS for x in sl if x in by] + [c for c in comps if c["slug"] not in group_of]
-    counts = {label: sum(1 for c in order if group_of.get(c["slug"]) == label) for label, _ in GROUPS}
-    chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
-        f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
-        for label, _ in GROUPS if counts[label])
-    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower()) for c in order)
-    title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
-    extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
-    return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
-  <section class="head">
-    <p class="head__eyebrow">Library</p>
-    <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
-    <p class="head__blurb">{total} styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered. Pick one to see its looks, states and edge cases.</p>
-  </section>
-  <section class="today" aria-label="Today" data-today="{esc(json.dumps(today_list(order), separators=(",", ":")))}">
+TODAY_BLOCK = '''  <section class="today" aria-label="Today" data-today="{today}" data-names="{names}">
     <div class="today__pick">
       <h2 class="today__h">Component of the day</h2>
       <div class="today__frame" data-today-frame></div>
@@ -888,6 +871,31 @@ def overview_page(comps):
       </div>
       <p class="usage__foot">Counted on this device, never sent. <button class="link" type="button" data-usage-clear>Clear</button></p>
     </div>
+  </section>'''
+
+
+def ordered(comps):
+    group_of = {x: label for label, sl in GROUPS for x in sl}
+    by = {c["slug"]: c for c in comps}
+    return [by[x] for _, sl in GROUPS for x in sl if x in by] + [c for c in comps if c["slug"] not in group_of], group_of
+
+
+def overview_page(comps):
+    """docs/components/index.html: the component browser, every component as a tile, filtered by group."""
+    rel = "../"
+    total = sum(len(c["styles"]) for c in comps)
+    order, group_of = ordered(comps)
+    counts = {label: sum(1 for c in order if group_of.get(c["slug"]) == label) for label, _ in GROUPS}
+    chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
+        f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
+        for label, _ in GROUPS if counts[label])
+    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel) for c in order)
+    desc = f"All {len(order)} components and {total} styles of {SITE['name']}, filtered by group."
+    return head(f"Components · {SITE['name']}", desc, rel, "", SITE["url"] + "components/") + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
+  <section class="head">
+    <p class="head__eyebrow">Library</p>
+    <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
+    <p class="head__blurb">{total} styles across {len(order)} components. Pick one to see its looks, states and edge cases.</p>
   </section>
   <div class="bar" role="region" aria-label="Filter components">
     <div class="bar__chips" role="group" aria-label="Group">{chips}</div>
@@ -896,6 +904,86 @@ def overview_page(comps):
   <ul class="ov__grid" aria-label="Components">
   {tiles}
   </ul>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/overview.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
+FEATURED = ["button", "datepicker", "rating", "table", "palette", "toggle"]   # the first is drawn large (2 x 2); five more fill three rows of three
+
+
+def recent(comps, n=4):
+    """The newest components: the ones the latest releases' Added entries name, newest first."""
+    have, out = {c["slug"]: c for c in comps}, []
+    for r in CHANGES:
+        for e in r["entries"]:
+            if e.get("type") == "Added":
+                for x in e.get("components", []):
+                    if x in have and have[x] not in out:
+                        out.append(have[x])
+    return out[:n]
+
+
+def discover_page(comps):
+    """docs/index.html: Discover, the front page. The component browser lives at components/."""
+    rel = ""
+    total = sum(len(c["styles"]) for c in comps)
+    order, group_of = ordered(comps)
+    by = {c["slug"]: c for c in comps}
+    grp = lambda c: group_of.get(c["slug"], "Other").lower()
+    featured = "\n  ".join(overview_tile(by[x], grp(by[x])) for x in FEATURED if x in by)
+    new = "\n  ".join(overview_tile(c, grp(c)) for c in recent(order))
+    most = "".join(f'<li><a href="{c["slug"]}/"><span class="dv__rank-i">{i + 1}</span><span class="dv__rank-n">{esc(short(c))}</span><span class="dv__rank-c">{len(c["styles"])} styles</span>{ico("chev")}</a></li>'
+                   for i, c in enumerate(sorted(order, key=lambda c: -len(c["styles"]))[:5]))
+    ngroups = sum(1 for label, sl in GROUPS if any(x in by for x in sl))
+    stats = "".join(f"<li><b>{n}</b><span>{t}</span></li>" for n, t in
+                    [(len(order), "Components"), (total, "Styles"), (ngroups, "Groups"), (4, "Modes checked on every page")])
+    names = esc(json.dumps({c["slug"]: short(c) for c in order}, separators=(",", ":")))
+    today = TODAY_BLOCK.format(today=esc(json.dumps(today_list(order), separators=(",", ":"))), names=names)
+    groups = json.dumps([label.lower() for label, _ in GROUPS])
+    title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
+    extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
+    return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "discover") + f'''<script>/* old links to a group on the front page (/#forms) go to the component browser */
+(function(){{function go(){{var g=decodeURIComponent(location.hash.slice(1)).toLowerCase();if({groups}.indexOf(g)>-1)location.replace("components/#"+g);}}go();addEventListener("hashchange",go);}})();</script>
+<main id="main" class="page page--home">
+  <section class="dv__hero">
+    <div class="dv__lede">
+      <p class="head__eyebrow">UI component gallery</p>
+      <h1 class="head__title">Build beautiful product interfaces.</h1>
+      <p class="head__blurb">{total} copy-paste styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered.</p>
+      <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="changelog/">See what's new</a></p>
+    </div>
+    <ul class="dv__stats" aria-label="The gallery in numbers">{stats}</ul>
+  </section>
+  <section class="dv__sec" aria-labelledby="dv-featured">
+    <div class="dv__h"><h2 id="dv-featured">Featured</h2><a href="components/">All {len(order)} components{ico("chev")}</a></div>
+    <ul class="ov__grid" aria-labelledby="dv-featured">
+  {featured}
+    </ul>
+  </section>
+{today}
+  <section class="dv__sec" aria-labelledby="dv-new">
+    <div class="dv__h"><h2 id="dv-new">Recently added</h2><a href="changelog/">Changelog{ico("chev")}</a></div>
+    <ul class="dv__row" aria-labelledby="dv-new">
+  {new}
+    </ul>
+  </section>
+  <section class="dv__sec dv__two">
+    <div>
+      <div class="dv__h"><h2 id="dv-most">Most styles</h2></div>
+      <ol class="dv__rank" aria-labelledby="dv-most">{most}</ol>
+    </div>
+    <div class="dv__tiles">
+      <a class="dv__tile" href="templates/">{ico("g-templates")}<span class="dv__tile-h">Templates</span><span class="dv__tile-p">{len(templates.TEMPLATES)} whole pages built from the looks</span></a>
+      <a class="dv__tile" href="icons/">{ico("g-icons")}<span class="dv__tile-h">Icons</span><span class="dv__tile-p">{len(icons.icons()):,} icons in {len(icons.STYLES)} styles</span></a>
+      <a class="dv__tile" href="mascots/">{ico("g-mascots")}<span class="dv__tile-h">Mascots</span><span class="dv__tile-p">Sunny and Puppy, live</span></a>
+    </div>
+  </section>
 </main>
 {footer(rel)}
 </div></div>
@@ -1482,7 +1570,9 @@ def main(argv):
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look"))
                                           # Creative styles too, so their hover and press can be drawn for Figma (gallery.js pointerStates)
                                           + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if not L.get("look")) + "\n")
-    (OUT / "index.html").write_text(overview_page(comps_all))
+    (OUT / "index.html").write_text(discover_page(comps_all))
+    (OUT / "components").mkdir(exist_ok=True)
+    (OUT / "components" / "index.html").write_text(overview_page(comps_all))
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)
     (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))

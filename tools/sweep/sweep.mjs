@@ -20,7 +20,7 @@ import { args, browser, serve, sleep, COMPONENTS, ROOT, hostPages, RUNSETS, urlO
 
 const A = args();
 const HOST = !!A.host;
-const OTHER = ["home", "templates", "icons", "mascots", "changelog", "collection", "quiz"];
+const OTHER = ["home", "components", "templates", "icons", "mascots", "changelog", "collection", "quiz"];
 const ALL = HOST ? COMPONENTS() : [...OTHER, ...COMPONENTS()];
 const PAGES = A.pages ? String(A.pages).split(",") : ALL;
 

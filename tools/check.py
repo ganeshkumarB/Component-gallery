@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -30,6 +30,16 @@ def strip_comments(css):
 
 # The completeness standard: what a complete component's page must demonstrate.
 COMPLETE = {
+    "onboarding": dict(
+        states={"default", "hover", "focus", "pressed", "done", "locked", "collapsed", "complete", "loading"},
+        edges={"progress-text", "announce", "not-colour", "locked-step", "skip", "dismiss", "optional-step", "long-title", "many-steps",
+               "resume", "no-script", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
+    "testimonial": dict(
+        states={"default", "hover", "focus", "pressed", "expanded", "featured", "loading"},
+        edges={"quote-semantics", "long-quote", "short-quote", "no-avatar", "no-company", "rating", "logo", "source-link", "quote-language",
+               "invented-people", "equal-height", "translation", "rtl", "narrow", "forced-colors"},
+    ),
     "password": dict(
         states={"default", "hover", "focus", "weak", "fair", "strong", "shown", "error", "disabled"},
         edges={"rules-checklist", "announce", "not-colour", "show-hide", "paste", "password-manager", "long-password", "passphrase",

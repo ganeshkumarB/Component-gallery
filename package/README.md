@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.37.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.38.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -70,6 +70,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Command palettes | `css/palette.css` | 9 | `js/palette.js` |
 | Cards | `css/card.css` | 23 | – |
 | Pricing cards | `css/pricing.css` | 10 | – |
+| Testimonial cards | `css/testimonial.css` | 10 | – |
 | Carousel | `css/carousel.css` | 10 | `js/carousel.js` |
 | Lightboxes | `css/lightbox.css` | 10 | `js/lightbox.js` |
 | Tables | `css/table.css` | 16 | – |
@@ -101,6 +102,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Chat bubbles | `css/chat.css` | 10 | – |
 | Message composer | `css/composer.css` | 10 | `js/composer.js` |
 | Comment threads | `css/comments.css` | 11 | `js/comments.js` |
+| Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 9 | `js/kanban.js` |
 
 MIT licensed.

@@ -1,0 +1,31 @@
+/* UI Gallery · Countdown timers · Brutalist · https://gallery.ganeshuxcraft.in/countdown/#look-brutalist */
+.cd-brutalist { --_k: var(--density, 1); --_num: 32px; --_gap: 14px; --_lh: 1.15; --_dim: var(--muted, #666e7b); --_sep: var(--muted, #666e7b); --_num: 24px; --_gap: 10px; position: relative; box-sizing: border-box; display: grid; gap: calc(8px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.cd-brutalist__label { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }
+.cd-brutalist__timer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(8px * var(--_k)) calc(var(--_gap) * var(--_k)); font-variant-numeric: tabular-nums; }
+.cd-brutalist__timer[hidden], .cd-brutalist__unit[hidden], .cd-brutalist__flag[hidden], .cd-brutalist__pause[hidden] { display: none; }
+.cd-brutalist__unit { position: relative; box-sizing: border-box; display: grid; justify-items: center; gap: 2px; }
+.cd-brutalist__num { min-width: 2ch; font-size: var(--_num); font-weight: 600; line-height: var(--_lh); text-align: center; font-variant-numeric: tabular-nums; }
+.cd-brutalist__name, .cd-brutalist__abbr { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.cd-brutalist--short .cd-brutalist__unit { display: inline-flex; align-items: baseline; gap: 3px; }
+.cd-brutalist--short .cd-brutalist__name, .cd-brutalist__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cd-brutalist__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.cd-brutalist__when { flex: 1 1 10em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.cd-brutalist__ends { min-width: 0; }
+.cd-brutalist__flag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--fg, #111318); border-radius: 999px; color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.cd-brutalist__pause { flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(32px * var(--_k)); margin: 0; padding: 0 10px 0 8px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.cd-brutalist__pause:hover { border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.cd-brutalist__pause:active { background: var(--line, #e5e7eb); translate: 0 1px; }
+.cd-brutalist__pause:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cd-brutalist__pause:disabled { opacity: .5; cursor: not-allowed; }
+.cd-brutalist__play { display: none; }
+.cd-brutalist[data-state="paused"] .cd-brutalist__num { color: var(--_dim); }
+.cd-brutalist[data-state="paused"] .cd-brutalist__play { display: block; } .cd-brutalist[data-state="paused"] .cd-brutalist__bars { display: none; }
+.cd-brutalist[data-state="ended"] .cd-brutalist__when { color: var(--fg, #111318); font-weight: 600; }
+@media (pointer: coarse) { .cd-brutalist__pause { min-height: 44px; } }
+.cd-brutalist__unit { min-width: 50px; padding: calc(8px * var(--_k)) 4px calc(6px * var(--_k)); border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); box-shadow: 3px 3px 0 var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cd-brutalist__name { color: var(--fg, #111318); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.cd-brutalist--short .cd-brutalist__unit { min-width: 0; padding-inline: 8px; }
+.cd-brutalist__pause { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 2px 2px 0 var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cd-brutalist__flag { border-width: 2px; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { .cd-brutalist__pause { transition: none; } .cd-brutalist__pause:active { translate: none; } .cd-brutalist__num { animation: none; } }
+@media (forced-colors: active) { .cd-brutalist__timer, .cd-brutalist__unit, .cd-brutalist__num, .cd-brutalist__flag { border-color: CanvasText; } .cd-brutalist__num { background: Canvas; color: CanvasText; box-shadow: none; } .cd-brutalist__pause { border-color: ButtonText; } .cd-brutalist__pause:focus-visible { outline-color: Highlight; } .cd-brutalist[data-state="paused"] .cd-brutalist__num { color: GrayText; } }

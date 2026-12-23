@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.36.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.37.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -49,6 +49,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Date pickers | `css/datepicker.css` | 9 | `js/datepicker.js` |
 | Time pickers | `css/time.css` | 9 | `js/time.js` |
 | Colour pickers | `css/colorpicker.css` | 10 | `js/colorpicker.js` |
+| Password strength | `css/password.css` | 10 | `js/password.js` |
 | Checkboxes & radios | `css/checkbox.css` | 28 | `js/checkbox.js` |
 | Radio buttons | `css/radio.css` | 11 | – |
 | Toggles & switches | `css/toggle.css` | 16 | – |
@@ -84,6 +85,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Coachmarks | `css/coachmark.css` | 10 | `js/coachmark.js` |
 | Loaders & progress | `css/loader.css` | 21 | – |
 | Usage meters | `css/meter.css` | 12 | – |
+| Countdown timers | `css/countdown.css` | 10 | `js/countdown.js` |
 | Empty states | `css/empty.css` | 21 | – |
 | Filter bars | `css/filter.css` | 10 | – |
 | Bulk action bars | `css/bulk.css` | 9 | – |

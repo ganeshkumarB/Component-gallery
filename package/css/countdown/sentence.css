@@ -1,0 +1,30 @@
+/* UI Gallery · Countdown timers · Sentence · https://gallery.ganeshuxcraft.in/countdown/#look-sentence */
+.cd-sentence { --_k: var(--density, 1); --_num: 32px; --_gap: 14px; --_lh: 1.15; --_dim: var(--muted, #666e7b); --_sep: var(--muted, #666e7b); --_num: 15px; --_gap: 6px; --_lh: 22px; position: relative; box-sizing: border-box; display: grid; gap: calc(8px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.cd-sentence__label { margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }
+.cd-sentence__timer { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(8px * var(--_k)) calc(var(--_gap) * var(--_k)); font-variant-numeric: tabular-nums; }
+.cd-sentence__timer[hidden], .cd-sentence__unit[hidden], .cd-sentence__flag[hidden], .cd-sentence__pause[hidden] { display: none; }
+.cd-sentence__unit { position: relative; box-sizing: border-box; display: grid; justify-items: center; gap: 2px; }
+.cd-sentence__num { min-width: 2ch; font-size: var(--_num); font-weight: 600; line-height: var(--_lh); text-align: center; font-variant-numeric: tabular-nums; }
+.cd-sentence__name, .cd-sentence__abbr { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.cd-sentence--short .cd-sentence__unit { display: inline-flex; align-items: baseline; gap: 3px; }
+.cd-sentence--short .cd-sentence__name, .cd-sentence__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cd-sentence__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.cd-sentence__when { flex: 1 1 10em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.cd-sentence__ends { min-width: 0; }
+.cd-sentence__flag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--fg, #111318); border-radius: 999px; color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.cd-sentence__pause { flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(32px * var(--_k)); margin: 0; padding: 0 10px 0 8px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.cd-sentence__pause:hover { border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.cd-sentence__pause:active { background: var(--line, #e5e7eb); translate: 0 1px; }
+.cd-sentence__pause:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cd-sentence__pause:disabled { opacity: .5; cursor: not-allowed; }
+.cd-sentence__play { display: none; }
+.cd-sentence[data-state="paused"] .cd-sentence__num { color: var(--_dim); }
+.cd-sentence[data-state="paused"] .cd-sentence__play { display: block; } .cd-sentence[data-state="paused"] .cd-sentence__bars { display: none; }
+.cd-sentence[data-state="ended"] .cd-sentence__when { color: var(--fg, #111318); font-weight: 600; }
+@media (pointer: coarse) { .cd-sentence__pause { min-height: 44px; } }
+.cd-sentence__timer { gap: 0 calc(var(--_gap) * var(--_k)); font-size: 15px; line-height: 22px; }
+.cd-sentence__unit { display: inline-flex; align-items: baseline; gap: .3em; }
+.cd-sentence__num { min-width: 0; font-weight: 700; }
+.cd-sentence__name { color: inherit; font-size: inherit; line-height: inherit; }
+@media (prefers-reduced-motion: reduce) { .cd-sentence__pause { transition: none; } .cd-sentence__pause:active { translate: none; } .cd-sentence__num { animation: none; } }
+@media (forced-colors: active) { .cd-sentence__timer, .cd-sentence__unit, .cd-sentence__num, .cd-sentence__flag { border-color: CanvasText; } .cd-sentence__num { background: Canvas; color: CanvasText; box-shadow: none; } .cd-sentence__pause { border-color: ButtonText; } .cd-sentence__pause:focus-visible { outline-color: Highlight; } .cd-sentence[data-state="paused"] .cd-sentence__num { color: GrayText; } }

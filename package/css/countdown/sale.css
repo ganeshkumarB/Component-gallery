@@ -1,0 +1,31 @@
+/* UI Gallery · Countdown timers · Sale banner · https://gallery.ganeshuxcraft.in/countdown/#look-sale */
+.cd-sale { --_k: var(--density, 1); position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 20px; width: 640px; max-width: 100%; padding: calc(12px * var(--_k)) 16px; border-radius: calc(12px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-size: 14px; line-height: 20px; }
+.cd-sale__copy { flex: 1 1 200px; display: grid; gap: 2px; min-width: 0; }
+.cd-sale__label { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.cd-sale__when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.cd-sale__timer { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 20px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; }
+.cd-sale__unit { display: inline-flex; align-items: baseline; gap: 2px; }
+.cd-sale__abbr { font-size: 13px; font-weight: 500; }
+.cd-sale__name { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cd-sale__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cd-sale__link { display: inline-flex; align-items: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 14px; border-radius: calc(8px * var(--rounding, 1)); background: var(--on-accent, #ffffff); color: var(--accent, #2f62e8); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: box-shadow .15s; }
+.cd-sale__link:hover { box-shadow: 0 0 0 2px var(--accent, #2f62e8), 0 0 0 4px var(--on-accent, #ffffff); text-decoration: underline; }
+.cd-sale__link:active { translate: 0 1px; }
+.cd-sale__link:focus-visible { outline: 2px solid var(--on-accent, #ffffff); outline-offset: 2px; }
+.cd-sale__timer[hidden], .cd-sale__unit[hidden], .cd-sale__flag[hidden], .cd-sale__pause[hidden] { display: none; }
+.cd-sale__num { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.cd-sale__flag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--on-accent, #ffffff); border-radius: 999px; color: var(--on-accent, #ffffff); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.cd-sale__pause { flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 12px 0 10px; border: 1px solid var(--on-accent, #ffffff); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--on-accent, #ffffff); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.cd-sale__pause:hover { box-shadow: inset 0 0 0 1px var(--on-accent, #ffffff); }
+.cd-sale__pause:active { box-shadow: inset 0 0 0 2px var(--on-accent, #ffffff); translate: 0 1px; }
+.cd-sale__pause:focus-visible { outline: 2px solid var(--on-accent, #ffffff); outline-offset: 2px; }
+.cd-sale__pause:disabled { opacity: .5; cursor: not-allowed; }
+.cd-sale__play { display: none; }
+.cd-sale[data-state="paused"] .cd-sale__num { color: var(--on-accent, #ffffff); }
+.cd-sale[data-state="paused"] .cd-sale__play { display: block; } .cd-sale[data-state="paused"] .cd-sale__bars { display: none; }
+.cd-sale__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (pointer: coarse) { .cd-sale__pause { min-height: 44px; } }
+.cd-sale[data-state="ended"] .cd-sale__when { font-weight: 600; }
+@media (pointer: coarse) { .cd-sale__link { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .cd-sale__link, .cd-sale__pause { transition: none; } .cd-sale__link:active, .cd-sale__pause:active { translate: none; } }
+@media (forced-colors: active) { .cd-sale { border: 1px solid CanvasText; } .cd-sale__link { border: 1px solid LinkText; } .cd-sale__flag { border-color: CanvasText; } .cd-sale__pause { border-color: ButtonText; } .cd-sale__link:focus-visible, .cd-sale__pause:focus-visible { outline-color: Highlight; } }

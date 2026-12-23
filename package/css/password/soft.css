@@ -1,0 +1,50 @@
+/* UI Gallery · Password strength · Soft card · https://gallery.ganeshuxcraft.in/password/#look-soft */
+.pw-soft { --_k: var(--density, 1); --_h: 40px; --_r: calc(8px * var(--rounding, 1)); --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b); --_r: calc(10px * var(--rounding, 1)); --_sh: 6px; --_ms: 18px; position: relative; display: grid; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pw-soft__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.pw-soft__hint { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-soft__control { display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 12px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.pw-soft__field, .pw-soft__confirm { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 4px) * var(--_k)); margin: 0; padding: 0; padding-inline-end: 8px; border: 0; background: transparent; color: inherit; font: inherit; }
+.pw-soft__field:focus-visible, .pw-soft__confirm:focus-visible { outline: none; }
+.pw-soft__toggle { flex: none; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 58px; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-inline-start: 1px solid var(--line, #e5e7eb); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.pw-soft__toggle:hover { background: var(--bg-2, #f4f5f7); }
+.pw-soft__toggle:active { background: var(--line, #e5e7eb); }
+.pw-soft__toggle:focus-visible { outline: 2px solid var(--_fc); outline-offset: -3px; }
+.pw-soft__toggle:disabled { cursor: not-allowed; }
+.pw-soft__strength { display: grid; gap: 4px; }
+.pw-soft__meter { display: flex; gap: var(--_sg); }
+.pw-soft__seg { flex: var(--_sf); box-sizing: border-box; height: var(--_sh); border-radius: var(--_sr); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); transition: background-color .2s; }
+.pw-soft__seg[data-on] { background: var(--_lv); box-shadow: none; }
+.pw-soft__strength[data-level="weak"] { --_lv: var(--danger, #b42318); }
+.pw-soft__strength[data-level="fair"] { --_lv: var(--warning, #b54708); }
+.pw-soft__strength[data-level="strong"] { --_lv: var(--success, #067647); }
+.pw-soft__level { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-soft__word { color: var(--fg, #111318); font-weight: 600; }
+.pw-soft__word:empty { display: none; }
+.pw-soft__err, .pw-soft__caps, .pw-soft__space, .pw-soft__match { display: flex; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-soft__err svg, .pw-soft__caps svg, .pw-soft__space svg { flex: none; margin-top: 1px; }
+.pw-soft__space, .pw-soft__match { color: var(--muted, #666e7b); }
+.pw-soft__err, .pw-soft__match[data-state="mismatch"] { color: var(--danger, #b42318); font-weight: 500; }
+.pw-soft__err[hidden], .pw-soft__caps[hidden], .pw-soft__space[hidden], .pw-soft__match:not([data-state]) { display: none; }
+.pw-soft__control:has(.pw-soft__field[aria-invalid="true"]), .pw-soft__control:has(.pw-soft__confirm[aria-invalid="true"]) { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.pw-soft__rules { display: grid; gap: calc(4px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; }
+.pw-soft__rule { position: relative; display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.pw-soft__rule[data-state="met"] { color: var(--muted, #666e7b); }
+.pw-soft__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; width: var(--_ms); height: var(--_ms); margin-top: 1px; border: 1.5px solid var(--muted, #666e7b); border-radius: var(--_mr); transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pw-soft__rule[data-state="met"] .pw-soft__mark { border-color: var(--success, #067647); background: var(--success, #067647); }
+.pw-soft__rule[data-state="met"] .pw-soft__mark::after { content: ""; box-sizing: border-box; width: 8px; height: 5px; margin-top: -2px; border: solid var(--bg, #fff); border-width: 0 0 2px 2px; rotate: -45deg; }
+.pw-soft:not([data-ug-ready]) .pw-soft__toggle, .pw-soft:not([data-ug-ready]) .pw-soft__strength, .pw-soft:not([data-ug-ready]) .pw-soft__mark { display: none; }
+.pw-soft:not([data-ug-ready]) .pw-soft__control { padding-inline-end: 12px; }
+.pw-soft:not([data-ug-ready]) .pw-soft__rules { padding-inline-start: 18px; list-style: disc; color: var(--muted, #666e7b); }
+.pw-soft:not([data-ug-ready]) .pw-soft__rule { display: list-item; }
+.pw-soft:has(.pw-soft__field:disabled) { color: var(--muted, #666e7b); }
+.pw-soft:has(.pw-soft__field:disabled) .pw-soft__control { border-color: color-mix(in srgb, var(--muted, #666e7b) 45%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: not-allowed; }
+.pw-soft:has(.pw-soft__field:disabled) .pw-soft__strength { display: none; }
+.pw-soft__sr, .pw-soft__live { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pw-soft__live { inset-block-start: 0; inset-inline-start: 0; }
+.pw-soft__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }
+.pw-soft__control:hover { border-bottom-color: var(--fg, #111318); }
+.pw-soft__control:has(.pw-soft__field:focus-visible), .pw-soft__control:has(.pw-soft__confirm:focus-visible) { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); outline: 2px solid var(--_fc); outline-offset: 2px; }
+.pw-soft__toggle { border-inline-start-color: transparent; }
+.pw-soft[data-ug-ready] .pw-soft__rules { padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+@media (prefers-reduced-motion: reduce) { .pw-soft__control, .pw-soft__toggle, .pw-soft__seg, .pw-soft__mark { transition: none; } }
+@media (forced-colors: active) { .pw-soft__control { border: 1px solid CanvasText; box-shadow: none; } .pw-soft__seg { border: 1px solid CanvasText; box-shadow: none; } .pw-soft__seg[data-on] { forced-color-adjust: none; background: CanvasText; } .pw-soft__rule[data-state="met"] .pw-soft__mark { forced-color-adjust: none; border-color: Highlight; background: Highlight; } .pw-soft__rule[data-state="met"] .pw-soft__mark::after { border-color: HighlightText; } .pw-soft__control:has(.pw-soft__field[aria-invalid="true"]), .pw-soft__control:has(.pw-soft__confirm[aria-invalid="true"]) { border-width: 2px; } .pw-soft__control:has(.pw-soft__field:focus-visible), .pw-soft__control:has(.pw-soft__confirm:focus-visible), .pw-soft__toggle:focus-visible { outline-color: Highlight; } }

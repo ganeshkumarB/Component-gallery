@@ -1,0 +1,54 @@
+/* UI Gallery · Password strength · Console · https://gallery.ganeshuxcraft.in/password/#look-console */
+.pw-console { --_k: var(--density, 1); --_h: 40px; --_r: calc(8px * var(--rounding, 1)); --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b); --_h: 36px; --_r: calc(4px * var(--rounding, 1)); --_sh: 10px; --_sf: 0 0 10px; --_sr: 1px; --_sg: 3px; --_ms: 14px; --_mr: 2px; position: relative; display: grid; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pw-console__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.pw-console__hint { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-console__control { display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 12px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.pw-console__field, .pw-console__confirm { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 4px) * var(--_k)); margin: 0; padding: 0; padding-inline-end: 8px; border: 0; background: transparent; color: inherit; font: inherit; }
+.pw-console__field:focus-visible, .pw-console__confirm:focus-visible { outline: none; }
+.pw-console__toggle { flex: none; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 58px; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-inline-start: 1px solid var(--line, #e5e7eb); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.pw-console__toggle:hover { background: var(--bg-2, #f4f5f7); }
+.pw-console__toggle:active { background: var(--line, #e5e7eb); }
+.pw-console__toggle:focus-visible { outline: 2px solid var(--_fc); outline-offset: -3px; }
+.pw-console__toggle:disabled { cursor: not-allowed; }
+.pw-console__strength { display: grid; gap: 4px; }
+.pw-console__meter { display: flex; gap: var(--_sg); }
+.pw-console__seg { flex: var(--_sf); box-sizing: border-box; height: var(--_sh); border-radius: var(--_sr); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); transition: background-color .2s; }
+.pw-console__seg[data-on] { background: var(--_lv); box-shadow: none; }
+.pw-console__strength[data-level="weak"] { --_lv: var(--danger, #b42318); }
+.pw-console__strength[data-level="fair"] { --_lv: var(--warning, #b54708); }
+.pw-console__strength[data-level="strong"] { --_lv: var(--success, #067647); }
+.pw-console__level { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-console__word { color: var(--fg, #111318); font-weight: 600; }
+.pw-console__word:empty { display: none; }
+.pw-console__err, .pw-console__caps, .pw-console__space, .pw-console__match { display: flex; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-console__err svg, .pw-console__caps svg, .pw-console__space svg { flex: none; margin-top: 1px; }
+.pw-console__space, .pw-console__match { color: var(--muted, #666e7b); }
+.pw-console__err, .pw-console__match[data-state="mismatch"] { color: var(--danger, #b42318); font-weight: 500; }
+.pw-console__err[hidden], .pw-console__caps[hidden], .pw-console__space[hidden], .pw-console__match:not([data-state]) { display: none; }
+.pw-console__control:has(.pw-console__field[aria-invalid="true"]), .pw-console__control:has(.pw-console__confirm[aria-invalid="true"]) { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.pw-console__rules { display: grid; gap: calc(4px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; }
+.pw-console__rule { position: relative; display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.pw-console__rule[data-state="met"] { color: var(--muted, #666e7b); }
+.pw-console__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; width: var(--_ms); height: var(--_ms); margin-top: 1px; border: 1.5px solid var(--muted, #666e7b); border-radius: var(--_mr); transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pw-console__rule[data-state="met"] .pw-console__mark { border-color: var(--success, #067647); background: var(--success, #067647); }
+.pw-console__rule[data-state="met"] .pw-console__mark::after { content: ""; box-sizing: border-box; width: 8px; height: 5px; margin-top: -2px; border: solid var(--bg, #fff); border-width: 0 0 2px 2px; rotate: -45deg; }
+.pw-console:not([data-ug-ready]) .pw-console__toggle, .pw-console:not([data-ug-ready]) .pw-console__strength, .pw-console:not([data-ug-ready]) .pw-console__mark { display: none; }
+.pw-console:not([data-ug-ready]) .pw-console__control { padding-inline-end: 12px; }
+.pw-console:not([data-ug-ready]) .pw-console__rules { padding-inline-start: 18px; list-style: disc; color: var(--muted, #666e7b); }
+.pw-console:not([data-ug-ready]) .pw-console__rule { display: list-item; }
+.pw-console:has(.pw-console__field:disabled) { color: var(--muted, #666e7b); }
+.pw-console:has(.pw-console__field:disabled) .pw-console__control { border-color: color-mix(in srgb, var(--muted, #666e7b) 45%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: not-allowed; }
+.pw-console:has(.pw-console__field:disabled) .pw-console__strength { display: none; }
+.pw-console__sr, .pw-console__live { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pw-console__live { inset-block-start: 0; inset-inline-start: 0; }
+.pw-console { gap: calc(5px * var(--_k)); font-size: 13px; }
+.pw-console__control { padding-inline-start: 10px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000); }
+.pw-console__control:hover { border-color: var(--fg, #111318); }
+.pw-console__control:has(.pw-console__field:focus-visible), .pw-console__control:has(.pw-console__confirm:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--_fc); outline-offset: 2px; }
+.pw-console__field, .pw-console__confirm, .pw-console__toggle, .pw-console__level { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pw-console__strength { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.pw-console__word { text-transform: uppercase; letter-spacing: .04em; }
+.pw-console__rules { gap: 2px; font-size: 12px; line-height: 18px; }
+.pw-console__mark { margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .pw-console__control, .pw-console__toggle, .pw-console__seg, .pw-console__mark { transition: none; } }
+@media (forced-colors: active) { .pw-console__control { border: 1px solid CanvasText; box-shadow: none; } .pw-console__seg { border: 1px solid CanvasText; box-shadow: none; } .pw-console__seg[data-on] { forced-color-adjust: none; background: CanvasText; } .pw-console__rule[data-state="met"] .pw-console__mark { forced-color-adjust: none; border-color: Highlight; background: Highlight; } .pw-console__rule[data-state="met"] .pw-console__mark::after { border-color: HighlightText; } .pw-console__control:has(.pw-console__field[aria-invalid="true"]), .pw-console__control:has(.pw-console__confirm[aria-invalid="true"]) { border-width: 2px; } .pw-console__control:has(.pw-console__field:focus-visible), .pw-console__control:has(.pw-console__confirm:focus-visible), .pw-console__toggle:focus-visible { outline-color: Highlight; } }

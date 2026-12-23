@@ -62,7 +62,7 @@ LOOKS = [
         ".{c}__name { color: inherit; font-size: inherit; line-height: inherit; }"],
      note="The time left as a line of text, the numbers in bold: it sits inside a banner, a toast or a paragraph and wraps between units like any sentence."),
     dict(id="flap", name="Split flap", family="Dark", vars="--_num: 28px; --_gap: 20px; --_lh: 44px; --_dim: #b4bac4;", rules=[
-        ".{c}__num { box-sizing: border-box; min-width: calc(2ch + 16px); padding-inline: 8px; border-radius: 6px; background: linear-gradient(#1c1e23 calc(50% - 1px), #000 0, #000 50%, #1c1e23 0); color: #f3f4f6; box-shadow: inset 0 0 0 1px #4a505a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }",
+        ".{c}__num { box-sizing: border-box; min-width: calc(2ch + 16px); padding-inline: 8px; border-radius: 6px; background: #1c1e23 linear-gradient(#0000 calc(50% - 1px), #000 0, #000 50%, #0000 0); color: #f3f4f6; box-shadow: inset 0 0 0 1px #4a505a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }",
         '.{c}__num[data-tick="0"] { animation: {c}-a .18s ease-out; } .{c}__num[data-tick="1"] { animation: {c}-b .18s ease-out; }',
         "@keyframes {c}-a { from { opacity: .55; translate: 0 -3px; } } @keyframes {c}-b { from { opacity: .55; translate: 0 -3px; } }",
         ".{c}--short .{c}__num { min-width: calc(2ch + 12px); padding-inline: 6px; }",

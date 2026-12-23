@@ -1,0 +1,31 @@
+/* UI Gallery · Countdown timers · Webinar starts in · https://gallery.ganeshuxcraft.in/countdown/#look-webinar */
+.cd-webinar { --_k: var(--density, 1); position: relative; box-sizing: border-box; display: grid; gap: calc(10px * var(--_k)); width: 320px; max-width: 100%; padding: calc(16px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.cd-webinar__kicker { margin: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.cd-webinar__label { margin: 0; font-size: 17px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+.cd-webinar__timer { display: flex; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }
+.cd-webinar__unit { flex: 1 1 64px; box-sizing: border-box; display: grid; justify-items: center; gap: 2px; padding: calc(10px * var(--_k)) 6px calc(8px * var(--_k)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.cd-webinar__num { font-size: 26px; font-weight: 600; line-height: 30px; }
+.cd-webinar__name { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.cd-webinar__when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.cd-webinar__acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cd-webinar__cta { display: inline-flex; align-items: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 14px; border-radius: calc(8px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+.cd-webinar__cta:hover { background: var(--fg-hover, #2a2d36); }
+.cd-webinar__cta:active { translate: 0 1px; }
+.cd-webinar__cta:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cd-webinar__timer[hidden], .cd-webinar__unit[hidden], .cd-webinar__flag[hidden], .cd-webinar__pause[hidden] { display: none; }
+.cd-webinar__num { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+.cd-webinar__flag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--fg, #111318); border-radius: 999px; color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.cd-webinar__pause { flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 12px 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; box-shadow: var(--lift, 0 0 #0000); }
+.cd-webinar__pause:hover { border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
+.cd-webinar__pause:active { background: var(--line, #e5e7eb); translate: 0 1px; }
+.cd-webinar__pause:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cd-webinar__pause:disabled { opacity: .5; cursor: not-allowed; }
+.cd-webinar__play { display: none; }
+.cd-webinar[data-state="paused"] .cd-webinar__num { color: var(--muted, #666e7b); }
+.cd-webinar[data-state="paused"] .cd-webinar__play { display: block; } .cd-webinar[data-state="paused"] .cd-webinar__bars { display: none; }
+.cd-webinar__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (pointer: coarse) { .cd-webinar__pause { min-height: 44px; } }
+.cd-webinar[data-state="ended"] .cd-webinar__when { color: var(--fg, #111318); font-weight: 600; }
+@media (pointer: coarse) { .cd-webinar__cta { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .cd-webinar__cta, .cd-webinar__pause { transition: none; } .cd-webinar__cta:active, .cd-webinar__pause:active { translate: none; } }
+@media (forced-colors: active) { .cd-webinar__unit, .cd-webinar__flag { border: 1px solid CanvasText; } .cd-webinar__cta { border: 1px solid LinkText; } .cd-webinar__pause { border-color: ButtonText; } .cd-webinar__cta:focus-visible, .cd-webinar__pause:focus-visible { outline-color: Highlight; } }

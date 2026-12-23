@@ -1,0 +1,54 @@
+/* UI Gallery · Password strength · Underline · https://gallery.ganeshuxcraft.in/password/#look-underline */
+.pw-underline { --_k: var(--density, 1); --_h: 40px; --_r: calc(8px * var(--rounding, 1)); --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b); --_r: 0px; --_sh: 2px; --_sr: 0px; --_sg: 2px; --_ms: 14px; position: relative; display: grid; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pw-underline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.pw-underline__hint { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-underline__control { display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 12px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.pw-underline__field, .pw-underline__confirm { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 4px) * var(--_k)); margin: 0; padding: 0; padding-inline-end: 8px; border: 0; background: transparent; color: inherit; font: inherit; }
+.pw-underline__field:focus-visible, .pw-underline__confirm:focus-visible { outline: none; }
+.pw-underline__toggle { flex: none; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 58px; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-inline-start: 1px solid var(--line, #e5e7eb); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.pw-underline__toggle:hover { background: var(--bg-2, #f4f5f7); }
+.pw-underline__toggle:active { background: var(--line, #e5e7eb); }
+.pw-underline__toggle:focus-visible { outline: 2px solid var(--_fc); outline-offset: -3px; }
+.pw-underline__toggle:disabled { cursor: not-allowed; }
+.pw-underline__strength { display: grid; gap: 4px; }
+.pw-underline__meter { display: flex; gap: var(--_sg); }
+.pw-underline__seg { flex: var(--_sf); box-sizing: border-box; height: var(--_sh); border-radius: var(--_sr); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); transition: background-color .2s; }
+.pw-underline__seg[data-on] { background: var(--_lv); box-shadow: none; }
+.pw-underline__strength[data-level="weak"] { --_lv: var(--danger, #b42318); }
+.pw-underline__strength[data-level="fair"] { --_lv: var(--warning, #b54708); }
+.pw-underline__strength[data-level="strong"] { --_lv: var(--success, #067647); }
+.pw-underline__level { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-underline__word { color: var(--fg, #111318); font-weight: 600; }
+.pw-underline__word:empty { display: none; }
+.pw-underline__err, .pw-underline__caps, .pw-underline__space, .pw-underline__match { display: flex; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-underline__err svg, .pw-underline__caps svg, .pw-underline__space svg { flex: none; margin-top: 1px; }
+.pw-underline__space, .pw-underline__match { color: var(--muted, #666e7b); }
+.pw-underline__err, .pw-underline__match[data-state="mismatch"] { color: var(--danger, #b42318); font-weight: 500; }
+.pw-underline__err[hidden], .pw-underline__caps[hidden], .pw-underline__space[hidden], .pw-underline__match:not([data-state]) { display: none; }
+.pw-underline__control:has(.pw-underline__field[aria-invalid="true"]), .pw-underline__control:has(.pw-underline__confirm[aria-invalid="true"]) { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.pw-underline__rules { display: grid; gap: calc(4px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; }
+.pw-underline__rule { position: relative; display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.pw-underline__rule[data-state="met"] { color: var(--muted, #666e7b); }
+.pw-underline__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; width: var(--_ms); height: var(--_ms); margin-top: 1px; border: 1.5px solid var(--muted, #666e7b); border-radius: var(--_mr); transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pw-underline__rule[data-state="met"] .pw-underline__mark { border-color: var(--success, #067647); background: var(--success, #067647); }
+.pw-underline__rule[data-state="met"] .pw-underline__mark::after { content: ""; box-sizing: border-box; width: 8px; height: 5px; margin-top: -2px; border: solid var(--bg, #fff); border-width: 0 0 2px 2px; rotate: -45deg; }
+.pw-underline:not([data-ug-ready]) .pw-underline__toggle, .pw-underline:not([data-ug-ready]) .pw-underline__strength, .pw-underline:not([data-ug-ready]) .pw-underline__mark { display: none; }
+.pw-underline:not([data-ug-ready]) .pw-underline__control { padding-inline-end: 12px; }
+.pw-underline:not([data-ug-ready]) .pw-underline__rules { padding-inline-start: 18px; list-style: disc; color: var(--muted, #666e7b); }
+.pw-underline:not([data-ug-ready]) .pw-underline__rule { display: list-item; }
+.pw-underline:has(.pw-underline__field:disabled) { color: var(--muted, #666e7b); }
+.pw-underline:has(.pw-underline__field:disabled) .pw-underline__control { border-color: color-mix(in srgb, var(--muted, #666e7b) 45%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: not-allowed; }
+.pw-underline:has(.pw-underline__field:disabled) .pw-underline__strength { display: none; }
+.pw-underline__sr, .pw-underline__live { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pw-underline__live { inset-block-start: 0; inset-inline-start: 0; }
+.pw-underline { gap: calc(8px * var(--_k)); }
+.pw-underline__control { padding-inline-start: 0; border-bottom: 1px solid var(--muted, #666e7b); }
+.pw-underline__control:hover { border-bottom-color: var(--fg, #111318); }
+.pw-underline__control:has(.pw-underline__field:focus-visible), .pw-underline__control:has(.pw-underline__confirm:focus-visible) { border-bottom-color: var(--accent, #2f62e8); outline: 2px solid var(--_fc); outline-offset: 2px; }
+.pw-underline__toggle { border-inline-start: 0; text-decoration: underline; text-underline-offset: 3px; }
+.pw-underline__control:has(.pw-underline__field[aria-invalid="true"]), .pw-underline__control:has(.pw-underline__confirm[aria-invalid="true"]) { box-shadow: 0 1px 0 var(--danger, #b42318); }
+.pw-underline__strength { margin-block-start: calc(-8px * var(--_k)); }
+.pw-underline__rule[data-state="met"] .pw-underline__mark { border-color: transparent; background: transparent; }
+.pw-underline__rule[data-state="met"] .pw-underline__mark::after { width: 10px; height: 6px; border-color: var(--success, #067647); }
+@media (prefers-reduced-motion: reduce) { .pw-underline__control, .pw-underline__toggle, .pw-underline__seg, .pw-underline__mark { transition: none; } }
+@media (forced-colors: active) { .pw-underline__control { border: 1px solid CanvasText; box-shadow: none; } .pw-underline__seg { border: 1px solid CanvasText; box-shadow: none; } .pw-underline__seg[data-on] { forced-color-adjust: none; background: CanvasText; } .pw-underline__rule[data-state="met"] .pw-underline__mark { forced-color-adjust: none; border-color: Highlight; background: Highlight; } .pw-underline__rule[data-state="met"] .pw-underline__mark::after { border-color: HighlightText; } .pw-underline__control:has(.pw-underline__field[aria-invalid="true"]), .pw-underline__control:has(.pw-underline__confirm[aria-invalid="true"]) { border-width: 2px; } .pw-underline__control:has(.pw-underline__field:focus-visible), .pw-underline__control:has(.pw-underline__confirm:focus-visible), .pw-underline__toggle:focus-visible { outline-color: Highlight; } }

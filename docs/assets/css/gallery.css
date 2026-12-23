@@ -1965,3 +1965,41 @@ body:has(> .shell)::before { display: none; }
 }
 @media (max-width: 1023px) { .insp-back__side { display: none; } }
 @media (prefers-reduced-motion: reduce) { .insp-back__side { transition: none; } }
+
+/* ---------- Reading pages and collection favourites (redesign phase 5, 2026-12-23) ----------
+   design-tokens/, accessibility/, guidelines/ and the favourite components on collection/. */
+.page--info :is(.tk, .gd) { margin: 0 0 36px; }
+.page--info :is(.tk, .gd, .ax__card) h2 { margin: 0 0 12px; color: var(--kt-ink); font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.tk__files { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 12px; margin: 0 0 36px; }
+.tk__wrap { border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel); overflow-x: auto; }
+.tk__wrap:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.tk__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tk__table th, .tk__table td { padding: 10px 16px; border-bottom: 1px solid var(--kt-line); text-align: left; white-space: nowrap; vertical-align: middle; }
+.tk__table thead th { color: var(--kt-mut); font-size: 13px; font-weight: 500; background: var(--kt-panel-2); }
+.tk__table tbody th { font-weight: 500; }
+.tk__table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.tk__table code { color: var(--kt-ink); font: 500 13px/1.4 var(--ug-mono); }
+.tk__table td code { color: var(--kt-mut); }
+.tk__sw { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border: 1px solid var(--kt-line-2); border-radius: 5px; vertical-align: -3px; forced-color-adjust: none; }
+.ax { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.ax__card { padding: 22px 24px; border: 1px solid var(--kt-line); border-radius: var(--kt-r); background: var(--kt-panel); }
+.ax__card ul { display: grid; gap: 10px; margin: 0; padding: 0 0 0 18px; color: var(--kt-mut); font-size: 15px; line-height: 1.55; }
+.ax__card :is(b, kbd) { color: var(--kt-ink); }
+.ax__card kbd { padding: 1px 6px; border: 1px solid var(--kt-line-2); border-radius: 5px; background: var(--kt-panel-2); font: 500 12px/1.4 var(--ug-mono); }
+.ax__card a { color: var(--kt-acc-text); text-underline-offset: 3px; }
+.gd__list, .favs__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gd__list a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--kt-line); border-radius: 10px; background: var(--kt-panel); color: var(--kt-ink); font-weight: 500; text-decoration: none; transition: background-color .18s, border-color .18s; }
+.gd__list a:hover { border-color: var(--kt-line-2); background: var(--kt-panel-2); }
+.gd__list a:focus-visible, .favs__list a:focus-visible, .favs__x:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.gd__list a span { flex: 1; }
+.gd__list .ico { width: 16px; height: 16px; color: var(--kt-mut); flex: none; }
+.favs { margin: 0 0 28px; }
+.favs[hidden] { display: none; }
+.favs__h { margin: 0 0 12px; color: var(--kt-ink); font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+.favs__list li { display: flex; align-items: center; min-height: 44px; border: 1px solid var(--kt-line); border-radius: 10px; background: var(--kt-panel); }
+.favs__list a { flex: 1; padding: 0 12px; color: var(--kt-ink); font-weight: 550; line-height: 42px; text-decoration: none; border-radius: 10px; }
+.favs__list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.favs__x { display: grid; place-items: center; width: 32px; height: 32px; margin-right: 6px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--kt-mut); cursor: pointer; }
+.favs__x:hover { background: var(--kt-panel-2); color: var(--kt-ink); }
+.favs__x .ico { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .gd__list a { transition: none; } }

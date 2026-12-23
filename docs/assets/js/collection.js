@@ -15,6 +15,28 @@
     star: '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>'
   };
 
+  /* favourite components (starred on the components page, kept in this browser as ug-fav): links, above the saved styles */
+  (function () {
+    var box = q("[data-favs]"), list = q("[data-favs-list]"), n = q("[data-favs-n]"); if (!box || !list || isShared) return;
+    var names = {}; try { names = JSON.parse(box.dataset.names || "{}"); } catch (e) {}
+    function favs() { try { var v = JSON.parse(localStorage.getItem("ug-fav") || "[]"); return Array.isArray(v) ? v.filter(function (k) { return names[k]; }) : []; } catch (e) { return []; } }
+    function draw() {
+      var f = favs(); box.hidden = !f.length; if (n) n.textContent = f.length || "";
+      list.innerHTML = f.map(function (k) {
+        return '<li><a href="' + root + k + '/">' + esc(names[k]) + '</a><button class="favs__x" type="button" data-unfav="' + k + '" aria-label="Remove ' + esc(names[k]) + ' from favourites">' + svg('<path d="m5 5 10 10M15 5 5 15"/>') + "</button></li>";
+      }).join("");
+    }
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-unfav]"); if (!b) return;
+      var f = favs().filter(function (k) { return k !== b.dataset.unfav; });
+      try { localStorage.setItem("ug-fav", JSON.stringify(f)); } catch (err) {}
+      if (window.UGCopy && UGCopy.say) UGCopy.say("Removed " + names[b.dataset.unfav] + " from favourites");
+      draw(); var next = list.querySelector("a"); (next || q("h1") || document.body).focus && next && next.focus();
+    });
+    window.addEventListener("storage", function (e) { if (e.key === "ug-fav") draw(); });
+    draw();
+  })();
+
   function keys() { return isShared ? shared : UGSaved.list(); }
   function load(slug) {
     if (loaded[slug]) return loaded[slug];

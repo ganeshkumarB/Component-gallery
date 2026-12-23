@@ -307,7 +307,8 @@ PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
 SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("mascots", "Mascots"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
-EXPLORE = [("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
+EXPLORE = [("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
+           ("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
 
 
 def section_of(current, comps):
@@ -338,6 +339,7 @@ def sidebar(rel, comps, current=None):
     home = rel or "./"
     sec = section_of(current, comps)
     hrefs = {"components": f"{rel}components/", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "collection": f"{rel}collection/",
+             "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
              "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/"}
     SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "collection": "star"}
     def seclink(k, name):
@@ -511,6 +513,9 @@ def search_index(comps):
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
     add("Page", "Components", None, "components/", "all components library browse groups " + " ".join(g for g, _ in GROUPS))
+    add("Page", "Design tokens", None, "design-tokens/", "tokens variables colours colors radius type scale shadow css json tailwind")
+    add("Page", "Accessibility", None, "accessibility/", "accessibility a11y contrast keyboard focus forced colours reduced motion checks")
+    add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
     add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
     for t in templates.TEMPLATES:
@@ -1059,13 +1064,104 @@ def styles_json(comp):
     return json.dumps({"name": comp["name"], "script": js or None, "styles": out}, ensure_ascii=False, separators=(",", ":"))
 
 
+def info_page(rel, comps, key, title, eyebrow, blurb, body, desc):
+    """A plain reading page inside the frame (design tokens, accessibility, guidelines)."""
+    return head(f"{title} · {SITE['name']}", desc, rel, "", SITE["url"] + key + "/") + sidebar(rel, comps, key) + f"""<main id="main" class="page page--info">
+  <section class="head">
+    <p class="head__eyebrow">{eyebrow}</p>
+    <h1 class="head__title">{title}</h1>
+    <p class="head__blurb">{blurb}</p>
+  </section>
+{body}
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+</body>
+</html>
+"""
+
+
+def tokens_page(comps):
+    """docs/design-tokens/: every token the looks read, light and dark, from the same source as docs/tokens/."""
+    rel, css = "../", tokens.public_css(TOKENS)
+    def block(start):
+        i = css.index(start); j = css.index("}", i)
+        return dict(re.findall(r"(--[a-z0-9-]+):\s*([^;]+);", css[i:j]))
+    light, dark = block(":root {"), block(':root[data-theme="dark"] {')
+    def val(v):
+        sw = f'<i class="tk__sw" style="background:{esc(v)}"></i>' if re.fullmatch(r"#[0-9a-fA-F]{3,8}", v.strip()) else ""
+        return f'{sw}<code>{esc(v.strip())}</code>'
+    kinds = [("Colour", lambda n: bool(re.fullmatch(r"#[0-9a-fA-F]{3,8}", light[n].strip()))), ("Radius", lambda n: n.startswith("--radius") or n == "--rounding"),
+             ("Type", lambda n: n.startswith("--text") or n.startswith("--font")), ("Shadow", lambda n: n.startswith("--shadow")), ("Other", lambda n: True)]
+    left, secs = dict(light), ""
+    for label, test in kinds:
+        names = [n for n in left if test(n)]
+        if not names:
+            continue
+        both = label == "Colour"
+        rows = "".join(f'<tr><th scope="row"><code>{n}</code></th><td>{val(left.pop(n))}</td>' + (f"<td>{val(dark.get(n, light[n]))}</td>" if both else "") + "</tr>" for n in names)
+        cols = '<th scope="col">Light</th><th scope="col">Dark</th>' if both else '<th scope="col">Value</th>'
+        secs += (f'  <section class="tk" aria-labelledby="tk-{label.lower()}"><h2 id="tk-{label.lower()}">{label} <span class="head__n">{len(names)}</span></h2>\n'
+                 f'    <div class="tk__wrap" tabindex="0" role="region" aria-labelledby="tk-{label.lower()}"><table class="tk__table"><thead><tr><th scope="col">Token</th>{cols}</tr></thead><tbody>{rows}</tbody></table></div>\n  </section>\n')
+    files = [("tokens.css", "CSS, light and dark"), ("tokens.json", "JSON, resolved values"), ("tailwind.css", "Tailwind v4 theme"), ("tailwind.preset.js", "Tailwind v3 preset")]
+    dl = "".join(f'<a class="dv__tile" href="{rel}tokens/{f}" download>{ico("download")}<span class="dv__tile-h">{f}</span><span class="dv__tile-p">{d}</span></a>' for f, d in files)
+    body = f'  <div class="tk__files">{dl}</div>\n{secs}'
+    return info_page(rel, comps, "design-tokens", "Design tokens", "Foundations",
+                     f"The {len(light)} variables every style reads. Change one and every look follows; the Theme panel changes them live.", body,
+                     f"The {len(light)} design tokens behind {SITE['name']}: colours in light and dark, radius, type scale and shadows, as CSS, JSON and Tailwind.")
+
+
+def accessibility_page(comps):
+    """docs/accessibility/: what is checked on every page and how to try it. Facts only; no claim of conformance."""
+    rel = "../"
+    def card(h, items):
+        return f'<section class="ax__card"><h2>{h}</h2><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></section>"
+    body = '  <div class="ax">\n' + "\n".join([
+        card("Checked on every page", ["Each page is measured in four modes: light, dark, phone width and forced colours.",
+             "Text contrast, text size, target size, names on controls, visible labels matching names, duplicate ids, broken references, image alternatives, heading order and sideways overflow are counted in each mode.",
+             "A release may not make any count worse than the saved baseline."]),
+        card("Checked by using it", ["Behaviour checks drive copied looks with a real keyboard and pointer, such as focus after an error, menus that reopen, toasts that pause and tooltips you can reach.",
+             "Every state of every look is checked for contrast, including forced colours."]),
+        card("Try it yourself", ["Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to close a panel or leave an open style.",
+             f'Open <b>Customize theme</b> in the top bar to simulate colour vision, reduce motion, lengthen text by 40% or switch to right to left.',
+             "Each component page has a Guidelines tab with its keyboard map and an accessibility card."]),
+        card("What this does not cover", ["Automated checks are not a conformance claim. They do not replace testing with a screen reader or with the people who rely on one.",
+             f'Found a problem? <a href="{esc(SITE["repo"])}/issues">Report it on GitHub</a>.']),
+    ]) + "\n  </div>"
+    return info_page(rel, comps, "accessibility", "Accessibility", "How it is checked",
+                     "What is measured on every page before a release, what is not, and how to try the settings yourself.", body,
+                     f"How {SITE['name']} checks accessibility: four modes on every page, behaviour checks with a real keyboard, and what automated checks do not cover.")
+
+
+def guidelines_page(comps):
+    """docs/guidelines/: the way into each component's own Guidelines tab, by group."""
+    rel = "../"
+    order, group_of = ordered(comps)
+    secs = ""
+    for label, sl in GROUPS:
+        items = [c for c in order if group_of.get(c["slug"]) == label and c.get("model")]
+        if not items:
+            continue
+        links = "".join(f'<li><a href="{rel}{c["slug"]}/#guidelines">{comp_ico(c["slug"])}<span>{esc(short(c))}</span>{ico("chev")}</a></li>' for c in items)
+        secs += f'  <section class="gd" aria-labelledby="gd-{label.lower()}"><h2 id="gd-{label.lower()}">{esc(label)} <span class="head__n">{len(items)}</span></h2><ul class="gd__list">{links}</ul></section>\n'
+    return info_page(rel, comps, "guidelines", "Guidelines", "Using the components",
+                     "Each component has its own guidelines: when to use it, its parts, keyboard map, do and don't. Pick one.", secs,
+                     f"Usage guidelines for every {SITE['name']} component: when to use it, anatomy, keyboard map and rules.")
+
+
 def collection_page(comps):
     rel = "../"
     desc = f"The styles you saved in {SITE['name']}, with their code. Kept in this browser; share it as a link."
+    names = esc(json.dumps({c["slug"]: short(c) for c in comps}, separators=(",", ":")))
     return head(f"Your collection · {SITE['name']}", desc, rel, "", SITE["url"] + "collection/") + sidebar(rel, comps, "collection") + f'''<main id="main" class="page page--coll" data-coll data-root="{rel}">
   <section class="head">
     <h1 class="head__title">Your collection <span class="head__n" data-coll-n></span></h1>
     <p class="head__blurb" data-coll-blurb>Styles you starred, from any component, side by side with their code. Kept in this browser only.</p>
+  </section>
+  <section class="favs" data-favs data-names="{names}" hidden aria-labelledby="favs-h">
+    <h2 class="favs__h" id="favs-h">Favourite components <span class="head__n" data-favs-n></span></h2>
+    <ul class="favs__list" data-favs-list></ul>
   </section>
   <div class="coll__bar" data-coll-bar hidden>
     <button class="act" type="button" data-coll-share>{ico("copy")}<span>Copy share link</span></button>
@@ -1586,6 +1682,9 @@ def main(argv):
                                           # Creative styles too, so their hover and press can be drawn for Figma (gallery.js pointerStates)
                                           + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if not L.get("look")) + "\n")
     (OUT / "index.html").write_text(discover_page(comps_all))
+    for key, fn in (("design-tokens", tokens_page), ("accessibility", accessibility_page), ("guidelines", guidelines_page)):
+        (OUT / key).mkdir(exist_ok=True)
+        (OUT / key / "index.html").write_text(fn(comps_all))
     (OUT / "components").mkdir(exist_ok=True)
     (OUT / "components" / "index.html").write_text(overview_page(comps_all))
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))

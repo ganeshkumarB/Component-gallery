@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
 TOKENS = tokens.load()
+FRAME_BG = {"light": "#fbfaf8", "dark": "#100f0d"}  # the frame's page colour, --kt-page in gallery.css
 
 
 def load_changelog():
@@ -256,8 +257,8 @@ def head(title, description, rel, extra_css="", canonical=""):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="{TOKENS["light"]["bg"]}" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="{TOKENS["dark"]["bg"]}" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{FRAME_BG["light"]}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{FRAME_BG["dark"]}" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -367,7 +368,7 @@ def sidebar(rel, comps, current=None):
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
     nav = f'<ul class="side__top"><li><a href="{rel}components/"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
-        f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
+        f'<details class="side__grp" open><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
         for label, items in groups)
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
             "".join(f'<li class="side__sheet">{explink(*e)}</li>' for e in EXPLORE) + "</ul></nav>")
@@ -960,9 +961,6 @@ def discover_page(comps):
     new = "\n  ".join(overview_tile(c, grp(c)) for c in recent(order))
     most = "".join(f'<li><a href="{c["slug"]}/"><span class="dv__rank-i">{i + 1}</span><span class="dv__rank-n">{esc(short(c))}</span><span class="dv__rank-c">{len(c["styles"])} styles</span>{ico("chev")}</a></li>'
                    for i, c in enumerate(sorted(order, key=lambda c: -len(c["styles"]))[:5]))
-    ngroups = sum(1 for label, sl in GROUPS if any(x in by for x in sl))
-    stats = "".join(f"<li><b>{n}</b><span>{t}</span></li>" for n, t in
-                    [(len(order), "Components"), (total, "Styles"), (ngroups, "Groups"), (4, "Modes checked on every page")])
     names = esc(json.dumps({c["slug"]: short(c) for c in order}, separators=(",", ":")))
     today = TODAY_BLOCK.format(today=esc(json.dumps(today_list(order), separators=(",", ":"))), names=names)
     groups = json.dumps([label.lower() for label, _ in GROUPS])
@@ -973,12 +971,11 @@ def discover_page(comps):
 <main id="main" class="page page--home">
   <section class="dv__hero">
     <div class="dv__lede">
-      <p class="head__eyebrow">UI component gallery</p>
-      <h1 class="head__title">Build beautiful product interfaces.</h1>
-      <p class="head__blurb">{total} copy-paste styles across {len(order)} components. Plain HTML and CSS, light and dark, every state covered.</p>
+      <p class="head__eyebrow">Release {VERSION} · MIT licence</p>
+      <h1 class="head__title">{total} copy-paste UI styles for {len(order)} components.</h1>
+      <p class="head__blurb">HTML and CSS you paste into any product. Every style comes with its states, edge cases and accessibility notes.</p>
       <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="changelog/">See what's new</a></p>
     </div>
-    <ul class="dv__stats" aria-label="The gallery in numbers">{stats}</ul>
   </section>
   <section class="dv__sec" aria-labelledby="dv-featured">
     <div class="dv__h"><h2 id="dv-featured">Featured</h2><a href="components/">All {len(order)} components{ico("chev")}</a></div>

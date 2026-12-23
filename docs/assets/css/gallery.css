@@ -1628,23 +1628,24 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 @media (min-width: 1024px) { .ug-js .page--complete > .tabsbar { margin-inline: calc(-1 * var(--ug-pad)); padding-inline: var(--ug-pad); } }  /* wide: the section bar spans the column gutter */
 
 /* ---------- Kit: the frame (light + dark). Redesign phase 1, 2026-12-23: the calm version ----------
-   White and soft grey, hairlines, one violet accent, sentence case in quiet weights, 14px cards.
+   Sentence case in quiet weights, hairlines. Its colours are the Index ones since 2026-12-23: warm paper, ink, one blue
+   (the calm version was white and soft grey with a violet accent and 14px cards; the rules for Index are at the end of this file).
    (Was, 2026-12-21: bold capitals, mono capitals for counts, blue accent, warm page.) The frame only: the looks keep theme.css tokens. */
 :root {
-  --kt-page: #ffffff; --kt-panel: #ffffff; --kt-panel-2: #f5f5f7; --kt-line: #e5e5ea; --kt-line-2: #d2d2d7;
-  --kt-ink: #1d1d1f; --kt-mut: #6e6e73; --kt-acc: #5b46e0; --kt-acc-text: #5b46e0; --kt-on-acc: #ffffff;
-  --kt-tint: #f1eeff; --kt-chip-on: #1d1d1f; --kt-chip-on-fg: #ffffff;
-  --kt-t1: #ece8ff; --kt-t1-ink: #2a1f7a; --kt-t2: #f5f5f7; --kt-t2-ink: #1d1d1f; --kt-t3: #f5f5f7; --kt-t3-ink: #1d1d1f;
-  --kt-well: transparent; --kt-r: 14px;
+  --kt-page: #fbfaf8; --kt-panel: #ffffff; --kt-panel-2: #f3f1ed; --kt-line: #e3dfd7; --kt-line-2: #cfcabf;
+  --kt-ink: #15130f; --kt-mut: #5e5a52; --kt-acc: #2447d9; --kt-acc-text: #2447d9; --kt-on-acc: #ffffff;
+  --kt-tint: #e4eaff; --kt-chip-on: #15130f; --kt-chip-on-fg: #fbfaf8;
+  --kt-t1: #dfe6ff; --kt-t1-ink: #14245e; --kt-t2: #f3f1ed; --kt-t2-ink: #15130f; --kt-t3: #f3f1ed; --kt-t3-ink: #15130f;
+  --kt-well: transparent; --kt-r: 18px;
   --ug-accent: var(--kt-acc); --ug-tint: var(--kt-tint); --ug-soft: var(--kt-panel-2);
   --ug-p0: var(--kt-panel); --ug-p1: var(--kt-panel); --ug-e0: var(--kt-line); --ug-e1: var(--kt-line);
   --ug-well: #f7f7f8; --ug-glow: transparent;   /* the looks' canvas keeps the gallery's tested colour */
 }
 :root[data-theme="dark"] {
-  --kt-page: #0e0e10; --kt-panel: #17171a; --kt-panel-2: #1d1d21; --kt-line: #2a2a2f; --kt-line-2: #3a3a41;
-  --kt-ink: #f5f5f7; --kt-mut: #a1a1a8; --kt-acc: #a89bff; --kt-acc-text: #a89bff; --kt-on-acc: #15103d;
-  --kt-tint: #221d40; --kt-chip-on: #f5f5f7; --kt-chip-on-fg: #0e0e10;
-  --kt-t1: #261f52; --kt-t1-ink: #efecff; --kt-t2: #1d1d21; --kt-t2-ink: #f5f5f7; --kt-t3: #1d1d21; --kt-t3-ink: #f5f5f7;
+  --kt-page: #100f0d; --kt-panel: #181714; --kt-panel-2: #1f1d19; --kt-line: #2e2c27; --kt-line-2: #45423a;
+  --kt-ink: #f2efe9; --kt-mut: #b0aba1; --kt-acc: #93a9ff; --kt-acc-text: #93a9ff; --kt-on-acc: #100f0d;
+  --kt-tint: #1a2347; --kt-chip-on: #f2efe9; --kt-chip-on-fg: #100f0d;
+  --kt-t1: #1c2752; --kt-t1-ink: #e6ebff; --kt-t2: #1f1d19; --kt-t2-ink: #f2efe9; --kt-t3: #1f1d19; --kt-t3-ink: #f2efe9;
   --kt-well: #0c0c0f;
   --ug-accent: var(--kt-acc); --ug-tint: var(--kt-tint); --ug-soft: var(--kt-panel-2);
   --ug-p0: var(--kt-panel); --ug-p1: var(--kt-panel); --ug-e0: var(--kt-line); --ug-e1: var(--kt-line);
@@ -1788,12 +1789,12 @@ body:has(> .shell)::before { display: none; }
    variables: plain tiles use the frame tokens; data-tone="yellow|ink|accent" tiles recolour the whole card. */
 :root {
   --kt-yel: #fde07e; --kt-yel-ink: #111114; --kt-yel-mut: #4a4535;
-  --kt-inv-bg: #111114; --kt-inv-ink: #f3f3f5; --kt-inv-mut: #a3a3ad; --kt-inv-acc: #a89bff; --kt-inv-onacc: #15103d; --kt-inv-panel: #1d1d22; --kt-inv-edge: #3a3a43;
+  --kt-inv-bg: #111114; --kt-inv-ink: #f3f3f5; --kt-inv-mut: #a3a3ad; --kt-inv-acc: #93a9ff; --kt-inv-onacc: #100f0d; --kt-inv-panel: #1d1d22; --kt-inv-edge: #3a3a43;
   --kt-ok: #17803d; --kt-okbg: #dcf3e4; --kt-bad: #c4262e; --kt-badbg: #fde2e2;
 }
 :root[data-theme="dark"] {
   --kt-yel: #f5d565;
-  --kt-inv-bg: #f3f3f5; --kt-inv-ink: #111114; --kt-inv-mut: #55555e; --kt-inv-acc: #5b46e0; --kt-inv-onacc: #ffffff; --kt-inv-panel: #ffffff; --kt-inv-edge: #d0d0d6;
+  --kt-inv-bg: #f3f3f5; --kt-inv-ink: #111114; --kt-inv-mut: #55555e; --kt-inv-acc: #2447d9; --kt-inv-onacc: #ffffff; --kt-inv-panel: #ffffff; --kt-inv-edge: #d0d0d6;
   --kt-ok: #3ccf7d; --kt-okbg: #0f2f1d; --kt-bad: #ff6b6b; --kt-badbg: #3a1416;
 }
 .ov {
@@ -1802,7 +1803,7 @@ body:has(> .shell)::before { display: none; }
   --il-inv: var(--kt-panel); --il-ok: var(--kt-ok); --il-okbg: var(--kt-okbg); --il-bad: var(--kt-bad); --il-badbg: var(--kt-badbg);
 }
 :root .ov[data-tone] { border-color: transparent; }
-:root .ov[data-tone="yellow"] { background: var(--kt-tint); --il-mut: color-mix(in srgb, var(--kt-mut) 82%, var(--kt-ink)); }   /* was yellow; the calm frame tints it lavender, the drawing keeps the plain colours */
+:root .ov[data-tone="yellow"] { background: var(--kt-tint); --il-mut: color-mix(in srgb, var(--kt-mut) 82%, var(--kt-ink)); }   /* was yellow; the frame tints it with its accent, the drawing keeps the plain colours */
 :root .ov[data-tone="ink"] {
   background: var(--kt-inv-bg); --il-ink: var(--kt-inv-ink); --il-mut: var(--kt-inv-mut); --il-acc: var(--kt-inv-acc); --il-onacc: var(--kt-inv-onacc);
   --il-panel: var(--kt-inv-panel); --il-edge: var(--kt-inv-edge); --il-line: var(--kt-inv-edge); --il-quiet: color-mix(in srgb, var(--kt-inv-ink) 14%, transparent);
@@ -1828,7 +1829,7 @@ body:has(> .shell)::before { display: none; }
 .il .f-ink { fill: var(--il-ink); } .il .f-acc { fill: var(--il-acc); } .il .f-panel { fill: var(--il-panel); } .il .f-quiet { fill: var(--il-quiet); }
 .il .f-tint { fill: var(--il-tint); } .il .f-white { fill: #fff; } .il .f-none { fill: none; } .il .f-scrim { fill: rgb(10 10 14 / .78); }
 .il .f-ok { fill: var(--il-ok); } .il .f-okbg { fill: var(--il-okbg); } .il .f-bad { fill: var(--il-bad); } .il .f-badbg { fill: var(--il-badbg); }
-.il .f-av1 { fill: #7c5cf0; } .il .f-av2 { fill: #0e7fb5; } .il .f-av3 { fill: #17803d; } .il .f-av4 { fill: #d2531a; }
+.il .f-av1 { fill: #b4406a; } .il .f-av2 { fill: #0e7fb5; } .il .f-av3 { fill: #17803d; } .il .f-av4 { fill: #d2531a; }
 .il [class*="s-"] { stroke-linecap: round; stroke-linejoin: round; }
 .il .s-edge { stroke: var(--il-edge); stroke-width: 1.25; } .il .s-edge2 { stroke: var(--il-edge); stroke-width: 1.75; }
 .il .s-line { stroke: var(--il-line); stroke-width: 1.5; fill: none; } .il .s-ink { stroke: var(--il-ink); stroke-width: 2; }
@@ -1857,12 +1858,6 @@ body:has(> .shell)::before { display: none; }
 :root[data-theme="dark"] .dv__btn--p:hover { background: color-mix(in srgb, var(--kt-acc) 88%, #fff); }
 .dv__btn .ico { width: 16px; height: 16px; }
 .dv__btn:focus-visible, .dv__h a:focus-visible, .dv__rank a:focus-visible, .dv__tile:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
-.dv__stats { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border: 1px solid var(--kt-line); border-radius: 18px; background: var(--kt-panel); list-style: none; overflow: hidden; }
-.dv__stats li { display: grid; gap: 2px; padding: 18px 22px; border-right: 1px solid var(--kt-line); border-bottom: 1px solid var(--kt-line); }
-.dv__stats li:nth-child(2n) { border-right: 0; }
-.dv__stats li:nth-last-child(-n+2) { border-bottom: 0; }
-.dv__stats b { color: var(--kt-ink); font-size: 32px; line-height: 1.1; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.dv__stats span { color: var(--kt-mut); font-size: 13px; }
 .dv__sec { margin: 0 0 40px; }
 .dv__h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; }
 .dv__h h2 { margin: 0; color: var(--kt-ink); font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
@@ -2003,3 +1998,64 @@ body:has(> .shell)::before { display: none; }
 .favs__x:hover { background: var(--kt-panel-2); color: var(--kt-ink); }
 .favs__x .ico { width: 14px; height: 14px; }
 @media (prefers-reduced-motion: reduce) { .gd__list a { transition: none; } }
+
+/* ---------- Index: the frame (2026-12-23). The calm pages, redrawn ----------
+   Every component one click away in the list at the left, its groups open; warm paper, ink and one blue (the --kt-*
+   values above); flat tiles without borders; a faint mesh behind the top of the page; large, tight headings.
+   The looks keep theme.css tokens, their canvas colour and the page font, so nothing a visitor copies has changed. */
+:root { --ug-side: 264px; --ix-m1: #dbe4ff; --ix-m2: #ffe4d2; --ix-m3: #e3f4d9; }
+:root[data-theme="dark"] { --ix-m1: #142f6c; --ix-m2: #52240f; --ix-m3: #1f3a12; }
+
+/* the mesh: three soft colours behind the page head, gone before the content starts */
+:root .shell { position: relative; isolation: isolate; }
+.shell::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 34%; height: 420px; pointer-events: none;
+  background: radial-gradient(46% 70% at 70% 0%, var(--ix-m1), transparent 70%), radial-gradient(36% 56% at 30% 14%, var(--ix-m2), transparent 70%), radial-gradient(34% 60% at 98% 34%, var(--ix-m3), transparent 72%);
+  -webkit-mask-image: linear-gradient(#000 12%, transparent 88%); mask-image: linear-gradient(#000 12%, transparent 88%); }
+:root[data-theme="dark"] .shell::before { opacity: .55; }
+@media (max-width: 1023px) { .shell::before { inset: 0 0 auto; } }
+@media (forced-colors: active) { .shell::before { display: none; } }
+
+/* the index: a quiet list, names and counts */
+:root .side { border-right: 1px solid var(--kt-line); }
+:root .side__nav a { height: 30px; padding: 0 8px 0 10px; font-size: 14px; font-weight: 400; }
+:root .side__nav li a > .side__ico { display: none; }
+:root .side__nav a[aria-current="page"] { background: var(--kt-ink); color: var(--kt-page); font-weight: 500; }
+:root .side__nav a[aria-current="page"] .side__n { color: inherit; opacity: .78; }
+:root .side__n { font: 500 11px/1 var(--ug-mono); }
+:root .side__top a { font-weight: 500; }
+.side__grp > ul { margin: 0 0 4px; padding-left: 0; border-left: 0; }
+:root .side__grp > .side__label { height: 30px; margin-top: 10px; color: var(--kt-mut); font: 500 11px/1 var(--ug-mono); letter-spacing: .06em; text-transform: uppercase; }
+.side__grp:has([aria-current="page"]) > .side__label { color: var(--kt-mut); }
+.side__nav > .side__top + .side__grp { margin-top: 4px; }
+.side__nav > .side__top + .side__grp::before { content: none; }
+
+/* headings: large and tight */
+.head__eyebrow { color: var(--kt-mut); font: 500 12px/1.3 var(--ug-mono); letter-spacing: 0; text-transform: none; }
+:root .head__title { font-weight: 500; font-size: clamp(40px, 5.6vw, 88px); line-height: .98; letter-spacing: -.05em; }
+:root .page:not(.page--ov) .head__title { font-size: clamp(38px, 4.6vw, 72px); }
+:root .page.page--home .head__title { max-width: 13ch; margin-bottom: 20px; font-size: clamp(44px, 6vw, 96px); }
+:root .head__blurb { font-size: 17px; }
+.dv__hero { display: block; margin: 20px 0 48px; }
+.dv__h h2, :root .pane__title { font-weight: 500; letter-spacing: -.04em; }
+.dv__h h2 { font-size: clamp(26px, 2.6vw, 36px); }
+
+/* buttons: ink, one step on hover and on press */
+.dv__btn--p, :root :is(a.head__dl, .head__dl > summary), :root .side .side__kit .top__kit { background: var(--kt-ink); color: var(--kt-page); }
+.dv__btn--p:hover, :root[data-theme="dark"] .dv__btn--p:hover, :root :is(a.head__dl, .head__dl > summary):hover, :root .side .side__kit .top__kit:hover, :root[data-theme="dark"] .side .side__kit .top__kit:hover { background: color-mix(in srgb, var(--kt-ink) 86%, var(--kt-page)); color: var(--kt-page); }
+:root :is(a.head__dl, .head__dl > summary) :is(small, .head__size, span + span) { color: color-mix(in srgb, var(--kt-page) 78%, var(--kt-ink)); }
+.dv__btn { transition: transform .15s, background-color .15s, border-color .15s; }
+.dv__btn:hover { transform: translateY(-1px); } .dv__btn:active { transform: translateY(1px); }
+
+/* tiles: flat, no border, 18px corners */
+:root .ov { border: 0; background: var(--kt-panel-2); transition: transform .2s, background-color .2s; }
+:root .ov:hover { box-shadow: none; }
+:root li.ov:hover { transform: translateY(-2px); }   /* the linked tiles lift; the use and avoid block on a component page (also .ov) stays put */
+:root li.ov:not([data-tone]):hover { background: color-mix(in srgb, var(--kt-ink) 4%, var(--kt-panel-2)); }
+/* grey frame text reads the frame's muted ink, not the looks' cooler one (4.48:1 on a tile); none of these hold a specimen */
+header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-mut); }
+.ov__alt { color: var(--kt-mut); }
+:root .today :is(.today__pick, .usage), .side__kit { border-color: transparent; background: var(--kt-panel-2); }
+:root .card { border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+:root .head__stats a { border-radius: var(--kt-r); }
+@media (prefers-reduced-motion: reduce) { :root .ov, :root .ov:hover, :root li.ov:hover, .dv__btn, .dv__btn:hover, .dv__btn:active { transform: none; transition: none; } }
+@media (forced-colors: active) { :root .ov, :root .card, .side__kit { border: 1px solid CanvasText; } }

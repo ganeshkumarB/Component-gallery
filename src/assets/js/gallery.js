@@ -341,7 +341,10 @@
   /* wide: keep the current component in view in the long list */
   var list = side && side.querySelector(".side__nav"), here = list && list.querySelector("[aria-current]");
   if (here && !narrow.matches) {
-    var lr = list.getBoundingClientRect(), hr = here.getBoundingClientRect();
-    if (hr.bottom > lr.bottom - 24 || hr.top < lr.top) list.scrollTop += hr.top - lr.top - lr.height / 2 + hr.height / 2;
+    /* the list used to scroll on its own; since the calm frame the whole column does. With every group open (Index) the
+       page you're on can be far down the list, so scroll whichever of the two overflows */
+    var box = list.scrollHeight > list.clientHeight + 1 ? list : side;
+    var lr = box.getBoundingClientRect(), hr = here.getBoundingClientRect();
+    if (hr.bottom > lr.bottom - 24 || hr.top < lr.top) box.scrollTop += hr.top - lr.top - lr.height / 2 + hr.height / 2;
   }
 })();

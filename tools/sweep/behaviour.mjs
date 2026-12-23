@@ -42,7 +42,17 @@ async function mountState(pg, slug, sel) {
   await pg.goto(BASE + "_host/blank.html", 50);
   return pg.evaluate(`(async () => {
     const doc = new DOMParser().parseFromString(await (await fetch("../${slug}/index.html")).text(), "text/html");
-    const hit = doc.querySelector(${JSON.stringify(sel)}); if (!hit) return false;
+    let hit = doc.querySelector(${JSON.stringify(sel)});
+    if (!hit) {  // FG-24B: States ships one look's row; the others are drawn by the page's renderer, as the page draws them
+      const src = [...doc.scripts].map(s => s.textContent).find(s => s.startsWith("window.UG = "));
+      if (src) { new Function(src)();
+        await new Promise(ok => { const sc = document.createElement("script"); sc.src = "../assets/js/render-${slug}.js"; sc.onload = ok; sc.onerror = ok; document.body.append(sc); });
+        const I = window.UG && UG.inspect, RD = I && window.UGRender && UGRender[${JSON.stringify(slug)}] && UGRender[${JSON.stringify(slug)}](I.model);
+        if (RD) { const box = doc.createElement("div");
+          box.innerHTML = I.model.looks.map(L => Object.values(I.states).map(st => '<div class="specimen">' + RD.render(L, st.m) + "</div>").join("")).join("");
+          hit = box.querySelector(${JSON.stringify(sel)}); } }
+      if (!hit) return false;
+    }
     const spec = hit.closest(".specimen") || hit.parentElement;
     await new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "../${slug}/styles.css"; l.onload = ok; l.onerror = ok; document.head.append(l); });
     const c = document.createElement("div"); c.className = "copy"; c.innerHTML = spec.innerHTML; document.getElementById("host").append(c);
@@ -507,6 +517,105 @@ const CASES = {
         return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : looks.length + " looks; edges and anatomy follow the pick" };
       })()`, true));
     }
+    return out;
+  },
+
+  // FG-24B: States shows one look at a time, picked like Edge cases, so the heaviest pages stay under 2 MB. The sweep
+  // sets window.__ugAllStates and gets every look's row, so it still measures every look in every state.
+  async "states-on-demand"(pg, b) {
+    const out = [], MAX = 2e6, comps = COMPONENTS(), heavy = [];
+    await pg.goto(BASE + "_host/blank.html", 50);
+    for (const slug of comps) {
+      const bytes = await pg.evaluate(`(async () => new TextEncoder().encode(await (await fetch("../${slug}/index.html")).text()).length)()`, true);
+      if (bytes > MAX) heavy.push(`${slug} ${(bytes / 1e6).toFixed(2)} MB`);
+    }
+    out.push({ look: "every page", pass: !heavy.length, detail: heavy.length ? heavy.join("; ") : `${comps.length} pages at 2 MB or less` });
+    const plain = await b.page({ w: 1280, h: 900, allStates: false });
+    try {
+      for (const slug of comps) {
+        // a visitor's page: one row, the picker lists every core look, and each pick draws a whole row in that look
+        await plain.goto(BASE + slug + "/index.html", 300);
+        out.push(await plain.evaluate(`(async () => {
+          const mx = document.querySelector("#states .matrix table"); if (!mx) return { look: "${slug}", pass: true, detail: "no states" };
+          const pick = document.querySelector("[data-state-look]"), I = UG.inspect, want = Object.keys(I.states).length, bad = [];
+          const anat = document.querySelector(".anat__demo"), base = anat ? anat.dataset.base : "";
+          const ids = I.model.looks.map(L => L.id), names = Object.fromEntries(ids.map(id => [id, (I.looks[id] || {}).name]));
+          if (!pick) return { look: "${slug}", pass: false, detail: "no look picker in States" };
+          if ([...pick.options].map(o => o.value).join() !== ids.join()) bad.push("picker looks " + [...pick.options].map(o => o.value).join() + " vs " + ids.join());
+          if (mx.tBodies[0].rows.length !== 1) bad.push(mx.tBodies[0].rows.length + " rows on load, not 1");
+          // a drawn row behaves as the shipped one: its scripts set it up the same (a toolbar folds into More), so it shows as many controls
+          const shown = row => [...row.cells].slice(1).map(td => [...td.querySelectorAll("button, a[href], input, select, [role=tab]")].filter(e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== "hidden"; }).length).join();
+          const shipped = shown(mx.tBodies[0].rows[0]);
+          for (const look of [ids[ids.length - 1], ids[0]]) {
+            pick.value = look; pick.dispatchEvent(new Event("change"));
+            const rows = mx.tBodies[0].rows, row = rows[0];
+            if (rows.length !== 1) bad.push(look + ": " + rows.length + " rows");
+            if (row.cells[0].textContent.trim() !== names[look]) bad.push(look + ": row says " + row.cells[0].textContent.trim());
+            if (row.cells.length - 1 !== want) bad.push(look + ": " + (row.cells.length - 1) + " cells, not " + want);
+            if (look === ids[0]) { await new Promise(r => setTimeout(r, 100)); const now = shown(row); if (now !== shipped) bad.push(look + ": drawn row shows " + now + " controls, shipped " + shipped); }
+            [...row.cells].slice(1).forEach((td, i) => { const sp = td.querySelector(".specimen");
+              if (!sp || !sp.children.length) bad.push(look + ": cell " + i + " empty");
+              else if (base && !sp.querySelector("." + base + look)) bad.push(look + ": cell " + i + " not in this look"); });
+            const seen = {}, dup = []; document.querySelectorAll("[id]").forEach(el => { if (seen[el.id]) dup.push(el.id); seen[el.id] = 1; });
+            if (dup.length) bad.push(look + ": duplicate ids " + dup.slice(0, 3).join(", "));
+            const lost = []; mx.querySelectorAll("[for], [aria-controls], [aria-labelledby], [aria-describedby], [data-option]").forEach(el => {
+              ["for", "aria-controls", "aria-labelledby", "aria-describedby", "data-option"].forEach(a => { const v = el.getAttribute(a); if (v && v.split(" ").some(i => !document.getElementById(i))) lost.push(a + "=" + v); }); });
+            if (lost.length) bad.push(look + ": references with no target " + lost.slice(0, 3).join(", "));
+          }
+          return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : ids.length + " looks, one row, each pick draws " + want + " states" };
+        })()`, true));
+        // the sweep's page: every core look has its row
+        await pg.goto(BASE + slug + "/index.html", 300);
+        const all = await pg.evaluate(`(() => { const mx = document.querySelector("#states .matrix table"); if (!mx) return null;
+          return { rows: [...mx.tBodies[0].rows].map(r => r.cells[0].textContent.trim()).join("|"), want: UG.inspect.model.looks.map(L => (UG.inspect.looks[L.id] || {}).name).join("|") }; })()`);
+        if (all && all.rows !== all.want) out.push({ look: slug + " (sweep)", pass: false, detail: "rows " + all.rows + " vs " + all.want });
+      }
+    } finally { await plain.close(); }
+    return out;
+  },
+
+  // FG-24B step 2: edge case demos ship empty and are drawn as they come near the screen, in the picked look. A link to an
+  // edge case draws them all first, so nothing above it moves; the sweep's page (window.__ugAllStates) has them all drawn.
+  async "edges-near-screen"(pg, b) {
+    const out = [], comps = COMPONENTS(), NODES = 12000, nodes = [];
+    const plain = await b.page({ w: 1280, h: 900, allStates: false });
+    try {
+      for (const slug of comps) {
+        await plain.goto(BASE + slug + "/index.html", 300);
+        const r = await plain.evaluate(`(async () => {
+          const lis = [...document.querySelectorAll(".edges > li.edge[id^='edge-']")], n = document.getElementsByTagName("*").length;
+          if (!lis.length) return { look: "${slug}", pass: true, detail: "no edge cases", n };
+          const empty = cv => !cv.querySelector(".specimen").children.length, bad = [];
+          const pend = lis.filter(li => empty(li.querySelector(".edge__demo")));
+          if (!pend.length) bad.push("every demo drawn on load");
+          const pick = document.querySelector("[data-edge-look]"), anat = document.querySelector(".anat__demo"), base = anat ? anat.dataset.base : "";
+          if (pick) { pick.value = pick.options[pick.options.length - 1].value; pick.dispatchEvent(new Event("change")); }
+          const look = pick ? pick.value : "";
+          for (const li of lis) { li.scrollIntoView({ block: "center" }); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise(r => setTimeout(r, 30)); }
+          lis.forEach(li => { const sp = li.querySelector(".edge__demo .specimen");
+            if (!sp.children.length) bad.push(li.id + " not drawn when on screen");
+            else if (base && look && !sp.querySelector("." + base + look)) bad.push(li.id + " not in the picked look"); });
+          const seen = {}, dup = []; document.querySelectorAll("[id]").forEach(el => { if (seen[el.id]) dup.push(el.id); seen[el.id] = 1; });
+          if (dup.length) bad.push("duplicate ids " + dup.slice(0, 3).join(", "));
+          return { look: "${slug}", pass: !bad.length, detail: bad.length ? bad.slice(0, 3).join("; ") : pend.length + " of " + lis.length + " demos waited; each drawn on screen in " + (look || "the first look"), n };
+        })()`, true);
+        nodes.push([slug, r.n]); delete r.n; out.push(r);
+        // a link to the last edge case: everything above it is drawn before the page lands there
+        const last = await plain.evaluate(`(() => { const l = [...document.querySelectorAll(".edges > li.edge[id^='edge-']")].pop(); return l ? l.id : ""; })()`);
+        if (last) {
+          await plain.goto(BASE + slug + "/index.html#" + last, 300);
+          const left = await plain.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
+          if (left) out.push({ look: slug + " #" + last, pass: false, detail: left + " demos still empty after a link to an edge case" });
+        }
+      }
+    } finally { await plain.close(); }
+    const heavy = nodes.filter(([, n]) => n > NODES).sort((a, b) => b[1] - a[1]);
+    const k = nodes.find(([s]) => s === "kanban");
+    out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
+    // the sweep's page: every demo drawn
+    await pg.goto(BASE + "kanban/index.html", 300);
+    const sw = await pg.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
+    out.push({ look: "kanban (sweep)", pass: sw === 0, detail: sw + " empty demos on the sweep's page" });
     return out;
   },
 

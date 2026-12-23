@@ -415,23 +415,23 @@ def page(comp, comps, B):
       </div>
     </div>'''
 
-    # --- states matrix
+    # --- states matrix (FG-24B): one look's row, the first; the picker draws any other look's row in the browser
+    # (complete.js, with the renderer check.py holds to render()). The sweep sets window.__ugAllStates and gets every row.
     head_row = "".join(f'<th scope="col">{esc(x["name"])}</th>' for x in states)
     rows = "".join(
         f'<tr><th scope="row">{esc(L["name"])}</th>' + "".join(
             f'<td><div class="canvas canvas--cell">{spec_html(L, x["m"], x.get("force", ""))}</div></td>' for x in states) + "</tr>"
-        for L in looks)
-
-    # --- edge cases: the demo and the rule; the reason folds away
+        for L in looks[:1])
     look_opts = "".join(f'<option value="{L["id"]}">{esc(L["name"])}</option>' for L in looks)
+
+    # --- edge cases: the demo and the rule; the reason folds away. FG-24B: the demo ships empty (data-pending) and
+    # complete.js draws it with the renderer as it comes near the screen, in the look the picker shows.
     edge_items = []
     for e in edges:
         narrow = " edge__demo--narrow" if any(m.get("width") for m in e["ms"]) else ""
-        def stack(L):
-            return "".join(B.demo(M.render(L, m, uid())) for m in e["ms"])
         span = " edge--wide" if e.get("wide") else ""  # demos that need the full row, like an open submenu
         edge_items.append(f'''<li class="edge{span}" id="edge-{e["id"]}">
-  <div class="canvas edge__demo{narrow}"><div class="specimen specimen--stack">{stack(outline)}</div></div>
+  <div class="canvas edge__demo{narrow}" data-pending><div class="specimen specimen--stack"></div></div>
   <div class="edge__body">
     <h3 class="edge__title">{esc(e["title"])}</h3>
     <p class="edge__rule">{esc(e["rule"])}</p>
@@ -530,7 +530,8 @@ def page(comp, comps, B):
 {body}    </div>
   </section>
 '''
-    states_body = f'''    <p class="panel__lead" data-states-lead>Every look in every state, side by side.</p>
+    states_body = f'''    <div class="panel__bar"><p class="panel__lead" data-states-lead>Every state of one look. Switch the look to compare.</p>
+      <label class="state"><span>Show in</span><select data-state-look>{look_opts}</select></label></div>
     <ul class="edges scards" data-state-cards aria-label="States" hidden></ul>
     <div class="matrix" role="region" aria-label="Looks by state" tabindex="0"><table><thead><tr><th scope="col">Look</th>{head_row}</tr></thead><tbody>{rows}</tbody></table></div>
 '''

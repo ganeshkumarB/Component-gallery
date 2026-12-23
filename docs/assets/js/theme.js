@@ -248,7 +248,8 @@
   function sync() {
     function check(name, v) { var r = panel.querySelector('input[name="' + name + '"][value="' + v + '"]'); Array.prototype.forEach.call(panel.querySelectorAll('input[name="' + name + '"]'), function (x) { x.checked = x === r; }); }
     check("tp-style", state.style); check("tp-accent", state.accent.toLowerCase()); check("tp-density", state.density); check("tp-rounding", state.rounding); check("tp-font", state.font); check("tp-dir", state.dir); check("tp-text", state.text); check("tp-vision", state.vision); check("tp-sound", state.sound); check("tp-motion", state.motion);
-    check("tp-mode", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    var sv = ""; try { sv = localStorage.getItem("ug-theme"); } catch (e) {}
+    check("tp-mode", sv === "light" || sv === "dark" ? sv : "system");
     panel.querySelector("[data-tp-speed]").value = state.speed; panel.querySelector("[data-tp-speed-out]").textContent = state.speed + "×";
     panel.querySelector("[data-tp-custom]").value = state.accent;
     panel.querySelector(".tp__sw--custom").classList.toggle("is-on", !panel.querySelector('input[name="tp-accent"]:checked'));
@@ -279,7 +280,10 @@
       else if (t.name === "tp-vision") state.vision = t.value;
       else if (t.name === "tp-sound") { state.sound = t.value; if (t.value === "on") tick("on"); }
       else if (t.name === "tp-motion") state.motion = t.value;
-      else if (t.name === "tp-mode") { var tb = document.querySelector("[data-theme-toggle]"); if (tb && (document.documentElement.dataset.theme === "dark") !== (t.value === "dark")) tb.click(); }
+      else if (t.name === "tp-mode") {
+        if (t.value === "system") document.dispatchEvent(new CustomEvent("ug-theme-system"));
+        else { var tb = document.querySelector("[data-theme-toggle]"); if (tb && (document.documentElement.dataset.theme === "dark") !== (t.value === "dark")) tb.click(); else { try { localStorage.setItem("ug-theme", t.value); } catch (e2) {} } }
+      }
       save(); apply(); sync();
     });
     panel.querySelector("[data-tp-custom]").addEventListener("input", function (e) { state.accent = e.target.value; apply(); });

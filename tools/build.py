@@ -119,6 +119,8 @@ ICO = {
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
+    "down": '<path d="m5 8 5 5 5-5"/>',
+    "eye": '<path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
 }
 
@@ -301,7 +303,9 @@ PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", 
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
-SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("mascots", "Mascots"), ("changelog", "Changelog")]
+SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("mascots", "Mascots"), ("collection", "Collection")]
+# Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
+EXPLORE = [("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
 
 
 def section_of(current, comps):
@@ -331,12 +335,19 @@ def sidebar(rel, comps, current=None):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": home, "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "changelog": f"{rel}changelog/"}
-    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "changelog": "clock"}
+    hrefs = {"components": home, "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "collection": f"{rel}collection/",
+             "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/"}
+    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
+        if k == "collection":
+            return f'<a href="{hrefs[k]}"{cur} data-saved-link>{ico(SEC_ICO[k], "ico side__si")}<span>{name}</span><span class="side__count" data-saved-count hidden></span></a>'
+        return f'<a href="{hrefs[k]}"{cur}>{ico(SEC_ICO[k], "ico side__si")}<span>{name}</span></a>'
+
+    def explink(k, name, icon):
+        cur = ' aria-current="page"' if k == current else ""
         ver = f'<span class="nav__ver">{VERSION}</span>' if k == "changelog" else ""
-        return f'<a href="{hrefs[k]}"{cur}>{ico(SEC_ICO[k], "ico side__si")}<span>{name}</span>{ver}</a>'
+        return f'<a href="{hrefs[k]}"{cur}>{ico(icon, "ico side__si")}<span>{name}</span>{ver}</a>'
 
     def link(c):
         cur = ' aria-current="page"' if current == c["slug"] else ""
@@ -354,11 +365,11 @@ def sidebar(rel, comps, current=None):
     nav = f'<ul class="side__top"><li><a href="{home}"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
         for label, items in groups)
-    ccur = ' aria-current="page"' if current == "collection" else ""
-    qcur = ' aria-current="page"' if current == "quiz" else ""
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
-            f'<li class="side__sheet"><a href="{rel}collection/"{ccur} data-saved-link>{ico("star", "ico side__si")}<span>Your collection</span><span class="side__count" data-saved-count hidden></span></a></li>'
-            f'<li class="side__sheet"><a href="{rel}quiz/"{qcur}>{ico("check", "ico side__si")}<span>Which component fits?</span></a></li></ul></nav>')
+            "".join(f'<li class="side__sheet">{explink(*e)}</li>' for e in EXPLORE) + "</ul></nav>")
+    here = " is-here" if current in [e[0] for e in EXPLORE] else ""
+    explore = (f'<li><details class="tb__more{here}" data-explore><summary>Explore{ico("down")}</summary><div class="tb__pop">' + "".join(explink(*e) for e in EXPLORE) +
+               f'<button type="button" data-tp-jump>{ico("eye", "ico side__si")}<span>Vision simulation</span></button></div></details></li>')
     out = (f'<div class="side__kit"><p class="side__kit-h">The kit</p><p class="side__kit-p">Every look, the design tokens and the page templates in one zip. MIT licensed.</p>'
            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download the kit</span></a>'
            f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
@@ -368,10 +379,9 @@ def sidebar(rel, comps, current=None):
     is_comp = any(c["slug"] == current for c in comps)
     return f'''<header class="nav{" nav--rail" if is_comp else ""}">
   <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, all components">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
-  <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}</ul></nav>
+  <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
-    <a class="side__btn side__saved nav__wide" href="{rel}collection/" aria-label="Your collection" title="Your collection" data-saved-link{ccur}>{ico("star")}<span class="side__count" data-saved-count hidden></span></a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
     <a class="side__btn nav__wide" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">{ico("github")}</a>
@@ -422,7 +432,7 @@ def theme_panel(rel, comps):
     <div class="tp__ramp" data-tp-ramp aria-label="Shades made from the accent"></div>
     <button class="act" type="button" data-tp-random>{ico("sliders")}<span>Random theme</span></button>
   </fieldset>
-  <fieldset class="tp__sec"><legend>Mode</legend><div class="insp__picks">{picks("tp-mode", [("light", "Light"), ("dark", "Dark")], "")}</div></fieldset>
+  <fieldset class="tp__sec"><legend>Mode</legend><div class="insp__picks">{picks("tp-mode", [("light", "Light"), ("dark", "Dark"), ("system", "System")], "")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Density</legend><div class="insp__picks">{picks("tp-density", [("0.9", "Compact"), ("1", "Default"), ("1.1", "Comfortable")], "1")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Corners</legend><div class="insp__picks">{picks("tp-rounding", [("0", "Sharp"), ("0.75", "Tight"), ("1", "Default"), ("1.5", "Round")], "1")}</div></fieldset>
   <fieldset class="tp__sec"><legend>Font</legend><div class="insp__picks">{picks("tp-font", FONTS, "")}</div></fieldset>

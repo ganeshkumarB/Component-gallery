@@ -16,6 +16,21 @@
     try { localStorage.setItem("ug-theme", t); } catch (e) {}
   });
   label();
+  /* System: no stored choice means the page follows the device, live. The Theme panel's "System" clears the choice. */
+  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function stored() { try { var t = localStorage.getItem("ug-theme"); return t === "light" || t === "dark" ? t : ""; } catch (e) { return ""; } }
+  function followSystem() { if (!stored() && mq) { root.dataset.theme = mq.matches ? "dark" : "light"; label(); } }
+  if (mq) { if (mq.addEventListener) mq.addEventListener("change", followSystem); else if (mq.addListener) mq.addListener(followSystem); }
+  document.addEventListener("ug-theme-system", function () { try { localStorage.removeItem("ug-theme"); } catch (e) {} followSystem(); });
+
+  /* Explore menu: closes on a click outside, on Escape (focus back on its button) and after a choice */
+  var exp = $("[data-explore]");
+  if (exp) {
+    document.addEventListener("click", function (e) { if (exp.open && !exp.contains(e.target)) exp.open = false; });
+    exp.addEventListener("keydown", function (e) { if (e.key === "Escape" && exp.open) { exp.open = false; exp.querySelector("summary").focus(); } });
+    var tj = $("[data-tp-jump]", exp);
+    if (tj) tj.addEventListener("click", function () { exp.open = false; var o = $("[data-tp-open]"); if (o) { if (o.getAttribute("aria-expanded") !== "true") o.click(); setTimeout(function () { var v = $('input[name="tp-vision"]'); if (v) { v.scrollIntoView({ block: "center" }); v.focus(); } }, 60); } });
+  }
 
   /* toast */
   var toast = $(".toast"), toastT;
@@ -44,8 +59,8 @@
       b.setAttribute("aria-label", (on ? "Remove " + nm + " from" : "Save " + nm + " to") + " your collection");
       b.title = on ? "Saved · press to remove" : "Save to your collection";
     });
-    $$("[data-saved-count]").forEach(function (c) { c.textContent = list.length; c.hidden = !list.length; });
-    $$("[data-saved-link]").forEach(function (a) { a.setAttribute("aria-label", "Your collection" + (list.length ? ", " + list.length + " saved" : "")); });
+    $$("[data-saved-count]").forEach(function (c) { c.textContent = list.length || ""; c.hidden = !list.length; });
+    $$("[data-saved-link]").forEach(function (a) { a.setAttribute("aria-label", "Collection" + (list.length ? " " + list.length + " saved" : "")); });
   }
   window.UGSaved = { list: savedList, set: setSaved, sync: syncSaved };
   document.addEventListener("click", function (e) {

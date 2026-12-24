@@ -2,6 +2,67 @@
   "$description": "UI Gallery releases, newest first. Versions follow semver: minor for new components and features, patch for fixes; a change that renames a class or token a copied style relies on is called out under Changed. A release with date null is not live yet: set the date when it is pushed. 'components' lists the slugs an entry touches, or [\"*\"] for every component (their pages say 'Updated in').",
   "releases": [
     {
+      "version": "0.42.0",
+      "date": null,
+      "title": "Croppers, carts, invoices, tickets, cookie consent and settings",
+      "entries": [
+        {
+          "type": "Added",
+          "text": "Image croppers: six looks (Editor card, Side panel, Darkroom, Bare, Measured, Brutalist). Without a script the whole picture shows, the crop box is hidden and every control is disabled, with a line saying that cropping needs JavaScript; the optional cropper.js shows the box and enables the controls. Nothing needs a drag: the box moves with the arrow keys and resizes with Shift, a click on the picture centres it, ratios are native radios, zoom is a native slider, Rotate is two buttons and the crop can be typed as numbers. The box never leaves the picture, has a smallest size and keeps a locked ratio from every handle and key. The result is said once when a change stops, never while dragging. The script exports no pixels: it keeps the crop as numbers on the element and sends them in a ug:crop event. The picture in the copied code is a drawing: put your own image in its place. 9 states, 16 edge cases and full guidelines. Patterns: Profile photo, Cover image, Product photo, Document scan.",
+          "components": [
+            "cropper"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Shopping carts: six looks (Plain, Line cards, Slip, Ledger, Ink total, Brutalist). The lines are a real list and the cart is a real form: each quantity is a native number field named with its product, and without a script Update cart, Remove and Checkout post to your server. The optional cart.js shows named minus and plus buttons, keeps line totals, the subtotal and the total right in the cart's currency through Intl.NumberFormat, says the new subtotal once per change, and turns Remove into a line with Undo. At a limit the plus button is off and a linked message says why; an out-of-stock item stays in the list and out of the total; a promo code that fails keeps what was typed. Every cost is a row, and what isn't known yet is said in words (“Added at the next step”) under “Total before delivery”. No countdowns, no “only 2 left”, nothing pre-added. 8 states, 16 edge cases and full guidelines. Patterns: Cart drawer, Mini cart, Cart page, Reorder list.",
+          "components": [
+            "cart"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Invoices: six looks (Paper, Ledger, Split header, Summary first, Ruled form, Brutalist), with no script. An invoice to read on screen and on paper: who it is from and to, the number, the issue and due dates as time elements, and a status that is always a word with an icon (Unpaid, Overdue by 12 days, Part paid, Paid, Draft). Line items are a real table with a caption, column headers and a row header per line; the totals show the subtotal, discount and tax with its rate, each payment received, and the amount due as the strongest figure, with the currency code stated once. Money sits at the inline end in tabular figures. Under 400px the quantity and unit price fold under each description, so nothing scrolls sideways, and a print rule drops the buttons, fills and shadow and sets black on white in any theme. Invented companies, people and amounts only. 7 states, 15 edge cases and full guidelines. Patterns: Pay page, Receipt, Side panel with history, Statement.",
+          "components": [
+            "invoice"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Ticket cards: six looks (Side stub, Tear-off, Wallet pass, Colour block, Line ticket, Brutalist), with no script. A ticket or pass to show at the door: what it is for, the date and time in a time element with whose time it is, the place, seat and holder, and a stub behind a tear line. The bars and dots are drawn decoration that no scanner reads; the booking reference is always text beside them, selectable in one click. Used, Expired and Cancelled are words with what happened and when, and a cancelled ticket still shows what it was for. The stub moves under the ticket below 380px of container width, several tickets are a list named by holder, and print keeps each ticket in one piece without its buttons. Invented events, venues and people only. 8 states, 15 edge cases and full guidelines. Patterns: Event ticket with a date block, Boarding pass, Cinema tickets for a group, Voucher with expiry.",
+          "components": [
+            "ticket"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Cookie consent: six looks (Bottom bar, Corner card, Top band, Split panel, One line, Brutalist). Consent without dark patterns: Reject all and Accept all are the same button twice, side by side, in every look; every optional category starts off; necessary cookies are a line of text that says Always on and why; and the banner is a region beside the page, never a wall, with no close button to mistake for a yes. Without a script the buttons post a form and Choose cookies opens the categories in a native details. consent.js opens them as a dialog, says what was saved (“Saved: only necessary cookies”), shows a Cookie settings button for changing your mind and fires ug:consent with the categories. It sets no cookie and stores nothing: that stays with your site. 7 states, 17 edge cases and full guidelines. Patterns: First visit on a page, Preferences dialog, Footer settings row, Necessary only notice.",
+          "components": [
+            "consent"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Settings panels: six looks (Hairline rows, Grouped cards, Side labels, Compact list, Large tiles, Brutalist). Rows of settings that take effect as they change: a label, one line of explanation and one control, which is a native switch, a native select or a button that opens something. Without a script it's a form with a Save changes button; the optional settings.js hides it and saves each change as it is made: the row says Saving, then Saved, a failed save puts the old value back with Retry, and a row that depends on another follows it. The script sends nothing itself: it fires an event for your code to answer. A setting locked by an admin says who decides and stays readable, and destructive actions sit last in a danger zone, as buttons that open a confirmation. 9 states, 16 edge cases and full guidelines. Patterns: Notification preferences, Account security, Workspace settings, Appearance.",
+          "components": [
+            "settings"
+          ]
+        },
+        {
+          "type": "Fixed",
+          "text": "Pressing a button inside a style no longer hides its whole card for a moment. The gallery's demo that removes a row reached past the style to the card around it; it now only acts on a row of the style itself."
+        },
+        {
+          "type": "Fixed",
+          "text": "A button that opens a confirmation, such as \"Delete workspace…\", is no longer treated as hold to delete in the gallery."
+        },
+        {
+          "type": "Fixed",
+          "text": "Two copies of a style on one page no longer share a radio group: the Inspector and the keyboard map each keep their own choice. In States, a submit button keeps its name when another look is picked, so a style's script still reads which button was pressed."
+        }
+      ]
+    },
+    {
       "version": "0.40.0",
       "date": "2026-12-24",
       "title": "Index frame and Discover",

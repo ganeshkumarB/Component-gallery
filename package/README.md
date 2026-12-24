@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.40.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.42.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -72,16 +72,19 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Cards | `css/card.css` | 16 | – |
 | Pricing cards | `css/pricing.css` | 9 | – |
 | Testimonial cards | `css/testimonial.css` | 10 | – |
+| Ticket cards | `css/ticket.css` | 10 | – |
 | Carousel | `css/carousel.css` | 8 | `js/carousel.js` |
 | Lightboxes | `css/lightbox.css` | 8 | `js/lightbox.js` |
 | Video players | `css/video.css` | 10 | `js/video.js` |
 | Audio players | `css/audio.css` | 10 | `js/audio.js` |
+| Image croppers | `css/cropper.css` | 10 | `js/cropper.js` |
 | Tables | `css/table.css` | 13 | – |
 | Dialogs & modals | `css/modal.css` | 14 | – |
 | Drawers & side sheets | `css/drawer.css` | 8 | – |
 | Popovers | `css/popover.css` | 10 | – |
 | Alerts & toasts | `css/alert.css` | 14 | – |
 | Toasts | `css/toast.css` | 7 | – |
+| Cookie consent | `css/consent.css` | 10 | `js/consent.js` |
 | Badges & chips | `css/badge.css` | 16 | – |
 | Avatars | `css/avatar.css` | 13 | – |
 | Stat cards | `css/stat.css` | 9 | – |
@@ -102,11 +105,14 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Top app bars | `css/appbar.css` | 7 | `js/appbar.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |
 | Permission matrices | `css/permissions.css` | 8 | `js/permissions.js` |
+| Settings panels | `css/settings.css` | 10 | `js/settings.js` |
 | Notification centres | `css/notifications.css` | 8 | – |
 | Chat bubbles | `css/chat.css` | 8 | – |
 | Message composer | `css/composer.css` | 9 | `js/composer.js` |
 | Comment threads | `css/comments.css` | 10 | `js/comments.js` |
 | Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 8 | `js/kanban.js` |
+| Shopping carts | `css/cart.css` | 10 | `js/cart.js` |
+| Invoices | `css/invoice.css` | 10 | – |
 
 MIT licensed.

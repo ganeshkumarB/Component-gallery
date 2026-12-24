@@ -164,6 +164,24 @@ GESTURES = {
     "compare": [("tap", "Tap", "Tap a plan's button to choose it. On a phone, tap a plan's name in the switcher to show its column beside the feature names. Buttons and switcher options are at least 36px tall, 44px on touch screens."),
                 ("swipe", "Swipe sideways", "With four or five plans, or with the switcher left out, the table scrolls sideways inside its frame and the feature names stay pinned, so the page itself doesn't scroll."),
                 ("none", "Swipe between plans", "Not built in: on a phone the switcher changes the plan, so a sideways swipe never fights the page's scroll.")],
+"ticket": [("tap", "Tap", "Tap Add to wallet or Download. Both are 40px tall, 44px on touch screens. The ticket itself does nothing when tapped, so nothing is opened by accident at the door."),
+               ("hold", "Touch and hold", "On the booking reference: selects the whole code in one go, ready to copy. Nothing in the styles blocks selection."),
+               ("none", "Swipe between tickets", "Not built in: several tickets are a list, one under the other. For a row that swipes, put the tickets in a carousel.")],
+"invoice": [("tap", "Tap", "Tap Pay invoice or Download PDF. Both are at least 36px tall, 44px on touch screens. The invoice itself does nothing when tapped, so a number, an address or an amount can be selected and copied."),
+                ("swipe", "Swipe sideways", "Only in the Statement pattern: its six columns scroll sideways inside their own frame with the invoice numbers pinned, so the page itself doesn't scroll. The six looks never scroll sideways: under 400px the Qty and Unit price columns fold under each description."),
+                ("none", "Pinch to zoom the document", "Not built in and not blocked: the invoice is text, so the browser's own zoom and text size work, and rows grow instead of clipping.")],
+"settings": [("tap", "Tap", "Tap a switch or its label to flip it: the change is saved at once and the row says Saved. Tap a select to open the system picker, or a button to open what it names. Switches, selects and buttons are 44px tall on touch screens, and always in the Large tiles look."),
+                 ("none", "Drag the switch", "Not built in: the thumb doesn't follow your finger. A tap flips it."),
+                 ("none", "Swipe a row", "Not built in: rows don't swipe to delete or to show actions. Destructive actions are buttons in the danger zone that open a confirmation.")],
+"cropper": [("drag", "Drag the box", "Drag inside the box to move it; it stops at the picture's edges, and a zoomed picture slides under it there. The box holds still under your finger (touch-action: none), so the page doesn't scroll."),
+                ("drag", "Drag a handle", "Drag a corner (or a side, in Side panel and Document scan) to resize. Handles are 12px dots with a 44px hit area on touch screens, and a locked ratio keeps its shape."),
+                ("tap", "Tap", "Tap the picture outside the box to centre the box there, so nothing needs a drag. Ratios, Rotate, Reset and Apply are 44px targets, and zoom is a slider with a 44px row."),
+                ("none", "Pinch to zoom", "Not built in: use the Zoom slider.")],
+"cart": [("tap", "Tap", "Tap minus or plus to change a quantity by one, or tap the number to type it on the numeric keyboard. The step buttons, the field, Remove and Undo are 44px tall on touch screens, and the step buttons 44px wide."),
+             ("none", "Swipe a line away", "Not built in: use Remove, which leaves an Undo row in the line's place. A swipe is easy to trigger by accident while scrolling a long cart."),
+             ("none", "Touch and hold to repeat", "Not built in: holding plus adds one. Tap the number and type a large quantity.")],
+"consent": [("tap", "Tap", "Tap Reject all or Accept all to answer, or Choose cookies to open the categories. Tap anywhere on a category's row to flip its switch, then Save choices. Buttons, the Choose cookies row and every switch row are 44px tall on touch screens."),
+                ("none", "Swipe the banner away, or tap outside it", "Not built in, on purpose: dismissing is not an answer, so the banner stays until one of its buttons is pressed. In the preferences dialog a tap outside closes it without saving.")],
     "audio": [("tap", "Tap", "Tap Play to start and Pause to stop. Back, Forward, Mute and Retry are 44px targets on touch screens, and speed opens the system picker. Tap the track to jump to a point."),
               ("drag", "Drag the scrubber", "Drag along the track or the waveform and both times follow your finger; the hit area is the full 44px row, not the thin line. Volume drags the same way where the page can set it."),
               ("none", "Swipe to skip", "Not built in: use Back 15 seconds and Forward 30 seconds.")],
@@ -205,6 +223,12 @@ def touch_map(slug, B):
 '''
 
 
+def own_radios(html, tag):
+    """A drawn copy's radio groups get their own names, so another copy on the page can't take their choice."""
+    return re.sub(r"<input\b[^>]*>", lambda m: re.sub(r'(\sname=")([^"]+)(")', rf"\g<1>\g<2>--{tag}\g<3>", m.group(0), count=1)
+                  if re.search(r'\stype="radio"', m.group(0)) else m.group(0), html)
+
+
 def keyboard_map(spec, html, B, uid):
     """Keycaps for every key the table names, over a live demo: press a key in the demo and its cap and rows light up."""
     names = list(dict.fromkeys(k for label, _ in spec["keys"] for k in key_names(label)))
@@ -218,7 +242,7 @@ def keyboard_map(spec, html, B, uid):
     if "letter" in names:
         caps.append('<kbd class="kmap__key" data-k="letter" title="A letter">A–Z</kbd>')
     return f'''      <div class="kmap" data-kmap>
-        <div class="kmap__demo canvas canvas--cell"><div class="specimen">{B.demo(html, "kmap-" + uid())}</div></div>
+        <div class="kmap__demo canvas canvas--cell"><div class="specimen">{B.demo(own_radios(html, "kmap"), "kmap-" + uid())}</div></div>
         <div class="kmap__side"><p class="kmap__hint">Click into the demo and press a key: its cap and its row light up.</p><div class="kmap__keys" aria-hidden="true">{"".join(caps)}</div></div>
       </div>
 '''

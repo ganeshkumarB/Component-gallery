@@ -1,0 +1,53 @@
+/* UI Gallery · Invoices · Ledger · https://gallery.ganeshuxcraft.in/invoice/#look-ledger */
+.inv-ledger { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: calc(12px * var(--rounding, 1)); --_sh: none; --_pad: 24px; --_padn: 16px; --_gap: 20px; --_st: var(--_fg); --_tr: 999px; --_fr: calc(8px * var(--rounding, 1)); --_mkbg: var(--fg, #111318); --_mkfg: var(--bg, #ffffff); --_ts: 18px; --_sbg: var(--bg-2, #f4f5f7); --_sfg: var(--_fg); --_smut: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); --_sp: 16px; --_rc: calc(10px * var(--rounding, 1)); --_fig: 24px; --_acc: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_acch: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); --_cta: var(--muted, #666e7b); --_cr: calc(8px * var(--rounding, 1)); --_bh: 36px; --_ring: var(--accent, #2f62e8); --_rule: var(--_bd); --_rw: 1px; --_py: 10px; --_ds: 16px; --_bg: transparent; --_bw: 0px; --_r: 0; --_pad: 0px; --_padn: 0px; --_sbg: transparent; --_sp: 0px; --_ts: 20px; --_rule: var(--fg, #111318); --_rw: 2px; --_acc: var(--fg, #111318); --_on: var(--bg, #ffffff); --_acch: var(--fg-hover, #2a2d36); --_cr: calc(4px * var(--rounding, 1)); --_fr: 0; --_mkbg: transparent; --_mkfg: var(--fg, #111318); position: relative; container-type: inline-size; box-sizing: border-box; width: 560px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.inv-ledger--paid { --_st: var(--success, #067647); }  .inv-ledger--overdue { --_st: var(--warning, #b54708); }  .inv-ledger--part { --_st: var(--accent, #2f62e8); }  .inv-ledger--draft { --_st: var(--muted, #666e7b); }
+.inv-ledger__sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--_gap) * var(--_k)); padding: calc(var(--_pad) * var(--_k)); border: var(--_bw) solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); box-shadow: var(--_sh); }
+.inv-ledger__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 16px; }
+.inv-ledger__brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.inv-ledger__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border-radius: var(--_fr); background: var(--_mkbg); color: var(--_mkfg); font-size: 14px; font-weight: 700; line-height: 1; }
+.inv-ledger__id { display: grid; justify-items: end; gap: 6px; margin-inline-start: auto; text-align: end; }
+.inv-ledger__title { margin: 0; font-size: var(--_ts); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }  .inv-ledger__no { color: var(--_mut); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inv-ledger__status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 0; padding: 2px 10px 2px 8px; border-radius: var(--_tr); background: color-mix(in srgb, var(--_st) 12%, var(--_bg)); color: color-mix(in srgb, var(--_st) 80%, var(--_fg)); font-size: 12px; font-weight: 600; line-height: 20px; text-align: start; }
+.inv-ledger__status > svg { flex: none; }  .inv-ledger__when { font-weight: 400; }
+.inv-ledger__summary { --_mut: var(--_smut); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(12px * var(--_k)) 16px; padding: calc(var(--_sp) * var(--_k)); border-radius: var(--_rc); background: var(--_sbg); color: var(--_sfg); }
+.inv-ledger__due { display: grid; gap: 2px; min-width: 0; margin: 0; }  .inv-ledger__due-label, .inv-ledger__by { color: var(--_mut); font-size: 13px; }
+.inv-ledger__figure { font-size: var(--_fig); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.inv-ledger__cur { color: var(--_mut); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.inv-ledger__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.inv-ledger__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: var(--_bh); padding: 4px 14px; border: 1px solid var(--_cta); border-radius: var(--_cr); background: var(--_bb, transparent); color: var(--_bf, inherit); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.inv-ledger__btn:hover { background: var(--_bhov, color-mix(in srgb, currentColor 9%, transparent)); }
+.inv-ledger__btn:active { background: var(--_bhov, color-mix(in srgb, currentColor 16%, transparent)); translate: 0 1px; }
+.inv-ledger__btn--primary { --_bb: var(--_acc); --_bhov: var(--_acch); --_bf: var(--_on); border-color: var(--_acc); }
+.inv-ledger__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.inv-ledger__parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16px * var(--_k)); }
+.inv-ledger__label { margin: 0 0 2px; color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 18px; }
+.inv-ledger__addr { display: grid; margin: 0; overflow-wrap: anywhere; }  .inv-ledger__org { font-weight: 600; }
+.inv-ledger__facts { display: flex; flex-wrap: wrap; gap: calc(12px * var(--_k)) 32px; margin: 0; }  .inv-ledger__value { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.inv-ledger__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.inv-ledger__caption { padding-block-end: calc(8px * var(--_k)); font-weight: 600; text-align: start; }
+.inv-ledger__col { padding: 0 0 calc(8px * var(--_k)); border-block-end: var(--_rw) solid var(--_rule); color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 18px; text-align: start; white-space: nowrap; }
+.inv-ledger__item, .inv-ledger__qty, .inv-ledger__unit, .inv-ledger__amt { padding: calc(var(--_py) * var(--_k)) 0; border-block-end: 1px solid var(--_bd); font-weight: 400; vertical-align: top; }
+.inv-ledger__item { text-align: start; overflow-wrap: anywhere; }  .inv-ledger__name { display: block; font-weight: 500; }
+.inv-ledger__col--qty, .inv-ledger__col--unit, .inv-ledger__col--amt, .inv-ledger__qty, .inv-ledger__unit, .inv-ledger__amt { padding-inline-start: 16px; text-align: end; white-space: nowrap; }
+.inv-ledger__desc, .inv-ledger__calc { color: var(--_mut); font-size: 13px; }  .inv-ledger__desc { display: block; }  .inv-ledger__calc { display: none; }
+.inv-ledger__totals { display: grid; gap: calc(6px * var(--_k)); justify-self: end; box-sizing: border-box; width: min(100%, 300px); margin: 0; font-variant-numeric: tabular-nums; }
+.inv-ledger__sum { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }  .inv-ledger__sum > dt { color: var(--_mut); }  .inv-ledger__sum > dd { margin: 0; text-align: end; white-space: nowrap; }
+.inv-ledger__sum--due { margin-block-start: calc(4px * var(--_k)); padding-block-start: calc(10px * var(--_k)); border-block-start: var(--_rw) solid var(--_rule); font-size: var(--_ds); font-weight: 700; }  .inv-ledger__sum--due > dt { color: inherit; }
+.inv-ledger__terms { margin: 0; color: var(--_mut); font-size: 13px; overflow-wrap: break-word; }
+.inv-ledger__sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.inv-ledger__bones { display: grid; gap: calc(14px * var(--_k)); }
+.inv-ledger__bone { display: block; height: 12px; border-radius: calc(6px * var(--rounding, 1)); background: color-mix(in srgb, currentColor 14%, transparent); animation: inv-ledger-wait 1.4s ease-in-out infinite alternate; }
+.inv-ledger__bone--head { width: 44%; height: 20px; }  .inv-ledger__bone--fig { width: 60%; height: 36px; margin-block-end: calc(10px * var(--_k)); }  .inv-ledger__bone--short { width: 62%; }
+@keyframes inv-ledger-wait { to { opacity: .45; } }
+.inv-ledger__head { align-items: flex-end; padding-block-end: calc(16px * var(--_k)); border-block-end: 2px solid var(--_fg); }
+.inv-ledger__mark { border: 1.5px solid var(--_fg); }  .inv-ledger__status { padding: 0; background: none; }
+.inv-ledger__label, .inv-ledger__col, .inv-ledger__due-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.inv-ledger__facts { padding-block: calc(14px * var(--_k)); border-block: 1px solid var(--_bd); }
+.inv-ledger__sum--due { padding-block-end: calc(8px * var(--_k)); border-block-end: 3px double var(--_fg); }
+.inv-ledger__btn:not(.inv-ledger__btn--primary) { padding-inline: 2px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 460px) { .inv-ledger__sheet { --_pad: var(--_padn); } .inv-ledger__id { justify-items: start; margin-inline-start: 0; text-align: start; } .inv-ledger__actions { flex: 1 1 100%; } .inv-ledger__btn { flex: 1 1 auto; } }
+@container (max-width: 400px) { .inv-ledger__col--qty, .inv-ledger__col--unit, .inv-ledger__qty, .inv-ledger__unit { display: none; } .inv-ledger__calc { display: flex; flex-wrap: wrap; gap: 0 12px; } .inv-ledger__parties { grid-template-columns: minmax(0, 1fr); } .inv-ledger__totals { width: 100%; } }
+@media (pointer: coarse) { .inv-ledger__btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .inv-ledger__bone { animation: none; } .inv-ledger__btn { transition: none; } .inv-ledger__btn:active { translate: none; } }
+@media (forced-colors: active) { .inv-ledger__sheet, .inv-ledger__summary, .inv-ledger__status, .inv-ledger__mark { border: 1px solid CanvasText; } .inv-ledger__btn { border-color: ButtonText; } .inv-ledger__btn--primary { border-width: 3px; } .inv-ledger__bone { background: GrayText; } .inv-ledger__btn:focus-visible { outline-color: Highlight; } .inv-ledger__sheet, .inv-ledger__status { border: 0; } .inv-ledger__head, .inv-ledger__sum--due { border-color: CanvasText; } }
+@media print { .inv-ledger { width: auto; max-width: none; } .inv-ledger__sheet, .inv-ledger__head, .inv-ledger__summary { --_pad: 0px; --_sp: 0px; --_bg: #fff; --_fg: #000; --_mut: #444; --_smut: #444; --_sfg: #000; --_sbg: transparent; --_bd: #999; --_rule: #000; --_st: #000; --_mkbg: #000; --_mkfg: #fff; background: none; color: #000; box-shadow: none; } .inv-ledger__sheet, .inv-ledger__summary { border-width: 0; } .inv-ledger__actions { display: none; } .inv-ledger__thead { display: table-header-group; } .inv-ledger__line, .inv-ledger__totals { break-inside: avoid; } }

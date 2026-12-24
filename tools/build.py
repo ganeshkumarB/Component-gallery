@@ -89,13 +89,13 @@ GROUPS = [
     ("Actions", ["button", "split", "toolbar", "richtext", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
     ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
-    ("Surfaces", ["card", "pricing", "testimonial", "carousel", "table", "modal", "drawer", "popover", "alert", "toast"]),
-    ("Media", ["lightbox", "video", "audio"]),
+    ("Surfaces", ["card", "pricing", "testimonial", "ticket", "carousel", "table", "modal", "drawer", "popover", "alert", "toast", "consent"]),
+    ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty"]),
     ("Data", ["filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "onboarding", "kanban"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "settings", "onboarding", "kanban", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "carousel", "lightbox", "video", "audio", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "onboarding", "kanban"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar", "appbar", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -223,6 +223,12 @@ COMP_ICO = {
     "audio": '<path d="M3.5 8v4M6.75 5.5v9M10 3.5v13M13.25 6.5v7M16.5 8.5v3"/>',
     "onboarding": '<path d="m3 5 1.5 1.5L7 4M3 10l1.5 1.5L7 9"/><circle cx="5" cy="15.5" r="1.75"/><path d="M10 5.5h7M10 10.5h7M10 15.5h7"/>',
     "testimonial": '<path d="M3 4.5h14v9H9l-4 3v-3H3z"/><path d="M6.5 8h7M6.5 10.5h4"/>',
+    "cropper": '<path d="M6 2.5V14h11.5M2.5 6H14v11.5"/>',
+    "cart": '<path d="M2.5 3.5h2l2 9h8.5l1.5-6.5H5.4"/><circle cx="7.5" cy="16" r="1.25"/><circle cx="14" cy="16" r="1.25"/>',
+    "invoice": '<path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M7.5 6.5h5M7.5 9.5h5M7.5 12.5h3"/>',
+    "ticket": '<path d="M2.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V8a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5V12a2 2 0 0 0 0-4z"/><path d="M12.5 5.5v9" stroke-dasharray="1.5 2"/>',
+    "consent": '<path d="M10 2.5a7.5 7.5 0 1 0 7.5 7.5 3.5 3.5 0 0 1-4-4 3.5 3.5 0 0 1-3.5-3.5z"/><path d="M7 8.5h.01M11 12h.01M7.5 13h.01"/>',
+    "settings": '<path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/>',
     "kanban": '<rect x="2.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="8" y="3.5" width="4" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="4" height="10.5" rx="1.2"/>',
 }
 

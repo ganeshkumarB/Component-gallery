@@ -158,7 +158,9 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     while ((m = re.exec(html))) ids[m[1]] = 1;
     /* the tag goes in front, so an id keeps its ending: toolbar.js finds its More button by aria-controls$="-more" */
     var nw = function (i) { return ids[i] ? tag + "--" + i : i; };
-    return html.replace(/(\sname=")([^"]+)(")/g, function (_, a, b, c) { return a + b + "--" + tag + c; })
+    /* a submit button's name is the key its value is sent under (name="consent"), not a group: it keeps it */
+    return html.replace(/<([a-z][\w-]*)\b[^>]*>/gi, function (el, name) {
+        return name.toLowerCase() === "button" ? el : el.replace(/(\sname=")([^"]+)(")/, function (_, a, b, c) { return a + b + "--" + tag + c; }); })
       .replace(/(\sid=")([^"]+)(")/g, function (_, a, b, c) { return a + nw(b) + c; })
       .replace(/(\s(?:for|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|aria-owns|aria-errormessage|aria-details|aria-flowto|list|form|headers|popovertarget|commandfor|data-option)=")([^"]*)(")/g,
         function (_, a, b, c) { return a + b.split(/\s+/).map(nw).join(" ") + c; })
@@ -537,7 +539,8 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
         html = R.render(looks[look], R.compose(I.content[content], st.m, parts, ctl));
       }
       if (play) { play.fields(html); html = play.apply(html); }
-      spec.innerHTML = asDemo(html);
+      /* the drawn copy's radio groups get their own names, so a copy elsewhere on the page can't take their choice */
+      spec.innerHTML = asDemo(html.replace(/<input\b[^>]*>/gi, function (el) { return /\stype="radio"/.test(el) ? el.replace(/(\sname=")([^"]+)(")/, "$1$2--insp$3") : el; }));
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
       $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });

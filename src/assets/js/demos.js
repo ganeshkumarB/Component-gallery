@@ -286,7 +286,7 @@
     }, 900);
   });
   var hold = null;
-  function holdable(el) { var b = el.closest && el.closest("button"); return b && spec(b) && /^delete\b/i.test(words(b)) && !b.disabled && b.getAttribute("aria-disabled") !== "true" ? b : null; }
+  function holdable(el) { var b = el.closest && el.closest("button"); return b && spec(b) && /^delete\b/i.test(words(b)) && !/(…|\.\.\.)\s*$/.test(words(b)) /* "Delete workspace…" opens a confirmation: it is never held */ && !b.disabled && b.getAttribute("aria-disabled") !== "true" ? b : null; }
   document.addEventListener("pointerdown", function (e) {
     if (e.button !== 0) return; var b = holdable(e.target); if (!b || b.dataset.ugBusy) return;
     var bar = document.createElement("span"); bar.className = "ug-hold"; bar.setAttribute("aria-hidden", "true");
@@ -415,7 +415,7 @@
   });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("button"); if (!b || !spec(b) || !/__btn$/.test(b.classList[0])) return;
-    var li = b.closest("li"), r = rootOf(b); if (!li || !r) return; var c = r.classList[0];
+    var li = b.closest("li"), r = rootOf(b); if (!li || !r || !r.contains(li)) return; /* a row of the specimen, never the gallery card around it */ var c = r.classList[0];
     var name = (li.querySelector("." + c + "__name") || {}).title || "file", sz = li.dataset.size || ((li.querySelector("." + c + "__meta") || {}).textContent || "").split("·")[0].trim() || "1.2 MB";
     if (/Retry/i.test(b.textContent)) { run(li, name, /\d/.test(sz) ? sz : "1.2 MB", false); return; }
     var h = li.offsetHeight;

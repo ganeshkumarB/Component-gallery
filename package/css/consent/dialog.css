@@ -1,0 +1,49 @@
+/* UI Gallery · Cookie consent · Preferences dialog · https://gallery.ganeshuxcraft.in/consent/#look-dialog */
+.consent-dialog { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_edge: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_ring: var(--accent, #2f62e8); --_on: var(--accent, #2f62e8); --_onfg: var(--on-accent, #ffffff); --_r: calc(8px * var(--rounding, 1)); position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(20px * var(--_k)); width: var(--_w, 440px); max-width: 100%; background: var(--_bg); color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; --_w: 440px; --_r: calc(10px * var(--rounding, 1)); gap: calc(12px * var(--_k)); background: transparent; }
+.consent-dialog__form { flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: calc(12px * var(--_k)) calc(20px * var(--_k)); min-width: 0; margin: 0; }
+.consent-dialog__acts { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.consent-dialog__btn, .consent-dialog__save, .consent-dialog__cancel { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: max(36px, calc(40px * var(--_k))); margin: 0; padding: 6px 12px; border: var(--_bw, 1px) solid var(--_edge); border-radius: var(--_r); background: transparent; color: var(--_fg); font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; text-align: center; overflow-wrap: anywhere; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.consent-dialog__btn { border-color: var(--_bbd, var(--_edge)); background: var(--_bbg, transparent); color: var(--_bfg, var(--_fg)); }
+.consent-dialog__btn:hover { border-color: var(--_bhv, var(--_fg)); background: var(--_bhv, color-mix(in srgb, var(--_fg) 10%, transparent)); }
+.consent-dialog__save:hover, .consent-dialog__cancel:hover { border-color: var(--_fg); background: color-mix(in srgb, var(--_fg) 10%, transparent); }
+.consent-dialog__btn:active, .consent-dialog__save:active, .consent-dialog__cancel:active { translate: 0 1px; box-shadow: inset 0 0 0 2px currentColor; }
+.consent-dialog__btn:focus-visible, .consent-dialog__save:focus-visible, .consent-dialog__cancel:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.consent-dialog__cancel { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; } .consent-dialog__cancel[hidden] { display: none; }
+.consent-dialog__prefs { position: static; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: calc(8px * var(--_k)) 0 calc(12px * var(--_k)); border: 0; background: transparent; color: inherit; }
+.consent-dialog__prefs:not([open]) { display: none; } .consent-dialog .consent-dialog__prefs:not([open]) { transition: none; }
+.consent-dialog .consent-dialog__prefs:modal { position: fixed; inset: 0; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: calc(20px * var(--_k)); overflow: auto; overscroll-behavior: contain; border: 1px solid var(--_line); border-radius: calc(16px * var(--rounding, 1)); background: var(--_bg); color: var(--_fg); box-shadow: 0 24px 48px -16px rgba(16, 24, 40, .4); }
+.consent-dialog__prefs::backdrop { background: rgba(15, 17, 21, .5); }
+.consent-dialog__pform { display: grid; gap: calc(12px * var(--_k)); margin: 0; } .consent-dialog__ptitle { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.consent-dialog__cats { display: grid; margin: 0; padding: 0; list-style: none; } .consent-dialog__cat { padding-block: calc(8px * var(--_k)); border-block-start: 1px solid var(--_line); } .consent-dialog__cat:first-child { border-block-start: 0; }
+.consent-dialog__row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 0; font-weight: 600; cursor: pointer; } .consent-dialog__row--fixed { cursor: auto; } .consent-dialog__name { min-width: 0; overflow-wrap: anywhere; }
+.consent-dialog__always { flex: none; color: var(--_mut); font-size: 13px; font-weight: 500; white-space: nowrap; } .consent-dialog__desc { margin: 0; padding-inline-end: 52px; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.consent-dialog__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.consent-dialog__track { flex: none; box-sizing: border-box; display: inline-flex; align-items: center; width: 40px; height: 24px; padding: 2px; border: 1.5px solid var(--_edge); border-radius: 999px; transition: background-color .15s, border-color .15s; }
+.consent-dialog__thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--_edge); transition: translate .15s, background-color .15s; }
+.consent-dialog__row:hover .consent-dialog__track { border-color: var(--_fg); }
+.consent-dialog__input:checked + .consent-dialog__track { border-color: var(--_on); background: var(--_on); } .consent-dialog__input:checked + .consent-dialog__track .consent-dialog__thumb { translate: 16px 0; background: var(--_onfg); } .consent-dialog__input:checked + .consent-dialog__track:dir(rtl) .consent-dialog__thumb { translate: -16px 0; }
+.consent-dialog__input:focus-visible + .consent-dialog__track { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.consent-dialog__pacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.consent-dialog__status { flex: 1 1 12em; min-width: 0; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.consent-dialog__prefs { display: grid; gap: calc(12px * var(--_k)); padding: calc(20px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(16px * var(--rounding, 1)); background: var(--_bg); color: var(--_fg); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.consent-dialog__prefs:not([open]), .consent-dialog__prefs[hidden] { display: none; }
+.consent-dialog__lede { margin: 0; color: var(--_mut); overflow-wrap: anywhere; }
+.consent-dialog__acts { flex: 1 1 100%; }
+.consent-dialog__open { display: inline-flex; align-items: center; min-height: max(36px, calc(40px * var(--_k))); border-radius: calc(4px * var(--rounding, 1)); color: var(--_fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.consent-dialog__open:hover { text-decoration-thickness: 2px; }
+.consent-dialog__open:active { color: var(--_mut); }
+.consent-dialog__open:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+@media (pointer: coarse) { .consent-dialog__open { min-height: 44px; } }
+@media (forced-colors: active) { .consent-dialog__open:focus-visible { outline-color: Highlight; } }
+@media (pointer: coarse) { .consent-dialog__btn, .consent-dialog__save, .consent-dialog__cancel, .consent-dialog__row { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .consent-dialog__btn, .consent-dialog__save, .consent-dialog__cancel, .consent-dialog__track, .consent-dialog__thumb { transition: none; } .consent-dialog__btn:active, .consent-dialog__save:active, .consent-dialog__cancel:active { translate: none; } }
+@media (forced-colors: active) { .consent-dialog .consent-dialog__prefs:modal { border: 1px solid CanvasText; } .consent-dialog__btn, .consent-dialog__save, .consent-dialog__cancel { border: 1px solid ButtonText; box-shadow: none; } .consent-dialog__track { forced-color-adjust: none; border-color: ButtonText; background: Canvas; } .consent-dialog__thumb { forced-color-adjust: none; background: ButtonText; } .consent-dialog__input:checked + .consent-dialog__track { border-color: Highlight; background: Highlight; } .consent-dialog__input:checked + .consent-dialog__track .consent-dialog__thumb { background: HighlightText; } .consent-dialog__btn:focus-visible, .consent-dialog__save:focus-visible, .consent-dialog__cancel:focus-visible, .consent-dialog__input:focus-visible + .consent-dialog__track { outline-color: Highlight; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .consent-dialog__prefs { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .consent-dialog__prefs:not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .consent-dialog__prefs[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .consent-dialog__prefs::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .consent-dialog__prefs:not([open])::backdrop { opacity: 0; }
+  @starting-style { .consent-dialog__prefs[open]::backdrop { opacity: 0; } }
+}

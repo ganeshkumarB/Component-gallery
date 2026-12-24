@@ -1,0 +1,39 @@
+/* UI Gallery · Invoices · Pay page · https://gallery.ganeshuxcraft.in/invoice/#look-pay */
+.inv-pay { --_k: var(--density, 1); position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(20px * var(--_k)) calc(28px * var(--_k)); box-sizing: border-box; width: 680px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+/* what to pay on one side, what it is for on the other; they wrap one under the other when there isn't room for both */
+.inv-pay__ask { flex: 1 1 240px; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(16px * var(--_k)); box-sizing: border-box; min-width: 0; padding: calc(24px * var(--_k)); border-radius: calc(14px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); }
+.inv-pay__doc { flex: 1.3 1 280px; box-sizing: border-box; min-width: 0; padding-block: calc(24px * var(--_k)) 0; }
+.inv-pay__from, .inv-pay__note { margin: 0; color: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); font-size: 13px; }
+.inv-pay__due { display: grid; gap: 2px; margin: 0; }
+.inv-pay__label, .inv-pay__by { color: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); font-size: 13px; }
+.inv-pay__figure { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.inv-pay__cur { color: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.inv-pay__actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.inv-pay__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: 36px; padding: 4px 14px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; cursor: pointer; transition: background-color .15s; min-height: 44px; box-shadow: var(--lift, 0 0 #0000); }
+.inv-pay__btn:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.inv-pay__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.inv-pay__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.inv-pay__btn:active { translate: 0 1px; }
+.inv-pay__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.inv-pay__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-block-end: calc(16px * var(--_k)); }
+.inv-pay__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+.inv-pay__no { color: var(--muted, #666e7b); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inv-pay__status { --_st: var(--fg, #111318); display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--_st) 12%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--_st) 80%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.inv-pay__status > svg { flex: none; }
+.inv-pay__status--paid { --_st: var(--success, #067647); }  .inv-pay__status--overdue { --_st: var(--warning, #b54708); }  .inv-pay__status--part { --_st: var(--accent, #2f62e8); }
+.inv-pay__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.inv-pay th, .inv-pay td { padding: calc(9px * var(--_k)) 0; border-block-end: 1px solid var(--line, #e5e7eb); font-weight: 400; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.inv-pay td { padding-inline-start: 16px; text-align: end; white-space: nowrap; }
+.inv-pay thead th { padding-block-start: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; }
+.inv-pay thead th:last-child { text-align: end; }
+.inv-pay tbody th { font-weight: 500; }
+.inv-pay__calc { display: block; color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; }
+.inv-pay tfoot th, .inv-pay tfoot td { padding-block: calc(5px * var(--_k)); border-block-end: 0; }
+.inv-pay tfoot th { color: var(--muted, #666e7b); }
+.inv-pay tfoot tr:first-child > * { padding-block-start: calc(12px * var(--_k)); }
+.inv-pay .inv-pay__total > * { color: var(--fg, #111318); font-size: 16px; font-weight: 700; }
+.inv-pay__sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (pointer: coarse) { .inv-pay__btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .inv-pay__btn { transition: none; } .inv-pay__btn:active { translate: none; } }
+@media (forced-colors: active) { .inv-pay__ask, .inv-pay__status { border: 1px solid CanvasText; } .inv-pay__btn { border-color: ButtonText; } .inv-pay__btn--primary { border-width: 3px; } .inv-pay__btn:focus-visible { outline-color: Highlight; } }
+@media print { .inv-pay__ask { border-color: #999; background: none; color: #000; box-shadow: none; } .inv-pay__actions, .inv-pay__note { display: none; } .inv-pay tr { break-inside: avoid; } }

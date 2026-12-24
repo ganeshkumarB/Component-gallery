@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.42.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.43.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -57,8 +57,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Segmented control | `css/segmented.css` | 7 | – |
 | Chips | `css/chips.css` | 8 | `js/chips.js` |
 | Rating | `css/rating.css` | 8 | – |
+| Seat pickers | `css/seats.css` | 10 | `js/seats.js` |
 | Sliders | `css/slider.css` | 9 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
+| Signature pads | `css/signature.css` | 10 | `js/signature.js` |
 | Form sections | `css/form.css` | 9 | `js/form.js` |
 | Tabs & segmented controls | `css/tabs.css` | 13 | `js/tabs.js` |
 | Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
@@ -97,12 +99,15 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Filter bars | `css/filter.css` | 8 | – |
 | Bulk action bars | `css/bulk.css` | 8 | – |
 | Tree views | `css/tree.css` | 7 | `js/tree.js` |
+| File managers | `css/files.css` | 10 | `js/files.js` |
 | Description lists | `css/description.css` | 8 | – |
 | Comparison tables | `css/compare.css` | 10 | – |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
+| Gantt charts | `css/gantt.css` | 10 | – |
 | Calendars | `css/calendar.css` | 7 | `js/calendar.js` |
 | Top app bars | `css/appbar.css` | 7 | `js/appbar.js` |
+| Mega menus | `css/megamenu.css` | 10 | `js/megamenu.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |
 | Permission matrices | `css/permissions.css` | 8 | `js/permissions.js` |
 | Settings panels | `css/settings.css` | 10 | `js/settings.js` |

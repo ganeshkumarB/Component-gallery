@@ -116,7 +116,9 @@ LOOKS = [
              ".{c}__foot { border-block-start-width: 2px; } .{c}__fail, .{c}__button { border-width: 2px; border-radius: 0; }",
              ".{c}__book { border: 2px solid var(--_fg); border-radius: 0; box-shadow: 3px 3px 0 var(--_fg); letter-spacing: .04em; text-transform: uppercase; transition: translate .12s, box-shadow .12s; }",
              ".{c}__book:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--_fg); }",
-             ".{c}__book:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--_fg); }"],
+             ".{c}__book:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--_fg); }",
+             # forced colours give the word on the solid bar the bar's own ink: make the bar an outline instead
+             "@media (forced-colors: active) { .{c}__front { background: Canvas; color: CanvasText; } }"],
          note="A hard frame and a hard shadow on a warm fill that follows the page's theme, in monospace: square seats, a solid bar for the screen, taken seats as solid blocks with a cross, and an accent Continue that lifts on hover and lands when pressed. A wide house scrolls sideways inside a named region."),
 ]
 FAMILIES = ["Rounded", "Soft", "Outlined", "Rows", "Dark", "Playful"]

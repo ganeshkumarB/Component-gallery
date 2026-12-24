@@ -152,7 +152,7 @@ BASE_CSS = [
     ".{c}__views { flex: none; display: inline-flex; gap: 2px; margin-inline-start: auto; } "
     ".{c}__view { display: grid; place-items: center; width: 36px; min-height: 36px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--_mut); cursor: pointer; transition: background-color .15s, color .15s; }",
     ".{c}__view:hover { color: var(--_fg); }",
-    '.{c}__view[aria-pressed="true"] { background: color-mix(in srgb, var(--_fg) 12%, transparent); color: var(--_fg); }',
+    '.{c}__view[aria-pressed="true"] { background: color-mix(in srgb, var(--_fg) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--_fg); color: var(--_fg); }',
     ".{c}__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--danger, #b42318); border-radius: 10px; } .{c}__warn { flex: none; color: var(--danger, #b42318); } "
     ".{c}__error { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; }",
     ".{c}__button, .{c}__act { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--_edge); border-radius: 8px; background: transparent; "
@@ -169,6 +169,8 @@ BASE_CSS = [
     ".{c}__label, .{c}__order { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; } "
     ".{c}__order { margin: 0 -6px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }",
     ".{c}__order:hover { color: var(--_fg); }",
+    # above the grid the chosen order is underlined too: an ink change alone is too little to tell it by
+    '.{c}__order[aria-pressed="true"] { color: var(--_fg); text-decoration: underline 2px; text-underline-offset: 5px; }',
     '.{c}__col[aria-sort], .{c}__order[data-dir] { color: var(--_fg); } .{c}__col[aria-sort] .{c}__label::after, .{c}__order[data-dir]::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; rotate: 45deg; translate: 0 2px; }',
     '.{c}__col[aria-sort="descending"] .{c}__label::after, .{c}__order[data-dir="descending"]::after { rotate: 225deg; translate: 0 -2px; }',
     # a row (and a tile): hovered and ticked through one variable, so a look only changes the two tints

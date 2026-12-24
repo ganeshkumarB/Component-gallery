@@ -7,7 +7,7 @@
    with aria-pressed it is a toggle; with data-mute and data-unmute its name changes instead), __level (a range, 0 to
    100), __cc (a button with aria-pressed, and data-none for when there is no captions track), __cue (the line the
    captions are written in), __speed (a select of rates), __full (a button with data-enter and data-exit), __wait
-   (shipped hidden: "Buffering…"), __error (shipped hidden: an __error-text and a __retry button) and __live
+   (shipped hidden: "Buffering…"), __fail (shipped hidden: an __error and a __retry button) and __live
    (role="status" with data-playing, data-paused, data-ended, data-cc-on, data-cc-off, data-muted, data-unmuted).
    A button's name is its aria-label, or the text of a __label element inside it when it has one.
    - Nothing plays until the person asks: the script never calls play() by itself.
@@ -26,7 +26,7 @@
    - Full screen is asked for the element with class __player, or the root, so the bar and the captions come along.
      On phones that only allow the system player, that opens. Where neither works the button is hidden.
    - __live speaks on a change of state only: the data-* sentence for it, the text of __wait, or the error text.
-   - A load that fails shows __error and makes the bar inert. Retry loads the video again and plays it.
+   - A load that fails shows __fail and makes the bar inert. Retry loads the video again and plays it.
    - A button with data-seek="<seconds>" anywhere in the root jumps there and plays (a chapter list). They can ship
      disabled, so they are plain text without the script; the one being played gets aria-current="true".
    - Gallery demo: while the <video> has no src and no <source>, and the root has data-duration (seconds), the
@@ -76,7 +76,7 @@
     var media = root.querySelector("video"), bar = q("bar");
     if (!media || !bar) return;
     var play = q("play"), cur = q("cur"), dur = q("dur"), seek = q("seek"), mute = q("mute"), level = q("level"), cc = q("cc"), cue = q("cue"),
-        speed = q("speed"), full = q("full"), wait = q("wait"), err = q("error"), errText = q("error-text"), retry = q("retry"), live = q("live"),
+        speed = q("speed"), full = q("full"), wait = q("wait"), err = q("fail"), errText = q("error"), retry = q("retry"), live = q("live"),
         frame = q("frame"), box = q("player") || root;
     var jumps = Array.prototype.slice.call(root.querySelectorAll("[data-seek]"));
     var langEl = root.closest("[lang]"), lang = langEl ? langEl.getAttribute("lang") : undefined;

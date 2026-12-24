@@ -41,11 +41,11 @@ _HIDE = MODEL._HIDE
 _NO_SRC = " The audio element has no src: add yours. Until then audio.js runs it on a demo clock."
 
 
-def _player(L, m, demo="", tag="div"):
+def _player(L, m, demo="", tag="div", uid="player"):
     """One pattern's player: the model's anatomy under the pattern's own block, as copied (html) and as drawn (show)."""
     out = []
     for d in ("", demo):
-        h = MODEL.render(L, {**m, "demo": d})
+        h = MODEL.render(L, {**m, "demo": d}, uid)
         if tag != "div":
             h = f"<{tag}" + h[len("<div"):-len("</div>")] + f"</{tag}>"
         out.append(h)
@@ -61,7 +61,7 @@ _EP = dict(id="episode",
            root=("--_w: 560px; --_ps: 48px; --_pbg: var(--accent, #2f62e8); --_pfg: var(--on-accent, #ffffff); "
                  "padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg);"),
            rules=[
-               ".{c}__play { order: 1; } .{c}__media, .{c}__controls, .{c}__error, .{c}__fold { order: 2; }",
+               ".{c}__play { order: 1; } .{c}__media, .{c}__controls, .{c}__fail, .{c}__fold { order: 2; }",
                ".{c}__meta { order: -1; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }",
                ".{c}__fold { padding-block-start: calc(8px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }",
                ".{c}__lines { display: grid; gap: calc(4px * var(--_k)); margin: calc(4px * var(--_k)) 0 0; padding: 0; list-style: none; }",
@@ -92,7 +92,7 @@ def _episode(c="aud-episode"):
             f'    <ol class="{c}__lines">\n{lines}\n    </ol>\n'
             f'  </details>\n</div>')
     m = dict(title="Naming things so people can find them", meta="Field notes · Episode 12 · 18 min", transcript_on=False, volume_on=False)
-    return [h[:-len("</div>")] + fold for h in _player(_EP, m, _AT)]
+    return [h[:-len("</div>")] + fold for h in _player(_EP, m, _AT, uid="episode")]
 
 
 # ---------------------------------------------------------------- Voice message in a chat thread
@@ -100,7 +100,7 @@ _VO = dict(id="voice", at="__player", bars=30, m=dict(skip_on=False, volume_on=F
            root=("--_bg: var(--bg-2, #f4f5f7); --_w: 340px; --_ps: 40px; --_pbg: var(--accent, #2f62e8); --_pfg: var(--on-accent, #ffffff); --_tw: 3px; --_tt: 36px; --_tc: 2px; "
                  "padding: calc(10px * var(--_k)) calc(14px * var(--_k)); border-radius: 18px; border-start-start-radius: 6px; background: var(--_bg);"),
            rules=MODEL.WAVEFORM + [
-               ".{c} { --_k: var(--density, 1); position: relative; display: grid; justify-items: start; gap: calc(6px * var(--_k)); width: 420px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }",
+               ".{c} { --_k: var(--density, 1); position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: calc(6px * var(--_k)); width: 420px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }",
                ".{c}__sent { justify-self: end; max-width: 80%; margin: 0; padding: calc(8px * var(--_k)) calc(14px * var(--_k)); border-radius: 18px; border-end-end-radius: 6px; "
                "background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); overflow-wrap: anywhere; }",
                ".{c}__from { margin: calc(6px * var(--_k)) 0 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }",
@@ -113,7 +113,7 @@ def _voice(c="aud-voice"):
     return [f'<div class="{c}">\n'
             f'  <p class="{c}__sent"><span class="{c}__sr">You: </span>Any luck with the export bug?</p>\n'
             f'  <p class="{c}__from">Mira Okafor · 09:41</p>\n'
-            f'{_inside(h)}\n</div>' for h in _player(_VO, m, "paused 14")]
+            f'{_inside(h)}\n</div>' for h in _player(_VO, m, "paused 14", uid="voice")]
 
 
 # ---------------------------------------------------------------- Track list
@@ -136,7 +136,7 @@ _TR_ROWS = [dict(title="Onboarding call: Fernhill Logistics", meta="Mira Okafor 
 
 
 def _tracks(c="aud-tracks"):
-    rows = [_player(_TR, r, "playing 318" if i == 1 else "", tag="li") for i, r in enumerate(_TR_ROWS)]
+    rows = [_player(_TR, r, "playing 318" if i == 1 else "", tag="li", uid=f"track-{i + 1}") for i, r in enumerate(_TR_ROWS)]
     return [f'<ol class="{c}" aria-label="Recorded calls">\n' + "\n".join(_inside(r[k]) for r in rows) + "\n</ol>" for k in (0, 1)]
 
 
@@ -162,7 +162,7 @@ def _mini(c="aud-mini"):
             f'  <p class="{c}__p">Billing pages load the last twelve months by default, and the date filter remembers what you chose last time.</p>\n'
             f'  <p class="{c}__p">Shared views can be pinned for a whole team. Anyone with edit access can pin one; everyone else sees it at the top of their list.</p>\n'
             f'  <p class="{c}__p">Search matches on customer reference numbers as well as names, so a number copied from an email finds the account.</p>\n'
-            f'{_inside(h)}\n</div>' for h in _player(_MI, m, "paused 48")]
+            f'{_inside(h)}\n</div>' for h in _player(_MI, m, "paused 48", uid="mini")]
 
 
 def _pattern(pid, name, tags, pair, look, note):

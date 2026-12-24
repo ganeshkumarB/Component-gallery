@@ -17,7 +17,8 @@
   function make(D) {
     function ico(c, name, hidden) { return sub(sub(sub(D.svg, "{c}", c), "{h}", hidden ? " hidden" : ""), "{p}", D.icons[name]); }
 
-    function render(look, m0) {
+    function render(look, m0, uid) {
+      uid = uid || "video";
       var m = Object.assign({}, D.base, m0);
       var c = "vid-" + look.id;
       var state = m.state || "";
@@ -40,8 +41,8 @@
         out.push('    <p class="' + c + '__cue"' + track + (showing ? "" : " hidden") + ">" + (showing ? esc(m.cue) : "") + "</p>");
       }
       out.push('    <p class="' + c + '__wait"' + (state === "buffering" ? "" : " hidden") + ">" + esc(m.wait) + "</p>");
-      out.push('    <div class="' + c + '__error"' + (state === "error" ? "" : " hidden") + '><p class="' + c + '__error-text">' + esc(m.error) + "</p>" +
-               '<button class="' + c + '__retry" type="button">' + esc(m.retry) + "</button></div>");
+      out.push('    <div class="' + c + '__fail"' + (state === "error" ? "" : " hidden") + '><p class="' + c + '__error" id="' + uid + '-error">' + esc(m.error) + "</p>" +
+               '<button class="' + c + '__retry" type="button" aria-describedby="' + uid + '-error">' + esc(m.retry) + "</button></div>");
       out.push("  </div>");
       out.push('  <div class="' + c + '__bar"' + (state === "error" ? " inert" : "") + " hidden>");
       var name = state === "ended" ? m.replay : on ? m.pause : m.play;

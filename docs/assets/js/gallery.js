@@ -74,15 +74,29 @@
   window.addEventListener("storage", function (e) { if (e.key === SAVE_KEY) syncSaved(); });
   syncSaved();
 
+  /* New: the latest additions on a page wear a badge, for NEW_DAYS days. The date comes from the build (the release a
+     component or style first appears in) and the age from the reader's clock, so a badge retires without a rebuild.
+     Only the newest date on the page is badged: a page that grew three times in a week marks the last batch. */
+  var NEW_DAYS = 7, now = Date.now(), fresh = $$("[data-added]").filter(function (el) {
+    var age = now - Date.parse(el.dataset.added + "T00:00:00Z"); return age <= NEW_DAYS * 864e5 && age > -864e5;
+  }), latest = fresh.reduce(function (m, el) { return el.dataset.added > m ? el.dataset.added : m; }, "");
+  fresh.forEach(function (el) {
+    var at = $(".card__name, .ov__name", el); if (!at || el.dataset.added !== latest) return;
+    var b = document.createElement("span"); b.className = "new"; b.textContent = "New";
+    at.insertAdjacentElement(at.classList.contains("ov__name") ? "afterend" : "beforeend", b);
+    el.classList.add("is-new");
+  });
+
   var UG = window.UG; if (!UG) return; /* home page stops here */
   var styles = UG.styles;
 
-  /* filter: one family at a time, plus a text filter on name, family and tags */
-  var cards = $$(".card[data-id]"), chips = $$(".chip"), search = $(".search input"), shown = $("[data-shown]"), empty = $(".empty"), family = "", q = "";
+  /* filter: a vibe (kept in this browser, so it follows you from page to page), a family on the classic pages, and
+     a text filter on name, family and tags */
+  var cards = $$(".card[data-id]"), chips = $$(".chip[data-family]"), vchips = $$(".chip[data-vibe]"), search = $(".search input"), shown = $("[data-shown]"), empty = $(".empty"), family = "", vibe = "", q = "";
   function apply() {
     var n = 0;
     cards.forEach(function (c) {
-      var ok = (!family || c.dataset.family === family) && (!q || c.dataset.search.indexOf(q) > -1);
+      var ok = (!family || c.dataset.family === family) && (!vibe || c.dataset.vibe === vibe) && (!q || c.dataset.search.indexOf(q) > -1);
       c.hidden = !ok; if (ok) n++;
     });
     if (shown) shown.textContent = n;
@@ -95,6 +109,19 @@
       apply();
     });
   });
+  function setVibe(v, keep) {
+    /* a vibe this component has no style in shows everything here, and stays chosen for the next page */
+    vibe = vchips.some(function (c) { return c.dataset.vibe === v && !c.disabled; }) ? v : "";
+    vchips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.vibe === vibe)); });
+    if (keep) { try { if (v) localStorage.setItem("ug-vibe", v); else localStorage.removeItem("ug-vibe"); } catch (e) {} }
+    apply();
+  }
+  if (vchips.length) {
+    vchips.forEach(function (c) { c.addEventListener("click", function () { setVibe(c.dataset.vibe, true); if (window.UGTrack) UGTrack("vibe", c.dataset.vibe || "all"); }); });
+    var v0 = ""; try { v0 = localStorage.getItem("ug-vibe") || ""; } catch (e) {}
+    if (v0) setVibe(v0, false);
+    window.addEventListener("storage", function (e) { if (e.key === "ug-vibe") setVibe(e.newValue || "", false); });
+  }
   if (search) {
     var st; search.addEventListener("input", function () { clearTimeout(st); st = setTimeout(function () { q = search.value.trim().toLowerCase(); apply(); }, 80); });
     search.addEventListener("keydown", function (e) { if (e.key === "Escape" && search.value) { search.value = ""; q = ""; apply(); } });

@@ -23,15 +23,28 @@ def _git(*args):
 
 @lru_cache(maxsize=None)
 def releases(changes_key):
-    """[(version, date, commit)] oldest first, for dated releases that have a "Release X" commit."""
+    """[(version, date, commit)] oldest first, for dated releases whose build has a commit. Three subjects have
+    been used for it: "Release X", "Build: docs for X" and "X dated"; the first that finds a commit wins."""
     out = []
     for version, date in json.loads(changes_key):
         if not date:
             continue
-        sha = (_git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep=Release {version}") or "").strip()
-        if sha:
-            out.append((version, date, sha))
+        for subject in (f"Release {version}", f"Build: docs for {version}", f"{version} dated"):
+            sha = (_git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep={subject}") or "").strip()
+            if sha:
+                out.append((version, date, sha))
+                break
     return list(reversed(out))
+
+
+@lru_cache(maxsize=None)
+def first_seen(changes_key):
+    """{slug: (version, date)}: the first dated release whose build has docs/<slug>/. Empty without git."""
+    out = {}
+    for v, d, sha in releases(changes_key):
+        for line in (_git("ls-tree", "-d", "--name-only", sha, "docs/") or "").splitlines():
+            out.setdefault(line.rsplit("/", 1)[-1], (v, d))
+    return out
 
 
 @lru_cache(maxsize=None)

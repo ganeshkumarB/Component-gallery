@@ -31,6 +31,8 @@ import sunny_facts
 import doc_counts
 import illus
 import sync_sunny
+import vibes
+import a11y
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
@@ -77,7 +79,11 @@ SITE = dict(
     author="Ganeshkumar B",
     author_url="https://ganeshuxcraft.in/",
     repo="https://github.com/ganeshkumarB/Component-gallery",
+    # Usage numbers (assets/js/track.js): a GoatCounter site code ("ui-gallery" for ui-gallery.goatcounter.com). No cookies,
+    # no personal data. Empty: nothing is loaded and nothing is sent; events are only kept in memory for the page.
+    analytics="",
 )
+BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions are dated, until its release has a date
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
     ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
@@ -124,6 +130,13 @@ ICO = {
     "chev": '<path d="m8 5 5 5-5 5"/>',
     "down": '<path d="m5 8 5 5 5-5"/>',
     "eye": '<path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/>',
+    # the accessibility marks on a card (tools/a11y.py) and the Inspector's device preview
+    "a-kb": '<rect x="2.5" y="5.5" width="15" height="9" rx="2"/><path d="M5.8 9h1M9.5 9h1M13.2 9h1M7 12h6"/>',
+    "a-hc": '<circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none"/>',
+    "a-rm": '<circle cx="10" cy="10" r="6.5"/><path d="M8.2 7.6v4.8M11.8 7.6v4.8"/>',
+    "dev-phone": '<rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 14.8h2"/>',
+    "dev-tablet": '<rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M9 14.8h2"/>',
+    "dev-desktop": '<rect x="2.5" y="4" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 14v3"/>',
     "grid": '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/>',
 }
 
@@ -270,6 +283,8 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
+{f'<meta name="ug-analytics" content="{esc(SITE["analytics"])}">' if SITE.get("analytics") else ''}
+<script src="{rel}assets/js/track.js?v={VER}" defer></script>
 <script src="{rel}assets/js/search.js?v={VER}" defer></script>
 <script src="{rel}assets/js/theme.js?v={VER}" defer></script>
 {extra_css}</head>
@@ -628,6 +643,45 @@ def card(comp, s, open_href=""):
 </li>'''
 
 
+REL_DATE = {r["version"]: r.get("date") for r in CHANGES}
+
+
+def date_components(comps):
+    """Each component's `added`: the earlier of the first release whose build has its page (git) and the first Added
+    entry in changelog.json that names it; today's date for one no release has yet; "" when there is nothing to ask.
+    Read by the New badges, What's new and the Newest sort."""
+    seen = history.first_seen(json.dumps([(r["version"], r.get("date")) for r in CHANGES]))
+    named = {}  # the oldest Added entry that names it: not every release has a "Release X" commit to look inside
+    for r in reversed(CHANGES):
+        for e in r["entries"]:
+            if e.get("type") == "Added":
+                for x in e.get("components", []):
+                    named.setdefault(x, r.get("date") or BUILD_DAY)
+    for c in comps:
+        got = [d for d in ((seen.get(c["slug"]) or (None, None))[1], named.get(c["slug"])) if d]
+        c["added"] = min(got) if got else (BUILD_DAY if seen else "")
+        c["seen_v"] = (seen.get(c["slug"]) or (None, None))[0]  # the first release that has its page
+
+
+def style_added(comp, s):
+    """The date a style was added, from the release it first appears in (tools/history.py). "" when it is not known,
+    or when it came with its component: then the component's tile carries the date."""
+    h = comp.get("hist", {}).get(s["id"]) or {}
+    if not h.get("since"):
+        return ""
+    d = REL_DATE.get(h["since"]) or BUILD_DAY
+    return "" if h["since"] == comp.get("seen_v") or d == comp.get("added") else d
+
+
+def a11y_marks(s):
+    """Keyboard, forced colours, reduced motion: one small mark for each check the style passes (tools/a11y.py)."""
+    got = a11y.passed(s["html"], s["css"])
+    if not got:
+        return ""
+    return (f'<span class="marks" role="img" aria-label="Checks passed: {esc(", ".join(n for _, _, n, _ in got))}">'
+            + "".join(f'<span class="marks__i" title="{esc(t)}">{ico(i)}</span>' for _, i, _, t in got) + "</span>")
+
+
 def tile(comp, s, open_href="", view_href=""):
     """One style on a complete page: a card with its name and actions on top, then the preview in a well.
     A look's name opens the Inspector (the preview is its hit area). A pattern, Creative or Spotlight style
@@ -650,6 +704,8 @@ def tile(comp, s, open_href="", view_href=""):
                 f'<button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{sid}" data-name="{nm}" aria-pressed="false" '
                 f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>\n      ' + copy)
     note = f'<p class="card__note">{esc(s["note"])}</p>' if s.get("note") else ""
+    added = style_added(comp, s)
+    anchor += f' data-vibe="{vibes.vibe(comp["slug"], s)}"' + (f' data-added="{added}"' if added else "")
     return f'''<li class="{cls}"{anchor} data-id="{sid}" data-family="{esc(s["family"])}" data-search="{esc((s["name"] + " " + s["family"] + " " + tags).lower())}">
   <div class="card__head">
     <h3 class="card__name">{name}</h3>
@@ -657,7 +713,7 @@ def tile(comp, s, open_href="", view_href=""):
       {acts}
     </div>
   </div>
-  <div class="canvas"><div class="specimen">{demo(shown(s), "c-" + s["id"])}</div></div>
+  <div class="canvas"><div class="specimen">{demo(shown(s), "c-" + s["id"])}</div></div>{a11y_marks(s)}
   <div class="card__more">{note}<span class="card__meta"><span class="card__fam">{esc(s["family"])}</span>{badge(comp, s)}</span></div>
 </li>'''
 
@@ -851,6 +907,10 @@ def overview_tile(c, group, rel="", fav=False, i=0):
     star = (f'\n    <button class="ov__fav" type="button" data-fav="{c["slug"]}" data-name="{esc(short(c))}" aria-pressed="false" '
             f'aria-label="Add {esc(short(c))} to favourites">{ico("star")}</button>') if fav else ""
     data = f' data-slug="{c["slug"]}" data-name="{esc(short(c).lower())}" data-n="{len(c["styles"])}" data-i="{i}"' if fav else ""
+    if fav:
+        data += ' data-vibes="' + " ".join(f"{k}:{n}" for k, n in vibes.counts(c["slug"], c["styles"]).items()) + '"'
+    if c.get("added"):
+        data += f' data-added="{c["added"]}"'
     return (f'<li class="ov" data-group="{group}"{f' data-tone="{tone}"' if tone else ""}{data}>\n'
             f'    <div class="ov__canvas ov__canvas--il">{illus.svg(c["slug"])}</div>{star}\n'
             f'    <p class="ov__foot"><a class="ov__name" href="{rel}{c["slug"]}/">{esc(short(c))}</a>'
@@ -912,7 +972,10 @@ def overview_page(comps):
     <div class="bar__right ovt">
       <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components" aria-label="Filter components by name" autocomplete="off" spellcheck="false"></label>
       <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort>
-        <option value="group">By group</option><option value="az">A to Z</option><option value="styles">Most styles</option>
+        <option value="group">By group</option><option value="new">Newest</option><option value="az">A to Z</option><option value="styles">Most styles</option>
+      </select>{ico("down")}</label>
+      <label class="ovt__sort"><span class="ovt__lab">Vibe</span><select data-ov-vibe>
+        <option value="">Any</option>{"".join(f'<option value="{k}" title="{esc(t)}">{esc(n)}</option>' for k, n, t in vibes.VIBES)}
       </select>{ico("down")}</label>
       <div class="ovt__view" role="group" aria-label="View">
         <button type="button" data-ov-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">{ico("grid")}</button>
@@ -950,6 +1013,12 @@ def recent(comps, n=4):
     return out[:n]
 
 
+def newest(comps, n=4):
+    """The components added last, by their date (page order inside one day). Without dates: what the changelog names."""
+    dated = sorted((c for c in comps if c.get("added")), key=lambda c: c["added"], reverse=True)
+    return dated[:n] if dated else recent(comps, n)
+
+
 def discover_page(comps):
     """docs/index.html: Discover, the front page. The component browser lives at components/."""
     rel = ""
@@ -958,7 +1027,7 @@ def discover_page(comps):
     by = {c["slug"]: c for c in comps}
     grp = lambda c: group_of.get(c["slug"], "Other").lower()
     featured = "\n  ".join(overview_tile(by[x], grp(by[x])) for x in FEATURED if x in by)
-    new = "\n  ".join(overview_tile(c, grp(c)) for c in recent(order))
+    new = "\n  ".join(overview_tile(c, grp(c)) for c in newest(order))
     groups = json.dumps([label.lower() for label, _ in GROUPS])
     title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
     extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
@@ -980,7 +1049,7 @@ def discover_page(comps):
     </ul>
   </section>
   <section class="dv__sec" aria-labelledby="dv-new">
-    <div class="dv__h"><h2 id="dv-new">Recently added</h2><a href="changelog/">Changelog{ico("chev")}</a></div>
+    <div class="dv__h"><h2 id="dv-new">What's new</h2><a href="changelog/">Changelog{ico("chev")}</a></div>
     <ul class="dv__row" aria-labelledby="dv-new">
   {new}
     </ul>
@@ -1096,6 +1165,7 @@ def tokens_page(comps):
 def accessibility_page(comps):
     """docs/accessibility/: what is checked on every page and how to try it. Facts only; no claim of conformance."""
     rel = "../"
+    ax = a11y.totals(comps)
     def card(h, items):
         return f'<section class="ax__card"><h2>{h}</h2><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></section>"
     body = '  <div class="ax">\n' + "\n".join([
@@ -1104,6 +1174,10 @@ def accessibility_page(comps):
              "A release may not make any count worse than the saved baseline."]),
         card("Checked by using it", ["Behaviour checks drive copied looks with a real keyboard and pointer, such as focus after an error, menus that reopen, toasts that pause and tooltips you can reach.",
              "Every state of every look is checked for contrast, including forced colours."]),
+        card("The marks on a card", [
+             "A style's card carries up to three marks: keyboard, forced colours and reduced motion. A mark is drawn only when the check applies to that style and the style passes it.",
+             *[f"<b>{esc(n)}</b>: {esc(t.split(': ', 1)[1])}. Passed by {ax[k][1]} of the {ax[k][0]} styles it applies to." for k, _, n, t in a11y.MARKS],
+             "These are checks on the HTML and CSS each style ships. A style with no mark either has nothing to check or did not pass."]),
         card("Try it yourself", ["Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to close a panel or leave an open style.",
              f'Open <b>Customize theme</b> in the top bar to simulate colour vision, reduce motion, lengthen text by 40% or switch to right to left.',
              "Each component page has a Guidelines tab with its keyboard map and an accessibility card."]),
@@ -1638,6 +1712,7 @@ def main(argv):
     only = set(argv) or None
     comps_all = load_components()
     comps = [c for c in comps_all if not only or c["slug"] in only]
+    date_components(comps_all)
     OUT.mkdir(exist_ok=True)
     (OUT / ".nojekyll").write_text("")
     (OUT / "CNAME").write_text(SITE["url"].split("//")[1].strip("/") + "\n")  # GitHub Pages reads the custom domain from here
@@ -1653,10 +1728,11 @@ def main(argv):
     for c in comps:
         d = OUT / c["slug"]
         d.mkdir(exist_ok=True)
+        c["hist"] = history.build(c, CHANGES)  # also dates each style for its New badge
         (d / "index.html").write_text(component_page(c, comps_all))
         (d / "styles.css").write_text(component_css(c))
         (d / "styles.json").write_text(styles_json(c))
-        (d / "history.json").write_text(json.dumps(history.build(c, CHANGES), ensure_ascii=False, separators=(",", ":")))
+        (d / "history.json").write_text(json.dumps(c["hist"], ensure_ascii=False, separators=(",", ":")))
         if c.get("model"):
             (d / "forced.css").write_text("/* Gallery only: hover and focus drawn on demand by the state switcher. Not part of the styles. */\n"
                                           + "\n".join(complete.forced_css(L["css"], getattr(c["model"], "FORCE_FIRST", None)) for L in c["styles"] if L.get("look"))

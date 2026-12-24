@@ -22,7 +22,10 @@
      Favourites are whole components, kept in this browser (ug-fav); saved styles stay in the collection (ug-saved). */
   var grid = document.querySelector("[data-ov-grid]"), qIn = document.querySelector("[data-ov-q]"), sortSel = document.querySelector("[data-ov-sort]"),
       viewBtns = $$("[data-ov-view]"), favChip = document.querySelector("[data-ov-favs]"), favN = document.querySelector("[data-ov-favn]"),
-      empty = document.querySelector("[data-ov-empty]"), st = { group: "", q: "", fav: false, sort: "group", view: "grid" };
+      empty = document.querySelector("[data-ov-empty]"), vibeSel = document.querySelector("[data-ov-vibe]"),
+      st = { group: "", q: "", fav: false, sort: "group", view: "grid", vibe: "" };
+  /* how many of a component's styles have the chosen vibe (data-vibes="classic:3 soft:2") */
+  function vn(t) { var m = (" " + (t.dataset.vibes || "") + " ").match(new RegExp(" " + st.vibe + ":(\\d+) ")); return m ? +m[1] : 0; }
   function favs() { try { var v = JSON.parse(localStorage.getItem("ug-fav") || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
   function say(m) { if (window.UGCopy && UGCopy.say) UGCopy.say(m); }
   function syncFavs() {
@@ -42,8 +45,14 @@
     st.group = group;
     var n = 0, list = st.fav ? favs() : null;
     tiles.forEach(function (t) {
-      var ok = (!group || t.dataset.group === group) && (!st.q || (t.dataset.name || "").indexOf(st.q) > -1) && (!list || list.indexOf(t.dataset.slug) > -1);
+      var ok = (!group || t.dataset.group === group) && (!st.q || (t.dataset.name || "").indexOf(st.q) > -1) && (!list || list.indexOf(t.dataset.slug) > -1) && (!st.vibe || vn(t) > 0);
       t.hidden = !ok; if (ok) n++;
+      /* with a vibe chosen, a tile counts its styles of that vibe */
+      var nEl = t.querySelector(".ov__n"), unit = nEl && nEl.querySelector(".ov__unit");
+      if (unit && t.dataset.n && vibeSel) {
+        nEl.firstChild.nodeValue = st.vibe ? vn(t) : t.dataset.n;
+        unit.textContent = st.vibe ? " " + vibeSel.options[vibeSel.selectedIndex].text.toLowerCase() : " styles";
+      }
     });
     chips.forEach(function (c) { c.setAttribute("aria-pressed", String((c.dataset.group || "") === group)); });
     $$(".rail [data-rail]").forEach(function (a) { if (a.dataset.rail === group) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
@@ -74,6 +83,7 @@
     if (sortSel) sortSel.addEventListener("change", function () {
       st.sort = sortSel.value;
       var key = st.sort === "az" ? function (a, b) { return a.dataset.name < b.dataset.name ? -1 : 1; }
+              : st.sort === "new" ? function (a, b) { var x = a.dataset.added || "", y = b.dataset.added || ""; return x === y ? a.dataset.i - b.dataset.i : (x < y ? 1 : -1); }
               : st.sort === "styles" ? function (a, b) { return b.dataset.n - a.dataset.n || (a.dataset.name < b.dataset.name ? -1 : 1); }
               : function (a, b) { return a.dataset.i - b.dataset.i; };
       tiles.slice().sort(key).forEach(function (t) { grid.appendChild(t); });
@@ -103,8 +113,22 @@
     if (favChip) favChip.addEventListener("click", function () {
       st.fav = !st.fav; favChip.setAttribute("aria-pressed", String(st.fav)); syncFavs(); apply(st.group);
     });
+    /* the vibe is the same choice the component pages keep (ug-vibe), so it follows the reader into a page */
+    if (vibeSel) {
+      try { st.vibe = localStorage.getItem("ug-vibe") || ""; } catch (e) {}
+      if (!vibeSel.querySelector('option[value="' + st.vibe + '"]')) st.vibe = "";
+      vibeSel.value = st.vibe;
+      vibeSel.addEventListener("change", function () {
+        st.vibe = vibeSel.value;
+        try { if (st.vibe) localStorage.setItem("ug-vibe", st.vibe); else localStorage.removeItem("ug-vibe"); } catch (e) {}
+        apply(st.group);
+        say(st.vibe ? vibeSel.options[vibeSel.selectedIndex].text + " styles only" : "Every vibe");
+        if (window.UGTrack) UGTrack("vibe", st.vibe || "all");
+      });
+    }
     var reset = document.querySelector("[data-ov-reset]");
     if (reset) reset.addEventListener("click", function () {
+      if (vibeSel && st.vibe) { st.vibe = ""; vibeSel.value = ""; try { localStorage.removeItem("ug-vibe"); } catch (e) {} }
       st.q = ""; st.fav = false; if (qIn) qIn.value = ""; if (favChip) favChip.setAttribute("aria-pressed", "false");
       history.replaceState(null, "", location.pathname + location.search); syncFavs(); apply("");
       if (qIn) qIn.focus();
@@ -114,7 +138,7 @@
   }
 
   var g0 = fromHash();
-  if (g0) apply(g0);
+  if (g0 || st.vibe) apply(g0);
   /* loading step: each preview stays behind a soft placeholder until the fonts are in and it has been fitted,
      so tiles don't jump from full size to their fitted size; a slow font never holds them past 2.5s */
   var shownAll = false;

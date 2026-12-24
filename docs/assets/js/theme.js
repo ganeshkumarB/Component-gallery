@@ -33,7 +33,7 @@
   function look() { return STYLES[state.style] || STYLES.current; }
   var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
   var BG = { light: "#ffffff", dark: "#0b0b0d" }, INK = "#0a0d14";
-  var state = read(), panel, opener, styleEl, readOut;
+  var state = read(), panel, opener, styleEl, readOut, syncSlow = function () {};
 
   /* ---- colour */
   function rgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
@@ -261,6 +261,17 @@
     panel = document.querySelector("[data-tp]"); opener = document.querySelector("[data-tp-open]");
     var linked = fromLink();
     apply();
+    /* Slow-mo: a page's own switch for the speed below (a quarter, or back to 1×) */
+    var slow = Array.prototype.slice.call(document.querySelectorAll("[data-slow]"));
+    syncSlow = function () { slow.forEach(function (b) { b.checked = +state.speed < 1; }); };
+    slow.forEach(function (b) {
+      b.addEventListener("change", function () {
+        state.speed = b.checked ? "0.25" : "1"; save(); apply(); if (panel && !panel.hidden) sync(); syncSlow();
+        say(b.checked ? "Slow-mo on: previews play at a quarter of their speed" : "Slow-mo off");
+        if (window.UGTrack) UGTrack("slowmo", b.checked ? "on" : "off");
+      });
+    });
+    syncSlow();
     if (linked) setTimeout(function () { say("Theme from the link applied. Reset in the theme panel."); }, 300);
     if (!panel || !opener) return;
     readOut = panel.querySelector("[data-tp-read]");
@@ -287,7 +298,7 @@
       save(); apply(); sync();
     });
     panel.querySelector("[data-tp-custom]").addEventListener("input", function (e) { state.accent = e.target.value; apply(); });
-    panel.querySelector("[data-tp-speed]").addEventListener("input", function (e) { state.speed = String(+e.target.value); save(); apply(); sync(); });
+    panel.querySelector("[data-tp-speed]").addEventListener("input", function (e) { state.speed = String(+e.target.value); save(); apply(); sync(); syncSlow(); });
     panel.querySelector("[data-tp-random]").addEventListener("click", function () {
       var pick = function (xs) { return xs[Math.floor(Math.random() * xs.length)]; };
       state.style = pick(["current", "crisp", "soft"]); state.accent = randomAccent();
@@ -303,7 +314,7 @@
       var h = b.getAttribute("data-hex");
       (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(function () { say(h + " copied"); }, function () { say("Copy failed"); });
     });
-    panel.querySelector("[data-tp-reset]").addEventListener("click", function () { state = Object.assign({}, DEF); save(); apply(); sync(); say("Theme reset to the defaults"); });
+    panel.querySelector("[data-tp-reset]").addEventListener("click", function () { state = Object.assign({}, DEF); save(); apply(); sync(); syncSlow(); say("Theme reset to the defaults"); });
     panel.querySelector("[data-tp-copy]").addEventListener("click", function () {
       withTokens(function (t) { var css = tokensCss(t); (navigator.clipboard ? navigator.clipboard.writeText(css) : Promise.reject()).then(function () { say("tokens.css copied"); }, function () { say("Copy failed: use Download"); }); });
     });

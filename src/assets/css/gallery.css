@@ -2102,3 +2102,39 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
   .styles-grid > .grid, .page--complete .grid { gap: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { :root .card--tile > .canvas { transition: none; } }
+
+/* ---- Upgrade, phase 1: the vibe filter, New badges, accessibility marks, Slow-mo and the device preview.
+   All of it sits on the frame's own parts (chips, segments, switches), so the pages keep their shape. */
+.vibes { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 24px 0 32px; }
+.vibes__chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.vibes__n { flex: none; margin: 0; color: var(--kt-mut); font: 400 13px/1 var(--ug-sans); font-variant-numeric: tabular-nums; }
+:root .chip:disabled { border-color: transparent; background: transparent; color: var(--kt-mut); cursor: default; }
+:root .chip:disabled .chip__n { display: none; }
+@media (max-width: 720px) {
+  .vibes { align-items: flex-start; flex-direction: column; }
+  .vibes__chips { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .vibes__chips .chip { flex: none; }
+}
+:root .card--tile[hidden] { display: none; }
+.new { display: inline-flex; align-items: center; flex: none; height: 20px; padding: 0 8px; border-radius: 999px; background: var(--ug-tint); color: var(--ug-accent); font: 600 11px/1 var(--ug-sans); letter-spacing: .02em; }
+.card--tile .card__name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ov__foot .new { margin: 0 auto 0 8px; }
+.ov__grid[data-view="list"] .new { order: 1; margin: 0 8px 0 0; }
+/* the marks are a quiet row under the well, on the name's left edge: they never take room from the name, the actions
+   or the preview. A card's rows are name, well, marks, note. */
+@supports (grid-template-rows: subgrid) { :root .page--complete .grid > .card--tile { grid-row: span 4; } }
+.marks { display: flex; align-items: center; gap: 2px; margin: 8px 0 0 -1px; color: var(--kt-mut); }
+.marks__i { display: grid; place-items: center; width: 20px; height: 16px; }
+.marks .ico { width: 14px; height: 14px; }
+@media (forced-colors: active) { .new { border: 1px solid CanvasText; } }
+
+.seg--dev button { display: inline-flex; align-items: center; gap: 5px; padding: 0 7px; }
+.seg--dev .ico { width: 15px; height: 15px; }
+.seg__w { display: none; font: 500 11px/1 var(--ug-mono); font-variant-numeric: tabular-nums; }
+.seg--dev button[aria-pressed="true"] .seg__w { display: inline; }
+.seg button:disabled { opacity: .45; cursor: default; }
+.seg button:disabled:hover { color: var(--muted); }
+.insp__canvas.is-device > .insp__spec, .insp__canvas.is-device > .cmp { display: none; }
+.dev { position: relative; align-self: center; justify-self: center; margin: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 8px 24px -12px rgb(16 24 40 / .18); }
+.dev__frame { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: transparent; }
+@media (forced-colors: active) { .dev { border-color: CanvasText; } }

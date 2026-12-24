@@ -826,3 +826,64 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "dir"] });
   sync();
 })();
+
+/* Device preview: the open style on a phone, tablet or desktop screen. The style is drawn again inside a frame of that
+   width (its HTML as the canvas shows it, the tokens, the component's CSS and its script), so media and container
+   queries answer to the device and not to this window. Wider than the canvas, the frame is scaled down to fit.
+   The gallery's own demo layer doesn't run in the frame: what moves there is what the copied code does. */
+(function () {
+  "use strict";
+  var insp = document.querySelector("[data-insp]"); if (!insp) return;
+  var canvas = insp.querySelector(".insp__canvas"), spec = insp.querySelector(".insp__spec"), dock = canvas && canvas.querySelector(".insp__dock");
+  var btns = Array.prototype.slice.call(insp.querySelectorAll("[data-device]")); if (!canvas || !spec || !btns.length) return;
+  var on = "", box = null, frame = null, raf = 0, slowT = null;
+  function esc(v) { return String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function doc() {
+    var links = Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.href; })
+      .filter(function (h) { return /\/(theme|styles|forced)\.css/.test(h); }).map(function (h) { return '<link rel="stylesheet" href="' + esc(h) + '">'; }).join("");
+    var custom = document.getElementById("ug-custom"), cs = getComputedStyle(spec), cc = getComputedStyle(canvas);
+    var theme = canvas.dataset.preview || (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    var js = window.UG && UG.script ? '<script src="' + esc(new URL("../assets/js/patterns/" + UG.script, location.href).href) + '"><\/script>' : "";
+    return '<!doctype html><html lang="en" data-theme="' + theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<base href="' + esc(location.href) + '">' + links + (custom ? "<style>" + custom.textContent + "</style>" : "") +
+      "<style>html, body { margin: 0; min-height: 100%; } body { display: grid; place-items: center; min-height: 100vh; box-sizing: border-box; padding: 24px 16px; " +
+      "background: " + cc.backgroundColor + "; color: " + cs.color + "; font: " + cs.fontSize + "/" + cs.lineHeight + " " + cs.fontFamily + "; } .specimen { max-width: 100%; }</style></head>" +
+      '<body><div class="specimen"' + (spec.dataset.force ? ' data-force="' + esc(spec.dataset.force) + '"' : "") + ">" + spec.innerHTML + "</div>" + js + "</body></html>";
+  }
+  function fit() {
+    if (!box) return;
+    var w = +box.dataset.w, room = canvas.clientWidth - 32, z = Math.min(1, room / w);
+    var h = Math.max(320, canvas.clientHeight - (dock ? dock.offsetHeight + 24 : 0) - 32);
+    box.style.width = Math.round(w * z) + "px"; box.style.height = h + "px";
+    frame.style.width = w + "px"; frame.style.height = Math.round(h / z) + "px"; frame.style.transform = z < 1 ? "scale(" + z + ")" : "";
+  }
+  function draw() { raf = 0; if (!frame) return; frame.srcdoc = doc(); }
+  function later() { if (on && !raf) raf = requestAnimationFrame(draw); }
+  function slow() {  /* Slow-mo reaches into the frame too */
+    var sw = document.querySelector("[data-slow]"), d = frame && frame.contentDocument;
+    if (d && d.getAnimations) d.getAnimations().forEach(function (a) { a.playbackRate = sw && sw.checked ? 0.25 : 1; });
+  }
+  function set(id) {
+    on = id === on ? "" : id;
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.device === on)); });
+    Array.prototype.forEach.call(insp.querySelectorAll("[data-canvas-width], [data-compare]"), function (b) { b.disabled = !!on; });
+    canvas.classList.toggle("is-device", !!on);
+    if (!on) { if (box) box.remove(); box = frame = null; clearInterval(slowT); slowT = null; return; }
+    var b = btns.filter(function (x) { return x.dataset.device === on; })[0], name = insp.querySelector("[data-insp-name]");
+    if (!box) {
+      box = document.createElement("div"); box.className = "dev";
+      frame = document.createElement("iframe"); frame.className = "dev__frame"; box.appendChild(frame);
+      canvas.insertBefore(box, spec.nextSibling);
+      slowT = setInterval(slow, 150);
+    }
+    box.dataset.w = b.dataset.w;
+    frame.title = b.textContent.trim() + " pixels wide: " + (name ? name.textContent : "the open style") + " on a " + on;
+    fit(); draw();
+    if (window.UGTrack) UGTrack("device", on);
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.device); }); });
+  new MutationObserver(later).observe(spec, { childList: true, subtree: true, attributes: true, characterData: true });
+  new MutationObserver(later).observe(canvas, { attributes: true, attributeFilter: ["data-preview"] });
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas); else window.addEventListener("resize", fit);
+})();

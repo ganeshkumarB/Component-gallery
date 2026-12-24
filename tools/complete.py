@@ -353,6 +353,7 @@ def page(comp, comps, B):
           <div class="insp__view">
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
+            <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
             <div class="seg" data-compare-wrap hidden><button type="button" data-compare aria-pressed="false" title="Drag to compare the gallery's own theme with yours">Before and after</button></div>
           </div>
           <div class="insp__act">
@@ -571,6 +572,13 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
+    vc = B.vibes.counts(comp["slug"], all_styles)
+    vibe_bar = "" if len(vc) < 2 else (
+        '<div class="vibes" data-vibes><div class="vibes__chips" role="group" aria-label="Vibe">'
+        f'<button class="chip" type="button" data-vibe="" aria-pressed="true">All<span class="chip__n">{len(all_styles)}</span></button>'
+        + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}"'
+                  f'{"" if k in vc else " disabled"}>{esc(n)}<span class="chip__n">{vc.get(k, 0)}</span></button>' for k, n, t in B.vibes.VIBES)
+        + f'</div><p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p></div>')
     grp = B.group_of(comp["slug"])
     crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
@@ -584,7 +592,7 @@ def page(comp, comps, B):
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <div class="head__base">
       <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes" title="Plays every preview at a quarter of its speed"><input type="checkbox" data-slow><span class="sw__track" aria-hidden="true"></span><span>Slow-mo</span></label><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
     </div>
   </header>
   <div class="tabsbar" data-tabsbar>
@@ -594,6 +602,7 @@ def page(comp, comps, B):
 
   <div class="styles-grid" id="looks" data-styles-grid>
     <h2 class="pane__title">Styles <span class="pane__n">{len(all_styles)}</span></h2>
+    {vibe_bar}
     <ul class="{grid_cls(all_styles)}" aria-label="{esc(comp["name"])} styles">
 {all_cards}
     </ul>

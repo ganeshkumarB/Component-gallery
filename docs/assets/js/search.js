@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var KIND = { Page: 30, Component: 30, Look: 8, Pattern: 6, Creative: 6, "Edge case": 4, State: 2, Guideline: 0 };
-  var MAX = 40;
+  var MAX = 40, noneT;
   var dlg, input, list, status, index = null, loading = null, items = [], active = -1;
 
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -51,6 +51,9 @@
       : found.length ? (found.length > MAX ? "Showing " + MAX + " of " + found.length + " results" : found.length + (found.length === 1 ? " result" : " results"))
       : "No results for “" + q.trim() + "”.";
     setActive(items.length ? 0 : -1);
+    /* a search that finds nothing is worth knowing about: counted once the typing stops (track.js) */
+    clearTimeout(noneT);
+    if (q.trim() && !found.length && window.UGTrack) { var miss = q.trim(); noneT = setTimeout(function () { UGTrack("search-none", miss); }, 1200); }
   }
   function setActive(i) {
     var opts = list.children;

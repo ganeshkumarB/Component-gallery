@@ -87,15 +87,15 @@ BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions 
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
     ("Actions", ["button", "split", "toolbar", "richtext", "menu", "pagination", "tabs", "stepper", "accordion"]),
-    ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
-    ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
+    ("Navigation", ["appbar", "megamenu", "sidenav", "breadcrumb", "bottomnav", "palette"]),
+    ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form"]),
     ("Surfaces", ["card", "pricing", "testimonial", "ticket", "carousel", "table", "modal", "drawer", "popover", "alert", "toast", "consent"]),
     ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty"]),
-    ("Data", ["filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar"]),
+    ("Data", ["filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar"]),
     ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "settings", "onboarding", "kanban", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar", "appbar", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "appbar", "megamenu", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -225,6 +225,11 @@ COMP_ICO = {
     "onboarding": '<path d="m3 5 1.5 1.5L7 4M3 10l1.5 1.5L7 9"/><circle cx="5" cy="15.5" r="1.75"/><path d="M10 5.5h7M10 10.5h7M10 15.5h7"/>',
     "testimonial": '<path d="M3 4.5h14v9H9l-4 3v-3H3z"/><path d="M6.5 8h7M6.5 10.5h4"/>',
     "cropper": '<path d="M6 2.5V14h11.5M2.5 6H14v11.5"/>',
+    "signature": '<path d="M3 12.5c2-5 3.5-7 4.5-7s.5 6.5 2 6.5 2-3 3-3 1 2.5 4.5 2.5"/><path d="M3 16.5h14"/>',
+    "megamenu": '<path d="M2.5 4.5h15"/><rect x="2.5" y="8" width="15" height="9" rx="1.5"/><path d="M10 8v9"/>',
+    "files": '<path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.5 2h7.5a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/>',
+    "seats": '<rect x="5" y="3.5" width="10" height="8" rx="2"/><path d="M3 9v4.5h14V9M6 13.5v3M14 13.5v3"/>',
+    "gantt": '<path d="M3 5h8M6.5 10h9M4.5 15h6"/>',
     "cart": '<path d="M2.5 3.5h2l2 9h8.5l1.5-6.5H5.4"/><circle cx="7.5" cy="16" r="1.25"/><circle cx="14" cy="16" r="1.25"/>',
     "invoice": '<path d="M5 2.5h10v15l-2.5-1.5L10 17.5 7.5 16 5 17.5z"/><path d="M7.5 6.5h5M7.5 9.5h5M7.5 12.5h3"/>',
     "ticket": '<path d="M2.5 6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V8a2 2 0 0 0 0 4v1.5a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5V12a2 2 0 0 0 0-4z"/><path d="M12.5 5.5v9" stroke-dasharray="1.5 2"/>',

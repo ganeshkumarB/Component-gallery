@@ -1,0 +1,20 @@
+/* UI Gallery · Rich text toolbars · Floating selection bar · https://gallery.ganeshuxcraft.in/richtext/#look-selection */
+.rte-selection { --_k: var(--density, 1); box-sizing: border-box; display: grid; gap: 10px; width: 480px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.rte-selection__frame { margin-inline-start: 72px; }
+.rte-selection__bar { position: relative; padding: calc(4px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); box-shadow: var(--lift, 0 0 #0000), 0 8px 24px rgba(16, 24, 40, .12), 0 1px 2px rgba(16, 24, 40, .06); backdrop-filter: var(--blur, none); }
+.rte-selection__bar::after { content: ""; position: absolute; inset-block-start: calc(100% - 5px); inset-inline-start: 28px; width: 9px; height: 9px; border: solid var(--line, #e5e7eb); border-width: 0 1px 1px 0; background: var(--bg, #ffffff); rotate: 45deg; }
+.rte-selection__frame { display: flex; min-width: 0; } .rte-selection__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--_k)); box-sizing: border-box; min-width: 0; }
+.rte-selection__group { display: flex; align-items: center; gap: inherit; } .rte-selection__sep { flex: none; align-self: stretch; margin: calc(8px * var(--_k)) 4px; border-inline-start: 1px solid var(--line, #e5e7eb); }
+.rte-selection__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 1px solid transparent; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
+.rte-selection__btn svg { flex: none; } .rte-selection:dir(rtl) .rte-selection__flip { scale: -1 1; }
+.rte-selection__btn:hover:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--bg-2, #f4f5f7); }
+.rte-selection__btn:active:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--line, #e5e7eb); }
+.rte-selection__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.rte-selection__btn[aria-pressed="true"] { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.rte-selection__btn[aria-pressed="mixed"] { border: 2px dashed var(--accent, #2f62e8); }
+.rte-selection__btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+@media (pointer: coarse) { .rte-selection__btn { min-width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .rte-selection__btn { transition: none; } }
+@media (forced-colors: active) { .rte-selection__btn { border-color: ButtonText; } .rte-selection__btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .rte-selection__btn[aria-pressed="mixed"] { border: 2px dashed Highlight; } .rte-selection__btn[aria-disabled="true"] { opacity: 1; color: GrayText; border-color: GrayText; } .rte-selection__btn:focus-visible { outline-color: Highlight; } }
+.rte-selection__btn[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.rte-selection__text { margin: 0; font-size: 15px; line-height: 24px; } .rte-selection__sel { padding-block: 3px; background: color-mix(in srgb, var(--accent, #2f62e8) 22%, transparent); }

@@ -148,7 +148,8 @@
     bar.addEventListener('pointerout', reset);
     Array.prototype.forEach.call(root.querySelectorAll(MENU), function (m) { wireMenu(m, root); });
     /* overflow: measure the full bar without wrapping; if it doesn't fit, the --p2 groups go into More */
-    var more = root.querySelector('[aria-haspopup="menu"][aria-controls$="-more"]'), lastW = -1;
+    /* the More button is the one whose menu id ends in -more (a page that suffixes its ids, as the gallery does with -more--card, still counts) */
+    var more = root.querySelector('[aria-haspopup="menu"][aria-controls$="-more"], [aria-haspopup="menu"][aria-controls*="-more--"]'), lastW = -1;
     function measure() {
       if (vertical || !more) { keepStop(); return; }
       var w = root.clientWidth; if (w === lastW) return; lastW = w;

@@ -384,6 +384,41 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .insp__spec:has(> [class^="price-"]) { width: min(960px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="price-"]) { width: 340px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> [class^="price-"]) { width: calc(100% - 48px); }
+/* Testimonial cards: drawn at their 360px design width. */
+.insp__spec:has(> figure[class^="tst-"]) { width: min(360px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> figure[class^="tst-"]) { width: 240px; }
+/* Comparison tables: the table takes the canvas width; under 520px of it the plan switcher takes over. */
+.insp__spec:has(> [class^="cmp-"]) { width: min(760px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="cmp-"]) { width: 340px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="cmp-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="cmp-"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="cmp-"]) { grid-template-columns: minmax(0, 1fr); }
+.edge__demo--narrow .specimen:has(> [class^="cmp-"]) { width: 320px; }
+.matrix .specimen:has(> [class^="cmp-"]) { width: 600px; }
+.anat:has(.specimen > [class^="cmp-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Video players: a bar of seven controls and a scrubber needs room. */
+.insp__spec:has(> figure[class^="vid-"]) { width: min(560px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> figure[class^="vid-"]) { width: 300px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> figure[class^="vid-"]) { width: min(720px, 100% - 48px); }
+.matrix .specimen:has(> figure[class^="vid-"]) { width: 340px; }
+.edge__demo--narrow .specimen:has(> figure[class^="vid-"]) { width: 280px; }
+/* Audio players: drawn at their own design widths (380 to 640px), centred. */
+.insp__spec:has(> [class^="aud-"]) { width: min(640px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="aud-"]) { width: 240px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="aud-"]) { width: calc(100% - 48px); }
+.specimen > [class^="aud-"] { margin-inline: auto; }
+.matrix .specimen:has(> [class^="aud-"]) { width: 440px; }
+.edge__demo--narrow .specimen:has(> [class^="aud-"]) { width: 240px; max-width: 100%; }
+/* Rich text toolbars: the bar takes the canvas width, so More is measured against the container and not the content. */
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo):has(> .specimen > [class^="rte-"]) { grid-template-columns: minmax(0, 1fr); }
+:where(.specimen:has(> [class^="rte-"])) { width: 100%; }
+.anat__demo .specimen > [class^="rte-"] { width: 100%; }
+.specimen > [class^="rte-"] { margin-inline: auto; }
+.insp__spec:has(> [class^="rte-"]) { width: min(680px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="rte-"]) { width: min(480px, 100% - 48px); }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="rte-"]) { width: calc(100% - 48px); }
+.matrix .specimen:has(> [class^="rte-"]) { width: 480px; padding-block-end: 36px; }
+.edge__demo--narrow .specimen:has(> [class^="rte-"]) { width: 480px; max-width: 100%; }
 :where(.specimen:has(> [class^="table-"][role="region"])) { width: 100%; }
 :is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="table-"][role="region"]) { grid-template-columns: minmax(0, 1fr); }
 .card .canvas:has(> .specimen > [class^="table-"][role="region"]) { padding-inline: 16px; }
@@ -2087,6 +2122,8 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 :root .pane__title { margin-top: 40px; }
 .styles-grid > .grid, .page--complete .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 40px 28px; }
 :root .page--complete .styles-grid > .grid { margin-top: 28px; }
+/* players, comparison tables and editor bars are wider than a tile: two to a row, so each is seen near its real width */
+:root .page--complete .grid.grid--roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
 /* a style card: no shell around it. The name sits above a white, hairline canvas */
 :root .card.card--tile { padding: 0; border: 0; border-radius: 0; background: none; }
 .card--tile .card__head { min-height: 32px; padding: 0 0 8px 2px; }

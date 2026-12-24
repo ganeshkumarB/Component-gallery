@@ -1,0 +1,17 @@
+/* UI Gallery · Comparison tables · Long matrix, sticky header · https://gallery.ganeshuxcraft.in/compare/#look-matrix */
+.cmp-matrix { --_k: var(--density, 1); position: relative; box-sizing: border-box; width: 760px; max-width: 100%; max-block-size: 320px; overflow: auto; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 13px; line-height: 18px; text-align: start; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.cmp-matrix:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cmp-matrix__table { table-layout: fixed; width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.cmp-matrix th, .cmp-matrix td { padding: calc(9px * var(--_k)) calc(12px * var(--_k)); border-block-end: 1px solid var(--line, #e5e7eb); font-weight: 400; text-align: center; overflow-wrap: break-word; }
+/* the plan names stick to the top of the region and the feature names to its start edge; the corner does both */
+.cmp-matrix thead th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--bg, #ffffff); font-weight: 600; }
+.cmp-matrix th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; width: 30%; background: var(--bg, #ffffff); font-weight: 500; text-align: start; }
+.cmp-matrix thead th:first-child { z-index: 3; }
+.cmp-matrix__band, .cmp-matrix .cmp-matrix__band > th { background: var(--bg-2, #f4f5f7); }
+.cmp-matrix .cmp-matrix__band > th { color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.cmp-matrix tbody:last-child > tr:last-child > * { border-block-end: 0; }
+.cmp-matrix__yes > svg { color: var(--accent, #2f62e8); vertical-align: middle; }
+.cmp-matrix__no { color: var(--muted, #666e7b); }
+.cmp-matrix__no > svg { vertical-align: middle; }
+.cmp-matrix__sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (forced-colors: active) { .cmp-matrix { border-color: CanvasText; } .cmp-matrix__yes > svg { color: CanvasText; } .cmp-matrix:focus-visible { outline-color: Highlight; } }

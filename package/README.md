@@ -39,6 +39,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Buttons | `css/button.css` | 23 | – |
 | Split buttons | `css/split.css` | 7 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 8 | `js/toolbar.js` |
+| Rich text toolbars | `css/richtext.css` | 10 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 11 | `js/input.js` |
 | Search bar | `css/searchbar.css` | 8 | `js/searchbar.js` |
 | Number inputs | `css/number.css` | 8 | `js/number.js` |
@@ -70,8 +71,11 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Command palettes | `css/palette.css` | 7 | `js/palette.js` |
 | Cards | `css/card.css` | 16 | – |
 | Pricing cards | `css/pricing.css` | 9 | – |
+| Testimonial cards | `css/testimonial.css` | 10 | – |
 | Carousel | `css/carousel.css` | 8 | `js/carousel.js` |
 | Lightboxes | `css/lightbox.css` | 8 | `js/lightbox.js` |
+| Video players | `css/video.css` | 10 | `js/video.js` |
+| Audio players | `css/audio.css` | 10 | `js/audio.js` |
 | Tables | `css/table.css` | 13 | – |
 | Dialogs & modals | `css/modal.css` | 14 | – |
 | Drawers & side sheets | `css/drawer.css` | 8 | – |
@@ -91,6 +95,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Bulk action bars | `css/bulk.css` | 8 | – |
 | Tree views | `css/tree.css` | 7 | `js/tree.js` |
 | Description lists | `css/description.css` | 8 | – |
+| Comparison tables | `css/compare.css` | 10 | – |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Calendars | `css/calendar.css` | 7 | `js/calendar.js` |
@@ -101,6 +106,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Chat bubbles | `css/chat.css` | 8 | – |
 | Message composer | `css/composer.css` | 9 | `js/composer.js` |
 | Comment threads | `css/comments.css` | 10 | `js/comments.js` |
+| Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 8 | `js/kanban.js` |
 
 MIT licensed.

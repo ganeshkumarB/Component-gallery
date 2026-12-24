@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -30,6 +30,36 @@ def strip_comments(css):
 
 # The completeness standard: what a complete component's page must demonstrate.
 COMPLETE = {
+    "richtext": dict(
+        states={"default", "hover", "focus", "pressed", "on", "mixed", "disabled", "readonly"},
+        edges={"roving-tabindex", "aria-pressed", "mixed-selection", "text-style-select", "overflow-menu", "shortcuts", "disabled-in-code",
+               "link-field", "undo-redo", "not-colour", "touch-size", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
+    "compare": dict(
+        states={"default", "hover", "focus", "pressed", "highlighted", "current", "loading"},
+        edges={"table-semantics", "tick-with-text", "sticky-header", "sticky-first-column", "groups", "plan-switcher", "partial-value",
+               "footnotes", "many-plans", "long-feature", "announce", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "video": dict(
+        states={"default", "hover", "focus", "playing", "paused", "buffering", "ended", "muted", "error"},
+        edges={"native-fallback", "no-autoplay", "captions", "keyboard", "scrub", "announce", "fullscreen", "speed", "poster", "no-src",
+               "touch-size", "controls-stay", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
+    "audio": dict(
+        states={"default", "hover", "focus", "playing", "paused", "buffering", "ended", "muted", "error"},
+        edges={"native-fallback", "no-autoplay", "transcript", "keyboard", "scrub", "announce", "speed", "long-title", "no-src",
+               "one-at-a-time", "touch-size", "translation", "rtl", "narrow", "forced-colors", "reduced-motion"},
+    ),
+    "onboarding": dict(
+        states={"default", "hover", "focus", "pressed", "done", "locked", "collapsed", "complete", "loading"},
+        edges={"progress-text", "announce", "not-colour", "locked-step", "skip", "dismiss", "optional-step", "long-title", "many-steps",
+               "resume", "no-script", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
+    "testimonial": dict(
+        states={"default", "hover", "focus", "pressed", "expanded", "featured", "loading"},
+        edges={"quote-semantics", "long-quote", "short-quote", "no-avatar", "no-company", "rating", "logo", "source-link", "quote-language",
+               "invented-people", "equal-height", "translation", "rtl", "narrow", "forced-colors"},
+    ),
     "password": dict(
         states={"default", "hover", "focus", "weak", "fair", "strong", "shown", "error", "disabled"},
         edges={"rules-checklist", "announce", "not-colour", "show-hide", "paste", "password-manager", "long-password", "passphrase",

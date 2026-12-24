@@ -159,6 +159,20 @@ GESTURES = {
     "menu": [("tap", "Tap", "Opens the menu. Tap outside it to close it again.")],
     "toolbar": [("tap", "Tap", "Runs a tool. The More menu closes when you tap outside it.")],
     "select": [("tap", "Tap", "Opens the list. Tap outside to close it without a change.")],
+    "richtext": [("tap", "Tap", "Turns a format on or off, runs Undo or Redo, opens Link or More. More and the link field close when you tap outside them."),
+                 ("none", "Swipe", "Not built in: the Mobile bar pattern scrolls sideways with the browser's own scrolling.")],
+    "compare": [("tap", "Tap", "Tap a plan's button to choose it. On a phone, tap a plan's name in the switcher to show its column beside the feature names. Buttons and switcher options are at least 36px tall, 44px on touch screens."),
+                ("swipe", "Swipe sideways", "With four or five plans, or with the switcher left out, the table scrolls sideways inside its frame and the feature names stay pinned, so the page itself doesn't scroll."),
+                ("none", "Swipe between plans", "Not built in: on a phone the switcher changes the plan, so a sideways swipe never fights the page's scroll.")],
+    "audio": [("tap", "Tap", "Tap Play to start and Pause to stop. Back, Forward, Mute and Retry are 44px targets on touch screens, and speed opens the system picker. Tap the track to jump to a point."),
+              ("drag", "Drag the scrubber", "Drag along the track or the waveform and both times follow your finger; the hit area is the full 44px row, not the thin line. Volume drags the same way where the page can set it."),
+              ("none", "Swipe to skip", "Not built in: use Back 15 seconds and Forward 30 seconds.")],
+    "video": [("tap", "Tap", "Tap Play, or the picture itself, to play and pause. When the bar has faded during playback the first tap only brings it back. Buttons, the speed list and the scrubber are 44px on touch screens."),
+              ("drag", "Drag", "Drag the scrubber to move through the video; the time follows as you drag. The volume slider is left out on touch screens, where the device's own buttons set the volume; Mute stays.")],
+    "onboarding": [("tap", "Tap", "Tap a step to open it and close the one that was open; tap its action to go and do the task. Step rows, actions, Skip step, Hide steps and Dismiss are all 44px tall on touch screens."),
+                   ("none", "Tap a step to tick it off, or swipe it away", "Not built in, on purpose: a step is finished by doing the task in the product. Use Skip step on an optional step, and Dismiss to put the checklist away.")],
+    "testimonial": [("tap", "Tap", "Tap Read more to open the rest of a long quote in place and Show less to close it; tap the source link to follow it. Both are at least 24px tall, 44px on touch screens. The card itself does nothing when tapped, so the quote can be selected and copied."),
+                    ("none", "Swipe between quotes", "Not built in: one card is one quote. For a row that swipes, put the cards in a carousel.")],
     "password": [("tap", "Tap", "Tap the field to type or paste; tap Show to reveal the password and Hide to mask it again. Show is at least 36px tall, 46px in the Rule chips look."),
                  ("hold", "Touch and hold", "Brings up the system's paste menu in the field. Nothing in the styles or the script blocks paste or a password manager's suggestion.")],
     "countdown": [("tap", "Tap", "Tap Pause to hold the digits and Resume to show the real time left. The button is 44px tall on touch screens; the units themselves do nothing when tapped.")],
@@ -484,7 +498,7 @@ def page(comp, comps, B):
 
     def grid_cls(items):  # mostly wide items: two equal columns, as on the classic pages
         cls = "grid grid--wide" if items and sum(1 for x in items if x.get("wide")) >= 0.5 * len(items) else "grid"
-        return cls + (" grid--xl" if comp.get("xl") else "")  # month calendars: room for event titles
+        return cls + (" grid--xl" if comp.get("xl") else "") + (" grid--roomy" if comp.get("roomy") else "")  # month calendars: room for event titles
 
     data = {L["id"]: dict(name=L["name"], html=M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks}
     data.update({f"insp-{L['id']}": dict(name=L["name"], html=first if L is outline else M.render(L, {}), css=rounding.apply(M.look_css(L)), note=L["note"]) for L in looks})

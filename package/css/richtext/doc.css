@@ -1,0 +1,23 @@
+/* UI Gallery · Rich text toolbars · Document editor bar · https://gallery.ganeshuxcraft.in/richtext/#look-doc */
+.rte-doc { --_k: var(--density, 1); box-sizing: border-box; width: 600px; max-width: 100%; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.rte-doc__frame { position: sticky; inset-block-start: 0; z-index: 1; padding: calc(6px * var(--_k)) 8px; border-block-end: 1px solid var(--line, #e5e7eb); border-start-start-radius: calc(11px * var(--rounding, 1)); border-start-end-radius: calc(11px * var(--rounding, 1)); background: var(--bg, #ffffff); }
+.rte-doc__frame { display: flex; min-width: 0; } .rte-doc__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--_k)); box-sizing: border-box; min-width: 0; }
+.rte-doc__group { display: flex; align-items: center; gap: inherit; } .rte-doc__sep { flex: none; align-self: stretch; margin: calc(8px * var(--_k)) 4px; border-inline-start: 1px solid var(--line, #e5e7eb); }
+.rte-doc__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 1px solid transparent; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
+.rte-doc__btn svg { flex: none; } .rte-doc:dir(rtl) .rte-doc__flip { scale: -1 1; }
+.rte-doc__btn:hover:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--bg-2, #f4f5f7); }
+.rte-doc__btn:active:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--line, #e5e7eb); }
+.rte-doc__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.rte-doc__btn[aria-pressed="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, transparent); color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }
+.rte-doc__btn[aria-pressed="mixed"] { border-block-end: 2px dashed var(--accent, #2f62e8); }
+.rte-doc__btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+@media (pointer: coarse) { .rte-doc__btn { min-width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .rte-doc__btn { transition: none; } }
+@media (forced-colors: active) { .rte-doc__btn { border-color: ButtonText; } .rte-doc__btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .rte-doc__btn[aria-pressed="mixed"] { border: 2px dashed Highlight; } .rte-doc__btn[aria-disabled="true"] { opacity: 1; color: GrayText; border-color: GrayText; } .rte-doc__btn:focus-visible { outline-color: Highlight; } }
+.rte-doc__style { position: relative; display: inline-flex; align-items: center; flex: none; } .rte-doc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rte-doc__select { appearance: none; box-sizing: border-box; max-width: 11em; height: calc(36px * var(--_k)); margin: 0; padding-block: 0; padding-inline: 10px 28px; border: 1px solid transparent; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 500; text-overflow: ellipsis; cursor: pointer; } .rte-doc__select option { background: var(--bg, #ffffff); color: var(--fg, #111318); } .rte-doc__caret { position: absolute; inset-inline-end: 8px; pointer-events: none; }
+.rte-doc__select:hover { background: var(--bg-2, #f4f5f7); }
+.rte-doc__select:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@media (pointer: coarse) { .rte-doc__select { height: 44px; } }
+.rte-doc__page { padding: calc(20px * var(--_k)) 24px calc(24px * var(--_k)); } .rte-doc__title { margin: 0 0 8px; font-size: 20px; font-weight: 650; line-height: 28px; letter-spacing: -.01em; } .rte-doc__text { max-width: 60ch; margin: 0; font-size: 15px; line-height: 24px; }
+.rte-doc__cursor { display: inline-block; height: 1.15em; margin-inline-start: 1px; border-inline-start: 2px solid var(--accent, #2f62e8); vertical-align: text-bottom; }

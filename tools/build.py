@@ -86,15 +86,16 @@ SITE = dict(
 BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions are dated, until its release has a date
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
 GROUPS = [
-    ("Actions", ["button", "split", "toolbar", "menu", "pagination", "tabs", "stepper", "accordion"]),
+    ("Actions", ["button", "split", "toolbar", "richtext", "menu", "pagination", "tabs", "stepper", "accordion"]),
     ("Navigation", ["appbar", "sidenav", "breadcrumb", "bottomnav", "palette"]),
     ("Forms", ["input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form"]),
-    ("Surfaces", ["card", "pricing", "carousel", "lightbox", "table", "modal", "drawer", "popover", "alert", "toast"]),
+    ("Surfaces", ["card", "pricing", "testimonial", "carousel", "table", "modal", "drawer", "popover", "alert", "toast"]),
+    ("Media", ["lightbox", "video", "audio"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty"]),
-    ("Data", ["filter", "bulk", "tree", "description", "list", "timeline", "calendar"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "kanban"]),
+    ("Data", ["filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "onboarding", "kanban"]),
 ]
-ORDER = ["button", "split", "toolbar", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "carousel", "lightbox", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "description", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "kanban"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "slider", "upload", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "carousel", "lightbox", "video", "audio", "table", "modal", "drawer", "popover", "alert", "toast", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "empty", "filter", "bulk", "tree", "description", "compare", "list", "timeline", "calendar", "appbar", "inline", "permissions", "notifications", "chat", "composer", "comments", "onboarding", "kanban"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -216,6 +217,12 @@ COMP_ICO = {
     "notifications": '<path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5L16 15H4zM8.5 17.5h3"/>',
     "inline": '<path d="m3.5 16.5.8-3.6 9.3-9.3a1.4 1.4 0 0 1 2 0l.8.8a1.4 1.4 0 0 1 0 2l-9.3 9.3zM11.8 5.4l2.8 2.8"/>',
     "permissions": '<rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
+    "richtext": '<path d="M5.5 4.5h4a2.5 2.5 0 0 1 0 5h-4zM5.5 9.5h5a2.75 2.75 0 0 1 0 5.5h-5z"/><path d="M14.5 5h3M16 5v9.5"/>',
+    "compare": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8.5 3.5v13M13 3.5v13M2.5 8h15M2.5 12h15"/>',
+    "video": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="m8.5 7.5 4 2.5-4 2.5z"/>',
+    "audio": '<path d="M3.5 8v4M6.75 5.5v9M10 3.5v13M13.25 6.5v7M16.5 8.5v3"/>',
+    "onboarding": '<path d="m3 5 1.5 1.5L7 4M3 10l1.5 1.5L7 9"/><circle cx="5" cy="15.5" r="1.75"/><path d="M10 5.5h7M10 10.5h7M10 15.5h7"/>',
+    "testimonial": '<path d="M3 4.5h14v9H9l-4 3v-3H3z"/><path d="M6.5 8h7M6.5 10.5h4"/>',
     "kanban": '<rect x="2.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="8" y="3.5" width="4" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="4" height="10.5" rx="1.2"/>',
 }
 

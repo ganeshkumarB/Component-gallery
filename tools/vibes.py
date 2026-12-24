@@ -38,7 +38,7 @@ FAMILY = {
     **dict.fromkeys(["Minimal", "Underline", "Line", "Text", "Open", "Flat", "Editorial", "Ledger", "Light", "Inline",
                      "Ghost", "Mono", "Developer", "Tabular", "Seamless", "Rows", "Document"], "minimal"),
     **dict.fromkeys(["Rounded", "Filled", "Card", "Floating", "Panel", "Surface", "Tinted", "Pill", "Soft", "Raised",
-                     "Glass", "Initials", "Indicator", "Shapes", "Chat", "Grouped"], "soft"),
+                     "Glass", "Initials", "Indicator", "Shapes", "Chat", "Grouped", "Bubble"], "soft"),
     **dict.fromkeys(["Bold", "Brand", "Colour", "Solid", "Accent", "Hero", "Visual"], "bold"),
     **dict.fromkeys(["Dark", "Inverted", "Elevated", "Immersive", "Native", "Terminal"], "dark"),
 }

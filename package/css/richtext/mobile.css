@@ -1,0 +1,20 @@
+/* UI Gallery · Rich text toolbars · Mobile bar above the keyboard · https://gallery.ganeshuxcraft.in/richtext/#look-mobile */
+.rte-mobile { --_k: 1; box-sizing: border-box; display: grid; width: 320px; max-width: 100%; overflow: hidden; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(16px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.rte-mobile__text { min-height: 72px; margin: 0; padding: 16px; font-size: 16px; line-height: 24px; }
+.rte-mobile__cursor { display: inline-block; height: 1.15em; margin-inline-start: 1px; border-inline-start: 2px solid var(--accent, #2f62e8); vertical-align: text-bottom; }
+.rte-mobile__frame { display: flex; min-width: 0; } .rte-mobile__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--_k)); box-sizing: border-box; min-width: 0; }
+.rte-mobile__group { display: flex; align-items: center; gap: inherit; } .rte-mobile__sep { flex: none; align-self: stretch; margin: calc(8px * var(--_k)) 4px; border-inline-start: 1px solid var(--line, #e5e7eb); }
+.rte-mobile__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: calc(44px * var(--_k)); height: calc(44px * var(--_k)); margin: 0; padding: 0; border: 1px solid transparent; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; cursor: pointer; transition: background-color .15s, color .15s; }
+.rte-mobile__btn svg { flex: none; } .rte-mobile:dir(rtl) .rte-mobile__flip { scale: -1 1; }
+.rte-mobile__btn:hover:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--bg-2, #f4f5f7); }
+.rte-mobile__btn:active:not([aria-disabled="true"]):not([aria-pressed="true"]) { background: var(--line, #e5e7eb); }
+.rte-mobile__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.rte-mobile__btn[aria-pressed="true"] { background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.rte-mobile__btn[aria-pressed="mixed"] { border: 1.5px dashed var(--fg, #111318); }
+.rte-mobile__btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+@media (pointer: coarse) { .rte-mobile__btn { min-width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .rte-mobile__btn { transition: none; } }
+@media (forced-colors: active) { .rte-mobile__btn { border-color: ButtonText; } .rte-mobile__btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } .rte-mobile__btn[aria-pressed="mixed"] { border: 2px dashed Highlight; } .rte-mobile__btn[aria-disabled="true"] { opacity: 1; color: GrayText; border-color: GrayText; } .rte-mobile__btn:focus-visible { outline-color: Highlight; } }
+.rte-mobile__frame { position: relative; overflow-x: auto; overscroll-behavior-x: contain; border-block-start: 1px solid var(--line, #e5e7eb); padding-block-end: env(safe-area-inset-bottom, 0px); }
+.rte-mobile__bar { flex-wrap: nowrap; width: max-content; padding: 4px 8px; } .rte-mobile__btn { flex: none; }
+.rte-mobile__keys { display: grid; place-items: center; height: 72px; border-block-start: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; }

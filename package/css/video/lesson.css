@@ -1,0 +1,45 @@
+/* UI Gallery · Video players · Lesson with chapters · https://gallery.ganeshuxcraft.in/video/#look-lesson */
+.vid-lesson { --_k: var(--density, 1); --_r: calc(12px * var(--rounding, 1)); --_ink: var(--fg, #111318); --_soft: color-mix(in srgb, var(--_ink) 12%, transparent); --_on: var(--accent, #2f62e8); --_off: color-mix(in srgb, var(--_ink) 50%, transparent); --_ring: var(--accent, #2f62e8); --_to: to right; position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(16px * var(--_k)) 24px; width: 680px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.vid-lesson__player { flex: 1.8 1 300px; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.vid-lesson:dir(rtl) { --_to: to left; }
+.vid-lesson__frame { position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 16 / 9; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }
+.vid-lesson__poster, .vid-lesson__media { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vid-lesson__wait, .vid-lesson__error { grid-area: 1 / 1; z-index: 1; margin: 0; font-size: 13px; line-height: 18px; }
+.vid-lesson__wait { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; } .vid-lesson__wait::before { content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: vid-lesson-spin .8s linear infinite; }
+@keyframes vid-lesson-spin { to { rotate: 1turn; } }
+.vid-lesson__error { display: grid; justify-items: center; gap: 10px; padding: 14px; text-align: center; } .vid-lesson__error-text { max-width: 34ch; margin: 0; }
+.vid-lesson__retry { box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 14px; border: 1px solid #ffffff; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
+.vid-lesson__retry:hover { background: rgba(255, 255, 255, .16); }
+.vid-lesson__retry:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.vid-lesson[data-state="error"] .vid-lesson__poster { opacity: .2; }
+.vid-lesson__bar[hidden], .vid-lesson__cue[hidden], .vid-lesson__wait[hidden], .vid-lesson__error[hidden], .vid-lesson__btn[hidden], .vid-lesson__ico[hidden] { display: none; }
+.vid-lesson__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vid-lesson__frame { border-end-start-radius: 0; border-end-end-radius: 0; }
+.vid-lesson__cue { grid-area: 1 / 1; z-index: 1; align-self: end; max-width: 86%; margin: 0 0 12px; padding: 2px 8px; border-radius: calc(4px * var(--rounding, 1)); background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; }
+.vid-lesson__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: calc(6px * var(--_k)) 8px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-block-start: 0; border-radius: 0 0 var(--_r) var(--_r); background: var(--bg-2, #f4f5f7); font-size: 13px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.vid-lesson__play, .vid-lesson__btn { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.vid-lesson__play:hover, .vid-lesson__btn:hover { background: var(--_soft); }
+.vid-lesson__play:active, .vid-lesson__btn:active { translate: 0 1px; }
+.vid-lesson__play:focus-visible, .vid-lesson__btn:focus-visible, .vid-lesson__seek:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.vid-lesson__time { flex: none; display: inline-flex; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vid-lesson__seek { --_p: 0; flex: 1 1 80px; box-sizing: border-box; min-width: 0; height: calc(36px * var(--_k)); margin: 0; padding: 0; border-radius: calc(4px * var(--rounding, 1)); background: linear-gradient(var(--_to), var(--_on) calc(7px + var(--_p) * (100% - 14px)), var(--_off) 0) center / 100% 4px no-repeat; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.vid-lesson__seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--_on); }
+.vid-lesson__seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--_on); } .vid-lesson__seek::-moz-range-track { background: transparent; }
+.vid-lesson__sep, .vid-lesson__dur { color: var(--muted, #666e7b); } .vid-lesson__opts { flex: none; display: flex; align-items: center; gap: 2px; margin-inline-start: auto; }
+.vid-lesson__btn[aria-pressed="true"] { background: var(--_ink); color: var(--bg, #ffffff); } .vid-lesson__btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.vid-lesson__speed { box-sizing: border-box; height: calc(36px * var(--_k)); margin: 0; padding: 0 6px; border: 1px solid var(--_off); border-radius: calc(8px * var(--rounding, 1)); background-color: transparent; color: inherit; font: inherit; cursor: pointer; } .vid-lesson__speed option { background-color: var(--bg, #ffffff); color: var(--fg, #111318); }
+.vid-lesson__speed:hover { border-color: var(--_ink); }
+.vid-lesson__speed:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.vid-lesson__player:fullscreen { --_r: 0px; grid-template-rows: minmax(0, 1fr); background: var(--bg, #ffffff); } .vid-lesson__player:fullscreen .vid-lesson__frame { aspect-ratio: auto; }
+.vid-lesson__side { flex: 1 1 200px; min-width: 0; } .vid-lesson__kicker { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.vid-lesson__title { margin: 2px 0 calc(10px * var(--_k)); font-size: 18px; font-weight: 600; line-height: 24px; }
+.vid-lesson__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.vid-lesson__chapter { display: flex; align-items: baseline; gap: 10px; box-sizing: border-box; width: 100%; min-height: calc(36px * var(--_k)); margin: 0; padding: 6px 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: background-color .15s; }
+.vid-lesson__chapter:hover { background: var(--bg-2, #f4f5f7); }
+.vid-lesson__chapter:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.vid-lesson__chapter:disabled { cursor: default; }
+.vid-lesson__chapter[aria-current="true"] { background: var(--bg-2, #f4f5f7); font-weight: 600; }
+.vid-lesson__at { flex: none; min-width: 4ch; color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (pointer: coarse) { .vid-lesson__play, .vid-lesson__btn, .vid-lesson__speed, .vid-lesson__retry, .vid-lesson__chapter { min-width: 44px; min-height: 44px; } .vid-lesson__seek { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .vid-lesson__play, .vid-lesson__btn, .vid-lesson__chapter { transition: none; } .vid-lesson__play:active { translate: none; } .vid-lesson__wait::before { animation: none; } }
+@media (forced-colors: active) { .vid-lesson__frame, .vid-lesson__wait { border: 1px solid CanvasText; } .vid-lesson__play, .vid-lesson__btn, .vid-lesson__speed, .vid-lesson__retry, .vid-lesson__chapter { border: 1px solid ButtonText; } .vid-lesson__seek { --_on: Highlight; --_off: GrayText; forced-color-adjust: none; } .vid-lesson__btn[aria-pressed="true"], .vid-lesson__chapter[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -3px; } .vid-lesson__play:focus-visible, .vid-lesson__btn:focus-visible, .vid-lesson__speed:focus-visible, .vid-lesson__seek:focus-visible, .vid-lesson__chapter:focus-visible, .vid-lesson__retry:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }

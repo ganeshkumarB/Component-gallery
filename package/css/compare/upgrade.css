@@ -1,0 +1,22 @@
+/* UI Gallery · Comparison tables · Upgrade comparison · https://gallery.ganeshuxcraft.in/compare/#look-upgrade */
+.cmp-upgrade { --_k: var(--density, 1); display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(14px * var(--_k)); box-sizing: border-box; width: 400px; max-width: 100%; padding: calc(20px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(14px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; box-shadow: var(--lift, 0 0 #0000), var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); backdrop-filter: var(--blur, none); }
+.cmp-upgrade__table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.cmp-upgrade__caption { padding-block-end: calc(6px * var(--_k)); font-size: 16px; font-weight: 600; line-height: 22px; text-align: start; }
+.cmp-upgrade th, .cmp-upgrade td { padding: calc(8px * var(--_k)) 0; padding-inline-end: 8px; border-block-end: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-weight: 400; text-align: start; vertical-align: top; overflow-wrap: break-word; }
+.cmp-upgrade th:first-child { width: 38%; }
+/* the plan they would move to is the column in full ink; what they have now stays quiet */
+.cmp-upgrade th:last-child, .cmp-upgrade td:last-child { padding-inline-end: 0; color: var(--fg, #111318); font-weight: 600; }
+.cmp-upgrade thead th { font-weight: 600; }
+.cmp-upgrade tbody tr:last-child > * { border-block-end: 0; }
+.cmp-upgrade__tag { display: block; font-size: 12px; font-weight: 400; line-height: 16px; }
+.cmp-upgrade__cost { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.cmp-upgrade__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.cmp-upgrade__go { box-sizing: border-box; min-height: 36px; padding: 4px 16px; border: 1px solid var(--accent, #2f62e8); border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .15s; }
+.cmp-upgrade__go:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.cmp-upgrade__go:active { translate: 0 1px; }
+.cmp-upgrade__all { display: inline-flex; align-items: center; min-height: 36px; border-radius: calc(2px * var(--rounding, 1)); color: var(--fg, #111318); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.cmp-upgrade__go:focus-visible, .cmp-upgrade__all:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.cmp-upgrade__sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (pointer: coarse) { .cmp-upgrade__go, .cmp-upgrade__all { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .cmp-upgrade__go { transition: none; } .cmp-upgrade__go:active { translate: none; } }
+@media (forced-colors: active) { .cmp-upgrade { border-color: CanvasText; } .cmp-upgrade__go { border-color: ButtonText; } .cmp-upgrade__go:focus-visible, .cmp-upgrade__all:focus-visible { outline-color: Highlight; } }

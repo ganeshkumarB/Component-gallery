@@ -1,0 +1,32 @@
+/* UI Gallery · Video players · Video message · https://gallery.ganeshuxcraft.in/video/#look-message */
+.vid-message { --_k: var(--density, 1); --_r: calc(12px * var(--rounding, 1)); --_ink: #ffffff; --_soft: rgba(255, 255, 255, .2); --_on: #ffffff; --_off: rgba(255, 255, 255, .5); --_ring: #ffffff; --_to: to right; --_chip: rgba(13, 14, 18, .78); position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(8px * var(--_k)); width: 248px; max-width: 100%; margin: 0; padding: calc(8px * var(--_k)); border-radius: calc(18px * var(--rounding, 1)); border-end-start-radius: calc(4px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.vid-message__player { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; } .vid-message__frame, .vid-message__bar { grid-area: 1 / 1; }
+.vid-message__player:fullscreen { --_r: 0px; grid-template-rows: minmax(0, 1fr); background: #000000; } .vid-message__player:fullscreen .vid-message__frame { aspect-ratio: auto; }
+.vid-message[data-idle]:not(:focus-within) .vid-message__bar { opacity: 0; } .vid-message[data-idle]:not(:focus-within) .vid-message__bar, .vid-message[data-idle]:not(:focus-within) .vid-message__bar > * { pointer-events: none; } .vid-message[data-state="error"] .vid-message__bar { visibility: hidden; }
+.vid-message:dir(rtl) { --_to: to left; }
+.vid-message__frame { position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 1; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }
+.vid-message__poster, .vid-message__media { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vid-message__wait, .vid-message__error { grid-area: 1 / 1; z-index: 1; margin: 0; font-size: 13px; line-height: 18px; }
+.vid-message__wait { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; } .vid-message__wait::before { content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: vid-message-spin .8s linear infinite; }
+@keyframes vid-message-spin { to { rotate: 1turn; } }
+.vid-message__error { display: grid; justify-items: center; gap: 10px; padding: 14px; text-align: center; } .vid-message__error-text { max-width: 34ch; margin: 0; }
+.vid-message__retry { box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 14px; border: 1px solid #ffffff; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
+.vid-message__retry:hover { background: rgba(255, 255, 255, .16); }
+.vid-message__retry:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.vid-message[data-state="error"] .vid-message__poster { opacity: .2; }
+.vid-message__bar[hidden], .vid-message__cue[hidden], .vid-message__wait[hidden], .vid-message__error[hidden], .vid-message__btn[hidden], .vid-message__ico[hidden] { display: none; }
+.vid-message__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vid-message__bar { z-index: 1; align-self: end; display: flex; align-items: center; gap: 8px; min-width: 0; margin: calc(8px * var(--_k)); padding-block: 2px; padding-inline: 4px 14px; border-radius: 999px; background-color: var(--_chip); color: var(--_ink); font-size: 13px; transition: opacity .2s; }
+.vid-message__play { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
+.vid-message__play:hover { background: var(--_soft); }
+.vid-message__play:active { translate: 0 1px; }
+.vid-message__play:focus-visible, .vid-message__seek:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.vid-message__time { flex: none; display: inline-flex; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vid-message__seek { --_p: 0; flex: 1 1 80px; box-sizing: border-box; min-width: 0; height: calc(36px * var(--_k)); margin: 0; padding: 0; border-radius: calc(4px * var(--rounding, 1)); background: linear-gradient(var(--_to), var(--_on) calc(7px + var(--_p) * (100% - 14px)), var(--_off) 0) center / 100% 4px no-repeat; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.vid-message__seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--_on); }
+.vid-message__seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--_on); } .vid-message__seek::-moz-range-track { background: transparent; }
+.vid-message__sep, .vid-message__dur { display: none; }
+.vid-message__text { display: grid; gap: 2px; padding: 0 6px 4px; overflow-wrap: anywhere; } .vid-message__meta { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+@media (pointer: coarse) { .vid-message__play, .vid-message__retry { min-width: 44px; min-height: 44px; } .vid-message__seek { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .vid-message__bar, .vid-message__play { transition: none; } .vid-message__play:active { translate: none; } .vid-message__wait::before { animation: none; } }
+@media (forced-colors: active) { .vid-message__frame, .vid-message__wait { border: 1px solid CanvasText; } .vid-message__play, .vid-message__retry { border: 1px solid ButtonText; } .vid-message__seek { --_on: Highlight; --_off: GrayText; forced-color-adjust: none; } .vid-message, .vid-message__bar { border: 1px solid CanvasText; } .vid-message__play:focus-visible, .vid-message__seek:focus-visible, .vid-message__retry:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; } }

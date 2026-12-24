@@ -1,0 +1,23 @@
+/* UI Gallery · Ticket cards · Cinema tickets, group · https://gallery.ganeshuxcraft.in/ticket/#look-cinema */
+.tkt-cinema { --_k: var(--density, 1); container-type: inline-size; display: grid; justify-items: start; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 440px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.tkt-cinema__kicker { margin: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }
+.tkt-cinema__title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.tkt-cinema__when { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tkt-cinema__when time { color: var(--fg, #111318); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tkt-cinema__list { justify-self: stretch; display: grid; gap: calc(8px * var(--_k)); margin: calc(8px * var(--_k)) 0; padding: 0; list-style: none; }
+.tkt-cinema__ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 calc(14px * var(--_k)); padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background-color: var(--bg, #ffffff); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.tkt-cinema__seat { margin: 0; font-size: 17px; font-weight: 700; line-height: 24px; font-variant-numeric: tabular-nums; }
+.tkt-cinema__who { grid-column: 1; margin: 0; color: var(--muted, #666e7b); font-size: 13px; overflow-wrap: anywhere; }
+.tkt-cinema__ref { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; min-width: 0; margin: calc(10px * var(--_k)) 0 0; padding-block-start: calc(10px * var(--_k)); border-block-start: 1.5px dashed color-mix(in srgb, var(--fg, #111318) 34%, transparent); }
+.tkt-cinema__label { color: var(--muted, #666e7b); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.tkt-cinema__code { font-size: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.tkt-cinema__art { grid-column: 2; grid-row: 1 / span 2; display: block; }
+.tkt-cinema__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(40px * var(--density, 1)); padding: 0 14px; border: 1px solid transparent; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.tkt-cinema__btn:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.tkt-cinema__btn:active { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); transform: translateY(1px); }
+.tkt-cinema__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@container (min-width: 400px) { .tkt-cinema__ticket { grid-template-columns: minmax(0, 1fr) auto auto; } .tkt-cinema__ref { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: grid; align-content: center; margin: 0; padding-block-start: 0; padding-inline-start: calc(14px * var(--_k)); border-block-start: 0; border-inline-start: 1.5px dashed color-mix(in srgb, var(--fg, #111318) 34%, transparent); } .tkt-cinema__art { grid-column: 3; } }
+@media (pointer: coarse) { .tkt-cinema__btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .tkt-cinema__btn { transition: none; } .tkt-cinema__btn:active { transform: none; } }
+@media print { .tkt-cinema { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .tkt-cinema__btn { display: none; } }
+@media (forced-colors: active) { .tkt-cinema__ticket, .tkt-cinema__ref { border-color: CanvasText; } .tkt-cinema__btn { border-color: ButtonText; } .tkt-cinema__btn:focus-visible { outline-color: Highlight; } }

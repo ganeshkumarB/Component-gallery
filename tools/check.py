@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -49,6 +49,62 @@ COMPLETE = {
         states={"default", "hover", "focus", "playing", "paused", "buffering", "ended", "muted", "error"},
         edges={"native-fallback", "no-autoplay", "transcript", "keyboard", "scrub", "announce", "speed", "long-title", "no-src",
                "one-at-a-time", "touch-size", "translation", "rtl", "narrow", "forced-colors", "reduced-motion"},
+    ),
+    "cropper": dict(
+        states={"default", "hover", "focus", "dragging", "zoomed", "locked-ratio", "loading", "error", "disabled"},
+        edges={"keyboard", "no-drag-needed", "announce", "bounds", "min-size", "aspect-lock", "zoom", "rotate", "round-mask", "output",
+               "no-src", "touch-size", "translation", "rtl", "forced-colors", "reduced-motion"},
+    ),
+    "signature": dict(
+        states={"default", "hover", "focus", "drawing", "signed", "typed", "error", "disabled"},
+        edges={"keyboard-alternative", "clear-and-undo", "empty-submit", "pointer-and-touch", "scroll-lock", "resize", "consent-text",
+               "honest-record", "date-stamp", "long-name", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "megamenu": dict(
+        states={"default", "hover", "focus", "open", "current", "stacked"},
+        edges={"disclosure-not-menu", "escape-closes", "focus-return", "click-not-hover", "one-open", "outside-click", "current-page",
+               "many-links", "long-label", "featured-card", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "files": dict(
+        states={"default", "hover", "focus", "selected", "grid", "empty", "loading", "error"},
+        edges={"row-semantics", "select-all", "bulk-actions", "sort", "folders-first", "type-not-colour", "sizes-and-dates", "long-name",
+               "many-items", "open-with-keyboard", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "seats": dict(
+        states={"default", "hover", "focus", "selected", "unavailable", "limit", "error", "loading"},
+        edges={"seat-names", "status-not-colour", "selection-limit", "live-total", "accessible-seats", "price-tiers", "aisles-and-gaps",
+               "many-seats", "keyboard-grid", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "gantt": dict(
+        states={"default", "hover", "focus", "done", "late", "today", "empty", "loading"},
+        edges={"table-semantics", "dates-as-text", "status-not-colour", "today-marker", "milestones", "dependencies", "groups",
+               "long-task-name", "many-tasks", "scroll-region", "print", "narrow", "translation", "rtl", "forced-colors"},
+    ),
+    "cart": dict(
+        states={"default", "hover", "focus", "updating", "removed", "empty", "error", "loading"},
+        edges={"quantity", "remove-undo", "announce-total", "money-format", "out-of-stock", "max-quantity", "long-name", "many-items",
+               "promo-code", "honest-total", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "invoice": dict(
+        states={"default", "hover", "focus", "paid", "overdue", "draft", "loading"},
+        edges={"table-semantics", "totals", "status-not-colour", "money-align", "dates", "long-description", "many-lines", "tax-and-discount",
+               "part-paid", "print", "narrow", "currency", "translation", "rtl", "forced-colors"},
+    ),
+    "ticket": dict(
+        states={"default", "hover", "focus", "pressed", "used", "expired", "cancelled", "loading"},
+        edges={"code-as-text", "status-not-colour", "time-zone", "long-title", "long-name", "perforation", "stub-stacks", "several-tickets",
+               "actions", "print", "translation", "rtl", "narrow", "forced-colors", "reduced-motion"},
+    ),
+    "consent": dict(
+        states={"default", "hover", "focus", "pressed", "preferences", "on", "saved"},
+        edges={"equal-weight", "nothing-preticked", "necessary-explained", "not-a-wall", "focus-order", "close-is-not-yes", "reopen",
+               "announce", "long-text", "many-categories", "keyboard", "no-script", "translation", "rtl", "narrow", "forced-colors",
+               "reduced-motion"},
+    ),
+    "settings": dict(
+        states={"default", "hover", "focus", "on", "saving", "saved", "error", "disabled", "locked"},
+        edges={"row-semantics", "save-status", "failed-save", "locked-by-admin", "dependent-setting", "danger-zone", "sections",
+               "long-label", "no-script", "keyboard", "touch-size", "translation", "rtl", "narrow", "forced-colors", "reduced-motion"},
     ),
     "onboarding": dict(
         states={"default", "hover", "focus", "pressed", "done", "locked", "collapsed", "complete", "loading"},

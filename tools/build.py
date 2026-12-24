@@ -114,6 +114,7 @@ ICO = {
     "check": '<path d="m4 10 4 4 8-8"/>',
     "replay": '<path d="M4 10a6 6 0 1 0 1.8-4.3"/><path d="M4 3v3.5h3.5"/>',
     "clock": '<circle cx="10" cy="10" r="7.5"/><path d="M10 5.8V10l2.8 1.8"/>',
+    "link": '<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/>',
     "rows": '<path d="M7 5.5h10M7 10h10M7 14.5h10M3.5 5.5h.01M3.5 10h.01M3.5 14.5h.01"/>',
     "star": '<path d="m10 2.9 2.2 4.5 4.9.7-3.6 3.5.9 4.9-4.4-2.3-4.4 2.3.9-4.9-3.6-3.5 4.9-.7z"/>',
     "download": '<path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M4 17h12"/>',
@@ -986,7 +987,7 @@ def overview_page(comps):
   <div class="bar" role="region" aria-label="Filter components">
     <div class="bar__chips" role="group" aria-label="Group">{chips}<button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" hidden>{ico("star")}Favourites<span class="chip__n" data-ov-favn>0</span></button></div>
     <div class="bar__right ovt">
-      <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components" aria-label="Filter components by name" autocomplete="off" spellcheck="false"></label>
+      <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components and styles" aria-label="Filter components and styles by name" autocomplete="off" spellcheck="false"></label>
       <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort>
         <option value="group">By group</option><option value="new">Newest</option><option value="az">A to Z</option><option value="styles">Most styles</option>
       </select>{ico("down")}</label>
@@ -1001,7 +1002,12 @@ def overview_page(comps):
     </div>
   </div>
   <p class="count" aria-live="polite"><span data-ov-shown>{len(order)}</span> of {len(order)} components</p>
-  <ul class="ov__grid" aria-label="Components" data-ov-grid>
+  <div class="ov__styles" data-ov-styles hidden role="region" aria-labelledby="ov-styles-h">
+    <p class="ov__styles-h" id="ov-styles-h">Styles that match <span class="head__n" data-ov-styles-n></span></p>
+    <ul></ul>
+    <p class="ov__styles-more" data-ov-styles-more hidden></p>
+  </div>
+  <ul class="ov__grid" aria-label="Components" data-ov-grid data-index="{rel}assets/search.json">
   {tiles}
   </ul>
   <p class="ov__empty" data-ov-empty hidden>No components match. <button class="link" type="button" data-ov-reset>Clear filters</button></p>
@@ -1048,6 +1054,7 @@ def discover_page(comps):
     groups = json.dumps([label.lower() for label, _ in GROUPS])
     title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
     extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
+    names = esc(json.dumps({c["slug"]: short(c) for c in comps}, separators=(",", ":")))
     return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "discover") + f'''<script>/* old links to a group on the front page (/#forms) go to the component browser */
 (function(){{function go(){{var g=decodeURIComponent(location.hash.slice(1)).toLowerCase();if({groups}.indexOf(g)>-1)location.replace("components/#"+g);}}go();addEventListener("hashchange",go);}})();</script>
 <main id="main" class="page page--home">
@@ -1058,6 +1065,10 @@ def discover_page(comps):
       <p class="head__blurb">HTML and CSS you paste into any product. Every style comes with its states, edge cases and accessibility notes.</p>
       <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="ui-gallery-kit.zip" download>{ico("download")}Download the kit</a></p>
     </div>
+  </section>
+  <section class="dv__sec dv__recent" data-recent data-names="{names}" hidden aria-labelledby="dv-recent">
+    <div class="dv__h"><h2 id="dv-recent">Pick up where you left off</h2></div>
+    <ul class="dv__chips" data-recent-list></ul>
   </section>
   <section class="dv__sec" aria-labelledby="dv-featured">
     <div class="dv__h"><h2 id="dv-featured">Featured</h2><a href="components/">All {len(order)} components{ico("chev")}</a></div>
@@ -1149,6 +1160,13 @@ def info_page(rel, comps, key, title, eyebrow, blurb, body, desc):
 """
 
 
+# Design tokens page: the tokens the theme panel really drives, and the control that does it
+TK_EDIT = {"--accent": ("tp-accent", "Accent"), "--on-accent": ("tp-accent", "Accent"),
+           **{n: ("tp-mode", "Mode") for n in ("--bg", "--bg-2", "--fg", "--fg-hover", "--muted", "--line")},
+           "--rounding": ("tp-rounding", "Corners"), "--density": ("tp-density", "Density"),
+           "--lift": ("tp-style", "Style"), "--raise": ("tp-style", "Style")}
+
+
 def tokens_page(comps):
     """docs/design-tokens/: every token the looks read, light and dark, from the same source as docs/tokens/."""
     rel, css = "../", tokens.public_css(TOKENS)
@@ -1168,8 +1186,13 @@ def tokens_page(comps):
         if not names:
             continue
         both = label == "Colour"
-        rows = "".join(f'<tr><th scope="row"><code>{n}</code></th><td>{val(left.pop(n))}</td>' + (f"<td>{val(dark.get(n, light[n]))}</td>" if both else "") + "</tr>" for n in names)
-        cols = '<th scope="col">Light</th><th scope="col">Dark</th>' if both else '<th scope="col">Value</th>'
+        def change(n):
+            if n not in TK_EDIT:
+                return "<td></td>"
+            name, label = TK_EDIT[n]
+            return f'<td><button class="tk__edit" type="button" data-tk-edit="{name}" aria-label="{label}: change {n} in the theme panel">{ico("sliders")}<span>{label}</span></button></td>'
+        rows = "".join(f'<tr><th scope="row"><code>{n}</code></th><td>{val(left.pop(n))}</td>' + (f"<td>{val(dark.get(n, light[n]))}</td>" if both else "") + change(n) + "</tr>" for n in names)
+        cols = ('<th scope="col">Light</th><th scope="col">Dark</th>' if both else '<th scope="col">Value</th>') + '<th scope="col">Change it</th>'
         secs += (f'  <section class="tk" aria-labelledby="tk-{label.lower()}"><h2 id="tk-{label.lower()}">{label} <span class="head__n">{len(names)}</span></h2>\n'
                  f'    <div class="tk__wrap" tabindex="0" role="region" aria-labelledby="tk-{label.lower()}"><table class="tk__table"><thead><tr><th scope="col">Token</th>{cols}</tr></thead><tbody>{rows}</tbody></table></div>\n  </section>\n')
     files = [("tokens.css", "CSS, light and dark"), ("tokens.json", "JSON, resolved values"), ("tailwind.css", "Tailwind v4 theme"), ("tailwind.preset.js", "Tailwind v3 preset")]
@@ -1207,6 +1230,59 @@ def accessibility_page(comps):
                      f"How {SITE['name']} checks accessibility: four modes on every page, behaviour checks with a real keyboard, and what automated checks do not cover.")
 
 
+# Guidelines page: where two or more components could do the job. Written guidance, not measured; each line is the
+# component's main reason to exist, in the gallery's own words.
+CHOOSE = [
+    ("One choice, several, or a switch", [
+        ("checkbox", "Several options can be on at once, or one yes or no that is sent with a form."),
+        ("radio", "Exactly one of a few options, all in view."),
+        ("toggle", "A setting that takes effect the moment it is switched."),
+        ("segmented", "The same content shown two to five ways. For a view, not a form value."),
+    ]),
+    ("Picking from a list", [
+        ("radio", "Up to about five options worth seeing side by side."),
+        ("select", "One choice from a longer list where space is tight."),
+        ("tags", "Several values the person types or picks."),
+        ("chips", "Quick filters that switch on and off."),
+    ]),
+    ("Something on top of the page", [
+        ("modal", "A decision that has to be made before going on. It blocks the page."),
+        ("drawer", "Detail or editing beside the page, with the page still in view."),
+        ("popover", "A few controls tied to the thing that opened them."),
+        ("tooltip", "A short name for a control. Never a place for controls or facts a person needs."),
+    ]),
+    ("Telling people something", [
+        ("alert", "Stays in the page, next to what it is about, until it is dealt with."),
+        ("toast", "Confirms what just happened, then leaves. Not for an error that needs an answer."),
+        ("notifications", "What happened while the person was away, kept as a list."),
+        ("badge", "A count or a status on one item."),
+    ]),
+    ("Splitting up a page", [
+        ("tabs", "Peer sections of one page, one in view at a time."),
+        ("accordion", "Sections that can be open together on a page people scan."),
+        ("stepper", "Steps taken in order."),
+        ("segmented", "One section, shown another way."),
+    ]),
+    ("Showing a set of things", [
+        ("table", "Values compared across columns, sorted and selected."),
+        ("list", "One main thing a row, read from the top."),
+        ("card", "Items with a picture or mixed content, for browsing."),
+        ("kanban", "Items that move through stages."),
+    ]),
+    ("Waiting and nothing", [
+        ("loader", "A wait with no known length."),
+        ("meter", "A measured value, or progress with a known end."),
+        ("empty", "Nothing to show yet: say why and what to do next."),
+    ]),
+    ("Offering actions", [
+        ("toolbar", "Actions for the view or the selection, always in view."),
+        ("menu", "A list of actions behind one control."),
+        ("split", "One main action with a few variants."),
+        ("palette", "Many actions found by typing. A shortcut, never the only way."),
+    ]),
+]
+
+
 def guidelines_page(comps):
     """docs/guidelines/: the way into each component's own Guidelines tab, by group."""
     rel = "../"
@@ -1218,8 +1294,17 @@ def guidelines_page(comps):
             continue
         links = "".join(f'<li><a href="{rel}{c["slug"]}/#guidelines">{comp_ico(c["slug"])}<span>{esc(short(c))}</span>{ico("chev")}</a></li>' for c in items)
         secs += f'  <section class="gd" aria-labelledby="gd-{label.lower()}"><h2 id="gd-{label.lower()}">{esc(label)} <span class="head__n">{len(items)}</span></h2><ul class="gd__list">{links}</ul></section>\n'
+    by = {c["slug"]: c for c in comps}
+    cards = ""
+    for i, (title, rows) in enumerate(CHOOSE):
+        items = "".join(f'<div><dt><a href="{rel}{sl}/{"#guidelines" if by[sl].get("model") else ""}">{comp_ico(sl)}<span>{esc(short(by[sl]))}</span></a></dt><dd>{esc(t)}</dd></div>'
+                        for sl, t in rows if sl in by)
+        cards += f'<section class="gdc" aria-labelledby="gdc-{i}"><h3 id="gdc-{i}">{esc(title)}</h3><dl>{items}</dl></section>'
+    pick = (f'  <section class="gd gd--pick" aria-labelledby="gd-pick"><h2 id="gd-pick">Choosing between similar components <span class="head__n">{len(CHOOSE)}</span></h2>\n'
+            f'    <div class="gdc__grid">{cards}</div>\n  </section>\n')
+    secs = pick + secs
     return info_page(rel, comps, "guidelines", "Guidelines", "Using the components",
-                     "Each component has its own guidelines: when to use it, its parts, keyboard map, do and don't. Pick one.", secs,
+                     "Start with which component fits, then open a component's own guidelines: when to use it, its parts, keyboard map, do and don't.", secs,
                      f"Usage guidelines for every {SITE['name']} component: when to use it, anatomy, keyboard map and rules.")
 
 

@@ -368,6 +368,7 @@ def page(comp, comps, B):
             <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
             <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
             <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
+            <label class="insp__pair"><span>Compare with</span><select class="insp__select" data-pair><option value="">Nothing</option></select></label>
             <div class="seg" data-compare-wrap hidden><button type="button" data-compare aria-pressed="false" title="Drag to compare the gallery's own theme with yours">Before and after</button></div>
           </div>
           <div class="insp__act">
@@ -375,6 +376,7 @@ def page(comp, comps, B):
             <button class="act" type="button" data-copy="css" data-for="insp-{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
             <button class="act act--figma" type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
             <button class="act act--figma" type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Component</span></button>
+            <button class="act" type="button" data-insp-link data-label="Copy a link to %s as set up" aria-label="Copy a link to {esc(outline["name"])} as set up" title="A link that reopens this style with its state, words and canvas">{ico("link")}<span>Link</span></button>
             <button class="act act--replay" type="button" data-insp-replay aria-label="Replay the motion" title="Play the motion again" hidden>{ico("replay")}<span>Replay</span></button>
             <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{outline["id"]}" data-name="{esc(outline["name"])}" aria-pressed="false" data-label="Save %s to your collection" aria-label="Save {esc(outline["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
           </div>

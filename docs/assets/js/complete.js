@@ -494,12 +494,43 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
         var first = $("input", box); if (first) first.focus();
         if (window.UGCopy) UGCopy.say("Text and icon back to the design");
       });
-      return { apply: apply, fields: fields };
+      return { apply: apply, fields: fields,
+        get: function () { var e = {}; Object.keys(edits).forEach(function (k) { if (edits[k] !== k) e[k] = edits[k]; }); return { e: e, i: icon }; },
+        set: function (o) {  /* from a link: plain strings only; apply() writes them as text, never as markup */
+          edits = {}; Object.keys((o && o.e) || {}).slice(0, 24).forEach(function (k) { if (typeof o.e[k] === "string") edits[k] = o.e[k].slice(0, 200); });
+          icon = o && (o.i === "none" || ICONS[o.i]) ? o.i : ""; iconSel.value = icon; sig = "";
+          reset.hidden = !icon && !Object.keys(edits).length;
+        } };
     })();
     /* a fixed style (pattern, Creative, Spotlight) has no model: the model's switches step aside for its own
        states, what it is for and the variables it reads */
     var FREE = I.free || {}, drawn = null, replayBtn = $("[data-insp-replay]", insp);
     var meta = function (id) { return FREE[id] || I.looks[id]; };
+    /* Compare with: a second style of this component beside the open one, drawn with the same state, content, parts and words */
+    var pair = "", pairFor = null, pairSel = $("[data-pair]", insp), specB = null, capA = null, capB = null;
+    var canPair = function (id) { return !!(FREE[id] ? UG.styles[id] : looks[id]); };
+    var pairSync = function (look) {
+      if (!pairSel) return;
+      if (pair === look || (pair && !canPair(pair))) pair = "";
+      if (pairFor !== look) {
+        pairFor = look; pairSel.textContent = "";
+        var add = function (v, t) { var o = document.createElement("option"); o.value = v; o.textContent = t; pairSel.appendChild(o); };
+        add("", "Nothing");
+        Object.keys(I.looks || {}).concat(Object.keys(FREE)).forEach(function (id) {
+          if (id === look || !canPair(id)) return; var M = meta(id); add(id, FREE[id] && M.family && M.family !== M.name ? M.name + " · " + M.family : M.name);
+        });
+      }
+      pairSel.value = pair;
+      if (pair && !specB) {
+        capA = document.createElement("p"); capA.className = "insp__cap insp__cap--a";
+        capB = document.createElement("p"); capB.className = "insp__cap insp__cap--b";
+        specB = document.createElement("div"); specB.className = "specimen insp__spec insp__spec--b"; specB.setAttribute("aria-live", "off");
+        canvas.insertBefore(capA, spec); spec.after(capB); capB.after(specB);
+      }
+      if (specB) [capA, capB, specB].forEach(function (el) { el.hidden = !pair; });
+      if (pair) { canvas.dataset.pair = ""; capA.textContent = meta(look).name; capB.textContent = meta(pair).name; }
+      else { delete canvas.dataset.pair; if (specB) specB.textContent = ""; }
+    };
     var mode = function (id) {
       var F = FREE[id];
       $$("[data-insp-model]", insp).forEach(function (el) { el.hidden = !!F; });
@@ -541,6 +572,19 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       if (st.force) spec.dataset.force = st.force; else delete spec.dataset.force;
       /* the clear button hides while the field is empty, as input.js does on a real page */
       $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
+      pairSync(look);
+      if (pair && specB) {
+        var FB = FREE[pair], hb, fb = "";
+        if (FB) { var f2 = F ? val("insp-fstate") : ""; fb = FB.states.indexOf(f2) > -1 ? f2 : ""; hb = UG.styles[pair].html; }
+        else {
+          var ctlB = {}, sB = F ? { m: {} } : st;
+          Object.keys(I.controls || {}).forEach(function (k) { Object.assign(ctlB, I.controls[k][val("insp-ctl-" + k)] || {}); });
+          hb = R.render(looks[pair], R.compose(I.content[content], sB.m, parts, ctlB)); fb = sB.force || "";
+        }
+        if (play) hb = play.apply(hb);
+        specB.innerHTML = scopeIds(asDemo(hb), "pair");   /* its ids and field names get a prefix, so nothing repeats on the page */
+        if (fb) specB.dataset.force = fb; else delete specB.dataset.force;
+      }
       var key = "insp-" + look;
       UG.styles[key] = Object.assign({}, UG.styles[look], { html: html });
       if (window.UGTweak) UG.styles[key].css = UGTweak.css(UG.styles[look].css, html);  /* the copy carries the tweaks */
@@ -666,7 +710,63 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       var t = e.target.closest("[data-canvas-theme]"), w = e.target.closest("[data-canvas-width]");
       if (t) { canvas.dataset.preview = t.dataset.canvasTheme; setSeg("data-canvas-theme", t.dataset.canvasTheme); }
       if (w) { canvas.dataset.width = w.dataset.canvasWidth; setSeg("data-canvas-width", w.dataset.canvasWidth); }
+      var d = e.target.closest("[data-canvas-device]");
+      if (d) { if (d.dataset.canvasDevice === "full") delete canvas.dataset.device; else canvas.dataset.device = d.dataset.canvasDevice; setSeg("data-canvas-device", d.dataset.canvasDevice); }
     });
+    /* the canvas's real width, so a size that doesn't fit the window shows as what it is */
+    var pxOut = $("[data-canvas-px]", insp);
+    if (pxOut && window.ResizeObserver) new ResizeObserver(function () { var cw = Math.round(canvas.getBoundingClientRect().width); if (cw) pxOut.textContent = cw + " px"; }).observe(canvas);
+    if (pairSel) pairSel.addEventListener("change", function () {
+      pair = pairSel.value;
+      var ba = $("[data-compare]", insp); if (ba) { if (pair && ba.getAttribute("aria-pressed") === "true") ba.click(); ba.disabled = !!pair; }
+      draw();
+      if (window.UGCopy) UGCopy.say(pair ? meta(val("insp-look")).name + " beside " + meta(pair).name : "Comparison closed");
+    });
+    /* Link: reopens this style as it is set up. Only what differs from the page as built goes in the address. */
+    var radiosOf = function (n) { return $$('input[name="' + n + '"]', insp); }, ctlKeys = Object.keys(I.controls || {});
+    var dflt = function (n) { var r = radiosOf(n).filter(function (x) { return x.defaultChecked; })[0]; return r ? r.value : ""; };
+    var contentSel = $("#insp-content", insp);
+    var base = { st: dflt("insp-state") || "default", fs: "default", th: "", w: "default", d: "", cw: "", e: "", i: "",
+      c: contentSel && contentSel.options ? (([].filter.call(contentSel.options, function (x) { return x.defaultSelected; })[0] || contentSel.options[0] || {}).value || "") : "",
+      p: $$('input[name="insp-part"]', insp).filter(function (c) { return c.defaultChecked; }).map(function (c) { return c.value; }).join(",") };
+    ctlKeys.forEach(function (k) { base["k." + k] = dflt("insp-ctl-" + k); });
+    var snap = function () {
+      var g = play ? play.get() : { e: {}, i: "" };
+      var o = { st: val("insp-state") || "default", fs: val("insp-fstate") || "default", c: contentSel ? contentSel.value : "",
+        p: $$('input[name="insp-part"]:checked', insp).map(function (c) { return c.value; }).join(","),
+        e: Object.keys(g.e).length ? JSON.stringify(g.e) : "", i: g.i || "",
+        th: canvas.dataset.preview || "", w: canvas.dataset.width || "default", d: canvas.dataset.device || "", cw: pair };
+      ctlKeys.forEach(function (k) { o["k." + k] = val("insp-ctl-" + k); });
+      if (FREE[val("insp-look")]) o.st = base.st; else o.fs = base.fs;   /* the other kind's state doesn't apply */
+      return o;
+    };
+    var linkBtn = $("[data-insp-link]", insp);
+    if (linkBtn) linkBtn.addEventListener("click", function () {
+      if (!window.UGCopy) return;
+      var now = snap(), q = new URLSearchParams();
+      Object.keys(now).forEach(function (k) { if (now[k] !== base[k]) q.set(k, now[k]); });
+      var qs = q.toString(), url = location.origin + location.pathname + (qs ? "?" + qs : "") + location.hash;
+      UGCopy.copy(url, function () { UGCopy.flash(linkBtn); UGCopy.say("Link copied · " + meta(val("insp-look")).name + (qs ? " as set up" : "")); });
+    });
+    I.restore = function () {
+      var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+      var mine = Object.keys(base).filter(function (k) { return q.has(k); }); if (!mine.length) return;
+      var pick = function (n, v) { var hit = false; radiosOf(n).forEach(function (r) { if (r.value === v && !r.parentNode.hidden && !r.disabled) { r.checked = true; hit = true; } }); return hit; };
+      if (q.has("st")) pick("insp-state", q.get("st"));
+      if (q.has("c") && contentSel && [].some.call(contentSel.options || [], function (o) { return o.value === q.get("c"); })) contentSel.value = q.get("c");
+      if (q.has("p")) { var want = q.get("p").split(","); $$('input[name="insp-part"]', insp).forEach(function (c) { if (!c.disabled) c.checked = want.indexOf(c.value) > -1; }); }
+      ctlKeys.forEach(function (k) { if (q.has("k." + k)) pick("insp-ctl-" + k, q.get("k." + k)); });
+      if (play && (q.has("e") || q.has("i"))) { var ed = {}; try { ed = JSON.parse(q.get("e") || "{}"); } catch (e) { ed = {}; } play.set({ e: ed && typeof ed === "object" ? ed : {}, i: q.get("i") || "" }); }
+      if (/^(light|dark)$/.test(q.get("th") || "")) { canvas.dataset.preview = q.get("th"); setSeg("data-canvas-theme", q.get("th")); }
+      if (/^(narrow|default|wide)$/.test(q.get("w") || "")) { canvas.dataset.width = q.get("w"); setSeg("data-canvas-width", q.get("w")); }
+      if (/^(tablet|phone)$/.test(q.get("d") || "")) { canvas.dataset.device = q.get("d"); setSeg("data-canvas-device", q.get("d")); }
+      var cw = q.get("cw") || ""; if (cw && cw !== val("insp-look") && canPair(cw)) pair = cw;
+      draw();
+      if (q.has("fs") && pick("insp-fstate", q.get("fs"))) draw();   /* a fixed style's states exist once it is drawn */
+      mine.forEach(function (k) { q.delete(k); });   /* the address goes back to the plain one: what's on screen is now the person's own */
+      var rest = q.toString(); history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+      if (window.UGCopy) setTimeout(function () { UGCopy.say("Opened as set up in the link"); }, 400);
+    };
     /* the site theme switch resets the canvas to match */
     new MutationObserver(function () {
       siteTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -760,6 +860,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
 
   /* everything above is wired: now read the address */
   route(true);
+  if (UG.inspect && UG.inspect.restore) UG.inspect.restore();
 })();
 
 /* Inspector, Before and after: with a customised theme, the gallery's own look sits over the left part of the
@@ -823,7 +924,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   /* shown only while the theme panel has changed something; follows the panel as it changes */
   function sync() { box.hidden = !themed(); if (box.hidden) off(); else later(); }
   new MutationObserver(sync).observe(document.head, { subtree: true, childList: true, characterData: true });
-  new MutationObserver(later).observe(canvas, { attributes: true, attributeFilter: ["data-preview", "data-width"] });
+  new MutationObserver(later).observe(canvas, { attributes: true, attributeFilter: ["data-preview", "data-width", "data-device"] });
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "dir"] });
   sync();
 })();
@@ -867,6 +968,9 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   function set(id) {
     on = id === on ? "" : id;
     btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.device === on)); });
+    /* a device frame shows one style: a comparison closes first, and Compare with waits until the frame is gone */
+    var pairSel = insp.querySelector("[data-pair]");
+    if (pairSel) { if (on && pairSel.value) { pairSel.value = ""; pairSel.dispatchEvent(new Event("change")); } pairSel.disabled = !!on; }
     Array.prototype.forEach.call(insp.querySelectorAll("[data-canvas-width], [data-compare]"), function (b) { b.disabled = !!on; });
     canvas.classList.toggle("is-device", !!on);
     if (!on) { if (box) box.remove(); box = frame = null; clearInterval(slowT); slowT = null; return; }

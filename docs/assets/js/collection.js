@@ -5,7 +5,9 @@
   var page = document.querySelector("[data-coll]"); if (!page || !window.UG || !window.UGSaved) return;
   var root = page.dataset.root, grid = page.querySelector("[data-coll-grid]"), q = function (s) { return page.querySelector(s); };
   var shared = (new URLSearchParams(location.search).get("s") || "").split(",").map(function (k) { return k.trim(); }).filter(function (k) { return /^[a-z0-9-]+:[a-z0-9-]+$/.test(k); });
-  var isShared = shared.length > 0, data = {}, loaded = {};
+  var sharedC = (new URLSearchParams(location.search).get("c") || "").split(",").map(function (k) { return k.trim(); }).filter(function (k) { return /^[a-z0-9-]+$/.test(k); });
+  var isShared = shared.length > 0 || sharedC.length > 0, data = {}, loaded = {};
+  function favList() { try { var v = JSON.parse(localStorage.getItem("ug-fav") || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function svg(paths) { return '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' + paths + "</svg>"; }
   var P = {
@@ -17,13 +19,14 @@
 
   /* favourite components (starred on the components page, kept in this browser as ug-fav): links, above the saved styles */
   (function () {
-    var box = q("[data-favs]"), list = q("[data-favs-list]"), n = q("[data-favs-n]"); if (!box || !list || isShared) return;
+    var box = q("[data-favs]"), list = q("[data-favs-list]"), n = q("[data-favs-n]"); if (!box || !list) return;
     var names = {}; try { names = JSON.parse(box.dataset.names || "{}"); } catch (e) {}
-    function favs() { try { var v = JSON.parse(localStorage.getItem("ug-fav") || "[]"); return Array.isArray(v) ? v.filter(function (k) { return names[k]; }) : []; } catch (e) { return []; } }
+    function favs() { return (isShared ? sharedC : favList()).filter(function (k) { return names[k]; }); }
+    if (isShared) { var fh = q("#favs-h"); if (fh && fh.firstChild) fh.firstChild.nodeValue = "Components in this link "; }
     function draw() {
       var f = favs(); box.hidden = !f.length; if (n) n.textContent = f.length || "";
       list.innerHTML = f.map(function (k) {
-        return '<li><a href="' + root + k + '/">' + esc(names[k]) + '</a><button class="favs__x" type="button" data-unfav="' + k + '" aria-label="Remove ' + esc(names[k]) + ' from favourites">' + svg('<path d="m5 5 10 10M15 5 5 15"/>') + "</button></li>";
+        return '<li><a href="' + root + k + '/">' + esc(names[k]) + '</a>' + (isShared ? "</li>" : '<button class="favs__x" type="button" data-unfav="' + k + '" aria-label="Remove ' + esc(names[k]) + ' from favourites">' + svg('<path d="m5 5 10 10M15 5 5 15"/>') + "</button></li>");
       }).join("");
     }
     list.addEventListener("click", function (e) {
@@ -31,7 +34,8 @@
       var f = favs().filter(function (k) { return k !== b.dataset.unfav; });
       try { localStorage.setItem("ug-fav", JSON.stringify(f)); } catch (err) {}
       if (window.UGCopy && UGCopy.say) UGCopy.say("Removed " + names[b.dataset.unfav] + " from favourites");
-      draw(); var next = list.querySelector("a"); (next || q("h1") || document.body).focus && next && next.focus();
+      draw(); var next = list.querySelector("a"); if (next) next.focus();
+      document.dispatchEvent(new CustomEvent("ug:favs"));
     });
     window.addEventListener("storage", function (e) { if (e.key === "ug-fav") draw(); });
     draw();
@@ -73,22 +77,28 @@
       var html = list.map(card).filter(Boolean), missing = list.length - html.length;
       grid.innerHTML = html.join("");
       q("[data-coll-n]").textContent = html.length || "";
-      q("[data-coll-bar]").hidden = !html.length;
+      var nf = (isShared ? sharedC : favList()).length;
+      q("[data-coll-bar]").hidden = !html.length && !nf;   /* favourites alone can still be shared */
+      [].forEach.call(q("[data-coll-bar]").querySelectorAll("[data-coll-css], [data-coll-zip], [data-coll-clear]"), function (b) { b.hidden = !html.length; });
       q("[data-coll-empty]").hidden = html.length > 0 || isShared;
       var m = q("[data-coll-missing]"); m.hidden = !missing;
       m.textContent = missing ? missing + (missing === 1 ? " style" : " styles") + (isShared ? " in this link " : " you saved ") + (missing === 1 ? "is" : "are") + " no longer in the gallery." : "";
       if (isShared) {
-        q("[data-coll-blurb]").textContent = html.length ? "A collection someone shared with you: " + html.length + " styles. Save the ones you want with the star, or all of them at once." : "This shared link has no styles that are still in the gallery.";
-        q("[data-coll-keep]").hidden = !html.length; q("[data-coll-clear]").hidden = true; q("[data-coll-share]").hidden = true;
+        q("[data-coll-blurb]").textContent = html.length ? "A collection someone shared with you: " + html.length + (html.length === 1 ? " style" : " styles") + ". Save the ones you want with the star, or all of them at once." : "This shared link has no styles that are still in the gallery.";
+        if (sharedC.length) q("[data-coll-blurb]").textContent += " It also names " + sharedC.length + (sharedC.length === 1 ? " component." : " components.");
+        q("[data-coll-keep]").hidden = !html.length && !sharedC.length; q("[data-coll-clear]").hidden = true; q("[data-coll-share]").hidden = true;
       }
       UGSaved.sync(); scripts(slugs);
     });
   }
 
+  document.addEventListener("ug:favs", function () { if (!isShared) draw(); });
   /* on your own collection, a style you un-star stays until you leave, so a slip is one press to undo */
   q("[data-coll-share]").addEventListener("click", function (e) {
-    var url = location.origin + location.pathname + "?s=" + UGSaved.list().join(",");
-    UGCopy.copy(url, function () { UGCopy.flash(e.currentTarget || q("[data-coll-share]")); UGCopy.say("Share link copied · " + UGSaved.list().length + " styles"); });
+    var ss = UGSaved.list(), cs = favList(), parts = [];
+    if (ss.length) parts.push("s=" + ss.join(",")); if (cs.length) parts.push("c=" + cs.join(","));
+    var url = location.origin + location.pathname + "?" + parts.join("&");
+    UGCopy.copy(url, function () { UGCopy.flash(e.currentTarget || q("[data-coll-share]")); UGCopy.say("Share link copied · " + ss.length + " styles" + (cs.length ? ", " + cs.length + " components" : "")); });
   });
   /* ---- one CSS file with no rule twice. A style's CSS is cut into its top-level rules (a whole @media or @keyframes
      block counts as one); a rule already written by an earlier style is left out, so the first copy keeps its place
@@ -215,7 +225,8 @@
   });
   q("[data-coll-keep]").addEventListener("click", function () {
     var mine = UGSaved.list(); shared.forEach(function (k) { if (UG.styles[k] && mine.indexOf(k) < 0) mine.push(k); });
-    UGSaved.set(mine); UGCopy.say("Saved · " + mine.length + " in your collection");
+    if (sharedC.length) { var fv = favList(); sharedC.forEach(function (k) { if (fv.indexOf(k) < 0) fv.push(k); }); try { localStorage.setItem("ug-fav", JSON.stringify(fv)); } catch (err) {} }
+    UGSaved.set(mine); UGCopy.say("Saved · " + mine.length + " styles" + (sharedC.length ? " and " + sharedC.length + " components" : "") + " in your collection");
   });
   var undo = q("[data-coll-undo]"), before = null;
   q("[data-coll-clear]").addEventListener("click", function () {

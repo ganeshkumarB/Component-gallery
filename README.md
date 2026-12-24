@@ -9,7 +9,7 @@ Live: https://gallery.ganeshuxcraft.in/
 - **A look**: HTML, CSS, React, Vue, Svelte, Angular or a web component from any card or the Inspector, where you can also change its state, parts and text first.
 - **Figma**: a look as an interactive component (hover, press, focus), or with every state as a component set wired for prototypes; the plugin also adds the tokens as variables.
 - **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
-- **Page templates**: settings, sign in and a records list, one HTML file each.
+- **Page templates**: a dashboard, a chat app, settings, a records list and sign in, one HTML file each, in the theme you pick.
 - **The kit**: all of it in one zip, linked in the footer. `package/` is the same set as an npm package (not published yet).
 - **Your collection**: star looks from any component, see them together, share them as a link.
 

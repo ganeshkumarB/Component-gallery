@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sign in · UI Gallery template</title>
 <!-- UI Gallery template: Sign in. Built from Buttons, Checkboxes & radios, Text inputs. MIT licensed.
      Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
@@ -260,13 +260,16 @@
 /* Page layout. The components above are the gallery's looks; only this part is the template's. */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 .tpl-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line, #e5e7eb); }
-.tpl-side > * { height: 100%; }
+.tpl-side > * { height: 100%; border-width: 0; border-radius: 0; box-shadow: none; }
 .tpl-main { min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; }
-.tpl-wrap { max-width: 1040px; }
+.tpl-wrap { max-width: 1040px; margin-inline: auto; }
+.tpl-tabs { display: none; }
+.tpl-skip { position: fixed; top: 8px; left: 8px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg-2, #f4f5f7); font-weight: 600; }
+.tpl-skip:not(:focus) { clip-path: inset(50%); }
 .tpl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.tpl-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.tpl-title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .tpl-sub { margin: 4px 0 0; color: var(--muted, #666e7b); }
 .tpl-sec { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line, #e5e7eb); }
 .tpl-sec__h { margin: 0; font-size: 15px; font-weight: 600; }
@@ -282,38 +285,43 @@ body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); fon
 .tpl-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 700; }
 .tpl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .tpl-link { color: var(--fg, #111318); font-size: 13px; text-underline-offset: 3px; }
+.tpl-note { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-note:empty { display: none; }
 .tpl-foot { margin: 0; color: var(--muted, #666e7b); font-size: 13px; text-align: center; }
 .tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Narrow screens: the sidebar steps aside. Put your own menu button here. */
-@media (max-width: 860px) {
-  .tpl-app { grid-template-columns: minmax(0, 1fr); }
+/* Under 960px the side navigation becomes a bar at the bottom, within reach of a thumb. */
+@media (max-width: 959px) {
+  .tpl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .tpl-side { display: none; }
-  .tpl-sec { grid-template-columns: minmax(0, 1fr); }
+  .tpl-tabs { display: block; position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line, #e5e7eb); }
+  .tpl-main { padding-top: 24px; }
 }
+@media (max-width: 720px) { .tpl-sec { grid-template-columns: minmax(0, 1fr); } }
 </style>
+<script data-ug-gallery>(function(){var d=document,s=d.createElement("style");s.id="ug-page";d.head.appendChild(s);function a(){try{var m=localStorage.getItem("ug-theme");s.textContent=localStorage.getItem("ug-page")||"";if(m==="light"||m==="dark")d.documentElement.setAttribute("data-theme",m);else d.documentElement.removeAttribute("data-theme")}catch(e){}}a();addEventListener("storage",a)})()</script>
 </head>
 <body>
 <main class="tpl-auth">
-  <form class="tpl-card" action="#" method="post" novalidate>
+  <form class="tpl-card" action="#" method="post" data-tpl-form novalidate>
     <div class="tpl-brand"><span class="tpl-mark" aria-hidden="true">FO</span>Field Operations</div>
     <div><h1 class="tpl-title">Sign in</h1><p class="tpl-sub">Use the email your workspace invited.</p></div>
     <div class="input-outline">
-  <label class="input-outline__label" for="t9-input">Work email</label>
+  <label class="input-outline__label" for="t40-input">Work email</label>
   <div class="input-outline__control">
-    <input class="input-outline__field" id="t9-input" type="email" placeholder="you@company.com" autocomplete="email">
+    <input class="input-outline__field" id="t40-input" type="email" placeholder="you@company.com" autocomplete="email">
   </div>
 </div>
     <div class="input-outline">
-  <label class="input-outline__label" for="t10-input">Password</label>
+  <label class="input-outline__label" for="t41-input">Password</label>
   <div class="input-outline__control">
-    <input class="input-outline__field" id="t10-input" type="password" autocomplete="current-password">
+    <input class="input-outline__field" id="t41-input" type="password" autocomplete="current-password">
     <button class="input-outline__action" type="button" data-ug="reveal" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
 </div>
     <div class="tpl-row"><div class="check-classic">
   <div class="check-classic__list">
     <label class="check-classic__option">
-      <input class="check-classic__input" type="checkbox" name="t11-checkbox" value="keep">
+      <input class="check-classic__input" type="checkbox" name="t42-checkbox" value="keep">
       <span class="check-classic__text"><span class="check-classic__label">Keep me signed in</span></span>
     </label>
   </div>
@@ -321,9 +329,19 @@ body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); fon
     <button class="btn-solid btn-solid--accent btn-solid--block" type="button">
   <span class="btn-solid__label">Sign in</span>
 </button>
+    <p class="tpl-note" role="status" data-tpl-note></p>
     <p class="tpl-foot">New here? <a class="tpl-link" href="#">Ask an admin for an invite</a></p>
   </form>
 </main>
+<script>
+/* This template has no server: its forms say so. Give the form your own action and remove this. */
+document.querySelectorAll("[data-tpl-form]").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    f.querySelector("[data-tpl-note]").textContent = "This template isn't connected to a server, so nothing was sent.";
+  });
+});
+</script>
 <script>
 /* UI Gallery · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
    Works by event delegation, so fields added later need no setup.

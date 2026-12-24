@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workspace settings · UI Gallery template</title>
-<!-- UI Gallery template: Workspace settings. Built from Buttons, Selects & comboboxes, Side navigation, Text inputs, Toggles & switches. MIT licensed.
+<!-- UI Gallery template: Workspace settings. Built from Bottom navigation, Buttons, Dialogs & modals, Selects & comboboxes, Settings panels, Side navigation, Text inputs. MIT licensed.
      Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
 <style>
 /* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
@@ -146,56 +146,6 @@
   --raise: 0 0 #0000;
   color-scheme: dark;
 }
-/* Side navigation · Bordered */
-.sidenav-bordered { --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
-.sidenav-bordered__head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
-.sidenav-bordered__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: calc(7px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
-.sidenav-bordered__ws { display: grid; min-width: 0; }
-.sidenav-bordered__ws .sidenav-bordered__text { font-weight: 600; }
-.sidenav-bordered__sub { overflow: hidden; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
-.sidenav-bordered__body { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; }
-.sidenav-bordered__label { margin: 16px 8px 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; }
-.sidenav-bordered__sep { height: 1px; margin: 8px; border: 0; background: var(--line, #e5e7eb); }
-.sidenav-bordered__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.sidenav-bordered__list--sub { margin: 2px 0 4px; }
-.sidenav-bordered__list--foot { margin-top: auto; padding: 8px 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
-.sidenav-bordered__link { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); color: var(--fg, #111318); font-weight: 500; text-decoration: none; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
-.sidenav-bordered__link::-webkit-details-marker { display: none; }
-.sidenav-bordered__link--sub { padding-inline-start: 40px; font-weight: 400; }
-.sidenav-bordered__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.sidenav-bordered__link[aria-current] { font-weight: 600; }
-.sidenav-bordered__icon { flex: none; width: 20px; height: 20px; color: var(--muted, #666e7b); }
-.sidenav-bordered__link[aria-current] .sidenav-bordered__icon { color: currentColor; }
-.sidenav-bordered__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sidenav-bordered__count { flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
-.sidenav-bordered__chev { flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); transition: transform .15s; }
-.sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(90deg); }
-.sidenav-bordered:dir(rtl) .sidenav-bordered__chev { scale: -1 1; }
-.sidenav-bordered:dir(rtl) .sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(-90deg); }
-.sidenav-bordered__link--holds .sidenav-bordered__text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }
-.sidenav-bordered__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sidenav-bordered--s { --_k: calc(.89 * var(--density, 1)); font-size: 13px; }
-.sidenav-bordered--l { --_k: calc(1.22 * var(--density, 1)); }
-.sidenav-bordered--rail { --_w: 64px; }
-.sidenav-bordered--rail .sidenav-bordered__head { justify-content: center; padding-inline: 0; }
-.sidenav-bordered--rail :is(.sidenav-bordered__ws, .sidenav-bordered__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.sidenav-bordered--rail .sidenav-bordered__body { overflow: visible; }
-.sidenav-bordered--rail .sidenav-bordered__label { height: 1px; margin: 8px; overflow: hidden; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
-.sidenav-bordered--rail .sidenav-bordered__link { justify-content: center; padding: 0; }
-.sidenav-bordered--rail .sidenav-bordered__count { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
-.sidenav-bordered--rail .sidenav-bordered__link:hover > .sidenav-bordered__text, .sidenav-bordered--rail .sidenav-bordered__link:focus-visible > .sidenav-bordered__text { z-index: 2; top: 50%; inset-inline-start: calc(100% + 8px); width: auto; height: auto; padding: 4px 8px; overflow: visible; clip-path: none; border-radius: calc(6px * var(--rounding, 1)); background: #111318; color: #fff; font-size: 12px; font-weight: 500; line-height: 16px; transform: translateY(-50%); }
-.sidenav-bordered { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
-.sidenav-bordered__link:hover:not([aria-current]) { background: var(--bg-2, #f4f5f7); }
-.sidenav-bordered__link:active:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
-.sidenav-bordered__link[aria-current] { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
-@media (prefers-reduced-motion: reduce) { .sidenav-bordered__link, .sidenav-bordered__chev { transition: none; } }
-@media (forced-colors: active) { .sidenav-bordered__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-bordered__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-bordered__link:focus-visible { outline: 2px solid Highlight; } .sidenav-bordered__count { border: 1px solid CanvasText; } }
-/* popups open and close smoothly */
-@media (prefers-reduced-motion: no-preference) {
-  .sidenav-bordered__section { interpolate-size: allow-keywords; }
-  .sidenav-bordered__section::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
-  .sidenav-bordered__section[open]::details-content { block-size: auto; }
-}
 /* Text inputs · Outline */
 .input-outline { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
 .input-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
@@ -301,76 +251,6 @@
   .select-outline__pop[hidden] { opacity: 0; scale: .97; }
   @starting-style { .select-outline__pop:not([hidden]) { opacity: 0; scale: .97; } }
 }
-/* Toggles & switches · Pill */
-.toggle-pill { --_w: 44px; --_h: 26px; --_t: 22px; --_i: 2px; --_b: 0px; --_r: calc(26px * var(--rounding, 1)); --_k: var(--density, 1); --_lh: 20px; --_gap: 10px; --_dir: 1; color: var(--fg, #111318); font-size: 14px; line-height: var(--_lh); }
-.toggle-pill:dir(rtl) { --_dir: -1; }
-.toggle-pill__control { position: relative; display: inline-flex; align-items: flex-start; gap: var(--_gap); max-width: 100%; padding-block: 6px; cursor: pointer; user-select: none; }
-.toggle-pill__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.toggle-pill__track { position: relative; flex: none; box-sizing: border-box; width: calc(var(--_w) * var(--_k)); height: calc(var(--_h) * var(--_k)); margin-block-start: calc((var(--_r) - var(--_h)) * var(--_k) / 2); border-radius: calc(13px * var(--rounding, 1)); transition: background-color .2s, border-color .2s, box-shadow .2s, opacity .2s; background: var(--line, #e5e7eb); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); }
-.toggle-pill__thumb { position: absolute; top: 50%; inset-inline-start: calc(var(--_i) * var(--_k)); display: grid; place-items: center; width: calc(var(--_t) * var(--_k)); height: calc(var(--_t) * var(--_k)); margin-top: calc(var(--_t) * var(--_k) / -2); border-radius: 50%; color: #666e7b; transform: translateX(calc(var(--_x, 0px) * var(--_dir))); transition: transform .2s, background-color .2s, box-shadow .15s, scale .12s; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
-.toggle-pill__input:checked + .toggle-pill__track { background: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); }
-.toggle-pill__input:checked + .toggle-pill__track .toggle-pill__thumb { --_x: calc((var(--_w) - 2 * var(--_b) - var(--_t) - 2 * var(--_i)) * var(--_k)); color: var(--accent, #2f62e8);  }
-.toggle-pill__thumb svg { width: calc(var(--_t) * var(--_k) * .62); height: calc(var(--_t) * var(--_k) * .62); }
-.toggle-pill__on { display: none; }
-.toggle-pill__input:checked + .toggle-pill__track .toggle-pill__on { display: block; }
-.toggle-pill__input:checked + .toggle-pill__track .toggle-pill__off { display: none; }
-.toggle-pill__control:hover .toggle-pill__input:not(:checked):not(:disabled):not([aria-disabled="true"]) + .toggle-pill__track {  }
-.toggle-pill__control:hover .toggle-pill__input:not(:disabled):not([aria-disabled="true"]) + .toggle-pill__track .toggle-pill__thumb { box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
-.toggle-pill__control:active .toggle-pill__input:not(:disabled):not([aria-disabled="true"]) + .toggle-pill__track .toggle-pill__thumb { scale: .88; }
-.toggle-pill__input:focus-visible + .toggle-pill__track { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
-.toggle-pill__text { display: grid; gap: 2px; min-width: 0; padding-block-start: max(0px, calc((var(--_r) * var(--_k) - var(--_lh)) / 2)); overflow-wrap: anywhere; }
-.toggle-pill__label { font-weight: 500; }
-.toggle-pill__state { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
-.toggle-pill__state-on { display: none; color: var(--fg, #111318); }
-.toggle-pill__input:checked ~ .toggle-pill__text .toggle-pill__state-on { display: inline; }
-.toggle-pill__input:checked ~ .toggle-pill__text .toggle-pill__state-off { display: none; }
-.toggle-pill__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
-.toggle-pill__desc svg { margin-inline-end: 4px; vertical-align: -2px; }
-.toggle-pill--row .toggle-pill__control { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 16px; width: 100%; }
-.toggle-pill--s { --_k: calc(.75 * var(--density, 1)); --_lh: 18px; --_gap: 8px; font-size: 13px; }
-.toggle-pill--s .toggle-pill__control { padding-block: 8px; }
-.toggle-pill--l { --_k: calc(1.2 * var(--density, 1)); --_lh: 24px; --_gap: 12px; font-size: 16px; }
-.toggle-pill--l .toggle-pill__control { min-height: 44px; box-sizing: border-box; padding-block: 8px; }
-.toggle-pill__control:has(.toggle-pill__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
-.toggle-pill__input:disabled + .toggle-pill__track { opacity: .5; }
-.toggle-pill__control:has(.toggle-pill__input[aria-busy="true"]) { cursor: progress; }
-.toggle-pill__input[aria-busy="true"] + .toggle-pill__track { opacity: .7; }
-.toggle-pill__msg { display: flex; gap: 6px; margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }
-.toggle-pill:not(.toggle-pill--row) .toggle-pill__msg { padding-inline-start: calc(var(--_w) * var(--_k) + var(--_gap)); }
-.toggle-pill__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
-.toggle-pill__msg--error { color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); }
-.toggle-pill__spinner { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: 2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: toggle-pill-spin .8s linear infinite; }
-@keyframes toggle-pill-spin { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: reduce) { .toggle-pill__track, .toggle-pill__thumb { transition: none; } .toggle-pill__control:active .toggle-pill__input:not(:disabled):not([aria-disabled="true"]) + .toggle-pill__track .toggle-pill__thumb { scale: none; } .toggle-pill__spinner { animation: none; } }
-@media (forced-colors: active) { .toggle-pill__track { forced-color-adjust: none; border-color: ButtonText; background: Canvas; box-shadow: inset 0 0 0 1px ButtonText; } .toggle-pill__thumb { forced-color-adjust: none; background: ButtonText; color: Canvas; } .toggle-pill__input:checked + .toggle-pill__track { border-color: Highlight; background: Highlight; box-shadow: none; } .toggle-pill__input:checked + .toggle-pill__track .toggle-pill__thumb { background: HighlightText; color: Highlight; } .toggle-pill__input:disabled + .toggle-pill__track { border-color: GrayText; box-shadow: inset 0 0 0 1px GrayText; } .toggle-pill__input:focus-visible + .toggle-pill__track { outline-color: Highlight; } }
-/* Buttons · Outline */
-.btn-outline { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318));  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; border: 1px solid color-mix(in srgb, var(--_t) 55%, var(--muted, #666e7b)); background: var(--bg, #fff); color: var(--_ink); box-shadow: var(--lift, 0 0 #0000); }
-.btn-outline--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
-.btn-outline--danger { --_t: #b42318; --_on: #fff; --_ink: color-mix(in srgb, #b42318 65%, var(--fg, #111318)); }
-.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) { border-color: var(--_ink); background: color-mix(in srgb, var(--_t) 6%, var(--bg, #fff)); }
-.btn-outline:active:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff)); }
-.btn-outline:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;  }
-.btn-outline--s { min-height: 32px; padding: 6px 12px; gap: 6px; font-size: 13px; }
-.btn-outline--l { min-height: 48px; padding: 12px 20px; gap: 10px; font-size: 16px; }
-.btn-outline--block { display: flex; width: 100%; }
-.btn-outline--icon-only { width: 40px; padding: 0; }
-.btn-outline--icon-only.btn-outline--s { width: 32px; }
-.btn-outline--icon-only.btn-outline--l { width: 48px; }
-.btn-outline__icon, .btn-outline__arrow { flex: none; display: grid; place-items: center; }
-.btn-outline__arrow { transition: translate .15s; }
-.btn-outline:hover:not(:disabled):not([aria-disabled="true"]) .btn-outline__arrow { translate: 2px 0; }
-.btn-outline:dir(rtl) .btn-outline__arrow svg { transform: scaleX(-1); }
-.btn-outline:dir(rtl):hover:not(:disabled):not([aria-disabled="true"]) .btn-outline__arrow { translate: -2px 0; }
-.btn-outline__count { flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.btn-outline__wrap { display: inline-grid; justify-items: start; gap: 8px; }
-.btn-outline__why { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }
-.btn-outline:disabled, .btn-outline[aria-disabled="true"]:not(.btn-outline--loading) { opacity: .45; cursor: not-allowed; }
-.btn-outline--loading { cursor: progress; }
-.btn-outline--loading > :not(.btn-outline__spin) { opacity: 0; }
-.btn-outline__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-outline-spin .8s linear infinite; }
-@keyframes btn-outline-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .btn-outline, .btn-outline__arrow { transition: none; } .btn-outline:hover:not(:disabled):not([aria-disabled="true"]), .btn-outline:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-outline:hover:not(:disabled):not([aria-disabled="true"]) .btn-outline__arrow { translate: none; } .btn-outline__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
-@media (forced-colors: active) { .btn-outline { border: 1px solid ButtonText; } .btn-outline:focus-visible { outline: 2px solid Highlight; } .btn-outline:disabled, .btn-outline[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }
 /* Buttons · Solid */
 .btn-solid { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318));  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000); }
 .btn-solid--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
@@ -399,16 +279,224 @@
 @keyframes btn-solid-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .btn-solid, .btn-solid__arrow { transition: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]), .btn-solid:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: none; } .btn-solid__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
 @media (forced-colors: active) { .btn-solid { border: 1px solid ButtonText; } .btn-solid:focus-visible { outline: 2px solid Highlight; } .btn-solid:disabled, .btn-solid[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }
+/* Settings panels · Side labels */
+.set-aside { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_px: 0px; --_py: 14px; --_ch: 36px; --_tw: 44px; --_th: 24px; --_td: 16px; --_dir: 1; position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(20px * var(--_k)); width: var(--_w, 480px); max-width: 100%; margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; --_w: 640px; --_py: 12px; gap: 0; }
+.set-aside:dir(rtl) { --_dir: -1; }
+.set-aside__head { display: grid; gap: 4px; min-width: 0; } .set-aside__title { margin: 0; font-size: 18px; font-weight: 600; line-height: 26px; letter-spacing: -.01em; overflow-wrap: anywhere; } .set-aside__lead { margin: 0; color: var(--muted, #666e7b); overflow-wrap: anywhere; }
+.set-aside__section { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(4px * var(--_k)); min-width: 0; }
+.set-aside__heading { min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .05em; text-transform: uppercase; overflow-wrap: anywhere; }
+.set-aside__rows { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.set-aside__row { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: calc(8px * var(--_k)) calc(16px * var(--_k)); min-width: 0; padding: calc(var(--_py) * var(--_k)) var(--_px); }
+.set-aside__row + .set-aside__row { border-block-start: 1px solid var(--line, #e5e7eb); }
+.set-aside__row + .set-aside__row--child { padding-block-start: 0; padding-inline-start: calc(var(--_px) + 20px * var(--_k)); border-block-start: 0; }
+.set-aside__text { flex: 1 1 168px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
+.set-aside__name { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+.set-aside__label { min-width: 0; margin: 0; font-weight: 500; overflow-wrap: anywhere; } .set-aside__label[for] { cursor: pointer; }
+.set-aside__desc, .set-aside__lock, .set-aside__why { margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.set-aside__lock, .set-aside__why { color: var(--fg, #111318); } .set-aside__lock { display: flex; align-items: flex-start; gap: 6px; } .set-aside__key { flex: none; margin-block-start: 2px; }
+.set-aside__mark { flex: none; display: inline-grid; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.set-aside__busy, .set-aside__done { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; } .set-aside__done { color: var(--success, #067647); }
+.set-aside__row[data-state="saving"] .set-aside__busy, .set-aside__row[data-state="saved"] .set-aside__done { opacity: 1; visibility: visible; transition-delay: 0s; }
+.set-aside__spin { box-sizing: border-box; width: 12px; height: 12px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
+.set-aside__row[data-state="saving"] .set-aside__spin { animation: set-aside-spin .8s linear infinite; }
+@keyframes set-aside-spin { to { rotate: 1turn; } }
+.set-aside__end { flex: none; display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.set-aside__input { -webkit-appearance: none; appearance: none; position: relative; flex: none; box-sizing: border-box; width: var(--_tw); height: var(--_ch); margin: 0; border: 0; border-radius: var(--_tr, 999px); background: none; outline: none; cursor: pointer; }
+.set-aside__input::before { content: ""; position: absolute; inset: calc(50% - var(--_th) / 2) 0; box-sizing: border-box; border: 1.5px solid var(--muted, #666e7b); border-radius: var(--_tr, 999px); background-color: transparent; transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.set-aside__input::after { content: ""; position: absolute; inset-block-start: calc(50% - var(--_td) / 2); inset-inline-start: 4px; width: var(--_td); height: var(--_td); border-radius: var(--_dr, 50%); background-color: var(--muted, #666e7b); transition: translate .15s, background-color .15s; }
+.set-aside__input:checked::before { border-color: var(--accent, #2f62e8); background-color: var(--accent, #2f62e8); }
+.set-aside__input:checked::after { background-color: var(--on-accent, #ffffff); translate: calc((var(--_tw) - var(--_td) - 8px) * var(--_dir)) 0; }
+.set-aside__input:enabled:hover::before { border-color: var(--fg, #111318); }
+.set-aside__input:enabled:checked:hover::before { border-color: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); background-color: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); }
+.set-aside__input:enabled:active::after { scale: .86; }
+.set-aside__input:focus-visible::before { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.set-aside__pick { position: relative; display: inline-flex; min-width: 0; max-width: 100%; } .set-aside__chev { position: absolute; inset-block-start: calc(50% - 8px); inset-inline-end: 10px; color: var(--muted, #666e7b); pointer-events: none; }
+.set-aside__select { -webkit-appearance: none; appearance: none; box-sizing: border-box; min-width: 0; max-width: 100%; height: var(--_ch); margin: 0; padding-block: 0; padding-inline: 12px 34px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background-color: var(--_bg); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; text-overflow: ellipsis; cursor: pointer; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.set-aside__btn, .set-aside__retry, .set-aside__save { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: var(--_ch); margin: 0; padding: 4px 14px; border: 1px solid var(--muted, #666e7b); border-radius: calc(8px * var(--rounding, 1)); background-color: var(--_bg); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; text-align: center; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.set-aside__select:enabled:hover { border-color: var(--fg, #111318); }
+.set-aside__btn:enabled:hover, .set-aside__retry:hover { border-color: var(--fg, #111318); background-color: color-mix(in srgb, var(--fg, #111318) 8%, var(--_bg)); }
+.set-aside__btn--danger { border-color: var(--danger, #b42318); color: var(--danger, #b42318); }
+.set-aside__btn--danger:enabled:hover { border-color: var(--danger, #b42318); background-color: var(--danger, #b42318); color: var(--on-danger, #ffffff); }
+.set-aside__save { border-color: var(--fg, #111318); background-color: var(--fg, #111318); color: var(--bg, #ffffff); }
+.set-aside__save:hover { border-color: var(--fg-hover, #2a2d36); background-color: var(--fg-hover, #2a2d36); }
+.set-aside__btn:enabled:active, .set-aside__retry:active, .set-aside__save:active { translate: 0 1px; }
+.set-aside__select:focus-visible, .set-aside__btn:focus-visible, .set-aside__retry:focus-visible, .set-aside__save:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.set-aside__input:disabled, .set-aside__select:disabled, .set-aside__btn:disabled { cursor: not-allowed; } .set-aside__input:disabled::before { border-style: dashed; } .set-aside__select:disabled, .set-aside__btn:disabled { border-style: dashed; color: var(--muted, #666e7b); opacity: 1; }
+.set-aside__input:disabled:checked::before { border-style: solid; border-color: var(--muted, #666e7b); background-color: var(--muted, #666e7b); } .set-aside__input:disabled:checked::after { background-color: var(--bg, #ffffff); }
+.set-aside__fail { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; } .set-aside__warn { flex: none; color: var(--danger, #b42318); } .set-aside__error { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.set-aside__fail[hidden], .set-aside__why[hidden], .set-aside__foot[hidden] { display: none; }
+.set-aside__section--danger { margin-block-start: calc(8px * var(--_k)); } .set-aside__section--danger .set-aside__heading { color: var(--danger, #b42318); }
+.set-aside__section--danger .set-aside__rows { --_px: calc(16px * var(--_k)); border: 1px solid color-mix(in srgb, var(--danger, #b42318) 70%, var(--_bg)); border-radius: calc(12px * var(--rounding, 1)); }
+.set-aside__foot { display: flex; justify-content: flex-end; } .set-aside__status { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.set-aside__head { padding-block-end: calc(20px * var(--_k)); } .set-aside__title { font-size: 20px; line-height: 28px; }
+.set-aside__section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 calc(24px * var(--_k)); padding-block: calc(8px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }
+.set-aside__heading { flex: 1 1 132px; padding-block-start: calc(var(--_py) * var(--_k)); color: var(--fg, #111318); font-size: 14px; line-height: 20px; letter-spacing: 0; text-transform: none; }
+.set-aside__rows { flex: 4 1 300px; }
+.set-aside__row + .set-aside__row { border-block-start: 0; }
+.set-aside__section--danger { margin-block-start: 0; } .set-aside__section--danger .set-aside__rows { margin-block: calc(8px * var(--_k)); }
+.set-aside__foot { padding-block-start: calc(16px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }
+@media (pointer: coarse) { .set-aside { --_ch: 44px; } }
+@media (prefers-reduced-motion: reduce) { .set-aside__input::before, .set-aside__input::after, .set-aside__select, .set-aside__btn, .set-aside__retry, .set-aside__save, .set-aside__busy, .set-aside__done { transition: none; } .set-aside__row[data-state="saving"] .set-aside__spin { animation: none; } .set-aside__input:enabled:active::after { scale: none; } .set-aside__btn:enabled:active, .set-aside__retry:active, .set-aside__save:active { translate: none; } }
+@media (forced-colors: active) { .set-aside__input::before { border-color: ButtonText; background-color: Canvas; } .set-aside__input::after { background-color: ButtonText; } .set-aside__input:checked::before { border-color: Highlight; background-color: Highlight; } .set-aside__input:checked::after { background-color: HighlightText; } .set-aside__input:disabled::before { border-color: GrayText; background-color: Canvas; } .set-aside__input:disabled::after { background-color: GrayText; } .set-aside__input:disabled:checked::before { background-color: GrayText; } .set-aside__input:disabled:checked::after { background-color: Canvas; } .set-aside__select, .set-aside__btn, .set-aside__retry, .set-aside__save { border-color: ButtonText; } .set-aside__select:disabled, .set-aside__btn:disabled { border-color: GrayText; color: GrayText; } .set-aside__section--danger .set-aside__rows { border-color: CanvasText; } .set-aside__input:focus-visible::before, .set-aside__select:focus-visible, .set-aside__btn:focus-visible, .set-aside__retry:focus-visible, .set-aside__save:focus-visible { outline-color: Highlight; } }
+/* Dialogs & modals · Classic */
+.modal-classic { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; }
+.modal-classic { --_k: var(--density, 1); --_fk: 1; --_w: 440px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; padding: 0; overflow: hidden; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }
+.modal-classic:modal { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); animation: modal-classic-in .18s ease-out; }
+@keyframes modal-classic-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.modal-classic__form { display: contents; }
+.modal-classic__header { display: flex; align-items: flex-start; gap: 12px; padding: calc(20px * var(--_k)) calc(20px * var(--_k)) 0; }
+.modal-classic__icon { display: grid; flex: none; place-items: center; color: var(--accent, #2f62e8); }
+.modal-classic--danger .modal-classic__icon { color: var(--danger, #b42318); }
+.modal-classic__title { flex: 1; min-width: 0; margin: 0; color: var(--fg, #111318); font-size: calc(17px * var(--_fk)); font-weight: 600; line-height: 1.35; }
+.modal-classic__close { display: grid; flex: none; place-items: center; width: 32px; height: 32px; margin: -6px -8px 0 0; margin-inline: 0 -8px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.modal-classic__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.modal-classic__body { display: grid; flex: 1 1 auto; gap: 14px; min-height: 0; padding: calc(8px * var(--_k)) calc(20px * var(--_k)) calc(20px * var(--_k)); overflow-y: auto; }
+.modal-classic__text { margin: 0; color: var(--muted, #666e7b); }
+.modal-classic__field { display: grid; gap: 6px; }
+.modal-classic__label { color: var(--fg, #111318); font-size: calc(13px * var(--_fk)); font-weight: 500; }
+.modal-classic__input { box-sizing: border-box; width: 100%; height: calc(38px * var(--_k)); padding: 0 10px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.modal-classic__input[aria-invalid="true"] { border-color: var(--danger, #b42318); }
+.modal-classic__error { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--danger, #b42318); font-size: calc(13px * var(--_fk)); }
+.modal-classic__error svg { flex: none; margin-top: 2px; }
+.modal-classic__alert { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 12px; border-radius: calc(8px * var(--rounding, 1)); background: color-mix(in srgb, var(--danger, #b42318) 9%, var(--bg, #fff)); color: var(--danger, #b42318); font-size: calc(13px * var(--_fk)); }
+.modal-classic__alert svg { flex: none; margin-top: 2px; }
+.modal-classic__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 calc(20px * var(--_k)) calc(20px * var(--_k)); }
+.modal-classic__option { display: inline-flex; align-items: center; gap: 8px; margin-inline-end: auto; color: var(--fg, #111318); font-size: calc(13px * var(--_fk)); cursor: pointer; }
+.modal-classic__option input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); }
+.modal-classic__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s, transform .1s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.modal-classic__btn:hover:not(:disabled) { background: var(--bg-2, #f4f5f7); }
+.modal-classic__btn:active:not(:disabled) { transform: translateY(1px); }
+.modal-classic__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }
+.modal-classic__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, #000); }
+.modal-classic__btn--primary:active:not(:disabled) { transform: translateY(1px); background: color-mix(in srgb, var(--accent, #2f62e8) 76%, #000); }
+.modal-classic--danger .modal-classic__btn--primary { border-color: var(--danger, #b42318); background: var(--danger, #b42318); color: var(--on-danger, #fff); }
+.modal-classic--danger .modal-classic__btn--primary:hover { background: color-mix(in srgb, var(--danger, #b42318) 84%, var(--fg, #111318)); }
+.modal-classic__btn:disabled { opacity: .6; cursor: not-allowed; }
+.modal-classic__btn:focus-visible, .modal-classic__close:focus-visible, .modal-classic__input:focus-visible, .modal-classic__option input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.modal-classic__btn--primary:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.modal-classic__spin { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: modal-classic-spin .7s linear infinite; }
+@keyframes modal-classic-spin { to { transform: rotate(1turn); } }
+.modal-classic__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.modal-classic--busy .modal-classic__btn--primary:disabled { opacity: 1; cursor: progress; }
+.modal-classic--s { --_w: 360px; --_k: calc(.85 * var(--density, 1)); --_fk: .95; }
+.modal-classic--l { --_w: 560px; --_k: calc(1.2 * var(--density, 1)); }
+.modal-classic--l :is(.modal-classic__btn, .modal-classic__close) { min-height: 44px; min-width: 44px; }
+.modal-classic--stack .modal-classic__footer { flex-direction: column-reverse; align-items: stretch; }
+.modal-classic--stack .modal-classic__footer .modal-classic__btn { flex: none; width: 100%; }
+.modal-classic--stack .modal-classic__option { margin-inline-end: 0; }
+@media (max-width: 480px) { .modal-classic:modal { width: 100%; max-width: none; margin: auto 0 0; border-end-start-radius: 0; border-end-end-radius: 0; } }
+.modal-classic { border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 24px 48px -16px rgba(16, 24, 40, .3); }
+@media (prefers-reduced-motion: reduce) { .modal-classic:modal { animation: none; } .modal-classic__spin { animation-duration: 2.4s; } .modal-classic__btn { transition: none; } .modal-classic__btn:active:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .modal-classic { border: 1px solid CanvasText; } .modal-classic__btn--primary { border: 2px solid ButtonText; } :is(.modal-classic__btn, .modal-classic__close, .modal-classic__input):focus-visible { outline-color: Highlight; } .modal-classic__alert { border: 1px solid CanvasText; } }
+.modal-classic::backdrop { background: rgba(15, 17, 21, .5); }
+.modal-classic:is(dialog):not([open]) { display: none; }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-classic:is(dialog) { transition: opacity .18s ease, scale .22s cubic-bezier(.2, .8, .2, 1), translate .26s cubic-bezier(.2, .8, .2, 1), display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-classic:is(dialog):not([open]) { opacity: 0; scale: .97; translate: 0 6px; }
+  @starting-style { .modal-classic:is(dialog)[open] { opacity: 0; scale: .97; translate: 0 6px; } }
+  .modal-classic:is(dialog)::backdrop { transition: opacity .2s ease, display .26s allow-discrete, overlay .26s allow-discrete; }
+  .modal-classic:is(dialog):not([open])::backdrop { opacity: 0; }
+  @starting-style { .modal-classic:is(dialog)[open]::backdrop { opacity: 0; } }
+}
+/* Side navigation · Bordered */
+.sidenav-bordered { --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.sidenav-bordered__head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.sidenav-bordered__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: calc(7px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.sidenav-bordered__ws { display: grid; min-width: 0; }
+.sidenav-bordered__ws .sidenav-bordered__text { font-weight: 600; }
+.sidenav-bordered__sub { overflow: hidden; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-bordered__body { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; }
+.sidenav-bordered__label { margin: 16px 8px 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; }
+.sidenav-bordered__sep { height: 1px; margin: 8px; border: 0; background: var(--line, #e5e7eb); }
+.sidenav-bordered__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-bordered__list--sub { margin: 2px 0 4px; }
+.sidenav-bordered__list--foot { margin-top: auto; padding: 8px 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.sidenav-bordered__link { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); color: var(--fg, #111318); font-weight: 500; text-decoration: none; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
+.sidenav-bordered__link::-webkit-details-marker { display: none; }
+.sidenav-bordered__link--sub { padding-inline-start: 40px; font-weight: 400; }
+.sidenav-bordered__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.sidenav-bordered__link[aria-current] { font-weight: 600; }
+.sidenav-bordered__icon { flex: none; width: 20px; height: 20px; color: var(--muted, #666e7b); }
+.sidenav-bordered__link[aria-current] .sidenav-bordered__icon { color: currentColor; }
+.sidenav-bordered__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-bordered__count { flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-bordered__chev { flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); transition: transform .15s; }
+.sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(90deg); }
+.sidenav-bordered:dir(rtl) .sidenav-bordered__chev { scale: -1 1; }
+.sidenav-bordered:dir(rtl) .sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(-90deg); }
+.sidenav-bordered__link--holds .sidenav-bordered__text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }
+.sidenav-bordered__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-bordered--s { --_k: calc(.89 * var(--density, 1)); font-size: 13px; }
+.sidenav-bordered--l { --_k: calc(1.22 * var(--density, 1)); }
+.sidenav-bordered--rail { --_w: 64px; }
+.sidenav-bordered--rail .sidenav-bordered__head { justify-content: center; padding-inline: 0; }
+.sidenav-bordered--rail :is(.sidenav-bordered__ws, .sidenav-bordered__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-bordered--rail .sidenav-bordered__body { overflow: visible; }
+.sidenav-bordered--rail .sidenav-bordered__label { height: 1px; margin: 8px; overflow: hidden; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
+.sidenav-bordered--rail .sidenav-bordered__link { justify-content: center; padding: 0; }
+.sidenav-bordered--rail .sidenav-bordered__count { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
+.sidenav-bordered--rail .sidenav-bordered__link:hover > .sidenav-bordered__text, .sidenav-bordered--rail .sidenav-bordered__link:focus-visible > .sidenav-bordered__text { z-index: 2; top: 50%; inset-inline-start: calc(100% + 8px); width: auto; height: auto; padding: 4px 8px; overflow: visible; clip-path: none; border-radius: calc(6px * var(--rounding, 1)); background: #111318; color: #fff; font-size: 12px; font-weight: 500; line-height: 16px; transform: translateY(-50%); }
+.sidenav-bordered { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.sidenav-bordered__link:hover:not([aria-current]) { background: var(--bg-2, #f4f5f7); }
+.sidenav-bordered__link:active:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.sidenav-bordered__link[aria-current] { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .sidenav-bordered__link, .sidenav-bordered__chev { transition: none; } }
+@media (forced-colors: active) { .sidenav-bordered__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-bordered__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-bordered__link:focus-visible { outline: 2px solid Highlight; } .sidenav-bordered__count { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .sidenav-bordered__section { interpolate-size: allow-keywords; }
+  .sidenav-bordered__section::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .sidenav-bordered__section[open]::details-content { block-size: auto; }
+}
+/* Bottom navigation · Top bar */
+.bnav-quiet { --_k: var(--density, 1); --_g: 28px; --_bar: var(--bg, #ffffff); --_fab: var(--accent, #2f62e8); --_on-fab: var(--on-accent, #ffffff); position: sticky; bottom: 0; display: block; box-sizing: border-box; width: 100%; padding: 0 calc(4px * var(--_k)) var(--_inset, env(safe-area-inset-bottom, 0px)); background: var(--_bar); color: var(--fg, #111318); font-size: 12px; line-height: 14px; text-align: center; }
+.bnav-quiet__status { margin: 0 calc(-4px * var(--_k)); padding: calc(6px * var(--_k)) 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 12px; line-height: 16px; }
+.bnav-quiet__list { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.bnav-quiet__item { display: flex; flex: 1 1 72px; min-width: 0; max-width: 168px; }
+.bnav-quiet :is(.bnav-quiet__link, .bnav-quiet__action) { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; min-width: 0; min-height: max(48px, calc(56px * var(--_k))); margin: 0; padding: calc(6px * var(--_k)) 1px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, background-color .15s, opacity .15s; }
+.bnav-quiet__glyph { display: grid; place-items: center; flex: none; width: 48px; max-width: 100%; height: var(--_g); border-radius: 999px; transition: background-color .15s; }
+.bnav-quiet__icon { flex: none; width: 20px; height: 20px; }
+.bnav-quiet__text { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.bnav-quiet__text--long { font-size: 11px; line-height: 13px; letter-spacing: -.01em; }
+.bnav-quiet__link[aria-current] { font-weight: 600; }
+.bnav-quiet__badge { position: absolute; top: calc(6px * var(--_k) - 4px); inset-inline-start: calc(50% + 4px); min-width: 20px; box-sizing: border-box; padding: 0 5px; border: 2px solid var(--_bar); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #ffffff); font-size: 11px; font-weight: 600; line-height: 14px; font-variant-numeric: tabular-nums; }
+.bnav-quiet__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bnav-quiet__action { color: var(--fg, #111318); }
+.bnav-quiet__fab { display: grid; place-items: center; flex: none; box-sizing: border-box; width: 48px; height: 48px; margin-top: -20px; border-radius: 999px; background: var(--_fab); color: var(--_on-fab); box-shadow: 0 4px 12px -2px rgb(16 24 40 / .3), 0 0 0 4px var(--_bar); transition: background-color .15s, transform .15s; }
+.bnav-quiet__action:hover:not([aria-disabled="true"]) .bnav-quiet__fab { background: color-mix(in srgb, var(--_fab) 86%, var(--fg, #111318)); }
+.bnav-quiet__action:active:not([aria-disabled="true"]) .bnav-quiet__fab { background: color-mix(in srgb, var(--_fab) 76%, var(--fg, #111318)); transform: translateY(1px); }
+.bnav-quiet__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.bnav-quiet__action:focus-visible { outline: none; }
+.bnav-quiet__action:focus-visible .bnav-quiet__fab { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.bnav-quiet__action[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.bnav-quiet__action[aria-disabled="true"] .bnav-quiet__fab { width: 48px; height: var(--_g); margin-top: 0; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.bnav-quiet--s { --_k: calc(.89 * var(--density, 1)); }
+.bnav-quiet--l { --_k: calc(1.14 * var(--density, 1)); --_g: 32px; }
+.bnav-quiet--autohide { transition: transform .25s ease; }
+.bnav-quiet--hidden { transform: translateY(calc(100% + 24px)); }
+.bnav-quiet--hidden:focus-within { transform: none; }
+.bnav-quiet { box-shadow: inset 0 1px 0 var(--line, #e5e7eb); }
+.bnav-quiet__link:hover:not([aria-current]) { color: var(--fg, #111318); }
+.bnav-quiet__link:hover:not([aria-current]) .bnav-quiet__glyph { background: var(--bg-2, #f4f5f7); }
+.bnav-quiet__link:active:not([aria-current]) .bnav-quiet__glyph { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.bnav-quiet__link[aria-current] { color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); }
+.bnav-quiet__link[aria-current]::before { content: ""; position: absolute; top: 0; inset-inline: 25%; height: 3px; border-radius: 0 0 calc(3px * var(--rounding, 1)) calc(3px * var(--rounding, 1)); background: currentColor; }
+@media (prefers-reduced-motion: reduce) { .bnav-quiet :is(.bnav-quiet__link, .bnav-quiet__action), .bnav-quiet__glyph, .bnav-quiet__fab, .bnav-quiet--autohide { transition: none; } .bnav-quiet--hidden { transform: none; } }
+@media (forced-colors: active) { .bnav-quiet { border-top: 1px solid CanvasText; } .bnav-quiet__link[aria-current] .bnav-quiet__glyph { outline: 2px solid CanvasText; outline-offset: -2px; } .bnav-quiet__link[aria-current] .bnav-quiet__text { text-decoration: underline 2px; text-underline-offset: 2px; } .bnav-quiet__link:focus-visible, .bnav-quiet__action:focus-visible .bnav-quiet__fab { outline: 2px solid Highlight; } .bnav-quiet__badge { border-color: CanvasText; } .bnav-quiet__fab { border: 1px solid CanvasText; } .bnav-quiet__action[aria-disabled="true"] { color: GrayText; } }
 /* Page layout. The components above are the gallery's looks; only this part is the template's. */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 .tpl-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line, #e5e7eb); }
-.tpl-side > * { height: 100%; }
+.tpl-side > * { height: 100%; border-width: 0; border-radius: 0; box-shadow: none; }
 .tpl-main { min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; }
-.tpl-wrap { max-width: 1040px; }
+.tpl-wrap { max-width: 1040px; margin-inline: auto; }
+.tpl-tabs { display: none; }
+.tpl-skip { position: fixed; top: 8px; left: 8px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg-2, #f4f5f7); font-weight: 600; }
+.tpl-skip:not(:focus) { clip-path: inset(50%); }
 .tpl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.tpl-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.tpl-title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
 .tpl-sub { margin: 4px 0 0; color: var(--muted, #666e7b); }
 .tpl-sec { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line, #e5e7eb); }
 .tpl-sec__h { margin: 0; font-size: 15px; font-weight: 600; }
@@ -424,100 +512,236 @@ body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); fon
 .tpl-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 700; }
 .tpl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .tpl-link { color: var(--fg, #111318); font-size: 13px; text-underline-offset: 3px; }
+.tpl-note { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-note:empty { display: none; }
 .tpl-foot { margin: 0; color: var(--muted, #666e7b); font-size: 13px; text-align: center; }
 .tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* Narrow screens: the sidebar steps aside. Put your own menu button here. */
-@media (max-width: 860px) {
-  .tpl-app { grid-template-columns: minmax(0, 1fr); }
+/* Under 960px the side navigation becomes a bar at the bottom, within reach of a thumb. */
+@media (max-width: 959px) {
+  .tpl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .tpl-side { display: none; }
-  .tpl-sec { grid-template-columns: minmax(0, 1fr); }
+  .tpl-tabs { display: block; position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line, #e5e7eb); }
+  .tpl-main { padding-top: 24px; }
 }
+@media (max-width: 720px) { .tpl-sec { grid-template-columns: minmax(0, 1fr); } }
+/* General lines up with the panel under it: names on the left, controls on the right. */
+.tpl-set { max-width: 880px; }
+.tpl-general { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 32px; padding: 28px 0 40px; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-general .tpl-fields { max-width: none; }
+.tpl-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.tpl-set > [class^="set-"] { width: 100%; max-width: none; padding-top: 32px; border-top: 1px solid var(--line, #e5e7eb); }
+/* the box to type in shows its edge */
+[data-delete-dialog] input { border-color: var(--muted, #666e7b); }
+.tpl-set .set-aside__section { column-gap: 32px; }
+.tpl-set .set-aside__heading { flex: 0 0 200px; }
+.tpl-set .set-aside__rows { flex: 1 1 300px; }
+@media (max-width: 720px) { .tpl-general { grid-template-columns: minmax(0, 1fr); } .tpl-set .set-aside__heading { flex-basis: 100%; } }
 </style>
+<script data-ug-gallery>(function(){var d=document,s=d.createElement("style");s.id="ug-page";d.head.appendChild(s);function a(){try{var m=localStorage.getItem("ug-theme");s.textContent=localStorage.getItem("ug-page")||"";if(m==="light"||m==="dark")d.documentElement.setAttribute("data-theme",m);else d.documentElement.removeAttribute("data-theme")}catch(e){}}a();addEventListener("storage",a)})()</script>
 </head>
 <body>
+<a class="tpl-skip" href="#main">Skip to content</a>
 <div class="tpl-app">
 <aside class="tpl-side"><nav class="sidenav-bordered" aria-label="Main">
   <div class="sidenav-bordered__head"><span class="sidenav-bordered__mark" aria-hidden="true">FO</span><span class="sidenav-bordered__ws"><span class="sidenav-bordered__text">Field Operations</span><span class="sidenav-bordered__sub">Team workspace</span></span></div>
   <div class="sidenav-bordered__body">
     <ul class="sidenav-bordered__list" role="list">
-      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#home"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg><span class="sidenav-bordered__text">Home</span></a></li>
-      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#inbox"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg><span class="sidenav-bordered__text">Inbox</span><span class="sidenav-bordered__count">4<span class="sidenav-bordered__sr"> unread</span></span></a></li>
-      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#projects"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6l2 2h8v10H4z"/></svg><span class="sidenav-bordered__text">Projects</span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="dashboard.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg><span class="sidenav-bordered__text">Dashboard</span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="chat.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg><span class="sidenav-bordered__text">Messages</span><span class="sidenav-bordered__count">3<span class="sidenav-bordered__sr"> unread</span></span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="records.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span class="sidenav-bordered__text">Invoices</span><span class="sidenav-bordered__count">5<span class="sidenav-bordered__sr"> unread</span></span></a></li>
     </ul>
-    <p class="sidenav-bordered__label" id="t1-sidenav-g1">Finance</p>
-    <ul class="sidenav-bordered__list" role="list" aria-labelledby="t1-sidenav-g1">
-      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="records.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span class="sidenav-bordered__text">Invoices</span><span class="sidenav-bordered__count"><span aria-hidden="true">99+</span><span class="sidenav-bordered__sr">more than 99 unread</span></span></a></li>
-      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#payments"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="sidenav-bordered__text">Payments</span></a></li>
-    </ul>
-    <p class="sidenav-bordered__label" id="t1-sidenav-g2">Workspace</p>
-    <ul class="sidenav-bordered__list" role="list" aria-labelledby="t1-sidenav-g2">
+    <p class="sidenav-bordered__label" id="t31-sidenav-g1">Workspace</p>
+    <ul class="sidenav-bordered__list" role="list" aria-labelledby="t31-sidenav-g1">
       <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#members"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 7M18 14c1.6.6 2.6 2.4 3 5"/></svg><span class="sidenav-bordered__text">Members</span></a></li>
       <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="settings.html" aria-current="page"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span class="sidenav-bordered__text">Settings</span></a></li>
     </ul>
   </div>
 </nav></aside>
-<main class="tpl-main"><div class="tpl-wrap">
+<main class="tpl-main" id="main" tabindex="-1"><div class="tpl-wrap tpl-set">
   <header class="tpl-head"><div><h1 class="tpl-title">Settings</h1><p class="tpl-sub">Field Operations workspace</p></div></header>
-  <section class="tpl-sec" aria-labelledby="s-general">
-    <div><h2 class="tpl-sec__h" id="s-general">General</h2><p class="tpl-sec__p">How your workspace appears to members and customers.</p></div>
+  <form class="tpl-general" action="#" method="post" data-tpl-form>
+    <h2 class="tpl-sec__h">General</h2>
     <div class="tpl-fields"><div class="input-outline">
-  <label class="input-outline__label" for="t2-input">Workspace name</label>
+  <label class="input-outline__label" for="t25-input">Workspace name</label>
   <div class="input-outline__control">
-    <input class="input-outline__field" id="t2-input" type="text" value="Field Operations" aria-describedby="t2-input-msg" autocomplete="off">
+    <input class="input-outline__field" id="t25-input" type="text" value="Field Operations" aria-describedby="t25-input-msg" autocomplete="off">
   </div>
-  <div class="input-outline__foot"><p class="input-outline__msg" id="t2-input-msg">Shown on invoices, receipts and emails to customers.</p></div>
+  <div class="input-outline__foot"><p class="input-outline__msg" id="t25-input-msg">Shown on invoices, receipts and emails to customers.</p></div>
 </div><div class="input-outline">
-  <label class="input-outline__label" for="t3-input">Workspace URL</label>
+  <label class="input-outline__label" for="t26-input">Workspace URL</label>
   <div class="input-outline__control">
     <span class="input-outline__affix">app.example.com/</span>
-    <input class="input-outline__field" id="t3-input" type="text" value="field-ops" aria-describedby="t3-input-msg" autocomplete="off">
+    <input class="input-outline__field" id="t26-input" type="text" value="field-ops" aria-describedby="t26-input-msg" autocomplete="off">
   </div>
-  <div class="input-outline__foot"><p class="input-outline__msg" id="t3-input-msg">Lowercase letters, numbers and dashes.</p></div>
+  <div class="input-outline__foot"><p class="input-outline__msg" id="t26-input-msg">Lowercase letters, numbers and dashes.</p></div>
 </div><div class="select-outline" data-ug="select" data-placeholder="Choose a person">
-  <label class="select-outline__label" id="t4-select-label" for="t4-select">Billing contact</label>
+  <label class="select-outline__label" id="t27-select-label" for="t27-select">Billing contact</label>
   <div class="select-outline__anchor">
     <div class="select-outline__control">
       <div class="select-outline__entry">
-        <button class="select-outline__field" type="button" role="combobox" id="t4-select" aria-haspopup="listbox" aria-expanded="false" aria-controls="t4-select-list" aria-describedby="t4-select-msg"><span class="select-outline__value select-outline__value--empty">Choose a person</span></button>
+        <button class="select-outline__field" type="button" role="combobox" id="t27-select" aria-haspopup="listbox" aria-expanded="false" aria-controls="t27-select-list" aria-describedby="t27-select-msg"><span class="select-outline__value select-outline__value--empty">Choose a person</span></button>
       </div>
       <svg class="select-outline__caret" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
     </div>
     <div class="select-outline__pop" hidden>
-      <div class="select-outline__list" role="listbox" id="t4-select-list" aria-labelledby="t4-select-label" data-none="No people match">
-        <div class="select-outline__option" role="option" id="t4-select-o0" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Priya Nair</span></div>
-        <div class="select-outline__option" role="option" id="t4-select-o1" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Marcus Lee</span></div>
-        <div class="select-outline__option" role="option" id="t4-select-o2" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Aiko Tanaka</span></div>
-        <div class="select-outline__option" role="option" id="t4-select-o3" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Daniel Okafor</span></div>
-        <div class="select-outline__option" role="option" id="t4-select-o4" aria-selected="false" aria-disabled="true"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Sofia Reyes</span></div>
+      <div class="select-outline__list" role="listbox" id="t27-select-list" aria-labelledby="t27-select-label" data-none="No people match">
+        <div class="select-outline__option" role="option" id="t27-select-o0" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Priya Nair</span></div>
+        <div class="select-outline__option" role="option" id="t27-select-o1" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Marcus Lee</span></div>
+        <div class="select-outline__option" role="option" id="t27-select-o2" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Aiko Tanaka</span></div>
+        <div class="select-outline__option" role="option" id="t27-select-o3" aria-selected="false"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Daniel Okafor</span></div>
+        <div class="select-outline__option" role="option" id="t27-select-o4" aria-selected="false" aria-disabled="true"><svg class="select-outline__check" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg><span class="select-outline__text">Sofia Reyes</span></div>
       </div>
     </div>
   </div>
-  <p class="select-outline__msg" id="t4-select-msg">Gets receipts and failed-payment emails.</p>
-</div></div>
-  </section>
-  <section class="tpl-sec" aria-labelledby="s-notify">
-    <div><h2 class="tpl-sec__h" id="s-notify">Notifications</h2><p class="tpl-sec__p">What lands in your inbox. Members choose their own.</p></div>
-    <div class="tpl-fields"><div class="toggle-pill toggle-pill--row">
-  <label class="toggle-pill__control">
-    <input class="toggle-pill__input" type="checkbox" role="switch" checked aria-describedby="t5-toggle-desc">
-    <span class="toggle-pill__track"><span class="toggle-pill__thumb"></span></span>
-    <span class="toggle-pill__text"><span class="toggle-pill__label">Email notifications</span><span class="toggle-pill__desc" id="t5-toggle-desc">Mentions, assignments and the weekly digest.</span></span>
-  </label>
-</div><div class="toggle-pill toggle-pill--row">
-  <label class="toggle-pill__control">
-    <input class="toggle-pill__input" type="checkbox" role="switch" aria-describedby="t6-toggle-desc">
-    <span class="toggle-pill__track"><span class="toggle-pill__thumb"></span></span>
-    <span class="toggle-pill__text"><span class="toggle-pill__label">Weekly summary</span><span class="toggle-pill__desc" id="t6-toggle-desc">A Monday email with last week&#x27;s invoices and payments.</span></span>
-  </label>
-</div></div>
-  </section>
-  <div class="tpl-bar"><button class="btn-outline" type="button">
-  <span class="btn-outline__label">Cancel</span>
-</button><button class="btn-solid btn-solid--accent" type="button">
-  <span class="btn-solid__label">Save changes</span>
-</button></div>
-</div></main>
+  <p class="select-outline__msg" id="t27-select-msg">Gets receipts and failed-payment emails.</p>
 </div>
+      <div class="tpl-save"><button class="btn-solid btn-solid--accent" type="button">
+  <span class="btn-solid__label">Save changes</span>
+</button><p class="tpl-note" role="status" data-tpl-note></p></div>
+    </div>
+  </form>
+  <form class="set-aside" data-ug="settings" action="#" method="post" aria-labelledby="t29-settings-title">
+  <div class="set-aside__head">
+    <h2 class="set-aside__title" id="t29-settings-title">Preferences</h2>
+    <p class="set-aside__lead">Saved as you change them.</p>
+  </div>
+  <section class="set-aside__section" aria-labelledby="t29-settings-notify">
+    <h3 class="set-aside__heading" id="t29-settings-notify">Notifications</h3>
+    <div class="set-aside__rows">
+      <div class="set-aside__row" data-name="mentions">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-mentions">Mentions</label><span class="set-aside__mark" aria-hidden="true"><span class="set-aside__busy"><span class="set-aside__spin"></span>Saving</span><span class="set-aside__done"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>Saved</span></span></div>
+          <p class="set-aside__desc" id="t29-settings-mentions-desc">An email when someone mentions you.</p>
+        </div>
+        <div class="set-aside__end"><input class="set-aside__input" type="checkbox" role="switch" id="t29-settings-mentions" name="mentions" aria-describedby="t29-settings-mentions-desc" checked></div>
+        <div class="set-aside__fail" hidden><svg class="set-aside__warn" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><p class="set-aside__error" id="t29-settings-mentions-error">Mentions wasn&#x27;t saved. Check your connection and try again.</p><button class="set-aside__retry" type="button" aria-describedby="t29-settings-mentions-error">Retry</button></div>
+      </div>
+      <div class="set-aside__row" data-name="late">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-late">Late visits</label><span class="set-aside__mark" aria-hidden="true"><span class="set-aside__busy"><span class="set-aside__spin"></span>Saving</span><span class="set-aside__done"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>Saved</span></span></div>
+          <p class="set-aside__desc" id="t29-settings-late-desc">An alert when a crew is more than 15 minutes late.</p>
+        </div>
+        <div class="set-aside__end"><input class="set-aside__input" type="checkbox" role="switch" id="t29-settings-late" name="late" aria-describedby="t29-settings-late-desc" checked></div>
+        <div class="set-aside__fail" hidden><svg class="set-aside__warn" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><p class="set-aside__error" id="t29-settings-late-error">Late visits wasn&#x27;t saved. Check your connection and try again.</p><button class="set-aside__retry" type="button" aria-describedby="t29-settings-late-error">Retry</button></div>
+      </div>
+      <div class="set-aside__row" data-name="digest">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-digest">Weekly summary</label><span class="set-aside__mark" aria-hidden="true"><span class="set-aside__busy"><span class="set-aside__spin"></span>Saving</span><span class="set-aside__done"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>Saved</span></span></div>
+          <p class="set-aside__desc" id="t29-settings-digest-desc">Last week&#x27;s visits and payments, every Monday.</p>
+        </div>
+        <div class="set-aside__end"><input class="set-aside__input" type="checkbox" role="switch" id="t29-settings-digest" name="digest" aria-describedby="t29-settings-digest-desc"></div>
+        <div class="set-aside__fail" hidden><svg class="set-aside__warn" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><p class="set-aside__error" id="t29-settings-digest-error">Weekly summary wasn&#x27;t saved. Check your connection and try again.</p><button class="set-aside__retry" type="button" aria-describedby="t29-settings-digest-error">Retry</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="set-aside__section" aria-labelledby="t29-settings-region">
+    <h3 class="set-aside__heading" id="t29-settings-region">Language and region</h3>
+    <div class="set-aside__rows">
+      <div class="set-aside__row" data-name="week">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-week">Week starts on</label><span class="set-aside__mark" aria-hidden="true"><span class="set-aside__busy"><span class="set-aside__spin"></span>Saving</span><span class="set-aside__done"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>Saved</span></span></div>
+          <p class="set-aside__desc" id="t29-settings-week-desc">Used in schedules and reports.</p>
+        </div>
+        <div class="set-aside__end"><span class="set-aside__pick"><select class="set-aside__select" id="t29-settings-week" name="week" aria-describedby="t29-settings-week-desc"><option value="mon" selected>Monday</option><option value="sun">Sunday</option><option value="sat">Saturday</option></select><svg class="set-aside__chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
+        <div class="set-aside__fail" hidden><svg class="set-aside__warn" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><p class="set-aside__error" id="t29-settings-week-error">Week starts on wasn&#x27;t saved. Check your connection and try again.</p><button class="set-aside__retry" type="button" aria-describedby="t29-settings-week-error">Retry</button></div>
+      </div>
+      <div class="set-aside__row" data-name="distance">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-distance">Distance</label><span class="set-aside__mark" aria-hidden="true"><span class="set-aside__busy"><span class="set-aside__spin"></span>Saving</span><span class="set-aside__done"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>Saved</span></span></div>
+          <p class="set-aside__desc" id="t29-settings-distance-desc">Used in routes and mileage.</p>
+        </div>
+        <div class="set-aside__end"><span class="set-aside__pick"><select class="set-aside__select" id="t29-settings-distance" name="distance" aria-describedby="t29-settings-distance-desc"><option value="km" selected>Kilometres</option><option value="mi">Miles</option></select><svg class="set-aside__chev" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div>
+        <div class="set-aside__fail" hidden><svg class="set-aside__warn" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg><p class="set-aside__error" id="t29-settings-distance-error">Distance wasn&#x27;t saved. Check your connection and try again.</p><button class="set-aside__retry" type="button" aria-describedby="t29-settings-distance-error">Retry</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="set-aside__section" aria-labelledby="t29-settings-security">
+    <h3 class="set-aside__heading" id="t29-settings-security">Security</h3>
+    <div class="set-aside__rows">
+      <div class="set-aside__row" data-name="twostep">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><label class="set-aside__label" for="t29-settings-twostep">Two-step sign in</label></div>
+          <p class="set-aside__desc" id="t29-settings-twostep-desc">Ask everyone for a code when they sign in.</p>
+          <p class="set-aside__lock" id="t29-settings-twostep-lock"><svg class="set-aside__key" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Set by your workspace admin</span></p>
+        </div>
+        <div class="set-aside__end"><input class="set-aside__input" type="checkbox" role="switch" id="t29-settings-twostep" name="twostep" aria-describedby="t29-settings-twostep-desc t29-settings-twostep-lock" checked disabled></div>
+      </div>
+    </div>
+  </section>
+  <section class="set-aside__section set-aside__section--danger" aria-labelledby="t29-settings-danger">
+    <h3 class="set-aside__heading" id="t29-settings-danger">Delete</h3>
+    <div class="set-aside__rows">
+      <div class="set-aside__row" data-name="delete">
+        <div class="set-aside__text">
+          <div class="set-aside__name"><p class="set-aside__label" id="t29-settings-delete-label">Delete workspace</p></div>
+          <p class="set-aside__desc" id="t29-settings-delete-desc">Removes every visit, invoice and file for all members. This can&#x27;t be undone.</p>
+        </div>
+        <div class="set-aside__end"><button class="set-aside__btn set-aside__btn--danger" type="button" id="t29-settings-delete" aria-labelledby="t29-settings-delete t29-settings-delete-label" aria-describedby="t29-settings-delete-desc">Delete workspace…</button></div>
+      </div>
+    </div>
+  </section>
+  <div class="set-aside__foot"><button class="set-aside__save" type="submit">Save changes</button></div>
+  <p class="set-aside__status" role="status" data-on="{label} turned on. Saved." data-off="{label} turned off. Saved." data-set="{label} set to {value}. Saved."></p>
+</form>
+  <p class="tpl-note" role="status" data-delete-note></p>
+</div></main>
+<div class="tpl-tabs"><nav class="bnav-quiet" aria-label="Main">
+  <ul class="bnav-quiet__list" role="list">
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="dashboard.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg></span><span class="bnav-quiet__text bnav-quiet__text--long">Dashboard</span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="chat.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg></span><span class="bnav-quiet__text">Messages</span> <span class="bnav-quiet__badge">3<span class="bnav-quiet__sr"> unread</span></span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="records.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span class="bnav-quiet__text">Invoices</span> <span class="bnav-quiet__badge">5<span class="bnav-quiet__sr"> due today</span></span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="settings.html" aria-current="page"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="bnav-quiet__text">Settings</span></a></li>
+  </ul>
+</nav></div>
+</div>
+<div data-delete-dialog><dialog class="modal-classic modal-classic--danger" aria-labelledby="t30-modal-title" aria-describedby="t30-modal-text">
+  <form class="modal-classic__form" method="dialog">
+    <div class="modal-classic__header"><h2 class="modal-classic__title" id="t30-modal-title">Delete Field Operations?</h2></div>
+    <div class="modal-classic__body">
+      <p class="modal-classic__text" id="t30-modal-text">Every visit, invoice and file goes, for all 14 members. You can&#x27;t undo this.</p>
+      <div class="modal-classic__field"><label class="modal-classic__label" for="t30-modal-field">Type the workspace name to confirm</label><input class="modal-classic__input" id="t30-modal-field" type="text" value="" required autocomplete="off" autofocus></div>
+    </div>
+    <div class="modal-classic__footer"><button class="modal-classic__btn" type="submit" value="cancel" formnovalidate>Cancel</button><button class="modal-classic__btn modal-classic__btn--primary" type="submit" value="confirm">Delete workspace</button></div>
+  </form>
+</dialog></div>
+<script>
+/* This template has no server: its forms say so. Give the form your own action and remove this. */
+document.querySelectorAll("[data-tpl-form]").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    f.querySelector("[data-tpl-note]").textContent = "This template isn't connected to a server, so nothing was sent.";
+  });
+});
+
+/* Preferences are kept in this browser. Send them to your server here instead. */
+(function () {
+  var KEY = "field-ops-settings", panel = document.querySelector('[data-ug="settings"]'), kept = {};
+  try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  panel.querySelectorAll("[data-name]").forEach(function (row) {
+    var c = row.querySelector('input[type="checkbox"], select'), v = kept[row.getAttribute("data-name")];
+    if (!c || c.disabled || v === undefined) return;
+    if (c.type === "checkbox") c.checked = v; else c.value = v;
+  });
+  panel.addEventListener("ug:setting", function (e) {
+    e.preventDefault();
+    kept[e.detail.name] = e.detail.value;
+    try { localStorage.setItem(KEY, JSON.stringify(kept)); e.detail.resolve(); } catch (x) { e.detail.reject(); }
+  });
+
+  /* Deleting asks first, and only a matching name gets through. */
+  var dialog = document.querySelector("[data-delete-dialog] dialog"), field = dialog.querySelector("input"), open = panel.querySelector('[data-name="delete"] button');
+  open.addEventListener("click", function () { field.value = ""; field.setCustomValidity(""); dialog.returnValue = ""; dialog.showModal(); });
+  field.addEventListener("input", function () { field.setCustomValidity(""); });
+  dialog.querySelector("form").addEventListener("submit", function (e) {
+    if (e.submitter && e.submitter.value === "cancel") return;
+    if (field.value.trim() !== "Field Operations") { e.preventDefault(); field.setCustomValidity("Type Field Operations to confirm."); field.reportValidity(); }
+  });
+  dialog.addEventListener("close", function () {
+    document.querySelector("[data-delete-note]").textContent = dialog.returnValue === "confirm" ? "This template isn't connected to a server, so nothing was deleted." : "";
+    open.focus();
+  });
+})();
+</script>
 <script>
 /* UI Gallery · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
    Works by event delegation, so fields added later need no setup.
@@ -735,6 +959,266 @@ body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); fon
   function init() { each(document.querySelectorAll('[data-ug="select"]'), wire); }
   window.UGSelect = { wire: wire, init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script>
+/* UI Gallery · settings.js · settings that save as they change, for data-ug="settings". MIT, no dependencies.
+   Parts are found by their class suffix under the root's first class: __row (with data-name; a row that depends on a
+   switch also has data-parent="<that row's data-name>"), one control per row (a checkbox with role="switch" or a
+   <select>; rows that hold only a button are left alone), __label, __fail (shipped hidden, holding __error and a
+   __retry button), __why (the reason a dependent row is off), __lock (marks a row decided elsewhere), __foot (the
+   Save changes button) and __status (a role="status" line with data-on, data-off and data-set sentences).
+   - Without this script the markup is an ordinary form: native controls and a Save changes button. Once running, the
+     script hides __foot and saves each row as it changes; Enter no longer submits the form.
+   - The script sends nothing itself. Each change fires a cancelable "ug:setting" event on the row (it bubbles), with
+     detail { name, value, control, row, resolve(), reject(text) }. value is true or false for a switch and the
+     option's value for a select. Your listener saves it and answers:
+       form.addEventListener("ug:setting", function (e) {
+         e.preventDefault();                                    // "I'll answer this"
+         save(e.detail.name, e.detail.value).then(e.detail.resolve, function () { e.detail.reject(); });
+       });
+     Calling resolve() or reject() straight away works too. A change that was claimed with preventDefault() and not
+     answered in 10 seconds counts as failed.
+   - While it waits the row has data-state="saving"; on resolve() data-state="saved", which is removed after about
+     two seconds. The status line then says data-on, data-off or data-set once, with {label} and {value} filled in
+     ("Weekly digest turned on. Saved."). A newer change to the same row replaces an older one that is still waiting.
+   - On reject() the control goes back to the value last saved, the row gets data-state="error", __fail is shown and
+     the status line says the __error text (reject("…") replaces that text first). Retry puts focus back on the
+     control, applies the same change and saves again.
+   - A row with data-parent is disabled while that switch is off: __why is shown and its id is added to the control's
+     aria-describedby, and both are undone when the switch goes on. A row with a __lock is never touched.
+   - If nothing answers a change (no listener called preventDefault(), resolve() or reject()), the script steps back:
+     Save changes is shown again and the panel is a plain form from then on. A row is never marked Saved on a guess.
+   - On the UI Gallery's own pages (<html class="ug-js">) there is no server, so a timer answers instead, and a row
+     with data-demo="fail" fails once. The gallery's "failed save" demos also flip a switch back themselves; the
+     script shows that as a failed save. None of this happens anywhere else.
+   - A row drawn with data-state already set (a still frame of a state) is left as it is until someone changes it. */
+(function () {
+  "use strict";
+  var SEL = '[data-ug="settings"]';
+  var GALLERY = document.documentElement.classList.contains("ug-js");
+  var DEMO_MS = 900, SHOW_MS = 2400, WAIT_MS = 10000;
+  var warned = false;
+
+  function all(root, name) { return Array.prototype.slice.call(root.querySelectorAll("." + root.classList[0] + "__" + name)); }
+  function one(root, scope, name) { return scope.querySelector("." + root.classList[0] + "__" + name); }
+  function control(row) { return row.querySelector('input[type="checkbox"], select'); }
+  function value(ctl) { return ctl.type === "checkbox" ? ctl.checked : ctl.value; }
+  function put(ctl, v) { if (ctl.type === "checkbox") ctl.checked = !!v; else ctl.value = v; }
+  function rowOf(root, el) { return el && el.closest ? el.closest("." + root.classList[0] + "__row") : null; }
+  function fill(text, label, val) { return String(text || "").split("{label}").join(label).split("{value}").join(val); }
+
+  function describe(ctl, id, add) {   /* add or remove one id in aria-describedby */
+    if (!id) return;
+    var ids = (ctl.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== id; });
+    if (add) ids.push(id);
+    if (ids.length) ctl.setAttribute("aria-describedby", ids.join(" ")); else ctl.removeAttribute("aria-describedby");
+  }
+
+  function say(root, text) {
+    var status = one(root, root, "status");
+    if (!status) return;
+    clearTimeout(root._ugSay);
+    status.textContent = "";
+    root._ugSay = setTimeout(function () { status.textContent = text; }, 40);
+  }
+
+  function fail(root, row, show) {
+    var panel = one(root, row, "fail");
+    if (panel) panel.hidden = !show;
+  }
+
+  /* rows that depend on a switch follow it, in document order so a chain of them settles in one pass */
+  function sync(root) {
+    var rows = all(root, "row");
+    rows.forEach(function (row) {
+      var parent = row.getAttribute("data-parent"), ctl = control(row) || row.querySelector("button");
+      if (!parent || !ctl || one(root, row, "lock")) return;
+      var above = rows.filter(function (r) { return r.getAttribute("data-name") === parent; })[0];
+      var pc = above && control(above);
+      var off = !(pc && pc.checked && !pc.disabled);
+      var why = one(root, row, "why");
+      ctl.disabled = off;
+      if (why) { why.hidden = !off; describe(ctl, why.id, off); }
+      if (off && row.getAttribute("data-state") === "error") { row.removeAttribute("data-state"); fail(root, row, false); }
+    });
+  }
+
+  function saved(root, row, ctl, want, token) {
+    var status = one(root, root, "status"), label = one(root, row, "label");
+    var name = label ? label.textContent.trim() : (row.getAttribute("data-name") || "");
+    var text = "";
+    row._ugSaved = want;
+    row.setAttribute("data-state", "saved");
+    if (status) {
+      if (ctl.type === "checkbox") text = fill(status.getAttribute(want ? "data-on" : "data-off"), name, "");
+      else text = fill(status.getAttribute("data-set"), name, ctl.selectedIndex > -1 ? ctl.options[ctl.selectedIndex].text.trim() : ctl.value);
+    }
+    if (text) say(root, text);
+    row._ugTimer = setTimeout(function () {
+      if (token === row._ugToken && row.getAttribute("data-state") === "saved") row.removeAttribute("data-state");
+    }, SHOW_MS);
+  }
+
+  function failed(root, row, ctl, text) {
+    var error = one(root, row, "error");
+    if (row._ugSaved !== undefined) put(ctl, row._ugSaved);
+    sync(root);
+    if (error && text) error.textContent = text;
+    row.setAttribute("data-state", "error");
+    fail(root, row, true);
+    if (error) say(root, error.textContent.trim());
+  }
+
+  /* nothing answered: stop pretending, and be the plain form the markup already is */
+  function plain(root, row) {
+    var foot = one(root, root, "foot");
+    root._ugPlain = true;
+    row.removeAttribute("data-state");
+    if (foot) foot.hidden = false;
+    if (!warned && window.console && console.warn) {
+      warned = true;
+      console.warn('settings.js: no listener answered "ug:setting", so the panel shows Save changes again. Call event.preventDefault(), then detail.resolve() or detail.reject().');
+    }
+  }
+
+  function save(root, row, ctl, want) {
+    var token = (row._ugToken = (row._ugToken || 0) + 1), done = false;
+    clearTimeout(row._ugTimer);
+    row._ugWant = want;
+    fail(root, row, false);
+    row.setAttribute("data-state", "saving");
+    sync(root);
+    function settle(ok, text) {
+      if (done || token !== row._ugToken) return;
+      done = true;
+      clearTimeout(row._ugTimer);
+      if (ok) saved(root, row, ctl, want, token); else failed(root, row, ctl, text);
+    }
+    var claimed = !row.dispatchEvent(new CustomEvent("ug:setting", { bubbles: true, cancelable: true, detail: {
+      name: row.getAttribute("data-name"), value: want, control: ctl, row: row,
+      resolve: function () { settle(true); }, reject: function (text) { settle(false, typeof text === "string" ? text : ""); } } }));
+    if (done) return;
+    if (claimed) { row._ugTimer = setTimeout(function () { settle(false, ""); }, WAIT_MS); return; }
+    if (GALLERY) {
+      row._ugTimer = setTimeout(function () {
+        var bad = row.getAttribute("data-demo") === "fail" && !row._ugFailed;
+        row._ugFailed = true;
+        settle(!bad, "");
+      }, DEMO_MS);
+      return;
+    }
+    plain(root, row);
+  }
+
+  function wire(root) {
+    if (root._ugSettings) return;
+    root._ugSettings = true;
+    var foot = one(root, root, "foot");
+    if (foot) foot.hidden = true;
+    all(root, "row").forEach(function (row) { var ctl = control(row); if (ctl) row._ugSaved = value(ctl); });
+    sync(root);
+
+    root.addEventListener("change", function (e) {
+      var ctl = e.target, row = rowOf(root, ctl);
+      if (!row || ctl !== control(row)) return;
+      if (root._ugPlain) { sync(root); return; }
+      if (GALLERY && ctl.dataset.ugBack) {   /* the gallery's own "failed save" demo has just flipped the switch back */
+        row._ugToken = (row._ugToken || 0) + 1;
+        clearTimeout(row._ugTimer);
+        row._ugSaved = value(ctl);
+        failed(root, row, ctl, "");
+        return;
+      }
+      save(root, row, ctl, value(ctl));
+    });
+
+    root.addEventListener("click", function (e) {
+      var retry = e.target.closest ? e.target.closest("." + root.classList[0] + "__retry") : null;
+      var row = retry && rowOf(root, retry), ctl = row && control(row);
+      if (!ctl || ctl.disabled) return;
+      var want = row._ugWant !== undefined ? row._ugWant : (ctl.type === "checkbox" ? !ctl.checked : ctl.value);
+      ctl.focus();            /* before Retry is hidden, so focus is never dropped */
+      put(ctl, want);
+      save(root, row, ctl, want);
+    });
+
+    root.addEventListener("submit", function (e) { if (!root._ugPlain) e.preventDefault(); });
+  }
+
+  function init(scope) {
+    var s = scope || document;
+    if (s.matches && s.matches(SEL)) wire(s);
+    Array.prototype.forEach.call(s.querySelectorAll ? s.querySelectorAll(SEL) : [], wire);
+  }
+
+  function start() {
+    init(document);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {   /* panels added later (a dialog's content, the gallery's Inspector) */
+      list.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) init(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.UGSettings = { wire: wire, init: init };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+</script>
+<script>
+/* UI Gallery · bottomnav.js · hides a bottom navigation bar while scrolling down. MIT, no dependencies.
+   Optional: the bar works without it. Mark the <nav> with data-ug="bottomnav" and its --autohide class; this adds
+   and removes its --hidden class (the first class of the nav + "--hidden"), which slides it below the screen.
+   - Scrolling down hides it; any scroll up, reaching the top, or focus entering the bar brings it back.
+   - Only a bar that is docked to the bottom of the viewport hides, so a bar shown inside a page (like this gallery)
+     stays put.
+   - Scrolls of the page or of a large region (an app shell's main) count; small scrolling lists and tables don't.
+   - With prefers-reduced-motion it never hides.
+   Works by event delegation, so bars drawn later need no setup. */
+(function () {
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var lastY = new WeakMap(), travel = new WeakMap(), queued = null;
+  function bars() { return Array.prototype.slice.call(document.querySelectorAll('[data-ug="bottomnav"]')); }
+  function cls(nav) { return nav.classList[0] + "--hidden"; }
+  function show(nav) { nav.classList.remove(cls(nav)); }
+  function docked(nav) {
+    var r = nav.getBoundingClientRect();
+    return Math.abs(r.bottom - window.innerHeight) < 2;
+  }
+  function hide(nav) {
+    if (nav.classList.contains(cls(nav))) return;
+    if (reduce.matches || nav.contains(document.activeElement) || !docked(nav)) return;
+    nav.classList.add(cls(nav));
+  }
+  function update(target) {
+    var page = target === document || target === document.documentElement || target === document.body;
+    var el = page ? (document.scrollingElement || document.documentElement) : target;
+    if (!page && el.clientHeight < window.innerHeight / 2) return;  /* a small scrolling list, not the page */
+    var y = el.scrollTop, prev = lastY.has(el) ? lastY.get(el) : y, dy = y - prev;
+    lastY.set(el, y);
+    /* count travel in one direction, so a jittery thumb doesn't flicker the bar */
+    var t = travel.get(el) || 0;
+    t = (dy > 0) === (t > 0) ? t + dy : dy;
+    travel.set(el, t);
+    bars().forEach(function (nav) {
+      if (y < 56 || t < -24) show(nav);
+      else if (t > 24) hide(nav);
+    });
+  }
+  document.addEventListener("scroll", function (e) {
+    var target = e.target;
+    if (queued) return;
+    queued = window.requestAnimationFrame(function () { queued = null; update(target); });
+  }, { capture: true, passive: true });
+  document.addEventListener("focusin", function (e) {
+    var nav = e.target.closest && e.target.closest('[data-ug="bottomnav"]');
+    if (nav) show(nav);
+  });
+  var showAll = function () { if (reduce.matches) bars().forEach(show); };
+  if (reduce.addEventListener) reduce.addEventListener("change", showAll);
 })();
 
 </script>

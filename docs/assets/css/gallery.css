@@ -221,7 +221,10 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .tplv__frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: var(--ug-r); background: var(--bg-2); }
 /* the template is drawn at a 1440 x 900 window and scaled to the frame (the page script sets --tpl-s), so it
    fills the frame at any width instead of drawing a wider page into a corner */
-.tplv__frame iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform: scale(var(--tpl-s, .4)); transform-origin: 0 0; pointer-events: none; }
+.tplv__frame iframe { position: absolute; left: 50%; top: 0; width: var(--tpl-w, 1440px); height: var(--tpl-h, 900px); border: 0; transform: translateX(-50%) scale(var(--tpl-s, .4)); transform-origin: 50% 0; pointer-events: none; }
+.tplv__list:not([data-size="desktop"])[data-size] .tplv__frame { aspect-ratio: 1; }
+.tplv__list:not([data-size="desktop"])[data-size] iframe { outline: 1px solid var(--line); }
+.tplv__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 /* very wide: templates stand side by side, each with its preview above its notes */
 @media (min-width: 1800px) {
   .tplv__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); gap: 40px 24px; align-items: start; }

@@ -126,7 +126,11 @@ _more = _u.module_from_spec(_mspec)
 _mspec.loader.exec_module(_more)
 PATTERNS = PATTERNS + _more.MORE
 
-STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"]
+_vspec = _u.spec_from_file_location("_button_visual", _P(__file__).with_name("_button_visual.py"))
+_visual = _u.module_from_spec(_vspec)
+_vspec.loader.exec_module(_visual)
+
+STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"] + _visual.VISUAL
 
 # Spotlight set: styles/_spotlight.py
 import importlib.util as _su

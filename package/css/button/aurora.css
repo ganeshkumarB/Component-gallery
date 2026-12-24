@@ -1,0 +1,13 @@
+/* UI Gallery · Buttons · Aurora glow · https://gallery.ganeshuxcraft.in/button/#look-aurora */
+.btn-aurora { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; border-radius: 999px; background: #0b1020; color: #ffffff; box-shadow: inset 0 0 0 1px #3b4a7a; }
+.btn-aurora:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-aurora:disabled { opacity: .45; cursor: not-allowed; }
+.btn-aurora::before { content: ""; position: absolute; z-index: -1; inset: -3px; border-radius: inherit; background: linear-gradient(90deg, #22d3ee, #818cf8, #e879f9, #34d399, #22d3ee) 0 0 / 300% 100%; filter: blur(10px); opacity: .55; transition: opacity .3s, inset .3s, background-position 1.6s cubic-bezier(.2, .8, .2, 1); }
+.btn-aurora::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #0b1020; box-shadow: inset 0 0 0 1px #3b4a7a; }
+.btn-aurora__icon { color: #a5f3fc; transition: rotate .6s cubic-bezier(.2, .8, .2, 1); }
+.btn-aurora:hover:not(:disabled)::before { opacity: .95; inset: -6px; background-position: 100% 0; }
+.btn-aurora:hover:not(:disabled) .btn-aurora__icon { rotate: 90deg; }
+.btn-aurora:active:not(:disabled) { scale: .98; }
+.btn-aurora:active:not(:disabled)::before { opacity: .4; inset: -2px; }
+@media (forced-colors: active) { .btn-aurora { border: 1px solid ButtonText; } .btn-aurora::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-aurora::before, .btn-aurora__icon { transition: none; } .btn-aurora:hover:not(:disabled) .btn-aurora__icon { rotate: none; } }

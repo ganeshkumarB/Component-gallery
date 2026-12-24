@@ -714,7 +714,7 @@ def _bar_html(b, mods="", tail=""):
 
 def _bar_base(b):
     return f'''.{b} {{ position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 12px; border-bottom: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}
-.{b}__skip {{ position: absolute; top: 8px; left: 8px; z-index: 2; padding: 8px 12px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font-weight: 600; opacity: 0; pointer-events: none; }}
+.{b}__skip {{ position: absolute; top: 8px; left: 8px; z-index: 2; padding: 8px 12px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #fff); font-weight: 600; text-decoration: underline; opacity: 0; pointer-events: none; }}
 .{b}__skip:focus-visible {{ opacity: 1; pointer-events: auto; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}
 .{b}__brand {{ display: inline-flex; flex: 0 1 auto; align-items: center; gap: 8px; min-width: 0; padding: 6px; border-radius: 8px; color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }}
 .{b}__wsname {{ overflow: hidden; text-overflow: ellipsis; }}

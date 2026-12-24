@@ -172,7 +172,7 @@ def look_css(L):
         f'.{c}__read-all:hover:not([aria-disabled="true"]) {{ background: color-mix(in srgb, var(--_acc) 10%, transparent); }}',
         f'.{c}__read-all:active:not([aria-disabled="true"]) {{ background: color-mix(in srgb, var(--_acc) 16%, transparent); }}',
         f'.{c}__read-all[aria-disabled="true"] {{ color: var(--_muted); cursor: not-allowed; }}',
-        f".{c}__set {{ display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); border-radius: 6px; color: var(--_muted); }}",
+        f".{c}__set {{ display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); border-radius: 6px; color: var(--_muted); text-decoration: none; }}",
         f".{c}__set:hover {{ background: color-mix(in srgb, var(--_fg) 8%, transparent); color: var(--_fg); }}",
         f".{c}__set:active {{ background: color-mix(in srgb, var(--_fg) 14%, transparent); }}",
         f".{c} :is(.{c}__read-all, .{c}__set, .{c}__act, .{c}__btn, .{c}__view-all):focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",

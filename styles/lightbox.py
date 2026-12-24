@@ -136,7 +136,7 @@ PATTERNS.append(dict(
 .{c}__cell {{ min-width: 0; }}
 .{c}__cell:first-child {{ grid-row: span 2; }}
 .{c}__cell[hidden] {{ display: none; }}
-.{c}__thumb {{ position: relative; display: block; height: 100%; overflow: hidden; cursor: zoom-in; }}
+.{c}__thumb {{ position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; cursor: zoom-in; }}
 .{c}__cell:nth-child(1) .{c}__thumb {{ border-start-start-radius: 12px; border-end-start-radius: 12px; }}
 .{c}__cell:nth-child(3) .{c}__thumb {{ border-start-end-radius: 12px; }}
 .{c}__cell:nth-child(5) .{c}__thumb {{ border-end-end-radius: 12px; }}
@@ -183,7 +183,7 @@ PATTERNS.append(dict(
 .{c}__pic {{ display: block; width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }}
 .{c}__name {{ overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }}
 .{c}__size {{ color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-.{c}__dl {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: inherit; font-size: 13px; font-weight: 600; text-underline-offset: 3px; }}
+.{c}__dl {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
 .{c}__dl:hover {{ text-decoration-thickness: 2px; }}
 .{c}__dl:focus-visible {{ {_RING} }}
 {_viewer_css(c, _PAPER)}
@@ -255,7 +255,7 @@ PATTERNS.append(dict(
 {_viewer_css(c, _DARK, 260, '"bar bar bar" "prev fig next" "strip strip strip"', "auto minmax(0, 1fr) auto")}
 .{c}__grid {{ grid-area: strip; display: flex; justify-content: safe center; gap: 6px; min-width: 0; margin: 0; padding: 4px; overflow-x: auto; list-style: none; }}
 .{c}__cell {{ flex: none; }}
-.{c}__thumb {{ display: block; border-radius: 6px; opacity: .6; cursor: pointer; transition: opacity .15s; }}
+.{c}__thumb {{ display: block; border-radius: 6px; opacity: .6; text-decoration: none; cursor: pointer; transition: opacity .15s; }}
 .{c}__thumb:hover {{ opacity: 1; }}
 .{c}__thumb:active {{ opacity: .85; }}
 .{c}__thumb[aria-current="true"] {{ opacity: 1; outline: 2px solid #ffffff; outline-offset: 2px; }}

@@ -187,6 +187,22 @@
     ].filter(function (l) { return l !== null; }).join("\n");
   }
 
+  /* ---- Tailwind: the same CSS in Tailwind's components layer. Nothing is rewritten as utilities, so it draws exactly
+     what the preview draws; being in the layer, any utility in the markup still wins over it. */
+  function tailwind(s) {
+    var first = (s.html.match(/class="([^"\s]+)/) || [])[1] || "the-class";
+    return [
+      "/* Tailwind v4: paste into your CSS file, after @import \"tailwindcss\";",
+      "   The markup is the HTML tab, unchanged. The style sits in the components layer,",
+      "   so utilities still win: class=\"" + first + " w-full mt-4\".",
+      "   For bg-accent, text-muted and the other tokens as utilities, add tokens/tailwind.css. */",
+      "@layer components {",
+      indent(s.css, "  "),
+      "}",
+      ""
+    ].join("\n");
+  }
+
   /* ---- Prompt: the style as a brief for an AI coding assistant, so it lands in the reader's own stack and conventions */
   function prompt(s) {
     var comp = s.componentName || (window.UG && UG.componentName) || "component", js = s.script || (window.UG && UG.script);
@@ -222,11 +238,11 @@
   }
 
   window.UGFormats = {
-    react: react, tsx: reactTs, prompt: prompt, embed: embed, vue: vue, svelte: svelte, angular: angular, wc: webComponent, names: names,
+    react: react, tsx: reactTs, prompt: prompt, embed: embed, vue: vue, svelte: svelte, angular: angular, wc: webComponent, tailwind: tailwind, names: names,
     get: function (s, lang) {
-      var f = { react: react, tsx: reactTs, vue: vue, svelte: svelte, angular: angular, wc: webComponent, prompt: prompt, embed: embed }[lang];
+      var f = { tailwind: tailwind, react: react, tsx: reactTs, vue: vue, svelte: svelte, angular: angular, wc: webComponent, prompt: prompt, embed: embed }[lang];
       return f ? f(s) : lang === "css" ? s.css : s.html;
     },
-    label: { html: "HTML", css: "CSS", react: "React", tsx: "React TS", prompt: "Prompt", embed: "Embed code", vue: "Vue", svelte: "Svelte", angular: "Angular", wc: "Web component" }
+    label: { html: "HTML", css: "CSS", tailwind: "Tailwind", react: "React", tsx: "React TS", prompt: "Prompt", embed: "Embed code", vue: "Vue", svelte: "Svelte", angular: "Angular", wc: "Web component" }
   };
 })();

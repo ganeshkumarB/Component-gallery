@@ -78,7 +78,7 @@ LOOKS = [
         '.{c} { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 6px 6px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c} :is(.{c}__title, .{c}__label, .{c}__close, .{c}__step, .{c}__row dd) { color: var(--fg, #111318); }",
         ".{c} :is(.{c}__meta, .{c}__note, .{c}__row dt) { color: color-mix(in srgb, var(--fg, #111318) 66%, #757167); }",
-        ".{c} :is(.{c}__header, .{c}__footer) { border-color: var(--fg, #111318); border-width: 2px; }",
+        ".{c} :is(.{c}__header, .{c}__footer) { border-color: var(--fg, #111318); } .{c} .{c}__header { border-bottom-width: 2px; } .{c} .{c}__footer { border-top-width: 2px; }",
         ".{c}__footer { background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
         ".{c} :is(.{c}__btn, .{c}__input) { border: 2px solid var(--fg, #111318); border-radius: 0; }",
         ".{c}__input { background: var(--bg, #ffffff); color: var(--fg, #111318); }",

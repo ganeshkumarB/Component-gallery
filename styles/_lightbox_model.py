@@ -169,7 +169,7 @@ def look_css(L):
         f".{c}__form {{ display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: \"bar bar bar\" \"prev fig next\"; align-items: center; gap: calc(10px * var(--_k)) calc(8px * var(--_k)); box-sizing: border-box; min-height: 100%; margin: 0; padding: calc(12px * var(--_k)); }}",
         f".{c}__bar {{ grid-area: bar; display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }}",
         f".{c}__count {{ margin: 0; margin-inline-end: auto; color: var(--_sub); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
-        f".{c}__dl {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: inherit; font-size: 13px; font-weight: 600; text-underline-offset: 3px; }}",
+        f".{c}__dl {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; color: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}",
         f".{c}__dl:hover {{ text-decoration-thickness: 2px; }}",
         f".{c}__fig {{ grid-area: fig; display: grid; justify-items: center; gap: calc(10px * var(--_k)); min-width: 0; margin: 0; }}",
         f".{c}__stage {{ display: grid; place-items: center; width: 100%; touch-action: pan-y pinch-zoom; }}",

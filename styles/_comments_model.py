@@ -125,7 +125,7 @@ def look_css(L):
         f".{c}__when--link:focus-visible .{c}__exact {{ position: static; display: block; width: auto; height: auto; clip-path: none; white-space: normal; }}",
         # what people typed: escaped, line breaks kept, long words and links broken anywhere
         f".{c}__body {{ max-width: 68ch; margin: 2px 0 0; white-space: pre-line; overflow-wrap: anywhere; }} .{c}__body--deleted {{ color: var(--muted, #666e7b); font-style: italic; }} .{c}__comment--pending .{c}__body {{ color: var(--muted, #666e7b); }}",
-        f".{c}__mention, .{c}__link {{ border-radius: 3px; color: var(--accent, #2f62e8); font-weight: 500; text-underline-offset: 2px; }} .{c}__mention {{ font-weight: 600; text-decoration: none; }}",
+        f".{c}__mention, .{c}__link {{ border-radius: 3px; color: var(--accent, #2f62e8); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }} .{c}__mention {{ font-weight: 600; text-decoration: none; }}",
         f".{c}__mention:hover, .{c}__link:hover {{ text-decoration: underline; text-decoration-thickness: 2px; }} .{c}__mention:active, .{c}__link:active {{ color: var(--fg-hover, #2a2d36); }}",
         # actions: quiet text buttons, a More actions disclosure, the failed comment's Retry
         f".{c}__bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-block-start: calc(4px * var(--_k)); margin-inline-start: -6px; }}",

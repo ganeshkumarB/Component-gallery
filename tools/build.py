@@ -744,6 +744,7 @@ def code_dialog():
     <div class="code__tabs" role="tablist" aria-label="Language">
       <button class="code__tab" type="button" role="tab" aria-selected="true" data-lang="html">HTML</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="css">CSS</button>
+      <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="tailwind">Tailwind</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="react">React</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="tsx">React TS</button>
       <button class="code__tab" type="button" role="tab" aria-selected="false" data-lang="vue">Vue</button>

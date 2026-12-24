@@ -375,6 +375,7 @@ def page(comp, comps, B):
             <div class="insp__tabs" role="tablist" aria-label="Code">
               <button type="button" role="tab" id="insp-tab-html" aria-selected="true" aria-controls="insp-code" data-lang="html">HTML</button>
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
+              <button type="button" role="tab" id="insp-tab-tailwind" aria-selected="false" aria-controls="insp-code" data-lang="tailwind" tabindex="-1">Tailwind</button>
               <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
               <button type="button" role="tab" id="insp-tab-tsx" aria-selected="false" aria-controls="insp-code" data-lang="tsx" tabindex="-1">React TS</button>
               <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>

@@ -90,10 +90,41 @@
     var url = location.origin + location.pathname + "?s=" + UGSaved.list().join(",");
     UGCopy.copy(url, function () { UGCopy.flash(e.currentTarget || q("[data-coll-share]")); UGCopy.say("Share link copied · " + UGSaved.list().length + " styles"); });
   });
+  /* ---- one CSS file with no rule twice. A style's CSS is cut into its top-level rules (a whole @media or @keyframes
+     block counts as one); a rule already written by an earlier style is left out, so the first copy keeps its place
+     in the cascade. Compared with spaces collapsed, nothing else: two rules that differ in any value both stay. */
+  function rules(css) {
+    var out = [], depth = 0, cur = "", str = "", i = 0, n = css.length, c, j;
+    for (; i < n; i++) {
+      c = css[i];
+      if (str) { cur += c; if (c === "\\") { cur += css[++i] || ""; } else if (c === str) str = ""; continue; }
+      if (c === '"' || c === "'") { str = c; cur += c; continue; }
+      if (c === "/" && css[i + 1] === "*") { j = css.indexOf("*/", i + 2); j = j < 0 ? n : j + 2; cur += css.slice(i, j); i = j - 1; continue; }
+      cur += c;
+      if (c === "{") depth++;
+      else if (c === "}") { depth--; if (depth <= 0) { depth = 0; if (cur.trim()) out.push(cur.trim()); cur = ""; } }
+      else if (c === ";" && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ""; }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function oneFile(list) { /* → { parts: { key: css }, dropped: n } */
+    var seen = {}, dropped = 0, parts = {};
+    list.forEach(function (k) {
+      parts[k] = rules(UG.styles[k].css).filter(function (r) {
+        var id = r.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+        if (!id) return true;
+        if (seen[id]) { dropped++; return false; }
+        seen[id] = true; return true;
+      }).join("\n");
+    });
+    return { parts: parts, dropped: dropped };
+  }
   q("[data-coll-css]").addEventListener("click", function () {
-    var list = keys().filter(function (k) { return UG.styles[k]; });
-    var css = "/* " + list.length + " styles from UI Gallery · " + location.origin + location.pathname + "\n   Add tokens.css for light and dark; every value has a fallback. */\n\n" +
-      list.map(function (k) { return "/* " + UG.styles[k].componentName + " · " + UG.styles[k].name + " */\n" + UG.styles[k].css.trim() + "\n"; }).join("\n");
+    var list = keys().filter(function (k) { return UG.styles[k]; }), one = oneFile(list);
+    var css = "/* " + list.length + " styles from UI Gallery · " + location.origin + location.pathname + "\n   Add tokens.css for light and dark; every value has a fallback." +
+      (one.dropped ? "\n   " + one.dropped + (one.dropped === 1 ? " rule" : " rules") + " shared by two of these styles " + (one.dropped === 1 ? "is" : "are") + " written once." : "") + " */\n\n" +
+      list.map(function (k) { return "/* " + UG.styles[k].componentName + " · " + UG.styles[k].name + " */\n" + one.parts[k] + "\n"; }).join("\n");
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([css], { type: "text/css" })); a.download = "ui-gallery-collection.css";
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     UGCopy.say("Downloaded the CSS of " + list.length + " styles");
@@ -123,6 +154,7 @@
   function systemFiles(list) {
     var by = {}, order = [];
     list.forEach(function (k) { var c = UG.styles[k].componentName; if (!by[c]) { by[c] = []; order.push(c); } by[c].push(k); });
+    var one = oneFile(order.reduce(function (a, c) { return a.concat(by[c]); }, []));
     var scriptNames = [];
     list.forEach(function (k) { var s = UG.styles[k].script; if (s && scriptNames.indexOf(s) < 0) scriptNames.push(s); });
     var gallery = new URL(root, location.href).href;
@@ -134,7 +166,7 @@
         files.push({ name: P + "tokens.css", text: tokens });
         if (tokensJson) files.push({ name: P + "tokens.json", text: tokensJson });
         files.push({ name: P + "styles.css", text: "/* Your UI system: " + list.length + " styles from UI Gallery. Link tokens.css first. */\n\n" +
-          order.map(function (c) { return "/* ==== " + c + " ==== */\n\n" + by[c].map(function (k) { return "/* " + UG.styles[k].name + " */\n" + UG.styles[k].css.trim() + "\n"; }).join("\n"); }).join("\n") });
+          order.map(function (c) { return "/* ==== " + c + " ==== */\n\n" + by[c].map(function (k) { return "/* " + UG.styles[k].name + " */\n" + one.parts[k] + "\n"; }).join("\n"); }).join("\n") });
         list.forEach(function (k) { var p = k.split(":"); files.push({ name: P + "components/" + p[0] + "/" + p[1] + ".html", text: UG.styles[k].html.trim() + "\n" }); });
         var shipped = [];
         scriptNames.forEach(function (n, i) { if (js[i] != null) { files.push({ name: P + "js/" + n, text: js[i] }); shipped.push(n); } });
@@ -200,6 +232,6 @@
   });
   /* another tab changed the list: redraw, unless a clear is waiting for its undo */
   window.addEventListener("storage", function (e) { if (e.key === "ug-saved" && !isShared && !before) draw(); });
-  window.UGSystem = { files: systemFiles, zip: zip };
+  window.UGSystem = { files: systemFiles, zip: zip, oneFile: oneFile, rules: rules };
   draw();
 })();

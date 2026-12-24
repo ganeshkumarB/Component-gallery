@@ -215,7 +215,7 @@ _add("sidenav", "spotlight", "Spotlight rail", ["dark", "icons", "rail", "compac
 </nav>''',
      f'''.{b} {{ {ROOT} box-sizing: border-box; width: max-content; padding: 9px; border-radius: 16px; {PLAIN} box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .55); }}
 .{b}__list {{ display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }}
-.{b}__link {{ display: grid; place-items: center; box-sizing: border-box; width: 40px; height: 40px; border: 1px solid transparent; border-radius: 10px; color: #8f8f99; transition: background-color .15s, color .15s; }}
+.{b}__link {{ display: grid; place-items: center; box-sizing: border-box; width: 40px; height: 40px; border: 1px solid transparent; border-radius: 10px; color: #8f8f99; text-decoration: none; transition: background-color .15s, color .15s; }}
 .{b}__link:hover {{ background: rgba(255, 255, 255, .07); color: #fff; }}
 .{b}__link[aria-current="page"] {{ {SOLID} box-shadow: 0 8px 18px -6px {mix(60)}; }}
 .{b}__link:focus-visible {{ outline: 2px solid {AT}; outline-offset: 2px; }}''',

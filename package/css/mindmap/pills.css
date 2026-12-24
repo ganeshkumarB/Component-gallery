@@ -1,0 +1,56 @@
+/* UI Gallery · Mind maps · Soft pills · https://gallery.ganeshuxcraft.in/mindmap/#look-pills */
+.mind-pills { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_rule: color-mix(in srgb, var(--muted, #666e7b) 84%, var(--bg, #ffffff)); --_ring: var(--accent, #2f62e8); --_l: 1.5px; --_x: 26px; --_c: 112px; --_in: 4px; --_p: calc(10px * var(--_k)); --_row: max(36px, calc(36px * var(--_k))); container-type: inline-size; box-sizing: border-box; width: 560px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.mind-pills__scroll { position: relative; box-sizing: border-box; padding: var(--_in); color: var(--_fg); } .mind-pills__scroll[tabindex] { overflow-x: auto; overscroll-behavior-x: contain; }
+.mind-pills__scroll:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.mind-pills__map { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mind-pills__topic { position: relative; z-index: 1; display: block; box-sizing: border-box; justify-self: start; min-width: 0; max-width: 100%; padding: calc(12px * var(--_k)) 14px; font-size: 16px; hyphens: auto; hyphenate-limit-chars: 10; font-weight: 600; line-height: 21px; overflow-wrap: anywhere; } .mind-pills__word, .mind-pills__sub { display: block; } .mind-pills__sub { margin-block-start: 2px; color: var(--_mut); font-size: 12px; font-weight: 400; line-height: 16px; }
+.mind-pills__branches, .mind-pills__ideas, .mind-pills__more { margin: 0; padding: 0; list-style: none; } .mind-pills__branch, .mind-pills__idea { min-width: 0; }
+.mind-pills__node { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; } .mind-pills__ideas { justify-self: stretch; min-width: 0; } .mind-pills__ideas[hidden] { display: none; }
+.mind-pills__head { display: inline-grid; grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); align-items: center; align-content: center; box-sizing: border-box; max-width: 100%; min-height: var(--_row); margin: 0; padding: 4px 8px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: inherit; font: inherit; font-weight: 600; text-align: inherit; overflow-wrap: anywhere; }
+.mind-pills__toggle { cursor: pointer; transition: background-color .15s; } .mind-pills__chev { display: block; grid-area: 1 / 2; margin-inline-start: 6px; color: var(--_mut); transition: rotate .15s; }
+.mind-pills__toggle:hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); }
+.mind-pills__toggle:active { translate: 0 1px; }
+.mind-pills__toggle:focus-visible, .mind-pills__text:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.mind-pills__toggle[aria-expanded="false"] .mind-pills__chev { rotate: calc(-90deg * var(--_fx, 1)); } .mind-pills__toggle[aria-expanded="false"]:dir(rtl) .mind-pills__chev { rotate: calc(90deg * var(--_fx, 1)); }
+.mind-pills__count { grid-area: 2 / 1 / auto / -1; color: var(--_mut); font-size: 13px; font-weight: 400; line-height: 18px; } .mind-pills__count[hidden] { display: none; }
+.mind-pills__text { display: flex; align-items: center; box-sizing: border-box; min-height: var(--_row); padding: 4px 8px; border-radius: calc(8px * var(--rounding, 1)); color: var(--_mut); text-decoration: none; overflow-wrap: anywhere; transition: background-color .15s, color .15s; }
+.mind-pills__text[href]:not([aria-current="true"]):hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }
+.mind-pills__text[aria-current="true"] { color: var(--_fg); font-weight: 600; }
+.mind-pills__more { padding-inline-start: 14px; font-size: 13px; } .mind-pills__more .mind-pills__text { font-size: inherit; }
+.mind-pills__none { display: grid; justify-items: start; gap: calc(12px * var(--_k)); } .mind-pills__empty { margin: 0; color: var(--_mut); overflow-wrap: anywhere; } .mind-pills__status { margin: 8px 0 0; padding-inline: 4px; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.mind-pills__bone { display: block; width: var(--_b, 72px); max-width: 100%; height: 10px; border-radius: calc(5px * var(--rounding, 1)); background: currentColor; opacity: .28; }
+@container (width < 400px) {
+.mind-pills__branch { position: relative; padding-block-start: var(--_p); padding-inline-start: 28px; }
+.mind-pills__branch::before { content: ""; position: absolute; box-sizing: border-box; inset-block-start: 0; inset-inline-start: 10px; width: 14px; height: calc(var(--_p) + var(--_row) / 2); border: 0 solid var(--_rule); border-block-end-width: var(--_l); border-inline-start-width: var(--_l); border-end-start-radius: calc(8px * var(--rounding, 1)); }
+.mind-pills__branch:not(:last-child)::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 10px; border-inline-start: var(--_l) solid var(--_rule); }
+}
+.mind-pills__topic { border: 1px solid transparent; border-radius: calc(24px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); --_mut: var(--on-accent, #ffffff); }
+.mind-pills__head { padding-inline: 12px; border: 1px solid transparent; border-radius: calc(18px * var(--rounding, 1)); background: color-mix(in srgb, var(--accent, #2f62e8) 13%, var(--bg, #ffffff)); --_mut: color-mix(in srgb, var(--fg, #111318) 82%, var(--bg, #ffffff)); }
+.mind-pills__toggle:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 24%, var(--bg, #ffffff)); }
+.mind-pills__text { width: fit-content; max-width: 100%; padding-inline: 12px; border: 1px solid transparent; border-radius: calc(18px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--_fg); }
+.mind-pills__text[aria-current="true"] { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.mind-pills__ideas { padding-inline-start: 26px; } .mind-pills__idea { position: relative; padding-block-start: 6px; }
+.mind-pills__idea::before { content: ""; position: absolute; box-sizing: border-box; inset-block-start: 0; inset-inline-start: -12px; width: 12px; height: calc(6px + var(--_row) / 2); border: 0 solid var(--_rule); border-block-end-width: var(--_l); border-inline-start-width: var(--_l); border-end-start-radius: calc(10px * var(--rounding, 1)); scale: var(--_fx, 1) 1; }
+.mind-pills__idea:not(:last-child)::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: -12px; border-inline-start: var(--_l) solid var(--_rule); }
+.mind-pills--wide { width: 100%; max-width: 880px; }
+@container (width >= 400px) {
+.mind-pills__branch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: var(--_p); }
+.mind-pills__branch--start { --_fx: -1; text-align: end; } .mind-pills__branch--start .mind-pills__node { justify-items: end; } .mind-pills__branch--start .mind-pills__head { grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content); } .mind-pills__branch--start .mind-pills__name { grid-area: 1 / 3; } .mind-pills__branch--start .mind-pills__chev { margin-inline: 0 6px; } .mind-pills__branch--start .mind-pills__text { justify-content: flex-end; } .mind-pills__branch--start .mind-pills__more { padding-inline: 0 14px; }
+.mind-pills__map { align-items: center; } .mind-pills__map .mind-pills__topic { grid-area: 1 / 1; justify-self: center; width: var(--_c); padding-inline: 10px; text-align: center; }
+.mind-pills__branches { grid-area: 1 / 1; display: grid; grid-template: repeat(var(--_rows), 1fr) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; column-gap: calc(var(--_c) + 2 * var(--_x)); }
+.mind-pills__branch { grid-area: span var(--_s, 1) / 2; } .mind-pills__branch--start { grid-column: 1; }
+.mind-pills__branch { --_j: 50%; --_h: calc(var(--_d) * 50%); }
+.mind-pills__branch::before, .mind-pills__branch::after { content: ""; position: absolute; box-sizing: border-box; width: calc((var(--_x) + var(--_l)) / 2); height: calc(var(--_h) + var(--_l) / 2); border: 0 solid var(--_rule); scale: var(--_fx, 1) var(--_fy, 1); pointer-events: none; }
+.mind-pills__branch::before { inset-block-start: calc(var(--_j) - var(--_l) / 2); inset-inline-start: calc((var(--_x) + var(--_l)) / -2); border-block-start-width: var(--_l); border-inline-start-width: var(--_l); border-start-start-radius: 100%; }
+.mind-pills__branch::after { inset-block-start: calc(var(--_j) + var(--_h)); inset-inline-start: calc(-1 * var(--_x)); border-block-end-width: var(--_l); border-inline-end-width: var(--_l); border-end-end-radius: 100%; }
+.mind-pills__branch--start::before { inset-inline: auto calc((var(--_x) + var(--_l)) / -2); } .mind-pills__branch--start::after { inset-inline: auto calc(-1 * var(--_x)); }
+.mind-pills__branch--down { --_fy: -1; } .mind-pills__branch--down::before { inset-block: auto calc(100% - var(--_j) - var(--_l) / 2); } .mind-pills__branch--down::after { inset-block: auto calc(100% - var(--_j) + var(--_h)); }
+.mind-pills__branch { --_j: calc(var(--_p) + var(--_row) / 2); --_h: calc((var(--_d) + .5) * 50% - var(--_j) / 2); align-items: start; } .mind-pills__branch--down { --_h: calc((var(--_d) - .5) * 50% + var(--_j) / 2); }
+.mind-pills__branch--start .mind-pills__text { margin-inline-start: auto; }
+.mind-pills__branch::before { border-start-start-radius: calc(10px * var(--rounding, 1)); } .mind-pills__branch::after { border-end-end-radius: calc(10px * var(--rounding, 1)); }
+.mind-pills__branch--start .mind-pills__ideas { padding-inline: 0 26px; } .mind-pills__branch--start .mind-pills__idea::before, .mind-pills__branch--start .mind-pills__idea:not(:last-child)::after { inset-inline: auto -12px; }
+.mind-pills--wide .mind-pills__map { --_x: 44px; --_c: 132px; min-width: 760px; }
+}
+@media (pointer: coarse) { .mind-pills { --_row: 44px; } }
+@media (prefers-reduced-motion: reduce) { .mind-pills__toggle, .mind-pills__chev, .mind-pills__text { transition: none; } .mind-pills__toggle:active { translate: none; } }
+@media (forced-colors: active) { .mind-pills__text[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .mind-pills__scroll:focus-visible, .mind-pills__toggle:focus-visible, .mind-pills__text:focus-visible { outline-color: Highlight; } .mind-pills__bone { background: GrayText; opacity: 1; } }

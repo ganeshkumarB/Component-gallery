@@ -1,0 +1,47 @@
+/* UI Gallery · Mind maps · Brutalist spine · https://gallery.ganeshuxcraft.in/mindmap/#look-brutalist */
+.mind-brutalist { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_rule: color-mix(in srgb, var(--muted, #666e7b) 84%, var(--bg, #ffffff)); --_ring: var(--accent, #2f62e8); --_l: 1.5px; --_x: 26px; --_c: 112px; --_in: 4px; --_p: calc(10px * var(--_k)); --_row: max(36px, calc(36px * var(--_k))); container-type: inline-size; box-sizing: border-box; width: 560px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; --_in: 16px; --_mut: var(--fg, #111318); --_rule: var(--fg, #111318); --_l: 2px; --_x: 20px; --_p: calc(16px * var(--_k)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.mind-brutalist__scroll { position: relative; box-sizing: border-box; padding: var(--_in); color: var(--_fg); } .mind-brutalist__scroll[tabindex] { overflow-x: auto; overscroll-behavior-x: contain; }
+.mind-brutalist__scroll:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.mind-brutalist__map { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mind-brutalist__topic { position: relative; z-index: 1; display: block; box-sizing: border-box; justify-self: start; min-width: 0; max-width: 100%; padding: calc(12px * var(--_k)) 14px; font-size: 16px; hyphens: auto; hyphenate-limit-chars: 10; font-weight: 600; line-height: 21px; overflow-wrap: anywhere; } .mind-brutalist__word, .mind-brutalist__sub { display: block; } .mind-brutalist__sub { margin-block-start: 2px; color: var(--_mut); font-size: 12px; font-weight: 400; line-height: 16px; }
+.mind-brutalist__branches, .mind-brutalist__ideas, .mind-brutalist__more { margin: 0; padding: 0; list-style: none; } .mind-brutalist__branch, .mind-brutalist__idea { min-width: 0; }
+.mind-brutalist__node { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; } .mind-brutalist__ideas { justify-self: stretch; min-width: 0; } .mind-brutalist__ideas[hidden] { display: none; }
+.mind-brutalist__head { display: inline-grid; grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); align-items: center; align-content: center; box-sizing: border-box; max-width: 100%; min-height: var(--_row); margin: 0; padding: 4px 8px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: inherit; font: inherit; font-weight: 600; text-align: inherit; overflow-wrap: anywhere; }
+.mind-brutalist__toggle { cursor: pointer; transition: background-color .15s; } .mind-brutalist__chev { display: block; grid-area: 1 / 2; margin-inline-start: 6px; color: var(--_mut); transition: rotate .15s; }
+.mind-brutalist__toggle:hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); }
+.mind-brutalist__toggle:active { translate: 0 1px; }
+.mind-brutalist__toggle:focus-visible, .mind-brutalist__text:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.mind-brutalist__toggle[aria-expanded="false"] .mind-brutalist__chev { rotate: calc(-90deg * var(--_fx, 1)); } .mind-brutalist__toggle[aria-expanded="false"]:dir(rtl) .mind-brutalist__chev { rotate: calc(90deg * var(--_fx, 1)); }
+.mind-brutalist__count { grid-area: 2 / 1 / auto / -1; color: var(--_mut); font-size: 13px; font-weight: 400; line-height: 18px; } .mind-brutalist__count[hidden] { display: none; }
+.mind-brutalist__text { display: flex; align-items: center; box-sizing: border-box; min-height: var(--_row); padding: 4px 8px; border-radius: calc(8px * var(--rounding, 1)); color: var(--_mut); text-decoration: none; overflow-wrap: anywhere; transition: background-color .15s, color .15s; }
+.mind-brutalist__text[href]:not([aria-current="true"]):hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }
+.mind-brutalist__text[aria-current="true"] { color: var(--_fg); font-weight: 600; }
+.mind-brutalist__more { padding-inline-start: 14px; font-size: 13px; } .mind-brutalist__more .mind-brutalist__text { font-size: inherit; }
+.mind-brutalist__none { display: grid; justify-items: start; gap: calc(12px * var(--_k)); } .mind-brutalist__empty { margin: 0; color: var(--_mut); overflow-wrap: anywhere; } .mind-brutalist__status { margin: 8px 0 0; padding-inline: 4px; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.mind-brutalist__bone { display: block; width: var(--_b, 72px); max-width: 100%; height: 10px; border-radius: calc(5px * var(--rounding, 1)); background: currentColor; opacity: .28; }
+@container (width < 400px) {
+.mind-brutalist__branch { position: relative; padding-block-start: var(--_p); padding-inline-start: 28px; }
+.mind-brutalist__branch::before { content: ""; position: absolute; box-sizing: border-box; inset-block-start: 0; inset-inline-start: 10px; width: 14px; height: calc(var(--_p) + var(--_row) / 2); border: 0 solid var(--_rule); border-block-end-width: var(--_l); border-inline-start-width: var(--_l); border-end-start-radius: calc(8px * var(--rounding, 1)); }
+.mind-brutalist__branch:not(:last-child)::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 10px; border-inline-start: var(--_l) solid var(--_rule); }
+}
+.mind-brutalist__scroll { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); box-shadow: 4px 4px 0 var(--fg, #111318); }
+.mind-brutalist__topic { border: 2px solid var(--fg, #111318); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-size: 15px; text-transform: uppercase; --_mut: var(--on-accent, #ffffff); }
+.mind-brutalist__head { padding-inline: 10px; border: 1px solid transparent; border-radius: 0; background: var(--fg, #111318); color: var(--bg, #ffffff); --_mut: color-mix(in srgb, var(--bg, #ffffff) 92%, var(--fg, #111318)); }
+.mind-brutalist__toggle:hover { background: var(--fg-hover, #2a2d36); }
+.mind-brutalist__text { border: 2px solid transparent; border-radius: 0; }
+.mind-brutalist__text[href]:not([aria-current="true"]):hover { border-color: var(--_fg); background: none; }
+.mind-brutalist__text[aria-current="true"] { border-color: var(--_fg); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.mind-brutalist--wide { width: 100%; max-width: 880px; }
+@container (width >= 400px) {
+.mind-brutalist__branch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: var(--_p); }
+.mind-brutalist__branch--start { --_fx: -1; text-align: end; } .mind-brutalist__branch--start .mind-brutalist__node { justify-items: end; } .mind-brutalist__branch--start .mind-brutalist__head { grid-template-columns: minmax(0, 1fr) auto minmax(0, max-content); } .mind-brutalist__branch--start .mind-brutalist__name { grid-area: 1 / 3; } .mind-brutalist__branch--start .mind-brutalist__chev { margin-inline: 0 6px; } .mind-brutalist__branch--start .mind-brutalist__text { justify-content: flex-end; } .mind-brutalist__branch--start .mind-brutalist__more { padding-inline: 0 14px; }
+.mind-brutalist__map { justify-items: center; } .mind-brutalist__map .mind-brutalist__topic { justify-self: center; text-align: center; }
+.mind-brutalist__branches { justify-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(2 * var(--_x)); } .mind-brutalist__branch { align-items: start; padding-block-end: 0; }
+.mind-brutalist__branch::before { content: ""; position: absolute; inset-block-start: calc(var(--_p) + (var(--_row) - var(--_l)) / 2); inset-inline-start: calc(-1 * var(--_x)); width: var(--_x); border-block-start: var(--_l) solid var(--_rule); } .mind-brutalist__branch--start::before { inset-inline: auto calc(-1 * var(--_x)); }
+.mind-brutalist__branch--start::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: calc(-1 * var(--_x) - var(--_l) / 2); border-inline-start: var(--_l) solid var(--_rule); }
+.mind-brutalist__branch--start:nth-last-child(-n+2)::after { inset-block-end: auto; height: calc(var(--_p) + (var(--_row) + var(--_l)) / 2); }
+.mind-brutalist--wide .mind-brutalist__map { --_x: 44px; --_c: 132px; min-width: 760px; }
+}
+@media (pointer: coarse) { .mind-brutalist { --_row: 44px; } }
+@media (prefers-reduced-motion: reduce) { .mind-brutalist__toggle, .mind-brutalist__chev, .mind-brutalist__text { transition: none; } .mind-brutalist__toggle:active { translate: none; } }
+@media (forced-colors: active) { .mind-brutalist__text[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .mind-brutalist__scroll:focus-visible, .mind-brutalist__toggle:focus-visible, .mind-brutalist__text:focus-visible { outline-color: Highlight; } .mind-brutalist__bone { background: GrayText; opacity: 1; } }

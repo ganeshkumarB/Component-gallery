@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -79,6 +79,26 @@ COMPLETE = {
         states={"default", "hover", "focus", "done", "late", "today", "empty", "loading"},
         edges={"table-semantics", "dates-as-text", "status-not-colour", "today-marker", "milestones", "dependencies", "groups",
                "long-task-name", "many-tasks", "scroll-region", "print", "narrow", "translation", "rtl", "forced-colors"},
+    ),
+    "orgchart": dict(
+        states={"default", "hover", "focus", "selected", "collapsed", "vacant", "empty", "loading"},
+        edges={"nested-lists", "reports-count", "collapse", "keyboard", "dotted-line", "vacancy", "many-reports", "deep-levels",
+               "long-name", "no-photo", "scroll-region", "print", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "mindmap": dict(
+        states={"default", "hover", "focus", "selected", "collapsed", "empty", "loading"},
+        edges={"nested-lists", "reading-order", "two-sides", "branch-not-colour", "collapse", "keyboard", "long-topic", "many-branches",
+               "deep-levels", "scroll-region", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "weather": dict(
+        states={"default", "hover", "focus", "night", "warning", "stale", "error", "loading"},
+        edges={"units", "condition-as-text", "missing-data", "stale-data", "no-location", "extreme-values", "rain-chance", "time-zone",
+               "hourly-scroll", "severe-warning", "long-place", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "mappins": dict(
+        states={"default", "hover", "focus", "selected", "cluster", "empty", "error", "loading"},
+        edges={"list-alternative", "pin-names", "status-not-colour", "clusters", "overlap", "edge-of-map", "keyboard", "focus-return",
+               "bring-your-map", "many-places", "contrast-on-map", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
     ),
     "cart": dict(
         states={"default", "hover", "focus", "updating", "removed", "empty", "error", "loading"},

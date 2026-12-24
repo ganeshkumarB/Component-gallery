@@ -59,8 +59,8 @@ def _frame(c, poster, title, muted=False, cue=""):
     """The picture: the stand-in drawing, the <video> (no src: add yours), and the lines video.js shows in it."""
     line = f'<p class="{c}__cue" data-cue="{cue}" hidden></p>' if cue else ""
     return (f'<div class="{c}__frame">{poster}<video class="{c}__media" controls{" muted" if muted else ""} playsinline preload="metadata" aria-label="{title}"></video>{line}'
-            f'<p class="{c}__wait" hidden>Buffering…</p><div class="{c}__error" hidden><p class="{c}__error-text">This video didn\'t load. Check your connection and try again.</p>'
-            f'<button class="{c}__retry" type="button">Retry</button></div></div>')
+            f'<p class="{c}__wait" hidden>Buffering…</p><div class="{c}__fail" hidden><p class="{c}__error" id="{c}-error">This video didn\'t load. Check your connection and try again.</p>'
+            f'<button class="{c}__retry" type="button" aria-describedby="{c}-error">Retry</button></div></div>')
 
 
 def _play(c):
@@ -91,16 +91,16 @@ def _pic(c, ratio="16 / 9"):
         f".{c}:dir(rtl) {{ --_to: to left; }}",
         f".{c}__frame {{ position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: {ratio}; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }}",
         f".{c}__poster, .{c}__media {{ position: absolute; inset: 0; width: 100%; height: 100%; }}",
-        f".{c}__wait, .{c}__error {{ grid-area: 1 / 1; z-index: 1; margin: 0; font-size: 13px; line-height: 18px; }}",
+        f".{c}__wait, .{c}__fail {{ grid-area: 1 / 1; z-index: 1; margin: 0; font-size: 13px; line-height: 18px; }}",
         f".{c}__wait {{ display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; }} "
         f'.{c}__wait::before {{ content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: {c}-spin .8s linear infinite; }}',
         f"@keyframes {c}-spin {{ to {{ rotate: 1turn; }} }}",
-        f".{c}__error {{ display: grid; justify-items: center; gap: 10px; padding: 14px; text-align: center; }} .{c}__error-text {{ max-width: 34ch; margin: 0; }}",
+        f".{c}__fail {{ display: grid; justify-items: center; gap: 10px; padding: 14px; text-align: center; }} .{c}__error {{ max-width: 34ch; margin: 0; }}",
         f".{c}__retry {{ box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 14px; border: 1px solid #ffffff; border-radius: 8px; background: transparent; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }}",
         f".{c}__retry:hover {{ background: rgba(255, 255, 255, .16); }}",
         f".{c}__retry:focus-visible {{ outline: 2px solid #ffffff; outline-offset: 2px; }}",
         f'.{c}[data-state="error"] .{c}__poster {{ opacity: .2; }}',
-        f".{c}__bar[hidden], .{c}__cue[hidden], .{c}__wait[hidden], .{c}__error[hidden], .{c}__btn[hidden], .{c}__ico[hidden] {{ display: none; }}",
+        f".{c}__bar[hidden], .{c}__cue[hidden], .{c}__wait[hidden], .{c}__fail[hidden], .{c}__btn[hidden], .{c}__ico[hidden] {{ display: none; }}",
         f".{c}__live {{ {_HIDE} }}",
     ]
 

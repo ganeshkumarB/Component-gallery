@@ -68,14 +68,14 @@ def _date_split():
     def part(cap, ph, n, pat, ac):
         mod = f" {b}__part--year" if n == 4 else ""
         return (f'<label class="{b}__part{mod}"><span class="{b}__cap">{cap}</span><input class="{b}__input" type="text" inputmode="numeric" '
-                f'autocomplete="{ac}" placeholder="{ph}" maxlength="{n}" pattern="{pat}" required></label>')
+                f'autocomplete="{ac}" placeholder="{ph}" maxlength="{n}" pattern="{pat}" required aria-describedby="{b}-error"></label>')
 
     sep = f'<span class="{b}__sep" aria-hidden="true">/</span>'
     parts = [part("Day", "DD", 2, "(0?[1-9]|[12][0-9]|3[01])", "bday-day"), part("Month", "MM", 2, "(0?[1-9]|1[0-2])", "bday-month"),
              part("Year", "YYYY", 4, "(19|20)[0-9][0-9]", "bday-year")]
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Date of birth</legend>\n  <div class="{b}__box">\n    '
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Date of birth</legend>\n  <div class="{b}__box">\n    '
             + f"\n    {sep}\n    ".join(parts) + f'\n    {_svg(f"{b}__done", CHECK, 18)}\n  </div>\n'
-            f'  <p class="{b}__hint">For example, 27 03 1994.</p>\n  <p class="{b}__error">Enter a real date, like 27 03 1994.</p>\n</fieldset>')
+            f'  <p class="{b}__hint" id="{b}-hint">For example, 27 03 1994.</p>\n  <p class="{b}__error" id="{b}-error">Enter a real date, like 27 03 1994.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 300px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
@@ -102,7 +102,7 @@ def _date_split():
 .~__box:has(.~__input:disabled) { border-style: dashed; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .~__done, .~__box:not(:has(.~__input:invalid)) .~__done { transition: none; } }''', b)
     return _style("split-field", "Split field", ["typed", "known-date", "fields", "validation"], html, css,
-                  "Day, month and year typed apart, for dates people know by heart: no calendar to page through. Each part checks itself as you leave it, and a tick shows once all three hold a real value. The error text is shown by CSS; set aria-invalid and aria-describedby where you validate in script.")
+                  "Day, month and year typed apart, for dates people know by heart: no calendar to page through. Each part checks itself as you leave it, and a tick shows once all three hold a real value. The group is described by its hint and each part by the error text, which CSS shows; set aria-invalid where you validate in script.")
 
 
 def _date_stay():
@@ -112,9 +112,9 @@ def _date_stay():
         return (f'<label class="{b}__half"><span class="{b}__cap">{cap}</span>'
                 f'<input class="{b}__input" type="date" value="{v}" min="2026-06-01" required></label>')
 
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Your stay</legend>\n  <div class="{b}__box">\n    {half("Check in", "2026-06-12")}\n'
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Your stay</legend>\n  <div class="{b}__box">\n    {half("Check in", "2026-06-12")}\n'
             f'    <span class="{b}__arrow" aria-hidden="true">{_svg(f"{b}__tip", ARROW, 14)}</span>\n    {half("Check out", "2026-06-15")}\n  </div>\n'
-            f'  <p class="{b}__hint">Check in from 3 pm, check out by 11 am.</p>\n</fieldset>')
+            f'  <p class="{b}__hint" id="{b}-hint">Check in from 3 pm, check out by 11 am.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 340px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
@@ -150,9 +150,9 @@ def _date_months():
         attr = " checked" if i == 4 else (" disabled" if i > 5 else "")
         cells.append(f'<label class="{b}__m{now}"><input class="{b}__input" type="radio" name="{b}" aria-label="{n}"{attr}><span class="{b}__chip">{n[:3]}</span></label>')
     years = "".join(f'<option{" selected" if y == 2026 else ""}>{y}</option>' for y in (2024, 2025, 2026))
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Statement month</legend>\n  <div class="{b}__panel">\n'
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Statement month</legend>\n  <div class="{b}__panel">\n'
             f'    <label class="{b}__year"><span class="{b}__sr">Year</span><select class="{b}__select">{years}</select>{_svg(f"{b}__caret", CARET, 14)}</label>\n'
-            f'    <div class="{b}__grid">\n      ' + "\n      ".join(cells) + f'\n    </div>\n  </div>\n  <p class="{b}__hint">The dot marks this month. Later months have no statement yet.</p>\n</fieldset>')
+            f'    <div class="{b}__grid">\n      ' + "\n      ".join(cells) + f'\n    </div>\n  </div>\n  <p class="{b}__hint" id="{b}-hint">The dot marks this month. Later months have no statement yet.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 280px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
@@ -188,15 +188,15 @@ def _time_digital():
 
     def num(name, v, pat):
         return (f'<label class="{b}__part"><span class="{b}__sr">{name}</span><input class="{b}__num" type="text" inputmode="numeric" '
-                f'maxlength="2" pattern="{pat}" value="{v}" required></label>')
+                f'maxlength="2" pattern="{pat}" value="{v}" required aria-describedby="{b}-error"></label>')
 
     def opt(t, on):
         return f'<label class="{b}__opt"><input class="{b}__input" type="radio" name="{b}"{" checked" if on else ""}><span class="{b}__tag">{t}</span></label>'
 
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Alarm</legend>\n  <div class="{b}__row">\n    {num("Hour", "07", "(0?[1-9]|1[0-2])")}\n'
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Alarm</legend>\n  <div class="{b}__row">\n    {num("Hour", "07", "(0?[1-9]|1[0-2])")}\n'
             f'    <span class="{b}__colon" aria-hidden="true">:</span>\n    {num("Minute", "30", "[0-5][0-9]")}\n'
             f'    <span class="{b}__ampm" role="radiogroup" aria-label="AM or PM">{opt("AM", True)}{opt("PM", False)}</span>\n  </div>\n'
-            f'  <p class="{b}__hint">Rings on weekdays.</p>\n  <p class="{b}__error">Use an hour from 1 to 12 and minutes from 00 to 59.</p>\n</fieldset>')
+            f'  <p class="{b}__hint" id="{b}-hint">Rings on weekdays.</p>\n  <p class="{b}__error" id="{b}-error">Use an hour from 1 to 12 and minutes from 00 to 59.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 290px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 8px; padding: 0; font-weight: 600; }
@@ -241,9 +241,9 @@ def _time_parts():
         chips = "".join(f'<label class="{b}__slot"><input class="{b}__input" type="radio" name="{b}-time"{a}><span class="{b}__chip">{t}'
                         f'{f"<span class={chr(34)}{b}__sr{chr(34)}>, booked</span>" if "disabled" in a else ""}</span></label>' for t, a in slots)
         groups.append(f'  <div class="{b}__slots {b}__slots--{k}" role="radiogroup" aria-label="{n} times">{chips}</div>')
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Appointment, Thu 18 Jun</legend>\n'
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Appointment, Thu 18 Jun</legend>\n'
             f'  <div class="{b}__parts" role="radiogroup" aria-label="Part of the day"><span class="{b}__glide" aria-hidden="true"></span>{tabs}</div>\n'
-            + "\n".join(groups) + f'\n  <p class="{b}__hint">40 minutes, in your time zone (UTC+5:30).</p>\n</fieldset>')
+            + "\n".join(groups) + f'\n  <p class="{b}__hint" id="{b}-hint">40 minutes, in your time zone (UTC+5:30).</p>\n</fieldset>')
     shown = ", ".join(f'.~:has(.~__input[value="{k}"]:checked) .~__slots--{k}' for k, *_ in parts)
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 320px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
@@ -289,8 +289,8 @@ def _time_hours():
                 f'<span class="{b}__times">{f("opens at", a)}<span class="{b}__dash" aria-hidden="true">to</span>{f("closes at", z)}</span>'
                 f'<span class="{b}__closed">Closed</span></div>')
 
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Opening hours</legend>\n  <div class="{b}__list">\n'
-            + "\n".join(row(*r) for r in rows) + f'\n  </div>\n  <p class="{b}__hint">Shown on your booking page, in your time zone.</p>\n</fieldset>')
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Opening hours</legend>\n  <div class="{b}__list">\n'
+            + "\n".join(row(*r) for r in rows) + f'\n  </div>\n  <p class="{b}__hint" id="{b}-hint">Shown on your booking page, in your time zone.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 380px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
@@ -402,10 +402,10 @@ def _select_pair():
         return (f'<label class="{b}__cell"><span class="{b}__cap">{cap}</span><select class="{b}__field" autocomplete="{ac}">{o}</select>'
                 f'{_svg(f"{b}__caret", CARET, 16)}</label>')
 
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Billing region</legend>\n  <div class="{b}__group">\n'
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Billing region</legend>\n  <div class="{b}__group">\n'
             f'    {cell("Country", "country-name", ("Australia", "Germany", "India", "United Kingdom", "United States"), "India")}\n'
             f'    {cell("State", "address-level1", ("Karnataka", "Kerala", "Maharashtra", "Tamil Nadu", "Telangana"), "Tamil Nadu")}\n  </div>\n'
-            f'  <p class="{b}__hint">Sets the tax shown on your invoices.</p>\n</fieldset>')
+            f'  <p class="{b}__hint" id="{b}-hint">Sets the tax shown on your invoices.</p>\n</fieldset>')
     css = _t('''
 .~ { box-sizing: border-box; width: min(100%, 300px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }
 .~__legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
@@ -477,7 +477,7 @@ def _slider_hist():
 {_thumb(".~__input:disabled", "cursor: not-allowed")}
 .~__scale {{ display: flex; justify-content: space-between; margin-top: 4px; color: $muted; font-size: 12px; font-variant-numeric: tabular-nums; }}
 @media (prefers-reduced-motion: reduce) {{ {_thumb(".~__input", "transition: none")} }}
-@media (forced-colors: active) {{ .~ {{ --_fill: Highlight; --_rail: CanvasText; }} .~__bar, .~__control::before {{ forced-color-adjust: none; }} .~__chart::before, .~__chart::after {{ forced-color-adjust: none; background: color-mix(in srgb, Canvas 80%, transparent); }} }}''', b)
+@media (forced-colors: active) {{ .~ {{ --_fill: Highlight; --_rail: CanvasText; }} .~__bar, .~__control::before {{ forced-color-adjust: none; }} .~__input {{ forced-color-adjust: none; }} {_thumb(".~__input", "background: Canvas")} {_thumb(".~__input:focus-visible", "box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight")} .~__chart::before, .~__chart::after {{ forced-color-adjust: none; background: color-mix(in srgb, Canvas 80%, transparent); }} }}''', b)
     return _style("histogram", "Histogram range", ["range", "two-thumbs", "distribution", "filter"], html, css,
                   "A range with two thumbs under a picture of where the results are, so people see what a narrower range costs them before they let go. The bars outside the range fade; the bars are decoration, so say the count in text too. Uses slider.js to keep the thumbs from crossing and the value in step.", js=None)
 
@@ -539,7 +539,7 @@ def _slider_stepped():
 .~__stop {{ --_t: min(1, max(var(--_b) - var(--_p), var(--_p) - var(--_b)) / 12); display: grid; justify-items: center; width: var(--_k); color: color-mix(in srgb, $fg calc(100% - var(--_t) * 100%), $muted); font-weight: calc(700 - var(--_t) * 300); }}
 .~__text {{ white-space: nowrap; }}
 @media (prefers-reduced-motion: reduce) {{ {_thumb(".~__input", "transition: none")} }}
-@media (forced-colors: active) {{ .~ {{ --_fill: Highlight; --_rail: Canvas; }} .~__control::before {{ forced-color-adjust: none; outline: 1px solid CanvasText; }} .~__control::after {{ display: none; }} }}''', b)
+@media (forced-colors: active) {{ .~ {{ --_fill: Highlight; --_rail: Canvas; }} .~__control::before {{ forced-color-adjust: none; outline: 1px solid CanvasText; }} .~__control::after {{ display: none; }} .~__input {{ forced-color-adjust: none; }} {_thumb(".~__input", "background: Canvas")} {_thumb(".~__input:focus-visible", "box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight")} }}''', b)
     return _style("stepped", "Stepped labels", ["steps", "labels", "discrete", "zoom"], html, css,
                   "Five stops with their values printed under the track; the one under the thumb goes bold, worked out in CSS from the slider's position. For a handful of fixed steps where people should see every choice. Uses slider.js for the fill and the value; add a --_p per stop.", js=None)
 
@@ -591,8 +591,8 @@ def _upload_slots():
         return (f'<label class="{b}__slot{mod}"><input class="{b}__input" type="file" accept="image/*" aria-label="{name}" required>'
                 f'{_svg(f"{b}__plus", PLUS, 20)}{_svg(f"{b}__tick", CHECK, 20)}{cap}</label>')
 
-    html = (f'<fieldset class="{b}">\n  <legend class="{b}__legend">Listing photos</legend>\n  <div class="{b}__grid">\n    {slot("Cover photo", True)}\n    '
-            + "\n    ".join(slot(f"Photo {i}") for i in range(2, 6)) + f'\n  </div>\n  <p class="{b}__hint">Up to five photos. The cover shows in search results.</p>\n</fieldset>')
+    html = (f'<fieldset class="{b}" aria-describedby="{b}-hint">\n  <legend class="{b}__legend">Listing photos</legend>\n  <div class="{b}__grid">\n    {slot("Cover photo", True)}\n    '
+            + "\n    ".join(slot(f"Photo {i}") for i in range(2, 6)) + f'\n  </div>\n  <p class="{b}__hint" id="{b}-hint">Up to five photos. The cover shows in search results.</p>\n</fieldset>')
     on = "~__slot:has(.~__input:valid)"
     css = _t(f'''
 .~ {{ box-sizing: border-box; width: min(100%, 300px); min-width: 0; margin: 0; padding: 0; border: 0; color: $fg; font-size: 14px; line-height: 1.4; }}

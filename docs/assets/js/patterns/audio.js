@@ -6,7 +6,7 @@
    <audio> element), __play (a button with data-play, data-pause and data-again: its three names), __controls, __seek
    (a range input with data-text="{now} of {total}"), __time--now, __time--left, __mute (aria-pressed), __vol (a range
    input, 0 to 100), __rate (a select of speeds), __status (role="status" with data-playing, data-paused,
-   data-buffering and data-ended), __error (holding __error-text and a __retry button) and __bar (a waveform's bars).
+   data-buffering and data-ended), __fail (holding __error and a __retry button) and __bar (a waveform's bars).
    Buttons with data-skip="-15" or data-skip="30" step by that many seconds; buttons with data-seek="130" (the
    timestamps of a transcript) play from that second. Only __media, __play, __controls and __seek are needed.
    - Nothing plays until someone presses Play. Starting one player pauses every other one on the page, and so does
@@ -20,7 +20,7 @@
    - The __status line speaks on state changes only: Playing, Paused, Buffering, Ended, or the error's text.
    - Keys are the native ones: buttons, range inputs and a select. One is added: Space on the scrubber plays and
      pauses. Nothing is listened for outside the player.
-   - An error (the file can't be loaded or played) hides the controls and shows __error; focus moves to Retry when it
+   - An error (the file can't be loaded or played) hides the controls and shows __fail; focus moves to Retry when it
      was on a control. Retry loads the source again.
    - The length shown before the file's metadata loads is the root's data-duration, in seconds.
    - No source yet: the code copied from the UI Gallery has no src, because the gallery ships no media. While the
@@ -84,7 +84,7 @@
     if (!real && !length) return null;   /* nothing to play and no length to show: the native player stays */
     var m = real ? media : demoClock(media, length);
     var now = q("time--now"), left = q("time--left"), mute = q("mute"), vol = q("vol"), rate = q("rate"), status = q("status"),
-        error = q("error"), errorText = q("error-text"), retry = q("retry"), bars = root.querySelectorAll("." + block + "__bar"),
+        error = q("fail"), errorText = q("error"), retry = q("retry"), bars = root.querySelectorAll("." + block + "__bar"),
         stamps = root.querySelectorAll("[data-seek]"), lang = langOf(root);
     var state = "", held = false, asked = false, hush = false, wait = 0;
 

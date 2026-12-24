@@ -9,7 +9,7 @@ Anatomy:  <figure class="vid-{look}" [lang] [dir] data-ug="video" data-duration=
               <video __media controls playsinline preload="metadata" [muted] aria-label>     no src: add yours
               [<p __cue data-cue hidden>]                   video.js writes the captions here
               <p __wait hidden>Buffering…</p>
-              <div __error hidden> <p __error-text> <button __retry>Retry</button> </div>
+              <div __fail hidden> <p __error> <button __retry>Retry</button> </div>
             </div>
             <div __bar hidden>                              the custom controls: video.js shows them
               <button __play data-play data-pause data-replay aria-label="Play"> <svg __ico> ×3 </button>
@@ -145,18 +145,18 @@ def look_css(L):
         # the picture: a fixed dark surface with fixed light inks on it, whatever the page's theme
         f".{c}__frame {{ position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 16 / 9; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }}",
         f".{c}__poster, .{c}__media {{ position: absolute; inset: 0; width: 100%; height: 100%; }}",
-        f".{c}__cue, .{c}__wait, .{c}__error {{ grid-area: 1 / 1; z-index: 1; margin: 0; }}",
+        f".{c}__cue, .{c}__wait, .{c}__fail {{ grid-area: 1 / 1; z-index: 1; margin: 0; }}",
         f".{c}__cue {{ align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: 4px; background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }}",
         f".{c}__wait {{ display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; font-size: 13px; }} "
         f'.{c}__wait::before {{ content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: {c}-spin .8s linear infinite; }}',
         f"@keyframes {c}-spin {{ to {{ rotate: 1turn; }} }}",
         # a failed load: the reason in words and Retry, never a silent black box; the bar steps back
-        f".{c}__error {{ display: grid; justify-items: center; gap: calc(10px * var(--_k)); padding: 16px; font-size: 13px; line-height: 18px; text-align: center; }} .{c}__error-text {{ max-width: 34ch; margin: 0; }}",
+        f".{c}__fail {{ display: grid; justify-items: center; gap: calc(10px * var(--_k)); padding: 16px; font-size: 13px; line-height: 18px; text-align: center; }} .{c}__error {{ max-width: 34ch; margin: 0; }}",
         f".{c}__retry {{ box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 14px; border: 1px solid #ffffff; border-radius: 8px; background: transparent; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }}",
         f".{c}__retry:hover {{ background: rgba(255, 255, 255, .16); }}",
         f".{c}__retry:focus-visible {{ outline: 2px solid #ffffff; outline-offset: 2px; }}",
         f'.{c}[data-state="error"] .{c}__poster {{ opacity: .2; }} .{c}[data-state="error"] .{c}__bar {{ opacity: .5; }}',
-        f".{c}__bar[hidden], .{c}__cue[hidden], .{c}__wait[hidden], .{c}__error[hidden], .{c}__btn[hidden], .{c}__ico[hidden] {{ display: none; }}",
+        f".{c}__bar[hidden], .{c}__cue[hidden], .{c}__wait[hidden], .{c}__fail[hidden], .{c}__btn[hidden], .{c}__ico[hidden] {{ display: none; }}",
         # the bar: real buttons, a native range and a native select; numbers that don't shift
         f".{c}__bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }}",
         f".{c}__play, .{c}__btn {{ flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }}",
@@ -226,7 +226,7 @@ def clock(s, long=False):
 def render(look, m, uid="video"):
     """HTML for one look in one state. m is BASE updated with the content, the state and the parts. A state other
     than the default is the markup as video.js leaves it (data-state, the button's name, the scrubber's value).
-    uid is unused (the markup needs no ids) and kept for the page's calling convention."""
+    uid names the one id the markup has: the error message's, which describes Retry. Two players on a page need two uids."""
     m = {**BASE, **m}
     c = f"vid-{look['id']}"
     state = m.get("state") or ""
@@ -255,8 +255,8 @@ def render(look, m, uid="video"):
         track = f' data-cue="{esc(m["cue"])}"' if m.get("track") else ""
         out.append(f'    <p class="{c}__cue"{track}{"" if showing else " hidden"}>{esc(m["cue"]) if showing else ""}</p>')
     out.append(f'    <p class="{c}__wait"{"" if state == "buffering" else " hidden"}>{esc(m["wait"])}</p>')
-    out.append(f'    <div class="{c}__error"{"" if state == "error" else " hidden"}><p class="{c}__error-text">{esc(m["error"])}</p>'
-               f'<button class="{c}__retry" type="button">{esc(m["retry"])}</button></div>')
+    out.append(f'    <div class="{c}__fail"{"" if state == "error" else " hidden"}><p class="{c}__error" id="{uid}-error">{esc(m["error"])}</p>'
+               f'<button class="{c}__retry" type="button" aria-describedby="{uid}-error">{esc(m["retry"])}</button></div>')
     out.append("  </div>")
     out.append(f'  <div class="{c}__bar"{" inert" if state == "error" else ""} hidden>')
     name = m["replay"] if state == "ended" else m["pause"] if on else m["play"]

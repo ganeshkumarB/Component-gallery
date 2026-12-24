@@ -18,7 +18,8 @@
       return sub(sub(sub(D.svg, "{c}", cls ? ' class="' + cls + '"' : ""), "{s}", String(size || 18)), "{p}", D.icons[name]);
     }
 
-    function render(look, m0) {
+    function render(look, m0, uid) {
+      uid = uid || "player";
       var m = Object.assign({}, D.base, look.m || {}, m0);
       var c = "aud-" + look.id;
       var title = String(m.title), d = parseInt(m.duration, 10);
@@ -64,8 +65,8 @@
       out.push("  </div>");
       out.push('  <p class="' + c + '__status" role="status" data-playing="' + esc(m.s_playing) + '" data-paused="' + esc(m.s_paused) + '" ' +
                'data-buffering="' + esc(m.s_buffering) + '" data-ended="' + esc(m.s_ended) + '"></p>');
-      out.push('  <div class="' + c + '__error" hidden>' + icon("alert", c + "__warn") + '<p class="' + c + '__error-text">' + esc(m.error) + "</p>" +
-               '<button class="' + c + '__retry" type="button">' + esc(m.retry) + "</button></div>");
+      out.push('  <div class="' + c + '__fail" hidden>' + icon("alert", c + "__warn") + '<p class="' + c + '__error" id="' + uid + '-error">' + esc(m.error) + "</p>" +
+               '<button class="' + c + '__retry" type="button" aria-describedby="' + uid + '-error">' + esc(m.retry) + "</button></div>");
       if (m.transcript_on && m.transcript && m.transcript.length) {
         out.push('  <details class="' + c + '__fold"' + (m.open ? " open" : "") + ">");
         out.push('    <summary class="' + c + '__toggle">' + esc(m.transcript_label) + icon("chev", c + "__chev", 16) + "</summary>");

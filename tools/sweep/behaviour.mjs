@@ -741,11 +741,13 @@ const CASES = {
       return { look: "tabs/closable-tabs", pass: stray === 0 && afterKey === before - 1 && focusOk && afterClick === before - 2,
         detail: "non-tab controls in the tablist " + stray + "; tabs " + before + " → Delete " + afterKey + " (focus on a tab " + focusOk + ") → × " + afterClick };
     })()`));
-    for (const id of ["water-fill", "jelly", "burst-finish"]) {
+    // water-fill and burst-finish were retired in the curation (styles/_retired.py: "= classic", "= bars"); the looks
+    // they were folded into are held to the same structure
+    for (const id of ["classic", "jelly", "bars"]) {
       await mount(pg, "stepper", id);
       out.push(await pg.evaluate(`(() => {
         const r = ${copy(0)}; const radios = r.querySelectorAll('[role="radiogroup"], input[type="radio"]').length;
-        const steps = [...r.querySelectorAll('[class$="__step"]')], cur = steps.findIndex(s => s.getAttribute("aria-current") === "step");
+        const steps = [...r.querySelectorAll('[class$="__step"]')], cur = steps.findIndex(s => s.closest('[aria-current="step"]'));   // on the step, or on the list item around it
         const done = steps.filter(s => { const sr = s.querySelector('[class$="__sr"]'); return sr && getComputedStyle(sr).display !== "none"; }).length;
         return { look: "stepper/${id}", pass: radios === 0 && r.querySelector("ol") && cur > -1 && done === cur,
           detail: "radios/radiogroups " + radios + "; list " + !!r.querySelector("ol") + "; current step " + cur + ", steps read done " + done };
@@ -804,7 +806,9 @@ const CASES = {
     const out = [];
     // 1. stagger custom property: --_i was "2s", so calc(var(--_i) * 45ms) was invalid and the transition dropped
     for (const [slug, id, sel, sub, pseudo, want] of [["table", "water-select", '[class$="__input"]', "tr", '[class$="__td"]:nth-child(3)', ""],
-        ["stepper", "water-fill", "", "", '[class$="__step"]:nth-child(2)', "::after"], ["stepper", "burst-finish", "", "", '[class$="__step"]:nth-child(2) [class$="__bar"]', "::before"]]) {
+        // stepper/water-fill and stepper/burst-finish had the same fault; both looks were retired in the curation
+        // (styles/_retired.py) and no stepper left uses a stagger property
+        ]) {
       await mount(pg, slug, id);
       const r = await pg.evaluate(`(() => { const c = ${copy(0)}; ${sel ? `const i = c.querySelector(${JSON.stringify(sel)}); i.checked = true;` : ""}
         const el = c.querySelector(${JSON.stringify(pseudo)}); const cs = getComputedStyle(el, ${JSON.stringify(want || null)});

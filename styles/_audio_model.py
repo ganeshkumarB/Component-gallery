@@ -19,7 +19,7 @@ Anatomy:  <div class="aud-{look}" [lang] [dir] data-ug="audio" data-duration="10
               [<label __speed> <span __sr>Playback speed</span> <select __rate> </label>]
             </div>
             <p __status role="status" data-playing data-paused data-buffering data-ended>     audio.js speaks here, on state changes only
-            <div __error hidden> <svg> <p __error-text> <button __retry>Retry</button> </div>
+            <div __fail hidden> <svg> <p __error> <button __retry>Retry</button> </div>
             [<details __fold> <summary __toggle>Transcript <svg __chev></summary> <p __text> … </details>]
           </div>
 The markup alone works: the browser's own audio controls, the title and the transcript. Play and the controls group
@@ -79,7 +79,7 @@ LOOKS = [
              ".{c}__art { flex: none; position: relative; overflow: hidden; width: calc(64px * var(--_k)); height: calc(64px * var(--_k)); border-radius: 10px; background-color: color-mix(in srgb, var(--_on) 16%, var(--_bg)); }",
              '.{c}__art::before { content: ""; position: absolute; inset: 30% -24% -24% 30%; border-radius: 50%; background: var(--_on); } '
              '.{c}__art::after { content: ""; position: absolute; inset: 16% 50% 50% 16%; border: 2px solid var(--_fg); border-radius: 50%; }',
-             ".{c}__play { order: 1; } .{c}__media, .{c}__controls, .{c}__error, .{c}__fold { order: 2; }",
+             ".{c}__play { order: 1; } .{c}__media, .{c}__controls, .{c}__fail, .{c}__fold { order: 2; }",
              ".{c}__scrub { flex: 1 0 calc(100% - 9em); }"],
          note="The reference player: a drawn cover, the title and an accent Play on the first row, the scrubber between the two times, then Back, Forward, volume and speed. For a podcast episode, a recorded call or a lesson."),
     dict(id="bar", name="One-line bar", family="Bar", m=dict(skip_on=False, volume_on=False, speed_on=True),
@@ -142,8 +142,8 @@ def look_css(L):
         f".{c}__head {{ flex: 1 1 96px; display: grid; gap: 2px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }} "
         f".{c}__meta {{ margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
         # without the script: the browser's own player. With it: Play and the controls group, which ship hidden
-        f".{c}__media, .{c}__controls, .{c}__error, .{c}__fold {{ flex: 1 1 100%; min-width: 0; }} .{c}__media {{ height: 40px; }}",
-        f".{c}__play[hidden], .{c}__controls[hidden], .{c}__error[hidden], .{c}__media:not([controls]) {{ display: none; }}",
+        f".{c}__media, .{c}__controls, .{c}__fail, .{c}__fold {{ flex: 1 1 100%; min-width: 0; }} .{c}__media {{ height: 40px; }}",
+        f".{c}__play[hidden], .{c}__controls[hidden], .{c}__fail[hidden], .{c}__media:not([controls]) {{ display: none; }}",
         # the timeline runs left to right in every language, as on other media players
         f".{c}__controls {{ display: flex; flex-wrap: wrap; align-items: center; gap: calc(6px * var(--_k)) calc(10px * var(--_k)); direction: ltr; }}",
         f"{btn()} {{ flex: none; box-sizing: border-box; display: inline-grid; grid-auto-flow: column; place-items: center; gap: 3px; min-width: 36px; height: 36px; margin: 0; padding: 0 8px; "
@@ -175,7 +175,7 @@ def look_css(L):
         f".{c}__rate:hover {{ border-color: var(--_fg); }}",
         f".{c}__status, .{c}__sr {{ {_HIDE} }}",
         # error: the message in words with Retry, in place of the controls
-        f".{c}__error {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }} .{c}__warn {{ flex: none; }} .{c}__error-text {{ flex: 1 1 10em; margin: 0; font-size: 13px; line-height: 18px; }} "
+        f".{c}__fail {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }} .{c}__warn {{ flex: none; }} .{c}__error {{ flex: 1 1 10em; margin: 0; font-size: 13px; line-height: 18px; }} "
         f".{c}__retry {{ padding: 0 12px; border: 1px solid var(--_rail); font-size: 13px; }}",
         # the transcript: a native <details>
         f".{c}__fold {{ font-size: 13px; line-height: 20px; }} .{c}__text {{ margin: calc(4px * var(--_k)) 0 0; overflow-wrap: anywhere; }} .{c}__chev {{ transition: rotate .15s; }} .{c}__fold[open] .{c}__chev {{ rotate: 180deg; }}",
@@ -215,8 +215,8 @@ def esc(s):
 
 def render(look, m, uid="player"):
     """HTML for one look in one state. m is BASE, then the look's own controls, then the content, the Controls
-    choice, the state and the parts. uid is unused (the markup needs no ids) and kept for the page's calling
-    convention."""
+    choice, the state and the parts. uid names the one id the markup has: the error message's, which describes Retry.
+    Two players on a page need two uids."""
     m = {**BASE, **look.get("m", {}), **m}
     c = f"aud-{look['id']}"
     title, d = str(m["title"]), int(m["duration"])
@@ -264,8 +264,8 @@ def render(look, m, uid="player"):
     out.append("  </div>")
     out.append(f'  <p class="{c}__status" role="status" data-playing="{esc(m["s_playing"])}" data-paused="{esc(m["s_paused"])}" '
                f'data-buffering="{esc(m["s_buffering"])}" data-ended="{esc(m["s_ended"])}"></p>')
-    out.append(f'  <div class="{c}__error" hidden>{icon("alert", c + "__warn")}<p class="{c}__error-text">{esc(m["error"])}</p>'
-               f'<button class="{c}__retry" type="button">{esc(m["retry"])}</button></div>')
+    out.append(f'  <div class="{c}__fail" hidden>{icon("alert", c + "__warn")}<p class="{c}__error" id="{uid}-error">{esc(m["error"])}</p>'
+               f'<button class="{c}__retry" type="button" aria-describedby="{uid}-error">{esc(m["retry"])}</button></div>')
     if m.get("transcript_on") and m["transcript"]:
         out.append(f'  <details class="{c}__fold"{" open" if m.get("open") else ""}>')
         out.append(f'    <summary class="{c}__toggle">{esc(m["transcript_label"])}{icon("chev", c + "__chev", 16)}</summary>')

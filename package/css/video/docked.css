@@ -3,16 +3,16 @@
 .vid-docked:dir(rtl) { --_to: to left; }
 .vid-docked__frame { position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 16 / 9; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }
 .vid-docked__poster, .vid-docked__media { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vid-docked__cue, .vid-docked__wait, .vid-docked__error { grid-area: 1 / 1; z-index: 1; margin: 0; }
+.vid-docked__cue, .vid-docked__wait, .vid-docked__fail { grid-area: 1 / 1; z-index: 1; margin: 0; }
 .vid-docked__cue { align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: calc(4px * var(--rounding, 1)); background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }
 .vid-docked__wait { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; font-size: 13px; } .vid-docked__wait::before { content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: vid-docked-spin .8s linear infinite; }
 @keyframes vid-docked-spin { to { rotate: 1turn; } }
-.vid-docked__error { display: grid; justify-items: center; gap: calc(10px * var(--_k)); padding: 16px; font-size: 13px; line-height: 18px; text-align: center; } .vid-docked__error-text { max-width: 34ch; margin: 0; }
+.vid-docked__fail { display: grid; justify-items: center; gap: calc(10px * var(--_k)); padding: 16px; font-size: 13px; line-height: 18px; text-align: center; } .vid-docked__error { max-width: 34ch; margin: 0; }
 .vid-docked__retry { box-sizing: border-box; min-height: calc(36px * var(--_k)); margin: 0; padding: 0 14px; border: 1px solid #ffffff; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
 .vid-docked__retry:hover { background: rgba(255, 255, 255, .16); }
 .vid-docked__retry:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .vid-docked[data-state="error"] .vid-docked__poster { opacity: .2; } .vid-docked[data-state="error"] .vid-docked__bar { opacity: .5; }
-.vid-docked__bar[hidden], .vid-docked__cue[hidden], .vid-docked__wait[hidden], .vid-docked__error[hidden], .vid-docked__btn[hidden], .vid-docked__ico[hidden] { display: none; }
+.vid-docked__bar[hidden], .vid-docked__cue[hidden], .vid-docked__wait[hidden], .vid-docked__fail[hidden], .vid-docked__btn[hidden], .vid-docked__ico[hidden] { display: none; }
 .vid-docked__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }
 .vid-docked__play, .vid-docked__btn { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
 .vid-docked__play:hover, .vid-docked__btn:hover { background: var(--_soft); }

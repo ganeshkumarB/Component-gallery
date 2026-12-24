@@ -434,7 +434,7 @@ ACCENTS = [("blue", "Blue", "#2f62e8"), ("violet", "Violet", "#6e56cf"), ("teal"
 FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif"), ("rounded", "Rounded"), ("mono", "Mono")]
 def theme_pick():
     """The Theme menu: the same choice as the Theme panel's, where the styles are browsed."""
-    return ('<label class="ovt__sort"><span class="ovt__lab">Theme</span><select data-theme-pick aria-label="Theme">'
+    return ('<label class="ovt__sort"><span class="ovt__lab">Theme</span><select data-theme-pick>'
             + "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in THEMES) + f'</select>{ico("down")}</label>')
 
 

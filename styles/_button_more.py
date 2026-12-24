@@ -164,18 +164,19 @@ MORE = [
         id="glass",
         name="Glass",
         family="Pattern",
-        tags=["glass", "blur", "hero", "translucent"],
+        tags=["glass", "blur", "violet", "translucent"],
         html='<div class="btn-glass"><button class="btn-glass__btn" type="button">Get started' + _svg("btn-glass__icon", _ARROW) + '</button></div>',
-        css=f'''.btn-glass {{ display: grid; place-items: center; width: 280px; max-width: 100%; min-height: 140px; box-sizing: border-box; padding: 24px; border-radius: 16px; background: radial-gradient(circle at 18% 28%, #f97362 0, transparent 42%), radial-gradient(circle at 82% 72%, #8b5cf6 0, transparent 48%), radial-gradient(circle at 62% 14%, #06b6d4 0, transparent 38%), #1e1b4b; }}
-.btn-glass__btn {{ {_BTN} height: 44px; padding: 0 18px 0 20px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 12px; background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); color: #ffffff; font-size: 15px; font-weight: 600; text-shadow: 0 1px 1px rgba(0, 0, 0, .3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 24px -8px rgba(0, 0, 0, .5); transition: background-color .15s, scale .15s; }}
+        css=f'''.btn-glass {{ display: inline-grid; }}
+.btn-glass__btn {{ {_BTN} position: relative; overflow: hidden; height: 44px; padding: 0 18px 0 20px; border: 0; border-radius: 12px; background: color-mix(in srgb, #5b4fd6 14%, transparent); color: color-mix(in srgb, #5b4fd6 70%, var(--fg, #111318)); font-size: 15px; font-weight: 600; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px color-mix(in srgb, #5b4fd6 45%, transparent), inset 0 1px 0 1px color-mix(in srgb, var(--bg, #ffffff) 70%, transparent), 0 8px 18px -10px #5b4fd6; transition: background-color .2s, scale .15s; }}
+.btn-glass__btn::after {{ content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; background: linear-gradient(100deg, #fff0, #ffffff80, #fff0); translate: -160% 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }}
 .btn-glass__icon {{ flex: none; }}
-.btn-glass__btn:hover {{ background: rgba(255, 255, 255, .24); }}
-.btn-glass__btn:active {{ scale: .97; background: rgba(255, 255, 255, .1); }}
-.btn-glass__btn:focus-visible {{ outline: 2px solid #ffffff; outline-offset: 3px; }}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {{ .btn-glass__btn {{ background: rgba(30, 27, 75, .72); }} }}
-@media (prefers-reduced-motion: reduce) {{ .btn-glass__btn {{ transition: none; }} .btn-glass__btn:active {{ scale: none; }} }}
-@media (forced-colors: active) {{ .btn-glass__btn {{ border-color: ButtonText; }} }}''',
-        note="Frosted glass only shows over something to blur, so the copy carries a colour field (.btn-glass): drop it and put the button on your own photo or gradient. White text needs a dark, busy backdrop; on a pale one use a dark tint. Without backdrop-filter it falls back to a solid navy.",
+.btn-glass__btn:hover {{ background: color-mix(in srgb, #5b4fd6 22%, transparent); }}
+.btn-glass__btn:hover::after {{ translate: 320% 0; }}
+.btn-glass__btn:active {{ scale: .97; background: color-mix(in srgb, #5b4fd6 28%, transparent); }}
+.btn-glass__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; }}
+@media (prefers-reduced-motion: reduce) {{ .btn-glass__btn, .btn-glass__btn::after {{ transition: none; }} .btn-glass__btn:active {{ scale: none; }} .btn-glass__btn:hover::after {{ translate: -160% 0; }} }}
+@media (forced-colors: active) {{ .btn-glass__btn {{ border: 1px solid ButtonText; }} .btn-glass__btn::after {{ display: none; }} }}''',
+        note="Violet glass that needs nothing behind it: a translucent violet fill, a rim of light and a soft violet shadow, in the page's own light and dark. A sheen crosses the face once on hover. Over a photo or a gradient the blur shows through; on a plain page it reads as tinted glass.",
     ),
     dict(
         id="neumorphic",

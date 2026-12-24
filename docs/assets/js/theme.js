@@ -11,16 +11,27 @@
     crisp: { accent: "#111318", night: "#ededed", density: "0.9", rounding: "0.75",
       light: { line: "#ebedf0", edge: "#e3e6ea", lift: "0 1px 1px rgb(16 24 40 / .04)", raise: "inset 0 1px 0 rgb(255 255 255 / .14), 0 1px 2px rgb(16 24 40 / .2)" },
       dark: { line: "#1f2430", edge: "#262b36", lift: "0 0 #0000", raise: "inset 0 1px 0 #fff" } },
-    soft: { accent: "#5b5bd6", night: "#8b8bf5", density: "1", rounding: "1",
+    soft: { accent: "#0f766e", night: "#5fd4c4", density: "1", rounding: "1",
       light: { edge: "transparent", lift: "0 0 0 1px rgb(16 24 40 / .07), 0 1px 2px rgb(16 24 40 / .06), 0 4px 12px -4px rgb(16 24 40 / .10)", raise: "inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(16 24 40 / .16), 0 2px 6px -2px rgb(16 24 40 / .2)" },
       dark: { edge: "transparent", lift: "0 0 0 1px rgb(255 255 255 / .09), 0 6px 18px -8px rgb(0 0 0 / .7)", raise: "inset 0 1px 0 rgb(255 255 255 / .2)" } },
     /* Glass: translucent surfaces that blur what's behind them; the previews get colour behind them to blur */
-    glass: { accent: "#3a56d4", night: "#93a5ff", density: "1", rounding: "1.5",
+    /* its text colours are a step stronger than the defaults: they must read where they sit straight on the backdrop,
+       4.5:1 against each of its colours (canvas.*.ink, set on the previews with the surface) */
+    glass: { accent: "#2f45bd", night: "#aebcff", density: "1", rounding: "1.5",
       light: { edge: "rgb(255 255 255 / .7)", lift: "0 10px 30px -12px rgb(30 40 90 / .3), inset 0 1px 0 rgb(255 255 255 / .75)", blur: "blur(14px) saturate(1.5)" },
       dark: { edge: "rgb(255 255 255 / .14)", lift: "0 12px 32px -12px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .1)", blur: "blur(14px) saturate(1.4)" },
-      canvas: { light: { bg: "rgb(255 255 255 / .6)", art: "radial-gradient(60% 80% at 15% 20%, #c7d2fe, transparent), radial-gradient(50% 70% at 85% 80%, #fbcfe8, transparent), radial-gradient(40% 60% at 70% 15%, #a7f3d0, transparent), #eef1f8" },
-                dark: { bg: "rgb(22 26 40 / .55)", art: "radial-gradient(60% 80% at 15% 20%, #312e81, transparent), radial-gradient(50% 70% at 85% 80%, #701a75, transparent), radial-gradient(40% 60% at 70% 15%, #064e3b, transparent), #0a0d14" } } }
+      canvas: { light: { bg: "rgb(255 255 255 / .6)", ink: { muted: "#4f5663", danger: "#ad2217", success: "#05683e", warning: "#983c07" }, art: "radial-gradient(60% 80% at 15% 20%, #c7d2fe, transparent), radial-gradient(50% 70% at 85% 80%, #fbcfe8, transparent), radial-gradient(40% 60% at 70% 15%, #a7f3d0, transparent), #eef1f8" },
+                dark: { bg: "rgb(22 26 40 / .68)", ink: { muted: "#bcbcc4", danger: "#fb9891", success: "#47cd89", warning: "#fdb022" }, art: "radial-gradient(60% 80% at 15% 20%, #312e81, transparent), radial-gradient(50% 70% at 85% 80%, #701a75, transparent), radial-gradient(40% 60% at 70% 15%, #064e3b, transparent), #0a0d14" } } },
+    /* Warm: paper neutrals, a rust accent and a serif. paper is a theme's own neutrals; they are set on the previews
+       only, so the gallery around them keeps its colours. Every text pair reaches 4.5:1 in both modes. */
+    warm: { accent: "#a8431d", night: "#f2a279", density: "1", rounding: "1", font: "serif",
+      paper: { light: { bg: "#fdfaf5", "bg-2": "#f4eee4", fg: "#211b14", "fg-hover": "#3b3127", muted: "#685e52", line: "#e6dccd", danger: "#a81f14", success: "#05683e", warning: "#9c3d06" },
+               /* every name the light side sets is set here too: a light value left standing would show through in the dark */
+               dark: { bg: "#15120f", "bg-2": "#201c17", fg: "#f5efe6", "fg-hover": "#ffffff", muted: "#aca294", line: "#322b23", danger: "#f97066", success: "#47cd89", warning: "#fdb022" } } },
+    /* Mono: a terminal's manners. Monospace, square corners, compact, one green. */
+    mono: { accent: "#0a7a36", night: "#4ade80", density: "0.9", rounding: "0", font: "mono" }
   };
+  var THEME_NAMES = { current: "Default", crisp: "Crisp", soft: "Soft", glass: "Glass", warm: "Warm", mono: "Mono" };
   /* colour blindness and low vision on the previews (SVG colour matrices, approximations) */
   var VISION = { protan: "0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0", deutan: "0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0",
     tritan: "0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0", achroma: "0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" };
@@ -31,7 +42,8 @@
     document.body.appendChild(d);
   }
   function look() { return STYLES[state.style] || STYLES.current; }
-  var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif' };
+  var FONTS = { system: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', serif: 'ui-serif, Georgia, "Times New Roman", serif',
+    mono: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace', rounded: 'ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, system-ui, sans-serif' };
   var BG = { light: "#ffffff", dark: "#0b0b0d" }, INK = "#0a0d14";
   var state = read(), panel, opener, styleEl, readOut, syncSlow = function () {};
 
@@ -79,8 +91,8 @@
     if (!q) return false;
     var d; try { d = JSON.parse(q); } catch (e) { return false; }
     var ok = {}, v = function (k, re) { if (typeof d[k] === "string" && re.test(d[k])) ok[k] = d[k]; };
-    v("style", /^(current|crisp|soft|glass)$/); v("vision", /^(|protan|deutan|tritan|achroma|blur)$/); v("sound", /^(off|on)$/); v("speed", /^(0\.25|0\.5|0\.75|1|1\.25|1\.5|1\.75|2)$/); v("accent", /^#[0-9a-f]{6}$/i); v("density", /^(0\.9|1|1\.1)$/); v("rounding", /^(0|0\.75|1|1\.5)$/);
-    v("font", /^(|system|serif)$/); v("dir", /^(ltr|rtl)$/); v("text", /^(normal|long)$/); v("motion", /^(full|reduced)$/);
+    v("style", /^(current|crisp|soft|glass|warm|mono)$/); v("vision", /^(|protan|deutan|tritan|achroma|blur)$/); v("sound", /^(off|on)$/); v("speed", /^(0\.25|0\.5|0\.75|1|1\.25|1\.5|1\.75|2)$/); v("accent", /^#[0-9a-f]{6}$/i); v("density", /^(0\.9|1|1\.1)$/); v("rounding", /^(0|0\.75|1|1\.5)$/);
+    v("font", /^(|system|serif|mono|rounded)$/); v("dir", /^(ltr|rtl)$/); v("text", /^(normal|long)$/); v("motion", /^(full|reduced)$/);
     state = Object.assign({}, DEF, ok); save();
     var u = new URL(location.href); u.searchParams.delete("theme"); history.replaceState(history.state, "", u.toString());
     return true;
@@ -175,6 +187,8 @@
     try { if (Object.keys(diff).length) localStorage.setItem(KEY, JSON.stringify(diff)); else localStorage.removeItem(KEY); } catch (e) {}
   }
   function custom() { return Object.keys(DEF).some(function (k) { return state[k] !== DEF[k]; }); }
+  /* choosing a theme sets its starting accent, density, corners and font; each can be changed after */
+  function pick(id) { var S = STYLES[id] || {}; state.style = STYLES[id] ? id : DEF.style; state.accent = S.accent || DEF.accent; state.density = S.density || DEF.density; state.rounding = S.rounding || DEF.rounding; state.font = S.font || DEF.font; }
 
   /* ---- apply to the page */
   function decl(o) { return Object.keys(o).map(function (k) { return "--" + k + ": " + o[k] + ";"; }).join(" "); }
@@ -185,13 +199,20 @@
       css += ':root, .insp__canvas[data-preview="light"] { ' + decl(p.light) + den + " }\n";
       css += ':root[data-theme="dark"], .insp__canvas[data-preview="dark"] { ' + decl(p.dark) + den + " }\n";
     }
-    if (FONTS[state.font]) css += ".canvas, .insp__canvas, .edge__demo { font-family: " + FONTS[state.font] + "; }\n";
-    var G = look().canvas, PV = ".canvas, .insp__canvas, .edge__demo, .ov__canvas, .anat__demo";
+    if (FONTS[state.font]) css += ".canvas, .insp__canvas, .edge__demo, .pg__canvas { font-family: " + FONTS[state.font] + "; }\n";
+    /* a theme's own surface behind the previews: Glass paints colour to blur, a paper theme its neutrals. :not(#_) only
+       lifts these rules over the frame's own canvas colours; it matches every element. */
+    var G = look().canvas, P = look().paper, PV = ".canvas, .insp__canvas, .edge__demo, .ov__canvas, .anat__demo, .pg__canvas", UP = ":root:not(#_) ";
+    if (P) G = { light: { vars: decl(P.light), art: P.light.bg }, dark: { vars: decl(P.dark), art: P.dark.bg } };
+    else if (G) G = { light: { vars: "--bg: " + G.light.bg + "; " + decl(G.light.ink || {}), art: G.light.art }, dark: { vars: "--bg: " + G.dark.bg + "; " + decl(G.dark.ink || {}), art: G.dark.art } };
     if (G) {
-      css += PV.split(", ").map(function (x) { return x; }).join(", ") + " { --bg: " + G.light.bg + "; background: " + G.light.art + "; }\n";
-      css += PV.split(", ").map(function (x) { return ':root[data-theme="dark"] ' + x; }).join(", ") + ", .insp__canvas[data-preview=\"dark\"] { --bg: " + G.dark.bg + "; background: " + G.dark.art + "; }\n";
-      css += '.insp__canvas[data-preview="light"] { --bg: ' + G.light.bg + "; background: " + G.light.art + "; }\n";
+      var body = function (m) { return " { " + G[m].vars + " background: " + G[m].art + ";" + (P ? " color: " + P[m].fg + ";" : "") + " }\n"; };
+      css += PV.split(", ").map(function (x) { return UP + x; }).join(", ") + body("light");
+      css += PV.split(", ").map(function (x) { return UP.replace(":root", ':root[data-theme="dark"]') + x; }).join(", ") + ", " + UP + '.insp__canvas[data-preview="dark"]' + body("dark");
+      css += UP.replace(":root", ':root[data-theme="dark"]') + '.insp__canvas[data-preview="light"]' + body("light");
     }
+    document.documentElement.setAttribute("data-ug-look", state.style);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-pick]"), function (el) { el.value = state.style; });
     if (state.vision) {
       visionDefs();
       css += ".specimen, .edge__demo, .anat__demo, .ov__spec { filter: " + (state.vision === "blur" ? "blur(1.6px)" : "url(#ug-v-" + state.vision + ")") + "; }\n";
@@ -273,6 +294,12 @@
     });
     syncSlow();
     if (linked) setTimeout(function () { say("Theme from the link applied. Reset in the theme panel."); }, 300);
+    /* a page's own Theme menu (beside the vibes, on the Components page): the same choice as the panel's */
+    document.addEventListener("change", function (e) {
+      var t = e.target; if (!t.matches || !t.matches("[data-theme-pick]")) return;
+      pick(t.value); save(); apply(); if (panel && !panel.hidden) sync();
+      say("Theme: " + (THEME_NAMES[state.style] || state.style)); if (window.UGTrack) UGTrack("theme", state.style);
+    });
     if (!panel || !opener) return;
     readOut = panel.querySelector("[data-tp-read]");
     opener.addEventListener("click", function () { if (panel.hidden) open(); else close(false); });
@@ -280,7 +307,7 @@
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     panel.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.name === "tp-style") { var S = STYLES[t.value] || {}; state.style = t.value; state.accent = S.accent || DEF.accent; state.density = S.density || DEF.density; state.rounding = S.rounding || DEF.rounding; }
+      if (t.name === "tp-style") pick(t.value);
       else if (t.name === "tp-accent") state.accent = t.value;
       else if (t.matches("[data-tp-custom]")) state.accent = t.value;
       else if (t.name === "tp-density") state.density = t.value;
@@ -301,7 +328,7 @@
     panel.querySelector("[data-tp-speed]").addEventListener("input", function (e) { state.speed = String(+e.target.value); save(); apply(); sync(); syncSlow(); });
     panel.querySelector("[data-tp-random]").addEventListener("click", function () {
       var pick = function (xs) { return xs[Math.floor(Math.random() * xs.length)]; };
-      state.style = pick(["current", "crisp", "soft"]); state.accent = randomAccent();
+      state.style = pick(["current", "crisp", "soft"]); state.font = DEF.font; state.accent = randomAccent();
       state.density = pick(["0.9", "1", "1.1"]); state.rounding = pick(["0", "0.75", "1", "1.5"]);
       save(); apply(); sync(); say("Random theme: " + state.accent);
     });

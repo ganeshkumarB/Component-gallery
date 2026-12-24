@@ -411,6 +411,14 @@ def page(comp, comps, B):
           <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
           {"".join(switch(p) for p in M.PARTS)}
         </fieldset>
+        <fieldset class="insp__sec twk" data-tweak><legend>Tweak</legend>
+          <div class="twk__sws" role="group" aria-label="Accent"><button type="button" class="twk__sw twk__sw--none" data-twk-accent="" aria-pressed="true" aria-label="As themed" title="As themed"></button><button type="button" class="twk__sw" data-twk-accent="#2f62e8" aria-pressed="false" aria-label="Blue" title="Blue" style="--sw:#2f62e8"></button><button type="button" class="twk__sw" data-twk-accent="#111318" aria-pressed="false" aria-label="Ink" title="Ink" style="--sw:#111318"></button><button type="button" class="twk__sw" data-twk-accent="#0f766e" aria-pressed="false" aria-label="Teal" title="Teal" style="--sw:#0f766e"></button><button type="button" class="twk__sw" data-twk-accent="#0a7a36" aria-pressed="false" aria-label="Green" title="Green" style="--sw:#0a7a36"></button><button type="button" class="twk__sw" data-twk-accent="#a8431d" aria-pressed="false" aria-label="Rust" title="Rust" style="--sw:#a8431d"></button><button type="button" class="twk__sw" data-twk-accent="#be123c" aria-pressed="false" aria-label="Rose" title="Rose" style="--sw:#be123c"></button><label class="twk__sw twk__sw--pick" title="Pick a colour"><input type="color" data-twk-custom value="#2f62e8" aria-label="Custom accent"></label></div>
+          <div class="twk__row"><label class="twk__lab" for="twk-round">Corners</label><input id="twk-round" class="twk__range" type="range" min="0" max="2" step="0.25" value="1" data-twk-round><output class="twk__out" for="twk-round" data-twk-round-out>1×</output></div>
+          <div class="twk__row"><label class="twk__lab" for="twk-scale">Scale</label><input id="twk-scale" class="twk__range" type="range" min="0.8" max="1.3" step="0.05" value="1" data-twk-scale><output class="twk__out" for="twk-scale" data-twk-scale-out>100%</output></div>
+          <div class="twk__row"><label class="twk__lab" for="twk-motion">Motion</label><select id="twk-motion" class="insp__select" data-twk-motion><option value="">As designed</option><option value="lift">Lift on hover</option><option value="press">Press down</option><option value="pop">Pop on hover</option><option value="glow">Glow on hover</option><option value="rise">Rise in</option></select></div>
+          <p class="twk__warn" data-twk-warn role="status" hidden></p>
+          <button class="act" type="button" data-twk-reset hidden>Reset tweaks</button>
+        </fieldset>
         <div class="insp__sec" data-insp-free data-insp-varsec hidden><p class="insp__h">Theme variables</p>
           <p class="insp__vars" data-insp-vars></p>
           <p class="insp__hint">Optional. Each one has a fallback in the CSS.</p></div>
@@ -573,12 +581,16 @@ def page(comp, comps, B):
     </div>
 '''
     vc = B.vibes.counts(comp["slug"], all_styles)
-    vibe_bar = "" if len(vc) < 2 else (
-        '<div class="vibes" data-vibes><div class="vibes__chips" role="group" aria-label="Vibe">'
+    chips = "" if len(vc) < 2 else (
+        '<div class="vibes__chips" role="group" aria-label="Vibe">'
         f'<button class="chip" type="button" data-vibe="" aria-pressed="true">All<span class="chip__n">{len(all_styles)}</span></button>'
         + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}"'
                   f'{"" if k in vc else " disabled"}>{esc(n)}<span class="chip__n">{vc.get(k, 0)}</span></button>' for k, n, t in B.vibes.VIBES)
-        + f'</div><p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p></div>')
+        + "</div>")
+    # one row over the grid: which styles (vibe) on the left, how they are drawn (theme) on the right
+    vibe_bar = (f'<div class="vibes" data-vibes>{chips or "<span></span>"}<div class="vibes__end">'
+                + (f'<p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p>' if chips else "")
+                + f'{B.theme_pick()}</div></div>')
     grp = B.group_of(comp["slug"])
     crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
@@ -625,6 +637,7 @@ def page(comp, comps, B):
 <script src="{rel}assets/js/demos.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/playground.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/tweak.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
 {f'<script src="{rel}assets/js/patterns/{js["file"]}?v={B.VER}" defer></script>' if js else ""}
 </body>

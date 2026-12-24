@@ -424,7 +424,15 @@ def sidebar(rel, comps, current=None):
 
 ACCENTS = [("blue", "Blue", "#2f62e8"), ("violet", "Violet", "#6e56cf"), ("teal", "Teal", "#0b7a75"), ("green", "Green", "#18794e"),
            ("orange", "Orange", "#c2410c"), ("pink", "Pink", "#c2185b"), ("graphite", "Graphite", "#30333b")]
-FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif")]
+FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif"), ("rounded", "Rounded"), ("mono", "Mono")]
+def theme_pick():
+    """The Theme menu: the same choice as the Theme panel's, where the styles are browsed."""
+    return ('<label class="ovt__sort"><span class="ovt__lab">Theme</span><select data-theme-pick aria-label="Theme">'
+            + "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in THEMES) + f'</select>{ico("down")}</label>')
+
+
+# the themes: one set of tokens each (src/assets/js/theme.js holds the values). Every style is drawn in whichever is picked.
+THEMES = [("current", "Default"), ("crisp", "Crisp"), ("soft", "Soft"), ("glass", "Glass"), ("warm", "Warm"), ("mono", "Mono")]
 
 
 def theme_reach(comps):
@@ -444,8 +452,8 @@ def theme_panel(rel, comps):
     sw = "".join(f'<label class="tp__sw" title="{esc(n)}"><input type="radio" name="tp-accent" value="{h}"{" checked" if i == "blue" else ""} aria-label="{esc(n)}"><span style="--sw: {h}"></span></label>' for i, n, h in ACCENTS)
     return f'''<section class="tp" id="ug-theme" aria-labelledby="tp-title" hidden data-tp data-tp-tokens="{rel}tokens/tokens.json?v={VER}">
   <div class="tp__head"><h2 class="tp__title" id="tp-title" tabindex="-1">Theme</h2><button class="side__btn" type="button" data-tp-close aria-label="Close theme panel">{ico("x")}</button></div>
-  <fieldset class="tp__sec"><legend>Style</legend><div class="insp__picks">{picks("tp-style", [("current", "Current"), ("crisp", "Crisp"), ("soft", "Soft depth"), ("glass", "Glass")], "current")}</div>
-    <p class="tp__hint">Crisp: ink, hairlines, tighter and denser. Soft depth: indigo, surfaces on soft shadows instead of borders. Glass: frosted surfaces over colour; give them something behind to blur.</p></fieldset>
+  <fieldset class="tp__sec"><legend>Theme</legend><div class="insp__picks insp__picks--wrap">{picks("tp-style", THEMES, "current")}</div>
+    <p class="tp__hint">One set of tokens for every style: colours, corners, density, depth and font. Change any of them below.</p></fieldset>
   <fieldset class="tp__sec"><legend>Accent</legend>
     <div class="tp__sws">{sw}<label class="tp__sw tp__sw--custom" title="Custom colour"><input type="color" value="#2f62e8" data-tp-custom aria-label="Custom accent colour"><span aria-hidden="true">+</span></label></div>
     <p class="tp__read" data-tp-read aria-live="polite"></p>
@@ -977,6 +985,7 @@ def overview_page(comps):
       <label class="ovt__sort"><span class="ovt__lab">Vibe</span><select data-ov-vibe>
         <option value="">Any</option>{"".join(f'<option value="{k}" title="{esc(t)}">{esc(n)}</option>' for k, n, t in vibes.VIBES)}
       </select>{ico("down")}</label>
+      {theme_pick()}
       <div class="ovt__view" role="group" aria-label="View">
         <button type="button" data-ov-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">{ico("grid")}</button>
         <button type="button" data-ov-view="list" aria-pressed="false" aria-label="List view" title="List view">{ico("rows")}</button>
@@ -1143,7 +1152,8 @@ def tokens_page(comps):
         sw = f'<i class="tk__sw" style="background:{esc(v)}"></i>' if re.fullmatch(r"#[0-9a-fA-F]{3,8}", v.strip()) else ""
         return f'{sw}<code>{esc(v.strip())}</code>'
     kinds = [("Colour", lambda n: bool(re.fullmatch(r"#[0-9a-fA-F]{3,8}", light[n].strip()))), ("Radius", lambda n: n.startswith("--radius") or n == "--rounding"),
-             ("Type", lambda n: n.startswith("--text") or n.startswith("--font")), ("Shadow", lambda n: n.startswith("--shadow")), ("Other", lambda n: True)]
+             ("Type", lambda n: n.startswith("--text") or n.startswith("--font")), ("Spacing", lambda n: n.startswith("--space")), ("Shadow", lambda n: n.startswith("--shadow")),
+             ("Motion", lambda n: n.startswith("--duration") or n.startswith("--ease")), ("Other", lambda n: True)]
     left, secs = dict(light), ""
     for label, test in kinds:
         names = [n for n in left if test(n)]
@@ -1159,7 +1169,7 @@ def tokens_page(comps):
     body = f'  <div class="tk__files">{dl}</div>\n{secs}'
     return info_page(rel, comps, "design-tokens", "Design tokens", "Foundations",
                      f"The {len(light)} variables every style reads. Change one and every look follows; the Theme panel changes them live.", body,
-                     f"The {len(light)} design tokens behind {SITE['name']}: colours in light and dark, radius, type scale and shadows, as CSS, JSON and Tailwind.")
+                     f"The {len(light)} design tokens behind {SITE['name']}: colours in light and dark, radius, type scale, spacing, shadows and motion, as CSS, JSON and Tailwind.")
 
 
 def accessibility_page(comps):

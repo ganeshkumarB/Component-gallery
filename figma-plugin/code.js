@@ -225,7 +225,7 @@ async function makeVariables() {
     v.setValueForMode(prim.modes[0].modeId, rgbHex(TOKENS.primitives[k])); v.hiddenFromPublishing = true; P[k] = v; made++;
   });
   TOKENS.names.forEach(function (n) {
-    var kind = TOKENS.type[n]; if (kind === "shadow") return;  /* variables can't hold a shadow */
+    var kind = TOKENS.type[n]; if (kind === "shadow" || kind === "duration" || kind === "easing") return;  /* variables can't hold a shadow, a time or a curve */
     var num = kind === "number" || kind === "dimension", v = variable(theme, n, num ? "FLOAT" : "COLOR");
     v.description = TOKENS.description[n] || "";
     [["light", light], ["dark", dark]].forEach(function (pair) {

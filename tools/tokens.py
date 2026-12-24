@@ -79,8 +79,14 @@ def load():
             elif kind == "shadow":
                 if not (isinstance(v, str) and v.strip() and ";" not in v):
                     raise ValueError(f"{mode}.{n}: '{v}' is not a box-shadow value")
+            elif kind == "duration":
+                if not (isinstance(v, str) and re.match(r"^\d+ms$", v)):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a duration in ms")
+            elif kind == "easing":
+                if not (isinstance(v, str) and re.match(r"^cubic-bezier\(\s*-?[\d.]+(\s*,\s*-?[\d.]+){3}\s*\)$", v)):
+                    raise ValueError(f"{mode}.{n}: '{v}' is not a cubic-bezier() easing")
             else:
-                raise ValueError(f"{mode}.{n}: type {kind!r} is not supported (color, number, dimension, shadow)")
+                raise ValueError(f"{mode}.{n}: type {kind!r} is not supported (color, number, dimension, shadow, duration, easing)")
             data[mode][n] = v
             data.setdefault("type", {})[n] = kind
             m = REF.match(sem[n]["value"]) if isinstance(sem[n]["value"], str) else None
@@ -118,7 +124,7 @@ def tailwind_theme(t):
             "@theme inline {\n" + "\n".join(rows) + "\n}\n"
             "/* Corners, type sizes and shadows use Tailwind's own names (rounded-md, text-sm, shadow-lg). tokens.css sets the\n"
             "   same variables at run time, so its values, and its dark shadows, win over these defaults. */\n"
-            "@theme {\n" + "\n".join(f"  --{n}: {t['light'][n]};" for n in t["names"] if t["type"][n] in ("dimension", "shadow")) + "\n}\n")
+            "@theme {\n" + "\n".join(f"  --{n}: {t['light'][n]};" for n in t["names"] if t["type"][n] in ("dimension", "shadow") and n.startswith(("radius-", "text-", "shadow-"))) + "\n}\n")
 
 
 def public_css(t):

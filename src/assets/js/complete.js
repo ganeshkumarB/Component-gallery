@@ -543,6 +543,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       $$('[data-ug="clear"]', spec).forEach(function (b) { var f = b.parentElement.querySelector("input, textarea"); b.hidden = !(f && f.value); });
       var key = "insp-" + look;
       UG.styles[key] = Object.assign({}, UG.styles[look], { html: html });
+      if (window.UGTweak) UG.styles[key].css = UGTweak.css(UG.styles[look].css, html);  /* the copy carries the tweaks */
       $$("[data-for], [data-figma], [data-code]", insp).forEach(function (b) {
         ["for", "figma", "code"].forEach(function (k) { if (b.dataset[k] !== undefined) b.dataset[k] = key; });
       });
@@ -845,10 +846,10 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     var theme = canvas.dataset.preview || (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     var js = window.UG && UG.script ? '<script src="' + esc(new URL("../assets/js/patterns/" + UG.script, location.href).href) + '"><\/script>' : "";
     return '<!doctype html><html lang="en" data-theme="' + theme + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<base href="' + esc(location.href) + '">' + links + (custom ? "<style>" + custom.textContent + "</style>" : "") +
+      '<base href="' + esc(location.href) + '">' + links + (custom ? "<style>" + custom.textContent + "</style>" : "") + (window.UGTweak ? "<style>" + UGTweak.text() + "</style>" : "") +
       "<style>html, body { margin: 0; min-height: 100%; } body { display: grid; place-items: center; min-height: 100vh; box-sizing: border-box; padding: 24px 16px; " +
       "background: " + cc.backgroundColor + "; color: " + cs.color + "; font: " + cs.fontSize + "/" + cs.lineHeight + " " + cs.fontFamily + "; } .specimen { max-width: 100%; }</style></head>" +
-      '<body><div class="specimen"' + (spec.dataset.force ? ' data-force="' + esc(spec.dataset.force) + '"' : "") + ">" + spec.innerHTML + "</div>" + js + "</body></html>";
+      '<body class="canvas dev-body"><div class="specimen"' + (spec.dataset.force ? ' data-force="' + esc(spec.dataset.force) + '"' : "") + ">" + spec.innerHTML + "</div>" + js + "</body></html>";
   }
   function fit() {
     if (!box) return;

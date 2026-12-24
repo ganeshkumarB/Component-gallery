@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.43.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.44.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -95,6 +95,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Loaders & progress | `css/loader.css` | 13 | – |
 | Usage meters | `css/meter.css` | 8 | – |
 | Countdown timers | `css/countdown.css` | 9 | `js/countdown.js` |
+| Weather widgets | `css/weather.css` | 10 | – |
 | Empty states | `css/empty.css` | 15 | – |
 | Filter bars | `css/filter.css` | 8 | – |
 | Bulk action bars | `css/bulk.css` | 8 | – |
@@ -106,6 +107,9 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Gantt charts | `css/gantt.css` | 10 | – |
 | Calendars | `css/calendar.css` | 7 | `js/calendar.js` |
+| Org charts | `css/orgchart.css` | 10 | `js/orgchart.js` |
+| Mind maps | `css/mindmap.css` | 10 | `js/mindmap.js` |
+| Map pins | `css/mappins.css` | 10 | `js/mappins.js` |
 | Top app bars | `css/appbar.css` | 7 | `js/appbar.js` |
 | Mega menus | `css/megamenu.css` | 10 | `js/megamenu.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |

@@ -371,7 +371,7 @@ EDGES = [
 ]
 
 SPEC = dict(
-    use=["Browsing nested user data: files and folders, categories, an org chart.",
+    use=["Browsing nested user data: files and folders, categories, regions and sites.",
          "Picking one or many items out of a hierarchy.",
          "A navigator beside a detail view, where the tree drives the page."],
     avoid=[("Site navigation made of links", "a nav with nested lists"),

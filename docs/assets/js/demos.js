@@ -312,6 +312,7 @@
   document.addEventListener("change", function (e) {
     var f = e.target; if (!f.matches || !f.matches('input[type="checkbox"], input[type="radio"]') || !spec(f) || f.dataset.ugBack) return;
     if (!/fail|error|rollback/.test(stateOf(f))) return;
+    if (f.closest('[data-ug="signature"]')) return; /* Draw and Type only switch the way to sign: nothing is saved, so nothing can fail */
     var was = !f.checked;
     setTimeout(function () {
       f.dataset.ugBack = "1"; f.checked = was; f.dispatchEvent(new Event("change", { bubbles: true })); delete f.dataset.ugBack;

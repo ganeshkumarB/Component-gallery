@@ -451,6 +451,53 @@ code, pre, kbd { font-family: var(--ug-mono); }
 :is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="consent-"]) { grid-template-columns: minmax(0, 1fr); }
 .matrix .specimen:has(> [class^="consent-"]) { width: 420px; }
 .edge__demo--narrow .specimen:has(> [class^="consent-"]) { width: 240px; max-width: 100%; }
+/* Seat pickers: drawn at their own design widths (340 to 460px), centred; the canvas track may shrink so a phone never scrolls sideways. */
+.insp__spec:has(> [class^="seat-"]) { width: min(560px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="seat-"]) { width: 288px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="seat-"]) { width: calc(100% - 48px); }
+.specimen > [class^="seat-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="seat-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="seat-"]) { width: 400px; }
+.edge__demo--narrow .specimen:has(> [class^="seat-"]) { width: 288px; max-width: 100%; }
+.anat:has(.specimen > [class^="seat-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Signature pads: drawn at their own design widths (220 to 480px), centred; the canvas track may shrink so a phone never scrolls sideways. */
+.insp__spec:has(> [class^="sig-"]) { width: min(480px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="sig-"]) { width: 240px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="sig-"]) { width: min(560px, 100% - 48px); }
+.specimen > [class^="sig-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="sig-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="sig-"]) { width: 420px; }
+.edge__demo--narrow .specimen:has(> [class^="sig-"]) { width: 240px; max-width: 100%; }
+.anat:has(.specimen > [class^="sig-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Mega menus: the nav measures itself (container query), so its specimen needs a width; one style per row, as wide as its page. */
+:where(.specimen:has(> nav[class^="mega-"])) { width: 100%; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > nav[class^="mega-"]) { grid-template-columns: minmax(0, 1fr); }
+.grid:has(> .card > .canvas > .specimen > nav[class^="mega-"]) > .card { grid-column: 1 / -1; }
+.insp__spec:has(> nav[class^="mega-"]) { width: min(100% - 48px, 560px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> nav[class^="mega-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> nav[class^="mega-"]) { width: calc(100% - 48px); }
+.matrix .specimen:has(> nav[class^="mega-"]) { width: 480px; }
+.edge__demo--narrow .specimen:has(> nav[class^="mega-"]) { width: 300px; max-width: 100%; }
+.anat:has(.anat__demo nav[class^="mega-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Gantt charts: the root measures itself (container query), so its specimen needs a definite width and a track that may shrink. */
+.insp__spec:has(> [class^="gantt-"]) { width: min(560px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="gantt-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="gantt-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="gantt-"])) { width: 100%; }
+.specimen > [class^="gantt-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="gantt-"]) { grid-template-columns: minmax(0, 1fr); }
+.edge__demo--narrow .specimen:has(> [class^="gantt-"]) { width: 320px; max-width: 100%; }
+.matrix .specimen:has(> [class^="gantt-"]) { width: 480px; }
+.anat:has(.specimen > [class^="gantt-"]) { grid-template-columns: minmax(0, 1fr); }
+/* File managers: the root measures itself (container query), centred; the canvas track may shrink so a phone never scrolls sideways. */
+.insp__spec:has(> [class^="fm-"]) { width: min(760px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="fm-"]) { width: 240px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="fm-"]) { width: calc(100% - 48px); }
+.specimen > [class^="fm-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo):has(> .specimen > [class^="fm-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="fm-"]) { width: 440px; }
+.edge__demo--narrow .specimen:has(> [class^="fm-"]) { width: 240px; max-width: 100%; }
+.anat:has(.specimen > [class^="fm-"]) { grid-template-columns: minmax(0, 1fr); }
 .insp__spec:has(> [class^="aud-"]) { width: min(640px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="aud-"]) { width: 240px; }
 .insp__canvas[data-width="wide"] .insp__spec:has(> [class^="aud-"]) { width: calc(100% - 48px); }

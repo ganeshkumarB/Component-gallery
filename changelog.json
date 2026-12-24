@@ -2,6 +2,48 @@
   "$description": "UI Gallery releases, newest first. Versions follow semver: minor for new components and features, patch for fixes; a change that renames a class or token a copied style relies on is called out under Changed. A release with date null is not live yet: set the date when it is pushed. 'components' lists the slugs an entry touches, or [\"*\"] for every component (their pages say 'Updated in').",
   "releases": [
     {
+      "version": "0.43.0",
+      "date": null,
+      "title": "Signatures, mega menus, file managers, seat pickers and Gantt charts",
+      "entries": [
+        {
+          "type": "Added",
+          "text": "File managers: six looks (Hairline, Cards, Folder rail, Mono, Soft tiles, Brutalist). The list is a real table with a caption, a header for each column and the name as the row header; the grid is the same items as a named list; the path is a breadcrumb in a <nav>. Every row has a native checkbox named with its file, inside a real form: without a script the names are links and Download, Move… and Delete… post the ticked items to your server. The optional files.js shows Select all with its mixed state, a sort button in each header and the list and grid switch; it counts what is ticked in a status line, shows the actions only while something is ticked, sorts the rows on the page with folders always first and says the new order once. Type is an icon and a word, never a colour; dates are <time> with the month as a word, sizes are text with a unit, and long names wrap instead of being cut. In a narrow container the date and size move under the name, so nothing scrolls sideways. The script fires ug:files-select, ug:files-open, ug:files-action, ug:files-sort and ug:files-view and leaves the work to your code: it stores, deletes and sends nothing. 9 states, 16 edge cases and full guidelines. Patterns: File picker, Shared with me, Trash, Attachments panel.",
+          "components": [
+            "files"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Gantt charts: six looks (Hairline, Soft pills, Mono schedule, Swimlanes, Night board, Brutalist), with no script. A real table in a region that scrolls: a bar per task placed from its ISO dates, every date and status also written as text, a named today line, milestones, dependencies in words and groups. 8 states, 15 edge cases and full guidelines. Patterns: Launch plan, Sprint by day, Site schedule, Quarterly roadmap.",
+          "components": [
+            "gantt"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Mega menus: six looks (Hairline columns, Floating card, Index rows, Tinted band, Tile grid, Brutalist). It is the disclosure navigation pattern, not a menu: a labelled <nav> with a list, each top item a button that says expanded or collapsed and names its panel, and the panel plain content, headings and lists of links, so Tab reaches every link in reading order and there is no role=\"menu\" and no arrow-key handling. A panel opens on a click, Enter or Space, never on hover alone; one is open at a time; Esc closes it and returns focus to its button, and a click outside or focus leaving the nav closes it too. The current page carries aria-current=\"page\" and its section's top item is bold and underlined, never colour alone. Without megamenu.js every top item is a native <details> that opens and closes, one at a time; the script turns each into a button, makes room under the bar for the open panel (or lets it lie over the page with --float) and fires ug:toggle. It stores nothing and sends nothing. The nav measures itself: under 400px, or with --stacked, the same markup is an accordion of 44px rows, and from 680px the one featured card sits beside the groups. 6 states, 16 edge cases and full guidelines. Patterns: Product site, Docs with versions, Store categories, Create launcher.",
+          "components": [
+            "megamenu"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Signature pads: six looks (Signing card, Contract line, Touch sheet, Inline field, Night pad, Brutalist). The pad is a real form with two ways to sign, always both: Draw and Type, a native radio pair. Without a script it takes a typed name and posts it; Draw is disabled and the hint says that drawing needs JavaScript. The optional signature.js turns strokes from a mouse, a finger or a pen into SVG paths (no canvas, no image, no data URL), so a signature survives a resize, and adds Undo, which also puts back what Clear removed. Adopt with nothing signed posts nothing: a message tied to the pad appears and focus moves to it. Otherwise it says “Signature added” and fires ug:sign with the mode, the typed name, the strokes as path data and the time. It stores nothing and sends nothing. Only the drawing surface stops the page from scrolling, the sentence being agreed to is the form's description, the signer's name and the date are text, and the copy never claims more than the pad records. 8 states, 16 edge cases and full guidelines. Patterns: Contract acceptance, Delivery receipt, Initials per page, Typed signature.",
+          "components": [
+            "signature"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "Seat pickers: six looks (Cinema block, Theatre arc, Cabin, Row list, Dark house, Brutalist). The map is a real form: every seat is a native checkbox named in full (“Row C, seat 4, standard, £18.00”, with “wheelchair space” or “taken” where it applies), rows are named groups, a taken seat is a disabled checkbox, and without a script Continue posts the ticked seats. Status is never colour alone: chosen is filled with a tick, taken is struck through, a wheelchair space is another shape with a glyph, price tiers have a heavier or double edge, and a key of the same shapes with words sits under the map. The optional seats.js holds the selection to data-max and says so (“You can choose up to 4 seats”), keeps a live summary beside Continue (“2 seats, £36.00”) through Intl.NumberFormat, makes the map one Tab stop with arrow keys that follow the reading direction and skip taken seats, and fires ug:seats with the seats, the total and the currency. It stores nothing and sends nothing. Aisles and missing seats are gaps a screen reader skips, and the front is marked with a word. On a narrow screen three looks shrink their seats to a 24px mark and three scroll the map inside a named region. 8 states, 15 edge cases and full guidelines. Patterns: Cinema with two prices, Flight cabin, Workshop tables, Stadium block.",
+          "components": [
+            "seats"
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.42.0",
       "date": null,
       "title": "Croppers, carts, invoices, tickets, cookie consent and settings",

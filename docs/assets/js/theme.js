@@ -304,6 +304,13 @@
     readOut = panel.querySelector("[data-tp-read]");
     opener.addEventListener("click", function () { if (panel.hidden) open(); else close(false); });
     panel.querySelector("[data-tp-close]").addEventListener("click", function () { close(true); });
+    /* Design tokens page: a token's row opens the control that changes it */
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-tk-edit]"); if (!b) return;
+      if (panel.hidden) open();
+      var f = panel.querySelector('input[name="' + b.dataset.tkEdit + '"]:checked') || panel.querySelector('input[name="' + b.dataset.tkEdit + '"]');
+      if (f) { f.focus(); var fs = f.closest("fieldset"); if (fs) fs.scrollIntoView({ block: "nearest" }); }
+    });
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
     panel.addEventListener("change", function (e) {
       var t = e.target;

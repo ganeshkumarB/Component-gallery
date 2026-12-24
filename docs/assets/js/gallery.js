@@ -332,8 +332,10 @@
   "use strict";
   var KEY = "ug-usage", slug = window.UG && UG.component;
   try { if (window.top !== window) slug = null; } catch (e) { slug = null; }  /* a page inside a frame isn't a visit */
-  function read() { try { var u = JSON.parse(localStorage.getItem(KEY) || "{}"); return { v: u.v || {}, c: u.c || {} }; } catch (e) { return { v: {}, c: {} }; } }
-  function bump(kind) { if (!slug) return; var u = read(); u[kind][slug] = (u[kind][slug] || 0) + 1; try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
+  function read() { try { var u = JSON.parse(localStorage.getItem(KEY) || "{}"); return { v: u.v || {}, c: u.c || {}, r: Array.isArray(u.r) ? u.r : [] }; } catch (e) { return { v: {}, c: {}, r: [] }; } }
+  function bump(kind) { if (!slug) return; var u = read(); u[kind][slug] = (u[kind][slug] || 0) + 1;
+    if (kind === "v") { u.r = [slug].concat(u.r.filter(function (k) { return k !== slug; })).slice(0, 8); }  /* most recent first */
+    try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) {} }
   if (slug && document.querySelector("main[data-component]")) bump("v");
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("[data-copy], [data-figma], [data-figma-set], [data-copy-active], [data-pg-copy]")) bump("c");

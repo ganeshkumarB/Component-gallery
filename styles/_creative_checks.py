@@ -101,7 +101,7 @@ def _liquid():
 .{b}__input:disabled + .{b}__box {{ opacity: .45; }}
 @keyframes {b}-spin {{ to {{ rotate: 360deg; }} }}
 @media (forced-colors: active) {{ .{b}__box {{ border-color: CanvasText; }} .{b}__wave, .{b}__tick {{ forced-color-adjust: none; }} .{b}__input:checked + .{b}__box {{ color: HighlightText; }} .{b}__wave {{ background: Highlight; }} .{b}__tick {{ color: HighlightText; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__wave {{ border-radius: 0; animation: none; transition: none; }} .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__wave {{ border-radius: 0; animation: none; transition: none; }} .{b}__box, .{b}__path {{ transition: none; }} }}'''
     return _done("liquid-fill", "Liquid fill", ["liquid", "wave", "fill"], html, css,
                  "Ink rises in the box with a turning wave on its surface, and the tick draws once it is full. Unticking drains it. "
                  "The wave is one rounded square spinning behind the box's edge; with reduced motion it fills flat and at once.")
@@ -231,7 +231,7 @@ def _trace():
 .{b}__input:focus-visible + .{b}__box {{ {RING} }}
 .{b}__input:disabled + .{b}__box {{ opacity: .45; }}
 @media (forced-colors: active) {{ .{b}__box {{ border-color: CanvasText; }} .{b}__frame {{ stroke: Highlight; filter: none; }} .{b}__tick {{ color: CanvasText; }} .{b}__input:checked + .{b}__box {{ forced-color-adjust: none; background: Highlight; }} .{b}__input:checked + .{b}__box .{b}__tick {{ color: HighlightText; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__edge, .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__box, .{b}__edge, .{b}__path {{ transition: none; }} }}'''
     return _done("border-trace", "Border trace", ["stroke", "glow", "outline"], html, css,
                  "A lit mark rests at the top of the box; ticking runs it all the way round the edge and the tick draws in ink. "
                  "Unticking pulls it back to the top. The box keeps its surface, so the tick is ink on the well, not paper on ink.")

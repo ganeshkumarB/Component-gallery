@@ -655,6 +655,31 @@ const CASES = {
     return out;
   },
 
+  // 0.47.0: with reduced motion asked for, no part of a copied look slides, grows, turns or runs an animation (colours may still
+  // fade where a look's own rule keeps that). The browser is asked, not the text: a rule that loses to a more specific state
+  // passes a search for "prefers-reduced-motion" and still moves. MEANT: the movement shows how long to hold.
+  async "reduced-motion-rule"(pg0, b) {
+    const MEANT = ["button/hold-confirm", "button/hold-ring"], out = [], pg = await b.page({ w: 1280, h: 900, reduce: true });
+    try {
+      for (const slug of SLUGS()) {
+        const looks = Object.entries(data(slug).styles).filter(([id]) => !MEANT.includes(slug + "/" + id));
+        await pg.goto(BASE + "_host/blank.html", 30);
+        const bad = await pg.evaluate(`(() => { const o = [], host = document.getElementById("host"), st = document.createElement("style"); document.head.append(st);
+          const names = () => { const n = new Set(), walk = l => { for (const r of l) { if (r.type === CSSRule.KEYFRAMES_RULE) n.add(r.name); else if (r.cssRules) walk(r.cssRules); } }; walk(st.sheet.cssRules); return n; };
+          for (const [id, html, css] of ${JSON.stringify(looks.map(([id, s]) => [id, s.html, s.css]))}) { st.textContent = css; host.innerHTML = html; const frames = names(), hit = new Set();
+            for (const e of host.querySelectorAll("*")) { if (!e.getClientRects().length) continue;
+              for (const p of [null, "::before", "::after"]) { const c = getComputedStyle(e, p); if (c.display === "none" || p && c.content === "none") continue;
+                const D = c.transitionDuration.split(", ").map(parseFloat), me = (e.className.baseVal ?? e.className) + (p || "");
+                c.transitionProperty.split(", ").forEach((q, i) => { if (D[i % D.length] > 0 && /^(all|translate|transform|scale|rotate|width|height|clip-path|left|right|top|bottom|inset|margin|grid-template|max-height|border-radius|background-position|background-size|stroke-dash)/.test(q)) hit.add(me + " " + q); });
+                if (frames.has(c.animationName) && parseFloat(c.animationDuration) > 0) hit.add(me + " " + c.animationName); } }
+            if (hit.size) o.push(id + ": " + [...hit].slice(0, 2).join(", ")); }
+          return o; })()`);
+        out.push({ look: slug, pass: !bad.length, detail: bad.length ? "still moves: " + bad.slice(0, 3).join("; ") : looks.length + " looks stay still" });
+      }
+    } finally { await pg.close(); }
+    return out;
+  },
+
   // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
   // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
   async "script-robustness"(pg) {

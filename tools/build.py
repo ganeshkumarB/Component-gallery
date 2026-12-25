@@ -1021,16 +1021,12 @@ def ordered(comps):
 
 
 def component_browser(comps):
-    """The front page's list: every component as a tile, with a name filter, groups, a sort and a view (overview.js)."""
+    """The front page's list: every component as a tile, with a name filter, a sort and a view (overview.js).
+    The groups stand in the left column; a link to one (#forms, from the breadcrumbs) still shows only that group."""
     rel = ""
     order, group_of = ordered(comps)
-    counts = {label: sum(1 for c in order if group_of.get(c["slug"]) == label) for label, _ in GROUPS}
-    chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
-        f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
-        for label, _ in GROUPS if counts[label])
-    tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel, True, i) for i, c in enumerate(order))
+    tiles ="\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel, True, i) for i, c in enumerate(order))
     return f'''  <div class="bar" role="region" aria-label="Filter components">
-    <div class="bar__chips" role="group" aria-label="Group">{chips}<button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" hidden>{ico("star")}Favourites<span class="chip__n" data-ov-favn>0</span></button></div>
     <div class="bar__right ovt">
       <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components and styles" aria-label="Filter components and styles by name" autocomplete="off" spellcheck="false"></label>
       <label class="ovt__sort"><span class="ovt__lab">Sort</span><select data-ov-sort>
@@ -1040,13 +1036,15 @@ def component_browser(comps):
         <option value="">Any</option>{"".join(f'<option value="{k}" title="{esc(t)}">{esc(n)}</option>' for k, n, t in vibes.VIBES)}
       </select>{ico("down")}</label>
       {theme_pick()}
+      <button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" title="Favourites" hidden>{ico("star")}<span class="chip__t">Favourites </span><span class="chip__n" data-ov-favn>0</span></button>
       <div class="ovt__view" role="group" aria-label="View">
         <button type="button" data-ov-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">{ico("grid")}</button>
         <button type="button" data-ov-view="list" aria-pressed="false" aria-label="List view" title="List view">{ico("rows")}</button>
       </div>
     </div>
   </div>
-  <p class="count" aria-live="polite"><span data-ov-shown>{len(order)}</span> of {len(order)} components</p>
+  <p class="count" aria-live="polite"><span data-ov-shown>{len(order)}</span> of {len(order)} components<span data-ov-in hidden> in <span data-ov-group></span></span></p>
+  <button class="link ov__all" type="button" data-ov-all hidden>Show all</button>
   <div class="ov__styles" data-ov-styles hidden role="region" aria-labelledby="ov-styles-h">
     <p class="ov__styles-h" id="ov-styles-h">Styles that match <span class="head__n" data-ov-styles-n></span></p>
     <ul></ul>

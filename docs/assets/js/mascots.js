@@ -18,6 +18,31 @@
   var page = document.querySelector("[data-msc]");
   if (!page) return;
 
+  /* ---------- 3D: a picture of the 3D mascot in every face and action, and the live 3D one on the stage ----------
+     The engines and the pictures are the portfolio's (assets/sunny/3d, tools/sync_sunny.py). The picture shows until the
+     live one draws, and stays where it cannot run (no WebGL, data saver). The drawing above only takes the pointer. */
+  var D3 = new URL("../sunny/3d/", document.currentScript.src).href;
+  function still(who, kind, name) {
+    var n = name ? kind + "-" + name : "face-default";
+    return D3 + (who === "puppy" ? "puppy/stills/" : "stills/") + n + ".webp";
+  }
+  function picture(who, kind, name) { return '<img class="msc__still" src="' + still(who, kind, name) + '" alt="" loading="lazy" decoding="async" draggable="false">'; }
+  function follow(who, root) {
+    var img = root.querySelector(".msc__still"), svg = root.querySelector("." + who + "__svg");
+    function draw() {
+      if (svg.classList.contains("is-3d")) return;
+      var act = root.getAttribute("data-act"), face = root.getAttribute("data-emotion");
+      img.src = act ? still(who, "act", act) : still(who, "face", face);
+    }
+    new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["data-act", "data-emotion"] });
+    new MutationObserver(draw).observe(svg, { attributes: true, attributeFilter: ["class"] });
+  }
+  var asked = {};
+  function live3d(who) {
+    if (asked[who]) return; asked[who] = true;
+    import(D3 + (who === "puppy" ? "puppy-3d.js" : "sunny-3d.js")).catch(function () { /* the picture stays */ });
+  }
+
   /* ---------- what each one has, in the portfolio's order ---------- */
   var DATA = {
     sunny: {
@@ -131,8 +156,8 @@
     a.who = who; a.timers = []; a.actTimer = 0; a.emoTimer = 0; a.sayTimer = 0; a.taps = []; a.asleep = false; a.x = 0; a.token = 0; a.left = false;
     a.el = document.createElement("div"); a.el.className = "msc__actor msc__actor--" + who;
     a.el.innerHTML = '<p class="msc__say" hidden></p><button class="msc__poke" type="button" aria-label="Poke ' + DATA[who].name + '" aria-describedby="msc-hint">' +
-      '<span class="msc__art msc__art--live" data-who="' + who + '"><span class="' + who + ' is-in"><span class="' + who + '__char">' + art(who) + "</span></span></span></button>";
-    a.root = a.el.querySelector("." + who);
+      '<span class="msc__art msc__art--live" data-who="' + who + '"><span class="' + who + ' is-in"><span class="' + who + '__char">' + art(who) + picture(who) + "</span></span></span></button>";
+    a.root = a.el.querySelector("." + who); follow(who, a.root); live3d(who);
     a.say_ = a.el.querySelector(".msc__say");
     a.poke = a.el.querySelector(".msc__poke");
     a.looks = a.root.querySelectorAll(who === "sunny" ? ".s-look" : ".p-look");
@@ -342,13 +367,13 @@
     if (push !== false && location.hash !== "#" + m) history.replaceState(null, "", "#" + m);
   }
   function kindList(k) { var d = DATA[lead()]; return k === "emotions" ? Object.keys(d.emotions) : d.acts; }
-  /* the picker: every emotion or action of the one on stage, each drawn in it */
+  /* the picker: every emotion or action of the one on stage, each shown in 3D */
   function fill() {
-    var who = lead(), list = kindList(kind), attr = kind === "emotions" ? "data-emotion" : "data-act";
+    var who = lead(), list = kindList(kind);
     grid.setAttribute("aria-label", DATA[who].name + "'s " + (kind === "emotions" ? "emotions" : "actions"));
     grid.innerHTML = list.map(function (k) {
       return '<li><button class="msc__pick" type="button" data-k="' + k + '" aria-pressed="' + (k === chosen ? "true" : "false") + '">' +
-        '<span class="msc__art" data-who="' + who + '" aria-hidden="true"><span class="' + who + ' is-in" ' + attr + '="' + k + '"><span class="' + who + '__char">' + art(who) + "</span></span></span>" +
+        '<span class="msc__art" data-who="' + who + '" aria-hidden="true">' + picture(who, kind === "emotions" ? "face" : "act", k) + "</span>" +
         '<span class="msc__name">' + label(k) + "</span></button></li>";
     }).join("");
   }

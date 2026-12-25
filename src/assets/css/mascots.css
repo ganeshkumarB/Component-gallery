@@ -1039,3 +1039,13 @@
 .msc__art .sunny, .msc__art .puppy { position: static !important; display: block !important; visibility: visible !important; width: 100% !important; height: 100% !important; right: auto; bottom: auto; z-index: auto; pointer-events: none; --pp: 100%; transition: none; }
 .msc__art .sunny__char, .msc__art .puppy__char { position: static !important; display: block; width: 100% !important; height: 100% !important; right: auto; bottom: auto; opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important; animation: none !important; cursor: inherit; }
 .msc__art .sunny__svg, .msc__art .puppy__svg { display: block; width: 100%; height: 100%; transform: none !important; }
+
+/* the 3D pictures (mascots.js). Sunny's have room around the body for props, so they reach past the box, as the live 3D does */
+.msc__art { position: relative; }
+.msc__art--live .sunny__char, .msc__art--live .puppy__char { position: relative !important; }
+.msc__still { position: absolute; max-width: none; pointer-events: none; }
+[data-who="sunny"] .msc__still { left: -27.273%; top: -27.273%; width: 154.545%; height: 136.364%; }
+[data-who="puppy"] .msc__still { inset: -20%; width: 140%; height: 140%; }
+.msc__art .sunny__svg > *, .msc__art .puppy__svg .p-char, .msc__art .puppy__svg .p-shadow { opacity: 0 !important; }
+.msc__art .is-3d ~ .msc__still { visibility: hidden; }
+.msc__art .is-flip .msc__still { transform: scaleX(-1); }

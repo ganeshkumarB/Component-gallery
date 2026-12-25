@@ -18,7 +18,7 @@
   }
   function fitAll() { tiles.forEach(fit); }
 
-  /* the browser's tools (components/ only): a name filter, a sort, grid or list, and favourite components.
+  /* the browser's tools (on the front page): a name filter, a sort, grid or list, and favourite components.
      Favourites are whole components, kept in this browser (ug-fav); saved styles stay in the collection (ug-saved). */
   var grid = document.querySelector("[data-ov-grid]"), qIn = document.querySelector("[data-ov-q]"), sortSel = document.querySelector("[data-ov-sort]"),
       viewBtns = $$("[data-ov-view]"), favChip = document.querySelector("[data-ov-favs]"), favN = document.querySelector("[data-ov-favn]"),
@@ -99,10 +99,18 @@
     c.addEventListener("click", function () {
       var g = c.dataset.group || "";
       history.replaceState(null, "", g ? "#" + g : location.pathname + location.search);
-      apply(g);
+      apply(g); toList();
     });
   });
-  window.addEventListener("hashchange", function () { apply(fromHash()); });
+  /* the list stands under the front page's first screen: a group in the address, or a filter used far down, brings its start into view */
+  var all = document.getElementById("components"), bar = document.querySelector(".bar");
+  function toList(always) {
+    if (!all) return;
+    var top = grid.getBoundingClientRect().top, under = bar.getBoundingClientRect().bottom;
+    if (always || top < under - 60) all.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  window.addEventListener("hashchange", function () { apply(fromHash()); if (fromHash()) toList(true); });
+  window.addEventListener("load", function () { if (fromHash()) toList(true); });
 
   if (grid) {
     if (qIn) {
@@ -183,7 +191,7 @@
    drawn live through the embed page) and Your usage (from UGUsage, this browser only). */
 (function () {
   "use strict";
-  var box = document.querySelector("[data-today]"); if (!box) return;
+  var box = document.querySelector(".today[data-today]"); if (!box) return;
   var list = []; try { list = JSON.parse(box.dataset.today); } catch (e) {}
   var names = {}; try { names = JSON.parse(box.dataset.names || "{}"); } catch (e) {}
   document.querySelectorAll(".ov__name").forEach(function (a) { names[a.getAttribute("href").replace(/\/$/, "")] = a.textContent; });

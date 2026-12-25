@@ -32,7 +32,6 @@ FEATURES = [
     ("The kit", "Tokens, every style's CSS, the scripts, page templates and the Figma plugin in one zip.", "ui-gallery-kit.zip"),
     ("Your collection", "Star looks from any component, see them together, and share them as a link. Kept in your browser.", "collection/index.html"),
     ("Which component fits?", "A short quiz on choosing the right component.", "quiz/index.html"),
-    ("Mascots", "Sunny and Puppy, live: every emotion and action, and how they answer a tap.", "mascots/index.html"),
     ("Changelog", "Every release, with what was added, changed and fixed.", "changelog/index.html"),
 ]
 

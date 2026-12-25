@@ -47,6 +47,20 @@
   function flash(btn) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1200); }
   window.UGCopy = { copy: copy, say: say, flash: flash };  /* shared with complete.js */
 
+  /* front page: the toggle in the headline is the theme switch, and the big button copies a real style */
+  var hero = $("[data-hero]");
+  if (hero) {
+    var hsw = $("[data-hero-theme]", hero), hcp = $("[data-hero-copy]", hero), hcode = $("[data-hero-code]", hero), one = null;
+    var hsync = function () { hsw.setAttribute("aria-checked", String(root.dataset.theme !== "dark")); };
+    hsync(); new MutationObserver(hsync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    hsw.addEventListener("click", function () { if (tbtn) tbtn.click(); });
+    var hsun = $("[data-hero-sunny]", hero);
+    hsun.addEventListener("click", function () { if (window.SunnyAsk && SunnyAsk.open) SunnyAsk.open(); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { root.classList.toggle("hm-in", es[0].isIntersecting && !root.classList.contains("no-sunny")); }).observe(hsun);
+    try { one = JSON.parse(hcode.textContent); } catch (e) {}
+    hcp.addEventListener("click", function () { if (one) copy(one.code, function () { flash(hcp); say(one.name + " copied. Paste it into a page"); }); });
+  }
+
   /* the collection: "slug:id" keys in this browser, shown as pressed stars and a count in the sidebar */
   var SAVE_KEY = "ug-saved";
   function savedList() { try { var v = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }

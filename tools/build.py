@@ -6,7 +6,7 @@
 
 Reads styles/*.py (see styles/SCHEMA.md) and src/ (frame CSS, JS, fonts). Output:
     docs/index.html                   Discover, the front page
-    docs/components/index.html        the component browser: every component as a tile, filtered by group
+    docs/components/index.html        moved: sends old links to the list on the front page
     docs/<slug>/index.html            one page per component
     docs/<slug>/styles.css            every style of that component, copy-ready
     docs/assets/…                     frame assets
@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
 TOKENS = tokens.load()
-FRAME_BG = {"light": "#fbfaf8", "dark": "#100f0d"}  # the frame's page colour, --kt-page in gallery.css
+FRAME_BG = {"light": "#ffffff", "dark": "#12101c"}  # the frame's page colour, --kt-page in gallery.css
 
 
 def load_changelog():
@@ -304,6 +304,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="preload" href="{rel}assets/fonts/space-grotesk-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}assets/css/theme.css?v={VER}">
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 {f'<meta name="ug-analytics" content="{esc(SITE["analytics"])}">' if SITE.get("analytics") else ''}
@@ -331,7 +332,7 @@ def title_tile(slug):
     return f'<span class="head__tile" aria-hidden="true">{ico("g-" + g.lower())}</span>' if g else ""
 
 
-# Mascots page: the portfolio's two characters and every emotion each has (art and CSS copied from portfolio-motion).
+# Mascots page (kept at its address; no menu leads to it, the mascots have a gallery of their own): the portfolio's two characters and every emotion each has (art and CSS copied from portfolio-motion).
 # The names are the keys of EMOTIONS in assets/sunny/sunny.js and puppy.js, in their order.
 MASCOTS = [
     ("sunny", "Sunny", "A little sun with a sprout, the site's companion.",
@@ -344,7 +345,7 @@ PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", 
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
-SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("mascots", "Mascots"), ("collection", "Collection")]
+SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
 EXPLORE = [("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
            ("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
@@ -363,10 +364,10 @@ def topbar(rel, comps, current):
         return ""
     home = rel or "./"
     sep = ico("chev", "ico top__sep")
-    crumbs = [f'<a href="{rel}components/">Components</a>']
+    crumbs = [f'<a href="{rel or './'}">Components</a>']
     g = group_of(current)
     if g:
-        crumbs.append(f'<a href="{rel}components/#{g.lower()}">{esc(g)}</a>')
+        crumbs.append(f'<a href="{rel or './'}#{g.lower()}">{esc(g)}</a>')
     crumbs.append(f'<span aria-current="page">{esc(comp["name"])}</span>')
     return f'<div class="top"><nav class="top__crumbs" aria-label="Breadcrumb">{sep.join(crumbs)}</nav></div>'
 
@@ -377,10 +378,10 @@ def sidebar(rel, comps, current=None):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": f"{rel}components/", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "mascots": f"{rel}mascots/", "collection": f"{rel}collection/",
+    hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
              "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/"}
-    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "mascots": "g-mascots", "collection": "star"}
+    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
         if k == "collection":
@@ -405,7 +406,7 @@ def sidebar(rel, comps, current=None):
     if rest:
         groups.append(("Other", rest))
     hcur = ' aria-current="page"' if current == "home" else ""
-    nav = f'<ul class="side__top"><li><a href="{rel}components/"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
+    nav = f'<ul class="side__top"><li><a href="{rel or './'}"{hcur}>{comp_ico("all")}<span>All components</span><span class="side__n">{len(comps)}</span></a></li></ul>' + "".join(
         f'<details class="side__grp"{" open" if any(c["slug"] == current for c in items) else ""}><summary class="side__label">{esc(label)}<span class="side__n">{len(items)}</span></summary><ul>{"".join(link(c) for c in items)}</ul></details>'
         for label, items in groups)
     menu = ('<nav class="side__sections" aria-label="Site"><ul>' + "".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS) +
@@ -419,9 +420,9 @@ def sidebar(rel, comps, current=None):
            f'<div class="side__out">'
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
-    is_comp = any(c["slug"] == current for c in comps)
+    is_comp = current == "home" or any(c["slug"] == current for c in comps)   # the list and every component share one frame
     return f'''<header class="nav{" nav--rail" if is_comp else " nav--wide"}">
-  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home">{pendant("nav", "nav__mark")}<span>{esc(SITE["name"])}</span></a>
+  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home"><img class="nav__mark" src="{rel}assets/clay/world.webp" width="128" height="124" alt=""><span>{esc(SITE["name"])}</span></a>
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
@@ -559,7 +560,7 @@ def search_index(comps):
     out = []
     def add(kind, title, comp, url, extra=""):
         out.append(dict(k=kind, t=title, c=comp["name"] if comp else "", u=url, x=extra))
-    add("Page", "Components", None, "components/", "all components library browse groups " + " ".join(g for g, _ in GROUPS))
+    add("Page", "Components", None, "./", "all components library browse groups " + " ".join(g for g, _ in GROUPS))
     add("Page", "Design tokens", None, "design-tokens/", "tokens variables colours colors radius type scale shadow css json tailwind")
     add("Page", "Accessibility", None, "accessibility/", "accessibility a11y contrast keyboard focus forced colours reduced motion checks")
     add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
@@ -570,9 +571,6 @@ def search_index(comps):
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
     for i in icons.icons():
         add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
-    add("Page", "Mascots", None, "mascots/", "mascot characters sunny puppy emotions faces expressions")
-    for k, name, blurb, emos in MASCOTS:
-        add("Mascot", name, None, f"mascots/#{k}", f"{len(emos)} emotions actions playground interactive " + " ".join(emos))
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
     add("Page", "Which component fits?", None, "quiz/", "quiz learn game which component select radio toggle checkbox toast dialog")
     for c in comps:
@@ -932,7 +930,7 @@ def overview_css(comps):
 
 
 def overview_tile(c, group, rel="", fav=False, i=0):
-    """A home tile: the component's illustration (tools/illus.py), not a live look; its page shows the real ones."""
+    """A component tile: its illustration (tools/illus.py), not a live look; its page shows the real ones."""
     if c["slug"] not in illus.D:
         sys.exit(f'build: {c["slug"]} has no home illustration; add one to tools/illus.py')
     tone = illus.TONE.get(c["slug"])
@@ -982,24 +980,16 @@ def ordered(comps):
     return [by[x] for _, sl in GROUPS for x in sl if x in by] + [c for c in comps if c["slug"] not in group_of], group_of
 
 
-def overview_page(comps):
-    """docs/components/index.html: the component browser, every component as a tile, filtered by group."""
-    rel = "../"
-    total = sum(len(c["styles"]) for c in comps)
+def component_browser(comps):
+    """The front page's list: every component as a tile, with a name filter, groups, a sort and a view (overview.js)."""
+    rel = ""
     order, group_of = ordered(comps)
     counts = {label: sum(1 for c in order if group_of.get(c["slug"]) == label) for label, _ in GROUPS}
     chips = f'<button class="chip" type="button" data-group="" aria-pressed="true">All<span class="chip__n">{len(order)}</span></button>' + "".join(
         f'<button class="chip" type="button" data-group="{label.lower()}" aria-pressed="false">{esc(label)}<span class="chip__n">{counts[label]}</span></button>'
         for label, _ in GROUPS if counts[label])
     tiles = "\n  ".join(overview_tile(c, group_of.get(c["slug"], "Other").lower(), rel, True, i) for i, c in enumerate(order))
-    desc = f"All {len(order)} components and {total} styles of {SITE['name']}, filtered by group."
-    return head(f"Components · {SITE['name']}", desc, rel, "", SITE["url"] + "components/") + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--ov">
-  <section class="head">
-    <p class="head__eyebrow">Library</p>
-    <h1 class="head__title">Components <span class="head__n">{len(order)}</span></h1>
-    <p class="head__blurb">{total} styles across {len(order)} components. Pick one to see its looks, states and edge cases.</p>
-  </section>
-  <div class="bar" role="region" aria-label="Filter components">
+    return f'''  <div class="bar" role="region" aria-label="Filter components">
     <div class="bar__chips" role="group" aria-label="Group">{chips}<button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" hidden>{ico("star")}Favourites<span class="chip__n" data-ov-favn>0</span></button></div>
     <div class="bar__right ovt">
       <label class="search ovt__q">{ico("search")}<input type="search" data-ov-q placeholder="Filter components and styles" aria-label="Filter components and styles by name" autocomplete="off" spellcheck="false"></label>
@@ -1026,77 +1016,64 @@ def overview_page(comps):
   {tiles}
   </ul>
   <p class="ov__empty" data-ov-empty hidden>No components match. <button class="link" type="button" data-ov-reset>Clear filters</button></p>
-</main>
-{footer(rel)}
-</div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
-<script src="{rel}assets/js/overview.js?v={VER}" defer></script>
-</body>
+'''
+
+
+def moved_page():
+    """docs/components/index.html: the component list stands on the front page now; old links keep their group (#forms)."""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · {SITE["name"]}</title>
+<link rel="canonical" href="{SITE["url"]}">
+<script>location.replace("../" + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+</head>
+<body><p><a href="../">All components</a></p></body>
 </html>
 '''
 
 
-FEATURED = ["button", "datepicker", "rating", "table", "palette", "toggle"]   # two rows of three, all the same size
 
 
-def recent(comps, n=4):
-    """The newest components: the ones the latest releases' Added entries name, newest first."""
-    have, out = {c["slug"]: c for c in comps}, []
-    for r in CHANGES:
-        for e in r["entries"]:
-            if e.get("type") == "Added":
-                for x in e.get("components", []):
-                    if x in have and have[x] not in out:
-                        out.append(have[x])
-    return out[:n]
-
-
-def newest(comps, n=4):
-    """The components added last, by their date (page order inside one day). Without dates: what the changelog names."""
-    dated = sorted((c for c in comps if c.get("added")), key=lambda c: c["added"], reverse=True)
-    return dated[:n] if dated else recent(comps, n)
+def hero(comps, total):
+    """The banner over the list: the page's name with parts of the gallery standing in for its two o's. The toggle is the page's
+    own theme switch, and the big button copies a real style (the button the overview draws)."""
+    b = next(c for c in comps if c["slug"] == "button")
+    k = overview_pick(b)
+    code = json.dumps({"name": f'{k["name"]} button', "code": f'{k["html"]}\n\n<style>\n{k["css"]}\n</style>'}, ensure_ascii=False).replace("</", "<\\/")
+    return f'''<div class="hm-w"><section class="hm" data-hero>
+    <h1 class="sr">All components</h1>
+    <div class="hm__big">
+      <span class="hm__ln" aria-hidden="true">All</span>
+      <span class="hm__ln"><span aria-hidden="true">c</span><button class="hm__sw" type="button" role="switch" aria-checked="true" aria-label="Light theme" title="Light or dark" data-hero-theme><i></i></button><span aria-hidden="true">mp<i class="hm__o"></i>nents</span></span>
+    </div>
+    <button class="hm__copy" type="button" data-hero-copy aria-label="Copy the {esc(k["name"])} button, HTML and CSS"><span class="hm__copy-in"><img src="assets/clay/copy.webp" width="900" height="462" alt=""><b aria-hidden="true">Copy</b></span></button>
+    <script type="application/json" data-hero-code>{code}</script>
+    <p class="hm__p">{total} styles in plain HTML and CSS. No install, no framework.</p>
+    <button class="hm__sunny" type="button" data-hero-sunny aria-label="Ask Sunny" title="Ask Sunny"><img src="assets/clay/sunny.webp" width="300" height="348" alt=""></button>
+  </section></div>'''
 
 
 def discover_page(comps):
-    """docs/index.html: Discover, the front page. The component browser lives at components/."""
+    """docs/index.html: the front page: a banner, then every component, filtered in place."""
     rel = ""
     total = sum(len(c["styles"]) for c in comps)
     order, group_of = ordered(comps)
-    by = {c["slug"]: c for c in comps}
-    grp = lambda c: group_of.get(c["slug"], "Other").lower()
-    featured = "\n  ".join(overview_tile(by[x], grp(by[x])) for x in FEATURED if x in by)
-    new = "\n  ".join(overview_tile(c, grp(c)) for c in newest(order))
-    groups = json.dumps([label.lower() for label, _ in GROUPS])
     title = f'{SITE["name"]}: {total} copy-paste UI styles in plain HTML and CSS'
     extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
     names = esc(json.dumps({c["slug"]: short(c) for c in comps}, separators=(",", ":")))
-    return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "discover") + f'''<script>/* old links to a group on the front page (/#forms) go to the component browser */
-(function(){{function go(){{var g=decodeURIComponent(location.hash.slice(1)).toLowerCase();if({groups}.indexOf(g)>-1)location.replace("components/#"+g);}}go();addEventListener("hashchange",go);}})();</script>
-<main id="main" class="page page--home">
-  <section class="dv__hero">
-    <div class="dv__lede">
-      <p class="head__eyebrow">Release {VERSION} · MIT licence</p>
-      <h1 class="head__title">{total} copy-paste UI styles for {len(order)} components.</h1>
-      <p class="head__blurb">HTML and CSS you paste into any product. Every style comes with its states, edge cases and accessibility notes.</p>
-      <p class="dv__cta"><a class="dv__btn dv__btn--p" href="components/">Explore components{ico("chev")}</a><a class="dv__btn" href="ui-gallery-kit.zip" download>{ico("download")}Download the kit</a></p>
-    </div>
-  </section>
+    return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--home">
+  {hero(comps, total)}
+  <section class="dv__sec hm__all" id="components" aria-label="List of components">
+{component_browser(comps)}  </section>
   <section class="dv__sec dv__recent" data-recent data-names="{names}" hidden aria-labelledby="dv-recent">
     <div class="dv__h"><h2 id="dv-recent">Pick up where you left off</h2></div>
     <ul class="dv__chips" data-recent-list></ul>
   </section>
-  <section class="dv__sec" aria-labelledby="dv-featured">
-    <div class="dv__h"><h2 id="dv-featured">Featured</h2><a href="components/">All {len(order)} components{ico("chev")}</a></div>
-    <ul class="ov__grid" aria-labelledby="dv-featured">
-  {featured}
-    </ul>
-  </section>
-  <section class="dv__sec" aria-labelledby="dv-new">
-    <div class="dv__h"><h2 id="dv-new">What's new</h2><a href="changelog/">Changelog{ico("chev")}</a></div>
-    <ul class="dv__row" aria-labelledby="dv-new">
-  {new}
-    </ul>
-  </section>
+  <p class="hm__kit"><a class="dv__btn" href="ui-gallery-kit.zip" download>{ico("download")}Download the kit</a><span>Every style, the design tokens and the page templates in one zip. MIT licence.</span></p>
 </main>
 {footer(rel)}
 </div></div>
@@ -1607,11 +1584,6 @@ def quiz_page(comps):
 '''
 
 
-# The portfolio's logo (ganeshuxcraft.in): a pendant lamp shining on the letter g. Copied from the live site's nav;
-# the ink follows the theme, the g stays dark on its pool of light.
-def pendant(uid, cls=""):
-    return ('''<svg class="pendant {cls}" viewBox="0 0 260 300" aria-hidden="true" focusable="false"><defs><linearGradient id="pendantCone-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc6e"/><stop offset="1" stop-color="#ffeaa8"/></linearGradient></defs><g class="pendant__lamp"><polygon class="pendant__cone" points="92,86 168,86 260,275 0,275" fill="url(#pendantCone-{uid})"/><circle class="pendant__bulb" cx="130" cy="86" r="13" fill="#ffd54a"/><path class="pendant__ink" d="M78 84A52 40 0 0 1 182 84Z" fill="#15161a"/><rect class="pendant__ink" x="76" y="82" width="108" height="5" rx="2.5" fill="#15161a"/><path class="pendant__cord" d="M130 2V46" stroke="#15161a" stroke-width="4" stroke-linecap="round"/></g><ellipse class="pendant__pool" cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path class="pendant__g pendant__ink" d="M 142.5 234.6 Q 130.1 230.9 124.1 228.5 Q 118.0 226.0 116.1 224.0 Q 114.1 222.0 114.1 219.6 Q 114.1 217.2 116.0 215.3 Q 117.8 213.5 120.5 212.4 L 120.7 211.6 Q 113.0 213.3 108.4 215.7 Q 103.9 218.0 102.0 221.1 Q 100.0 224.1 100.0 227.9 Q 100.0 232.1 102.9 235.3 Q 105.8 238.4 112.8 241.2 Q 119.8 244.0 132.3 247.4 Q 142.6 250.0 148.2 252.6 Q 153.8 255.3 155.9 258.4 Q 158.1 261.6 158.1 265.4 Q 158.1 271.1 155.0 275.0 Q 151.9 278.9 145.7 281.0 Q 139.5 283.0 130.3 283.0 Q 112.9 283.0 104.6 276.0 Q 96.3 269.0 96.3 257.6 Q 96.3 251.6 101.5 247.1 Q 106.6 242.6 116.6 240.9 L 116.4 239.8 Q 98.9 242.4 91.4 248.1 Q 84.0 253.9 84.0 262.1 Q 84.0 268.5 88.8 273.7 Q 93.6 278.8 103.7 281.7 Q 113.7 284.6 129.3 284.6 Q 149.7 284.6 160.9 277.2 Q 172.1 269.7 172.1 258.0 Q 172.1 252.2 169.6 248.0 Q 167.1 243.8 160.7 240.6 Q 154.3 237.4 142.5 234.6Z M 143.3 151.9 144.6 151.9 Q 146.9 148.2 149.3 145.9 Q 151.6 143.6 154.3 143.6 Q 156.3 143.6 157.8 145.2 Q 159.3 146.9 160.8 149.0 Q 162.3 151.2 164.1 152.8 Q 165.9 154.4 168.5 154.4 Q 172.2 154.4 174.1 152.2 Q 176.0 150.0 176.0 146.3 Q 176.0 141.4 172.6 138.2 Q 169.2 135.0 163.6 135.0 Q 157.2 135.0 152.6 139.3 Q 148.0 143.6 144.1 150.4Z M 165.2 179.3 Q 165.2 170.3 160.6 162.8 Q 155.9 155.3 147.6 150.9 Q 139.2 146.4 127.9 146.4 Q 115.8 146.4 107.0 151.0 Q 98.2 155.6 93.4 163.4 Q 88.7 171.3 88.7 181.2 Q 88.7 190.1 93.5 197.4 Q 98.3 204.7 106.9 209.1 Q 115.5 213.4 126.7 213.4 Q 137.6 213.4 146.3 209.0 Q 155.0 204.6 160.1 196.9 Q 165.2 189.2 165.2 179.3Z M 123.5 148.3 Q 133.5 148.1 139.9 157.2 Q 146.3 166.3 147.2 181.4 Q 148.1 194.8 143.2 202.9 Q 138.2 211.1 129.8 211.4 Q 123.5 211.5 118.4 207.4 Q 113.2 203.2 110.0 195.7 Q 106.8 188.2 106.2 178.4 Q 105.7 169.6 107.8 162.9 Q 109.9 156.2 114.0 152.3 Q 118.1 148.5 123.5 148.3Z" fill="#15161a"/></svg>'''.replace("{uid}", uid).replace("{cls}", cls)).replace(' class="pendant "', ' class="pendant"')
-
 ICON_SWATCHES = [("text", "Text", ""), ("violet", "Violet", "#7c3aed"), ("red", "Red", "#dc2626"),
                  ("amber", "Amber", "#d97706"), ("green", "Green", "#16a34a"), ("blue", "Blue", "#2563eb")]
 
@@ -1862,7 +1834,7 @@ def main(argv):
         (OUT / key).mkdir(exist_ok=True)
         (OUT / key / "index.html").write_text(fn(comps_all))
     (OUT / "components").mkdir(exist_ok=True)
-    (OUT / "components" / "index.html").write_text(overview_page(comps_all))
+    (OUT / "components" / "index.html").write_text(moved_page())
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)
     (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))

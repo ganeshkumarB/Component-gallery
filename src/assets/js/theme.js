@@ -225,10 +225,28 @@
       if (state.dir === "rtl" && (ours || !el.hasAttribute("dir"))) { el.setAttribute("dir", "rtl"); el.setAttribute("data-tp-dir", ""); }
       else if (state.dir !== "rtl" && ours) { el.removeAttribute("dir"); el.removeAttribute("data-tp-dir"); }
     });
+    keepPage();
     longText(state.text === "long"); reducedMotion(state.motion === "reduced"); speedAll();
     var b = document.querySelector("[data-tp-open]"); if (b) b.classList.toggle("is-custom", custom());
     readout();
   }
+  /* the same theme for a whole page (docs/templates/): kept beside the settings, so a template opened from here wears it.
+     Its own surface paints the body instead of a preview. Nothing is kept for the default theme. */
+  function pageCss() {
+    if (state.style === DEF.style && state.accent.toLowerCase() === DEF.accent && state.density === DEF.density && state.rounding === DEF.rounding && !FONTS[state.font]) return "";
+    var p = palette(), S = look(), own = " --density: " + state.density + "; --rounding: " + state.rounding + ";";
+    function part(m) {
+      var g = S.canvas && S.canvas[m], w = S.paper && S.paper[m];
+      return { vars: decl(p[m]) + own + (g ? " --bg: " + g.bg + "; " + decl(g.ink || {}) : w ? " " + decl(w) : ""), art: g ? g.art : "" };
+    }
+    var L = part("light"), D = part("dark"), DARK = "@media (prefers-color-scheme: dark)", AUTO = ':root:not([data-theme="light"])', SET = ':root[data-theme="dark"]';
+    var css = ":root { " + L.vars + " }\n" + DARK + " { " + AUTO + " { " + D.vars + " } }\n" + SET + " { " + D.vars + " }\n";
+    /* a painted surface stays put while the page scrolls over it */
+    if (L.art) css += "html body { background: " + L.art + "; background-attachment: fixed; }\n" + DARK + " { " + AUTO + " body { background: " + D.art + "; background-attachment: fixed; } }\n" + SET + " body { background: " + D.art + "; background-attachment: fixed; }\n";
+    if (FONTS[state.font]) css += "html body { font-family: " + FONTS[state.font] + "; }\n";
+    return css;
+  }
+  function keepPage() { try { var c = pageCss(); if (c) localStorage.setItem("ug-page", c); else localStorage.removeItem("ug-page"); } catch (e) {} }
   function readout() {
     if (!readOut) return;
     var p = palette(), mode = document.documentElement.dataset.theme === "dark" ? "dark" : "light", c = p[mode];

@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chat app · UI Gallery template</title>
+<!-- UI Gallery template: Chat app. Built from Avatars, Bottom navigation, Chat bubbles, List rows, Message composer, Side navigation. MIT licensed.
+     Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
+<style>
+/* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
+   Light by default; dark follows the system, or set data-theme="light" | "dark" on <html>. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f5f7;
+  --fg: #111318;
+  --fg-hover: #2a2d36;
+  --muted: #666e7b;
+  --line: #e5e7eb;
+  --accent: #2f62e8;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --success: #067647;
+  --warning: #b54708;
+  --density: 1;
+  --rounding: 1;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.14);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lift: 0 0 #0000;
+  --raise: 0 0 #0000;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0d;
+    --bg-2: #151518;
+    --fg: #f4f4f5;
+    --fg-hover: #ffffff;
+    --muted: #9a9aa3;
+    --line: #27272c;
+    --accent: #6d8cff;
+    --on-accent: #0b0b0d;
+    --danger: #f97066;
+    --on-danger: #0b0b0d;
+    --success: #47cd89;
+    --warning: #fdb022;
+    --density: 1;
+    --rounding: 1;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 15px;
+    --text-lg: 18px;
+    --text-xl: 22px;
+    --text-2xl: 28px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --lift: 0 0 #0000;
+    --raise: 0 0 #0000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0d;
+  --bg-2: #151518;
+  --fg: #f4f4f5;
+  --fg-hover: #ffffff;
+  --muted: #9a9aa3;
+  --line: #27272c;
+  --accent: #6d8cff;
+  --on-accent: #0b0b0d;
+  --danger: #f97066;
+  --on-danger: #0b0b0d;
+  --success: #47cd89;
+  --warning: #fdb022;
+  --density: 1;
+  --rounding: 1;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lift: 0 0 #0000;
+  --raise: 0 0 #0000;
+  color-scheme: dark;
+}
+/* Chat bubbles · Classic */
+.chat-classic { --_k: var(--density, 1); --_fk: 1; --_av: 28px; --_r: calc(16px * var(--rounding, 1)); --_bw: 1px; --_px: 12px; --_py: 8px; --_mbg: var(--accent, #2f62e8); --_mfg: var(--on-accent, #ffffff); --_medge: transparent; --_tbg: var(--bg-2, #f4f5f7); --_tfg: var(--fg, #111318); --_tedge: transparent; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 20px; }
+.chat-classic__list { display: flex; flex-direction: column; gap: calc(2px * var(--_k)); margin: 0; padding: 0; list-style: none; }
+.chat-classic__sr, .chat-classic__row--mine .chat-classic__name, .chat-classic__row--middle .chat-classic__name, .chat-classic__row--last .chat-classic__name { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chat-classic__row { position: relative; display: flex; align-items: flex-end; gap: calc(8px * var(--_k)); } .chat-classic__row--first:not(:first-child), .chat-classic__row--single:not(:first-child) { margin-block-start: calc(10px * var(--_k)); }
+.chat-classic__row--theirs, .chat-classic__typing { --_bg: var(--_tbg); --_ink: var(--_tfg); --_edge: var(--_tedge); } .chat-classic__row--mine { --_bg: var(--_mbg); --_ink: var(--_mfg); --_edge: var(--_medge); justify-content: flex-end; }
+.chat-classic__row--sending, .chat-classic__row--failed { --_bg: color-mix(in srgb, var(--_mbg) 22%, var(--bg, #ffffff)); --_ink: var(--fg, #111318); } .chat-classic__row--failed { --_edge: var(--danger, #b42318); }
+.chat-classic__avatar { display: grid; flex: none; place-items: center; box-sizing: border-box; width: calc(var(--_av) * var(--_k)); height: calc(var(--_av) * var(--_k)); border-radius: 50%; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); color: var(--fg, #111318); font-size: 11px; font-weight: 600; line-height: 1; } .chat-classic__row--first .chat-classic__avatar, .chat-classic__row--middle .chat-classic__avatar { visibility: hidden; }
+.chat-classic__main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; max-width: 78%; position: relative; } .chat-classic__row--mine .chat-classic__main { align-items: flex-end; }
+.chat-classic__name { margin: 0 0 2px; padding-inline: calc(var(--_px) * var(--_k)); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 16px; overflow-wrap: anywhere; }
+.chat-classic__bubble { position: relative; box-sizing: border-box; max-width: 100%; min-width: 0; padding: calc(var(--_py) * var(--_k)) calc(var(--_px) * var(--_k)); border: var(--_bw) solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_ink); box-shadow: var(--_shadow, none); overflow-wrap: anywhere; }
+.chat-classic__row--sending .chat-classic__bubble { border-style: dashed; } .chat-classic__text { margin: 0; white-space: pre-line; } .chat-classic__text--long { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; } .chat-classic__bubble:has(.chat-classic__long[open]) .chat-classic__text--long { display: block; -webkit-line-clamp: none; }
+.chat-classic .chat-classic__bubble--emoji { padding: 0; border-color: transparent; background: none; box-shadow: none; color: var(--fg, #111318); font-size: 32px; line-height: 40px; } .chat-classic .chat-classic__bubble--deleted { border-style: dashed; border-color: var(--muted, #666e7b); background: none; box-shadow: none; color: var(--muted, #666e7b); font-style: italic; }
+.chat-classic__quote { display: grid; margin: 0 0 calc(6px * var(--_k)); padding: calc(4px * var(--_k)) calc(8px * var(--_k)); border-inline-start: 3px solid currentColor; border-radius: calc(4px * var(--rounding, 1)); background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); line-height: 18px; } .chat-classic__qname { font-weight: 600; } .chat-classic__qtext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.chat-classic__link { color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; } .chat-classic__code { padding: 1px 4px; border-radius: calc(4px * var(--rounding, 1)); background: color-mix(in srgb, var(--_bg) 82%, var(--fg, #111318)); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; }
+.chat-classic__link:hover, .chat-classic__show:hover { text-decoration-thickness: 2px; }
+.chat-classic__main:has(.chat-classic__pre), .chat-classic__bubble:has(.chat-classic__pre) { width: 100%; } .chat-classic__pre { contain: inline-size; max-width: 100%; margin: calc(6px * var(--_k)) 0 0; padding: calc(8px * var(--_k)) calc(10px * var(--_k)); overflow-x: auto; border-radius: calc(6px * var(--rounding, 1)); background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: calc(12px * var(--_fk)); line-height: 18px; white-space: pre; }
+.chat-classic__long { margin-block-start: 2px; } .chat-classic__show { display: inline-flex; align-items: center; min-height: 24px; border-radius: calc(4px * var(--rounding, 1)); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; list-style: none; cursor: pointer; } .chat-classic__show::-webkit-details-marker { display: none; } .chat-classic__long[open] .chat-classic__more, .chat-classic__long:not([open]) .chat-classic__less { display: none; }
+.chat-classic__file { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; box-sizing: border-box; min-height: max(24px, calc(40px * var(--_k))); margin-block-start: calc(6px * var(--_k)); padding: calc(6px * var(--_k)) calc(10px * var(--_k)); border-radius: calc(8px * var(--rounding, 1)); background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); color: inherit; text-decoration: none; } .chat-classic__file > svg { flex: none; } .chat-classic__fname { min-width: 0; font-weight: 600; overflow-wrap: anywhere; } .chat-classic__fsize { font-size: calc(12px * var(--_fk)); white-space: nowrap; }
+.chat-classic__file:hover { background: color-mix(in srgb, var(--_bg) 78%, var(--fg, #111318)); }
+.chat-classic__image { display: block; width: min(220px, 100%); aspect-ratio: 4 / 3; margin-block-start: calc(6px * var(--_k)); border-radius: calc(8px * var(--rounding, 1)); box-shadow: inset 0 0 0 1px #d0d5dd; background: linear-gradient(#2f62e8, #2f62e8) 12% 30% / 26% 22% no-repeat, linear-gradient(#e8590c, #e8590c) 62% 30% / 26% 22% no-repeat, linear-gradient(#067647, #067647) 12% 78% / 26% 22% no-repeat, linear-gradient(#6941c6, #6941c6) 62% 78% / 26% 22% no-repeat, #f8f9fb; }
+.chat-classic__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: calc(2px * var(--_k)) 0 0; padding-inline: 2px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; } .chat-classic__time { font-variant-numeric: tabular-nums; white-space: nowrap; } .chat-classic__edited { font-style: italic; }
+.chat-classic__status { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; } .chat-classic__status > svg { flex: none; } .chat-classic__status--read > svg { color: var(--accent, #2f62e8); } .chat-classic__status--sending { font-style: italic; } .chat-classic__status--failed { color: var(--danger, #b42318); font-weight: 600; }
+.chat-classic__retry { display: inline-flex; align-items: center; box-sizing: border-box; min-height: max(24px, calc(28px * var(--_k))); padding-inline: calc(8px * var(--_k)); border: 1px solid var(--danger, #b42318); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--danger, #b42318); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.chat-classic__retry:hover { background: color-mix(in srgb, var(--danger, #b42318) 8%, var(--bg, #ffffff)); }
+.chat-classic__reactions { display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: calc(4px * var(--_k)); } .chat-classic__reaction { display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; min-height: max(24px, calc(28px * var(--_k))); padding-inline: calc(8px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: 999px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: calc(12px * var(--_fk)); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s, background-color .15s; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.chat-classic__reaction:hover { border-color: var(--muted, #666e7b); }
+.chat-classic__reaction[aria-pressed="true"] { border-color: var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); color: var(--fg, #111318); }
+.chat-classic__actions { position: absolute; inset-block-start: -26px; inset-inline-start: max(0px, 100% - 96px); z-index: 2; display: flex; gap: 2px; padding: 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); box-shadow: var(--lift, 0 0 #0000), var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06)); opacity: 0; pointer-events: none; transition: opacity .15s; backdrop-filter: var(--blur, none); } .chat-classic__row--mine .chat-classic__actions { inset-inline-start: auto; inset-inline-end: max(0px, 100% - 96px); }
+.chat-classic__row:hover .chat-classic__actions, .chat-classic__row:focus-within .chat-classic__actions { opacity: 1; pointer-events: auto; }
+.chat-classic__act { display: grid; place-items: center; box-sizing: border-box; width: max(24px, calc(28px * var(--_k))); height: max(24px, calc(28px * var(--_k))); padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; } .chat-classic:dir(rtl) .chat-classic__act--reply > svg { transform: scaleX(-1); }
+.chat-classic__act:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.chat-classic__act:active, .chat-classic__reaction:active, .chat-classic__retry:active, .chat-classic__file:active { transform: translateY(1px); }
+.chat-classic__act--react:focus-visible, .chat-classic__act--reply:focus-visible, .chat-classic__act--more:focus-visible, .chat-classic__reaction:focus-visible, .chat-classic__retry:focus-visible, .chat-classic__bubble:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.chat-classic__file:focus-visible, .chat-classic__link:focus-visible, .chat-classic__show:focus-visible, .chat-classic__pre:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.chat-classic__act:disabled, .chat-classic__reaction:disabled, .chat-classic__retry:disabled { opacity: .5; cursor: not-allowed; }
+.chat-classic__typing { display: flex; align-items: flex-end; gap: calc(8px * var(--_k)); margin-block-start: calc(10px * var(--_k)); } .chat-classic__bubble--typing { display: inline-flex; align-items: center; min-height: 36px; } .chat-classic__dots { display: inline-flex; gap: 4px; }
+.chat-classic__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: chat-classic-dot 1.2s ease-in-out infinite; } .chat-classic__dot:nth-child(2) { animation-delay: .15s; } .chat-classic__dot:nth-child(3) { animation-delay: .3s; }
+@keyframes chat-classic-dot { 0%, 60%, 100% { opacity: .45; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.chat-classic__day, .chat-classic__unread { display: flex; align-items: center; gap: 12px; margin-block: calc(10px * var(--_k)) calc(2px * var(--_k)); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 16px; } .chat-classic__day::before, .chat-classic__day::after, .chat-classic__unread::after { content: ""; flex: 1 1 0; border-block-start: 1px solid var(--line, #e5e7eb); }
+.chat-classic__dayname { margin: 0; font: inherit; } .chat-classic__unread { color: var(--accent, #2f62e8); } .chat-classic__unread::after { border-color: var(--accent, #2f62e8); }
+.chat-classic--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; } .chat-classic--l { --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; } .chat-classic--l .chat-classic__act { width: 44px; height: 44px; } .chat-classic--l .chat-classic__reaction, .chat-classic--l .chat-classic__retry, .chat-classic--l .chat-classic__show, .chat-classic--l .chat-classic__file { min-height: 44px; }
+.chat-classic__row--theirs.chat-classic__row--last .chat-classic__bubble, .chat-classic__row--theirs.chat-classic__row--single .chat-classic__bubble { border-end-start-radius: calc(4px * var(--rounding, 1)); }
+.chat-classic__row--mine.chat-classic__row--last .chat-classic__bubble, .chat-classic__row--mine.chat-classic__row--single .chat-classic__bubble { border-end-end-radius: calc(4px * var(--rounding, 1)); }
+.chat-classic__row--last .chat-classic__bubble:not(.chat-classic__bubble--emoji):not(.chat-classic__bubble--deleted)::after, .chat-classic__row--single .chat-classic__bubble:not(.chat-classic__bubble--emoji):not(.chat-classic__bubble--deleted)::after { content: ""; position: absolute; inset-block-end: calc(-1 * var(--_bw)); inset-inline-start: var(--_ts); inset-inline-end: var(--_te); width: 8px; height: 10px; background: inherit; clip-path: var(--_tail); }
+.chat-classic__row--theirs { --_ts: -7px; --_te: auto; --_tail: polygon(100% 0, 100% 100%, 0 100%); } .chat-classic__row--mine { --_ts: auto; --_te: -7px; --_tail: polygon(0 0, 100% 100%, 0 100%); } .chat-classic:dir(rtl) .chat-classic__bubble::after { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .chat-classic__dot { animation: none; opacity: .5; } .chat-classic__dot:nth-child(2) { opacity: .75; } .chat-classic__dot:nth-child(3) { opacity: 1; } .chat-classic__actions, .chat-classic__act, .chat-classic__reaction { transition: none; } .chat-classic__act:active, .chat-classic__reaction:active, .chat-classic__retry:active, .chat-classic__file:active { transform: none; } }
+@media (forced-colors: active) { .chat-classic__bubble, .chat-classic__actions, .chat-classic__reaction, .chat-classic__retry, .chat-classic__file, .chat-classic__quote { border-color: CanvasText; } .chat-classic__bubble { border-width: max(1px, var(--_bw)); } .chat-classic__row--failed .chat-classic__bubble { border-width: 3px; } .chat-classic__reaction[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; } .chat-classic__dot, .chat-classic__image { forced-color-adjust: none; background: CanvasText; } .chat-classic__day::before, .chat-classic__day::after, .chat-classic__unread::after { border-color: CanvasText; } }
+/* Avatars · Soft */
+.avatar-soft { --_s: 40px; position: relative; display: inline-grid; flex: none; width: var(--_s); height: var(--_s); vertical-align: middle; }
+.avatar-soft--c0 { --_bg: #dbe4ff; --_ink: #1d3a8a; }
+.avatar-soft--c1 { --_bg: #d3f5e3; --_ink: #0b5a35; }
+.avatar-soft--c2 { --_bg: #fde9c8; --_ink: #7a3b05; }
+.avatar-soft--c3 { --_bg: #fde0e4; --_ink: #8a1538; }
+.avatar-soft--c4 { --_bg: #e9e1ff; --_ink: #4c2a9c; }
+.avatar-soft--c5 { --_bg: #ccf2f0; --_ink: #0d5452; }
+.avatar-soft__face { display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-size: calc(var(--_s) * .38); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; user-select: none; }
+.avatar-soft--square .avatar-soft__face { border-radius: 25%; }
+.avatar-soft__status { position: absolute; inset-inline-end: 0; bottom: 0; box-sizing: border-box; width: max(8px, calc(var(--_s) * .28)); height: max(8px, calc(var(--_s) * .28)); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-soft--square .avatar-soft__status { inset-inline-end: -2px; bottom: -2px; }
+.avatar-soft__status--online { background: color-mix(in srgb, #12b76a 90%, var(--fg, #111318)); }
+.avatar-soft__status--away { background: radial-gradient(circle at 28% 28%, var(--bg, #fff) 0 34%, color-mix(in srgb, #f79009 85%, var(--fg, #111318)) 35%); }
+.avatar-soft__status--busy { background: #d92d20; }
+.avatar-soft__status--busy::after { content: ""; position: absolute; inset: 42% 22%; border-radius: calc(1px * var(--rounding, 1)); background: #fff; }
+.avatar-soft__status--offline { background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), inset 0 0 0 2px color-mix(in srgb, #98a2b3 85%, var(--fg, #111318)); }
+.avatar-soft__count { position: absolute; top: -4px; inset-inline-end: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #b42318; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg, #fff); }
+.avatar-soft--unnamed .avatar-soft__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.avatar-soft--off .avatar-soft__face { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1.5px var(--line, #e5e7eb); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.avatar-soft--loading .avatar-soft__face { background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: avatar-soft-shimmer 1.4s ease-in-out infinite; }
+@keyframes avatar-soft-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.avatar-soft--s { --_s: 28px; }
+.avatar-soft--s .avatar-soft__count { top: -6px; }
+.avatar-soft--l { --_s: 56px; }
+.avatar-soft--xl { --_s: 80px; }
+.avatar-soft--xl .avatar-soft__face { font-size: 28px; }
+.avatar-soft__face { background: var(--_bg); color: var(--_ink); }
+@media (prefers-reduced-motion: reduce) { .avatar-soft--loading .avatar-soft__face { animation: none; } }
+@media (forced-colors: active) { .avatar-soft__face { border: 1px solid CanvasText; } .avatar-soft__status, .avatar-soft__count { forced-color-adjust: none; } }
+/* Message composer · Box */
+.compose-box { --_k: var(--density, 1); --_t: 32px; position: relative; box-sizing: border-box; width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.compose-box__label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; line-height: 18px; }
+.compose-box__label--hidden, .compose-box__status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compose-box__reply { display: flex; align-items: flex-start; gap: 8px; margin-block-end: calc(6px * var(--_k)); padding-block: calc(6px * var(--_k)); padding-inline: 10px calc(4px * var(--_k)); border-inline-start: 3px solid var(--accent, #2f62e8); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); font-size: 13px; }
+.compose-box__reply > svg { flex: none; margin-block-start: 2px; color: var(--muted, #666e7b); } .compose-box__replytext { flex: 1 1 auto; min-width: 0; margin: 0; } .compose-box__reply-to { display: block; font-weight: 600; }
+.compose-box__quote { display: block; overflow: hidden; color: var(--muted, #666e7b); text-overflow: ellipsis; white-space: nowrap; }
+.compose-box__files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 calc(6px * var(--_k)); padding: 0; list-style: none; }
+.compose-box__file { display: flex; align-items: center; gap: 6px; box-sizing: border-box; max-width: 100%; min-height: max(28px, calc(32px * var(--_k))); padding-inline: 8px 2px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(6px * var(--rounding, 1)); background: var(--bg, #ffffff); font-size: 12px; line-height: 16px; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.compose-box__file > svg { flex: none; color: var(--muted, #666e7b); } .compose-box__file-name { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; } .compose-box__file-size { flex: none; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }
+.compose-box__bar { flex: none; width: 48px; height: 4px; overflow: hidden; border-radius: calc(2px * var(--rounding, 1)); background: var(--line, #e5e7eb); } .compose-box__barfill { display: block; width: var(--_p, 0%); height: 100%; background: var(--accent, #2f62e8); }
+.compose-box__list { margin: 0 0 6px; padding: 4px; list-style: none; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); box-shadow: var(--lift, 0 0 #0000), 0 8px 24px -10px rgba(0, 0, 0, .3); backdrop-filter: var(--blur, none); }
+.compose-box__list[hidden], .compose-box__note[hidden] { display: none; }
+.compose-box__option { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); cursor: pointer; } .compose-box__option mark { background: transparent; color: inherit; font-weight: 700; } .compose-box__meta { margin-inline-start: auto; color: var(--muted, #666e7b); font-size: 12px; }
+.compose-box__option:hover { background: var(--bg-2, #f4f5f7); }
+.compose-box__option[aria-selected="true"] { background: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); } .compose-box__option[aria-selected="true"] .compose-box__meta { color: color-mix(in srgb, var(--fg, #111318) 80%, var(--bg, #ffffff)); }
+.compose-box__box { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; padding: calc(4px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); transition: border-color .15s, box-shadow .15s, background-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.compose-box__field { flex: 1 1 100%; box-sizing: border-box; min-width: 0; min-height: calc(2 * 20px + 12px * var(--_k)); max-height: calc(10 * 20px + 12px * var(--_k)); margin: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; line-height: 20px; resize: none; overflow-y: auto; field-sizing: content; }
+.compose-box__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.compose-box__field:focus-visible { outline: none; }
+.compose-box__tools { display: flex; flex: 1 1 100%; align-items: center; gap: 2px; }
+.compose-box__tool, .compose-box__cancel, .compose-box__remove { display: grid; flex: none; place-items: center; width: var(--_t); height: var(--_t); margin: 0; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.compose-box__cancel { width: 28px; height: 28px; } .compose-box__remove { width: 24px; height: 24px; border-radius: calc(4px * var(--rounding, 1)); }
+.compose-box__tool:hover:not(:disabled), .compose-box__cancel:hover:not(:disabled), .compose-box__remove:hover:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.compose-box__tool:active:not(:disabled), .compose-box__cancel:active:not(:disabled), .compose-box__remove:active:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 14%, transparent); }
+.compose-box__send { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-width: var(--_t); height: var(--_t); margin: 0; margin-inline-start: auto; padding: 0 calc(12px * var(--_k)); border: 0; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; border-radius: calc(8px * var(--rounding, 1)); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); transition: background-color .15s, color .15s, scale .1s; }
+.compose-box__send:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }
+.compose-box__send:active { scale: .96; }
+.compose-box__tool:focus-visible, .compose-box__send:focus-visible, .compose-box__cancel:focus-visible, .compose-box__remove:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.compose-box__box:hover:not(:has(.compose-box__field:disabled)) { border-color: var(--fg, #111318); }
+.compose-box__box:focus-within { border-color: var(--accent, #2f62e8); box-shadow: 0 0 0 1px var(--accent, #2f62e8); }
+.compose-box:has(.compose-box__field:placeholder-shown) .compose-box__send, .compose-box__send[aria-disabled="true"], .compose-box__send:disabled { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: none; cursor: not-allowed; scale: none; }
+.compose-box__send--busy[aria-disabled="true"] { cursor: progress; } .compose-box__field[readonly] { color: var(--muted, #666e7b); }
+.compose-box__box:has(.compose-box__field:disabled) { border-style: dashed; background: var(--bg-2, #f4f5f7); } .compose-box__field:disabled { color: var(--muted, #666e7b); cursor: not-allowed; }
+.compose-box__tool:disabled, .compose-box__cancel:disabled, .compose-box__remove:disabled { opacity: .5; cursor: not-allowed; }
+.compose-box__box:has(.compose-box__field[aria-invalid="true"]) { border-color: var(--danger, #b42318); }
+.compose-box__foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 12px; margin-block-start: calc(6px * var(--_k)); padding-inline: 2px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.compose-box__hint, .compose-box__note { flex: 1 1 14em; margin: 0; } .compose-box__note { display: flex; align-items: flex-start; gap: 6px; } .compose-box__note > svg { flex: none; margin-block-start: 1px; } .compose-box__note--error { color: var(--danger, #b42318); font-weight: 600; } .compose-box__note--lock { color: var(--fg, #111318); }
+.compose-box__count { flex: none; margin: 0; margin-inline-start: auto; font-variant-numeric: tabular-nums; } .compose-box__count--over { color: var(--danger, #b42318); font-weight: 600; }
+.compose-box__spin { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: compose-box-spin .7s linear infinite; }
+@keyframes compose-box-spin { to { rotate: 1turn; } }
+.compose-box:dir(rtl) .compose-box__sendicon, .compose-box:dir(rtl) .compose-box__reply > svg { scale: -1 1; }
+.compose-box--fill, .compose-box--dock { width: 100%; }
+.compose-box--dock { position: sticky; inset-block-end: 0; z-index: 2; padding: calc(8px * var(--_k)) calc(12px * var(--_k)); padding-block-end: max(calc(8px * var(--_k)), env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line, #e5e7eb); background: var(--bg, #ffffff); }
+.compose-box--s { --_k: calc(.85 * var(--density, 1)); --_t: 28px; font-size: 13px; } .compose-box--l { --_k: calc(1.15 * var(--density, 1)); --_t: 44px; font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .compose-box__box, .compose-box__tool, .compose-box__send { transition: none; } .compose-box__send:active { scale: none; } .compose-box__spin { animation-duration: 2s; } }
+@media (forced-colors: active) { .compose-box__box, .compose-box__file, .compose-box__list, .compose-box__reply { border: 1px solid CanvasText; } .compose-box__box:focus-within { outline: 2px solid Highlight; outline-offset: 1px; } .compose-box__send { border: 1px solid ButtonText; } .compose-box__barfill { background: Highlight; } .compose-box__option[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } .compose-box__option[aria-selected="true"] .compose-box__meta { color: HighlightText; } .compose-box:has(.compose-box__field:placeholder-shown) .compose-box__send, .compose-box__send[aria-disabled="true"], .compose-box__send:disabled { border-color: GrayText; color: GrayText; } }
+.compose-box__tools { padding-block-start: calc(4px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }
+/* List rows · Inset dividers */
+.list-inset { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_bg: transparent; --_cardbg: var(--bg, #ffffff); --_hover: var(--bg-2, #f4f5f7); --_press: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #ffffff)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 16%, var(--bg, #ffffff)); --_ring: var(--accent, #2f62e8); --_r: calc(8px * var(--rounding, 1)); --_rowr: 0px; --_px: calc(12px * var(--_k)); --_py: calc(10px * var(--_k)); --_gap: calc(12px * var(--_k)); --_av: calc(32px * var(--_k)); --_btn: max(24px, calc(28px * var(--_k))); --_box: max(24px, calc(28px * var(--_k))); --_fs: 14px; --_fs2: 13px; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; container-type: inline-size; background: var(--_bg); color: var(--_fg); font-size: var(--_fs); line-height: 20px; }
+.list-inset__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: calc(10px * var(--_k)) var(--_px); } .list-inset__title { min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; } .list-inset__total { flex: none; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; }
+.list-inset__list { margin: 0; padding: 0; list-style: none; }
+.list-inset__row { position: relative; display: flex; align-items: center; gap: var(--_gap); min-width: 0; padding: var(--_py) var(--_px); border-radius: var(--_rowr); transition: background-color .12s; }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row { border-top: 1px solid var(--_line); }
+.list-inset--spacing { --_rowr: var(--_r); } .list-inset--spacing .list-inset__list { display: flex; flex-direction: column; gap: calc(8px * var(--_k)); } .list-inset--spacing .list-inset__row { border: 1px solid var(--_line); background: var(--_cardbg); }
+.list-inset__link, .list-inset__pick { color: inherit; text-decoration: none; cursor: pointer; } .list-inset__link::after, .list-inset__pick::after { content: ""; position: absolute; inset: 0; border-radius: var(--_rowr); }
+.list-inset__link:focus-visible { outline: none; }
+.list-inset__link:focus-visible::after { outline: 2px solid var(--_ring); outline-offset: -2px; }
+.list-inset__row:has(.list-inset__link, .list-inset__pick):hover { background: var(--_hover); }
+.list-inset__row:has(:is(.list-inset__link, .list-inset__pick):active) { background: var(--_press); }
+.list-inset__row:has(.list-inset__check:checked) { background: var(--_sel); }
+.list-inset { --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); }
+.list-inset__row:has(.list-inset__link, .list-inset__pick):hover, .list-inset__row:has(:is(.list-inset__link, .list-inset__pick):active), .list-inset__row:has(.list-inset__check:checked) { --_muted: var(--_mutedon); }
+.list-inset__row:has(.list-inset__check:checked):hover { background: var(--_selhover); }
+.list-inset__box { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_box); height: var(--_box); margin-inline-start: calc((16px - var(--_box)) / 2); cursor: pointer; }
+.list-inset__check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, #2f62e8); cursor: pointer; } .list-inset__check:disabled { opacity: .5; cursor: not-allowed; } .list-inset__box:has(.list-inset__check:disabled) { cursor: not-allowed; }
+.list-inset__check:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-inset__lead { display: grid; flex: none; place-items: center; width: var(--_av); height: var(--_av); border-radius: 50%; background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--accent, #2f62e8) 70%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 1; }
+.list-inset__lead--icon { border-radius: calc(8px * var(--rounding, 1)); background: var(--bg-2, #f4f5f7); color: var(--_muted); }
+.list-inset__main { flex: 1; min-width: 0; } .list-inset :is(.list-inset__primary, .list-inset__secondary) { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-inset__primary { color: var(--_fg); font-weight: 500; } .list-inset__secondary { color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }
+.list-inset__row:has(.list-inset__check:checked) .list-inset__secondary { color: color-mix(in srgb, var(--_muted) 85%, var(--_fg)); }
+.list-inset__row--unread .list-inset__primary { font-weight: 700; } .list-inset__dot { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: 1px; }
+.list-inset__reason { margin: 2px 0 0; color: var(--_muted); font-size: var(--_fs2); line-height: 18px; } .list-inset__reason svg { margin-inline-end: 6px; vertical-align: -2px; }
+.list-inset__row--off .list-inset__primary { color: var(--_muted); } .list-inset__row--off .list-inset__lead { opacity: .5; }
+.list-inset__meta { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; } .list-inset__flags { display: flex; align-items: center; gap: 6px; }
+.list-inset__time { color: var(--_muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list-inset__status { display: inline-flex; align-items: center; gap: 5px; color: var(--_muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.list-inset__sd { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--_muted); } .list-inset__status--open .list-inset__sd { background: var(--accent, #2f62e8); } .list-inset__status--waiting .list-inset__sd { background: var(--warning, #b54708); } .list-inset__status--done .list-inset__sd { background: var(--success, #067647); }
+.list-inset__count { box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.list-inset__menu { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); margin-inline-end: -4px; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--_muted); cursor: pointer; }
+.list-inset__menu:hover:not(:disabled) { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); } .list-inset__menu:active:not(:disabled) { background: color-mix(in srgb, var(--_fg) 15%, transparent); }
+.list-inset__menu:focus-visible { outline: 2px solid var(--_ring); outline-offset: 0; } .list-inset__menu:disabled { opacity: .45; cursor: not-allowed; }
+.list-inset__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: calc(12px * var(--_k)) var(--_px); }
+.list-inset__shown { margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; } .list-inset__shown--error { display: flex; align-items: center; gap: 6px; color: var(--danger, #b42318); } .list-inset__shown--error svg { flex: none; }
+.list-inset__btn { box-sizing: border-box; height: max(32px, calc(32px * var(--_k))); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_line); border-radius: calc(8px * var(--rounding, 1)); background: var(--_cardbg); color: var(--_fg); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .12s; }
+.list-inset__btn:hover:not(:disabled) { background: var(--_hover); } .list-inset__btn:active:not(:disabled) { background: var(--_press); } .list-inset__btn:disabled { opacity: .5; cursor: not-allowed; }
+.list-inset__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.list-inset__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); } .list-inset__btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.list-inset__empty { padding: calc(32px * var(--_k)) var(--_px); text-align: center; } .list-inset__empty svg { display: block; margin: 0 auto 8px; color: var(--danger, #b42318); }
+.list-inset__empty-title { margin: 0 0 4px; color: var(--_fg); font-weight: 600; } .list-inset__empty-text { max-width: 40ch; margin: 0 auto 12px; color: var(--_muted); font-size: 13px; line-height: 18px; }
+.list-inset__skel { display: block; flex: none; height: 10px; margin: 4px 0; border-radius: calc(4px * var(--rounding, 1)); background: var(--_hover) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 6%, transparent), transparent) 0 0 / 50% 100% no-repeat; animation: list-inset-shimmer 1.4s ease-in-out infinite; }
+.list-inset__skel--a { width: 45%; height: 12px; } .list-inset__skel--b { width: 75%; margin: 8px 0 4px; } .list-inset__skel--meta { width: 36px; } .list-inset__skel--lead { width: var(--_av); height: var(--_av); margin: 0; border-radius: 50%; } .list-inset__skel--box { width: 16px; height: 16px; margin: 0; margin-inline-end: calc((var(--_box) - 16px) / 2); }
+@keyframes list-inset-shimmer { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+.list-inset__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.list-inset--compact { --_k: calc(.7 * var(--density, 1)); --_fs: 13px; --_fs2: 12px; }
+.list-inset--comfortable { --_k: calc(1.3 * var(--density, 1)); --_btn: 44px; --_box: 44px; } .list-inset--comfortable .list-inset__btn { min-height: 44px; }
+@container (max-width: 360px) { .list-inset :is(.list-inset__lead, .list-inset__skel--lead) { display: none; } }
+.list-inset { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); --_press: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg-2, #f4f5f7)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg-2, #f4f5f7)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 18%, var(--bg-2, #f4f5f7)); padding-block: 4px; border-radius: calc(12px * var(--rounding, 1)); }
+.list-inset__row { --_i1: 0px; --_i2: 0px; }
+.list-inset__row:has(.list-inset__box) { --_i1: calc((var(--_box) + 16px) / 2 + var(--_gap)); }
+.list-inset__row:has(.list-inset__lead) { --_i2: calc(var(--_av) + var(--_gap)); }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row { border-top: 0; }
+.list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row::before { content: ""; position: absolute; top: 0; inset-inline: calc(var(--_px) + var(--_i1) + var(--_i2)) 0; border-top: 1px solid var(--_line); }
+.list-inset__title { color: var(--_muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.list-inset--spacing { padding: 8px; }
+@media (prefers-reduced-motion: reduce) { .list-inset :is(.list-inset__row, .list-inset__btn), .list-inset__row::before { transition: none; } .list-inset__skel { animation: none; } }
+@media (forced-colors: active) { .list-inset:not(.list-inset--spacing) .list-inset__row + .list-inset__row, .list-inset--spacing .list-inset__row { border-color: CanvasText; } .list-inset__link:focus-visible::after, .list-inset :is(.list-inset__check, .list-inset__menu, .list-inset__btn):focus-visible { outline-color: Highlight; } .list-inset__row:has(.list-inset__check:checked) { outline: 2px solid Highlight; outline-offset: -2px; } .list-inset :is(.list-inset__dot, .list-inset__sd) { forced-color-adjust: none; background: CanvasText; } .list-inset__count { border: 1px solid CanvasText; } .list-inset__btn { border-color: ButtonText; } }
+/* Side navigation · Bordered */
+.sidenav-bordered { --_k: var(--density, 1); --_w: 248px; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: var(--_max, none); padding: 8px 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.sidenav-bordered__head { display: flex; align-items: center; gap: 10px; padding: 6px 16px 12px; }
+.sidenav-bordered__mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: calc(7px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #fff); font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.sidenav-bordered__ws { display: grid; min-width: 0; }
+.sidenav-bordered__ws .sidenav-bordered__text { font-weight: 600; }
+.sidenav-bordered__sub { overflow: hidden; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-bordered__body { flex: 1 1 auto; min-height: 0; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; }
+.sidenav-bordered__label { margin: 16px 8px 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; }
+.sidenav-bordered__sep { height: 1px; margin: 8px; border: 0; background: var(--line, #e5e7eb); }
+.sidenav-bordered__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sidenav-bordered__list--sub { margin: 2px 0 4px; }
+.sidenav-bordered__list--foot { margin-top: auto; padding: 8px 8px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.sidenav-bordered__link { position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 10px; border-radius: calc(6px * var(--rounding, 1)); color: var(--fg, #111318); font-weight: 500; text-decoration: none; list-style: none; cursor: pointer; transition: background-color .12s, color .12s; }
+.sidenav-bordered__link::-webkit-details-marker { display: none; }
+.sidenav-bordered__link--sub { padding-inline-start: 40px; font-weight: 400; }
+.sidenav-bordered__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.sidenav-bordered__link[aria-current] { font-weight: 600; }
+.sidenav-bordered__icon { flex: none; width: 20px; height: 20px; color: var(--muted, #666e7b); }
+.sidenav-bordered__link[aria-current] .sidenav-bordered__icon { color: currentColor; }
+.sidenav-bordered__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidenav-bordered__count { flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.sidenav-bordered__chev { flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); transition: transform .15s; }
+.sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(90deg); }
+.sidenav-bordered:dir(rtl) .sidenav-bordered__chev { scale: -1 1; }
+.sidenav-bordered:dir(rtl) .sidenav-bordered__section[open] > .sidenav-bordered__link .sidenav-bordered__chev { transform: rotate(-90deg); }
+.sidenav-bordered__link--holds .sidenav-bordered__text::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 8px; border-radius: 50%; background: var(--accent, #2f62e8); vertical-align: middle; }
+.sidenav-bordered__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-bordered--s { --_k: calc(.89 * var(--density, 1)); font-size: 13px; }
+.sidenav-bordered--l { --_k: calc(1.22 * var(--density, 1)); }
+.sidenav-bordered--rail { --_w: 64px; }
+.sidenav-bordered--rail .sidenav-bordered__head { justify-content: center; padding-inline: 0; }
+.sidenav-bordered--rail :is(.sidenav-bordered__ws, .sidenav-bordered__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sidenav-bordered--rail .sidenav-bordered__body { overflow: visible; }
+.sidenav-bordered--rail .sidenav-bordered__label { height: 1px; margin: 8px; overflow: hidden; background: var(--line, #e5e7eb); color: transparent; font-size: 0; }
+.sidenav-bordered--rail .sidenav-bordered__link { justify-content: center; padding: 0; }
+.sidenav-bordered--rail .sidenav-bordered__count { position: absolute; top: 1px; inset-inline-end: 1px; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
+.sidenav-bordered--rail .sidenav-bordered__link:hover > .sidenav-bordered__text, .sidenav-bordered--rail .sidenav-bordered__link:focus-visible > .sidenav-bordered__text { z-index: 2; top: 50%; inset-inline-start: calc(100% + 8px); width: auto; height: auto; padding: 4px 8px; overflow: visible; clip-path: none; border-radius: calc(6px * var(--rounding, 1)); background: #111318; color: #fff; font-size: 12px; font-weight: 500; line-height: 16px; transform: translateY(-50%); }
+.sidenav-bordered { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.sidenav-bordered__link:hover:not([aria-current]) { background: var(--bg-2, #f4f5f7); }
+.sidenav-bordered__link:active:not([aria-current]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.sidenav-bordered__link[aria-current] { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+@media (prefers-reduced-motion: reduce) { .sidenav-bordered__link, .sidenav-bordered__chev { transition: none; } }
+@media (forced-colors: active) { .sidenav-bordered__link[aria-current] { outline: 2px solid CanvasText; outline-offset: -2px; } .sidenav-bordered__link:hover:not([aria-current]) { outline: 1px solid Highlight; outline-offset: -1px; } .sidenav-bordered__link:focus-visible { outline: 2px solid Highlight; } .sidenav-bordered__count { border: 1px solid CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .sidenav-bordered__section { interpolate-size: allow-keywords; }
+  .sidenav-bordered__section::details-content { block-size: 0; overflow: clip; transition: block-size .24s cubic-bezier(.2, .8, .2, 1), content-visibility .24s allow-discrete; }
+  .sidenav-bordered__section[open]::details-content { block-size: auto; }
+}
+/* Bottom navigation · Top bar */
+.bnav-quiet { --_k: var(--density, 1); --_g: 28px; --_bar: var(--bg, #ffffff); --_fab: var(--accent, #2f62e8); --_on-fab: var(--on-accent, #ffffff); position: sticky; bottom: 0; display: block; box-sizing: border-box; width: 100%; padding: 0 calc(4px * var(--_k)) var(--_inset, env(safe-area-inset-bottom, 0px)); background: var(--_bar); color: var(--fg, #111318); font-size: 12px; line-height: 14px; text-align: center; }
+.bnav-quiet__status { margin: 0 calc(-4px * var(--_k)); padding: calc(6px * var(--_k)) 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 12px; line-height: 16px; }
+.bnav-quiet__list { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.bnav-quiet__item { display: flex; flex: 1 1 72px; min-width: 0; max-width: 168px; }
+.bnav-quiet :is(.bnav-quiet__link, .bnav-quiet__action) { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; min-width: 0; min-height: max(48px, calc(56px * var(--_k))); margin: 0; padding: calc(6px * var(--_k)) 1px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, background-color .15s, opacity .15s; }
+.bnav-quiet__glyph { display: grid; place-items: center; flex: none; width: 48px; max-width: 100%; height: var(--_g); border-radius: 999px; transition: background-color .15s; }
+.bnav-quiet__icon { flex: none; width: 20px; height: 20px; }
+.bnav-quiet__text { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.bnav-quiet__text--long { font-size: 11px; line-height: 13px; letter-spacing: -.01em; }
+.bnav-quiet__link[aria-current] { font-weight: 600; }
+.bnav-quiet__badge { position: absolute; top: calc(6px * var(--_k) - 4px); inset-inline-start: calc(50% + 4px); min-width: 20px; box-sizing: border-box; padding: 0 5px; border: 2px solid var(--_bar); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #ffffff); font-size: 11px; font-weight: 600; line-height: 14px; font-variant-numeric: tabular-nums; }
+.bnav-quiet__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bnav-quiet__action { color: var(--fg, #111318); }
+.bnav-quiet__fab { display: grid; place-items: center; flex: none; box-sizing: border-box; width: 48px; height: 48px; margin-top: -20px; border-radius: 999px; background: var(--_fab); color: var(--_on-fab); box-shadow: 0 4px 12px -2px rgb(16 24 40 / .3), 0 0 0 4px var(--_bar); transition: background-color .15s, transform .15s; }
+.bnav-quiet__action:hover:not([aria-disabled="true"]) .bnav-quiet__fab { background: color-mix(in srgb, var(--_fab) 86%, var(--fg, #111318)); }
+.bnav-quiet__action:active:not([aria-disabled="true"]) .bnav-quiet__fab { background: color-mix(in srgb, var(--_fab) 76%, var(--fg, #111318)); transform: translateY(1px); }
+.bnav-quiet__link:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.bnav-quiet__action:focus-visible { outline: none; }
+.bnav-quiet__action:focus-visible .bnav-quiet__fab { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.bnav-quiet__action[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; }
+.bnav-quiet__action[aria-disabled="true"] .bnav-quiet__fab { width: 48px; height: var(--_g); margin-top: 0; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }
+.bnav-quiet--s { --_k: calc(.89 * var(--density, 1)); }
+.bnav-quiet--l { --_k: calc(1.14 * var(--density, 1)); --_g: 32px; }
+.bnav-quiet--autohide { transition: transform .25s ease; }
+.bnav-quiet--hidden { transform: translateY(calc(100% + 24px)); }
+.bnav-quiet--hidden:focus-within { transform: none; }
+.bnav-quiet { box-shadow: inset 0 1px 0 var(--line, #e5e7eb); }
+.bnav-quiet__link:hover:not([aria-current]) { color: var(--fg, #111318); }
+.bnav-quiet__link:hover:not([aria-current]) .bnav-quiet__glyph { background: var(--bg-2, #f4f5f7); }
+.bnav-quiet__link:active:not([aria-current]) .bnav-quiet__glyph { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }
+.bnav-quiet__link[aria-current] { color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); }
+.bnav-quiet__link[aria-current]::before { content: ""; position: absolute; top: 0; inset-inline: 25%; height: 3px; border-radius: 0 0 calc(3px * var(--rounding, 1)) calc(3px * var(--rounding, 1)); background: currentColor; }
+@media (prefers-reduced-motion: reduce) { .bnav-quiet :is(.bnav-quiet__link, .bnav-quiet__action), .bnav-quiet__glyph, .bnav-quiet__fab, .bnav-quiet--autohide { transition: none; } .bnav-quiet--hidden { transform: none; } }
+@media (forced-colors: active) { .bnav-quiet { border-top: 1px solid CanvasText; } .bnav-quiet__link[aria-current] .bnav-quiet__glyph { outline: 2px solid CanvasText; outline-offset: -2px; } .bnav-quiet__link[aria-current] .bnav-quiet__text { text-decoration: underline 2px; text-underline-offset: 2px; } .bnav-quiet__link:focus-visible, .bnav-quiet__action:focus-visible .bnav-quiet__fab { outline: 2px solid Highlight; } .bnav-quiet__badge { border-color: CanvasText; } .bnav-quiet__fab { border: 1px solid CanvasText; } .bnav-quiet__action[aria-disabled="true"] { color: GrayText; } }
+/* Page layout. The components above are the gallery's looks; only this part is the template's. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.tpl-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line, #e5e7eb); }
+.tpl-side > * { height: 100%; border-width: 0; border-radius: 0; box-shadow: none; }
+.tpl-main { min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; }
+.tpl-wrap { max-width: 1040px; margin-inline: auto; }
+.tpl-tabs { display: none; }
+.tpl-skip { position: fixed; top: 8px; left: 8px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg-2, #f4f5f7); font-weight: 600; }
+.tpl-skip:not(:focus) { clip-path: inset(50%); }
+.tpl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.tpl-title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.tpl-sub { margin: 4px 0 0; color: var(--muted, #666e7b); }
+.tpl-sec { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-sec__h { margin: 0; font-size: 15px; font-weight: 600; }
+.tpl-sec__p { margin: 4px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-fields { display: grid; gap: 20px; max-width: 440px; }
+/* fields fill their column here; on their own the looks keep a fixed width */
+.tpl-fields > [class^="input-"], .tpl-fields > [class^="select-"], .tpl-card > [class^="input-"] { width: 100%; }
+.tpl-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-stack { display: grid; gap: 16px; }
+.tpl-auth { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: var(--bg-2, #f4f5f7); }
+.tpl-card { display: grid; gap: 20px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); }
+.tpl-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.tpl-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 700; }
+.tpl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tpl-link { color: var(--fg, #111318); font-size: 13px; text-underline-offset: 3px; }
+.tpl-note { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-note:empty { display: none; }
+.tpl-foot { margin: 0; color: var(--muted, #666e7b); font-size: 13px; text-align: center; }
+.tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Under 960px the side navigation becomes a bar at the bottom, within reach of a thumb. */
+@media (max-width: 959px) {
+  .tpl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .tpl-side { display: none; }
+  .tpl-tabs { display: block; position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line, #e5e7eb); }
+  .tpl-main { padding-top: 24px; }
+}
+@media (max-width: 720px) { .tpl-sec { grid-template-columns: minmax(0, 1fr); } }
+/* Conversations on the left, the open one on the right; each scrolls on its own. The open one is the page's #fragment,
+   so a conversation has a link, Back works, and it all works before any script has loaded. */
+.tpl-app { height: 100vh; height: 100dvh; min-height: 0; }
+.tpl-chat { display: grid; grid-template-columns: 392px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; height: 100%; outline: none; }
+.tpl-chats { overflow-y: auto; min-width: 0; padding: 32px 12px 24px; border-inline-end: 1px solid var(--line, #e5e7eb); }
+.tpl-chats .tpl-title { margin: 0 12px 16px; }
+.tpl-chats > [class^="list-"] { max-width: none; border: 0; background: none; box-shadow: none; }
+.tpl-chats li { border-radius: 10px; }
+.tpl-chats li:has(a[aria-current]) { background: var(--bg-2, #f4f5f7); }
+.tpl-thread { display: none; grid-template-rows: auto minmax(0, 1fr) auto; grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; }
+.tpl-thread:target, .tpl-chat:not(:has(.tpl-thread:target)) .tpl-chats + .tpl-thread { display: grid; }
+.tpl-thread__head { display: flex; align-items: center; gap: 12px; padding: 20px 32px 16px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.tpl-thread__name { margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+.tpl-thread__about { margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.tpl-thread__log { overflow-y: auto; padding: 24px 32px; }
+.tpl-thread__log:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.tpl-thread__log > *, .tpl-thread__write > * { width: 100%; max-width: 760px; margin-inline: auto; }
+.tpl-thread__write { padding: 0 32px 24px; }
+.tpl-back { display: none; place-items: center; width: 44px; height: 44px; margin-inline-start: -12px; border-radius: 10px; color: inherit; }
+.tpl-back:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+[dir="rtl"] .tpl-back svg { transform: scaleX(-1); }
+/* reactions and Reply work here; Add reaction and More need a menu of your own */
+.tpl-thread :is([class*="__act--react"], [class*="__act--more"]) { display: none; }
+@media (max-width: 1180px) and (min-width: 721px) { .tpl-chat { grid-template-columns: 280px minmax(0, 1fr); } }
+/* Phone: one at a time. The list first; a conversation takes the whole screen. */
+@media (max-width: 720px) {
+  .tpl-chat { grid-template-columns: minmax(0, 1fr); }
+  .tpl-chats { padding: 24px 8px; border: 0; }
+  .tpl-thread { grid-column: 1; }
+  .tpl-chat:not(:has(.tpl-thread:target)) .tpl-chats + .tpl-thread { display: none; }
+  .tpl-chat:has(.tpl-thread:target) .tpl-chats, .tpl-app:has(.tpl-thread:target) .tpl-tabs { display: none; }
+  .tpl-back { display: grid; }
+  .tpl-thread__head { padding: 8px 16px; }
+  .tpl-thread__log { padding: 16px; }
+  .tpl-thread__write { padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
+}
+@media (forced-colors: active) { .tpl-chats li:has(a[aria-current]) { outline: 2px solid Highlight; outline-offset: -2px; } }
+</style>
+<script data-ug-gallery>(function(){var d=document,s=d.createElement("style");s.id="ug-page";d.head.appendChild(s);function a(){try{var m=localStorage.getItem("ug-theme");s.textContent=localStorage.getItem("ug-page")||"";if(m==="light"||m==="dark")d.documentElement.setAttribute("data-theme",m);else d.documentElement.removeAttribute("data-theme")}catch(e){}}a();addEventListener("storage",a)})()</script>
+</head>
+<body>
+<a class="tpl-skip" href="#main">Skip to content</a>
+<div class="tpl-app">
+<aside class="tpl-side"><nav class="sidenav-bordered" aria-label="Main">
+  <div class="sidenav-bordered__head"><span class="sidenav-bordered__mark" aria-hidden="true">FO</span><span class="sidenav-bordered__ws"><span class="sidenav-bordered__text">Field Operations</span><span class="sidenav-bordered__sub">Team workspace</span></span></div>
+  <div class="sidenav-bordered__body">
+    <ul class="sidenav-bordered__list" role="list">
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="dashboard.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg><span class="sidenav-bordered__text">Dashboard</span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="chat.html" aria-current="page"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg><span class="sidenav-bordered__text">Messages</span><span class="sidenav-bordered__count">3<span class="sidenav-bordered__sr"> unread</span></span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="records.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg><span class="sidenav-bordered__text">Invoices</span><span class="sidenav-bordered__count">5<span class="sidenav-bordered__sr"> unread</span></span></a></li>
+    </ul>
+    <p class="sidenav-bordered__label" id="t23-sidenav-g1">Workspace</p>
+    <ul class="sidenav-bordered__list" role="list" aria-labelledby="t23-sidenav-g1">
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="#members"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.5"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 7M18 14c1.6.6 2.6 2.4 3 5"/></svg><span class="sidenav-bordered__text">Members</span></a></li>
+      <li class="sidenav-bordered__item"><a class="sidenav-bordered__link" href="settings.html"><svg class="sidenav-bordered__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span class="sidenav-bordered__text">Settings</span></a></li>
+    </ul>
+  </div>
+</nav></aside>
+<main class="tpl-chat" id="main" tabindex="-1">
+  <section class="tpl-chats" id="chats" aria-labelledby="chats-title">
+    <h1 class="tpl-title" id="chats-title">Messages</h1>
+    <div class="list-inset" data-ug="list">
+  <ul class="list-inset__list" role="list" aria-label="Conversations">
+    <li class="list-inset__row"><span class="list-inset__lead" aria-hidden="true">DO</span><div class="list-inset__main"><p class="list-inset__primary"><a class="list-inset__link" href="#dana" aria-describedby="t21-list-0-text">Dana Okafor</a></p><p class="list-inset__secondary" id="t21-list-0-text">You: Here&#x27;s the corrected invoice.</p></div><div class="list-inset__meta"><time class="list-inset__time" datetime="2026-03-17T10:06">10:06</time></div></li>
+    <li class="list-inset__row list-inset__row--unread"><span class="list-inset__lead" aria-hidden="true">ML</span><div class="list-inset__main"><p class="list-inset__primary"><span class="list-inset__dot" aria-hidden="true"></span><a class="list-inset__link" href="#marcus" aria-describedby="t21-list-1-text"><span class="list-inset__sr">Unread: </span>Marcus Lee</a></p><p class="list-inset__secondary" id="t21-list-1-text">Here now, but the gate code changed. Waiting for security.</p></div><div class="list-inset__meta"><time class="list-inset__time" datetime="2026-03-17T09:41">09:41</time><span class="list-inset__flags"><span class="list-inset__count">1<span class="list-inset__sr"> new</span></span></span></div></li>
+    <li class="list-inset__row"><span class="list-inset__lead" aria-hidden="true">TG</span><div class="list-inset__main"><p class="list-inset__primary"><a class="list-inset__link" href="#theo" aria-describedby="t21-list-2-text">Theo Grant</a></p><p class="list-inset__secondary" id="t21-list-2-text">Perfect, see you then.</p></div><div class="list-inset__meta"><time class="list-inset__time" datetime="2026-03-17T08:24">08:24</time></div></li>
+    <li class="list-inset__row list-inset__row--unread"><span class="list-inset__lead" aria-hidden="true">AT</span><div class="list-inset__main"><p class="list-inset__primary"><span class="list-inset__dot" aria-hidden="true"></span><a class="list-inset__link" href="#dispatch" aria-describedby="t21-list-3-text"><span class="list-inset__sr">Unread: </span>Aiko Tanaka</a></p><p class="list-inset__secondary" id="t21-list-3-text">I&#x27;ll need the key from the office.</p></div><div class="list-inset__meta"><time class="list-inset__time" datetime="2026-03-16">Yesterday</time><span class="list-inset__flags"><span class="list-inset__count">2<span class="list-inset__sr"> new</span></span></span></div></li>
+  </ul>
+</div>
+  </section>
+  <section class="tpl-thread" id="dana" aria-labelledby="dana-name">
+    <header class="tpl-thread__head"><a class="tpl-back" href="#chats"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4-6 6 6 6"/></svg><span class="tpl-sr">All messages</span></a><span class="avatar-soft avatar-soft--c0" role="img" aria-label="Dana Okafor, online"><span class="avatar-soft__face" aria-hidden="true">DO</span><span class="avatar-soft__status avatar-soft__status--online" aria-hidden="true"></span></span><div><h2 class="tpl-thread__name" id="dana-name">Dana Okafor</h2><p class="tpl-thread__about">Northwind Traders</p></div></header>
+    <div class="tpl-thread__log" tabindex="0" role="region" aria-label="Messages with Dana Okafor"><div class="chat-classic">
+  <div class="chat-classic__log" role="log" aria-label="Conversation with Dana Okafor" aria-live="polite">
+    <ol class="chat-classic__list">
+      <li class="chat-classic__day"><h3 class="chat-classic__dayname"><time datetime="2026-12-20">Today</time></h3></li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--first">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Dana Okafor</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Our count for dock 3 is 40 pallets. The invoice says 48.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:41">09:41</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--last">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Dana Okafor</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Could you send a corrected one? Our PO is NWT-55120.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:42">09:42</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">I checked with the warehouse. 8 pallets never left, so I&#x27;m taking them off.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:52">09:52</time> <span class="chat-classic__status chat-classic__status--read"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/></svg><span>Read</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Dana Okafor</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Thank you. We can pay the rest today.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:54">09:54</time></p>
+          <div class="chat-classic__reactions" role="group" aria-label="Reactions"><button class="chat-classic__reaction" type="button" aria-pressed="true" aria-label="Thanks, 1"><span aria-hidden="true">🙏</span><span>1</span></button></div>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Here&#x27;s the corrected invoice.</p><a class="chat-classic__file" href="#file"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="chat-classic__fname">INV-2041-corrected.pdf</span><span class="chat-classic__fsize">84 KB</span></a></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T10:06">10:06</time> <span class="chat-classic__status chat-classic__status--delivered"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/></svg><span>Delivered</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div></div>
+    <div class="tpl-thread__write"><form class="compose-box" data-ug="composer">
+  <label class="compose-box__label compose-box__label--hidden" for="t11-composer-msg">Message Dana Okafor</label>
+  <div class="compose-box__box">
+    <textarea class="compose-box__field" id="t11-composer-msg" name="message" rows="1" placeholder="Message Dana…" required></textarea>
+    <div class="compose-box__tools">
+      <button class="compose-box__tool" type="button" aria-label="Attach files"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+      <button class="compose-box__send" type="submit"><svg class="compose-box__sendicon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="M21 3 10.5 13.5"/></svg><span class="compose-box__sendtext">Send</span></button>
+    </div>
+  </div>
+  <p class="compose-box__status" role="status"></p>
+</form></div>
+  </section><section class="tpl-thread" id="marcus" aria-labelledby="marcus-name">
+    <header class="tpl-thread__head"><a class="tpl-back" href="#chats"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4-6 6 6 6"/></svg><span class="tpl-sr">All messages</span></a><span class="avatar-soft avatar-soft--c0" role="img" aria-label="Marcus Lee, online"><span class="avatar-soft__face" aria-hidden="true">ML</span><span class="avatar-soft__status avatar-soft__status--online" aria-hidden="true"></span></span><div><h2 class="tpl-thread__name" id="marcus-name">Marcus Lee</h2><p class="tpl-thread__about">Crew 2</p></div></header>
+    <div class="tpl-thread__log" tabindex="0" role="region" aria-label="Messages with Marcus Lee"><div class="chat-classic">
+  <div class="chat-classic__log" role="log" aria-label="Conversation with Marcus Lee" aria-live="polite">
+    <ol class="chat-classic__list">
+      <li class="chat-classic__day"><h3 class="chat-classic__dayname"><time datetime="2026-12-20">Today</time></h3></li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Marcus Lee</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Traffic on the ring road. I&#x27;ll be 20 minutes late for Acme.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:12">09:12</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Thanks. I&#x27;ll let them know.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:14">09:14</time> <span class="chat-classic__status chat-classic__status--read"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/></svg><span>Read</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Marcus Lee</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Here now, but the gate code changed. Waiting for security.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T09:41">09:41</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div></div>
+    <div class="tpl-thread__write"><form class="compose-box" data-ug="composer">
+  <label class="compose-box__label compose-box__label--hidden" for="t14-composer-msg">Message Marcus Lee</label>
+  <div class="compose-box__box">
+    <textarea class="compose-box__field" id="t14-composer-msg" name="message" rows="1" placeholder="Message Marcus…" required></textarea>
+    <div class="compose-box__tools">
+      <button class="compose-box__tool" type="button" aria-label="Attach files"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+      <button class="compose-box__send" type="submit"><svg class="compose-box__sendicon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="M21 3 10.5 13.5"/></svg><span class="compose-box__sendtext">Send</span></button>
+    </div>
+  </div>
+  <p class="compose-box__status" role="status"></p>
+</form></div>
+  </section><section class="tpl-thread" id="theo" aria-labelledby="theo-name">
+    <header class="tpl-thread__head"><a class="tpl-back" href="#chats"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4-6 6 6 6"/></svg><span class="tpl-sr">All messages</span></a><span class="avatar-soft avatar-soft--c0" role="img" aria-label="Theo Grant, away"><span class="avatar-soft__face" aria-hidden="true">TG</span><span class="avatar-soft__status avatar-soft__status--away" aria-hidden="true"></span></span><div><h2 class="tpl-thread__name" id="theo-name">Theo Grant</h2><p class="tpl-thread__about">Juniper Foods</p></div></header>
+    <div class="tpl-thread__log" tabindex="0" role="region" aria-label="Messages with Theo Grant"><div class="chat-classic">
+  <div class="chat-classic__log" role="log" aria-label="Conversation with Theo Grant" aria-live="polite">
+    <ol class="chat-classic__list">
+      <li class="chat-classic__day"><h3 class="chat-classic__dayname"><time datetime="2026-12-20">Today</time></h3></li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Theo Grant</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Could the technician come after 14:00?</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T08:02">08:02</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Yes. I&#x27;ve moved it to 14:30.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T08:20">08:20</time> <span class="chat-classic__status chat-classic__status--read"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/></svg><span>Read</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Theo Grant</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Perfect, see you then.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T08:24">08:24</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div></div>
+    <div class="tpl-thread__write"><form class="compose-box" data-ug="composer">
+  <label class="compose-box__label compose-box__label--hidden" for="t17-composer-msg">Message Theo Grant</label>
+  <div class="compose-box__box">
+    <textarea class="compose-box__field" id="t17-composer-msg" name="message" rows="1" placeholder="Message Theo…" required></textarea>
+    <div class="compose-box__tools">
+      <button class="compose-box__tool" type="button" aria-label="Attach files"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+      <button class="compose-box__send" type="submit"><svg class="compose-box__sendicon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="M21 3 10.5 13.5"/></svg><span class="compose-box__sendtext">Send</span></button>
+    </div>
+  </div>
+  <p class="compose-box__status" role="status"></p>
+</form></div>
+  </section><section class="tpl-thread" id="dispatch" aria-labelledby="dispatch-name">
+    <header class="tpl-thread__head"><a class="tpl-back" href="#chats"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4-6 6 6 6"/></svg><span class="tpl-sr">All messages</span></a><span class="avatar-soft avatar-soft--c0" role="img" aria-label="Aiko Tanaka, busy"><span class="avatar-soft__face" aria-hidden="true">AT</span><span class="avatar-soft__status avatar-soft__status--busy" aria-hidden="true"></span></span><div><h2 class="tpl-thread__name" id="dispatch-name">Aiko Tanaka</h2><p class="tpl-thread__about">Crew 1</p></div></header>
+    <div class="tpl-thread__log" tabindex="0" role="region" aria-label="Messages with Aiko Tanaka"><div class="chat-classic">
+  <div class="chat-classic__log" role="log" aria-label="Conversation with Aiko Tanaka" aria-live="polite">
+    <ol class="chat-classic__list">
+      <li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Can you take Bluebird tomorrow? It&#x27;s on your way.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T16:40">16:40</time> <span class="chat-classic__status chat-classic__status--read"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/></svg><span>Read</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--first">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Aiko Tanaka</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">Yes, after Northwind.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T16:58">16:58</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+      <li class="chat-classic__row chat-classic__row--theirs chat-classic__row--last">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">Aiko Tanaka</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text">I&#x27;ll need the key from the office.</p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T16:59">16:59</time></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div></div>
+    <div class="tpl-thread__write"><form class="compose-box" data-ug="composer">
+  <label class="compose-box__label compose-box__label--hidden" for="t20-composer-msg">Message Aiko Tanaka</label>
+  <div class="compose-box__box">
+    <textarea class="compose-box__field" id="t20-composer-msg" name="message" rows="1" placeholder="Message Aiko…" required></textarea>
+    <div class="compose-box__tools">
+      <button class="compose-box__tool" type="button" aria-label="Attach files"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l8-8"/></svg></button>
+      <button class="compose-box__send" type="submit"><svg class="compose-box__sendicon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="M21 3 10.5 13.5"/></svg><span class="compose-box__sendtext">Send</span></button>
+    </div>
+  </div>
+  <p class="compose-box__status" role="status"></p>
+</form></div>
+  </section>
+</main>
+<template data-sent><li class="chat-classic__row chat-classic__row--mine chat-classic__row--single">
+        <div class="chat-classic__main">
+          <p class="chat-classic__name">You</p>
+          <div class="chat-classic__bubble" tabindex="-1"><p class="chat-classic__text"></p></div>
+          <p class="chat-classic__meta"><time class="chat-classic__time" datetime="2026-03-17T00:00">00:00</time> <span class="chat-classic__status chat-classic__status--sent"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sent</span></span></p>
+          <div class="chat-classic__actions"><button class="chat-classic__act chat-classic__act--react" type="button" aria-label="Add reaction"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button><button class="chat-classic__act chat-classic__act--reply" type="button" aria-label="Reply"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15 4 10l5-5"/><path d="M4 10h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="chat-classic__act chat-classic__act--more" type="button" aria-label="More actions"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+        </div>
+      </li></template>
+<div class="tpl-tabs"><nav class="bnav-quiet" aria-label="Main">
+  <ul class="bnav-quiet__list" role="list">
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="dashboard.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg></span><span class="bnav-quiet__text bnav-quiet__text--long">Dashboard</span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="chat.html" aria-current="page"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5l1.5-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg></span><span class="bnav-quiet__text">Messages</span> <span class="bnav-quiet__badge">3<span class="bnav-quiet__sr"> unread</span></span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="records.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"/></svg></span><span class="bnav-quiet__text">Invoices</span> <span class="bnav-quiet__badge">5<span class="bnav-quiet__sr"> due today</span></span></a></li>
+    <li class="bnav-quiet__item"><a class="bnav-quiet__link" href="settings.html"><span class="bnav-quiet__glyph"><svg class="bnav-quiet__icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="bnav-quiet__text">Settings</span></a></li>
+  </ul>
+</nav></div>
+</div>
+<script>
+/* Marks the open conversation, clears its new messages, and puts what you send in the thread.
+   Nothing leaves this page: send the text to your server where the comment says so. */
+(function () {
+  var panes = Array.prototype.slice.call(document.querySelectorAll(".tpl-thread")), list = document.querySelector(".tpl-chats"), sent = document.querySelector("[data-sent]");
+  var wide = matchMedia("(min-width: 721px)");
+  function end(p) { var log = p.querySelector(".tpl-thread__log"); log.scrollTop = log.scrollHeight; }
+  function show() {
+    var open = panes.filter(function (p) { return "#" + p.id === location.hash; })[0] || (wide.matches ? panes[0] : null);
+    list.querySelectorAll("a").forEach(function (a) {
+      var on = !!open && a.getAttribute("href") === "#" + open.id;
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (!on) return;
+      var row = a.closest("li"), k = Array.prototype.filter.call(row.classList, function (c) { return /--unread$/.test(c); })[0];
+      if (k) row.classList.remove(k);
+      row.querySelectorAll('[class$="__dot"], [class$="__count"], a > span').forEach(function (n) { n.remove(); });
+    });
+    var left = 0;
+    list.querySelectorAll('[class$="__count"]').forEach(function (n) { left += parseInt(n.textContent, 10); });
+    document.querySelectorAll('a[href="chat.html"] :is([class$="__count"], [class$="__badge"])').forEach(function (n) { if (left) n.firstChild.data = left; else n.remove(); });
+    if (open) end(open);
+  }
+  addEventListener("hashchange", show); wide.addEventListener("change", show); show();
+
+  document.addEventListener("submit", function (e) {
+    var f = e.target, p = f.closest(".tpl-thread"); if (!p) return;
+    e.preventDefault();
+    var text = f.querySelector("textarea").value.trim(), ol = p.querySelector("ol"), last = ol.lastElementChild, li = sent.content.firstElementChild.cloneNode(true);
+    /* send text to your server here */
+    var base = li.classList[0], now = new Date(), clock = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+    li.querySelector('[class$="__text"]').textContent = text;
+    var time = li.querySelector("time"); time.textContent = clock; time.dateTime = now.toISOString();
+    if (last && last.classList.contains(base + "--mine")) {   /* messages in a row share one group */
+      var first = last.classList.contains(base + "--single");
+      last.classList.remove(base + "--single", base + "--last"); last.classList.add(base + (first ? "--first" : "--middle"));
+      li.classList.remove(base + "--single"); li.classList.add(base + "--last");
+    }
+    ol.appendChild(li); end(p);
+    var row = list.querySelector('a[href="#' + p.id + '"]').closest("li");
+    row.querySelector('[class$="__secondary"]').textContent = "You: " + text;
+    row.querySelector("time").textContent = clock;
+  });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"), p = b && b.closest(".tpl-thread"); if (!p) return;
+    if (b.hasAttribute("aria-pressed")) {
+      var on = b.getAttribute("aria-pressed") !== "true", n = b.lastElementChild, count = +n.textContent + (on ? 1 : -1);
+      b.setAttribute("aria-pressed", on); n.textContent = count || "";
+      b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/\d+$/, count));
+    } else if (/__act--reply/.test(b.className)) p.querySelector("textarea").focus();
+  });
+})();
+</script>
+<script>
+/* UI Gallery · composer.js · message composers. MIT, no dependencies. Optional: without it a composer is a plain
+   <form> (Enter adds a line, Send sends, required stops an empty send). Works by event delegation on any
+   form[data-ug="composer"], so composers added later need no setup. No page-wide shortcuts.
+   - Enter sends (form.requestSubmit) unless Shift is held, an input method is composing (e.isComposing), the text is
+     blank, the field drives an open @ list (aria-activedescendant) or the screen is touch-only (Enter adds a line).
+   - Send carries aria-disabled while the text is blank or spaces, over the limit, read-only (sending) or a file is
+     uploading (a role="progressbar" in the form); a submit then is stopped before your handler sees it.
+   - With data-max on the field: the counter (data-count / data-left / data-over) and the error line follow the text,
+     aria-invalid is set past the limit, and the role="status" line speaks only in the last 20 characters and past it.
+   - Where CSS field-sizing isn't supported, the field grows with its text up to its max-height, then scrolls.
+   - When your submit handler sends with fetch (preventDefault), the field is emptied and keeps focus.
+   - ← → Home End move between the buttons of a role="toolbar" inside the composer. */
+(function () {
+  var NEAR = 20, fits = !!(window.CSS && CSS.supports && CSS.supports("field-sizing", "content"));
+  function formOf(el) { return el && el.closest ? el.closest('form[data-ug="composer"]') : null; }
+  function part(f, name) {   // the element whose class ends in __name (not __name--mod or __nameX)
+    var re = new RegExp("__" + name + "(\\s|$)"), all = f.querySelectorAll('[class*="__' + name + '"]');
+    for (var i = 0; i < all.length; i++) if (re.test(all[i].getAttribute("class"))) return all[i];
+    return null;
+  }
+  function fill(s, n) { return String(s || "").split("{n}").join(String(n)); }
+  function grow(t) {
+    if (fits || !t) return;
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + t.offsetHeight - t.clientHeight + "px";   // CSS max-height caps it, then it scrolls
+  }
+  function sync(f) {
+    var t = f.querySelector("textarea"), send = f.querySelector('button[type="submit"]'), status = f.querySelector('[role="status"]');
+    if (!t) return;
+    var max = +t.getAttribute("data-max") || 0, n = Array.from(t.value).length, over = max > 0 && n > max;
+    var count = part(f, "count"), err = part(f, "note--error"), say = "";
+    if (max) {
+      if (over) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid");
+      if (count) {
+        count.textContent = (count.getAttribute("data-count") || "{n} / {max}").split("{n}").join(n).split("{max}").join(max);
+        count.classList.toggle(count.classList[0] + "--over", over);
+        say = over ? fill(count.getAttribute("data-over"), n - max) : max - n <= NEAR ? fill(count.getAttribute("data-left"), max - n) : "";
+      }
+      if (err) { var span = err.querySelector("span"); if (span) span.textContent = over && count ? fill(count.getAttribute("data-over"), n - max) : ""; err.hidden = !over; }
+    }
+    if (status && status.textContent !== say) status.textContent = say;
+    if (send && !send.disabled) {
+      if (!t.value.trim() || over || t.readOnly || f.querySelector('[role="progressbar"]')) send.setAttribute("aria-disabled", "true");
+      else send.removeAttribute("aria-disabled");
+    }
+  }
+  function touchOnly() { return !!(window.matchMedia && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches); }
+
+  document.addEventListener("input", function (e) {
+    var f = formOf(e.target);
+    if (f && e.target.localName === "textarea") { grow(e.target); sync(f); }
+  });
+  document.addEventListener("focusin", function (e) { var f = formOf(e.target); if (f) { grow(f.querySelector("textarea")); sync(f); } });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, f = formOf(t);
+    if (!f) return;
+    var bar = t.closest('[role="toolbar"]');
+    if (bar && /^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) {
+      var btns = Array.prototype.filter.call(bar.querySelectorAll("button"), function (b) { return !b.disabled; }), i = btns.indexOf(t);
+      var rtl = getComputedStyle(bar).direction === "rtl", step = (e.key === "ArrowRight") !== rtl ? 1 : -1;
+      var next = e.key === "Home" ? btns[0] : e.key === "End" ? btns[btns.length - 1] : btns[(i + step + btns.length) % btns.length];
+      if (next) { e.preventDefault(); next.focus(); }
+      return;
+    }
+    if (t.localName !== "textarea" || e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+    if (t.getAttribute("aria-activedescendant") || touchOnly()) return;
+    e.preventDefault();
+    var send = f.querySelector('button[type="submit"]');
+    sync(f);
+    if (!t.value.trim() || t.readOnly || !send || send.disabled || send.getAttribute("aria-disabled") === "true") return;
+    if (f.requestSubmit) f.requestSubmit(send); else send.click();
+  });
+  document.addEventListener("submit", function (e) {   // capture: a blank, over-limit or busy send never reaches your handler
+    var f = e.target;
+    if (!(f.matches && f.matches('form[data-ug="composer"]'))) return;
+    sync(f);
+    var t = f.querySelector("textarea"), send = f.querySelector('button[type="submit"]');
+    if (t && (!t.value.trim() || (send && send.getAttribute("aria-disabled") === "true"))) { e.preventDefault(); e.stopImmediatePropagation(); t.focus(); }
+  }, true);
+  document.addEventListener("submit", function (e) {   // bubble: your handler sent it without leaving the page
+    var f = e.target, t = f.matches && f.matches('form[data-ug="composer"]') && e.defaultPrevented && f.querySelector("textarea");
+    if (!t) return;
+    t.value = ""; grow(t); sync(f); t.focus();
+  });
+})();
+
+</script>
+<script>
+/* UI Gallery · list.js · shows the full text of a cut-off row as a tooltip. MIT, no dependencies.
+   List rows keep the name and the preview to one line each, cut with an ellipsis. The full text is already in the
+   markup, so screen readers read all of it; this adds it as a title for pointer users, only on rows where a line
+   is actually cut, and removes it when the row is wide enough again.
+   The title goes on the row's link (or its label, or the row itself), because the stretched link covers the row:
+   that is the element under the pointer. Works by event delegation on [data-ug="list"], so lists drawn later
+   need no setup. */
+(function () {
+  function prefix(list) { return list.classList[0]; }
+  function text(el, c) {
+    var copy = el.cloneNode(true);
+    Array.prototype.forEach.call(copy.querySelectorAll("." + c + "__sr"), function (s) { s.remove(); });
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+  function update(row, list) {
+    var c = prefix(list);
+    var lines = Array.prototype.filter.call(row.querySelectorAll("." + c + "__primary, ." + c + "__secondary"), function (el) { return el.getClientRects().length; });
+    var cut = lines.some(function (el) { return el.scrollWidth > el.clientWidth + 1; });
+    var target = row.querySelector("." + c + "__link, ." + c + "__pick") || row;
+    if (cut) target.title = lines.map(function (el) { return text(el, c); }).join("\n");
+    else if (target.hasAttribute("title")) target.removeAttribute("title");
+  }
+  function check(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var list = t.closest('[data-ug="list"]'); if (!list) return;
+    var row = t.closest("li"); if (!row || !list.contains(row)) return;
+    update(row, list);
+  }
+  document.addEventListener("pointerover", check);
+  document.addEventListener("focusin", check);
+})();
+
+</script>
+<script>
+/* UI Gallery · bottomnav.js · hides a bottom navigation bar while scrolling down. MIT, no dependencies.
+   Optional: the bar works without it. Mark the <nav> with data-ug="bottomnav" and its --autohide class; this adds
+   and removes its --hidden class (the first class of the nav + "--hidden"), which slides it below the screen.
+   - Scrolling down hides it; any scroll up, reaching the top, or focus entering the bar brings it back.
+   - Only a bar that is docked to the bottom of the viewport hides, so a bar shown inside a page (like this gallery)
+     stays put.
+   - Scrolls of the page or of a large region (an app shell's main) count; small scrolling lists and tables don't.
+   - With prefers-reduced-motion it never hides.
+   Works by event delegation, so bars drawn later need no setup. */
+(function () {
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var lastY = new WeakMap(), travel = new WeakMap(), queued = null;
+  function bars() { return Array.prototype.slice.call(document.querySelectorAll('[data-ug="bottomnav"]')); }
+  function cls(nav) { return nav.classList[0] + "--hidden"; }
+  function show(nav) { nav.classList.remove(cls(nav)); }
+  function docked(nav) {
+    var r = nav.getBoundingClientRect();
+    return Math.abs(r.bottom - window.innerHeight) < 2;
+  }
+  function hide(nav) {
+    if (nav.classList.contains(cls(nav))) return;
+    if (reduce.matches || nav.contains(document.activeElement) || !docked(nav)) return;
+    nav.classList.add(cls(nav));
+  }
+  function update(target) {
+    var page = target === document || target === document.documentElement || target === document.body;
+    var el = page ? (document.scrollingElement || document.documentElement) : target;
+    if (!page && el.clientHeight < window.innerHeight / 2) return;  /* a small scrolling list, not the page */
+    var y = el.scrollTop, prev = lastY.has(el) ? lastY.get(el) : y, dy = y - prev;
+    lastY.set(el, y);
+    /* count travel in one direction, so a jittery thumb doesn't flicker the bar */
+    var t = travel.get(el) || 0;
+    t = (dy > 0) === (t > 0) ? t + dy : dy;
+    travel.set(el, t);
+    bars().forEach(function (nav) {
+      if (y < 56 || t < -24) show(nav);
+      else if (t > 24) hide(nav);
+    });
+  }
+  document.addEventListener("scroll", function (e) {
+    var target = e.target;
+    if (queued) return;
+    queued = window.requestAnimationFrame(function () { queued = null; update(target); });
+  }, { capture: true, passive: true });
+  document.addEventListener("focusin", function (e) {
+    var nav = e.target.closest && e.target.closest('[data-ug="bottomnav"]');
+    if (nav) show(nav);
+  });
+  var showAll = function () { if (reduce.matches) bars().forEach(show); };
+  if (reduce.addEventListener) reduce.addEventListener("change", showAll);
+})();
+
+</script>
+</body>
+</html>

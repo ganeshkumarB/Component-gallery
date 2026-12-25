@@ -1383,25 +1383,26 @@ def templates_page(comps, made):
       </div>
     </div>
   </li>''')
-    desc = f"Whole pages made from {SITE['name']} looks: settings, sign in and a records list. One HTML file each."
+    sizes = "".join(f'<button type="button" data-tpl-size="{k}" aria-pressed="{"true" if k == "desktop" else "false"}">{n}</button>' for k, n in (("desktop", "Desktop"), ("tablet", "Tablet"), ("phone", "Phone")))
+    desc = f"Whole pages made from {SITE['name']} components: a dashboard, a chat app, settings, a records list and sign in. One HTML file each."
     return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates") + f'''<main id="main" class="page">
   <section class="head">
     <h1 class="head__title">Page templates <span class="head__n">{len(made)}</span></h1>
-    <p class="head__blurb">Whole screens put together from the looks in the gallery. Each is one HTML file with the tokens, the looks' CSS and their scripts inside: open it, or download it and start from there. Light and dark follow the system.</p>
+    <p class="head__blurb">Whole pages made only from the gallery's components, in the theme you pick. Each is one HTML file: open it, or download it and start from there.</p>
   </section>
-  <ul class="tplv__list" aria-label="Templates">
+  <div class="tplv__bar">
+    <div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div>
+    {theme_pick()}
+  </div>
+  <ul class="tplv__list" aria-label="Templates" data-tpl-list>
   {"".join(items)}
   </ul>
-  <script>(function () {{
-    var fit = function (f) {{ f.style.setProperty("--tpl-s", f.clientWidth / 1440); }};
-    var ro = "ResizeObserver" in window ? new ResizeObserver(function (es) {{ es.forEach(function (e) {{ fit(e.target); }}); }}) : null;
-    document.querySelectorAll(".tplv__frame").forEach(function (f) {{ fit(f); if (ro) ro.observe(f); }});
-  }})();</script>
 </main>
 {footer(rel)}
 </div></div>
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
 <script src="{rel}assets/js/demos.js?v={VER}" defer></script>
+<script src="{rel}assets/js/templates.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -1504,7 +1505,7 @@ def write_kit(comps):
         for f in sorted(tokens.DIR.glob("*.json")):
             put(z, "tokens/source/" + f.name, f.read_bytes())
         for t in templates.TEMPLATES:
-            put(z, f"templates/{t['id']}.html", (OUT / "templates" / f"{t['id']}.html").read_bytes())
+            put(z, f"templates/{t['id']}.html", templates.standalone((OUT / "templates" / f"{t['id']}.html").read_text()).encode())
         with zipfile.ZipFile(OUT / "figma-plugin.zip") as fz:
             for n in sorted(fz.namelist()):
                 if not n.endswith("/"):

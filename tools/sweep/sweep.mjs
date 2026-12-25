@@ -7,6 +7,7 @@
 //                                                        color-scheme, and no tokens; @1440 and @320
 //   node tools/sweep/sweep.mjs --host --regen            rewrite docs/_host/ first (it is also rewritten whenever a styles.json is newer)
 //   node tools/sweep/sweep.mjs --pages button,menu       only these pages ("home", "icons", a component slug)
+//   node tools/sweep/sweep.mjs --look glass            the templates in that theme (crisp, soft, glass, warm, mono); use with --pages templates/…
 //   node tools/sweep/sweep.mjs --out f.json              full results (default tools/sweep/out/<mode>.json)
 //   node tools/sweep/sweep.mjs --compare                 compare totals with tools/sweep/baseline.json: exit 1 if any got
 //                                                        worse, 2 if it can't compare (--pages, or no baseline for a run)
@@ -20,7 +21,7 @@ import { args, browser, serve, sleep, COMPONENTS, ROOT, hostPages, RUNSETS, urlO
 
 const A = args();
 const HOST = !!A.host;
-const OTHER = ["home", "components", "templates", "icons", "mascots", "changelog", "collection", "quiz", "design-tokens", "accessibility", "guidelines"];
+const OTHER = ["home", "components", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "mascots", "changelog", "collection", "quiz", "design-tokens", "accessibility", "guidelines"];
 const ALL = HOST ? COMPONENTS() : [...OTHER, ...COMPONENTS()];
 const PAGES = A.pages ? String(A.pages).split(",") : ALL;
 
@@ -182,6 +183,11 @@ async function main() {
     for (const run of RUNS) {
       const pg = await b.page(run);
       if (run.forced) await pg.S("Page.addScriptToEvaluateOnNewDocument", { source: "window.__ugForced = true" });
+      if (A.look) {  // picked the way a visitor does; the templates read it from there
+        await pg.goto(srv.base + "templates/", 800);
+        await pg.evaluate(`(s => { s.value = ${JSON.stringify(A.look)}; s.dispatchEvent(new Event("change", { bubbles: true })); })(document.querySelector("[data-theme-pick]"))`);
+        if (!await pg.evaluate(`!!localStorage.getItem("ug-page")`)) throw new Error(`--look ${A.look}: no such theme`);
+      }
       for (const p of PAGES) {
         await pg.goto(urlOf(srv.base, run, p), HOST ? 600 : 1200);
         const views = [""];

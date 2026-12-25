@@ -577,7 +577,7 @@ const CASES = {
   // FG-24B step 2: edge case demos ship empty and are drawn as they come near the screen, in the picked look. A link to an
   // edge case draws them all first, so nothing above it moves; the sweep's page (window.__ugAllStates) has them all drawn.
   async "edges-near-screen"(pg, b) {
-    const out = [], comps = COMPONENTS(), NODES = 12000, nodes = [];
+    const out = [], comps = A.slugs ? String(A.slugs).split(",") : COMPONENTS(), NODES = 12000, nodes = [];
     const plain = await b.page({ w: 1280, h: 900, allStates: false });
     try {
       for (const slug of comps) {
@@ -611,7 +611,7 @@ const CASES = {
     } finally { await plain.close(); }
     const heavy = nodes.filter(([, n]) => n > NODES).sort((a, b) => b[1] - a[1]);
     const k = nodes.find(([s]) => s === "kanban");
-    out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
+    if (k || !A.slugs) out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
     // the sweep's page: every demo drawn
     await pg.goto(BASE + "kanban/index.html", 300);
     const sw = await pg.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);

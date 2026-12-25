@@ -18,7 +18,7 @@ export const RUNSETS = {
   "host-bare": { mode: "bare", w: 1440, h: 900 }, "host-narrow": { mode: "light", w: 320, h: 720, mobile: true },
   "host-dark-narrow": { mode: "dark", w: 320, h: 720, mobile: true, theme: "dark" },
 };
-export const urlOf = (base, run, page) => run.mode ? `${base}_host/${page.split("#")[0]}.html?mode=${run.mode}` : base + (page.split("#")[0] === "home" ? "" : page.split("#")[0] + "/") + (page.includes("#") ? "#" + page.split("#")[1] : "");
+export const urlOf = (base, run, page) => run.mode ? `${base}_host/${page.split("#")[0]}.html?mode=${run.mode}` : base + (page.split("#")[0] === "home" ? "" : page.split("#")[0] + (page.startsWith("templates/") ? ".html" : "/")) + (page.includes("#") ? "#" + page.split("#")[1] : "");
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CALL_TIMEOUT = Number(process.env.UG_CALL_TIMEOUT || 120000);  // ms for one browser call

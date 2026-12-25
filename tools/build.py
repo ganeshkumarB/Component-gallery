@@ -78,7 +78,7 @@ SITE = dict(
     description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, with focus and reduced-motion states built in.",
     url="https://gallery.ganeshuxcraft.in/",  # GitHub Pages custom domain (docs/CNAME); the github.io address forwards here
     author="Ganeshkumar B",
-    author_url="https://ganeshuxcraft.in/",
+    author_url="https://ganeshuxcraft.in/portfolio.html",
     repo="https://github.com/ganeshkumarB/Component-gallery",
     # Usage numbers (assets/js/track.js): a GoatCounter site code ("ui-gallery" for ui-gallery.goatcounter.com). No cookies,
     # no personal data. Empty: nothing is loaded and nothing is sent; events are only kept in memory for the page.

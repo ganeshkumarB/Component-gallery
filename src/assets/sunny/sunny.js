@@ -125,7 +125,7 @@
   var isCase = /case-/.test(location.pathname);
   var QUIPS = [
     "Pssst. Try clicking me.",
-    "Fun fact: I'm 100% SVG and a little JavaScript.", "I run on design tokens. And snacks.",
+    "Fun fact: I started out as a flat drawing.", "I run on design tokens. And snacks.",
     "Scroll on, there's more below.", "My favourite colour? #FFC93C. Obviously.",
     "Why did the designer go broke? Too many free trials.", "I told a CSS joke. Nobody got it. It needed more context.",
     "I'd tell you a UX joke, but it's three screens deep.", "Ganesh built me from a Figma frame. No frameworks were harmed.",
@@ -154,7 +154,7 @@
     wave: ["Hi!", "Hello there!", "Hey, you."],
     sleep: ["zzz…", "Just resting my eyes."],
     stretch: ["Yawn.", "Big stretch."],
-    smoke: ["Smoke break.", "Don't try this at home. I'm a vector.", "Just one. Okay, two.", "Designers and their habits…"],
+    smoke: ["Smoke break.", "Don't try this at home. I'm a mascot.", "Just one. Okay, two.", "Designers and their habits…"],
     beer: ["Cheers!", "Happy hour.", "Friday vibes. Whatever day it is.", "To good design."],
     sing: ["♪ La la laaa ♪", "Karaoke night!", "♪ Tokens in the night ♪", "I'm not crying, you're crying."],
     read: ["Chapter one…", "Reading the design guidelines.", "Shh. Good part.", "Plot twist incoming."],
@@ -675,7 +675,7 @@
     if (greetWaiting) { greetWaiting = false; state.lastBubble = Date.now(); greet(); } /* the hello goes first; the gap keeps other lines off it */
   }
   /* Portfolio Motion edit: the dock sits in the free space right of the content column, sized to fit it.
-     Sunny gets up to 96px on screen; Puppy sits beside it when there is room, above it when there is not. */
+     Sunny gets up to 118px on screen; Puppy sits beside it when there is room, above it when there is not. */
   function fitDock() {
     var html = document.documentElement, k = parseFloat(getComputedStyle(document.body).zoom) || 1;
     var col = null, cands = document.querySelectorAll(".wrap, .cs-content > section, .c2-sec, main");
@@ -683,8 +683,8 @@
     var room = col ? global.innerWidth - col.right : 0;
     var tab = global.innerWidth < 768; /* edit: phones and small tablets: Sunny folds into a small tab at the edge */
     html.classList.toggle("dock-tab", tab);
-    if (tab) { html.style.setProperty("--dock", (56 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "12px"); return; }
-    var edge = 12, lift = 12, size = Math.max(64, Math.min(96, room - edge - 10)), pup = Math.round(size * 0.66);
+    if (tab) { html.style.setProperty("--dock", (68 / k).toFixed(1) + "px"); html.style.setProperty("--dock-edge", "12px"); return; }
+    var edge = 12, lift = 12, size = Math.max(76, Math.min(118, room - edge - 4)), pup = Math.round(size * 0.66);
     var beside = room >= edge + size + pup + 14;
     html.style.setProperty("--dock", (size / k).toFixed(1) + "px");
     html.style.setProperty("--dock-edge", (edge / k).toFixed(1) + "px");
@@ -742,7 +742,7 @@
     if (SITE.page) { ctx.page = SITE.page; return; }
     var p = location.pathname, m = p.match(/case-([a-z-]+)\.html/);
     if (m) { ctx.page = "case"; ctx.project = m[1]; return; }
-    if (/\/(index\.html)?$/.test(p)) { ctx.page = "home"; return; }
+    if (/\/(portfolio(\.html)?|index\.html)?$/.test(p)) { ctx.page = "home"; return; }
     var s = p.match(/([a-z0-9-]+)\.html$/);
     ctx.page = s ? s[1] : "page";
   }
@@ -920,29 +920,150 @@
     });
     svg.addEventListener("contextmenu", function (e) { e.preventDefault(); noticed(); stopAct(); sfx("tick"); emote("cool"); say(pick(["Too cool for context menus.", "Shades on.", "Right-click? Bold."])); });
 
-    /* drag along the edge */
+    /* drag: along the edge, and up the page wherever Sunny can lift (not on the hero perch or the phone tab).
+       Let go high enough and Sunny lands back on the bottom edge, a different way each time (landFrom). */
+    var sy = 0, dxo = 0, landRaf = 0, homeTimer = 0, lastLand = "", landBag = [];
+    function canLift() { return !root.classList.contains("sunny--perch") && !document.documentElement.classList.contains("dock-tab"); }
+    function stillMotion() { return reduced || document.documentElement.classList.contains("reduce-motion"); }
+    /* sideways, anywhere in the window (the edge stage alone is only a few px wide in the corner dock) */
+    function setDx(x) {
+      var r = charEl.getBoundingClientRect(), base = r.left - dxo - (parseFloat(root.style.getPropertyValue("--lx")) || 0);
+      x = Math.max(8 - base, Math.min(global.innerWidth - 8 - r.width - base, x));
+      if (x < dxo - 2) face(true); else if (x > dxo + 2) face(false);
+      dxo = x; root.style.setProperty("--dx", x.toFixed(1) + "px");
+    }
+    function goHome() { /* after a landing away from the corner, run back to it */
+      clearTimeout(homeTimer);
+      if (Math.abs(dxo) < 4) { dxo = 0; root.style.removeProperty("--dx"); return; }
+      var ms = Math.max(500, Math.min(1600, Math.abs(dxo) * 1.6));
+      face(dxo > 0); root.style.setProperty("--home-ms", ms + "ms");
+      root.classList.add("is-homing", "is-running");
+      dxo = 0; root.style.setProperty("--dx", "0px");
+      homeTimer = setTimeout(function () { root.classList.remove("is-homing", "is-running"); root.style.removeProperty("--dx"); face(false); }, ms + 40);
+    }
+    function minY() { var r = root.getBoundingClientRect(); return Math.min(0, 12 - (r.bottom - charEl.offsetHeight)); }
+    function setY(y) { sy = Math.max(minY(), Math.min(0, y)); root.style.setProperty("--sy", sy.toFixed(1) + "px"); root.classList.toggle("is-lifted", sy < -2); }
+    function setFx(lx, r, kx, ky) { var st = root.style; st.setProperty("--lx", lx.toFixed(1) + "px"); st.setProperty("--lr", r.toFixed(1) + "deg"); st.setProperty("--lsx", kx.toFixed(3)); st.setProperty("--lsy", ky.toFixed(3)); }
+    function clearFx() { ["--lx", "--lr", "--lsx", "--lsy"].forEach(function (k) { root.style.removeProperty(k); }); }
+    function stopLand() {
+      if (landRaf) cancelAnimationFrame(landRaf);
+      landRaf = 0; clearFx();
+      root.removeAttribute("data-land");
+      root.classList.remove("is-falling", "is-chute-off", "is-dust");
+    }
+    function landFx() {
+      if (charEl.querySelector(".sunny__chute")) return;
+      var chute = document.createElement("span");
+      chute.className = "sunny__chute"; chute.setAttribute("aria-hidden", "true");
+      chute.innerHTML = '<svg viewBox="0 0 120 92"><g fill="none" stroke="rgba(70,56,40,.55)" stroke-width="1.3" stroke-linecap="round"><path d="M10 42 47 91"/><path d="M38 46 54 91"/><path d="M82 46 66 91"/><path d="M110 42 73 91"/></g>'
+        + '<path d="M6 42C6 17 30 3 60 3s54 14 54 39c-8-5-16-5-23 1-9-6-21-6-31 0-10-6-22-6-31 0-7-6-15-6-23-1Z" fill="#FFF4DA" stroke="rgba(120,90,40,.35)" stroke-width="1"/>'
+        + '<path d="M60 3C47 4 38 20 36 43c8-5 16-5 24 0 8-5 16-5 24 0C82 20 73 4 60 3Z" fill="#8CC152"/>'
+        + '<path d="M6 42C6 25 16 12 32 7 24 16 19 28 19 41c-5-1-9-1-13 1ZM114 42c0-17-10-30-26-35 8 9 13 21 13 34 5-1 9-1 13 1Z" fill="#FFC93C"/></svg>';
+      var dust = document.createElement("span");
+      dust.className = "sunny__dust"; dust.setAttribute("aria-hidden", "true");
+      dust.innerHTML = "<i></i><i></i><i></i><i></i>";
+      charEl.appendChild(chute); charEl.appendChild(dust);
+    }
+    /* each landing: duration from the height, and a curve f(p) -> [height left 0..1, sway px, tilt deg, squash x, squash y] */
+    function bump(d, w) { return d < w ? Math.cos(d / w * Math.PI / 2) : 0; }
+    var LANDS = {
+      chute: function (h) { return { ms: Math.max(1500, Math.min(3400, 900 + h * 3.4)), carried: true, face: "happy", lines: ["Smooth landing.", "Parachute: always pack one.", "Touchdown!"],
+        f: function (p) { var y = p < 0.1 ? 1 - p * 1.6 : 0.84 * (1 - (p - 0.1) / 0.9); var k = 1 - p; return [y, Math.sin(p * Math.PI * 3) * 16 * k, Math.sin(p * Math.PI * 3 + 0.6) * 7 * k, 1, 1]; } }; },
+      bounce: function (h) { var b1 = Math.min(0.24, 80 / h), b2 = b1 * 0.32; return { ms: Math.max(900, Math.min(1800, 520 + Math.sqrt(h) * 46)), face: "excited", dust: true, lines: ["Boing!", "Bouncy castle mode.", "I'm basically a ball."],
+        f: function (p) {
+          var y = p < 0.5 ? 1 - Math.pow(p / 0.5, 2) : p < 0.8 ? b1 * 4 * ((p - 0.5) / 0.3) * (1 - (p - 0.5) / 0.3) : b2 * 4 * ((p - 0.8) / 0.2) * (1 - (p - 0.8) / 0.2);
+          var q = Math.max(bump(Math.abs(p - 0.5), 0.045), bump(Math.abs(p - 0.8), 0.035) * 0.6);
+          return [Math.max(0, y), 0, 0, 1 + 0.2 * q, 1 - 0.22 * q]; } }; },
+      leaf: function (h) { return { ms: Math.max(1800, Math.min(3800, 1200 + h * 4)), face: "relaxed", lines: ["Floated down like my sprout.", "Gently does it.", "Wheee… slowly."],
+        f: function (p) { var y = 1 - (p - Math.sin(2 * Math.PI * p) / (2 * Math.PI)); var k = 1 - p * 0.7; return [y, Math.sin(p * Math.PI * 4) * 26 * k, Math.cos(p * Math.PI * 4) * 13 * (1 - p), 1, 1]; } }; },
+      cool: function (h) { return { ms: Math.max(420, Math.min(900, 320 + Math.sqrt(h) * 20)), face: "cool", dust: true, heavy: true, lines: ["Nailed it.", "Superhero landing. Obviously.", "Did you see that?"],
+        f: function (p) { return [1 - Math.pow(p, 2.2), 0, 0, 1 - 0.08 * p, 1 + 0.12 * p]; } }; },
+      spin: function (h) { return { ms: Math.max(1000, Math.min(2000, 700 + h * 1.5)), face: "dizzy", after: "dizzy", lines: ["Room's still spinning.", "Again? Maybe later.", "Which way is up?"],
+        f: function (p) { var e = 1 - Math.pow(1 - p, 2); return [1 - Math.pow(p, 1.5), 0, 720 * e, 1, 1]; } }; }
+    };
+    function nextLand() {
+      if (!landBag.length) {
+        landBag = Object.keys(LANDS).sort(function () { return Math.random() - 0.5; });
+        if (landBag[0] === lastLand) landBag.push(landBag.shift());
+      }
+      return (lastLand = landBag.shift());
+    }
+    function landFrom() {
+      var h = -sy, kind = nextLand(), L = LANDS[kind](h), t0 = 0;
+      landFx(); stopLand();
+      root.classList.remove("is-carried");
+      root.classList.add("is-falling");
+      root.setAttribute("data-land", kind);
+      if (L.carried) root.classList.add("is-carried"); /* hands up on the strings */
+      root.removeAttribute("data-emotion");
+      emote(L.face, L.ms + 1200, true);
+      if (kind === "chute") sfx("pop");
+      state.cur = { name: "land", pri: PRI.drag, until: Infinity };
+      function fall(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / L.ms), f = L.f(p);
+        root.style.setProperty("--sy", (-h * f[0]).toFixed(1) + "px");
+        setFx(f[1], f[2], f[3], f[4]);
+        if (p < 1) { landRaf = requestAnimationFrame(fall); return; }
+        touchdown(L);
+      }
+      landRaf = requestAnimationFrame(fall);
+    }
+    function touchdown(L) {
+      var t0 = 0, ms = L.heavy ? 420 : 320, deep = L.heavy ? 0.3 : 0.2;
+      sy = 0; root.style.setProperty("--sy", "0px"); root.classList.remove("is-lifted");
+      root.classList.remove("is-carried");
+      if (root.getAttribute("data-land") === "chute") root.classList.add("is-chute-off");
+      if (L.dust) root.classList.add("is-dust");
+      sfx("land");
+      function squash(now) {
+        if (!t0) t0 = now;
+        var p = Math.min(1, (now - t0) / ms), w = Math.sin(p * Math.PI) * (1 - p * 0.5), back = Math.sin(p * Math.PI * 2) * (1 - p) * 0.06;
+        setFx(0, 0, 1 + deep * w - back, 1 - deep * w + back);
+        if (p < 1) { landRaf = requestAnimationFrame(squash); return; }
+        landRaf = 0;
+        setTimeout(function () { if (!landRaf && !drag) stopLand(); }, 450);
+        clearFx(); root.classList.remove("is-falling");
+        state.cur = null;
+        if (L.after) emote(L.after, 1400); else root.removeAttribute("data-emotion");
+        say(pick(L.lines));
+        homeTimer = setTimeout(goHome, 1600);
+      }
+      landRaf = requestAnimationFrame(squash);
+    }
     svg.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
-      drag = { x: e.clientX, startSx: sx, moved: false };
+      if (landRaf || root.classList.contains("is-falling")) { /* caught mid-air: hold Sunny where it is */
+        var cur = parseFloat(root.style.getPropertyValue("--sy")) || 0;
+        stopLand(); root.classList.remove("is-carried"); setY(cur);
+      }
+      if (root.classList.contains("is-homing")) { /* caught on the way home: stop where it is */
+        var now = charEl.getBoundingClientRect().left; clearTimeout(homeTimer);
+        root.classList.remove("is-homing", "is-running"); root.style.setProperty("--dx", dxo + "px");
+        dxo += now - charEl.getBoundingClientRect().left; root.style.setProperty("--dx", dxo.toFixed(1) + "px");
+      }
+      drag = { x: e.clientX, y: e.clientY, startSx: sx, startSy: sy, startDx: dxo, moved: false, lift: canLift() };
       try { svg.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or stale pointer */ }
       lastInput = Date.now(); wake();
     });
     svg.addEventListener("pointermove", function (e) {
       if (!drag) return;
-      var dx = e.clientX - drag.x;
-      if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; noticed(); stopAct(); state.cur = { name: "drag", pri: PRI.drag, until: Infinity }; sfx("pickup"); root.classList.add("is-carried"); setMood("dizzy", 10000); emit("drag", true); emote("surprised", 60000); say(pick(["Wheee, I'm flying!", "Careful, I'm fragile. Not really.", "Put me down! …no wait, this is fun."])); }
-      if (drag.moved) setX(drag.startSx + dx, 0);
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && (Math.abs(dx) > 6 || (drag.lift && Math.abs(dy) > 6))) { drag.moved = true; noticed(); stopAct(); state.cur = { name: "drag", pri: PRI.drag, until: Infinity }; sfx("pickup"); root.classList.add("is-carried"); setMood("dizzy", 10000); emit("drag", true); emote("surprised", 60000); say(pick(["Wheee, I'm flying!", "Careful, I'm fragile. Not really.", "Put me down! …no wait, this is fun."])); }
+      if (drag.moved) { if (drag.lift) { setDx(drag.startDx + dx); setY(drag.startSy + dy); } else setX(drag.startSx + dx, 0); }
     });
     function endDrag() {
       if (!drag) return;
       var moved = drag.moved; drag = null;
-      if (moved) {
-        state.cur = null; emit("drag", false);
-        root.classList.remove("is-carried");
-        root.removeAttribute("data-emotion");
-        root.classList.add("is-landing"); sfx("land"); setTimeout(function () { root.classList.remove("is-landing"); }, 500);
-        emote("dizzy", 1000); say(pick(["Oof!", "Nice spot.", "Thanks for the lift."]));
-      }
+      if (!moved) return;
+      state.cur = null; emit("drag", false);
+      root.classList.remove("is-carried");
+      root.removeAttribute("data-emotion");
+      if (sy < -40 && !stillMotion()) { landFrom(); return; }
+      setY(0); /* a short hop, or reduced motion: straight back to the edge */
+      if (dxo) homeTimer = setTimeout(stillMotion() ? function () { dxo = 0; root.style.removeProperty("--dx"); face(false); } : goHome, 1200);
+      root.classList.add("is-landing"); sfx("land"); setTimeout(function () { root.classList.remove("is-landing"); }, 500);
+      emote("dizzy", 1000); say(pick(["Oof!", "Nice spot.", "Thanks for the lift."]));
     }
     svg.addEventListener("pointerup", endDrag);
     svg.addEventListener("pointercancel", endDrag);
@@ -1165,6 +1286,13 @@
     seen: function () { openGate(); },
     dock: function () { fitDock(); },
     act: function (n, pri) { return !!root && act(n, typeof pri === "string" ? (PRI[pri] != null ? PRI[pri] : PRI.direct) : (pri == null ? PRI.direct : pri)); },
+    /* more acts for Sunny, from the 3D version: { name: { ms, w, cool, lines } } */
+    extend: function (more) {
+      Object.keys(more).forEach(function (k) {
+        if (ACTS[k]) return;
+        ACTS[k] = { ms: more[k].ms }; ACT_LINES[k] = more[k].lines; BEHAVIOURS[k] = { w: more[k].w, cool: more[k].cool }; api.acts.push(k);
+      });
+    },
     /* a sound cue that respects the visitor's sound setting (unlike sfx, which is for previews) */
     cue: function (n) { if (SFX[n]) cue(n); },
     /* a timed class on the root, for small poses the CSS defines: is-pat, is-sprout, is-lookdown */
@@ -1223,5 +1351,37 @@
   };
   /* mount after the page has loaded, in an idle slot, so the first paint is not waiting on the mascot */
   function whenIdle(fn) { if (global.requestIdleCallback) global.requestIdleCallback(fn, { timeout: 1200 }); else setTimeout(fn, 120); }
+  /* Sunny in 3D (assets/sunny/3d): loaded last, in an idle slot, so it never holds the page back. It draws over the SVG above
+     and follows the same acts and faces; without WebGL, with data saver on, or with ?sunny=2d, the 3D pictures (standIn, below) stay. */
+  function load3d() { if (SITE.flat) return; import(new URL("3d/sunny-3d.js", new URL(SELF, location.href)).href).catch(function () { /* the 3D picture stays */ }); }
+  /* Until the live 3D is drawing, and wherever it cannot run (no WebGL, data saver, a lost graphics context), a picture of the 3D
+     Sunny or Puppy in the same face or act stands in. The drawn art stays in the page only as the shape that takes the clicks. */
+  var STILLS = {
+    sunny: { dir: "3d/stills/", names: "act-beer act-bloom act-cycle act-dance act-drink act-drunk act-fish act-football act-guitar act-hero act-hop act-joker act-peek act-read act-selfie act-sing act-skate act-skip act-sleep act-smoke act-stretch act-swim act-walk act-wave act-yoga face-angry face-blush face-bored face-confused face-cool face-curious face-default face-dizzy face-excited face-focused face-happy face-laugh face-love face-proud face-relaxed face-sad face-shy face-sleepy face-surprised face-whoa face-wink" },
+    puppy: { dir: "3d/puppy/stills/", names: "act-attention act-blink2 act-bounce act-butterfly act-groom act-hop act-howl act-lick act-lie act-listen act-lookup act-nudge act-oops act-paw act-pawcheck act-peek act-perk act-run act-scratch act-shake act-sit act-sleep act-sneeze act-sniff act-spin act-stretch act-tailchase act-tilt act-twitch act-wag act-wakeup act-yawn act-zoomies face-confused face-curious face-default face-dizzy face-excited face-happy face-love face-mischievous face-proud face-sad face-scared face-shy face-sleepy face-surprised" }
+  };
+  function standIn(svg) {
+    if (svg._still || SITE.flat) return;
+    var who = svg.classList.contains("puppy__svg") ? "puppy" : "sunny", set = STILLS[who], top = svg.closest("." + who);
+    if (!top) return;
+    var img = svg._still = new Image(), now = "";
+    img.className = who + "__standin"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.draggable = false; img.decoding = "async";
+    if (svg.closest("button.sy-tile")) img.loading = "lazy";
+    function has(n) { return n && (" " + set.names + " ").indexOf(" " + n + " ") > -1; }
+    function draw() {
+      var act = "act-" + top.getAttribute("data-act"), face = "face-" + top.getAttribute("data-emotion");
+      var n = has(act) ? act : has(face) ? face : "face-default";
+      if (n !== now && !(now && svg.classList.contains("is-3d"))) { now = n; img.src = new URL(set.dir + n + ".webp", new URL(SELF, location.href)).href; }
+    }
+    img.onerror = function () { if (now !== "face-default") { now = "face-default"; img.src = new URL(set.dir + now + ".webp", new URL(SELF, location.href)).href; } };
+    draw(); svg.classList.add("has-still"); svg.parentNode.insertBefore(img, svg.nextSibling);
+    new MutationObserver(draw).observe(top, { attributes: true, attributeFilter: ["data-act", "data-emotion"] });
+    new MutationObserver(draw).observe(svg, { attributes: true, attributeFilter: ["class"] });
+  }
+  function standIns(n) { if (n.nodeType !== 1) return; if (n.matches(".sunny__svg, .puppy__svg")) standIn(n); else n.querySelectorAll(".sunny__svg, .puppy__svg").forEach(standIn); }
+  standIns(document.documentElement);
+  new MutationObserver(function (l) { l.forEach(function (m) { m.addedNodes.forEach(standIns); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  function start3d() { setTimeout(function () { whenIdle(load3d); }, 400); }
+  if (document.readyState === "complete") start3d(); else global.addEventListener("load", start3d);
   if (document.readyState === "complete") whenIdle(init); else global.addEventListener("load", function () { whenIdle(init); });
 })(window);

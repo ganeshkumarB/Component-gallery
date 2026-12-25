@@ -10,6 +10,7 @@ Live: https://gallery.ganeshuxcraft.in/
 - **Figma**: a look as an interactive component (hover, press, focus), or with every state as a component set wired for prototypes; the plugin also adds the tokens as variables.
 - **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
 - **Page templates**: a dashboard, a chat app, settings, a records list and sign in, one HTML file each, in the theme you pick.
+- **Describe it**: say what you need and get the closest styles. With its server running ([ai/](ai/README.md): cost, limits, setup), Claude fills them in too and can match a screenshot.
 - **The kit**: all of it in one zip, linked in the footer. `package/` is the same set as an npm package (not published yet).
 - **Your collection**: star looks from any component, see them together, share them as a link.
 
@@ -22,6 +23,7 @@ src/            the gallery: assets/css, assets/js (patterns/ holds the scripts 
 tools/          build.py (→ docs/ and package/), check.py, tokens.py, templates.py, complete.py (component pages)
 figma-plugin/   the Figma plugin; the build zips it with the tokens inside
 docs/           the built site, served by GitHub Pages (main branch, /docs)
+ai/             the server behind Describe it (Cloudflare Worker), not deployed by this repo
 package/        the npm package folder, rebuilt by every full build
 changelog.json  releases; the build turns it into /changelog/ and the "Updated in" notes
 ```

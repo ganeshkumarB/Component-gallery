@@ -391,3 +391,27 @@
     if (hr.bottom > lr.bottom - 24 || hr.top < lr.top) box.scrollTop += hr.top - lr.top - lr.height / 2 + hr.height / 2;
   }
 })();
+
+/* The column's list of a page's parts (templates, tokens, releases): the part being read is marked as the page scrolls. */
+(function () {
+  "use strict";
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-side-own] a[href^="#"]:not([data-side-cat]):not([href="#main"])'));
+  var parts = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }), top = document.querySelector('[data-side-own] a[href="#main"]'), due = 0, held = null;
+  if (!links.length || !parts.every(Boolean)) return;
+  function show(at) {
+    links.forEach(function (a, i) { if (i === at) a.setAttribute("aria-current", top ? "page" : "location"); else a.removeAttribute("aria-current"); });
+    if (top) { if (at < 0) top.setAttribute("aria-current", "page"); else top.removeAttribute("aria-current"); }
+  }
+  function read() {
+    due = 0; var at = -1;
+    if (held !== null) return show(held);
+    parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < 180) at = i; });
+    show(at);
+  }
+  /* a part too near the end to reach the top is still the one that was asked for, until the reader scrolls on */
+  links.forEach(function (a, i) { a.addEventListener("click", function () { held = i; show(i); }); });
+  if (top) top.addEventListener("click", function (e) { e.preventDefault(); held = null; scrollTo({ top: 0, behavior: "instant" }); history.replaceState(null, "", location.pathname + location.search); });
+  ["wheel", "touchmove", "keydown"].forEach(function (k) { addEventListener(k, function () { held = null; }, { passive: true }); });
+  addEventListener("scroll", function () { if (!due) due = requestAnimationFrame(read); }, { passive: true });
+  read();
+})();

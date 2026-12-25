@@ -88,6 +88,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .gs__opt[aria-selected="true"] { background: var(--bg-2); box-shadow: inset 2px 0 0 var(--ug-accent); }
 .gs__title { flex: 1 1 14em; min-width: 0; overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .gs__meta { flex: none; color: var(--muted); font: 500 11.5px/1.4 var(--ug-mono); }
+.gs__ask { display: block; width: fit-content; margin: 2px 16px 14px; padding: 4px 0; color: var(--ug-accent); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.gs__ask[hidden] { display: none; }
+.gs__ask:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; border-radius: 4px; }
 .gs__status { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .gs__list:empty { display: none; }
 @media (forced-colors: active) { .gs__opt[aria-selected="true"] { outline: 2px solid Highlight; } .gs__field:focus-within { outline: 2px solid Highlight; outline-offset: -2px; } }
@@ -2214,15 +2217,9 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 @media (forced-colors: active) { :root .ov, :root .card, .side__kit { border: 1px solid CanvasText; } }
 
 /* ---------- Spacious (2026-12-24): fewer things on a screen, more room around them ----------
-   The gallery pages have no component list at the left: the grid is the list. It stands on component pages only, folded
-   to the group you are in, and is still the Menu sheet on narrow screens. Tiles are one size, with wide gaps. */
+   The column stands at the left of every page (One frame, below) and is the Menu sheet on narrow screens. Tiles are one size, with wide gaps. */
 @media (min-width: 1024px) {
-  .shell--wide { grid-template-columns: minmax(0, 1fr); }
-  .shell--wide > .side { display: none; }
-  .shell--wide .shell__main > :is(.page, .foot) { width: min(1240px, 100%); margin-inline: auto; }
-  :root header.nav--wide { padding-inline: max(28px, (100% - 1240px) / 2); }   /* the bar's ends sit on the page's edges */
   .shell__main > .page { padding-top: 56px; padding-bottom: 120px; }
-  .shell--wide.shell::before { inset: 0 0 auto 40%; }
 }
 /* tiles: three across at most, 32px apart */
 .ov__grid:not([data-view="list"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px; }
@@ -2369,6 +2366,59 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 .gdc dd { margin: 3px 0 0 24px; color: var(--kt-mut); font-size: 13.5px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .tk__edit { transition: none; } }
 
+/* ---------- Describe it: one box to ask in, what was built, and the styles that come closest ---------- */
+.ds { display: grid; gap: 20px; }
+.ds > * { min-width: 0; }
+.ds__box { display: grid; gap: 8px; max-width: 760px; padding: 18px; border: 1px solid var(--kt-line-2); border-radius: 14px; background: var(--kt-panel); }
+.ds__box:focus-within { border-color: var(--ug-accent); }
+.ds__label { color: var(--kt-ink); font-size: 13.5px; font-weight: 600; }
+.ds__ask { width: 100%; min-height: 78px; padding: 4px 0; border: 0; background: none; color: var(--kt-ink); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+.ds__ask::placeholder { color: var(--kt-mut); opacity: 1; }
+.ds__ask:focus { outline: none; }
+.ds__box:has(.ds__ask:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__ask[hidden], .ds__shot[hidden], .ds__pic[hidden] { display: none; }
+.ds__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ds__pic { position: relative; }
+.ds__file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ds__add { height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13.5px; }
+.ds__file:focus-visible + .ds__add { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__file:hover + .ds__add { color: var(--kt-ink); border-color: var(--kt-mut); }
+.ds__go { min-width: 112px; height: 40px; margin-inline-start: auto; padding: 0 18px; border: 0; border-radius: 10px; background: var(--ug-accent); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+:root[data-theme="dark"] .ds__go { color: #0a0d14; }
+.ds__go:hover { background: color-mix(in srgb, var(--ug-accent) 86%, #000); }
+:root[data-theme="dark"] .ds__go:hover { background: color-mix(in srgb, var(--ug-accent) 86%, #fff); }
+.ds__go:active { transform: translateY(1px); }
+.ds__go:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__shot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0; color: var(--kt-ink); font-size: 14px; overflow-wrap: anywhere; }
+.ds__thumb { width: 112px; height: 78px; object-fit: cover; object-position: top; border: 1px solid var(--kt-line); border-radius: 8px; }
+.ds__private { max-width: 760px; margin: -8px 0 0; color: var(--kt-mut); font-size: 13px; }
+.ds__tries { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ds__tries .chip { height: auto; min-height: 36px; padding: 7px 12px; text-align: start; white-space: normal; }
+.ds__say { margin: 16px 0 0; color: var(--kt-ink); font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.ds__say:empty { display: none; }
+.ds__note { max-width: 70ch; margin: 6px 0 0; color: var(--kt-mut); }
+.ds[data-busy] .ds__say { animation: ds-wait 1.6s ease-in-out infinite alternate; }
+@keyframes ds-wait { to { opacity: .72; } }
+.ds__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ds__used { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; margin-inline-end: auto; font-size: 13.5px; }
+.ds__used a { color: var(--kt-ink); text-underline-offset: 3px; }
+.ds__frame { display: block; width: 100%; height: 420px; border: 1px solid var(--kt-line); border-radius: 14px; background: var(--kt-panel); }
+.ds__near { margin-top: 20px; }
+.ds__h { margin: 0 0 14px; color: var(--kt-ink); font-size: 16px; font-weight: 600; }
+.ds__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 20px; margin: 0; padding: 0; list-style: none; }
+.ds__m { position: relative; display: grid; gap: 2px; min-width: 0; }
+.ds__mbox { position: relative; height: 260px; margin-bottom: 8px; overflow: hidden; border: 1px solid var(--kt-line); border-radius: 12px; background: var(--kt-panel); }
+.ds__mbox iframe { position: absolute; top: 0; left: 0; width: 860px; height: 1200px; border: 0; opacity: 0; pointer-events: none; transform-origin: 0 0; }
+.ds__m:hover .ds__mbox { border-color: var(--kt-mut); }
+.ds__mname { width: fit-content; color: var(--kt-ink); font-weight: 600; text-decoration: none; }
+.ds__mname::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.ds__m:hover .ds__mname { text-decoration: underline; text-underline-offset: 3px; }
+.ds__mname:focus-visible { outline: none; }
+.ds__mname:focus-visible::after { outline: 2px solid var(--ug-accent); outline-offset: 3px; }
+.ds__mcomp { color: var(--kt-mut); font-size: 13px; }
+@media (max-width: 720px) { .ds__say { font-size: 18px; } .ds__used { flex-basis: 100%; } .ds__add, .ds__go { height: 44px; } .ds__bar .act, .ds__bar .seg button { min-height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .ds[data-busy] .ds__say { animation: none; } .ds__go:active { transform: none; } }
+
 /* ---------- Parts (2026-12-25): the frame as the front page's first screen sets it ----------
    White ground, lilac panels, black type at one weight, violet for what is chosen and what copies, black for the one main
    action. The front page puts real parts in its headline; every other page keeps the type, the panels and the colours and
@@ -2393,8 +2443,7 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 
 /* type: one display face, one weight, set tight */
 :root .head__title, .dv__h h2, :root .pane__title { font-family: var(--ug-display); font-weight: 500; }
-:root .page:not(.page--complete) .head__title { font-size: clamp(52px, 8vw, 120px); line-height: .96; letter-spacing: -.06em; }
-:root .page.page--complete .head__title { font-size: clamp(44px, 5.4vw, 84px); line-height: .98; letter-spacing: -.055em; }
+html:root .page .head__title, :root .page.page--complete .head__title { font-size: clamp(44px, 5.4vw, 84px); line-height: .98; letter-spacing: -.055em; }
 .dv__h h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.05; letter-spacing: -.045em; }
 :root .pane__title { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.04em; }
 :root .head__blurb { font-size: 18px; }
@@ -2499,3 +2548,34 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 .hm__kit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; color: var(--kt-mut); font-size: 15px; }
 /* the chips above name the groups, so a tile doesn't */
 .page--home .ov::before, .page--home .ov::after { content: none; }
+/* Describe it: the field is the lilac panel, its button the main action */
+:root .ds__box { padding: 20px; border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+:root .ds__box:focus-within { border-color: var(--kt-acc); }
+:root .ds__go { border-radius: 12px; background: var(--kt-chip-on); color: var(--kt-chip-on-fg); }
+:root .ds__go:hover { background: color-mix(in srgb, var(--kt-chip-on) 84%, var(--kt-page)); }
+:root .ds__say, :root .ds__h { font-family: var(--ug-display); font-weight: 500; font-size: 26px; letter-spacing: -.04em; }
+:root :is(.ds__frame, .ds__mbox) { border-radius: var(--kt-r); }
+:root .ds__mbox { border-color: transparent; background: var(--kt-panel-2); }
+/* the narrowest phones: the panel gives its padding to the style */
+@media (max-width: 360px) { :root .card.card--tile { padding: 6px 4px 8px; } :root .card--tile > .canvas { padding-inline: 8px; } }
+
+/* ---------- One frame (2026-12-25): every page has the column, at one place and width; its title starts at one height ---------- */
+@view-transition { navigation: auto; }   /* the page before stays up until the next is drawn: no white flash, nothing moves */
+html { scrollbar-gutter: stable; }
+@media (min-width: 1024px) {
+  :root .shell__main > .page:not(.page--complete) { padding-top: 20px; }
+  .side__lib { display: none; }
+}
+@media (max-width: 1023px) { .side__own, .side__only { display: none; } }
+.page:not(.page--complete) > .head { gap: 10px; }
+.side__items { margin-top: 10px; }
+.side__items--first { margin-top: 0; }
+:root .side__items a { color: var(--kt-ink); }
+.side__parts { margin: 2px 0 8px; padding: 0; list-style: none; }
+:root .side__parts a { padding-left: 24px; color: var(--kt-mut); }
+:root .side__nav a[aria-current="location"] { color: var(--kt-acc-text); font-weight: 600; }
+.side__only + .side__top { margin-top: 1px; }
+:is(.tplv, .tk > h2, .gd > h2, .ax__card > h2, .cl)[id] { scroll-margin-top: 24px; }
+@media (min-width: 1024px) { .icn .icn__cats { display: none; } }   /* the column lists them */
+:root .coll__empty { border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+.side__own a > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

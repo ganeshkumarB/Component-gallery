@@ -21,6 +21,9 @@ jobs:
         run: python3 tools/check.py
       - name: Build the site and the package
         run: python3 tools/build.py
+      - name: Test the server behind Describe it (no key, no network)
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+        working-directory: ai
       - name: Check the built scripts parse
         run: for f in docs/assets/js/*.js docs/assets/js/patterns/*.js figma-plugin/code.js; do node --check "$f" || exit 1; done
 

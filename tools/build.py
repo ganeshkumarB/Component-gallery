@@ -25,6 +25,7 @@ import rounding
 import history
 import complete
 import templates
+import ai_catalog
 import icons
 import tokens
 import sunny_facts
@@ -82,6 +83,9 @@ SITE = dict(
     # Usage numbers (assets/js/track.js): a GoatCounter site code ("ui-gallery" for ui-gallery.goatcounter.com). No cookies,
     # no personal data. Empty: nothing is loaded and nothing is sent; events are only kept in memory for the page.
     analytics="",
+    # The server behind "Describe it" (ai/README.md): the address `npx wrangler deploy` prints, with its closing slash.
+    # Empty: the page still finds styles by the words typed, and doesn't offer screenshots.
+    ai="",
 )
 BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions are dated, until its release has a date
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
@@ -128,6 +132,7 @@ ICO = {
     "g-mascots": '<circle cx="10" cy="10" r="7.5"/><path d="M7 11.6c.8 1.1 1.8 1.7 3 1.7s2.2-.6 3-1.7"/><path d="M7.6 8.2h.01M12.4 8.2h.01"/>',
     "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
+    "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
     "down": '<path d="m5 8 5 5 5-5"/>',
@@ -347,7 +352,7 @@ PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
 SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
-EXPLORE = [("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
+EXPLORE = [("describe", "Describe it", "g-describe"), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
            ("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
 
 
@@ -372,7 +377,35 @@ def topbar(rel, comps, current):
     return f'<div class="top"><nav class="top__crumbs" aria-label="Breadcrumb">{sep.join(crumbs)}</nav></div>'
 
 
-def sidebar(rel, comps, current=None):
+# before the first paint: the groups left open and how far the column was scrolled carry over to the next page, so it stands still
+SIDE_KEEP = """(function(){var s=document.getElementById("ug-side"),g=s.querySelectorAll(".side__grp"),K="ug-side",k=s.querySelector(".side__nav a").textContent,v={};try{v=JSON.parse(sessionStorage.getItem(K)||"{}")}catch(e){}
+g.forEach(function(d){var n=d.firstChild.firstChild.data;if((v.o||[]).indexOf(n)>-1)d.open=true});if(innerWidth>=1024&&v.y&&v.k===k)s.scrollTop=v.y;
+addEventListener("pagehide",function(){var o=[];g.forEach(function(d){if(d.open)o.push(d.firstChild.firstChild.data)});try{sessionStorage.setItem(K,JSON.stringify({o:o,k:k,y:innerWidth>=1024?s.scrollTop:0}))}catch(e){}})})();"""
+
+
+def side_own(rel, current, own=()):
+    """The column's list on the pages that aren't about components: what this section holds, in the component list's own rows.
+    Templates and Icons list what they show; the Explore pages list each other, with the open one's parts under it."""
+    row = lambda href, name, n="", cur="", more="": f'<li><a href="{href}"{cur}{more}><span>{esc(name)}</span>{f"""<span class="side__n">{n}</span>""" if n != "" else ""}</a></li>'
+    page = ' aria-current="page"'
+    parts = "".join(row(*o) for o in own)
+    if current in ("templates", "icons"):
+        name, n = ("All templates", len(own)) if current == "templates" else ("All icons", f"{len(icons.icons()):,}")
+        top = row("#main" if current == "templates" else "#", name, n, page, ' data-side-cat=""' if current == "icons" else "")
+        return f'<ul class="side__top">{top}</ul><ul class="side__items">{parts}</ul>'
+    if current in dict((k, n) for k, n, _ in EXPLORE):
+        return '<ul class="side__items side__items--first">' + "".join(
+            row(f"{rel}{k}/", n, "", page if k == current else "") + (f'<li><ul class="side__parts">{parts}</ul></li>' if k == current and own else "") for k, n, _ in EXPLORE) + "</ul>"
+    return ""
+
+
+def page_crumbs(rel, *names):
+    """The line above a page's title, where a component page has its group: the title starts at one height on every page."""
+    return (f'<nav class="cph__crumbs" aria-label="Breadcrumb"><a href="{rel or "./"}">{esc(SITE["name"])}</a>'
+            + "".join(f'<span aria-hidden="true">/</span><span>{esc(n)}</span>' for n in names) + "</nav>")
+
+
+def sidebar(rel, comps, current=None, own=()):
     """The frame of every page: brand, search and tools, then one column with the site's sections and the component list.
     On wide screens that column stands at the left of every page and the brand, search and tools sit at the page's corners;
     on narrow ones they make a bar, and the column is the Menu sheet."""
@@ -380,7 +413,7 @@ def sidebar(rel, comps, current=None):
     sec = section_of(current, comps)
     hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
-             "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/"}
+             "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/", "describe": f"{rel}describe/"}
     SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
@@ -420,8 +453,10 @@ def sidebar(rel, comps, current=None):
            f'<div class="side__out">'
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
-    is_comp = current == "home" or any(c["slug"] == current for c in comps)   # the list and every component share one frame
-    return f'''<header class="nav{" nav--rail" if is_comp else " nav--wide"}">
+    mine = side_own(rel, current, own)
+    if current == "collection":   # what you save comes from the components, so they stand under it
+        nav = f'<ul class="side__top side__only"><li><a href="./" aria-current="page"><span>Your collection</span></a></li></ul>' + nav
+    return f'''<header class="nav nav--rail">
   <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home"><img class="nav__mark" src="{rel}assets/clay/world.webp" width="128" height="124" alt=""><span>{esc(SITE["name"])}</span></a>
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
@@ -432,12 +467,14 @@ def sidebar(rel, comps, current=None):
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="ug-side" data-menu>{ico("menu", "ico nav__open")}{ico("x", "ico nav__shut")}<span>Menu</span></button>
   </div>
 </header>
-<div class="shell{"" if is_comp else " shell--wide"}">
+<div class="shell">
 <div class="side" id="ug-side">
   {menu}
-  <nav class="side__nav" aria-label="Components">{nav}</nav>
+  {f'''<nav class="side__nav side__own" aria-label="On this page and beside it" data-side-own>{mine}</nav>''' if mine else ""}
+  <nav class="side__nav{" side__lib" if mine else ""}" aria-label="Components">{nav}</nav>
   {out}
 </div>
+<script>{SIDE_KEEP}</script>
 <div class="nav__scrim" data-menu-scrim hidden></div>
 <div class="shell__main">
 {search_dialog(rel)}
@@ -513,6 +550,7 @@ def search_dialog(rel):
   </div>
   <ul class="gs__list" id="gs-list" role="listbox" aria-label="Results"></ul>
   <p class="gs__status" role="status" aria-live="polite"></p>
+  <a class="gs__ask" href="{rel}describe/" hidden>Describe it instead</a>
 </dialog>'''
 
 
@@ -538,8 +576,9 @@ def changelog_page(comps):
     <div class="cl__body">{groups}</div>
   </section>''')
     desc = f"What changed in each release of {SITE['name']}."
-    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog") + f'''<main id="main" class="page page--doc page--cl">
+    return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog", [(f'#{vid(r["version"])}', r["version"]) for r in CHANGES[:10]]) + f'''<main id="main" class="page page--doc page--cl">
   <section class="head">
+    {page_crumbs(rel, "Explore")}
     <h1 class="head__title">Changelog</h1>
     <p class="head__blurb">What changed in each release. Copied styles don't update themselves: read Changed before you copy a style again. Versions follow semver: new components and features raise the middle number, fixes the last.</p>
   </section>
@@ -566,6 +605,7 @@ def search_index(comps):
     add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
     add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
+    add("Page", "Describe it", None, "describe/", "ai describe build generate ask screenshot match picture image find similar")
     for t in templates.TEMPLATES:
         add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
@@ -1136,9 +1176,10 @@ def styles_json(comp):
 
 def info_page(rel, comps, key, title, eyebrow, blurb, body, desc):
     """A plain reading page inside the frame (design tokens, accessibility, guidelines)."""
-    return head(f"{title} · {SITE['name']}", desc, rel, "", SITE["url"] + key + "/") + sidebar(rel, comps, key) + f"""<main id="main" class="page page--info">
+    parts = [(f"#{i}", H.unescape(re.sub(r"<[^>]+>", "", t)).strip()) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)(?:<span|</h2>)', body)]
+    return head(f"{title} · {SITE['name']}", desc, rel, "", SITE["url"] + key + "/") + sidebar(rel, comps, key, parts) + f"""<main id="main" class="page page--info">
   <section class="head">
-    <p class="head__eyebrow">{eyebrow}</p>
+    {page_crumbs(rel, "Explore")}
     <h1 class="head__title">{title}</h1>
     <p class="head__blurb">{blurb}</p>
   </section>
@@ -1200,7 +1241,7 @@ def accessibility_page(comps):
     rel = "../"
     ax = a11y.totals(comps)
     def card(h, items):
-        return f'<section class="ax__card"><h2>{h}</h2><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></section>"
+        return f'<section class="ax__card"><h2 id="ax-{re.sub(r'[^a-z]+', '-', h.lower())}">{h}</h2><ul>' + "".join(f"<li>{i}</li>" for i in items) + "</ul></section>"
     body = '  <div class="ax">\n' + "\n".join([
         card("Checked on every page", ["Each page is measured in four modes: light, dark, phone width and forced colours.",
              "Text contrast, text size, target size, names on controls, visible labels matching names, duplicate ids, broken references, image alternatives, heading order and sideways overflow are counted in each mode.",
@@ -1306,6 +1347,7 @@ def collection_page(comps):
     names = esc(json.dumps({c["slug"]: short(c) for c in comps}, separators=(",", ":")))
     return head(f"Your collection · {SITE['name']}", desc, rel, "", SITE["url"] + "collection/") + sidebar(rel, comps, "collection") + f'''<main id="main" class="page page--coll" data-coll data-root="{rel}">
   <section class="head">
+    {page_crumbs(rel, "Collection")}
     <h1 class="head__title">Your collection <span class="head__n" data-coll-n></span></h1>
     <p class="head__blurb" data-coll-blurb>Styles you starred, from any component, side by side with their code. Kept in this browser only.</p>
   </section>
@@ -1362,8 +1404,9 @@ def templates_page(comps, made):
   </li>''')
     sizes = "".join(f'<button type="button" data-tpl-size="{k}" aria-pressed="{"true" if k == "desktop" else "false"}">{n}</button>' for k, n in (("desktop", "Desktop"), ("tablet", "Tablet"), ("phone", "Phone")))
     desc = f"Whole pages made from {SITE['name']} components: a dashboard, a chat app, settings, a records list and sign in. One HTML file each."
-    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates") + f'''<main id="main" class="page">
+    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates", [(f'#{t["id"]}', t["name"]) for t in templates.TEMPLATES]) + f'''<main id="main" class="page">
   <section class="head">
+    {page_crumbs(rel, "Templates")}
     <h1 class="head__title">Page templates <span class="head__n">{len(made)}</span></h1>
     <p class="head__blurb">Whole pages made only from the gallery's components, in the theme you pick. Each is one HTML file: open it, or download it and start from there.</p>
   </section>
@@ -1380,6 +1423,66 @@ def templates_page(comps, made):
 <script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
 <script src="{rel}assets/js/demos.js?v={VER}" defer></script>
 <script src="{rel}assets/js/templates.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
+DESCRIBE_TRIES = ["Dark pricing cards, three plans, the middle one highlighted", "A sign-in form with a password field", "Stat cards for monthly revenue and open orders"]
+
+
+def script_file(c):
+    return ((getattr(c.get("model"), "JS", None) or {}).get("file")) or _js_file(c)
+
+
+def describe_page(comps):
+    """docs/describe/: say what you need, or show a screenshot, and get it from the gallery's own styles (assets/js/describe.js, ai/)."""
+    rel = "../"
+    ai = SITE.get("ai", "")
+    n = sum(len(c["styles"]) for c in comps)
+    desc = f"Say what you need and get it built from {SITE['name']}'s own components, or find the styles closest to it."
+    tries = "".join(f'<li><button class="chip" type="button" data-ds-try>{esc(x)}</button></li>' for x in DESCRIBE_TRIES)
+    return head(f"Describe it · {SITE['name']}", desc, rel, "", SITE["url"] + "describe/") + sidebar(rel, comps, "describe") + f'''<main id="main" class="page">
+  <section class="head">
+    {page_crumbs(rel, "Explore")}
+    <h1 class="head__title">Describe it</h1>
+    <p class="head__blurb">Say what you need and get it from the gallery's {n} styles.</p>
+  </section>
+  <div class="ds" data-ds data-v="{VER}" data-server="{esc(ai)}">
+    <form class="ds__box" data-ds-form>
+      <label class="ds__label" for="ds-ask">What do you need?</label>
+      <textarea class="ds__ask" id="ds-ask" rows="3" maxlength="300" placeholder="Dark pricing cards, three plans, the middle one highlighted" aria-describedby="ds-say" data-ds-ask></textarea>
+      <div class="ds__shot" data-ds-shot hidden><img class="ds__thumb" alt="Your screenshot" data-ds-thumb><span data-ds-shot-name></span><button class="act" type="button" data-ds-unshot>{ico("x")}<span>Remove</span></button></div>
+      <div class="ds__row">
+        <span class="ds__pic" data-ds-pic hidden><input class="ds__file" type="file" id="ds-file" accept="image/png,image/jpeg,image/webp" aria-describedby="ds-private" data-ds-file><label class="act ds__add" for="ds-file">{ico("g-icons")}<span>Match a screenshot</span></label></span>
+        <button class="ds__go" type="submit" data-ds-go><span data-ds-go-text>{"Build it" if ai else "Find it"}</span></button>
+      </div>
+    </form>
+    <p class="ds__private" id="ds-private" data-ds-private hidden>What you send goes to Claude, Anthropic's AI, through the gallery's server. The gallery doesn't keep it. Leave out private details.</p>
+    <ul class="ds__tries" aria-label="Examples">{tries}</ul>
+    <div class="ds__said" role="status"><p class="ds__say" id="ds-say" data-ds-say></p><p class="ds__note" data-ds-note hidden></p></div>
+    <section class="ds__out" aria-label="Result" data-ds-out hidden>
+      <div class="ds__bar">
+        <p class="ds__used" data-ds-used></p>
+        <div class="seg" role="group" aria-label="Preview background"><button type="button" data-ds-mode="light" aria-pressed="true">Light</button><button type="button" data-ds-mode="dark" aria-pressed="false">Dark</button></div>
+        <button class="act" type="button" data-ds-html>{ico("copy")}<span>Copy HTML</span></button>
+        <button class="act" type="button" data-ds-css>{ico("copy")}<span>Copy CSS</span></button>
+        <button class="act" type="button" data-ds-down>{ico("download")}<span>Download HTML</span></button>
+      </div>
+      <iframe class="ds__frame" sandbox="allow-scripts" title="Preview" data-ds-frame></iframe>
+    </section>
+    <section class="ds__near" aria-labelledby="ds-near" data-ds-near hidden>
+      <h2 class="ds__h" id="ds-near" data-ds-near-title>Closest styles</h2>
+      <ul class="ds__grid" data-ds-grid></ul>
+    </section>
+    <noscript><p class="ds__note">This page needs JavaScript. <a href="{rel}">Browse all components</a> instead.</p></noscript>
+  </div>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
+<script src="{rel}assets/js/describe.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -1566,6 +1669,7 @@ def quiz_page(comps):
     desc = f"Which component fits? {len(QUIZ)} quick questions on picking the right control, with why."
     return head(f"Which component fits? · {SITE['name']}", desc, rel, "", SITE["url"] + "quiz/") + sidebar(rel, comps, "quiz") + f'''<main id="main" class="page page--doc">
   <section class="head">
+    {page_crumbs(rel, "Explore")}
     <h1 class="head__title">Which component fits?</h1>
     <p class="head__blurb">{len(QUIZ)} situations from real products. Pick the component you'd use; each answer says why.</p>
     <p class="qz__score" aria-live="polite" data-qz-score>0 of {len(QUIZ)} answered</p>
@@ -1606,6 +1710,7 @@ def icons_page(comps, sz):
     chips = (f'<button class="chip" type="button" data-icn-cat="" aria-pressed="true">All<span class="chip__n">{n:,}</span></button>'
              + "".join(f'<button class="chip" type="button" data-icn-cat="{cats.index(c)}" aria-pressed="false">{icons.CAT_NAMES[c]}<span class="chip__n">{count[c]}</span></button>'
                        for c in sorted(cats, key=lambda c: icons.CAT_NAMES[c])))
+    side_cats = [(f"#cat/{c}", icons.CAT_NAMES[c], count[c], "", f' data-side-cat="{cats.index(c)}"') for c in sorted(cats, key=lambda c: icons.CAT_NAMES[c])]
     cells = "\n".join(f'<li><button type="button" data-icn="{i["n"]}" tabindex="{0 if k == 0 else -1}"><i class="ugi ugi-{i["n"]}" aria-hidden="true"></i><span>{i["n"]}</span></button></li>'
                       for k, i in enumerate(all_icons))
     rows = "".join(f'<tr><th scope="row">{icons.STYLE_NAMES[s]}</th><td><code>{icons.style_class(s)}</code></td>'
@@ -1622,9 +1727,10 @@ def icons_page(comps, sz):
     desc = f"{n:,} icons in six styles: use them as a font, or download SVG, PNG or WebP in any colour and size."
     css = (f'<link rel="stylesheet" href="ug-icons.css?v={VER}">\n<link rel="stylesheet" href="{rel}assets/css/icons.css?v={VER}">\n'
            f'<link rel="preload" href="fonts/ug-icons-regular.woff2" as="font" type="font/woff2" crossorigin>\n')
-    return head(f"Icons · {SITE['name']}", desc, rel, css, SITE["url"] + "icons/") + sidebar(rel, comps, "icons") + f'''<main id="main" class="page icn" data-icn data-src="data/">
+    return head(f"Icons · {SITE['name']}", desc, rel, css, SITE["url"] + "icons/") + sidebar(rel, comps, "icons", side_cats) + f'''<main id="main" class="page icn" data-icn data-src="data/">
   <section class="head">
-    <div class="head__row"><span class="head__tile" aria-hidden="true">{ico("g-icons")}</span><h1 class="head__title">Icons <span class="head__n">{n:,}</span></h1></div>
+    {page_crumbs(rel, "Icons")}
+    <h1 class="head__title">Icons <span class="head__n">{n:,}</span></h1>
     <p class="head__blurb">Every icon in six styles. Use them as a font, or download SVG, PNG or WebP in any colour and size.</p>
     <div class="icn__get">
       <a class="act" href="ug-icons-font.zip" download>{ico("download")}<span>Font kit</span><small>{sz["font"]}</small></a>
@@ -1700,6 +1806,7 @@ def mascots_page(comps):
     css = f'<link rel="stylesheet" href="{rel}assets/css/mascots.css?v={VER}">\n'
     return head(f"Mascots · {SITE['name']}", desc, rel, css, SITE["url"] + "mascots/") + sidebar(rel, comps, "mascots") + f'''<main id="main" class="page page--doc msc" data-msc>
   <section class="head">
+    {page_crumbs(rel, "Mascots")}
     <div class="head__row"><span class="head__tile" aria-hidden="true">{ico("g-mascots")}</span><h1 class="head__title">Mascots</h1></div>
     <p class="head__blurb">Sunny and Puppy from the portfolio, live. They watch your pointer, answer a tap, and play any emotion or action you pick.</p>
   </section>
@@ -1853,6 +1960,8 @@ def main(argv):
     for t, doc in made:
         (tdir / f"{t['id']}.html").write_text(doc)
     (tdir / "index.html").write_text(templates_page(comps_all, made))
+    ai_catalog.write(OUT, comps_all, group_of, script_file)
+    (OUT / "describe" / "index.html").write_text(describe_page(comps_all))
     (OUT / "collection").mkdir(exist_ok=True)
     (OUT / "collection" / "index.html").write_text(collection_page(comps_all))
     unknown = {x for r in CHANGES for e in r["entries"] for x in e.get("components", [])} - {c["slug"] for c in comps_all} - {"*"}

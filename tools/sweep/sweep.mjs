@@ -21,7 +21,7 @@ import { args, browser, serve, sleep, COMPONENTS, ROOT, hostPages, RUNSETS, urlO
 
 const A = args();
 const HOST = !!A.host;
-const OTHER = ["home", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "mascots", "changelog", "collection", "quiz", "design-tokens", "accessibility", "guidelines"];
+const OTHER = ["home", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "mascots", "changelog", "collection", "quiz", "describe", "design-tokens", "accessibility", "guidelines"];
 const ALL = HOST ? COMPONENTS() : [...OTHER, ...COMPONENTS()];
 const PAGES = A.pages ? String(A.pages).split(",") : ALL;
 

@@ -345,7 +345,7 @@ def _partial():
 .{b}__chip:has(:disabled), .{b}__kid:has(:disabled) {{ color: var(--muted, #666e7b); cursor: not-allowed; }}
 @keyframes {b}-in {{ from {{ opacity: 0; translate: 0 4px; }} }}
 @media (forced-colors: active) {{ .{b}__box, .{b}__mini {{ border-color: CanvasText; }} .{b}__input:checked + .{b}__box, .{b}__input:checked + .{b}__mini, .{b}__input:indeterminate + .{b}__box, .{b}__input[data-mixed] + .{b}__box {{ background: Highlight; color: HighlightText; }} .{b}__box::after {{ background: HighlightText; }} .{b}__chip:has(:focus-visible), .{b}__kid:has(:focus-visible) {{ outline: 2px solid Highlight; outline-offset: 2px; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__t {{ animation: none; }} .{b}__box, .{b}__mini, .{b}__box::after, .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__t {{ animation: none !important; }} .{b}__box, .{b}__mini, .{b}__box::after, .{b}__path {{ transition: none; }} }}'''
     return _done("partial-count", "Partial count", ["select-all", "mixed", "count"], html, css,
                  "A summary chip over its group: Selected, Partial or None, and how many of four are ticked, counted in CSS. "
                  "The dash gives way to the tick when the last one is chosen. checkbox.js keeps the chip in sync; its "

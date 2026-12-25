@@ -18,8 +18,8 @@
   /* Hosted on another site (UI Gallery sets window.SUNNY_SITE = { page: "gallery", ... }): every portfolio link opens
      on the live portfolio, and questions about that site are answered first. */
   var SITE = global.SUNNY_SITE || {}, AWAY = !!SITE.page, ON_GALLERY = SITE.page === "gallery";
-  var isHome = !AWAY && (/\/(index\.html)?$/.test(location.pathname) || location.pathname === "/");
-  var home = isHome ? "" : "index.html";
+  var isHome = !AWAY && /\/portfolio(\.html)?$/.test(location.pathname);
+  var home = isHome ? "" : "portfolio.html";
   var HIM = K.profile.shortName;
 
   /* ---------- helpers ---------- */
@@ -48,15 +48,15 @@
     if (gm) return ON_GALLERY ? "/" + gm[1] : h;
     var hash = "", path = h;
     var i = h.indexOf("#"); if (i > -1) { hash = h.slice(i); path = h.slice(0, i); }
-    path = path.replace(/^\//, "").replace(/^index\.html$/, "index.html");
+    path = path.replace(/^\//, "").replace(/^index\.html$/, "portfolio.html");
     /* Portfolio Motion edit: this page is a one-page edition. Home sections that exist here stay in-page (the live "story" is "about" here);
        everything else opens on the live site. */
     var LIVE = "https://ganeshuxcraft.in/", HERE = { story: "about" };
-    if (AWAY && (path === "" || path === "index.html")) return LIVE + hash;
-    if (path === "" || path === "index.html") {
+    if (AWAY && (path === "" || path === "portfolio.html")) return LIVE + "portfolio.html" + hash;
+    if (path === "" || path === "portfolio.html") {
       var id = hash.slice(1); id = HERE[id] || id;
       if (!hash || (id && document.getElementById(id))) return hash ? "#" + id : "#top";
-      return LIVE + hash;
+      return LIVE + "portfolio.html" + hash;
     }
     if (K.routes.indexOf(path) < 0) return null;
     return LIVE + path + hash;
@@ -209,7 +209,7 @@
       return gAns(G.description, [open], [GQ.code, GQ.fresh], "a11y");
     }
     if (/who (made|built|makes|designed|created)|author|whose|by whom/.test(n)) {
-      return gAns("UI Gallery is made by " + G.author + ", a senior product designer. It's his side product, in the Products section of his portfolio.", [A("index.html", "His portfolio"), open], ["Who is " + HIM + "?", GQ.fresh], "who");
+      return gAns("UI Gallery is made by " + G.author + ", a senior product designer. It's his side product, in the Products section of his portfolio.", [A("portfolio.html", "His portfolio"), open], ["Who is " + HIM + "?", GQ.fresh], "who");
     }
     if (named || /^(what is this|what's this|what is this site|where am i|what can i do here)/.test(n)) {
       var lastLine = G.description.split(/\. (?=[A-Z])/).pop();
@@ -220,10 +220,10 @@
 
   var P = K.profile, R = K.recruiter, PR = K.practice, PO = K.portfolio;
   var ENTRIES = [
-    { k: ["who is", "who's", "about ganesh", "introduce", "intro", "what does he do", "kind of designer", "what does ganesh do"], a: P.oneLiner + " " + P.summary, act: [A("index.html#story", "Read the story"), A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["What roles is he looking for?", "Show me his best projects", "How does he use AI?"], t: "who" },
-    { k: ["60 second", "60-second", "sixty second", "overview", "elevator", "summary", "summarise", "summarize", "tl dr", "in short", "quick version", "recruiter"], a: R.overview, act: [A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("hire.html", "Hiring page"), A(MAIL_LINK, "Email " + HIM)], f: ["What are his strongest skills?", "Show me the most relevant projects", "What leadership experience does he have?"], t: "overview" },
-    { k: ["strongest", "strengths", "strength", "best at", "good at", "superpower", "skills", "skill set", "capabilities"], a: R.strengths + " Skills, grouped: " + Object.keys(P.skills).map(function (g) { return g + " (" + P.skills[g].join(", ") + ")"; }).join("; ") + ".", act: [A("index.html#skills", "How I think. How I build."), A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Show me the most relevant projects", "Has he worked with AI?", "What products has he worked on?"], t: "skills" },
-    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products + (K.gallery ? " On the side he makes UI Gallery, copy-paste UI styles in plain HTML and CSS." : ""), act: [A("index.html#work", "Selected work")].concat(K.gallery ? [A(GALLERY_URL, "UI Gallery")] : []), f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
+    { k: ["who is", "who's", "about ganesh", "introduce", "intro", "what does he do", "kind of designer", "what does ganesh do"], a: P.oneLiner + " " + P.summary, act: [A("portfolio.html#story", "Read the story"), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["What roles is he looking for?", "Show me his best projects", "How does he use AI?"], t: "who" },
+    { k: ["60 second", "60-second", "sixty second", "overview", "elevator", "summary", "summarise", "summarize", "tl dr", "in short", "quick version", "recruiter"], a: R.overview, act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("hire.html", "Hiring page"), A(MAIL_LINK, "Email " + HIM)], f: ["What are his strongest skills?", "Show me the most relevant projects", "What leadership experience does he have?"], t: "overview" },
+    { k: ["strongest", "strengths", "strength", "best at", "good at", "superpower", "skills", "skill set", "capabilities"], a: R.strengths + " Skills, grouped: " + Object.keys(P.skills).map(function (g) { return g + " (" + P.skills[g].join(", ") + ")"; }).join("; ") + ".", act: [A("portfolio.html#skills", "How I think. How I build."), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Show me the most relevant projects", "Has he worked with AI?", "What products has he worked on?"], t: "skills" },
+    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products + (K.gallery ? " On the side he makes UI Gallery, copy-paste UI styles in plain HTML and CSS." : ""), act: [A("portfolio.html#work", "Selected work")].concat(K.gallery ? [A(GALLERY_URL, "UI Gallery")] : []), f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
     { k: ["design system experience", "experience with design systems", "experience with the design system", "systems experience"], a: byId("design-system").summary + " " + P.leadership, act: [A("case-design-system.html", "Design system case study")], f: ["How does Figma connect to code?", "How does the system scale across platforms?", "Where does AI fit in the system?"], t: "ds-exp" },
     { k: ["leadership", "led a team", "lead a team", "leads", "manage", "managed", "manager", "reports", "mentor", "people"], a: P.leadership, act: [A("hire.html", "Hiring page")], f: ["What roles is he looking for?", "Does he code?", "Email him"], t: "team" },
     { k: ["roles", "role is he", "looking for", "open to", "hiring", "hire", "job", "position", "opportunit", "what kind of role"], a: P.lookingFor + " Notice period " + P.notice + ". " + P.workModes, act: [A("hire.html", "Hiring me? Quick answers"), A(MAIL_LINK, "Email " + HIM)], f: ["Notice period?", "Where is he based?", "Give me a 60-second overview of " + HIM], t: "role" },
@@ -231,30 +231,30 @@
     { k: ["where", "location", "chennai", "remote", "relocate", "relocation", "based", "timezone", "time zone", "ist", "city", "on-site", "onsite", "hybrid"], a: P.location + ". " + P.workModes, act: [A("hire.html", "Hiring me? Quick answers")], f: ["Notice period?", "Email him", "Show me the resume"], t: "where" },
     { k: ["email", "contact", "reach", "mail", "talk", "call", "message", "get in touch"], a: "Email is the way: " + MAIL + ". He replies " + P.replies + ".", act: [A(MAIL_LINK, "Email " + HIM)], f: ["Show me the resume", "What roles is he looking for?", "Show me his best projects"], t: "email" },
     { k: ["code", "coding", "html", "css", "javascript", "developer", "engineer", "front end", "frontend", "does he code", "technical"], a: P.coding, act: [A("hire.html", "The FAQ")], f: ["What tools does he use?", "How does Figma connect to code?", "Has he led a team?"], t: "code" },
-    { k: ["tools", "tool", "figma", "software", "stack", "photoshop", "illustrator", "after effects", "spline"], a: P.tools, act: [A("index.html#skills", "How I think. How I build.")], f: ["Tell me about the design system", "How does he use AI?", "Show me the resume"], t: "tools" },
-    { k: ["education", "degree", "college", "university", "study", "studied", "bca", "certif"], a: P.education, act: [A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["How many years of experience?", "Give me a 60-second overview of " + HIM], t: "edu" },
-    { k: ["experience", "years", "how long", "career", "background", "history", "timeline", "zoho"], a: P.experience.join(" ") + " " + P.education, act: [A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("index.html#story", "The story")], f: ["What products has he worked on?", "What roles is he looking for?", "What are his strongest skills?"], t: "exp" },
-    { k: ["story", "journey", "how did he start", "visual design", "started"], a: P.story, act: [A("index.html#story", "Read the story")], f: ["What products has he worked on?", "Give me a 60-second overview of " + HIM], t: "story" },
+    { k: ["tools", "tool", "figma", "software", "stack", "photoshop", "illustrator", "after effects", "spline"], a: P.tools, act: [A("portfolio.html#skills", "How I think. How I build.")], f: ["Tell me about the design system", "How does he use AI?", "Show me the resume"], t: "tools" },
+    { k: ["education", "degree", "college", "university", "study", "studied", "bca", "certif"], a: P.education, act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["How many years of experience?", "Give me a 60-second overview of " + HIM], t: "edu" },
+    { k: ["experience", "years", "how long", "career", "background", "history", "timeline", "zoho"], a: P.experience.join(" ") + " " + P.education, act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("portfolio.html#story", "The story")], f: ["What products has he worked on?", "What roles is he looking for?", "What are his strongest skills?"], t: "exp" },
+    { k: ["story", "journey", "how did he start", "visual design", "started"], a: P.story, act: [A("portfolio.html#story", "Read the story")], f: ["What products has he worked on?", "Give me a 60-second overview of " + HIM], t: "story" },
     { k: ["research", "usability", "testing", "tested", "user research", "interviews", "validate"], a: P.research, act: [A("case-zobot.html", "Zobot case study")], f: ["Which Zobot decision would he make differently?", "What is his design process?"], t: "research" },
-    { k: ["resume", "cv", "pdf", "download"], a: "The resume is a PDF. The Resume button in the header downloads it, or take it from here.", act: [A("assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Give me a 60-second overview of " + HIM, "What roles is he looking for?", "Email him"], t: "resume" },
-    { k: ["case studies", "case study", "projects", "portfolio", "show me the work", "the work", "best projects", "best work", "selected work", "all the projects"], a: "Seven case studies on Zoho SalesIQ: " + K.projects.map(function (p) { return p.name; }).join(", ") + ". Every screen is recreated with sample data because the real work is under NDA. Start with the Design system, then Zobot.", act: [A("index.html#work", "Selected work"), A("case-design-system.html", "Design system"), A("case-zobot.html", "Zobot")], f: ["Show me the most relevant projects", "Compare Zobot and the Operator Console", "Which project is most relevant to AI?"], t: "case" },
+    { k: ["resume", "cv", "pdf", "download"], a: "The resume is a PDF. The Resume button in the header downloads it, or take it from here.", act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Give me a 60-second overview of " + HIM, "What roles is he looking for?", "Email him"], t: "resume" },
+    { k: ["case studies", "case study", "projects", "portfolio", "show me the work", "the work", "best projects", "best work", "selected work", "all the projects"], a: "Seven case studies on Zoho SalesIQ: " + K.projects.map(function (p) { return p.name; }).join(", ") + ". Every screen is recreated with sample data because the real work is under NDA. Start with the Design system, then Zobot.", act: [A("portfolio.html#work", "Selected work"), A("case-design-system.html", "Design system"), A("case-zobot.html", "Zobot")], f: ["Show me the most relevant projects", "Compare Zobot and the Operator Console", "Which project is most relevant to AI?"], t: "case" },
     { k: ["relevant to ai", "most relevant to ai", "ai project", "ai work", "where ai"], a: "The design system: it's where Claude and Figma MCP generate production components from the library, and where Code Connect keeps Figma and code in step.", act: [A("case-design-system.html", "Design system case study"), A("how-i-use-ai.html", "How I use AI")], f: ["How does he use AI?", "Where does AI fit in the system?", "Show me the prompts"], t: "relevant-ai" },
     { k: ["worked with ai", "has he worked with ai", "ai experience", "experience with ai", "use ai", "uses ai", "how does he use ai", "claude", "chatgpt", "artificial", "generative", "llm"], a: R.ai + " " + PR.ai.rule, act: [A("how-i-use-ai.html", "How I use AI"), A("prompts.html", "Prompt library")], f: ["When did AI get it wrong?", "Where does AI fit in the system?", "Show me the prompts"], t: "ai" },
     { k: ["got it wrong", "went wrong", "mistake", "mistakes", "wrong", "honest", "fail", "hallucinat"], a: PR.ai.wrong + " Rule: " + PR.ai.rule, act: [A("how-i-use-ai.html", "How I use AI")], f: ["How does he use AI?", "What rules does he hold to?", "How was this site built?"], t: "wrong" },
     { k: ["rules", "what ai does", "what he decides", "ai drafts", "guardrails"], a: "What AI does: " + PR.ai.does.join(" ") + " What he decides: " + PR.ai.decides.join(" ") + " Rules: " + PR.ai.rules.join(" "), act: [A("how-i-use-ai.html", "How I use AI")], f: ["When did AI get it wrong?", "Show me the prompts"], t: "rules" },
     { k: ["prompt", "prompts", "prompt library", "library of prompts"], a: PO.pages[4].what, act: [A("prompts.html", "Prompt library")], f: ["How does he use AI?", "Tell me about the design system", "Email him"], t: "prompt" },
-    { k: ["process", "how does he work", "how he works", "design process", "workflow", "pipeline", "figma to code", "method", "approach to design"], a: "Four steps. " + PR.process.map(function (s) { return s.name + ": " + s.text; }).join(" ") + " Principles: " + PR.principles.join(", ").toLowerCase() + ". " + PR.critique, act: [A("index.html#process", "How I work")], f: ["How does Figma connect to code?", "How does he use AI?", "Show me his best projects"], t: "process" },
-    { k: ["code connect", "figma mcp", "mcp", "design to code", "design-to-code", "variables", "tokens", "figma connect"], a: PR.designToCode, act: [A("case-design-system.html", "Design system case study"), A("index.html#process", "How I work")], f: ["How is the system structured?", "Where does AI fit in the system?", "Does he code?"], t: "d2c" },
+    { k: ["process", "how does he work", "how he works", "design process", "workflow", "pipeline", "figma to code", "method", "approach to design"], a: "Four steps. " + PR.process.map(function (s) { return s.name + ": " + s.text; }).join(" ") + " Principles: " + PR.principles.join(", ").toLowerCase() + ". " + PR.critique, act: [A("portfolio.html#process", "How I work")], f: ["How does Figma connect to code?", "How does he use AI?", "Show me his best projects"], t: "process" },
+    { k: ["code connect", "figma mcp", "mcp", "design to code", "design-to-code", "variables", "tokens", "figma connect"], a: PR.designToCode, act: [A("case-design-system.html", "Design system case study"), A("portfolio.html#process", "How I work")], f: ["How is the system structured?", "Where does AI fit in the system?", "Does he code?"], t: "d2c" },
     { k: ["critique", "review", "design review", "feedback on a screen"], a: PR.critique + " There's a prompt for it in the library.", act: [A("prompts.html", "Prompt library")], f: ["How does he run design reviews?", "Has he led a team?"], t: "critique" },
     { k: ["nda", "real screenshots", "real product", "actual", "confidential", "secret", "sample data", "recreated"], a: P.nda, act: [A("mailto:" + MAIL + "?subject=Request%20access", "Request access")], f: ["Show me his best projects", "Email him"], t: "nda" },
-    { k: ["gallery", "playground", "illustration", "illustrations", "3d", "art", "visual work", "renders"], a: "Eighteen pieces in the Playground: illustrations, 3D renders and app concepts. Click any piece to open it.", act: [A("index.html#gallery", "Playground")], f: ["What tools does he use?", "Show me the case studies"], t: "gallery" },
-    { k: ["writing", "blog", "posts", "linkedin", "carousel", "carousels", "articles"], a: PO.home[4].what, act: [A("index.html#writing", "Writing"), A(P.links.linkedin, "LinkedIn")], f: ["What is his design process?", "Tell me about the design system"], t: "writing" },
+    { k: ["gallery", "playground", "illustration", "illustrations", "3d", "art", "visual work", "renders"], a: "Eighteen pieces in the Playground: illustrations, 3D renders and app concepts. Click any piece to open it.", act: [A("portfolio.html#gallery", "Playground")], f: ["What tools does he use?", "Show me the case studies"], t: "gallery" },
+    { k: ["writing", "blog", "posts", "linkedin", "carousel", "carousels", "articles"], a: PO.home[4].what, act: [A("portfolio.html#writing", "Writing"), A(P.links.linkedin, "LinkedIn")], f: ["What is his design process?", "Tell me about the design system"], t: "writing" },
     { k: ["sunny", "who are you", "what are you", "your name", "mascot", "yourself", "how do you work", "are you an ai", "are you ai", "a bot", "robot", "what can you do", "can you do", "what do you do", "help me", "help"], a: K.sunny.what + " " + K.sunny.does + " " + (AI_ENDPOINT ? "Right now I answer with Claude through " + HIM + "'s own server, only from facts on the site." : "Right now I answer from a set list written from the site; the AI service is wired but not switched on.") + " " + K.sunny.controls, act: [A("how-this-site-was-built.html", "How this site was built")], f: ["How was this site built?", "Keyboard shortcuts?", "Show me the gallery"], t: "sunny" },
     { k: ["site", "website", "this portfolio", "built", "made", "framework", "how was this", "stack of the site", "github"], a: PO.site + " There's a page with the timeline and AI's drafts next to the finals.", act: [A("how-this-site-was-built.html", "How this site was built")], f: ["How does he use AI?", "Does he code?", "Keyboard shortcuts?"], t: "site" },
     { k: ["sound", "sounds", "voice", "noise", "mute", "quiet", "chirp", "audio"], a: "I'm silent until you turn sound on. Four synthesized voices, no audio files: soft, bubbly, retro and bell. Pick one in the preferences panel.", f: ["Keyboard shortcuts?", "What can you do?"], t: "sound" },
     { k: ["dark", "light", "theme", "night mode", "dark mode"], a: "Flipping the lights.", do: "theme", t: "theme" },
     { k: ["shortcut", "shortcuts", "keyboard", "keys", "hotkey"], a: PO.shortcuts, do: "keys", t: "keys" },
-    { k: ["inspect", "inspector", "layers", "figma counterpart", "component names"], a: "Press I anywhere on the home page, or click the { } button in the nav. Hover a layer to see its tokens, click to pin a component and see its Figma counterpart.", act: [A("index.html#hey", "Home")], t: "inspect" },
+    { k: ["inspect", "inspector", "layers", "figma counterpart", "component names"], a: "Press I anywhere on the home page, or click the { } button in the nav. Hover a layer to see its tokens, click to pin a component and see its Figma counterpart.", act: [A("portfolio.html#hey", "Home")], t: "inspect" },
     { k: ["hi", "hello", "hey", "yo", "good morning", "good evening", "good afternoon"], a: "Hi! Ask me about " + HIM + ", the work, or how this site was made.", f: ["Who is " + HIM + "?", "Show me his best projects", "Is he open to roles?"], t: "hi" },
     { k: ["thanks", "thank you", "cool", "nice", "great", "awesome", "perfect", "ok", "okay"], a: pick(["Anytime. ☀", "Happy to help.", "That's what I'm here for."]), f: ["Show me his best projects", "Email him"], t: "thanks" }
   ];
@@ -347,7 +347,8 @@
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   /* a tiny Sunny face for the header and the message avatars */
-  var AVA = '<span class="ask__ava" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 10c1-3-1.5-4-.5-7" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="16.5" cy="5.5" rx="3" ry="1.6" transform="rotate(-24 16.5 5.5)" fill="#FFC93C" stroke="#111" stroke-width="1.2"/><circle cx="20" cy="23" r="15" fill="#FFC93C" stroke="#111" stroke-width="2"/><ellipse cx="14.5" cy="22" rx="2.3" ry="3" fill="#111"/><ellipse cx="25.5" cy="22" rx="2.3" ry="3" fill="#111"/><circle cx="15.3" cy="20.8" r="0.9" fill="#fff"/><circle cx="26.3" cy="20.8" r="0.9" fill="#fff"/><path d="M16 28q4 3.5 8 0" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="10.5" cy="26" rx="2" ry="1.1" fill="#F6A3A3" opacity=".8"/><ellipse cx="29.5" cy="26" rx="2" ry="1.1" fill="#F6A3A3" opacity=".8"/></svg></span>';
+  var HERE = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") || "/assets/sunny/"; /* this file's own folder */
+  var AVA = '<span class="ask__ava" aria-hidden="true"><img src="' + HERE + '3d/sunny-face.webp" alt="" width="40" height="40" decoding="async"></span>';
   function actionsHtml(actions) {
     var out = "";
     (actions || []).slice(0, 3).forEach(function (a) {
@@ -513,11 +514,15 @@
       if (!off && e.key.toLowerCase() === "a") { e.preventDefault(); setOpen(!open); }
     });
     /* the tag shows while the pointer is on a companion (Sunny, Puppy, or the tag itself), then lingers a moment */
-    var hoverOff = 0;
+    var hoverOff = 0, hoverOn = 0;
     function hover(on) {
       clearTimeout(hoverOff);
-      if (on) root.classList.add("is-ask-hover");
-      else hoverOff = setTimeout(function () { root.classList.remove("is-ask-hover"); }, 450);
+      if (on) { /* a pointer resting on a companion, not one passing over it, brings the tag */
+        if (!root.classList.contains("is-ask-hover") && !hoverOn) hoverOn = setTimeout(function () { hoverOn = 0; root.classList.add("is-ask-hover"); }, 260);
+      } else {
+        clearTimeout(hoverOn); hoverOn = 0;
+        hoverOff = setTimeout(function () { root.classList.remove("is-ask-hover"); }, 450);
+      }
     }
     document.addEventListener("pointerover", function (e) {
       if (e.pointerType && e.pointerType !== "mouse") return;

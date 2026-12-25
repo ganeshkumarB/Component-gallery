@@ -2,7 +2,7 @@
 """Sunny, the portfolio's mascot, lives in the corner of every gallery page. Its engine is the portfolio's own,
 copied here unchanged from portfolio-motion/assets/sunny/ (the source of truth; never edit the copies):
 
-  sunny.js  puppy.js  sunny.css  sunny-ai.js  knowledge.js   →   src/assets/sunny/
+  sunny.js  puppy.js  sunny.css  sunny-ai.js  knowledge.js  3d/   →   src/assets/sunny/
 
 src/assets/sunny/sunny-site.js and sunny-gallery.css are the gallery's own: what Sunny says here, where it docks,
 the Mascot setting, and the loader. The build writes the gallery's current facts into the docs/ copy of
@@ -19,15 +19,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "src" / "assets" / "sunny"
-PORTFOLIO = Path.home() / "Documents" / "GitHub" / "portfolio-motion" / "assets" / "sunny"
+GITHUB = Path.home() / "Documents" / "GitHub"
+# the live Studio site is built from the studio-clay worktree; the main checkout is the fallback
+PORTFOLIO = next((p for p in (GITHUB / d / "assets" / "sunny" for d in ("portfolio-motion-studio-clay", "portfolio-motion")) if p.is_dir()),
+                 GITHUB / "portfolio-motion" / "assets" / "sunny")
 FILES = ["sunny.js", "puppy.js", "sunny.css", "sunny-ai.js", "knowledge.js"]
+FOLDER = "3d"  # the live 3D mascots and the pictures that stand in for them
+
+
+def files(src):
+    return FILES + sorted(str(p.relative_to(src)) for p in (src / FOLDER).rglob("*") if p.is_file() and p.name != ".DS_Store")
 
 
 def stale(src=PORTFOLIO):
     """The copies that differ from the portfolio's, or None when the portfolio is not on this machine."""
     if not src.is_dir():
         return None
-    return [f for f in FILES if not (HERE / f).exists() or not filecmp.cmp(src / f, HERE / f, shallow=False)]
+    return [f for f in files(src) if not (HERE / f).exists() or not filecmp.cmp(src / f, HERE / f, shallow=False)]
 
 
 def main():
@@ -47,6 +55,7 @@ def main():
         return 1
     HERE.mkdir(parents=True, exist_ok=True)
     for f in diff:
+        (HERE / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src / f, HERE / f)
     print("Sunny: copied " + ", ".join(diff) + " from the portfolio.")
     return 0

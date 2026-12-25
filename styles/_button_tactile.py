@@ -52,7 +52,8 @@ def _rainbow():
     cols = ["#17131f", "#ff7466", "#ffa647", "#ffdc4a", "#62d98f", "#74baff", "#ff93d6"]
     n = len(cols)
     # the two bands it rests on run a hair wide, so the next colour never shows as a line at the edge
-    bands = ", ".join(f"{c} {i / n * 100 - .3 * (i == n - 1):.4g}% {(i + 1) / n * 100 + .3 * (i == 0):.4g}%" for i, c in enumerate(cols))
+    at = [0, 100 / n + .3, *(i / n * 100 for i in range(2, n - 1)), (n - 1) / n * 100 - .3, 100]
+    bands = ", ".join(f"{c} {at[i]:.4g}% {at[i + 1]:.4g}%" for i, c in enumerate(cols))
     css = f'''{_base(b, "min-height: 50px; padding-inline: 30px; border-radius: 999px; overflow: hidden; background: #17131f; color: #ffffff; font-size: 15px; font-weight: 700; transition: color .12s;")}
 .{b}::before {{ content: ""; position: absolute; z-index: -1; inset-block: 0; left: 0; width: {n}00%; background: linear-gradient(90deg, {bands}); transition: translate .8s cubic-bezier(.6, 0, .2, 1); }}
 .{b}:hover:not(:disabled) {{ color: #111318; transition-delay: .12s; }}

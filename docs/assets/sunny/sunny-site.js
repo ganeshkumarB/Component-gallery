@@ -25,7 +25,7 @@
     askHello: "Hi, I'm Sunny, from Ganesh's portfolio. Ask me about UI Gallery: what's in it, what's new, or how to take a style into your code or Figma.",
     placeholder: "Ask about UI Gallery…",
     quips: [
-      "Pssst. Try clicking me.", "Fun fact: I'm 100% SVG and a little JavaScript.", "My favourite colour? #FFC93C. Obviously.",
+      "Pssst. Try clicking me.", "Fun fact: I'm real 3D, running in your browser.", "My favourite colour? #FFC93C. Obviously.",
       "Every style here works in light and dark. I checked. Twice.", "Copy, paste, done. No framework required.",
       "Press A if you have a question. I know this place.", "Spacing is 80% of good UI. Small gap means together.",
       "Try the theme panel. Everything changes, even the shadows.", "Hold on, stretching.", "I could do this all day. I literally do."

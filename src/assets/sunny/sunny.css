@@ -22,7 +22,9 @@
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
-  translate: calc(var(--sx, 0px) + var(--shx, 0px)) 0;
+  translate: calc(var(--sx, 0px) + var(--shx, 0px) + var(--dx, 0px) + var(--lx, 0px)) var(--sy, 0px);
+  rotate: var(--lr, 0deg);
+  scale: var(--lsx, 1) var(--lsy, 1);
   transition: translate var(--walk-ms, 0ms) linear;
   opacity: 0;
   transform: translateY(120px);
@@ -62,7 +64,7 @@
 .sunny__nap {
   position: absolute;
   top: 8px;
-  left: 0;
+  right: 0; /* top right, away from the Ask tag on the left */
   width: 28px;
   height: 28px;
   border-radius: 999px;
@@ -553,7 +555,7 @@ html.no-sunny .ask { display: none !important; }
 /* header */
 .ask__head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line, #d7dae0); flex: none; }
 .ask__ava { flex: none; width: 40px; height: 38px; display: grid; place-items: center; }
-.ask__ava svg { width: 40px; height: 38px; display: block; overflow: visible; }
+.ask__ava svg, .ask__ava img { width: 40px; height: 38px; display: block; overflow: visible; object-fit: contain; }
 .ask__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .ask__title { font-weight: 600; font-size: 14px; line-height: 1.4; color: var(--ink, #15161a); }
 .ask__status { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; color: var(--muted, #6b6f78); white-space: nowrap; }
@@ -572,10 +574,10 @@ html.no-sunny .ask { display: none !important; }
 .ask__log { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
 .ask__log::after { content: ""; flex: 1 1 auto; order: -1; } /* keep the thread bottom-aligned until it fills */
 .ask__hello { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; text-align: center; }
-.ask__hello .ask__ava, .ask__hello .ask__ava svg { width: 96px; height: 91px; }
+.ask__hello .ask__ava, .ask__hello .ask__ava svg, .ask__hello .ask__ava img { width: 96px; height: 91px; }
 .ask__hello p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink, #15161a); }
 .ask__msg { display: flex; align-items: flex-start; gap: 10px; width: 100%; }
-.ask__msg .ask__ava, .ask__msg .ask__ava svg { width: 28px; height: 26px; }
+.ask__msg .ask__ava, .ask__msg .ask__ava svg, .ask__msg .ask__ava img { width: 28px; height: 26px; }
 .ask__body { padding: 12px 14px; border-radius: 16px; min-width: 0; }
 .ask__body p { margin: 0; }
 .ask__msg--sunny .ask__body { flex: 1 1 auto; background: var(--surface, #f5f5f3); border-top-left-radius: 4px; display: flex; flex-direction: column; gap: 8px; }
@@ -590,7 +592,7 @@ html.no-sunny .ask { display: none !important; }
 
 /* thinking */
 .ask__typing { display: flex; align-items: center; gap: 10px; }
-.ask__typing .ask__ava, .ask__typing .ask__ava svg { width: 28px; height: 26px; }
+.ask__typing .ask__ava, .ask__typing .ask__ava svg, .ask__typing .ask__ava img { width: 28px; height: 26px; }
 .ask__typing span { padding: 12px 14px; border-radius: 16px; border-top-left-radius: 4px; background: var(--surface, #f5f5f3); color: var(--muted, #6b6f78); }
 .ask__typing span::after { content: "…"; display: inline-block; width: 1.2em; text-align: left; animation: ask-ellipsis 1.2s steps(4) infinite; }
 @keyframes ask-ellipsis { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 -10% 0 0); } }
@@ -605,7 +607,7 @@ html.no-sunny .ask { display: none !important; }
 /* hand-off card and error banner */
 .ask__card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: var(--surface, #f5f5f3); }
 .ask__card-top { display: flex; align-items: flex-start; gap: 10px; }
-.ask__card-top .ask__ava, .ask__card-top .ask__ava svg { width: 32px; height: 30px; }
+.ask__card-top .ask__ava, .ask__card-top .ask__ava svg, .ask__card-top .ask__ava img { width: 32px; height: 30px; }
 .ask__card-top p { margin: 0; padding-top: 4px; }
 .ask__card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .ask__btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 999px; border: 1.5px solid #15161a; background: var(--card, #fff); color: var(--ink, #15161a); font: 600 14px/1.4 "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
@@ -856,19 +858,19 @@ html.no-sunny .puppy { display: none !important; }
 /* ---------- Ask panel: tidied to a 16px grid, left-aligned like the thread ---------- */
 .ask { border-radius: 18px; box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.04); }
 .ask__head { padding: 12px 12px 12px 16px; gap: 10px; }
-.ask__head > .ask__ava, .ask__head > .ask__ava svg { width: 32px; height: 30px; }
+.ask__head > .ask__ava, .ask__head > .ask__ava svg, .ask__head > .ask__ava img { width: 32px; height: 30px; }
 .ask__title { font-size: 14px; line-height: 1.3; }
 .ask__status { font-size: 11px; letter-spacing: 0.06em; }
 .ask__clear { margin-left: auto; padding: 6px 10px; border-radius: 8px; font: 500 12px/1.2 "Inter", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 .ask__close { width: 32px; height: 32px; font-size: 20px; }
 .ask__log { padding: 16px; gap: 12px; }
 .ask__hello { flex-direction: row; align-items: flex-start; gap: 12px; padding: 2px 0 6px; text-align: left; }
-.ask__hello .ask__ava, .ask__hello .ask__ava svg { width: 40px; height: 38px; }
+.ask__hello .ask__ava, .ask__hello .ask__ava svg, .ask__hello .ask__ava img { width: 40px; height: 38px; }
 .ask__hello p { font-size: 14px; line-height: 1.5; padding-top: 6px; }
 .ask__chips { gap: 8px; }
 .ask__chips--stack { padding-left: 52px; } /* in line with the hello text, like a reply */
 .ask__chip { padding: 7px 12px; font-size: 13px; line-height: 1.4; }
-.ask__msg .ask__ava, .ask__msg .ask__ava svg, .ask__typing .ask__ava, .ask__typing .ask__ava svg { width: 28px; height: 26px; }
+.ask__msg .ask__ava, .ask__msg .ask__ava svg, .ask__msg .ask__ava img, .ask__typing .ask__ava, .ask__typing .ask__ava svg, .ask__typing .ask__ava img { width: 28px; height: 26px; }
 .ask__body { padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
 .ask__msg--sunny .ask__body { border-top-left-radius: 4px; }
 .ask__msg--you .ask__body { border-bottom-right-radius: 4px; }
@@ -1075,3 +1077,38 @@ html.dock-tab .sunny:not(.sunny--perch) { right: calc((12px + env(safe-area-inse
 html.dock-tab .sunny__bubble, html.dock-tab .puppy__bubble, html.dock-tab .sunny__ask { display: none !important; }
 html.dock-tab .puppy:not(.puppy--perch) { display: none !important; }
 html.dock-tab .sunny:not(.sunny--perch) .sunny__char { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)); }
+
+/* ---------- Landing after a drop ----------
+   Dragged up the page and let go, Sunny comes back down to the bottom edge, a different way each time
+   (sunny.js, landFrom): parachute, bounce, leaf float, cool drop, spin, then runs back to its corner.
+   sunny.js drives --dx (how far from the corner), --sy (height), --lx (sway), --lr (tilt or spin) and --lsx/--lsy (squash) on .sunny; data-land names the move. */
+.sunny__char { transform-origin: 50% 100%; }
+.sunny.is-falling .sunny__bubble, .sunny.is-falling .sunny__ask, .sunny.is-falling .sunny__nap { opacity: 0 !important; pointer-events: none !important; }
+.sunny.is-lifted .sunny__ask, .sunny.is-lifted .sunny__nap { opacity: 0 !important; pointer-events: none !important; }
+.sunny__chute { position: absolute; left: 50%; bottom: 74%; width: 118%; translate: -50% 0; transform: scale(0.2, 0.05); transform-origin: 50% 100%; opacity: 0; pointer-events: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; z-index: 2; }
+.sunny__chute svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sunny[data-land="chute"] .sunny__chute { opacity: 1; transform: none; }
+.sunny.is-chute-off .sunny__chute { opacity: 0; transform: translate(14%, 30%) rotate(24deg) scale(0.6, 0.2); transition: transform 0.45s ease-in, opacity 0.4s ease 0.1s; }
+.sunny__dust { position: absolute; left: 50%; bottom: 2%; width: 130%; height: 22%; translate: -50% 0; pointer-events: none; opacity: 0; }
+.sunny__dust i { position: absolute; bottom: 0; width: 16%; aspect-ratio: 1; border-radius: 50%; background: rgba(214, 190, 150, 0.75); }
+.sunny__dust i:nth-child(1) { left: 6%; } .sunny__dust i:nth-child(2) { left: 24%; width: 12%; } .sunny__dust i:nth-child(3) { right: 24%; width: 12%; } .sunny__dust i:nth-child(4) { right: 6%; }
+.sunny.is-dust .sunny__dust { opacity: 1; }
+.sunny.is-dust .sunny__dust i:nth-child(-n+2) { animation: su-dust-l 0.6s ease-out 1 forwards; }
+.sunny.is-dust .sunny__dust i:nth-child(n+3) { animation: su-dust-r 0.6s ease-out 1 forwards; }
+@keyframes su-dust-l { from { transform: translate(0, 0) scale(0.4); opacity: 0.9; } to { transform: translate(-60%, -70%) scale(1.3); opacity: 0; } }
+@keyframes su-dust-r { from { transform: translate(0, 0) scale(0.4); opacity: 0.9; } to { transform: translate(60%, -70%) scale(1.3); opacity: 0; } }
+[data-theme="dark"] .sunny__dust i { background: rgba(170, 160, 140, 0.5); }
+.sunny.is-homing .sunny__char { transition: translate var(--home-ms, 900ms) cubic-bezier(0.45, 0, 0.3, 1); }
+
+/* the 3D picture that stands in for the live 3D (sunny.js, standIn). Same frame as the 3D canvas, so the change is not seen */
+.sunny__standin, .puppy__standin { position: absolute; max-width: none; pointer-events: none; user-select: none; }
+.sunny__standin { left: -27.273%; top: -27.273%; width: 154.545%; height: 136.364%; }
+/* Puppy's pictures reach 20% past the box on every side, so ears and tail are never cut */
+.puppy__standin, .puppy__char .puppy__still { inset: -20%; width: 140%; height: 140%; max-width: none; object-fit: contain; }
+.sunny__svg.has-still > *, .puppy__svg.has-still .p-char, .puppy__svg.has-still .p-shadow { opacity: 0 !important; }
+.sunny__svg.has-still, .puppy__svg.has-still { filter: none !important; }
+.is-3d ~ .sunny__standin, .is-3d ~ .puppy__standin { visibility: hidden; }
+.sunny.is-flip .sunny__standin, .puppy.is-flip .puppy__standin { transform: scaleX(-1); }
+.sunny.is-silent .sunny__standin { display: none; }
+.sy-art .sunny__char, .sy-art .puppy__char { position: relative !important; }
+[data-theme="dark"] .puppy__standin { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4)); }

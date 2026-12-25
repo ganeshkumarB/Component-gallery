@@ -91,6 +91,18 @@
 
   /* ---------- DOM and state ---------- */
   var root, charEl, bubble, svg, lookL, lookR, skipBtn, mode = "sunny";
+  /* the 3D pup (3d/puppy-3d.js): loaded in an idle slot once the pup is on screen, or on a page with Puppy tiles.
+     It draws over the SVG, which stays as the fallback (no WebGL, Save-Data, ?puppy=2d, the flat edition). */
+  var SELF = (document.currentScript && document.currentScript.src) || "/assets/sunny/puppy.js", asked3d = false;
+  function load3d() {
+    if (asked3d || (global.SUNNY_SITE || {}).flat) return; asked3d = true;
+    var go = function () { import(new URL("3d/puppy-3d.js", new URL(SELF, location.href)).href).catch(function () { /* the drawn pup stays */ }); };
+    var tiles = !!document.querySelector('.sy-art[data-who="puppy"]');
+    /* about 5 MB: wait until the pup is really on screen (on phones the companions fold into a tab) */
+    var shown = function () { return tiles || (root && root.getClientRects().length > 0); };
+    var idle = function () { if (global.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 800); };
+    if (shown()) idle(); else var w = setInterval(function () { if (shown()) { clearInterval(w); idle(); } }, 1500);
+  }
   var actTimer = 0, sayTimer = 0, emoteTimer = 0, asleep = false, cur = null, lastBubble = 0, lastInput = Date.now(), lastAct = {}, recent = [];
   var facingLeft = false, ox = 0, dragging = null, storyOn = false, dreaming = false, homing = false;
   /* the order the brief asks for: prefs/hide, reduced motion, drag, the visitor, the story, a shared moment, the section, a rare surprise, a noticeable idle, a minor idle */
@@ -828,12 +840,14 @@
       else setTimeout(function () { emote("happy", 1400); act("wag", PRI.event); }, 350);
     }
     root.setAttribute("aria-hidden", String(m === "sunny"));
+    if (m !== "sunny") load3d();
   }
 
   function init() {
     build(); wireDuo();
     var pref = "sunny"; try { pref = localStorage.getItem("pref:companion") || "sunny"; } catch (e) { /* ignore */ }
     setMode(global.Sunny && Sunny.mode ? Sunny.mode() : pref);
+    if (document.querySelector('.sy-art[data-who="puppy"]')) load3d();
   }
   global.Puppy = {
     setMode: setMode, mode: function () { return mode; }, art: art, /* the pup's SVG markup, for the mascot page's tiles */

@@ -1,0 +1,18 @@
+/* UI Gallery · Buttons · Drip · https://gallery.ganeshuxcraft.in/button/#look-drip */
+.btn-drip { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 48px; padding-inline: 26px; border-radius: calc(14px * var(--rounding, 1)); background: #d4f54a; color: #14180a; }
+.btn-drip:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-drip:disabled { opacity: .45; cursor: not-allowed; }
+.btn-drip__goo { position: absolute; inset-inline: 14px; top: calc(100% - 1px); height: 30px; pointer-events: none; }
+.btn-drip__run { position: absolute; top: 0; fill: #d4f54a; transform-origin: 50% 0; scale: 1 0; transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
+.btn-drip__run:nth-child(1) { inset-inline-start: 6%; }
+.btn-drip__run:nth-child(2) { inset-inline-start: 34%; }
+.btn-drip__run:nth-child(3) { inset-inline-start: 72%; }
+.btn-drip__goo::after { content: ""; position: absolute; top: 24px; inset-inline-start: calc(34% + 11px); width: 6px; height: 8px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #d4f54a; opacity: 0; }
+.btn-drip:hover:not(:disabled) .btn-drip__run:nth-child(1) { scale: .8 .5; transition-delay: .12s; }
+.btn-drip:hover:not(:disabled) .btn-drip__run:nth-child(2) { scale: 1 .95; }
+.btn-drip:hover:not(:disabled) .btn-drip__run:nth-child(3) { scale: .7 .36; transition-delay: .2s; }
+.btn-drip:hover:not(:disabled) .btn-drip__goo::after { animation: btn-drip-fall .7s .4s cubic-bezier(.5, 0, .9, .6) 1; }
+.btn-drip:active:not(:disabled) .btn-drip__run:nth-child(n) { scale: 1.2 .18; transition-duration: .15s; transition-delay: 0s; }
+@keyframes btn-drip-fall { 0% { opacity: 1; translate: 0 0; } 80% { opacity: 1; } 100% { opacity: 0; translate: 0 26px; } }
+@media (forced-colors: active) { .btn-drip { border: 1px solid ButtonText; } .btn-drip__goo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-drip__run { transition: none; } .btn-drip:hover:not(:disabled) .btn-drip__goo::after { animation: none; } }

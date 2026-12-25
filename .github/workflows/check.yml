@@ -28,9 +28,47 @@ jobs:
   # tools/sweep/baseline.linux.json: fonts differ from the Mac that records tools/sweep/baseline.json, so this runner
   # keeps its own (how it was recorded is in the file's "$about"). Blocking since its first green run (50494210836,
   # Phase 2 plan, D6): a total above that baseline or a failing behaviour case fails the check.
-  sweep:
+  # Split into jobs that run side by side: in one job it outgrew its 90 minutes (87 components, 0.45.0), so the last
+  # steps never ran. Each job builds the site itself; "sweep" below passes only when all of them do.
+  sweep-part:
+    name: sweep (${{ matrix.name }})
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # every behaviour case but the three slow ones, so a new case runs here without touching this file
+          - name: behaviour
+            id: behaviour
+            run: node tools/sweep/behaviour.mjs --except forced-state,state-contrast,edges-near-screen
+          - name: behaviour, states
+            id: behaviour-states
+            run: node tools/sweep/behaviour.mjs forced-state state-contrast
+          - name: behaviour, edge cases 1/3
+            id: behaviour-edges-1
+            run: node tools/sweep/behaviour.mjs edges-near-screen --part 1/3
+          - name: behaviour, edge cases 2/3
+            id: behaviour-edges-2
+            run: node tools/sweep/behaviour.mjs edges-near-screen --part 2/3
+          - name: behaviour, edge cases 3/3
+            id: behaviour-edges-3
+            run: node tools/sweep/behaviour.mjs edges-near-screen --part 3/3
+          - name: gallery pages
+            id: gallery
+            run: node tools/sweep/sweep.mjs --runs light,dark,phone,forced --compare
+          # CSS every browser accepts, then the copied looks outside the gallery
+          - name: copied looks
+            id: host
+            run: node tools/sweep/css.mjs --compare
+            then: node tools/sweep/sweep.mjs --host --runs host-light,host-dark,host-bare,host-narrow --compare
+            pixels: node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare
+          # FG-35: every tab of every page (States, Edge cases, Guidelines), where state-level contrast and busy/status
+          # problems live, compared with the gallery+tabs and gallery-tabs-pixel entries of baseline.linux.json.
+          - name: every tab
+            id: tabs
+            run: node tools/sweep/sweep.mjs --tabs --runs light,dark --out tools/sweep/out/gallery-tabs.json --compare
+            pixels: node tools/sweep/pixel.mjs tools/sweep/out/gallery-tabs.json --compare
     env:
       UG_BASELINE: tools/sweep/baseline.linux.json
     steps:
@@ -43,31 +81,26 @@ jobs:
           node-version: "22"
       - name: Build the site and the host pages
         run: python3 tools/build.py && python3 tools/hostpages.py
-      - name: CSS every browser accepts
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/css.mjs --compare
-      - name: Behaviour of copied looks
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/behaviour.mjs
-      - name: Gallery pages
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/sweep.mjs --runs light,dark,phone,forced --compare
-      - name: Copied looks outside the gallery
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/sweep.mjs --host --runs host-light,host-dark,host-bare,host-narrow --compare
+      - name: ${{ matrix.run }}
+        run: ${{ matrix.run }}
+      - name: ${{ matrix.then || 'Nothing more to run' }}
+        if: ${{ !cancelled() && matrix.then }}
+        run: ${{ matrix.then }}
       - name: Contrast confirmed from pixels
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/pixel.mjs tools/sweep/out/host.json --compare
-      # FG-35: every tab of every page (States, Edge cases, Guidelines), where state-level contrast and busy/status
-      # problems live, compared with the gallery+tabs and gallery-tabs-pixel entries of baseline.linux.json.
-      - name: Gallery pages, every tab
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/sweep.mjs --tabs --runs light,dark --out tools/sweep/out/gallery-tabs.json --compare
-      - name: Contrast confirmed from pixels, every tab
-        if: ${{ !cancelled() }}
-        run: node tools/sweep/pixel.mjs tools/sweep/out/gallery-tabs.json --compare
+        if: ${{ !cancelled() && matrix.pixels }}
+        run: ${{ matrix.pixels }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sweep
+          name: sweep-${{ matrix.id }}
           path: tools/sweep/out/
+          if-no-files-found: ignore
+
+  sweep:
+    if: ${{ always() }}
+    needs: sweep-part
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.sweep-part.result }}" = success

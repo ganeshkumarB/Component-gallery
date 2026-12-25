@@ -3,6 +3,9 @@
 //
 //   node tools/sweep/behaviour.mjs              run every case
 //   node tools/sweep/behaviour.mjs menu-repeat  run some
+//   node tools/sweep/behaviour.mjs --except a,b  every case but these, so a new case is always in one of CI's jobs
+//   … --slugs button,menu                        the cases that go through every component, on these only
+//   … --part 1/3                                 the same, on one third of them; the parts together are all of them
 //
 // A case listed in EXPECTED_FAIL is known broken: it reports XFAIL and doesn't fail the run. When its fix lands, the
 // case passes and reports XPASS, which DOES fail the run until the entry is removed in the same commit (so a fixed
@@ -12,6 +15,10 @@ import { join } from "node:path";
 import { args, browser, serve, sleep, DOCS, hostPages, COMPONENTS } from "./lib.mjs";
 
 const A = args();
+const PART = A.part ? String(A.part).split("/").map(Number) : null;
+if (PART && !(PART.length === 2 && PART[1] >= 1 && PART[0] >= 1 && PART[0] <= PART[1] && PART.every(Number.isInteger))) { console.error(`--part ${A.part}: write it as 1/3`); process.exit(2); }
+// the components this run goes through
+const SLUGS = () => A.slugs ? String(A.slugs).split(",") : COMPONENTS().filter((_, i) => !PART || i % PART[1] === PART[0] - 1);
 const EXPECTED_FAIL = {
   // empty: every known P0 failure is fixed (FG-03, FG-08, FG-06). Add a case here, failing, before its fix.
 };
@@ -114,7 +121,7 @@ const CASES = {
       const r0 = el.getBoundingClientRect(); if (r0.width < 6 || r0.height < 6 || getComputedStyle(el).opacity === "0") rs.push(el.parentElement);
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const n of rs) { if (!n) continue; const r = n.getBoundingClientRect(); if (!r.width && !r.height) continue; if (r.width > 900 || r.height > 600) continue; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }
       return x0 > 1e8 ? null : { x: Math.max(0, x0 - 6), y: Math.max(0, y0 - 6), width: x1 - x0 + 12, height: y1 - y0 + 12 }; })`;
-    for (const slug of A.slugs ? String(A.slugs).split(",") : COMPONENTS()) {
+    for (const slug of SLUGS()) {
       const ids = Object.keys(data(slug).styles);
       for (const id of ids) {
         await mount(pg, slug, id);
@@ -173,7 +180,7 @@ const CASES = {
     const LOOK = `(() => { const r = document.querySelector(".copy").firstElementChild.getBoundingClientRect(); const y0 = Math.max(0, r.top - 8), y1 = Math.min(innerHeight, r.bottom + 8); return { x: Math.max(0, r.left - 8), y: y0, width: Math.min(innerWidth, r.width + 16), height: Math.max(1, y1 - y0) }; })()`;
     for (const theme of String(A.themes || "light,dark").split(",")) {
       const pg = await b.page({ w: 1280, h: 900, theme });
-      for (const slug of A.slugs ? String(A.slugs).split(",") : COMPONENTS()) {
+      for (const slug of SLUGS()) {
         for (const id of Object.keys(data(slug).styles)) {
           if (A.looks && !String(A.looks).split(",").includes(`${slug}/${id}`)) continue;
           await mount(pg, slug, id);
@@ -577,7 +584,7 @@ const CASES = {
   // FG-24B step 2: edge case demos ship empty and are drawn as they come near the screen, in the picked look. A link to an
   // edge case draws them all first, so nothing above it moves; the sweep's page (window.__ugAllStates) has them all drawn.
   async "edges-near-screen"(pg, b) {
-    const out = [], comps = A.slugs ? String(A.slugs).split(",") : COMPONENTS(), NODES = 12000, nodes = [];
+    const out = [], comps = SLUGS(), NODES = 12000, nodes = [];
     const plain = await b.page({ w: 1280, h: 900, allStates: false });
     try {
       for (const slug of comps) {
@@ -611,7 +618,7 @@ const CASES = {
     } finally { await plain.close(); }
     const heavy = nodes.filter(([, n]) => n > NODES).sort((a, b) => b[1] - a[1]);
     const k = nodes.find(([s]) => s === "kanban");
-    if (k || !A.slugs) out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
+    if (k || !A.slugs && !COMPONENTS().filter(s => !comps.includes(s)).includes("kanban")) out.push({ look: "kanban nodes", pass: !!k && k[1] <= NODES, detail: (k ? k[1] : "?") + " elements on load (target " + NODES + "); over it: " + (heavy.map(([s, n]) => s + " " + n).join(", ") || "none") });
     // the sweep's page: every demo drawn
     await pg.goto(BASE + "kanban/index.html", 300);
     const sw = await pg.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
@@ -895,7 +902,9 @@ const CASES = {
 
 async function main() {
   hostPages();
-  const pick = A._.length ? A._ : Object.keys(CASES);
+  const skip = A.except ? String(A.except).split(",") : [], unknown = [...skip, ...A._].filter(n => !CASES[n]);
+  if (unknown.length) { console.error("no such case: " + unknown.join(", ")); process.exit(2); }
+  const pick = (A._.length ? A._ : Object.keys(CASES)).filter(n => !skip.includes(n));
   const srv = await serve(); BASE = srv.base; const b = await browser();
   let failed = false;
   try {

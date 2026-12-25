@@ -32,7 +32,9 @@ def releases(changes_key):
         if not date:
             continue
         for subject in (f"Release {version}", f"Build: docs for {version}", f"{version} dated", f"Date release {version}"):
-            sha = (_git("rev-parse", BUILT_IN[version] + "^{commit}") if version in BUILT_IN else _git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep={subject}") or "").strip()
+            found = (_git("rev-parse", "--verify", BUILT_IN[version] + "^{commit}") if version in BUILT_IN
+                     else _git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep={subject}"))
+            sha = (found or "").strip()  # nothing in a shallow clone (CI) or a downloaded zip
             if sha:
                 out.append((version, date, sha))
                 break

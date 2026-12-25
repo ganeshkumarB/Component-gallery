@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 60
+# releases dated in one commit with a later one: the commit that holds that version's own build
+BUILT_IN = {"0.42.0": "f8c3c3c1"}
 
 
 def _git(*args):
@@ -23,14 +25,14 @@ def _git(*args):
 
 @lru_cache(maxsize=None)
 def releases(changes_key):
-    """[(version, date, commit)] oldest first, for dated releases whose build has a commit. Three subjects have
-    been used for it: "Release X", "Build: docs for X" and "X dated"; the first that finds a commit wins."""
+    """[(version, date, commit)] oldest first, for dated releases whose build has a commit. Four subjects have been
+    used for it: "Release X", "Build: docs for X", "X dated" and "Date release X"; the first that finds a commit wins."""
     out = []
     for version, date in json.loads(changes_key):
         if not date:
             continue
-        for subject in (f"Release {version}", f"Build: docs for {version}", f"{version} dated"):
-            sha = (_git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep={subject}") or "").strip()
+        for subject in (f"Release {version}", f"Build: docs for {version}", f"{version} dated", f"Date release {version}"):
+            sha = (_git("rev-parse", BUILT_IN[version] + "^{commit}") if version in BUILT_IN else _git("log", "--all", "-1", "--format=%H", "--fixed-strings", f"--grep={subject}") or "").strip()
             if sha:
                 out.append((version, date, sha))
                 break

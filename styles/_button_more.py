@@ -74,7 +74,8 @@ MORE = [
 .btn-hold-confirm[data-state="done"] .btn-hold-confirm__ok {{ visibility: visible; }}
 .btn-hold-confirm[data-state="done"] .btn-hold-confirm__text {{ visibility: hidden; }}
 .btn-hold-confirm:focus-visible {{ {_FOCUS} }}
-@media (forced-colors: active) {{ .btn-hold-confirm {{ border-color: ButtonText; }} .btn-hold-confirm__fill, .btn-hold-confirm__ok {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} }}''',
+@media (forced-colors: active) {{ .btn-hold-confirm {{ border-color: ButtonText; }} .btn-hold-confirm__fill, .btn-hold-confirm__ok {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} }}
+@media (prefers-reduced-motion: reduce) {{ .btn-hold-confirm {{ transition: none; }} }}  /* the fill stays: it shows how long to hold */''',
         note="Press and hold for 1.2 seconds to delete; letting go early cancels. Your script sets data-state=\"holding\" on pointerdown or Space and Enter, \"done\" when the time is up, and clears it on release; the fill is a clipped copy of the label, so the text stays readable as it fills. Keep an Undo: holding is a speed bump, not a safety net.",
     ),
     dict(

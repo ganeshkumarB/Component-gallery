@@ -240,7 +240,7 @@
   var portfolio = {
     site: "Designed in Figma, built with Claude in plain HTML, CSS and JavaScript. No framework, no build step. Hosted on GitHub Pages since 13 November 2026.",
     pages: [
-      { path: "index.html", name: "Home", what: "Hero, selected work, process, story, playground, writing, skills, AI and contact." },
+      { path: "portfolio.html", name: "Home", what: "Hero, selected work, process, story, playground, writing, skills, AI and contact." },
       { path: "hire.html", name: "Hiring me? Quick answers", what: "Roles that fit, where he works, the FAQ, questions he would love to be asked." },
       { path: "assets/Ganeshkumar-B-Resume.pdf", name: "Resume (PDF)", what: "The resume as a PDF download, from the Resume button in the header of every page." },
       { path: "how-i-use-ai.html", name: "How I use AI", what: "What AI does, what he decides, where it sits in the workflow, and six times it got it wrong." },
@@ -263,12 +263,12 @@
   };
 
   var sunny = {
-    what: "Sunny is the site companion: a small sun with a sprout who lives in the bottom-right corner of every page. 100% SVG, CSS animation and a little JavaScript, built from a Figma frame.",
+    what: "Sunny is the site companion: a small sun with a sprout who lives in the bottom-right corner of every page. It began as a Figma drawing and now runs in real-time 3D in the browser. Press and hold Sunny to see its own power, Bloom light: flowers open along the page.",
     personality: "Curious, warm, a little mischievous, observant and concise. Quiet most of the time, expressive at meaningful moments.",
     does: "Keeps itself busy with small acts (waving, reading, yoga, fishing, a selfie), reacts to clicks, scrolling, the theme and the visitor leaving or returning, notices which section you are reading, and answers questions in the Ask panel (click Sunny or Puppy, or press A).",
     ai: "Without a server Sunny answers from a fixed list written from the site. With the worker deployed it answers in natural language with Claude, only from the facts on the site, through Ganesh’s own server; the API key never ships with the page. Nothing is stored.",
     controls: "Sound is off until you turn it on in the preferences panel (four synthesized voices). The zz button sends Sunny off for a nap. Reduced motion stops its acts. The preferences panel can hide it entirely.",
-    puppy: "Puppy is Sunny’s sidekick, drawn from Ganesh’s own illustration. Choose Sunny, Puppy or Together in the preferences panel. The first time the two share the corner, Sunny finds a tiny sleeping pup, pats it, and it wakes and grows. Puppy never answers questions; it reacts, wags, naps, dreams, can be dragged along the bottom edge, and now and then the two share a moment: head pats, a dance, fetch, hide and seek, a selfie, stargazing after dark."
+    puppy: "Puppy is Sunny’s sidekick: a furry 3D pup that started as Ganesh’s own illustration. Choose Sunny, Puppy or Together in the preferences panel. The first time the two share the corner, Sunny finds a tiny sleeping pup, pats it, and it wakes and grows. Puppy never answers questions; it reacts, wags, naps, dreams, can be dragged along the bottom edge, and now and then the two share a moment: head pats, a dance, fetch, hide and seek, a selfie, stargazing after dark."
   };
 
   var recruiter = {
@@ -286,7 +286,7 @@
   /* gallery:end */
 
   /* every path Sunny may link to; anything else is dropped */
-  var routes = ["index.html", "hire.html", "assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
+  var routes = ["portfolio.html", "hire.html", "assets/Ganeshkumar-B-Resume.pdf", "how-i-use-ai.html", "prompts.html", "how-this-site-was-built.html", "meet-sunny.html", "design-system.html"].concat(projects.map(function (p) { return p.path; }));
 
   g.SUNNY_KNOWLEDGE = { mail: MAIL, profile: profile, projects: projects, practice: practice, portfolio: portfolio, sunny: sunny, recruiter: recruiter, gallery: gallery, routes: routes };
 })(typeof globalThis !== "undefined" ? globalThis : window);

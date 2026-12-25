@@ -5,7 +5,7 @@
   "use strict";
   var KIND = { Page: 30, Component: 30, Look: 8, Pattern: 6, Creative: 6, "Edge case": 4, State: 2, Guideline: 0 };
   var MAX = 40, noneT;
-  var dlg, input, list, status, index = null, loading = null, items = [], active = -1;
+  var dlg, input, list, status, ask, index = null, loading = null, items = [], active = -1;
 
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function load() {
@@ -50,6 +50,7 @@
     status.textContent = !q.trim() ? "All " + items.length + " components. Type to search looks, states and edge cases."
       : found.length ? (found.length > MAX ? "Showing " + MAX + " of " + found.length + " results" : found.length + (found.length === 1 ? " result" : " results"))
       : "No results for “" + q.trim() + "”.";
+    if (ask) { ask.hidden = !q.trim() || !!found.length; ask.href = dlg.getAttribute("data-gs-root") + "describe/?q=" + encodeURIComponent(q.trim().slice(0, 300)); }
     setActive(items.length ? 0 : -1);
     /* a search that finds nothing is worth knowing about: counted once the typing stops (track.js) */
     clearTimeout(noneT);
@@ -86,7 +87,7 @@
   function init() {
     dlg = document.querySelector("[data-gs]");
     if (!dlg) return;
-    input = dlg.querySelector(".gs__input"); list = dlg.querySelector(".gs__list"); status = dlg.querySelector(".gs__status");
+    input = dlg.querySelector(".gs__input"); list = dlg.querySelector(".gs__list"); status = dlg.querySelector(".gs__status"); ask = dlg.querySelector(".gs__ask");
     document.querySelectorAll("[data-gs-open]").forEach(function (b) { b.addEventListener("click", open); });
     document.addEventListener("keydown", function (ev) {
       if (ev.defaultPrevented || ev.altKey) return;

@@ -1,0 +1,18 @@
+{
+  // The server behind "Describe it". Deploy from this folder: npx wrangler deploy (see README.md)
+  "name": "ui-gallery-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "Budget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Budget"] }],
+  "vars": {
+    "AI": "on",                                        // "off" stops every call to Claude at once
+    "MODEL": "claude-opus-5-6",                        // "claude-haiku-5-5" costs about a fortieth as much
+    "ORIGINS": "https://gallery.ganeshuxcraft.in",
+    "GALLERY": "https://gallery.ganeshuxcraft.in/",
+    "PER_MINUTE": "4", "PER_DAY": "15",                // requests from one address
+    "DAY_USD": "1", "MONTH_USD": "5"                   // US dollars spent on Claude by everyone together
+  }
+  // The key is a secret, never in this file: npx wrangler secret put ANTHROPIC_API_KEY
+}

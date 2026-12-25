@@ -35,21 +35,6 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .side__brand { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; border-radius: 4px; }
 .side__brand:hover { background: var(--bg-2); }
 .side__mark { width: 22px; height: 25px; }
-/* the logo: the portfolio's pendant lamp. It holds still and swings when you point at it */
-.pendant { display: block; flex: none; overflow: visible; }
-.pendant__ink { fill: var(--fg); }
-.pendant__cord { stroke: var(--fg); }
-.pendant__g.pendant__ink { fill: #15161a; }
-.pendant__lamp { transform-box: fill-box; transform-origin: 50% 0; }
-.pendant__pool { transform-box: fill-box; transform-origin: 50% 50%; }
-:root[data-theme="dark"] .pendant__cone { opacity: .92; }
-.nav__brand:hover .pendant__lamp { animation: pendant-swing 1.8s ease-in-out infinite; }
-.nav__brand:hover .pendant__pool { animation: pendant-pool 1.8s ease-in-out infinite; }
-.nav__brand:hover .pendant__cone, .nav__brand:hover .pendant__bulb { animation: pendant-flicker .9s steps(1, end) 1; }
-@keyframes pendant-swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-@keyframes pendant-pool { 0%, 100% { transform: translateX(-20px) scaleX(.96); } 50% { transform: translateX(20px) scaleX(.96); } }
-@keyframes pendant-flicker { 0% { opacity: 1; } 12% { opacity: .25; } 20% { opacity: 1; } 32% { opacity: .45; } 40% { opacity: 1; } 55% { opacity: .7; } 62% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .pendant__lamp, .pendant__pool, .pendant__cone, .pendant__bulb { animation: none !important; } }
 .side__nav { flex: 1 1 auto; min-height: 0; margin: 10px -4px 0; padding: 0 4px; overflow-y: auto; scrollbar-width: thin; }
 .side__label { display: flex; align-items: center; gap: 7px; margin: 6px 0 6px; padding: 0 10px; font: 600 10.5px/1 var(--ug-mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
 .side__nav ul { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; }
@@ -103,6 +88,9 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .gs__opt[aria-selected="true"] { background: var(--bg-2); box-shadow: inset 2px 0 0 var(--ug-accent); }
 .gs__title { flex: 1 1 14em; min-width: 0; overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .gs__meta { flex: none; color: var(--muted); font: 500 11.5px/1.4 var(--ug-mono); }
+.gs__ask { display: block; width: fit-content; margin: 2px 16px 14px; padding: 4px 0; color: var(--ug-accent); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.gs__ask[hidden] { display: none; }
+.gs__ask:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; border-radius: 4px; }
 .gs__status { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .gs__list:empty { display: none; }
 @media (forced-colors: active) { .gs__opt[aria-selected="true"] { outline: 2px solid Highlight; } .gs__field:focus-within { outline: 2px solid Highlight; outline-offset: -2px; } }
@@ -1963,7 +1951,7 @@ body:has(> .shell)::before { display: none; }
 }
 :root[data-theme="dark"] {
   --kt-yel: #f5d565;
-  --kt-inv-bg: #f3f3f5; --kt-inv-ink: #111114; --kt-inv-mut: #55555e; --kt-inv-acc: #2447d9; --kt-inv-onacc: #ffffff; --kt-inv-panel: #ffffff; --kt-inv-edge: #d0d0d6;
+  --kt-inv-bg: #f3f3f5; --kt-inv-ink: #111114; --kt-inv-mut: #55555e; --kt-inv-acc: #2451cc; --kt-inv-onacc: #ffffff; --kt-inv-panel: #ffffff; --kt-inv-edge: #d0d0d6;
   --kt-ok: #3ccf7d; --kt-okbg: #0f2f1d; --kt-bad: #ff6b6b; --kt-badbg: #3a1416;
 }
 .ov {
@@ -2229,15 +2217,9 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 @media (forced-colors: active) { :root .ov, :root .card, .side__kit { border: 1px solid CanvasText; } }
 
 /* ---------- Spacious (2026-12-24): fewer things on a screen, more room around them ----------
-   The gallery pages have no component list at the left: the grid is the list. It stands on component pages only, folded
-   to the group you are in, and is still the Menu sheet on narrow screens. Tiles are one size, with wide gaps. */
+   The column stands at the left of every page (One frame, below) and is the Menu sheet on narrow screens. Tiles are one size, with wide gaps. */
 @media (min-width: 1024px) {
-  .shell--wide { grid-template-columns: minmax(0, 1fr); }
-  .shell--wide > .side { display: none; }
-  .shell--wide .shell__main > :is(.page, .foot) { width: min(1240px, 100%); margin-inline: auto; }
-  :root header.nav--wide { padding-inline: max(28px, (100% - 1240px) / 2); }   /* the bar's ends sit on the page's edges */
   .shell__main > .page { padding-top: 56px; padding-bottom: 120px; }
-  .shell--wide.shell::before { inset: 0 0 auto 40%; }
 }
 /* tiles: three across at most, 32px apart */
 .ov__grid:not([data-view="list"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px; }
@@ -2255,7 +2237,7 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 :root .head__base { justify-content: flex-start; margin-top: 8px; }
 .head.cph { gap: 10px; margin-bottom: 20px; }
 :root .page.page--complete .head__title { font-size: clamp(34px, 3.6vw, 56px); line-height: 1.02; letter-spacing: -.04em; }
-@media (min-width: 1024px) { .shell__main > .page.page--complete { padding-top: 36px; } }
+@media (min-width: 1024px) { .shell__main > .page.page--complete { padding-top: 20px; } }
 /* the Styles tab already says where you are: the heading stays for screen readers and the outline */
 :root .page.page--complete .styles-grid > .pane__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :root .pane__title { margin-top: 40px; }
@@ -2383,3 +2365,217 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 .gdc dt svg { width: 16px; height: 16px; color: var(--kt-mut); }
 .gdc dd { margin: 3px 0 0 24px; color: var(--kt-mut); font-size: 13.5px; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .tk__edit { transition: none; } }
+
+/* ---------- Describe it: one box to ask in, what was built, and the styles that come closest ---------- */
+.ds { display: grid; gap: 20px; }
+.ds > * { min-width: 0; }
+.ds__box { display: grid; gap: 8px; max-width: 760px; padding: 18px; border: 1px solid var(--kt-line-2); border-radius: 14px; background: var(--kt-panel); }
+.ds__box:focus-within { border-color: var(--ug-accent); }
+.ds__label { color: var(--kt-ink); font-size: 13.5px; font-weight: 600; }
+.ds__ask { width: 100%; min-height: 78px; padding: 4px 0; border: 0; background: none; color: var(--kt-ink); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+.ds__ask::placeholder { color: var(--kt-mut); opacity: 1; }
+.ds__ask:focus { outline: none; }
+.ds__box:has(.ds__ask:focus-visible) { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__ask[hidden], .ds__shot[hidden], .ds__pic[hidden] { display: none; }
+.ds__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ds__pic { position: relative; }
+.ds__file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ds__add { height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13.5px; }
+.ds__file:focus-visible + .ds__add { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__file:hover + .ds__add { color: var(--kt-ink); border-color: var(--kt-mut); }
+.ds__go { min-width: 112px; height: 40px; margin-inline-start: auto; padding: 0 18px; border: 0; border-radius: 10px; background: var(--ug-accent); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+:root[data-theme="dark"] .ds__go { color: #0a0d14; }
+.ds__go:hover { background: color-mix(in srgb, var(--ug-accent) 86%, #000); }
+:root[data-theme="dark"] .ds__go:hover { background: color-mix(in srgb, var(--ug-accent) 86%, #fff); }
+.ds__go:active { transform: translateY(1px); }
+.ds__go:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.ds__shot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0; color: var(--kt-ink); font-size: 14px; overflow-wrap: anywhere; }
+.ds__thumb { width: 112px; height: 78px; object-fit: cover; object-position: top; border: 1px solid var(--kt-line); border-radius: 8px; }
+.ds__private { max-width: 760px; margin: -8px 0 0; color: var(--kt-mut); font-size: 13px; }
+.ds__tries { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ds__tries .chip { height: auto; min-height: 36px; padding: 7px 12px; text-align: start; white-space: normal; }
+.ds__say { margin: 16px 0 0; color: var(--kt-ink); font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+.ds__say:empty { display: none; }
+.ds__note { max-width: 70ch; margin: 6px 0 0; color: var(--kt-mut); }
+.ds[data-busy] .ds__say { animation: ds-wait 1.6s ease-in-out infinite alternate; }
+@keyframes ds-wait { to { opacity: .72; } }
+.ds__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ds__used { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; margin-inline-end: auto; font-size: 13.5px; }
+.ds__used a { color: var(--kt-ink); text-underline-offset: 3px; }
+.ds__frame { display: block; width: 100%; height: 420px; border: 1px solid var(--kt-line); border-radius: 14px; background: var(--kt-panel); }
+.ds__near { margin-top: 20px; }
+.ds__h { margin: 0 0 14px; color: var(--kt-ink); font-size: 16px; font-weight: 600; }
+.ds__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px 20px; margin: 0; padding: 0; list-style: none; }
+.ds__m { position: relative; display: grid; gap: 2px; min-width: 0; }
+.ds__mbox { position: relative; height: 260px; margin-bottom: 8px; overflow: hidden; border: 1px solid var(--kt-line); border-radius: 12px; background: var(--kt-panel); }
+.ds__mbox iframe { position: absolute; top: 0; left: 0; width: 860px; height: 1200px; border: 0; opacity: 0; pointer-events: none; transform-origin: 0 0; }
+.ds__m:hover .ds__mbox { border-color: var(--kt-mut); }
+.ds__mname { width: fit-content; color: var(--kt-ink); font-weight: 600; text-decoration: none; }
+.ds__mname::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.ds__m:hover .ds__mname { text-decoration: underline; text-underline-offset: 3px; }
+.ds__mname:focus-visible { outline: none; }
+.ds__mname:focus-visible::after { outline: 2px solid var(--ug-accent); outline-offset: 3px; }
+.ds__mcomp { color: var(--kt-mut); font-size: 13px; }
+@media (max-width: 720px) { .ds__say { font-size: 18px; } .ds__used { flex-basis: 100%; } .ds__add, .ds__go { height: 44px; } .ds__bar .act, .ds__bar .seg button { min-height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .ds[data-busy] .ds__say { animation: none; } .ds__go:active { transform: none; } }
+
+/* ---------- Parts (2026-12-25): the frame as the front page's first screen sets it ----------
+   White ground, lilac panels, black type at one weight, violet for what is chosen and what copies, black for the one main
+   action. The front page puts real parts in its headline; every other page keeps the type, the panels and the colours and
+   leaves the show to the styles. The looks keep theme.css, their canvas and Geist. */
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk-300-700-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  --ug-display: "Space Grotesk", var(--ug-sans);
+  --kt-page: #ffffff; --kt-panel: #ffffff; --kt-panel-2: #f4f3f9; --kt-line: #e6e4f0; --kt-line-2: #cbc8dd;
+  --kt-ink: #111318; --kt-mut: #5a5c6b; --kt-acc: #5b45d6; --kt-acc-text: #5b45d6; --kt-on-acc: #ffffff;
+  --kt-tint: #ebe7fd; --kt-chip-on: #111318; --kt-chip-on-fg: #ffffff; --kt-r: 20px;
+  --hm-track: #6f5ef0; --hm-rim: #c3b7f7; --hm-knob: #ffffff; --hm-yel: #f7b733;
+}
+:root[data-theme="dark"] {
+  --kt-page: #12101c; --kt-panel: #1b1828; --kt-panel-2: #1e1b2d; --kt-line: #302c45; --kt-line-2: #4d476b;
+  --kt-ink: #f4f3fa; --kt-mut: #b1adc6; --kt-acc: #ab9dff; --kt-acc-text: #ab9dff; --kt-on-acc: #12101c;
+  --kt-tint: #2b2450; --kt-chip-on: #f4f3fa; --kt-chip-on-fg: #12101c;
+  --hm-track: #4a4470; --hm-rim: #312c4d;
+}
+.shell::before { content: none; }   /* the mesh behind the page head */
+:root .nav__brand .nav__mark { width: 40px; height: auto; }
+:root header.nav { border-bottom-color: transparent; }
+
+/* type: one display face, one weight, set tight */
+:root .head__title, .dv__h h2, :root .pane__title { font-family: var(--ug-display); font-weight: 500; }
+html:root .page .head__title, :root .page.page--complete .head__title { font-size: clamp(44px, 5.4vw, 84px); line-height: .98; letter-spacing: -.055em; }
+.dv__h h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.05; letter-spacing: -.045em; }
+:root .pane__title { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.04em; }
+:root .head__blurb { font-size: 18px; }
+
+/* actions: black is the main one, violet copies */
+:root :is(.dv__btn--p, a.head__dl, .head__dl > summary, .top__kit) { background: var(--kt-chip-on); color: var(--kt-chip-on-fg); }
+:root :is(.dv__btn--p, a.head__dl, .head__dl > summary, .top__kit):hover { background: color-mix(in srgb, var(--kt-chip-on) 84%, var(--kt-page)); color: var(--kt-chip-on-fg); }
+:root :is(a.head__dl, .head__dl > summary) :is(small, .head__size, span + span) { color: color-mix(in srgb, var(--kt-chip-on-fg) 78%, var(--kt-chip-on)); }
+
+/* labels are plain words, numbers sit in the text face; mono is for code only */
+:root :is(.side__label, .side__grp > .side__label, .tp__sec legend, .tplv__uses span, .more__title, .preview__label, .insp__sec legend, .insp__h, .cl__type, .head__eyebrow), .side__nav > .side__top + .side__grp::before { font: 500 13px/1.3 var(--ug-sans); letter-spacing: 0; text-transform: none; }
+:root .side__grp > .side__label { color: var(--kt-ink); }
+:root :is(.side__n, .chip__n, .count, .ov__n, .gs__meta, .ctab__n, .tile__n, .insp__name span, .cl__head time, .cl__next, a.head__dl small) { font-family: var(--ug-sans); font-variant-numeric: tabular-nums; }
+.cl__v { font-family: var(--ug-display); font-weight: 500; font-size: 26px; letter-spacing: -.04em; }
+:root .head__title .head__n { margin-left: .16em; color: var(--kt-mut); font: 500 .3em/1 var(--ug-display); letter-spacing: -.04em; vertical-align: 1.45em; }
+:root .head__blurb { margin-top: 16px; }
+@media (max-width: 480px) { :root .page:not(.page--complete) .head__title .head__n { display: none; } }   /* it would fall to a line of its own; the text below says it */
+:root :is(.tk, .gd, .ax) > h2, .favs__h, .tplv h2 { font-family: var(--ug-display); font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.045em; }
+:root :is(.tk, .gd) > h2 .head__n { color: var(--kt-mut); font: 500 .5em/1 var(--ug-display); letter-spacing: -.02em; vertical-align: .6em; }
+
+/* what is chosen is violet, like the toggle in the headline */
+:root .chip[aria-pressed="true"] { border-color: var(--kt-acc); background: var(--kt-acc); color: var(--kt-on-acc); }
+:root .chip[aria-pressed="true"] .chip__n { color: color-mix(in srgb, var(--kt-on-acc) 84%, var(--kt-acc)); }
+:root .side__nav a[aria-current="page"] { background: var(--kt-tint); color: var(--kt-acc-text); font-weight: 600; }
+:root .side__nav a[aria-current="page"] .side__n { color: inherit; opacity: 1; }
+:root .side { border-right-color: transparent; }
+
+/* a style: its white canvas stands in a lilac panel, as the search field does in the front page's bar */
+:root .card.card--tile { padding: 8px 10px 10px; border-radius: var(--kt-r); background: var(--kt-panel-2); transition: background-color .15s; }
+:root .card.card--tile:hover { background: color-mix(in srgb, var(--kt-acc) 7%, var(--kt-panel-2)); }
+:root .card--tile .card__head { min-height: 40px; padding: 0 4px 6px 8px; }
+:root .card--tile > .canvas, :root .card--tile:hover > .canvas, :root .card--tile:focus-within > .canvas { border-color: transparent; border-radius: 13px; }
+:root .card--tile > .marks { margin: 8px 0 0 5px; }
+:root .card--tile > .card__more { padding: 12px 8px 4px; }
+.styles-grid > .grid, .page--complete .grid { gap: 20px; }
+
+/* the frame's own tools and pages hold no specimen, so the shared tokens are the frame's there */
+:root :is(.tp, .gs, .code, .page--doc, .icn) { --bg: var(--kt-panel); --bg-2: var(--kt-panel-2); --fg: var(--kt-ink); --muted: var(--kt-mut); --line: var(--kt-line); }
+:root .insp__picks :checked + span, :root .insp__picks label:has(:checked) { background: var(--kt-acc); color: var(--kt-on-acc); }
+:root .qz__set { border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); padding: 20px; }
+:root .qz__opt { border-radius: 12px; background: var(--kt-panel); }
+:root .insp__picks { border-radius: 11px; }
+:root .insp__picks :is(.pick, .pick span) { border-radius: 8px; }
+:root .edge { border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+:root .msc__panel { border-radius: var(--kt-r); }
+:root .msc__pick { border-radius: 12px; }
+/* tools that open over a page: search, theme, code, menus. One corner, a lilac field, the chosen row in violet tint */
+:root :is(.gs, .tp, .code, .tb__pop) { border-color: var(--kt-line); border-radius: var(--kt-r); }
+:root .gs__opt { border-radius: 12px; }
+:root .gs__opt[aria-selected="true"] { background: var(--kt-tint); box-shadow: none; }
+:root .gs__opt[aria-selected="true"] .gs__meta { color: var(--kt-ink); }
+:root .gs__input { height: 60px; font-size: 17px; }
+:root .seg { border-radius: 10px; }
+:root .seg button { border-radius: 8px; }
+:root :is(.ovt__q, .ovt__sort, .ovt__view) { border-radius: 12px; }
+:root .toast { border-radius: 14px; }
+
+/* the banner over the list: a low lilac panel, the page's name in parts, the copy key and Sunny standing on its edge */
+@media (min-width: 1024px) { :root .shell__main > .page.page--home { padding-top: 20px; } }
+.hm-w { container-type: inline-size; }   /* sized by the column it stands in, beside the list or not */
+.hm { position: relative; margin-bottom: 24px; padding: 26px 20px 24px; border-radius: 24px; background: var(--kt-tint); }
+.hm__big { margin: 0 0 0 -.03em; color: var(--kt-ink); font: 500 clamp(34px, 13cqw, 92px)/1.04 var(--ug-display); letter-spacing: -.065em; }
+.hm__ln { display: block; width: max-content; white-space: nowrap; }
+.hm__p { margin: 14px 0 0; padding-right: 92px; color: var(--kt-ink); font-size: 17px; line-height: 1.45; }
+.hm__sw { position: relative; display: inline-block; width: 1.16em; height: .63em; margin: 0 .06em 0 .07em; padding: 0; border: 0; border-radius: .32em; background: var(--hm-rim); vertical-align: -.05em; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hm__sw::before { content: ""; position: absolute; inset: .055em; border-radius: inherit; background: var(--hm-track); box-shadow: inset 0 -.03em .04em rgb(38 20 130 / .3), inset 0 .02em .03em rgb(255 255 255 / .12); transition: background-color .25s; }
+.hm__sw i { position: absolute; top: .115em; left: .115em; width: .4em; height: .4em; border-radius: 50%; background: var(--hm-knob); box-shadow: inset 0 -.035em .05em rgb(70 60 130 / .22), 0 .03em .05em rgb(38 20 130 / .4); transform: translateX(.53em); transition: transform .32s cubic-bezier(.34, 1.4, .5, 1); }
+:root[data-theme="dark"] .hm__sw i { transform: none; }
+.hm__sw:focus-visible { outline: 3px solid var(--ug-accent); outline-offset: 5px; }
+.hm__o { position: relative; display: inline-block; width: .56em; height: .56em; margin: 0 .05em 0 .06em; border-radius: 50%; background: var(--hm-yel); box-shadow: inset 0 -.04em .06em rgb(150 84 0 / .32); vertical-align: -.025em; }
+.hm__o::after { content: ""; position: absolute; inset: 29%; border-radius: 50%; background: #fff; box-shadow: 0 .015em .03em rgb(120 66 0 / .35); }
+.hm__copy { position: absolute; top: 20px; right: 16px; width: 33cqw; max-width: 170px; padding: 0; border: 0; border-radius: 20px; background: none; color: #fff; cursor: pointer; transform: rotate(-13deg); -webkit-tap-highlight-color: transparent; container-type: inline-size; }
+.hm__copy-in { position: relative; display: block; filter: drop-shadow(0 7cqw 6cqw rgb(91 69 214 / .3)); transition: transform .18s, filter .18s; }
+.hm__copy img { display: block; width: 100%; height: auto; }
+.hm__copy b { position: absolute; inset: 0 7% 3% 0; display: grid; place-items: center; font: 600 16.5cqw/1 var(--ug-display); letter-spacing: -.04em; }
+.hm__copy:active .hm__copy-in { transform: translate(1.4cqw, 2cqw) scale(.975); filter: drop-shadow(0 2cqw 2cqw rgb(91 69 214 / .4)); }
+.hm__copy:focus-visible { outline: 3px solid var(--ug-accent); outline-offset: 4px; }
+.hm__sunny { position: absolute; right: 16px; bottom: 0; width: 72px; padding: 0; border: 0; border-radius: 40%; background: none; cursor: pointer; }
+.hm__sunny img { display: block; width: 100%; height: auto; }
+.hm__sunny:focus-visible { outline: 3px solid var(--ug-accent); outline-offset: 2px; }
+:root.hm-in .sunny { visibility: hidden; opacity: 0; }   /* one Sunny at a time: the big one answers while it is on screen */
+@container (min-width: 620px) {
+  .hm { padding: 36px 40px 34px; }
+  .hm__big { font-size: min(11.6cqw, 92px); }
+  .hm__copy { top: 28px; right: 32px; width: 200px; max-width: none; }
+  .hm__sunny { right: 40px; width: 92px; }
+  .hm__p { padding-right: 150px; }
+}
+@container (min-width: 940px) {   /* one line */
+  .hm { padding: 48px 44px 42px; }
+  .hm__big { display: flex; gap: .24em; font-size: min(7.6cqw, 104px); }
+  .hm__p { padding-right: 34cqw; }
+  .hm__copy { top: 52px; right: 32px; width: min(19.5cqw, 224px); }
+  .hm__sunny { right: calc(min(19.5cqw, 224px) + 44px); width: min(9.6cqw, 118px); }
+}
+@media (min-width: 1024px) { .page--home > .hm__kit { display: none; } }   /* the list beside it carries the same download */
+@media (hover: hover) { .hm__copy:hover:not(:active) .hm__copy-in { transform: translateY(-1.4cqw); } }
+@media (prefers-reduced-motion: reduce) { .hm__sw i, .hm__sw::before, .hm__copy-in { transition: none; } .hm__copy.hm__copy .hm__copy-in { transform: none; } }
+@media (forced-colors: active) { .hm__sw, .hm__copy, .hm__sunny { border: 1px solid ButtonText; } .hm__sw i, .hm__o { forced-color-adjust: none; background: ButtonText; } }
+
+.hm__all { scroll-margin-top: 12px; }
+.hm__kit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; color: var(--kt-mut); font-size: 15px; }
+/* the chips above name the groups, so a tile doesn't */
+.page--home .ov::before, .page--home .ov::after { content: none; }
+/* Describe it: the field is the lilac panel, its button the main action */
+:root .ds__box { padding: 20px; border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+:root .ds__box:focus-within { border-color: var(--kt-acc); }
+:root .ds__go { border-radius: 12px; background: var(--kt-chip-on); color: var(--kt-chip-on-fg); }
+:root .ds__go:hover { background: color-mix(in srgb, var(--kt-chip-on) 84%, var(--kt-page)); }
+:root .ds__say, :root .ds__h { font-family: var(--ug-display); font-weight: 500; font-size: 26px; letter-spacing: -.04em; }
+:root :is(.ds__frame, .ds__mbox) { border-radius: var(--kt-r); }
+:root .ds__mbox { border-color: transparent; background: var(--kt-panel-2); }
+/* the narrowest phones: the panel gives its padding to the style */
+@media (max-width: 360px) { :root .card.card--tile { padding: 6px 4px 8px; } :root .card--tile > .canvas { padding-inline: 8px; } }
+
+/* ---------- One frame (2026-12-25): every page has the column, at one place and width; its title starts at one height ---------- */
+@view-transition { navigation: auto; }   /* the page before stays up until the next is drawn: no white flash, nothing moves */
+html { scrollbar-gutter: stable; }
+@media (min-width: 1024px) {
+  :root .shell__main > .page:not(.page--complete) { padding-top: 20px; }
+  .side__lib { display: none; }
+}
+@media (max-width: 1023px) { .side__own, .side__only { display: none; } }
+.page:not(.page--complete) > .head { gap: 10px; }
+.side__items { margin-top: 10px; }
+.side__items--first { margin-top: 0; }
+:root .side__items a { color: var(--kt-ink); }
+.side__parts { margin: 2px 0 8px; padding: 0; list-style: none; }
+:root .side__parts a { padding-left: 24px; color: var(--kt-mut); }
+:root .side__nav a[aria-current="location"] { color: var(--kt-acc-text); font-weight: 600; }
+.side__only + .side__top { margin-top: 1px; }
+:is(.tplv, .tk > h2, .gd > h2, .ax__card > h2, .cl)[id] { scroll-margin-top: 24px; }
+@media (min-width: 1024px) { .icn .icn__cats { display: none; } }   /* the column lists them */
+:root .coll__empty { border-color: transparent; border-radius: var(--kt-r); background: var(--kt-panel-2); }
+.side__own a > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

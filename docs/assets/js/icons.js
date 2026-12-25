@@ -278,6 +278,15 @@
 
   /* ---- start: last choices, then the icon the address names */
   setStyle(st.style, true); setColour(st.color, true); setSize(st.size, true); setFmt(st.fmt, true); px.value = String(st.px); setLang(st.lang);
+  /* the column's list of categories is the row of chips on narrow screens: one choice, shown in both */
+  var side = Array.prototype.slice.call(document.querySelectorAll("[data-side-cat]"));
+  function mark() { side.forEach(function (x) { if (x.dataset.sideCat === cat) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); }); }
+  function pick(c) { var b = $('[data-icn-cat="' + c + '"]'); if (b) b.click(); }
+  $$("[data-icn-cat]").forEach(function (c) { c.addEventListener("click", mark); });
+  side.forEach(function (a) { a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); pick(a.dataset.sideCat); history.replaceState(null, "", a.dataset.sideCat ? a.getAttribute("href") : location.pathname + location.search); scrollTo({ top: 0, behavior: "instant" }); }); });
+  var asked = side.filter(function (a) { return location.hash && a.getAttribute("href") === location.hash; })[0];
+  if (asked) pick(asked.dataset.sideCat);
+
   var start = decodeURIComponent(location.hash.slice(1));
   if (start && $('button[data-icn="' + start + '"]', grid)) {
     open(start, "keep");

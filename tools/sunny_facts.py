@@ -29,10 +29,10 @@ FEATURES = [
     ("Theme panel", "Preview every style with your own accent, density, corners, font, direction and motion, see it under colour-blindness simulations, then export the tokens.", "index.html"),
     ("Icons", "{icons} Phosphor icons in {icon_styles} styles, as an icon font or SVG, PNG and WebP downloads in any colour.", "icons/index.html"),
     ("Page templates", "{templates} page templates (a dashboard, a chat app, settings, a records list and sign in), one HTML file each, built from the looks, in the theme you pick.", "templates/index.html"),
+    ("Describe it", "Say what you need in a sentence and get the gallery styles closest to it.", "describe/index.html"),
     ("The kit", "Tokens, every style's CSS, the scripts, page templates and the Figma plugin in one zip.", "ui-gallery-kit.zip"),
     ("Your collection", "Star looks from any component, see them together, and share them as a link. Kept in your browser.", "collection/index.html"),
     ("Which component fits?", "A short quiz on choosing the right component.", "quiz/index.html"),
-    ("Mascots", "Sunny and Puppy, live: every emotion and action, and how they answer a tap.", "mascots/index.html"),
     ("Changelog", "Every release, with what was added, changed and fixed.", "changelog/index.html"),
 ]
 

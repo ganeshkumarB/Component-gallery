@@ -47,6 +47,20 @@
   function flash(btn) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1200); }
   window.UGCopy = { copy: copy, say: say, flash: flash };  /* shared with complete.js */
 
+  /* front page: the toggle in the headline is the theme switch, and the big button copies a real style */
+  var hero = $("[data-hero]");
+  if (hero) {
+    var hsw = $("[data-hero-theme]", hero), hcp = $("[data-hero-copy]", hero), hcode = $("[data-hero-code]", hero), one = null;
+    var hsync = function () { hsw.setAttribute("aria-checked", String(root.dataset.theme !== "dark")); };
+    hsync(); new MutationObserver(hsync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    hsw.addEventListener("click", function () { if (tbtn) tbtn.click(); });
+    var hsun = $("[data-hero-sunny]", hero);
+    hsun.addEventListener("click", function () { if (window.SunnyAsk && SunnyAsk.open) SunnyAsk.open(); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { root.classList.toggle("hm-in", es[0].isIntersecting && !root.classList.contains("no-sunny")); }).observe(hsun);
+    try { one = JSON.parse(hcode.textContent); } catch (e) {}
+    hcp.addEventListener("click", function () { if (one) copy(one.code, function () { flash(hcp); say(one.name + " copied. Paste it into a page"); }); });
+  }
+
   /* the collection: "slug:id" keys in this browser, shown as pressed stars and a count in the sidebar */
   var SAVE_KEY = "ug-saved";
   function savedList() { try { var v = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
@@ -376,4 +390,28 @@
     var lr = box.getBoundingClientRect(), hr = here.getBoundingClientRect();
     if (hr.bottom > lr.bottom - 24 || hr.top < lr.top) box.scrollTop += hr.top - lr.top - lr.height / 2 + hr.height / 2;
   }
+})();
+
+/* The column's list of a page's parts (templates, tokens, releases): the part being read is marked as the page scrolls. */
+(function () {
+  "use strict";
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-side-own] a[href^="#"]:not([data-side-cat]):not([href="#main"])'));
+  var parts = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }), top = document.querySelector('[data-side-own] a[href="#main"]'), due = 0, held = null;
+  if (!links.length || !parts.every(Boolean)) return;
+  function show(at) {
+    links.forEach(function (a, i) { if (i === at) a.setAttribute("aria-current", top ? "page" : "location"); else a.removeAttribute("aria-current"); });
+    if (top) { if (at < 0) top.setAttribute("aria-current", "page"); else top.removeAttribute("aria-current"); }
+  }
+  function read() {
+    due = 0; var at = -1;
+    if (held !== null) return show(held);
+    parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < 180) at = i; });
+    show(at);
+  }
+  /* a part too near the end to reach the top is still the one that was asked for, until the reader scrolls on */
+  links.forEach(function (a, i) { a.addEventListener("click", function () { held = i; show(i); }); });
+  if (top) top.addEventListener("click", function (e) { e.preventDefault(); held = null; scrollTo({ top: 0, behavior: "instant" }); history.replaceState(null, "", location.pathname + location.search); });
+  ["wheel", "touchmove", "keydown"].forEach(function (k) { addEventListener(k, function () { held = null; }, { passive: true }); });
+  addEventListener("scroll", function () { if (!due) due = requestAnimationFrame(read); }, { passive: true });
+  read();
 })();

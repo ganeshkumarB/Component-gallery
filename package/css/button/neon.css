@@ -1,9 +1,12 @@
 /* UI Gallery · Buttons · Neon · https://gallery.ganeshuxcraft.in/button/#look-neon */
-.btn-neon { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; border-radius: calc(8px * var(--rounding, 1)); background: #0a0a12; color: #67e8f9; box-shadow: inset 0 0 0 1.5px #22d3ee, 0 0 0 0 #22d3ee; text-shadow: 0 0 8px #0e7490; letter-spacing: .02em; transition: box-shadow .25s, background-color .25s, color .25s; }
+.btn-neon { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 54px; padding-inline: 32px; border-radius: calc(16px * var(--rounding, 1)); background: #0b0d14 radial-gradient(75% 100% at 50% 50%, #123040, #0b0d14); color: #e9fdff; font-size: 15px; letter-spacing: .02em; text-shadow: 0 0 6px #22d3ee, 0 0 16px #0ea5c6; box-shadow: inset 0 1px 0 #ffffff1f, 0 0 0 1px #05060a, 0 10px 22px -12px #0b0d14; transition: text-shadow .25s, box-shadow .25s, scale .15s; }
 .btn-neon:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .btn-neon:disabled { opacity: .45; cursor: not-allowed; }
-.btn-neon:hover:not(:disabled) { background: #083344; color: #ecfeff; box-shadow: inset 0 0 0 1.5px #67e8f9, 0 0 18px -2px #22d3ee, 0 0 42px -8px #22d3ee; animation: btn-neon-on .35s steps(1, end) 1; }
-.btn-neon:active:not(:disabled) { background: #0a0a12; box-shadow: inset 0 0 0 1.5px #22d3ee, 0 0 8px -2px #22d3ee; scale: .98; }
-@keyframes btn-neon-on { 0% { opacity: .55; } 20% { opacity: 1; } 40% { opacity: .7; } 60% { opacity: 1; } }
-@media (forced-colors: active) { .btn-neon { border: 1px solid ButtonText; } }
-@media (prefers-reduced-motion: reduce) { .btn-neon { transition: none; } .btn-neon:hover:not(:disabled) { animation: none; } }
+.btn-neon::before { content: ""; position: absolute; z-index: -1; inset: 6px; box-sizing: border-box; border: 2px solid #ffc9cf; border-radius: calc(10px * var(--rounding, 1)); box-shadow: 0 0 3px #ff4d67, 0 0 9px #ff2f4fb3, inset 0 0 3px #ff4d67, inset 0 0 9px #ff2f4fb3; opacity: .8; transition: opacity .25s, box-shadow .25s; }
+.btn-neon:hover:not(:disabled) { text-shadow: 0 0 5px #67e8f9, 0 0 14px #22d3ee, 0 0 26px #22d3ee; box-shadow: inset 0 1px 0 #ffffff1f, 0 0 0 1px #05060a, 0 10px 30px -8px #ff2f4f99; }
+.btn-neon:hover:not(:disabled)::before { opacity: 1; box-shadow: 0 0 4px #ff4d67, 0 0 16px #ff2f4f, inset 0 0 4px #ff4d67, inset 0 0 16px #ff2f4fcc; animation: btn-neon-on .4s steps(1, end) 1; }
+.btn-neon:active:not(:disabled) { scale: .98; text-shadow: 0 0 4px #0ea5c6; }
+.btn-neon:active:not(:disabled)::before { opacity: .55; }
+@keyframes btn-neon-on { 0% { opacity: .4; } 25% { opacity: 1; } 45% { opacity: .6; } 65% { opacity: 1; } }
+@media (forced-colors: active) { .btn-neon { border: 1px solid ButtonText; text-shadow: none; } .btn-neon::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-neon, .btn-neon::before { transition: none; } .btn-neon:hover:not(:disabled)::before { animation: none; } .btn-neon:active:not(:disabled) { scale: none; } }

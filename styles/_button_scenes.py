@@ -53,7 +53,7 @@ def _nightfall():
              f'<path class="{b}__wall" d="M431 34h20v10h-20z"/><path class="{b}__roof" d="M428 35l13-10l13 10z"/>'
              f'<path class="{b}__window" d="M434 37h5v4h-5z"/><path d="M443 37h4.500v7h-4.500z" fill="#7a3b22"/></svg>')
     html = f'<button class="{b}" type="button">{scene}Book a stay</button>'
-    css = f'''{_base(b, "min-height: 52px; padding-inline: 26px 98px; border-radius: 999px; overflow: hidden; background: linear-gradient(#17509c, #2a72b8); color: #ffffff; font-size: 15px; box-shadow: 0 10px 20px -12px #17509c;")}
+    css = f'''{_base(b, "min-height: 52px; padding-inline: 26px 98px; border-radius: 999px; overflow: hidden; background: #1f5fa8 linear-gradient(#17509c, #2a72b8); color: #ffffff; font-size: 15px; box-shadow: 0 10px 20px -12px #17509c;")}
 .{b}::before {{ content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(#081430, #1d2f63); opacity: 0; transition: opacity .6s {EASE}; }}
 .{b}__scene {{ position: absolute; z-index: -1; inset-block-end: 0; inset-inline-end: 0; width: 480px; max-width: none; height: 52px; }}
 .{b}__scene:dir(rtl) {{ scale: -1 1; }}
@@ -115,7 +115,7 @@ def _peek():
     html = (f'<button class="{b}" type="button"><span class="{b}__pal" aria-hidden="true"></span>'
             f'<span class="{b}__face">Say hello</span></button>')
     css = f'''{_base(b, "padding-inline: 0; border-radius: 16px; background: none; color: #ffffff;")}
-.{b}__face {{ position: relative; display: inline-flex; align-items: center; min-height: 48px; padding-inline: 32px; border-radius: 16px; background: linear-gradient(#1d7654, #155f44); color: #ffffff; font-size: 15px; box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #0f4a3533, 0 10px 18px -12px #0f4a35; }}
+.{b}__face {{ position: relative; display: inline-flex; align-items: center; min-height: 48px; padding-inline: 32px; border-radius: 16px; background: #186a4c linear-gradient(#1d7654, #155f44); color: #ffffff; font-size: 15px; box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #0f4a3533, 0 10px 18px -12px #0f4a35; }}
 .{b}__pal {{ position: absolute; z-index: -1; inset-block-end: calc(100% - 20px); left: calc(50% - 38px); width: 78px; height: 70px; background: url("{SUNNY}") 0 0 / 100% 100% no-repeat; transform-origin: 50% 90%; transition: translate .4s {SPRING}; }}
 .{b}:hover:not(:disabled) .{b}__pal {{ translate: 0 -11px; animation: {b}-wave .9s .3s ease-in-out 1; }}
 .{b}:active:not(:disabled) .{b}__pal {{ translate: 0 12px; animation: none; transition-duration: .12s; }}

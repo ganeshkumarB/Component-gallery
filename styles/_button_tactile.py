@@ -69,24 +69,27 @@ def _rainbow():
 
 def _crystal():
     b = "btn-crystal"
-    up = _svg('<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.6 4.7 4.7 0 0 1 17.5 18M12 20v-8M9 14.5l3-3 3 3"/>', b + "__icon", 18)
+    up = _svg('<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.6 4.7 4.7 0 0 1 17.5 18"/>'
+              f'<path class="{b}__up" d="M12 20v-8M9 14.5l3-3 3 3"/>', b + "__icon", 18)
     html = f'<button class="{b}" type="button"><span class="{b}__edge" aria-hidden="true"></span><span class="{b}__face">{up}Upload</span></button>'
-    css = f'''{_base(b, "min-height: 0; padding: 6px; border-radius: 999px; background: #c9ccd2; color: #1b1d22; box-shadow: inset 0 1px 3px #8b9099, inset 0 0 0 1px #aeb3bc, 0 1px 0 #ffffff66;")}
-.{b}__edge {{ position: absolute; z-index: -1; inset: 6px; border-radius: 999px; overflow: hidden; background: #6b707b; box-shadow: 0 5px 10px -4px #3c414c99; }}
-.{b}__edge::before {{ content: ""; position: absolute; inset-inline: 0; top: 50%; aspect-ratio: 1; translate: 0 -50%; background: conic-gradient(from 70deg, #ffffff 0 8%, #23262e 14% 30%, #ff5a3c 32%, #ffd84a 34%, #36c6ff 36%, #ffffff 38% 58%, #23262e 64% 80%, #36c6ff 82%, #ffd84a 84%, #ff5a3c 85.5%, #ffffff 88%); transition: rotate 1.1s {EASE}; }}
-.{b}__face {{ display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; margin: 2px; padding-inline: 20px 22px; border-radius: 999px; background: linear-gradient(#ffffff, #eceef1); color: #1b1d22; box-shadow: inset 0 -3px 6px -2px #c3c8d1, inset 0 1px 1px #ffffff; transition: margin .15s, min-height .15s, padding .15s; }}
-.{b}__icon {{ color: #5b606b; transition: translate .3s {SPRING}; }}
+    css = f'''{_base(b, "min-height: 50px; padding: 2.5px; border-radius: 999px; background: #dfe3e9; color: #1b1d22; box-shadow: 0 0 0 1px #aeb4bf, 0 1px 2px #1b1d2226, 0 10px 20px -10px #1b1d2259; transition: box-shadow .25s, scale .15s;")}
+.{b}__edge {{ position: absolute; z-index: -1; inset: 0; border-radius: 999px; overflow: hidden; }}
+.{b}__edge::before {{ content: ""; position: absolute; inset-inline: 0; top: 50%; aspect-ratio: 1; translate: 0 -50%; background: conic-gradient(from 70deg, #f4f6f8 0 8%, #23262e 15% 29%, #ff5a3c 32%, #ffd84a 34%, #36c6ff 36%, #f4f6f8 39% 58%, #23262e 65% 79%, #36c6ff 82%, #ffd84a 84%, #ff5a3c 86%, #f4f6f8 89%); transition: rotate 1.1s {EASE}; }}
+.{b}__face {{ display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; padding-inline: 23px 25px; border-radius: 999px; background: linear-gradient(#ffffff, #f1f3f6); color: #1b1d22; font-size: 15px; box-shadow: inset 0 -4px 7px -3px #c9ced7, inset 0 1px 0 #ffffff; transition: box-shadow .15s; }}
+.{b}__icon {{ color: #4d525d; overflow: visible; }}
+.{b}__up {{ transition: translate .3s {SPRING}; }}
+.{b}:hover:not(:disabled) {{ box-shadow: 0 0 0 1px #9aa1ad, 0 2px 4px #1b1d2226, 0 14px 26px -10px #1b1d2266; }}
 .{b}:hover:not(:disabled) .{b}__edge::before {{ rotate: 180deg; }}
-.{b}:hover:not(:disabled) .{b}__icon {{ translate: 0 -2px; }}
-.{b}:active:not(:disabled) .{b}__face {{ box-shadow: inset 0 2px 5px #aab0bb; }}
-.{b}:active:not(:disabled) .{b}__icon {{ translate: 0 0; }}
+.{b}:hover:not(:disabled) .{b}__up {{ translate: 0 -2.5px; }}
+.{b}:active:not(:disabled) {{ scale: .98; box-shadow: 0 0 0 1px #9aa1ad, 0 1px 2px #1b1d2233; }}
+.{b}:active:not(:disabled) .{b}__face {{ box-shadow: inset 0 2px 5px #b4bac5; }}
+.{b}:active:not(:disabled) .{b}__up {{ translate: 0 0; }}
 @media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}__edge {{ display: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__edge::before, .{b}__icon, .{b}__face {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__edge::before {{ rotate: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ translate: 0 0; }} }}'''
-    css = css.replace(" transition: margin .15s, min-height .15s, padding .15s;", " transition: box-shadow .15s;")
+@media (prefers-reduced-motion: reduce) {{ .{b}, .{b}__edge::before, .{b}__up, .{b}__face {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__edge::before {{ rotate: none; }} .{b}:hover:not(:disabled) .{b}__up {{ translate: 0 0; }} .{b}:active:not(:disabled) {{ scale: none; }} }}'''
     return _done("crystal", "Crystal", ["glass", "refraction", "upload", "hover"], html, css,
-                 "A polished piece of clear glass sitting in a groove. Its cut edge bends the light into black, white and two small "
-                 "splits of colour; hovering turns that light halfway round the edge. The face stays white, so the label is always "
-                 "dark on light.")
+                 "A polished piece of clear glass with nothing behind it. Its cut edge bends the light into black, white and two small "
+                 "splits of colour; hovering turns that light halfway round the edge and lifts the arrow out of the cloud. The face "
+                 "stays white, so the label is always dark on light.")
 
 
 def _gel():

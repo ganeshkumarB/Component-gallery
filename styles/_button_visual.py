@@ -49,52 +49,58 @@ def _gradient():
 
 def _aurora():
     b = "btn-aurora"
-    html = f'<button class="{b}" type="button">{_svg(SPARK, b + "__icon", 16, "currentColor")}Generate</button>'
-    css = f'''{_base(b, "min-height: 50px; padding-inline: 27px; border-radius: 999px; background: #05070d; color: #ffffff;")}
-.{b}::before {{ content: ""; position: absolute; z-index: -2; inset: -3px; border-radius: inherit; background: linear-gradient(90deg, #0fb5c9, #1c6fe0, #ff7a59, #0fb5c9) 0 0 / 300% 100%; filter: blur(12px); opacity: .4; transition: opacity .3s, inset .3s, background-position 1.6s {EASE}; }}
-.{b}::after {{ content: ""; position: absolute; z-index: -1; inset: 0; box-sizing: border-box; border: 5px solid #05070d; border-radius: inherit; background: radial-gradient(40% 90% at 50% 110%, #1fc7b6cc, #1fc7b600) 20% 0 / 200% 100%, radial-gradient(34% 110% at 50% 0, #2f7bff, #2f7bff00) 80% 0 / 220% 100%, #0b2f66; background-clip: padding-box; box-shadow: inset 0 0 0 5px #05070d, inset 0 0 9px 5px #bfeaff99; transition: background-position 1.6s {EASE}; }}
-.{b}__icon {{ color: #c9f7ff; transition: rotate .6s {EASE}; }}
-.{b}:hover:not(:disabled)::before {{ opacity: .85; inset: -6px; background-position: 100% 0; }}
-.{b}:hover:not(:disabled)::after {{ background-position: 90% 0, 10% 0, 0 0; }}
-.{b}:hover:not(:disabled) .{b}__icon {{ rotate: 90deg; }}
+    html = f'<button class="{b}" type="button">{_svg("<path d=" + chr(34) + "M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z" + chr(34) + "/>", b + "__icon", 18, "currentColor")}Generate</button>'
+    css = f'''{_base(b, "min-height: 50px; padding-inline: 24px 28px; border-radius: 999px; background: #0a4a8f; color: #ffffff; font-size: 15px;")}
+.{b}::before {{ content: ""; position: absolute; z-index: -2; inset: 8px 10px -5px; border-radius: inherit; background: linear-gradient(90deg, #1657c9, #0b87a6 55%, #0b8f74); filter: blur(12px); opacity: .5; transition: opacity .3s, inset .3s {EASE}; }}
+.{b}::after {{ content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(60% 90% at 50% -30%, #ffffff40, #ffffff00) no-repeat, linear-gradient(100deg, #1746b5, #0a5f9e 25%, #08706f 50%, #0a5f9e 75%, #1746b5) 0 0 / 200% 100%; box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 0 #ffffff66, inset 0 -8px 14px -8px #7ef0d680; transition: background-position 1.1s {EASE}; }}
+.{b}__icon {{ color: #d5fbff; transition: rotate .6s {EASE}, scale .6s {EASE}; }}
+.{b}:hover:not(:disabled)::before {{ opacity: .8; inset: 6px 4px -10px; }}
+.{b}:hover:not(:disabled)::after {{ background-position: 0 0, 100% 0; }}
+.{b}:hover:not(:disabled) .{b}__icon {{ rotate: 90deg; scale: 1.15; }}
 .{b}:active:not(:disabled) {{ scale: .98; }}
-.{b}:active:not(:disabled)::before {{ opacity: .3; inset: -2px; }}
+.{b}:active:not(:disabled)::before {{ opacity: .35; inset: 10px 14px -2px; }}
 @media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::before, .{b}::after {{ display: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}::after, .{b}__icon {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ rotate: none; }} }}'''
-    return _done("aurora", "Aurora glow", ["glow", "dark", "ai", "hover"], html, css,
-                 "Northern lights inside a black ring: teal and blue drift across a deep blue face, with a thin rim of light where the "
-                 "colour meets the ring and a soft glow outside. Hovering slides the colours along and widens the glow; pressing pulls "
-                 "it back in. The face stays deep enough for white text all the way across.")
+@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}::after, .{b}__icon {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ rotate: none; scale: none; }} .{b}:active:not(:disabled) {{ scale: none; }} }}'''
+    return _done("aurora", "Aurora glow", ["glow", "ai", "blue", "hover"], html, css,
+                 "Northern lights in one clean surface: deep blue runs into teal, with a line of light along the top and a soft glow "
+                 "underneath. Hovering lets the colours drift across, widens the glow and turns the spark; pressing pulls the glow back "
+                 "in. Every colour is deep enough for white text.")
 
 
 def _neon():
     b = "btn-neon"
     html = f'<button class="{b}" type="button">Join the beta</button>'
-    css = f'''{_base(b, "border-radius: 8px; background: #0a0a12; color: #67e8f9; box-shadow: inset 0 0 0 1.5px #22d3ee, 0 0 0 0 #22d3ee; text-shadow: 0 0 8px #0e7490; letter-spacing: .02em; transition: box-shadow .25s, background-color .25s, color .25s;")}
-.{b}:hover:not(:disabled) {{ background: #083344; color: #ecfeff; box-shadow: inset 0 0 0 1.5px #67e8f9, 0 0 18px -2px #22d3ee, 0 0 42px -8px #22d3ee; animation: {b}-on .35s steps(1, end) 1; }}
-.{b}:active:not(:disabled) {{ background: #0a0a12; box-shadow: inset 0 0 0 1.5px #22d3ee, 0 0 8px -2px #22d3ee; scale: .98; }}
-@keyframes {b}-on {{ 0% {{ opacity: .55; }} 20% {{ opacity: 1; }} 40% {{ opacity: .7; }} 60% {{ opacity: 1; }} }}
-@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b} {{ transition: none; }} .{b}:hover:not(:disabled) {{ animation: none; }} }}'''
-    return _done("neon", "Neon", ["neon", "dark", "glow", "hover"], html, css,
-                 "A dark button with a cyan tube for an edge. Hovering switches the sign on: one short flicker, then a steady glow. "
-                 "The glow is decoration only; the cyan label on the dark face carries the contrast in both themes.")
+    css = f'''{_base(b, "min-height: 54px; padding-inline: 32px; border-radius: 16px; background: #0b0d14 radial-gradient(75% 100% at 50% 50%, #123040, #0b0d14); color: #e9fdff; font-size: 15px; letter-spacing: .02em; text-shadow: 0 0 6px #22d3ee, 0 0 16px #0ea5c6; box-shadow: inset 0 1px 0 #ffffff1f, 0 0 0 1px #05060a, 0 10px 22px -12px #0b0d14; transition: text-shadow .25s, box-shadow .25s, scale .15s;")}
+.{b}::before {{ content: ""; position: absolute; z-index: -1; inset: 6px; box-sizing: border-box; border: 2px solid #ffc9cf; border-radius: 10px; box-shadow: 0 0 3px #ff4d67, 0 0 9px #ff2f4fb3, inset 0 0 3px #ff4d67, inset 0 0 9px #ff2f4fb3; opacity: .8; transition: opacity .25s, box-shadow .25s; }}
+.{b}:hover:not(:disabled) {{ text-shadow: 0 0 5px #67e8f9, 0 0 14px #22d3ee, 0 0 26px #22d3ee; box-shadow: inset 0 1px 0 #ffffff1f, 0 0 0 1px #05060a, 0 10px 30px -8px #ff2f4f99; }}
+.{b}:hover:not(:disabled)::before {{ opacity: 1; box-shadow: 0 0 4px #ff4d67, 0 0 16px #ff2f4f, inset 0 0 4px #ff4d67, inset 0 0 16px #ff2f4fcc; animation: {b}-on .4s steps(1, end) 1; }}
+.{b}:active:not(:disabled) {{ scale: .98; text-shadow: 0 0 4px #0ea5c6; }}
+.{b}:active:not(:disabled)::before {{ opacity: .55; }}
+@keyframes {b}-on {{ 0% {{ opacity: .4; }} 25% {{ opacity: 1; }} 45% {{ opacity: .6; }} 65% {{ opacity: 1; }} }}
+@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; text-shadow: none; }} .{b}::before {{ display: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .{b}, .{b}::before {{ transition: none; }} .{b}:hover:not(:disabled)::before {{ animation: none; }} .{b}:active:not(:disabled) {{ scale: none; }} }}'''
+    return _done("neon", "Neon", ["neon", "dark", "sign", "hover"], html, css,
+                 "A small neon sign: a dark plate, a red tube bent around it and letters lit from inside in cyan. The tube has a pale, hot "
+                 "core and its glow falls on the plate. Hovering switches it to full: one short flicker of the tube, then steady. The "
+                 "letters are almost white, so they stay readable with the glow removed.")
 
 
 def _holo():
     b = "btn-holo"
-    html = f'<button class="{b}" type="button">Claim your pass</button>'
-    css = f'''{_base(b, "border-radius: 12px; overflow: hidden; background: #c4b5fd; color: #111318; box-shadow: inset 0 0 0 1px #7c6fd6, inset 0 1px 0 1px #ffffff;")}
-.{b}::before {{ content: ""; position: absolute; z-index: -1; inset: 1px; border-radius: 11px; background: linear-gradient(115deg, #a5f3fc, #c4b5fd 25%, #fbcfe8 50%, #fde68a 75%, #a5f3fc) 0 0 / 300% 100%; transition: background-position .9s {EASE}; }}
-.{b}::after {{ content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; background: linear-gradient(100deg, #fff0, #ffffffb3, #fff0); translate: -160% 0; transition: translate .7s {EASE}; pointer-events: none; }}
-.{b}:hover:not(:disabled)::before {{ background-position: 100% 0; }}
-.{b}:hover:not(:disabled)::after {{ translate: 320% 0; }}
-.{b}:active:not(:disabled) {{ scale: .98; }}
-@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::after {{ display: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}::after {{ transition: none; }} .{b}:hover:not(:disabled)::after {{ translate: -160% 0; }} }}'''
+    html = f'<button class="{b}" type="button"><span class="{b}__seal" aria-hidden="true"></span>Claim your pass</button>'
+    css = f'''{_base(b, "min-height: 50px; padding-inline: 14px 24px; gap: 12px; border-radius: 14px; background: #e6ecef; color: #111318; font-size: 15px; box-shadow: 0 0 0 1px #6d7f88, 0 1px 2px #11131833, 0 12px 22px -14px #0d6b78; transition: box-shadow .25s, translate .25s " + EASE + ";")}
+.{b}::before {{ content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: repeating-linear-gradient(115deg, #ffffff00 0 5px, #ffffff80 5px 6px), linear-gradient(115deg, #f3f6f7 8%, #a9ecdf 20%, #f7f3a6 29%, #ffc9ae 37%, #f3f6f7 48%, #a5dcfb 60%, #a9ecdf 69%, #f7f3a6 77%, #f3f6f7 90%) 0 0 / 220% 100%; box-shadow: inset 0 0 0 1px #ffffffcc, inset 0 1px 0 1px #ffffff; transition: background-position 1s {EASE}; }}
+.{b}__seal {{ flex: none; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #ffffff 0 3px, #ffffff00 3.5px 7px, #ffffffb3 7.5px 8px, #ffffff00 8.500px), conic-gradient(#12b5a5, #f2d43c, #ff8a5c, #38a9f0, #12b5a5, #f2d43c, #ff8a5c, #38a9f0, #12b5a5); box-shadow: 0 0 0 1px #11131866, inset 0 0 0 2px #ffffff99; transition: rotate 1s {EASE}; }}
+.{b}:hover:not(:disabled) {{ translate: 0 -1px; box-shadow: 0 0 0 1px #5a6b74, 0 2px 4px #11131826, 0 16px 26px -12px #0d6b78; }}
+.{b}:hover:not(:disabled)::before {{ background-position: 0 0, 100% 0; }}
+.{b}:hover:not(:disabled) .{b}__seal {{ rotate: 180deg; }}
+.{b}:active:not(:disabled) {{ translate: 0 1px; box-shadow: 0 0 0 1px #5a6b74, 0 1px 2px #11131833; }}
+@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::before {{ display: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .{b}, .{b}::before, .{b}__seal {{ transition: none; }} .{b}:hover:not(:disabled), .{b}:active:not(:disabled) {{ translate: none; }} .{b}:hover:not(:disabled) .{b}__seal {{ rotate: none; }} }}'''
     return _done("holo", "Holographic", ["holographic", "iridescent", "foil", "hover"], html, css,
-                 "Pastel foil: the colours shift as the pointer arrives and a band of light crosses the face once, the way a "
-                 "holographic sticker changes when it is tilted. Dark text on every stop of the foil.")
+                 "Silver foil with a security seal, like a printed event pass. Bands of mint, yellow, peach and sky run across fine "
+                 "engraved lines; hovering slides them along and turns the seal, the way a hologram changes when it is tilted. Dark "
+                 "text passes on every band.")
 
 
 def _chrome():

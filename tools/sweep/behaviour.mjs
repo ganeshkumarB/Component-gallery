@@ -656,6 +656,48 @@ const CASES = {
     return out;
   },
 
+  // 0.49.3: the open style's tools. The toolbar is one row on a desktop, the settings are tabs with one panel showing, Text is
+  // there only when the style has words, every format in More draws code and takes the focus, Esc closes a menu and not the
+  // style, and on a phone no menu leaves the screen. Asked of a look with a model and of a fixed style.
+  async "inspector-tools"(pg, b) {
+    const out = [], wide = await b.page({ w: 1440, h: 900, allStates: false }), phone = await b.page({ w: 390, h: 844, allStates: false });
+    const open = `const W = ms => new Promise(r => setTimeout(r, ms)), I = UG.inspect, q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], on = e => !!e && e.getClientRects().length > 0;
+      const key = (el, k) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+      const L = Object.keys(I.looks || {}).filter(id => !(I.free || {})[id])[0], F = Object.keys(I.free || {})[0], ids = [L && "look-" + L, F && "style-" + F].filter(Boolean), bad = [];`;
+    try {
+      for (const slug of SLUGS()) {
+        await wide.goto(BASE + slug + "/index.html", 150);
+        const a = await wide.evaluate(`(async () => { ${open}
+          for (const id of ids) { location.hash = id; await W(120); const no = t => bad.push(id + ": " + t);
+            if (!on(q("[data-insp]"))) { no("did not open"); continue; }
+            const bar = q(".insp__bar"), br = bar.getBoundingClientRect(); if (br.height > 66) no("toolbar is " + Math.round(br.height) + "px tall");
+            if (qa(".insp__bar *").some(e => on(e) && !e.closest(".imenu__pop") && e.getBoundingClientRect().right > br.right + 1)) no("toolbar runs past its edge");
+            q('[data-ptab="setup"]').click(); q('[data-ptab="setup"]').focus();
+            const T = qa("[data-ptab]").filter(on), words = !q("[data-insp-text]").hidden;
+            if (T.some(t => t.dataset.ptab === "text") !== words) no("Text tab and the style's words disagree");
+            for (let i = 0; i < T.length; i++) { const P = qa("[data-pp]").filter(on), t = T[i];
+              if (P.length !== 1 || P[0].id !== t.getAttribute("aria-controls") || t.getAttribute("aria-selected") !== "true" || document.activeElement !== t) no(t.dataset.ptab + " tab shows " + P.map(p => p.dataset.pp).join());
+              else if (P[0].getBoundingClientRect().height < 60) no(t.dataset.ptab + " panel is empty");
+              key(t, "ArrowRight"); }
+            if (document.activeElement !== T[0]) no("the arrows don't come round to Setup");
+            const more = q(".insp__codebar .imenu");
+            for (const p of qa("[data-lang-pick]")) { more.open = true; p.focus(); p.click(); const k = p.dataset.langPick, sel = qa(".insp__tabs [role=tab][aria-selected=true]");
+              if (more.open || sel.length !== 1 || sel[0].dataset.lang !== k || !on(sel[0]) || document.activeElement !== sel[0] || !q("[data-insp-code]").textContent.trim() || qa(".insp__tabs [role=tab]").filter(on).length !== 5) no("More, " + k); }
+            for (const m of qa("[data-insp] .imenu")) { m.open = true; const s = m.querySelector("summary"), c = m.querySelector("button, select"); c.focus(); key(c, "Escape");
+              if (m.open || document.activeElement !== s || !on(q("[data-insp]"))) no("Esc in " + s.textContent.trim()); }
+          } return bad; })()`, true);
+        await phone.goto(BASE + slug + "/index.html", 150);
+        const c = await phone.evaluate(`(async () => { ${open}
+          for (const id of ids) { location.hash = id; await W(120);
+            for (const m of qa("[data-insp] .imenu")) { m.open = true; const r = m.querySelector(".imenu__pop").getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth || !r.width) bad.push(id + ": a menu leaves the phone's screen"); m.open = false; }
+            if (document.documentElement.scrollWidth > innerWidth) bad.push(id + ": the phone page scrolls sideways"); } return bad; })()`, true);
+        const bad = [...(a || ["no answer"]), ...(c || ["no answer on the phone"])];
+        out.push({ look: slug, pass: !bad.length, detail: bad.length ? bad.length + ": " + bad.slice(0, 3).join("; ") : "toolbar, 4 tabs, 8 formats, 3 menus" });
+      }
+    } finally { await wide.close(); await phone.close(); }
+    return out;
+  },
+
   // 0.48.0: with reduced motion asked for, no part of a copied look slides, grows, turns or runs an animation (colours may still
   // fade where a look's own rule keeps that). The browser is asked, not the text: a rule that loses to a more specific state
   // passes a search for "prefers-reduced-motion" and still moves. MEANT: the movement shows how long to hold.

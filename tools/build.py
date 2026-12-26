@@ -311,6 +311,7 @@ def head(title, description, rel, extra_css="", canonical=""):
 {f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''}
 <link rel="icon" href="{rel}assets/favicon.svg" type="image/svg+xml">
 <script>(function(){{document.documentElement.classList.add("ug-js");try{{var t=localStorage.getItem("ug-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+<script src="{rel}assets/gate/gate.js?v={VER}" data-world="2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
@@ -458,6 +459,7 @@ def sidebar(rel, comps, current=None, own=()):
            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download the kit</span></a>'
            f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
            f'<div class="side__out">'
+           f'<a class="top__home" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
     mine = side_own(rel, current, own)
@@ -468,6 +470,7 @@ def sidebar(rel, comps, current=None, own=()):
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">
+    <a class="nav__worlds nav__wide" href="https://ganeshuxcraft.in/?w=2"><img src="{rel}assets/clay/worlds.webp" width="104" height="104" alt="">All worlds</a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
     <a class="side__btn nav__wide" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">{ico("github")}</a>

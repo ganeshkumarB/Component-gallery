@@ -78,13 +78,6 @@
     var d = vars(), s = window.UG && UG.styles && UG.styles[(insp.querySelector('[name="insp-look"]') || {}).value];
     styleEl.textContent = (d.length ? SCOPE + " { " + d.join("; ") + "; }\n" : "") + (s && state.motion ? motion(roots(s.html), true) : "");
     $("[data-twk-reset]").hidden = !active();
-    var warn = $("[data-twk-warn]"), msg = "";
-    if (state.accent) {
-      var bg = getComputedStyle(canvas).getPropertyValue("--bg").trim() || "#ffffff", r = ratio(state.accent, bg);
-      if (r < 3) msg = "Hard to see here: " + r.toFixed(1) + ":1 against the background. Controls need 3:1, text 4.5:1.";
-      else if (r < 4.5) msg = "Fine for fills, low for text: " + r.toFixed(1) + ":1 against the background. Text needs 4.5:1.";
-    }
-    warn.textContent = msg; warn.hidden = !msg;
   }
   function sync() {
     $$("[data-twk-accent]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-twk-accent") === state.accent)); });

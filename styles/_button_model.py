@@ -36,8 +36,8 @@ NOT = ':not(:disabled):not([aria-disabled="true"])'
 LOOKS = [
     dict(id="solid", name="Solid", family="Solid", radius="8px",
          box="background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000);",
-         hover="background: color-mix(in srgb, var(--_t) 86%, var(--bg, #fff));",
-         active="background: color-mix(in srgb, var(--_t) 74%, var(--bg, #fff));",
+         hover="background: color-mix(in srgb, var(--_t) 86%, var(--_to, var(--bg, #fff)));",
+         active="background: color-mix(in srgb, var(--_t) 74%, var(--_to, var(--bg, #fff)));",
          note="The primary action. Neutral reads as ink on light and as paper on dark; use one Solid accent button per view."),
     dict(id="soft", name="Soft", family="Soft", radius="8px",
          box="background: color-mix(in srgb, var(--_t) 10%, transparent); color: var(--_ink);",
@@ -61,8 +61,8 @@ LOOKS = [
          note="Friendly and marketing-led: invitations, onboarding, empty states. Lifts 1px on hover; still under reduced motion."),
     dict(id="mono", name="Mono", family="Developer", radius="4px", mono=True,
          box="background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000);",
-         hover="background: color-mix(in srgb, var(--_t) 84%, var(--bg, #fff));",
-         active="background: color-mix(in srgb, var(--_t) 72%, var(--bg, #fff));",
+         hover="background: color-mix(in srgb, var(--_t) 84%, var(--_to, var(--bg, #fff)));",
+         active="background: color-mix(in srgb, var(--_t) 72%, var(--_to, var(--bg, #fff)));",
          note="Monospace capitals for developer tools and admin consoles: Export CSV, Run, Deploy."),
     dict(id="brutalist", name="Brutalist", family="Depth", radius="0", vars="--_t: #ffd60a; --_on: #111318; --_ink: #111318;",
          box="border: 2px solid var(--fg, #111318); background: var(--_t); color: var(--_on); box-shadow: 4px 4px 0 var(--fg, #111318); font-weight: 700;",
@@ -89,7 +89,7 @@ def look_css(L):
         f".{c} {{ --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318)); {L.get('vars', '')} position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px {pad}px; border: 0; border-radius: {L['radius']}; {font} text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; {L['box']} }}",
         # tones: the private properties every look reads
         f".{c}--accent {{ --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }}",
-        f".{c}--danger {{ --_t: {DANGER}; --_on: #fff; --_ink: color-mix(in srgb, {DANGER} 65%, var(--fg, #111318)); }}",
+        f".{c}--danger {{ --_t: {DANGER}; --_on: #fff; --_to: #111318; --_ink: color-mix(in srgb, {DANGER} 65%, var(--fg, #111318)); }}",  # --_to: white words, so its hover and press go darker, never paler
         f".{c}:hover{NOT} {{ {L['hover']} }}",
         f".{c}:active{NOT} {{ {L['active']} }}",
         f".{c}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; {L.get('focus', '')} }}",

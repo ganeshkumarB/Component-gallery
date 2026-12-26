@@ -130,7 +130,8 @@ LOOKS = [
         # the yellow pressed row and button keep a dark ink in every theme
         ".{c}__item:has(.{c}__link:active) { --_fg: #111318; --_muted: #3d3d3d; }",
         ".{c}__item:has(.{c}__link:active) .{c}__dot { background: #111318; }",
-        ".{c}__btn:active:not(:disabled) { color: #111318; }"],
+        ".{c}__btn:not(.{c}__btn--primary):active:not(:disabled) { color: #111318; }",
+        ".{c}__btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 82%, var(--bg, #ffffff)); }"],
      note="Its own cream panel, 2px frame, hard shadow and a black header bar, with yellow day strips: for playful products and internal tools with a voice."),
 ]
 FAMILIES = ["Panel", "Page", "Feed", "Surface", "Minimal", "Contained", "Playful"]
@@ -195,8 +196,8 @@ def look_css(L):
         f".{c}__btn:active:not(:disabled) {{ background: var(--_press); }}",
         f".{c}__btn:disabled {{ opacity: .5; cursor: not-allowed; }}",
         f".{c}__btn--primary {{ border-color: var(--_acc); background: var(--_acc); color: var(--_onacc); }}",
-        f".{c}__btn--primary:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 86%, #000); }}",
-        f".{c}__btn--primary:active:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 76%, #000); }}",
+        f".{c}__btn--primary:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 86%, var(--fg, #111318)); }}",
+        f".{c}__btn--primary:active:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 76%, var(--fg, #111318)); }}",
         # day groups and rows; one link per row, stretched over it, the buttons above it
         f".{c}__day {{ margin: 0; padding: calc(8px * var(--_k)) var(--_px) calc(4px * var(--_k)); color: var(--_muted); font-size: 12px; font-weight: 600; line-height: 16px; }}",
         f".{c}__list {{ margin: 0; padding: 0; list-style: none; container-type: inline-size; }}",

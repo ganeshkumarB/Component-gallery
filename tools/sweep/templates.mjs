@@ -8,22 +8,19 @@
 // placeholder, repeat no id, show one title for each pane, fit the width, and mark its own place in the list beside it.
 // Journeys: each module is used from start to end with a real pointer and keyboard, through at least one thing going
 // wrong, in each layout. After every journey the focus must still be on something.
-import { execFileSync } from "node:child_process";
-import { join } from "node:path";
-import { args, browser, serve, sleep, ROOT } from "./lib.mjs";
+import { args, browser, serve, sleep, MODULES as modules } from "./lib.mjs";
 
 const A = args(), ONLY = A.only ? String(A.only).split(",") : null;
-const MODULES = JSON.parse(execFileSync("python3", ["-c", "import json, tpl; print(json.dumps([dict(id=m['id'], layouts=[l[0] for l in m['layouts']], scenes=[s[0] for s in m['steps'] + m['states']], home=m.get('home')) for m in tpl.MODULES]))"], { cwd: join(ROOT, "tools"), encoding: "utf8" }))
-  .filter(m => !ONLY || ONLY.includes(m.id));
-const FILES = MODULES.flatMap(m => m.layouts.map((l, i) => ({ ...m, layout: l, file: m.id + (i ? "-" + l : "") + ".html" })));
+const MODULES = modules().filter(m => !ONLY || ONLY.includes(m.id));
+const FILES = MODULES.flatMap(m => m.files.map(f => ({ ...m, file: f + ".html" })));
 
 // A journey: the scene it starts from, then what is done and what must follow. "click X" finds the button, link, box or
-// field with that name (in the open dialog, if there is one; "A || B" takes whichever the layout has); "fill #id text" types; "see X" waits for words on screen.
+// field with that name (in the open dialog, if there is one; "A || B" takes whichever the layout has); "fill #id text" types; "focus css" moves the focus; "see X" waits for words on screen.
 const J = {
   "sign-in": [["signin", "fill #in-email priya@example.com", "fill #in-pass guess", "click Sign in", "see don't match", "click Forgot password?", "see Forgot your password?", "fill #fo-email priya@example.com", "click Email me a code", "see code"]],
   start: [["workspace", "click Continue", "see !", "fill #ws-name Harbour Crew", "click Continue", "see taken", "fill #ws-url kelp-crew", "click Continue", "see Who works with you?", "click Skip for now", "see Add the first task", "click Back", "see Who works with you?"]],
   records: [["list", "click INV-2058 || Halcyon Health", "see Mark as paid", "back", "see New invoice"], ["list", "click New invoice", "see Cancel", "click Cancel", "see New invoice"], ["list", "fill [type=search] zzzz", "see Clear"]],
-  dashboard: [["today", "click 30 days", "see 597 in 30 days", "click Show as table", "see Show as chart"], ["today", "click Tuesday 17 March, 24 visits", "see Tuesday 17 March"]],
+  dashboard: [["today", "click 30 days", "see 597 in 30 days", "focus [data-chart]", "key ArrowLeft", "see Monday 16 March", "key Enter", "see Monday 16 March", "back", "click 30 days", "click Show as table", "click Sunday 8 March", "see Sunday 8 March"], ["today", "click Tuesday 17 March, 24 visits", "see Tuesday 17 March"]],
   chat: [["list", "click Theo Grant", "fill #write-msg On my way", "click Send", "see On my way", "gone Sending"]],
   settings: [["view", "fill #s-name ", "click Save", "see !", "fill #s-name Harbour Crew", "click Save", "gone Save changes"]],
   team: [["list", "click Invite people", "click Send invite", "see !", "fill #invite-email kim@example.com", "click Send invite", "see kim@example.com"], ["list", "click Remove Sam Ortiz", "see Remove", "key Escape", "see Sam Ortiz"]],
@@ -61,6 +58,7 @@ async function journey(pg, base, f, steps) {
     if (verb === "click") { ok = await until(pg, `!!${named(rest)}`, 2500); if (ok) { await sleep(320); await pg.evaluate(`${named(rest)}.scrollIntoView({ block: "center" })`); await sleep(120); await pg.click(named(rest)); } }
     else if (verb === "fill") { const [sel, ...t] = r, q = `document.querySelector(${JSON.stringify(sel)})`, v = t.join(" "); ok = await until(pg, `!!${q}`); if (ok) { await sleep(300); await pg.click(q); await pg.evaluate(`(() => { const e = ${q}; e.focus(); if (/time|date/.test(e.type)) { e.value = ${JSON.stringify(v)}; e.dispatchEvent(new Event("input", { bubbles: true })); } else { e.select(); if (!${JSON.stringify(v)}) document.execCommand("delete"); } })()`); if (v && !/time|date/.test(await pg.evaluate(`${q}.type`))) await pg.type(v); } }
     else if (verb === "select") ok = await pg.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(r[0])}); e.value = ${JSON.stringify(r.slice(1).join(" "))}; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return !!e.value; })()`);
+    else if (verb === "focus") ok = await pg.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(rest)}); e.focus(); return document.activeElement === e; })()`);
     else if (verb === "key") await pg.key(rest);
     else if (verb === "back") { await sleep(250); await pg.evaluate("history.back()"); }
     else if (verb === "see") ok = await until(pg, rest === "!" ? BAD : `${SEEN}.includes(${JSON.stringify(rest)})`);

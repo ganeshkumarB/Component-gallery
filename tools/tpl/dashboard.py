@@ -21,7 +21,7 @@ def body(look, layout, app):
              part("stat-loading", keyed(stat(loading=True))), part("stat-empty", keyed(stat(empty=True, empty_text="{{help}}"))),
              part("stat-error", keyed(stat(error=True, error_text="Couldn't load. The rest of the page is up to date.")).replace('type="button"', 'type="button" data-act="retry-figure"'))]
     table, row = grid(look, "Visits", ["Visit", "Customer", "Status", "Crew", "Time"], ['<strong class="tpl-id">{{id}}</strong>', "{{name}}", "<span data-status></span>", '<span data-crew>{{crew}}</span>', "{{time}}"])
-    crew = '<select class="tpl-pick tpl-pick--ask" data-assign aria-label="Crew for {{name}}"><option value="">Choose a crew</option><option>Marcus Lee</option><option>Aiko Tanaka</option><option>Sam Ortiz</option></select>'
+    crew = '<label class="tpl-sr" for="crew-{{id}}">Crew for {{name}}</label><select class="tpl-pick tpl-pick--ask" data-assign id="crew-{{id}}"><option value="">Choose a crew</option><option>Marcus Lee</option><option>Aiko Tanaka</option><option>Sam Ortiz</option></select>'
     tags = [part(f"tag-{k}", look("badge", "soft", (), tone=t, labels={t: w})) for k, t, w in (("done", "success", "Done"), ("now", "info", "On site"), ("late", "danger", "Late"), ("due", "neutral", "Planned"), ("open", "warning", "No crew"))]
     feed, moves = events(look, create="{actor} added a visit", said=dict(type="comment", text="{{text}}"), changed=dict(type="change", field="{{field}}", old="{{old}}", new="{{new}}"), made=dict(type="create"))
     if layout == "map":

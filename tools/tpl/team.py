@@ -9,7 +9,7 @@ def body(look, layout, app):
     invite = f'<span {can}>' + btn(look, "Invite people", "invite", "solid", ("icon",), tone="accent", icon="plus") + "</span>"
     face = look("avatar", "soft", (), name="{{name}}", initials="{{initials}}", status_on=False)
     who = f'<div class="tpl-person">{face}<div><strong>{{{{name}}}}</strong><small>{{{{email}}}}</small></div></div>'
-    role = '<select class="tpl-pick" data-role aria-label="Role of {{name}}">' + "".join(f'<option value="{k}">{n}</option>' for k, n in ROLES) + "</select>"
+    role = '<label class="tpl-sr" for="role-{{id}}">Role of {{name}}</label><select class="tpl-pick" data-role id="role-{{id}}">' + "".join(f'<option value="{k}">{n}</option>' for k, n in ROLES) + "</select>"
     tag = lambda tone, word: look("badge", "soft", (), tone=tone, labels={tone: word})
     acts = {
         "active": f'<div class="tpl-actions tpl-actions--end" {can}>{btn(look, "Remove", "remove", "ghost", size="s", attrs=chr(97) + "ria-label=" + chr(34) + "Remove {{name}}" + chr(34))}</div>',

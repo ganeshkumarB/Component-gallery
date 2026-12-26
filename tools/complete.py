@@ -490,7 +490,6 @@ def page(comp, comps, B):
           <div class="twk__row"><label class="twk__lab" for="twk-round">Corners</label><input id="twk-round" class="twk__range" type="range" min="0" max="2" step="0.25" value="1" data-twk-round><output class="twk__out" for="twk-round" data-twk-round-out>1×</output></div>
           <div class="twk__row"><label class="twk__lab" for="twk-scale">Scale</label><input id="twk-scale" class="twk__range" type="range" min="0.8" max="1.3" step="0.05" value="1" data-twk-scale><output class="twk__out" for="twk-scale" data-twk-scale-out>100%</output></div>
           <div class="twk__row"><label class="twk__lab" for="twk-motion">Motion</label><select id="twk-motion" class="insp__select" data-twk-motion><option value="">As designed</option><option value="lift">Lift on hover</option><option value="press">Press down</option><option value="pop">Pop on hover</option><option value="glow">Glow on hover</option><option value="rise">Rise in</option></select></div>
-          <p class="twk__warn" data-twk-warn role="status" hidden></p>
           <button class="act" type="button" data-twk-reset hidden>Reset tweaks</button>
         </fieldset>
         <div class="insp__sec axl" data-ax-live data-ax-state="ok"><p class="insp__h">Accessibility <span class="axl__sum" data-ax-sum role="status"></span></p>

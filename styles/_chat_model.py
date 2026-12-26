@@ -17,6 +17,12 @@ Anatomy:  <div class="chat-{look}[ --s|--l]" [lang] [dir]>
                       [<pre __pre tabindex="0" role="group" aria-label="Code block" dir="ltr"><code>…</code></pre>]
                       [<details __long><summary __show><span __more>Show more</span><span __less>Show less</span></summary></details>]
                       [<a __file href>svg <span __fname> <span __fsize></a>] [<span __image role="img" aria-label>]
+                      [an attachment by type, in one of three states (see _att):
+                         file    <a __file __file--card href><span __ftype __ftype--pdf|doc|sheet|zip|code>PDF</span><span __fbody><span __fname><span __fsize></span></a>
+                                 loading: a <div>, with <span __bar role="progressbar"><span __barfill></span></span> and <button __fbtn> to cancel
+                                 failed:  a <div>, with <span __fsize __ferr> saying why and, when it was sent to you, <button __retry>
+                         image   <span __image[ __image--loading] role="img" aria-label>, or <div __image __image--failed> with the reason and Retry
+                         audio   <div __audio[ --loading|--failed]><button __play aria-label>svg</button><span __wave aria-hidden><i>×24</span><span __fsize __dur>0:42</span></div>]
                     </div>
                     <p __meta><time __time datetime>09:44</time> [<span __edited>Edited</span>]
                               [<span __status __status--{state}>svg <span>Read</span></span>] [<button __retry>Retry</button>]</p>
@@ -43,6 +49,8 @@ ICONS = {
     "two": '<path d="m2 12.5 4.5 4.5L15 8.5"/><path d="m13 15.5 1.5 1.5L23 8.5"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+    "play": '<path d="M8 5.5v13l10.5-6.5z"/>',
+    "x": '<path d="M6 6l12 12M18 6 6 18"/>',
     "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
 }
 STATUS_ICON = dict(sending="clock", sent="sent", delivered="two", read="two", failed="alert")
@@ -134,6 +142,21 @@ def look_css(L):
         f".{c}__file {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; box-sizing: border-box; min-height: max(24px, calc(40px * var(--_k))); margin-block-start: calc(6px * var(--_k)); padding: calc(6px * var(--_k)) calc(10px * var(--_k)); border-radius: 8px; background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); color: inherit; text-decoration: none; }} .{c}__file > svg {{ flex: none; }} .{c}__fname {{ min-width: 0; font-weight: 600; overflow-wrap: anywhere; }} .{c}__fsize {{ font-size: calc(12px * var(--_fk)); white-space: nowrap; }}",
         f".{c}__file:hover {{ background: color-mix(in srgb, var(--_bg) 78%, var(--fg, #111318)); }}",
         f".{c}__image {{ display: block; width: min(220px, 100%); aspect-ratio: 4 / 3; margin-block-start: calc(6px * var(--_k)); border-radius: 8px; box-shadow: inset 0 0 0 1px #d0d5dd; background: linear-gradient(#2f62e8, #2f62e8) 12% 30% / 26% 22% no-repeat, linear-gradient(#e8590c, #e8590c) 62% 30% / 26% 22% no-repeat, linear-gradient(#067647, #067647) 12% 78% / 26% 22% no-repeat, linear-gradient(#6941c6, #6941c6) 62% 78% / 26% 22% no-repeat, #f8f9fb; }}",
+        # an attachment by type: a card with a type tile, a name and one line of facts; while it moves, a bar and Cancel; when it fails, why
+        f".{c}__file--card {{ flex-wrap: nowrap; gap: 10px; min-width: min(240px, 100%); }} .{c}__fbody {{ display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }} .{c}__file--card .{c}__fsize {{ white-space: normal; }} .{c}__main:has(.{c}__file--card, .{c}__audio) {{ max-width: 88%; }}",
+        f".{c}__ftype {{ display: grid; flex: none; place-items: center; box-sizing: border-box; width: 36px; height: 40px; border-radius: 6px; background: var(--bg, #ffffff); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); color: var(--fg, #111318); font-size: 10px; font-weight: 700; letter-spacing: .02em; line-height: 1; }}",
+        f".{c}__ftype--pdf {{ color: var(--danger, #b42318); }} .{c}__ftype--sheet {{ color: var(--success, #067647); }} .{c}__ftype--doc {{ color: var(--accent, #2f62e8); }} .{c}__ftype--zip {{ color: var(--warning, #b54708); }}",
+        f".{c}__file--loading, .{c}__file--failed {{ cursor: default; }} .{c}__file--loading:hover {{ background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); }} .{c}__file--loading:active, .{c}__file--failed:active {{ transform: none; }}",
+        f".{c}__bar {{ display: block; height: 4px; margin-block-start: 4px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, currentColor 22%, transparent); }} .{c}__barfill {{ display: block; height: 100%; border-radius: inherit; background: currentColor; }}",
+        # a failure sits on the page colour with a danger edge, so its words reach 4.5:1 on any bubble, yours or theirs
+        f".{c} .{c}__file--failed, .{c} .{c}__audio--failed, .{c} .{c}__image--failed {{ background: var(--bg, #ffffff); box-shadow: inset 0 0 0 1px var(--danger, #b42318); color: var(--fg, #111318); }} .{c}__file--failed:hover {{ background: var(--bg, #ffffff); }}",
+        f".{c}__ferr {{ color: var(--danger, #b42318); font-weight: 600; }}",
+        f".{c}__fbtn, .{c}__play {{ display: grid; flex: none; place-items: center; box-sizing: border-box; width: max(24px, calc(32px * var(--_k))); height: max(24px, calc(32px * var(--_k))); padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); color: inherit; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__fbtn:hover, .{c}__play:hover {{ background: color-mix(in srgb, currentColor 26%, transparent); }}",
+        f".{c}__audio {{ display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-width: min(240px, 100%); min-height: max(24px, calc(44px * var(--_k))); margin-block-start: calc(6px * var(--_k)); padding: calc(6px * var(--_k)) calc(10px * var(--_k)); border-radius: 8px; background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); }} .{c}__audio > svg {{ flex: none; color: var(--danger, #b42318); }} .{c}__audio--failed {{ flex-wrap: wrap; }}",
+        f".{c}__wave {{ display: flex; flex: 1 1 auto; align-items: center; gap: 2px; height: 24px; min-width: 0; overflow: hidden; }} .{c}__wave > i {{ flex: 0 0 3px; height: 35%; border-radius: 2px; background: currentColor; opacity: .7; }} .{c}__wave > i:nth-child(3n + 1) {{ height: 70%; }} .{c}__wave > i:nth-child(4n + 2) {{ height: 100%; }} .{c}__wave > i:nth-child(5n) {{ height: 50%; }} .{c}__audio--loading .{c}__wave > i {{ opacity: .3; }}",
+        f".{c}__image--loading, .{c}__image--failed {{ display: grid; place-items: center; align-content: center; gap: 6px; box-sizing: border-box; padding: 12px; box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); text-align: center; }} .{c}__image--failed > svg {{ color: var(--danger, #b42318); }}",
+        f".{c}__spin {{ box-sizing: border-box; width: 24px; height: 24px; border: 3px solid color-mix(in srgb, currentColor 22%, transparent); border-block-start-color: currentColor; border-radius: 50%; animation: {c}-spin .9s linear infinite; }} @keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         # time, edited and delivery status, under the bubble
         f".{c}__meta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: calc(2px * var(--_k)) 0 0; padding-inline: 2px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }} .{c}__time {{ font-variant-numeric: tabular-nums; white-space: nowrap; }} .{c}__edited {{ font-style: italic; }}",
         f".{c}__status {{ display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }} .{c}__status > svg {{ flex: none; }} .{c}__status--read > svg {{ color: var(--accent, #2f62e8); }} .{c}__status--sending {{ font-style: italic; }} .{c}__status--failed {{ color: var(--danger, #b42318); font-weight: 600; }}",
@@ -149,6 +172,7 @@ def look_css(L):
         f".{c}__act {{ display: grid; place-items: center; box-sizing: border-box; width: max(24px, calc(28px * var(--_k))); height: max(24px, calc(28px * var(--_k))); padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }} .{c}:dir(rtl) .{c}__act--reply > svg {{ transform: scaleX(-1); }}",
         f".{c}__act:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__act:active, .{c}__reaction:active, .{c}__retry:active, .{c}__file:active {{ transform: translateY(1px); }}",
+        f".{c}__fbtn:focus-visible, .{c}__play:focus-visible {{ outline: 2px solid currentColor; outline-offset: 2px; }} .{c}__play:disabled, .{c}__fbtn:disabled {{ opacity: .5; cursor: not-allowed; }}",
         f".{c}__act--react:focus-visible, .{c}__act--reply:focus-visible, .{c}__act--more:focus-visible, .{c}__reaction:focus-visible, .{c}__retry:focus-visible, .{c}__bubble:focus-visible {{ {ring} }}",
         f".{c}__file:focus-visible, .{c}__link:focus-visible, .{c}__show:focus-visible, .{c}__pre:focus-visible {{ outline: 2px solid currentColor; outline-offset: 2px; }}",
         f".{c}__act:disabled, .{c}__reaction:disabled, .{c}__retry:disabled {{ opacity: .5; cursor: not-allowed; }}",
@@ -158,12 +182,12 @@ def look_css(L):
         f"@keyframes {c}-dot {{ 0%, 60%, 100% {{ opacity: .45; transform: none; }} 30% {{ opacity: 1; transform: translateY(-3px); }} }}",
         f".{c}__day, .{c}__unread {{ display: flex; align-items: center; gap: 12px; margin-block: calc(10px * var(--_k)) calc(2px * var(--_k)); color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 16px; }} .{c}__day::before, .{c}__day::after, .{c}__unread::after {{ content: \"\"; flex: 1 1 0; border-block-start: 1px solid var(--line, #e5e7eb); }}",
         f".{c}__dayname {{ margin: 0; font: inherit; }} .{c}__unread {{ color: var(--accent, #2f62e8); }} .{c}__unread::after {{ border-color: var(--accent, #2f62e8); }}",
-        f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }} .{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }} .{c}--l .{c}__act {{ width: 44px; height: 44px; }} .{c}--l .{c}__reaction, .{c}--l .{c}__retry, .{c}--l .{c}__show, .{c}--l .{c}__file {{ min-height: 44px; }}",
+        f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }} .{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }} .{c}--l .{c}__act {{ width: 44px; height: 44px; }} .{c}--l .{c}__reaction, .{c}--l .{c}__retry, .{c}--l .{c}__show, .{c}--l .{c}__file {{ min-height: 44px; }} .{c}--l .{c}__fbtn, .{c}--l .{c}__play {{ width: 44px; height: 44px; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [
-        f"@media (prefers-reduced-motion: reduce) {{ .{c}__dot {{ animation: none; opacity: .5; }} .{c}__dot:nth-child(2) {{ opacity: .75; }} .{c}__dot:nth-child(3) {{ opacity: 1; }} .{c}__actions, .{c}__act, .{c}__reaction {{ transition: none; }} .{c}__act:active, .{c}__reaction:active, .{c}__retry:active, .{c}__file:active {{ transform: none; }} }}",
-        f"@media (forced-colors: active) {{ .{c}__bubble, .{c}__actions, .{c}__reaction, .{c}__retry, .{c}__file, .{c}__quote {{ border-color: CanvasText; }} .{c}__bubble {{ border-width: max(1px, var(--_bw)); }} .{c}__row--failed .{c}__bubble {{ border-width: 3px; }} .{c}__reaction[aria-pressed=\"true\"] {{ forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }} .{c}__dot, .{c}__image {{ forced-color-adjust: none; background: CanvasText; }} .{c}__day::before, .{c}__day::after, .{c}__unread::after {{ border-color: CanvasText; }} }}",
+        f"@media (prefers-reduced-motion: reduce) {{ .{c}__dot {{ animation: none; opacity: .5; }} .{c}__dot:nth-child(2) {{ opacity: .75; }} .{c}__dot:nth-child(3) {{ opacity: 1; }} .{c}__spin {{ animation: none; }} .{c}__actions, .{c}__act, .{c}__reaction, .{c}__fbtn, .{c}__play {{ transition: none; }} .{c}__act:active, .{c}__reaction:active, .{c}__retry:active, .{c}__file:active {{ transform: none; }} }}",
+        f"@media (forced-colors: active) {{ .{c}__bubble, .{c}__actions, .{c}__reaction, .{c}__retry, .{c}__file, .{c}__quote {{ border-color: CanvasText; }} .{c}__bubble {{ border-width: max(1px, var(--_bw)); }} .{c}__row--failed .{c}__bubble {{ border-width: 3px; }} .{c}__reaction[aria-pressed=\"true\"] {{ forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }} .{c}__dot, .{c}__image {{ forced-color-adjust: none; background: CanvasText; }} .{c}__day::before, .{c}__day::after, .{c}__unread::after {{ border-color: CanvasText; }} .{c}__audio, .{c}__ftype, .{c}__fbtn, .{c}__play {{ border: 1px solid CanvasText; }} .{c}__image--loading, .{c}__image--failed {{ border: 1px solid CanvasText; background: Canvas; color: CanvasText; }} .{c}__barfill, .{c}__wave > i {{ forced-color-adjust: none; background: CanvasText; }} .{c}__bar {{ border: 1px solid CanvasText; }} }}",
     ]
     return "\n".join(lines)
 
@@ -271,6 +295,65 @@ ATTACH = [
     _msg("a2", "mine", EN, "10:41", ["And the written version:"], file=dict(name="returns-flow-v2.pdf", size="1.2 MB", to="returns-flow"), status="delivered"),
 ]
 
+
+# ---- attachments by type. Each set shows the three states one file can be in: there, on its way, and failed.
+# An attachment carries its own words (they describe one file), so a translation supplies its own sets.
+def _file(k, badge, name, note, to):
+    return dict(k=k, badge=badge, name=name, note=note, to=to)
+
+
+def _moving(k, badge, name, pct, size):
+    return dict(k=k, st="loading", badge=badge, name=name, pct=pct, note=f"Uploading · {pct}% of {size}",
+                bar=f"Uploading {name}", cancel=f"Cancel upload of {name}")
+
+
+def _broken(k, badge, name, err):
+    return dict(k=k, st="failed", badge=badge, name=name, err=err)
+
+
+def _three(pre, ready, moving, broken, says):
+    return [
+        _msg(pre + "1", "theirs", EN, "10:40", [says[0]], att=ready),
+        _msg(pre + "2", "mine", EN, "10:41", [says[1]], att=moving, status="sending"),
+        _msg(pre + "3", "mine", EN, "10:42", [says[2]], att=broken, status="failed"),
+    ]
+
+
+ATT_IMAGE = [
+    _msg("i1", "theirs", EN, "10:40", ["Here's the whiteboard from this morning."],
+         att=dict(k="image", alt="Whiteboard photo: four boxes for the steps of the returns flow")),
+    _msg("i2", "theirs", EN, "10:41", ["And a close-up of step three."], att=dict(k="image", st="loading", alt="Image loading")),
+    _msg("i3", "theirs", EN, "10:41", ["Plus the seating plan."], att=dict(k="image", st="failed", err="Image didn't load")),
+]
+ATT_AUDIO = [
+    _msg("v1", "theirs", EN, "10:40", ["Easier to say than type:"], att=dict(k="audio", note="0:42", play="Play voice message, 42 seconds")),
+    _msg("v2", "mine", EN, "10:41", ["My answer:"], att=dict(k="audio", st="loading", note="Uploading · 60%", play="Voice message, uploading"), status="sending"),
+    _msg("v3", "theirs", EN, "10:42", ["One more thing:"], att=dict(k="audio", st="failed", err="Voice message didn't load")),
+]
+ATT_PDF = _three("p", _file("pdf", "PDF", "returns-policy-2026.pdf", "PDF · 14 pages · 1.2 MB", "returns-policy"),
+                 _moving("pdf", "PDF", "supplier-contract-signed.pdf", 40, "3.4 MB"),
+                 _broken("pdf", "PDF", "audit-report-full.pdf", "Too large: the limit is 25 MB"),
+                 ("The policy we agreed on:", "Sending the signed contract.", "And the full audit report."))
+ATT_DOC = _three("d", _file("doc", "DOC", "Onboarding-checklist.docx", "Word document · 6 pages · 84 KB", "onboarding-checklist"),
+                 _moving("doc", "DOC", "Meeting-notes-March.docx", 75, "210 KB"),
+                 _broken("doc", "DOC", "Team-handbook-draft.docx", "You went offline while it was uploading"),
+                 ("Checklist for Theo's first week:", "My notes from the call.", "And the handbook draft."))
+ATT_SHEET = _three("s", _file("sheet", "XLS", "Q2-forecast.xlsx", "Spreadsheet · 3 sheets · 48 KB", "q2-forecast"),
+                   _moving("sheet", "XLS", "Regional-split-by-month.xlsx", 20, "1.8 MB"),
+                   _broken("sheet", "CSV", "orders-export-2026-full.csv", "Too large: the limit is 25 MB"),
+                   ("The forecast, with the regional split:", "Sending the monthly view.", "And the raw export."))
+ATT_ZIP = _three("z", _file("zip", "ZIP", "brand-assets.zip", "ZIP archive · 42 files · 18.6 MB", "brand-assets"),
+                 _moving("zip", "ZIP", "launch-screenshots.zip", 55, "9.2 MB"),
+                 _broken("zip", "ZIP", "installer-build.zip", "This file type is blocked in your workspace"),
+                 ("All the logos and fonts:", "Screenshots for the launch post.", "And the installer."))
+ATT_CODE = _three("c", dict(_file("code", "PY", "import_orders.py", "Python · 48 lines · 2 KB", "import-orders"),
+                            pre="def import_orders(path, strict=True):\n    rows = read_csv(path, locale=\"en-GB\")\n    return [validate(row, strict=strict) for row in rows]"),
+                  _moving("code", "SQL", "migrate_orders_table.sql", 90, "6 KB"),
+                  _broken("code", "SH", "deploy.sh", "Scripts can't be sent in this conversation"),
+                  ("The import script, as it runs today:", "The migration that goes with it.", "And the deploy script."))
+ATTACHMENTS = [("image", "Image", ATT_IMAGE), ("audio", "Voice message", ATT_AUDIO), ("pdf", "PDF", ATT_PDF), ("doc", "Document", ATT_DOC),
+               ("sheet", "Spreadsheet", ATT_SHEET), ("zip", "ZIP archive", ATT_ZIP), ("code", "Code file", ATT_CODE)]
+
 BASE = dict(data=_data(EN), avatars=True)
 
 
@@ -287,6 +370,39 @@ def _text(c, segs):
             out += f'<code class="{c}__code">{esc(s["code"])}</code>'
         else:
             out += f'<a class="{c}__link" href="#{s["to"]}" dir="ltr">{esc(s["link"])}</a>'
+    return out
+
+
+def _att(c, a, D):
+    """One attachment, by type (image, audio, or a file card) and state (ready, loading, failed)."""
+    k, st = a["k"], a.get("st", "ready")
+    retry = f'<button class="{c}__retry" type="button">{esc(D["retry"])}</button>'
+    if k == "image":
+        if st == "loading":
+            return f'<span class="{c}__image {c}__image--loading" role="img" aria-label="{esc(a["alt"])}"><span class="{c}__spin" aria-hidden="true"></span></span>'
+        if st == "failed":
+            return f'<div class="{c}__image {c}__image--failed">{icon("alert", 20)}<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>{retry}</div>'
+        return f'<span class="{c}__image" role="img" aria-label="{esc(a["alt"])}"></span>'
+    if k == "audio":
+        if st == "failed":
+            return f'<div class="{c}__audio {c}__audio--failed">{icon("alert", 20)}<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>{retry}</div>'
+        wait = st == "loading"
+        return (f'<div class="{c}__audio{f" {c}__audio--loading" if wait else ""}"><button class="{c}__play" type="button" aria-label="{esc(a["play"])}"{" disabled" if wait else ""}>'
+                f'{icon("play", 16)}</button><span class="{c}__wave" aria-hidden="true">{"<i></i>" * 24}</span><span class="{c}__fsize {c}__dur">{esc(a["note"])}</span></div>')
+    head = f'<span class="{c}__ftype {c}__ftype--{k}" aria-hidden="true">{esc(a["badge"])}</span>'
+    body = f'<span class="{c}__fname">{esc(a["name"])}</span>'
+    if st == "loading":
+        body += (f'<span class="{c}__fsize">{esc(a["note"])}</span><span class="{c}__bar" role="progressbar" aria-label="{esc(a["bar"])}" aria-valuemin="0" aria-valuemax="100" '
+                 f'aria-valuenow="{a["pct"]}"><span class="{c}__barfill" style="inline-size: {a["pct"]}%"></span></span>')
+        return (f'<div class="{c}__file {c}__file--card {c}__file--loading">{head}<span class="{c}__fbody">{body}</span>'
+                f'<button class="{c}__fbtn" type="button" aria-label="{esc(a["cancel"])}">{icon("x", 16)}</button></div>')
+    if st == "failed":
+        body += f'<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>'
+        return f'<div class="{c}__file {c}__file--card {c}__file--failed">{head}<span class="{c}__fbody">{body}</span>{retry if a.get("retry") else ""}</div>'
+    body += f'<span class="{c}__fsize">{esc(a["note"])}</span>'
+    out = f'<a class="{c}__file {c}__file--card" href="#{a["to"]}">{head}<span class="{c}__fbody">{body}</span></a>'
+    if a.get("pre"):
+        out += f'<pre class="{c}__pre" tabindex="0" role="group" aria-label="{esc(D["code"])}" dir="ltr"><code>{esc(a["pre"])}</code></pre>'
     return out
 
 
@@ -356,6 +472,8 @@ def _row(c, x, m, D):
                       f'<span class="{c}__fsize">{esc(f["size"])}</span></a>')
         if m.get("files") and x.get("image"):
             inner += f'<span class="{c}__image" role="img" aria-label="{esc(x["image"])}"></span>'
+        if m.get("files") and x.get("att"):
+            inner += _att(c, x["att"], D)
         out.append(f'          <div class="{b}" tabindex="-1">{inner}</div>')
     meta = f'<time class="{c}__time" datetime="{x["iso"]}">{esc(x["time"])}</time>'
     if x.get("edited") and not gone:
@@ -424,7 +542,8 @@ def named(html):
 # What every look's CSS must cover (tools/check.py)
 REQUIRED_CSS = ("focus-visible", ":hover", ":active", ":disabled", ":focus-within", "__row--first", "__row--middle", "__row--last",
                 "__row--sending", "__row--failed", "__status--read", "__bubble--deleted", "__bubble--emoji", "__text--long", "__long[open]",
-                "__pre", "__quote", "__file", "__image", '__reaction[aria-pressed="true"]', "__typing", "__dot", "__day", "__unread",
+                "__pre", "__quote", "__file", "__image", "__file--card", "__file--loading", "__file--failed", "__ftype", "__bar", "__fbtn", "__audio",
+                "__play", "__wave", "__image--loading", "__image--failed", "__spin", '__reaction[aria-pressed="true"]', "__typing", "__dot", "__day", "__unread",
                 "--s ", "--l ", "prefers-reduced-motion", "forced-colors")
 
 # ------------------------------------------------------------------ the Inspector
@@ -446,7 +565,7 @@ CONTENT = [
     dict(id="long", name="Long names, links and tokens", m=dict(data=_data(LONG))),
     dict(id="translated", name="Translated (German)", m=dict(lang="de", data=_data(DE))),
     dict(id="rtl", name="Right to left (Arabic)", m=dict(lang="ar", dir="rtl", data=_data(AR))),
-]
+] + [dict(id="att-" + k, name=f"Attachment: {n.lower()}", m=dict(msgs=msgs, files=True)) for k, n, msgs in ATTACHMENTS]
 
 CONTROLS = [
     dict(id="show", name="Messages", default="all", options=[
@@ -534,6 +653,27 @@ EDGES = [
     dict(id="attachment", title="Files and images", why="A file shown as a bare link hides its type and size; an image with no description is invisible to screen-reader users.",
          rule="A file is a link with its icon, full name and size (the name breaks anywhere). An image has a written description as its accessible name; when the sender adds none, describe it as “Image from Maya Chen”.",
          ms=[dict(msgs=ATTACH, files=True)]),
+    dict(id="att-image", title="An image: loaded, loading, failed", why="A photo takes seconds to arrive on a slow connection. If the bubble has no size until it does, the conversation jumps when it lands; if it fails silently, people wait for a picture that never comes.",
+         rule="Hold the image's place at its final shape from the start. While it loads, show a spinner on a quiet tile and name it “Image loading” for screen readers. If it fails, say so in the same place with a Retry button; never leave an empty frame.",
+         ms=[dict(msgs=ATT_IMAGE, files=True)]),
+    dict(id="att-audio", title="A voice message: ready, uploading, failed", why="A voice message is a control, not a file: people press play in place. A play button that does nothing while the audio is still on its way looks broken.",
+         rule="Play is a real button named with the length (“Play voice message, 42 seconds”), next to a waveform that is decoration and the time in digits. While it uploads the button is disabled and the line says how far it is. If it fails, the reason and Retry replace the player.",
+         ms=[dict(msgs=ATT_AUDIO, files=True)]),
+    dict(id="att-pdf", title="A PDF: sent, uploading, too large", why="“document.pdf” says nothing about whether it is one page or two hundred, or whether it is worth opening on a phone.",
+         rule="A file card: a type tile (PDF), the full name, then one line of facts (type, pages, size). While it uploads the card is not a link: it shows a named progress bar, how much has gone and a Cancel button. When it fails the card says why in words.",
+         ms=[dict(msgs=ATT_PDF, files=True)]),
+    dict(id="att-doc", title="A document: sent, uploading, offline", why="Uploads fail for reasons the sender can fix (no connection) and reasons they can't (a limit). “Failed” alone doesn't say which.",
+         rule="Say what happened in the card (“You went offline while it was uploading”) and keep the file attached to the message, so Retry on the message sends the same file again without choosing it twice.",
+         ms=[dict(msgs=ATT_DOC, files=True)]),
+    dict(id="att-sheet", title="A spreadsheet: sent, uploading, failed", why="Spreadsheet names are long and carry the meaning at the end (…-by-month.xlsx, …-full.csv). Cutting them with an ellipsis hides the part that tells two files apart.",
+         rule="The name wraps and breaks anywhere; it is never cut. The tile says the format (XLS, CSV), the facts line says how many sheets and the size, and the bar keeps its place under them however long the name runs.",
+         ms=[dict(msgs=ATT_SHEET, files=True)]),
+    dict(id="att-zip", title="An archive: sent, uploading, blocked", why="A ZIP hides what is inside it, and many workspaces block some file types. People find out only after waiting for the whole upload.",
+         rule="Say how many files the archive holds as well as its size. When a type is blocked, say that it is blocked and by whom (“in your workspace”) instead of a generic error, because Retry will not help.",
+         ms=[dict(msgs=ATT_ZIP, files=True)]),
+    dict(id="att-code", title="A code file: sent with a preview, uploading, refused", why="A code file is usually sent to be read, not downloaded. Opening it elsewhere to see three lines breaks the conversation.",
+         rule="The card names the language and the number of lines, and the first lines show under it in a code block that keeps its line breaks and scrolls sideways. The block is a named tab stop; the card is still the link to the whole file.",
+         ms=[dict(msgs=ATT_CODE, files=True)]),
     dict(id="reply", title="Replies to a message", why="In a fast conversation “Yes, do that” can answer any of the last five messages.",
          rule="Quote the message being answered above the reply: the sender's name and two lines of the text, with “Replying to” for screen readers. Quote, don't nest: a reply to a reply quotes one level only.",
          ms=[dict(quotes=True, only=["m2", "m3"])]),
@@ -565,7 +705,7 @@ SPEC = dict(
              ("Sender", "__name", "Required", "Shown on the first message of a run, read on every one; your own messages say You."),
              ("Bubble", "__bubble", "Required", "The text, kept as typed with its line breaks. tabindex=\"-1\" so a tap or click shows the actions."),
              ("Reply quote", "__quote", "Optional", "The name and two lines of the message being answered, with “Replying to” for screen readers."),
-             ("Attachment", "__file", "Optional", "A link with the file's icon, name and size; images carry a written description."),
+             ("Attachment", "__file", "Optional", "A link with the file's icon, name and size; images carry a written description. By type (PDF, document, spreadsheet, archive, code, image, voice message) it is a card with a type tile, and it shows its own loading and failed states."),
              ("Time and status", "__meta", "Required", "A <time> with the full date, Edited, and for your messages the delivery status as an icon and a word."),
              ("Reactions", "__reactions", "Optional", "Toggle buttons with aria-pressed, each named with the emoji and the count."),
              ("Actions", "__actions", "Required", "React, Reply and More actions: named buttons, shown on hover and while the message has focus."),

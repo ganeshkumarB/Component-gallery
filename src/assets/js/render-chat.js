@@ -49,6 +49,40 @@
       return out;
     }
 
+    /* one attachment, by type (image, audio, or a file card) and state (ready, loading, failed) */
+    function att(c, a, T) {
+      var k = a.k, st = a.st || "ready";
+      var retry = '<button class="' + c + '__retry" type="button">' + esc(T.retry) + "</button>";
+      if (k === "image") {
+        if (st === "loading") return '<span class="' + c + "__image " + c + '__image--loading" role="img" aria-label="' + esc(a.alt) + '"><span class="' + c + '__spin" aria-hidden="true"></span></span>';
+        if (st === "failed") return '<div class="' + c + "__image " + c + '__image--failed">' + icon("alert", 20) + '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>" + retry + "</div>";
+        return '<span class="' + c + '__image" role="img" aria-label="' + esc(a.alt) + '"></span>';
+      }
+      if (k === "audio") {
+        if (st === "failed") return '<div class="' + c + "__audio " + c + '__audio--failed">' + icon("alert", 20) + '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>" + retry + "</div>";
+        var wait = st === "loading", bars = "";
+        for (var i = 0; i < 24; i++) bars += "<i></i>";
+        return '<div class="' + c + "__audio" + (wait ? " " + c + "__audio--loading" : "") + '"><button class="' + c + '__play" type="button" aria-label="' + esc(a.play) + '"' + (wait ? " disabled" : "") + ">" +
+               icon("play", 16) + '</button><span class="' + c + '__wave" aria-hidden="true">' + bars + '</span><span class="' + c + "__fsize " + c + '__dur">' + esc(a.note) + "</span></div>";
+      }
+      var head = '<span class="' + c + "__ftype " + c + "__ftype--" + k + '" aria-hidden="true">' + esc(a.badge) + "</span>";
+      var body = '<span class="' + c + '__fname">' + esc(a.name) + "</span>";
+      if (st === "loading") {
+        body += '<span class="' + c + '__fsize">' + esc(a.note) + '</span><span class="' + c + '__bar" role="progressbar" aria-label="' + esc(a.bar) + '" aria-valuemin="0" aria-valuemax="100" ' +
+                'aria-valuenow="' + a.pct + '"><span class="' + c + '__barfill" style="inline-size: ' + a.pct + '%"></span></span>';
+        return '<div class="' + c + "__file " + c + "__file--card " + c + '__file--loading">' + head + '<span class="' + c + '__fbody">' + body + "</span>" +
+               '<button class="' + c + '__fbtn" type="button" aria-label="' + esc(a.cancel) + '">' + icon("x", 16) + "</button></div>";
+      }
+      if (st === "failed") {
+        body += '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>";
+        return '<div class="' + c + "__file " + c + "__file--card " + c + '__file--failed">' + head + '<span class="' + c + '__fbody">' + body + "</span>" + (a.retry ? retry : "") + "</div>";
+      }
+      body += '<span class="' + c + '__fsize">' + esc(a.note) + "</span>";
+      var out = '<a class="' + c + "__file " + c + '__file--card" href="#' + a.to + '">' + head + '<span class="' + c + '__fbody">' + body + "</span></a>";
+      if (a.pre) out += '<pre class="' + c + '__pre" tabindex="0" role="group" aria-label="' + esc(T.code) + '" dir="ltr"><code>' + esc(a.pre) + "</code></pre>";
+      return out;
+    }
+
     function row(c, x, m, T) {
       var status = x.side === "mine" ? (x.status || null) : null;
       var gone = !!x.deleted;
@@ -78,6 +112,7 @@
                    '<span class="' + c + '__fsize">' + esc(x.file.size) + "</span></a>";
         }
         if (m.files && x.image) inner += '<span class="' + c + '__image" role="img" aria-label="' + esc(x.image) + '"></span>';
+        if (m.files && x.att) inner += att(c, x.att, T);
         out.push('          <div class="' + b + '" tabindex="-1">' + inner + "</div>");
       }
       var meta = '<time class="' + c + '__time" datetime="' + x.iso + '">' + esc(x.time) + "</time>";

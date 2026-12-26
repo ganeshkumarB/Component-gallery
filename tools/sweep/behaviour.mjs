@@ -610,6 +610,7 @@ const CASES = {
         // a link to the last edge case: everything above it is drawn before the page lands there
         const last = await plain.evaluate(`(() => { const l = [...document.querySelectorAll(".edges > li.edge[id^='edge-']")].pop(); return l ? l.id : ""; })()`);
         if (last) {
+          await plain.goto(BASE + "_host/blank.html", 0);  // opened afresh, as from a shared link; a hash change alone loads nothing and waits 20 s
           await plain.goto(BASE + slug + "/index.html#" + last, 300);
           const left = await plain.evaluate(`[...document.querySelectorAll(".edges > li.edge[id^='edge-'] .edge__demo .specimen")].filter(s => !s.children.length).length`);
           if (left) out.push({ look: slug + " #" + last, pass: false, detail: left + " demos still empty after a link to an edge case" });

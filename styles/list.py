@@ -58,7 +58,8 @@ PATTERNS = [
 .list-connect-rows__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .list-connect-rows__btn:disabled { opacity: .5; cursor: not-allowed; }
 .list-connect-rows__btn--primary { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
-.list-connect-rows__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, #000); }
+.list-connect-rows__btn--primary:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+.list-connect-rows__btn--primary:active { background: color-mix(in srgb, var(--accent, #2f62e8) 76%, var(--fg, #111318)); }
 @media (prefers-reduced-motion: reduce) { .list-connect-rows__btn { transition: none; } }
 @media (forced-colors: active) { .list-connect-rows__btn { border-color: ButtonText; } .list-connect-rows__btn:focus-visible { outline-color: Highlight; } }''',
         note="When each row's job is one visible action (Connect, Manage), show the button, not a link plus a menu. The status is a word with a tick, so it isn't colour alone; each button is named with its row.",

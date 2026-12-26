@@ -55,7 +55,7 @@ PATTERNS = [
         css='''.btn-dashed-add { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 12px; border: 1px dashed var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--muted, #666e7b); font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
 .btn-dashed-add__icon { flex: none; }
 .btn-dashed-add:hover { color: var(--fg, #111318); border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }
-.btn-dashed-add:active { background: var(--line, #e5e7eb); }
+.btn-dashed-add:active { color: var(--fg, #111318); background: var(--line, #e5e7eb); }
 .btn-dashed-add:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="Dashed means 'nothing here yet': use it where the new item will appear, at the end of a list or a pipeline.",
     ),

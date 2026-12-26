@@ -58,6 +58,17 @@
         if (st === "failed") return '<div class="' + c + "__image " + c + '__image--failed">' + icon("alert", 20) + '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>" + retry + "</div>";
         return '<span class="' + c + '__image" role="img" aria-label="' + esc(a.alt) + '"></span>';
       }
+      if (k === "video") {
+        if (st === "failed") return '<div class="' + c + "__poster " + c + '__poster--failed">' + icon("alert", 20) + '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>" + retry + "</div>";
+        if (st === "loading") {
+          return '<div class="' + c + "__video " + c + '__video--loading"><span class="' + c + "__poster " + c + '__poster--loading" role="img" aria-label="' + esc(a.alt) + '"><span class="' + c + '__spin" aria-hidden="true"></span></span>' +
+                 '<span class="' + c + '__vrow"><span class="' + c + '__fbody"><span class="' + c + '__fsize">' + esc(a.note) + '</span><span class="' + c + '__bar" role="progressbar" aria-label="' + esc(a.bar) + '" aria-valuemin="0" ' +
+                 'aria-valuemax="100" aria-valuenow="' + a.pct + '"><span class="' + c + '__barfill" style="inline-size: ' + a.pct + '%"></span></span></span>' +
+                 '<button class="' + c + '__fbtn" type="button" aria-label="' + esc(a.cancel) + '">' + icon("x", 16) + "</button></span></div>";
+        }
+        return '<div class="' + c + '__video"><span class="' + c + '__poster" role="img" aria-label="' + esc(a.alt) + '"></span><button class="' + c + "__play " + c + '__vplay" type="button" aria-label="' + esc(a.play) + '">' +
+               icon("play", 20) + '</button><span class="' + c + "__fsize " + c + '__vdur">' + esc(a.note) + "</span></div>";
+      }
       if (k === "audio") {
         if (st === "failed") return '<div class="' + c + "__audio " + c + '__audio--failed">' + icon("alert", 20) + '<span class="' + c + "__fsize " + c + '__ferr">' + esc(a.err) + "</span>" + retry + "</div>";
         var wait = st === "loading", bars = "";

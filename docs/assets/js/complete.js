@@ -390,7 +390,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
 
   /* ---- the Download menu closes on a pick, a press outside, and Esc (focus back on its button) */
   $$("details[data-menu]").forEach(function (m) {
-    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest(".head__menu a"))) m.open = false; });
+    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest(".head__menu a, [data-menu-pick]"))) { var had = m.contains(document.activeElement) && m.contains(e.target); m.open = false; if (had) $("summary", m).focus({ preventScroll: true }); } });
     m.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; $("summary", m).focus(); } });
   });
 
@@ -519,7 +519,13 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
         canvas.insertBefore(capA, spec); spec.after(capB); capB.after(specB);
       }
       if (specB) [capA, capB, specB].forEach(function (el) { el.hidden = !pair; });
-      if (pair) { canvas.dataset.pair = ""; capA.textContent = meta(look).name; capB.textContent = meta(pair).name; }
+      if (pair) {
+        canvas.dataset.pair = ""; capA.textContent = meta(look).name; capB.textContent = meta(pair).name;
+        var x = document.createElement("button"); x.type = "button"; x.className = "insp__x"; x.setAttribute("aria-label", "Close the comparison"); x.title = "Close the comparison";
+        x.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg>';
+        x.addEventListener("click", function () { pairSel.value = ""; pairSel.dispatchEvent(new Event("change")); var t = $("[data-insp-title]", insp); if (t) t.focus({ preventScroll: true }); });
+        capB.appendChild(x);
+      }
       else { delete canvas.dataset.pair; if (specB) specB.textContent = ""; }
     };
     var mode = function (id) {
@@ -677,6 +683,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       if (lang === "changes") showChanges(val("insp-look"));
       else codeEl.textContent = window.UGFormats ? UGFormats.get(Object.assign({}, s, { slug: UG.component, sid: val("insp-look") }), lang) : (lang === "css" ? s.css : s.html);
       ctabs.forEach(function (t) { var on = t.dataset.lang === lang; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      $$("[data-lang-pick]", insp).forEach(function (b) { b.setAttribute("aria-current", String(b.dataset.langPick === lang)); });
       $("#insp-code", insp).setAttribute("aria-labelledby", "insp-tab-" + lang);
     };
     ctabs.forEach(function (t) {
@@ -684,9 +691,17 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       t.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
         e.preventDefault();
-        var i = ctabs.map(function (x) { return x.dataset.lang; }).indexOf(lang), n = ctabs.length;
-        lang = ctabs[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].dataset.lang; showCode();
+        var bar = ctabs.filter(function (x) { return !x.hidden; }), i = bar.map(function (x) { return x.dataset.lang; }).indexOf(lang), n = bar.length;
+        lang = bar[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].dataset.lang; showCode();
         ctabs.filter(function (x) { return x.dataset.lang === lang; })[0].focus();
+      });
+    });
+    /* More: a picked format takes the fifth place in the bar and stays there until another is picked */
+    $$("[data-lang-pick]", insp).forEach(function (b) {
+      b.addEventListener("click", function () {
+        lang = b.dataset.langPick;
+        ctabs.forEach(function (t) { if ($('[data-lang-pick="' + t.dataset.lang + '"]', insp)) t.hidden = t.dataset.lang !== lang; });
+        showCode(); ctabs.filter(function (t) { return t.dataset.lang === lang; })[0].focus({ preventScroll: true });
       });
     });
     if (codeCopy) codeCopy.addEventListener("click", function () {
@@ -856,6 +871,34 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   /* everything above is wired: now read the address */
   route(true);
   if (UG.inspect && UG.inspect.restore) UG.inspect.restore();
+})();
+
+/* Inspector panel: Setup, Text, Tweak and Checks as tabs. Text leaves the bar when a style has no words to change,
+   and Checks carries a mark when what is drawn fails. */
+(function () {
+  "use strict";
+  var insp = document.querySelector("[data-insp]"), list = insp && insp.querySelector("[data-ptabs]"); if (!list) return;
+  var all = function (s) { return Array.prototype.slice.call(insp.querySelectorAll(s)); };
+  var tabs = all("[data-ptab]"), panes = all("[data-pp]"), now = "setup";
+  function show(id, focus) {
+    now = id;
+    tabs.forEach(function (t) { var on = t.dataset.ptab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus({ preventScroll: true }); });
+    panes.forEach(function (p) { p.hidden = p.dataset.pp !== id; });
+  }
+  list.addEventListener("click", function (e) { var t = e.target.closest("[data-ptab]"); if (t) show(t.dataset.ptab); });
+  list.addEventListener("keydown", function (e) {
+    var bar = tabs.filter(function (t) { return !t.hidden; }), i = bar.map(function (t) { return t.dataset.ptab; }).indexOf(now), n = bar.length;
+    var to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); show(bar[to].dataset.ptab, true);
+  });
+  var words = insp.querySelector("[data-insp-text]"), wtab = insp.querySelector('[data-ptab="text"]');
+  function wsync() { wtab.hidden = words.hidden; if (words.hidden && now === "text") show("setup"); }
+  if (words) { new MutationObserver(wsync).observe(words, { attributes: true, attributeFilter: ["hidden"] }); wsync(); }
+  var ax = insp.querySelector("[data-ax-live]"), sum = insp.querySelector("[data-ax-sum]"), flag = insp.querySelector("[data-pt-flag]"), say = insp.querySelector("[data-pt-say]");
+  function fsync() { flag.hidden = ax.getAttribute("data-ax-state") !== "fail"; if (say.textContent !== sum.textContent) say.textContent = sum.textContent; }
+  if (ax) { new MutationObserver(fsync).observe(ax, { attributes: true, attributeFilter: ["data-ax-state"], subtree: true, childList: true }); fsync(); }
+  show(now);
 })();
 
 /* Inspector, Before and after: with a customised theme, the gallery's own look sits over the left part of the

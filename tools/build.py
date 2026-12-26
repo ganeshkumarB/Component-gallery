@@ -25,6 +25,7 @@ import rounding
 import history
 import complete
 import templates
+import backgrounds
 import ai_catalog
 import icons
 import tokens
@@ -103,6 +104,8 @@ ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
+    "pause": '<path d="M7 4.5v11M13 4.5v11"/>',
+    "play": '<path d="M6.5 4.5v11l9-5.5z"/>',
     "copy": '<path d="M8 8h9v9H8z"/><path d="M5 12H4V4h8v1"/>',
     "figma": '<path d="M7 2h3v5H7a2.5 2.5 0 0 1 0-5z"/><path d="M10 2h3a2.5 2.5 0 0 1 0 5h-3z"/><path d="M7 7h3v5H7a2.5 2.5 0 0 1 0-5zM10 9.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0zM7 12h3v2.5A2.5 2.5 0 1 1 7 12z"/>',
     "code": '<path d="m7 7-4 5 4 5"/><path d="m13 7 4 5-4 5"/>',
@@ -133,8 +136,10 @@ ICO = {
     "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
     "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
+    "g-backgrounds": '<rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7.5" cy="8.5" r="2.6"/><path d="M11 16.5a5 5 0 0 1 6.5-4.8"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
+    "export": '<path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M4 11v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/>',
     "down": '<path d="m5 8 5 5 5-5"/>',
     "eye": '<path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/>',
     # the accessibility marks on a card (tools/a11y.py) and the Inspector's device preview
@@ -346,11 +351,11 @@ MASCOTS = [
      ["happy", "curious", "surprised", "sleepy", "excited", "sad", "shy", "love", "proud", "dizzy", "scared", "mischievous", "confused"]),
 ]
 
-PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", "templates": "Page templates", "changelog": "Changelog", "collection": "Your collection"}
+PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", "templates": "Page templates", "backgrounds": "Backgrounds", "changelog": "Changelog", "collection": "Your collection"}
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
-SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("collection", "Collection")]
+SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("backgrounds", "Backgrounds"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
 EXPLORE = [("describe", "Describe it", "g-describe"), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
            ("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
@@ -393,6 +398,8 @@ def side_own(rel, current, own=()):
         name, n = ("All templates", len(own)) if current == "templates" else ("All icons", f"{len(icons.icons()):,}")
         top = row("#main" if current == "templates" else "#", name, n, page, ' data-side-cat=""' if current == "icons" else "")
         return f'<ul class="side__top">{top}</ul><ul class="side__items">{parts}</ul>'
+    if current == "backgrounds":
+        return f'<ul class="side__top">{row("#main", "All backgrounds", len(own), page)}</ul><ul class="side__items">{parts}</ul>'
     if current in dict((k, n) for k, n, _ in EXPLORE):
         return '<ul class="side__items side__items--first">' + "".join(
             row(f"{rel}{k}/", n, "", page if k == current else "") + (f'<li><ul class="side__parts">{parts}</ul></li>' if k == current and own else "") for k, n, _ in EXPLORE) + "</ul>"
@@ -411,10 +418,10 @@ def sidebar(rel, comps, current=None, own=()):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "collection": f"{rel}collection/",
+    hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "backgrounds": f"{rel}backgrounds/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
              "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/", "describe": f"{rel}describe/"}
-    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "collection": "star"}
+    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "backgrounds": "g-backgrounds", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
         if k == "collection":
@@ -611,6 +618,9 @@ def search_index(comps):
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
     for i in icons.icons():
         add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
+    add("Page", "Backgrounds", None, "backgrounds/", "backgrounds mesh gradient animated animation hero ground wallpaper " + " ".join(l["name"] for l in backgrounds.LOOKS))
+    for l in backgrounds.LOOKS:
+        add("Background", l["name"], None, f"backgrounds/#bg-{l['id']}", "mesh gradient animated background " + l["tags"])
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
     add("Page", "Which component fits?", None, "quiz/", "quiz learn game which component select radio toggle checkbox toast dialog")
     for c in comps:
@@ -1426,6 +1436,60 @@ def templates_page(comps, made):
 '''
 
 
+def backgrounds_page(comps):
+    """Backgrounds: grounds to copy, drawn live with a line of sample text on each so legibility can be judged."""
+    rel = "../"
+    B = backgrounds
+    sample = ('<div class="bgx__copy"><p class="bgx__h">Ship the calm version</p>'
+              '<p class="bgx__p">Sample text, to judge how it reads.</p></div>')
+    def card(l):
+        js = f'<button class="act" type="button" data-bg-copy="js" aria-label="Copy the JS of {esc(l["name"])}">{ico("copy")}<span>JS</span></button>' if l.get("js") else ""
+        return f'''<li class="bgx" id="bg-{l["id"]}" data-bg="{l["id"]}">
+    <div class="bgx__view">{B.markup(l, sample)}</div>
+    <div class="bgx__body">
+      <div class="bgx__txt"><h3 class="bgx__name">{esc(l["name"])}</h3><p class="bgx__blurb">{esc(l["blurb"])}</p></div>
+      <div class="bgx__act">
+        <button class="act" type="button" data-bg-copy="html" aria-label="Copy the HTML of {esc(l["name"])}">{ico("copy")}<span>HTML</span></button>
+        <button class="act" type="button" data-bg-copy="css" aria-label="Copy the CSS of {esc(l["name"])}">{ico("copy")}<span>CSS</span></button>
+        {js}
+      </div>
+    </div>
+  </li>'''
+    speeds = "".join(f'<button type="button" data-bg-speed="{v}" aria-pressed="{"true" if v == "1" else "false"}">{n}</button>' for v, n in (("0.5", "Slow"), ("1", "Normal"), ("2", "Fast")))
+    sets = "".join(f'''<section class="bgx__set" aria-labelledby="bgs-{k}">
+    <h2 class="bgx__set-h" id="bgs-{k}">{esc(n)} <span class="head__n">{len(B.LOOKS)}</span></h2>
+    <p class="bgx__set-p">{esc(p)}</p>
+    <ul class="bgx__list" aria-label="{esc(n)}" data-bg-list>
+  {"".join(card(l) for l in B.LOOKS)}
+    </ul>
+  </section>''' for k, n, p in B.SETS)
+    desc = f"Animated mesh gradient backgrounds in plain CSS: {len(B.LOOKS)} kinds of motion, each following your theme, pausable, and still under reduced motion."
+    css = f'<link rel="stylesheet" href="styles.css?v={VER}">\n'
+    return head(f"Backgrounds · {SITE['name']}", desc, rel, css, SITE["url"] + "backgrounds/") + sidebar(rel, comps, "backgrounds", [(f'#bg-{l["id"]}', l["name"]) for l in B.LOOKS]) + f'''<main id="main" class="page">
+  <section class="head">
+    {page_crumbs(rel, "Backgrounds")}
+    <h1 class="head__title">Backgrounds <span class="head__n">{len(B.LOOKS)}</span></h1>
+    <p class="head__blurb">Grounds for a page or a panel, in plain CSS that follows your theme. They stop under reduced motion, and each carries a pause.</p>
+  </section>
+  <div class="tplv__bar bgx__bar">
+    <div class="bgx__ctl">
+      <button class="act bgx__pause" type="button" data-bg-pause aria-pressed="false">{ico("pause")}<span>Pause motion</span></button>
+      <div class="seg" role="group" aria-label="Speed">{speeds}</div>
+    </div>
+    {theme_pick()}
+  </div>
+  {sets}
+</main>
+{footer(rel)}
+</div></div>
+<script type="application/json" id="bg-data">{B.data_json()}</script>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/backgrounds.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 DESCRIBE_TRIES = ["Dark pricing cards, three plans, the middle one highlighted", "A sign-in form with a password field", "Stat cards for monthly revenue and open orders"]
 
 
@@ -1958,6 +2022,9 @@ def main(argv):
     for t, doc in made:
         (tdir / f"{t['id']}.html").write_text(doc)
     (tdir / "index.html").write_text(templates_page(comps_all, made))
+    (OUT / "backgrounds").mkdir(exist_ok=True)
+    (OUT / "backgrounds" / "styles.css").write_text(backgrounds.css_all())
+    (OUT / "backgrounds" / "index.html").write_text(backgrounds_page(comps_all))
     ai_catalog.write(OUT, comps_all, group_of, script_file)
     (OUT / "describe" / "index.html").write_text(describe_page(comps_all))
     (OUT / "collection").mkdir(exist_ok=True)

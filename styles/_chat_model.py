@@ -22,6 +22,10 @@ Anatomy:  <div class="chat-{look}[ --s|--l]" [lang] [dir]>
                                  loading: a <div>, with <span __bar role="progressbar"><span __barfill></span></span> and <button __fbtn> to cancel
                                  failed:  a <div>, with <span __fsize __ferr> saying why and, when it was sent to you, <button __retry>
                          image   <span __image[ __image--loading] role="img" aria-label>, or <div __image __image--failed> with the reason and Retry
+                         video   <div __video><span __poster role="img" aria-label></span><button __play __vplay aria-label>svg</button><span __fsize __vdur>1:24</span></div>
+                                 uploading: <div __video __video--loading><span __poster __poster--loading role="img"><span __spin></span></span>
+                                            <span __vrow><span __fbody><span __fsize> <span __bar role="progressbar"></span><button __fbtn></span></div>
+                                 failed:  <div __poster __poster--failed> with the reason and Retry
                          audio   <div __audio[ --loading|--failed]><button __play aria-label>svg</button><span __wave aria-hidden><i>×24</span><span __fsize __dur>0:42</span></div>]
                     </div>
                     <p __meta><time __time datetime>09:44</time> [<span __edited>Edited</span>]
@@ -156,6 +160,13 @@ def look_css(L):
         f".{c}__audio {{ display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-width: min(240px, 100%); min-height: max(24px, calc(44px * var(--_k))); margin-block-start: calc(6px * var(--_k)); padding: calc(6px * var(--_k)) calc(10px * var(--_k)); border-radius: 8px; background: color-mix(in srgb, var(--_bg) 86%, var(--fg, #111318)); }} .{c}__audio > svg {{ flex: none; color: var(--danger, #b42318); }} .{c}__audio--failed {{ flex-wrap: wrap; }}",
         f".{c}__wave {{ display: flex; flex: 1 1 auto; align-items: center; gap: 2px; height: 24px; min-width: 0; overflow: hidden; }} .{c}__wave > i {{ flex: 0 0 3px; height: 35%; border-radius: 2px; background: currentColor; opacity: .7; }} .{c}__wave > i:nth-child(3n + 1) {{ height: 70%; }} .{c}__wave > i:nth-child(4n + 2) {{ height: 100%; }} .{c}__wave > i:nth-child(5n) {{ height: 50%; }} .{c}__audio--loading .{c}__wave > i {{ opacity: .3; }}",
         f".{c}__image--loading, .{c}__image--failed {{ display: grid; place-items: center; align-content: center; gap: 6px; box-sizing: border-box; padding: 12px; box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); text-align: center; }} .{c}__image--failed > svg {{ color: var(--danger, #b42318); }}",
+        # a video: a 16:9 frame (a drawn stand-in for the poster), Play on top of it, the length in a corner; an upload keeps the frame's shape
+        f".{c}__video {{ position: relative; display: block; width: min(260px, 100%); margin-block-start: calc(6px * var(--_k)); }} .{c}__main:has(.{c}__video) {{ max-width: 88%; }}",
+        f".{c}__poster {{ display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; box-shadow: inset 0 0 0 1px #344054; background: radial-gradient(circle at 72% 34%, #fdb022 0 9%, transparent 9.5%), linear-gradient(to top, #101828 0 34%, transparent 34%), linear-gradient(160deg, #1d2939, #475467); }}",
+        f".{c} .{c}__vplay {{ position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; background: #ffffff; color: #101828; box-shadow: 0 1px 4px rgba(16, 24, 40, .4); }} .{c} .{c}__vplay:hover {{ background: #e4e7ec; }} .{c} .{c}__vplay:focus-visible {{ outline: 2px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 2px #101828; }}",
+        f".{c} .{c}__vdur {{ position: absolute; inset-block-end: 6px; inset-inline-end: 6px; padding: 1px 6px; border-radius: 4px; background: #101828; color: #ffffff; font-variant-numeric: tabular-nums; }}",
+        f".{c}__poster--loading, .{c}__poster--failed {{ display: grid; place-items: center; align-content: center; gap: 6px; box-sizing: border-box; padding: 12px; box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); text-align: center; }} .{c} .{c}__poster--failed {{ width: min(260px, 100%); margin-block-start: calc(6px * var(--_k)); background: var(--bg, #ffffff); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }} .{c}__poster--failed > svg {{ color: var(--danger, #b42318); }}",
+        f".{c}__vrow {{ display: flex; align-items: center; gap: 10px; margin-block-start: 6px; }}",
         f".{c}__spin {{ box-sizing: border-box; width: 24px; height: 24px; border: 3px solid color-mix(in srgb, currentColor 22%, transparent); border-block-start-color: currentColor; border-radius: 50%; animation: {c}-spin .9s linear infinite; }} @keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         # time, edited and delivery status, under the bubble
         f".{c}__meta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: calc(2px * var(--_k)) 0 0; padding-inline: 2px; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }} .{c}__time {{ font-variant-numeric: tabular-nums; white-space: nowrap; }} .{c}__edited {{ font-style: italic; }}",
@@ -187,7 +198,7 @@ def look_css(L):
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__dot {{ animation: none; opacity: .5; }} .{c}__dot:nth-child(2) {{ opacity: .75; }} .{c}__dot:nth-child(3) {{ opacity: 1; }} .{c}__spin {{ animation: none; }} .{c}__actions, .{c}__act, .{c}__reaction, .{c}__fbtn, .{c}__play {{ transition: none; }} .{c}__act:active, .{c}__reaction:active, .{c}__retry:active, .{c}__file:active {{ transform: none; }} }}",
-        f"@media (forced-colors: active) {{ .{c}__bubble, .{c}__actions, .{c}__reaction, .{c}__retry, .{c}__file, .{c}__quote {{ border-color: CanvasText; }} .{c}__bubble {{ border-width: max(1px, var(--_bw)); }} .{c}__row--failed .{c}__bubble {{ border-width: 3px; }} .{c}__reaction[aria-pressed=\"true\"] {{ forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }} .{c}__dot, .{c}__image {{ forced-color-adjust: none; background: CanvasText; }} .{c}__day::before, .{c}__day::after, .{c}__unread::after {{ border-color: CanvasText; }} .{c}__audio, .{c}__ftype, .{c}__fbtn, .{c}__play {{ border: 1px solid CanvasText; }} .{c}__image--loading, .{c}__image--failed {{ border: 1px solid CanvasText; background: Canvas; color: CanvasText; }} .{c}__barfill, .{c}__wave > i {{ forced-color-adjust: none; background: CanvasText; }} .{c}__bar {{ border: 1px solid CanvasText; }} }}",
+        f"@media (forced-colors: active) {{ .{c}__bubble, .{c}__actions, .{c}__reaction, .{c}__retry, .{c}__file, .{c}__quote {{ border-color: CanvasText; }} .{c}__bubble {{ border-width: max(1px, var(--_bw)); }} .{c}__row--failed .{c}__bubble {{ border-width: 3px; }} .{c}__reaction[aria-pressed=\"true\"] {{ forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }} .{c}__dot, .{c}__image {{ forced-color-adjust: none; background: CanvasText; }} .{c}__day::before, .{c}__day::after, .{c}__unread::after {{ border-color: CanvasText; }} .{c}__audio, .{c}__ftype, .{c}__fbtn, .{c}__play {{ border: 1px solid CanvasText; }} .{c}__poster {{ border: 1px solid CanvasText; background: Canvas; color: CanvasText; }} .{c} .{c}__vplay {{ background: ButtonFace; color: ButtonText; }} .{c} .{c}__vdur {{ background: Canvas; color: CanvasText; border: 1px solid CanvasText; }} .{c}__image--loading, .{c}__image--failed {{ border: 1px solid CanvasText; background: Canvas; color: CanvasText; }} .{c}__barfill, .{c}__wave > i {{ forced-color-adjust: none; background: CanvasText; }} .{c}__bar {{ border: 1px solid CanvasText; }} }}",
     ]
     return "\n".join(lines)
 
@@ -330,6 +341,14 @@ ATT_AUDIO = [
     _msg("v2", "mine", EN, "10:41", ["My answer:"], att=dict(k="audio", st="loading", note="Uploading · 60%", play="Voice message, uploading"), status="sending"),
     _msg("v3", "theirs", EN, "10:42", ["One more thing:"], att=dict(k="audio", st="failed", err="Voice message didn't load")),
 ]
+ATT_VIDEO = [
+    _msg("m1", "theirs", EN, "10:40", ["Screen recording of the bug:"],
+         att=dict(k="video", alt="Video: the returns form closing when Save is pressed", note="1:24", play="Play video, 1 minute 24 seconds")),
+    _msg("m2", "mine", EN, "10:41", ["Here's what I see on my side."],
+         att=dict(k="video", st="loading", alt="Video uploading", pct=35, note="Uploading · 35% of 48 MB", bar="Uploading returns-form-recording.mp4",
+                  cancel="Cancel upload of returns-form-recording.mp4"), status="sending"),
+    _msg("m3", "theirs", EN, "10:42", ["And the one from the phone."], att=dict(k="video", st="failed", err="Video didn't load")),
+]
 ATT_PDF = _three("p", _file("pdf", "PDF", "returns-policy-2026.pdf", "PDF · 14 pages · 1.2 MB", "returns-policy"),
                  _moving("pdf", "PDF", "supplier-contract-signed.pdf", 40, "3.4 MB"),
                  _broken("pdf", "PDF", "audit-report-full.pdf", "Too large: the limit is 25 MB"),
@@ -351,7 +370,7 @@ ATT_CODE = _three("c", dict(_file("code", "PY", "import_orders.py", "Python · 4
                   _moving("code", "SQL", "migrate_orders_table.sql", 90, "6 KB"),
                   _broken("code", "SH", "deploy.sh", "Scripts can't be sent in this conversation"),
                   ("The import script, as it runs today:", "The migration that goes with it.", "And the deploy script."))
-ATTACHMENTS = [("image", "Image", ATT_IMAGE), ("audio", "Voice message", ATT_AUDIO), ("pdf", "PDF", ATT_PDF), ("doc", "Document", ATT_DOC),
+ATTACHMENTS = [("image", "Image", ATT_IMAGE), ("video", "Video", ATT_VIDEO), ("audio", "Voice message", ATT_AUDIO), ("pdf", "PDF", ATT_PDF), ("doc", "Document", ATT_DOC),
                ("sheet", "Spreadsheet", ATT_SHEET), ("zip", "ZIP archive", ATT_ZIP), ("code", "Code file", ATT_CODE)]
 
 BASE = dict(data=_data(EN), avatars=True)
@@ -383,6 +402,16 @@ def _att(c, a, D):
         if st == "failed":
             return f'<div class="{c}__image {c}__image--failed">{icon("alert", 20)}<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>{retry}</div>'
         return f'<span class="{c}__image" role="img" aria-label="{esc(a["alt"])}"></span>'
+    if k == "video":
+        if st == "failed":
+            return f'<div class="{c}__poster {c}__poster--failed">{icon("alert", 20)}<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>{retry}</div>'
+        if st == "loading":
+            return (f'<div class="{c}__video {c}__video--loading"><span class="{c}__poster {c}__poster--loading" role="img" aria-label="{esc(a["alt"])}"><span class="{c}__spin" aria-hidden="true"></span></span>'
+                    f'<span class="{c}__vrow"><span class="{c}__fbody"><span class="{c}__fsize">{esc(a["note"])}</span><span class="{c}__bar" role="progressbar" aria-label="{esc(a["bar"])}" aria-valuemin="0" '
+                    f'aria-valuemax="100" aria-valuenow="{a["pct"]}"><span class="{c}__barfill" style="inline-size: {a["pct"]}%"></span></span></span>'
+                    f'<button class="{c}__fbtn" type="button" aria-label="{esc(a["cancel"])}">{icon("x", 16)}</button></span></div>')
+        return (f'<div class="{c}__video"><span class="{c}__poster" role="img" aria-label="{esc(a["alt"])}"></span><button class="{c}__play {c}__vplay" type="button" aria-label="{esc(a["play"])}">'
+                f'{icon("play", 20)}</button><span class="{c}__fsize {c}__vdur">{esc(a["note"])}</span></div>')
     if k == "audio":
         if st == "failed":
             return f'<div class="{c}__audio {c}__audio--failed">{icon("alert", 20)}<span class="{c}__fsize {c}__ferr">{esc(a["err"])}</span>{retry}</div>'
@@ -543,7 +572,7 @@ def named(html):
 REQUIRED_CSS = ("focus-visible", ":hover", ":active", ":disabled", ":focus-within", "__row--first", "__row--middle", "__row--last",
                 "__row--sending", "__row--failed", "__status--read", "__bubble--deleted", "__bubble--emoji", "__text--long", "__long[open]",
                 "__pre", "__quote", "__file", "__image", "__file--card", "__file--loading", "__file--failed", "__ftype", "__bar", "__fbtn", "__audio",
-                "__play", "__wave", "__image--loading", "__image--failed", "__spin", '__reaction[aria-pressed="true"]', "__typing", "__dot", "__day", "__unread",
+                "__play", "__wave", "__video", "__poster", "__vplay", "__vdur", "__poster--loading", "__poster--failed", "__image--loading", "__image--failed", "__spin", '__reaction[aria-pressed="true"]', "__typing", "__dot", "__day", "__unread",
                 "--s ", "--l ", "prefers-reduced-motion", "forced-colors")
 
 # ------------------------------------------------------------------ the Inspector
@@ -656,6 +685,9 @@ EDGES = [
     dict(id="att-image", title="An image: loaded, loading, failed", why="A photo takes seconds to arrive on a slow connection. If the bubble has no size until it does, the conversation jumps when it lands; if it fails silently, people wait for a picture that never comes.",
          rule="Hold the image's place at its final shape from the start. While it loads, show a spinner on a quiet tile and name it “Image loading” for screen readers. If it fails, say so in the same place with a Retry button; never leave an empty frame.",
          ms=[dict(msgs=ATT_IMAGE, files=True)]),
+    dict(id="att-video", title="A video: ready, uploading, failed", why="A video is the heaviest thing people send. Without a frame and a length nobody knows what they are about to play or how long it runs, and a large upload with no progress looks stuck.",
+         rule="Show a 16:9 frame with Play in the middle, named with the length (“Play video, 1 minute 24 seconds”), and the time in a corner. While it uploads the frame keeps its shape, with a named progress bar, how much has gone and Cancel under it. If it fails, the reason and Retry take the frame's place.",
+         ms=[dict(msgs=ATT_VIDEO, files=True)]),
     dict(id="att-audio", title="A voice message: ready, uploading, failed", why="A voice message is a control, not a file: people press play in place. A play button that does nothing while the audio is still on its way looks broken.",
          rule="Play is a real button named with the length (“Play voice message, 42 seconds”), next to a waveform that is decoration and the time in digits. While it uploads the button is disabled and the line says how far it is. If it fails, the reason and Retry replace the player.",
          ms=[dict(msgs=ATT_AUDIO, files=True)]),
@@ -705,7 +737,7 @@ SPEC = dict(
              ("Sender", "__name", "Required", "Shown on the first message of a run, read on every one; your own messages say You."),
              ("Bubble", "__bubble", "Required", "The text, kept as typed with its line breaks. tabindex=\"-1\" so a tap or click shows the actions."),
              ("Reply quote", "__quote", "Optional", "The name and two lines of the message being answered, with “Replying to” for screen readers."),
-             ("Attachment", "__file", "Optional", "A link with the file's icon, name and size; images carry a written description. By type (PDF, document, spreadsheet, archive, code, image, voice message) it is a card with a type tile, and it shows its own loading and failed states."),
+             ("Attachment", "__file", "Optional", "A link with the file's icon, name and size; images carry a written description. By type (PDF, document, spreadsheet, archive, code, image, video, voice message) it is a card with a type tile, and it shows its own loading and failed states."),
              ("Time and status", "__meta", "Required", "A <time> with the full date, Edited, and for your messages the delivery status as an icon and a word."),
              ("Reactions", "__reactions", "Optional", "Toggle buttons with aria-pressed, each named with the emoji and the count."),
              ("Actions", "__actions", "Required", "React, Reply and More actions: named buttons, shown on hover and while the message has focus."),

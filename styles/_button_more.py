@@ -177,26 +177,29 @@ MORE = [
         family="Pattern",
         tags=["glass", "blur", "refraction", "translucent"],
         html='<div class="btn-glass"><button class="btn-glass__btn" type="button">Get started' + _svg("btn-glass__icon", _ARROW) + '</button></div>',
-        css=f'''.btn-glass {{ position: relative; display: inline-grid; isolation: isolate; }}
-.btn-glass::before, .btn-glass::after {{ content: ""; position: absolute; z-index: -1; width: 46px; height: 46px; border-radius: 50%; transition: translate .7s cubic-bezier(.2, .8, .2, 1); }}
-.btn-glass::before {{ inset-block-start: -15px; inset-inline-end: 14px; background: radial-gradient(circle at 34% 30%, #ffe2a8, #ff9d4d 45%, #f2603c); }}
-.btn-glass::after {{ inset-block-end: -13px; inset-inline-start: 18px; width: 36px; height: 36px; background: radial-gradient(circle at 34% 30%, #b8f1ff, #36b6f5 45%, #1b6fd6); }}
-.btn-glass__btn {{ {_BTN} position: relative; overflow: hidden; height: 50px; padding: 0 22px 0 26px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--bg, #ffffff) 58%, transparent); color: var(--fg, #111318); font-size: 15px; font-weight: 600; -webkit-backdrop-filter: blur(7px) saturate(1.5); backdrop-filter: blur(7px) saturate(1.5); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, #111318) 14%, transparent), inset 2px 2px 1px -1px #ffffffd9, inset -2px -2px 1px -1px #ffffff80, inset 0 0 10px color-mix(in srgb, var(--bg, #ffffff) 60%, transparent), 0 8px 18px -10px #11131866; transition: background-color .2s, scale .15s; }}
-.btn-glass__icon {{ flex: none; }}
+        css=f'''.btn-glass {{ position: relative; display: inline-grid; border-radius: 999px; box-shadow: 0 1px 2px #10182833, 0 18px 30px -16px #10182866; transition: scale .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s; }}
+.btn-glass__btn {{ {_BTN} position: relative; overflow: hidden; gap: 12px; height: 56px; padding: 0 24px 0 30px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--bg, #ffffff) 44%, transparent); color: var(--fg, #111318); font-size: 16px; font-weight: 600; -webkit-backdrop-filter: blur(6px) saturate(1.25); backdrop-filter: blur(6px) saturate(1.25); transition: background-color .2s; }}
+.btn-glass__btn:dir(rtl) {{ padding: 0 30px 0 24px; }}
+.btn-glass__btn::before {{ content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: linear-gradient(#ffffff80, #ffffff00 42%, #ffffff00 70%, #ffffff40); opacity: .55; pointer-events: none; transition: opacity .25s; }}
+.btn-glass::before, .btn-glass::after {{ content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }}
+.btn-glass::before {{ padding: 6px; -webkit-backdrop-filter: saturate(1.9) brightness(.98); backdrop-filter: saturate(1.9) brightness(.98); }}
+.btn-glass::after {{ padding: 1.5px; background: linear-gradient(115deg, #ffffff, #ffffff4d 28%, #ffffff33 62%, #fffffff2) 0 0 / 220% 100%; transition: background-position .7s cubic-bezier(.2, .8, .2, 1); }}
+.btn-glass__icon {{ flex: none; transition: translate .3s cubic-bezier(.34, 1.56, .64, 1); }}
 .btn-glass__icon:dir(rtl) {{ scale: -1 1; }}
-.btn-glass:hover::before {{ translate: -34px 6px; }}
-.btn-glass:hover::after {{ translate: 38px -5px; }}
-.btn-glass:dir(rtl):hover::before {{ translate: 34px 6px; }}
-.btn-glass:dir(rtl):hover::after {{ translate: -38px -5px; }}
-.btn-glass__btn:hover {{ background: color-mix(in srgb, var(--bg, #ffffff) 52%, transparent); }}
-.btn-glass__btn:active {{ scale: .97; background: color-mix(in srgb, var(--bg, #ffffff) 80%, transparent); }}
-.btn-glass__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; }}
-.btn-glass:has(:disabled) {{ opacity: .45; }}
+.btn-glass:not(:has(:disabled)):hover {{ scale: 1.03; box-shadow: 0 2px 4px #10182833, 0 24px 36px -18px #10182880; }}
+.btn-glass:not(:has(:disabled)):hover::after {{ background-position: 100% 0; }}
+.btn-glass__btn:hover:not(:disabled)::before {{ opacity: .95; }}
+.btn-glass__btn:hover:not(:disabled) .btn-glass__icon {{ translate: 3px 0; }}
+.btn-glass__btn:hover:not(:disabled) .btn-glass__icon:dir(rtl) {{ translate: -3px 0; }}
+.btn-glass:not(:has(:disabled)):active {{ scale: 1.02 .94; box-shadow: 0 1px 2px #10182840, 0 8px 14px -10px #10182880; transition-duration: .1s; }}
+.btn-glass__btn:active:not(:disabled) {{ background: color-mix(in srgb, var(--bg, #ffffff) 56%, transparent); }}
+.btn-glass__btn:focus-visible {{ outline: none; }}
+.btn-glass:has(:focus-visible) {{ outline: 2px solid var(--fg, #111318); outline-offset: 3px; }}
+.btn-glass:has(:disabled) {{ opacity: .5; }}
 .btn-glass__btn:disabled {{ cursor: not-allowed; }}
-.btn-glass.btn-glass:has(:disabled):hover::before, .btn-glass.btn-glass:has(:disabled):hover::after {{ translate: none; }}
-@media (prefers-reduced-motion: reduce) {{ .btn-glass::before, .btn-glass::after, .btn-glass__btn {{ transition: none; }} .btn-glass.btn-glass:hover::before, .btn-glass.btn-glass:hover::after {{ translate: none; }} .btn-glass__btn:active {{ scale: none; }} }}
-@media (forced-colors: active) {{ .btn-glass__btn {{ border: 1px solid ButtonText; }} .btn-glass::before, .btn-glass::after {{ display: none; }} }}''',
-        note="Clear glass with two lights behind it. The pill blurs whatever it sits on and catches light on two edges; hovering slides the lights along behind it. The page colour stays at 52% or more under the label, which keeps it readable in both themes. Glass needs something to look through, so the gallery shows it on a coloured ground: put it on your photo or gradient, and drop the two .btn-glass::before and ::after lights if the picture is busy.",
+@media (prefers-reduced-motion: reduce) {{ .btn-glass, .btn-glass::after, .btn-glass__btn, .btn-glass__btn::before, .btn-glass__icon {{ transition: none; }} .btn-glass:not(:has(:disabled)):hover, .btn-glass:not(:has(:disabled)):active {{ scale: none; }} .btn-glass:not(:has(:disabled)):hover::after {{ background-position: 0 0; }} .btn-glass__btn:hover:not(:disabled) .btn-glass__icon, .btn-glass__btn:hover:not(:disabled) .btn-glass__icon:dir(rtl) {{ translate: none; }} }}
+@media (forced-colors: active) {{ .btn-glass__btn {{ border: 1px solid ButtonText; }} .btn-glass::before, .btn-glass::after, .btn-glass__btn::before {{ display: none; }} }}''',
+        note="A thick, clear pill of glass. The middle blurs what is behind it, the outer edge stays sharper and brighter like a lens, and light runs around the rim on hover; pressing squashes it. Glass needs something to look through, so the gallery shows it on a coloured ground: put it on your own photo or gradient. The label follows the page's text colour, so use a light picture with dark text and a dark one with light text.",
     ),
     dict(
         id="neumorphic",

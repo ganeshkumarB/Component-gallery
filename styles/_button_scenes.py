@@ -55,7 +55,7 @@ def _nightfall():
     html = f'<button class="{b}" type="button">{scene}Book a stay</button>'
     css = f'''{_base(b, "min-height: 52px; padding-inline: 26px 98px; border-radius: 999px; overflow: hidden; background: linear-gradient(#17509c, #2a72b8); color: #ffffff; font-size: 15px; box-shadow: 0 10px 20px -12px #17509c;")}
 .{b}::before {{ content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(#081430, #1d2f63); opacity: 0; transition: opacity .6s {EASE}; }}
-.{b}__scene {{ position: absolute; z-index: -1; inset-block-end: 0; inset-inline-end: 0; width: 480px; height: 52px; }}
+.{b}__scene {{ position: absolute; z-index: -1; inset-block-end: 0; inset-inline-end: 0; width: 480px; max-width: none; height: 52px; }}
 .{b}__scene:dir(rtl) {{ scale: -1 1; }}
 .{b}__far {{ fill: #20608f; transition: fill .6s {EASE}; }}
 .{b}__near {{ fill: #14466e; transition: fill .6s {EASE}; }}

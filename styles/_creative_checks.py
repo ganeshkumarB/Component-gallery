@@ -101,7 +101,7 @@ def _liquid():
 .{b}__input:disabled + .{b}__box {{ opacity: .45; }}
 @keyframes {b}-spin {{ to {{ rotate: 360deg; }} }}
 @media (forced-colors: active) {{ .{b}__box {{ border-color: CanvasText; }} .{b}__wave, .{b}__tick {{ forced-color-adjust: none; }} .{b}__input:checked + .{b}__box {{ color: HighlightText; }} .{b}__wave {{ background: Highlight; }} .{b}__tick {{ color: HighlightText; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__wave {{ border-radius: 0; animation: none; transition: none; }} .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__wave {{ border-radius: 0; animation: none; transition: none; }} .{b}__box, .{b}__path {{ transition: none; }} }}'''
     return _done("liquid-fill", "Liquid fill", ["liquid", "wave", "fill"], html, css,
                  "Ink rises in the box with a turning wave on its surface, and the tick draws once it is full. Unticking drains it. "
                  "The wave is one rounded square spinning behind the box's edge; with reduced motion it fills flat and at once.")
@@ -231,7 +231,7 @@ def _trace():
 .{b}__input:focus-visible + .{b}__box {{ {RING} }}
 .{b}__input:disabled + .{b}__box {{ opacity: .45; }}
 @media (forced-colors: active) {{ .{b}__box {{ border-color: CanvasText; }} .{b}__frame {{ stroke: Highlight; filter: none; }} .{b}__tick {{ color: CanvasText; }} .{b}__input:checked + .{b}__box {{ forced-color-adjust: none; background: Highlight; }} .{b}__input:checked + .{b}__box .{b}__tick {{ color: HighlightText; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__edge, .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__box, .{b}__edge, .{b}__path {{ transition: none; }} }}'''
     return _done("border-trace", "Border trace", ["stroke", "glow", "outline"], html, css,
                  "A lit mark rests at the top of the box; ticking runs it all the way round the edge and the tick draws in ink. "
                  "Unticking pulls it back to the top. The box keeps its surface, so the tick is ink on the well, not paper on ink.")
@@ -345,7 +345,7 @@ def _partial():
 .{b}__chip:has(:disabled), .{b}__kid:has(:disabled) {{ color: var(--muted, #666e7b); cursor: not-allowed; }}
 @keyframes {b}-in {{ from {{ opacity: 0; translate: 0 4px; }} }}
 @media (forced-colors: active) {{ .{b}__box, .{b}__mini {{ border-color: CanvasText; }} .{b}__input:checked + .{b}__box, .{b}__input:checked + .{b}__mini, .{b}__input:indeterminate + .{b}__box, .{b}__input[data-mixed] + .{b}__box {{ background: Highlight; color: HighlightText; }} .{b}__box::after {{ background: HighlightText; }} .{b}__chip:has(:focus-visible), .{b}__kid:has(:focus-visible) {{ outline: 2px solid Highlight; outline-offset: 2px; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}__t {{ animation: none; }} .{b}__box, .{b}__mini, .{b}__box::after, .{b}__path {{ transition: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}__t {{ animation: none !important; }} .{b}__box, .{b}__mini, .{b}__box::after, .{b}__path {{ transition: none; }} }}'''
     return _done("partial-count", "Partial count", ["select-all", "mixed", "count"], html, css,
                  "A summary chip over its group: Selected, Partial or None, and how many of four are ticked, counted in CSS. "
                  "The dash gives way to the tick when the last one is chosen. checkbox.js keeps the chip in sync; its "

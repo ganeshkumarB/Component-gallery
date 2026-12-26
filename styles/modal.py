@@ -51,9 +51,9 @@ def field_css(sid):
     b = f".modal-{sid}"
     return f'''{b}__field {{ display: block; }}
 {b}__label {{ display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; line-height: 16px; color: var(--fg, #111318); }}
-{b}__input {{ box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }}
+{b}__input {{ box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }}
 {b}__input::placeholder {{ color: var(--muted, #666e7b); }}
-{b}__input:hover {{ border-color: var(--muted, #666e7b); }}
+{b}__input:hover {{ border-color: var(--fg, #111318); }}
 {b}__input:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; border-color: transparent; }}'''
 SHADOW = "box-shadow: 0 20px 48px -16px rgba(16, 24, 40, .32), 0 0 0 1px var(--line, #e5e7eb);"
 

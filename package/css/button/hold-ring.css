@@ -1,0 +1,20 @@
+/* UI Gallery · Buttons · Hold ring · https://gallery.ganeshuxcraft.in/button/#look-hold-ring */
+.btn-hold-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; width: 60px; min-height: 60px; padding: 0; border-radius: 50%; background: none; color: #ffffff; user-select: none; touch-action: none; }
+.btn-hold-ring:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-hold-ring:disabled { opacity: .45; cursor: not-allowed; }
+.btn-hold-ring__disc, .btn-hold-ring__ok { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(#d93a2f, #b3211a); color: #ffffff; transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
+.btn-hold-ring__ok { visibility: hidden; }
+.btn-hold-ring__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn-hold-ring__ring { position: absolute; inset: 0; rotate: -90deg; }
+.btn-hold-ring__ring circle { stroke: #c22a21; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .2s; }
+.btn-hold-ring__lid { transform-origin: 80% 30%; transition: rotate .25s cubic-bezier(.34, 1.56, .64, 1), translate .25s cubic-bezier(.34, 1.56, .64, 1); }
+.btn-hold-ring__tip { position: absolute; z-index: 1; bottom: calc(100% + 12px); left: 50%; translate: -50% 4px; padding: 9px 12px; border-radius: calc(9px * var(--rounding, 1)); background: #1a1d27; color: #ffffff; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .15s, translate .2s cubic-bezier(.2, .8, .2, 1); }
+.btn-hold-ring__tip::after { content: ""; position: absolute; top: 100%; left: calc(50% - 6px); border: 6px solid #1a1d2700; border-top-color: #1a1d27; border-bottom: 0; }
+.btn-hold-ring:hover:not(:disabled) .btn-hold-ring__tip, .btn-hold-ring:focus-visible .btn-hold-ring__tip { opacity: 1; translate: -50% 0; }
+.btn-hold-ring:hover:not(:disabled) .btn-hold-ring__lid { rotate: 14deg; translate: 0 -1px; }
+.btn-hold-ring:active:not(:disabled) .btn-hold-ring__disc, .btn-hold-ring[data-state="holding"] .btn-hold-ring__disc { scale: .84; }
+.btn-hold-ring[data-state="holding"] .btn-hold-ring__ring circle { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s linear; }
+.btn-hold-ring[data-state="done"] .btn-hold-ring__ok { visibility: visible; }
+.btn-hold-ring[data-state="done"] .btn-hold-ring__tip, .btn-hold-ring[data-state="done"] .btn-hold-ring__disc { visibility: hidden; }
+@media (forced-colors: active) { .btn-hold-ring { border: 1px solid ButtonText; color: ButtonText; } .btn-hold-ring__disc, .btn-hold-ring__ok { color: ButtonText; } .btn-hold-ring__ring circle { stroke: Highlight; } .btn-hold-ring__tip { border: 1px solid ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .btn-hold-ring__disc, .btn-hold-ring__ok, .btn-hold-ring__lid, .btn-hold-ring__tip { transition: none; } .btn-hold-ring:hover:not(:disabled) .btn-hold-ring__lid { rotate: none; translate: none; } }

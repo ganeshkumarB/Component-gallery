@@ -1,0 +1,16 @@
+/* UI Gallery · Buttons · Sketch · https://gallery.ganeshuxcraft.in/button/#look-sketch */
+.btn-sketch { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 46px; padding-inline: 28px; border-radius: calc(8px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); }
+.btn-sketch:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-sketch:disabled { opacity: .45; cursor: not-allowed; }
+.btn-sketch__art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.btn-sketch__fill { stroke: color-mix(in srgb, var(--accent, #2f62e8) 26%, var(--bg, #ffffff)); stroke-width: 8; clip-path: inset(0 100% 0 0); transition: clip-path .5s linear; }
+.btn-sketch__one, .btn-sketch__two { stroke: var(--fg, #111318); stroke-width: 1.8; }
+.btn-sketch__two { opacity: 0; }
+.btn-sketch:hover:not(:disabled) .btn-sketch__fill { clip-path: inset(0 0 0 0); }
+.btn-sketch:hover:not(:disabled) .btn-sketch__one { animation: btn-sketch-boil .32s steps(1, end) 3; }
+.btn-sketch:hover:not(:disabled) .btn-sketch__two { animation: btn-sketch-boil .32s steps(1, end) 3 reverse; }
+.btn-sketch:active:not(:disabled) { translate: 0 1px; }
+.btn-sketch:active:not(:disabled) .btn-sketch__two { opacity: 1; }
+@keyframes btn-sketch-boil { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@media (forced-colors: active) { .btn-sketch { border: 1px solid ButtonText; } .btn-sketch__art { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-sketch__fill { transition: none; } .btn-sketch:hover:not(:disabled) .btn-sketch__one, .btn-sketch:hover:not(:disabled) .btn-sketch__two { animation: none; } }

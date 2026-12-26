@@ -1,0 +1,15 @@
+/* UI Gallery · Buttons · Dither · https://gallery.ganeshuxcraft.in/button/#look-dither */
+.btn-dither { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 48px; padding-inline: 24px 76px; border-radius: 0; background: none; color: var(--bg, #ffffff); }
+.btn-dither:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-dither:disabled { opacity: .45; cursor: not-allowed; }
+.btn-dither__label { background: var(--fg, #111318); color: var(--bg, #ffffff); }  /* its own ground, so the label never depends on the layer behind it */
+.btn-dither__px { position: absolute; z-index: -1; inset: 0; direction: ltr; }
+.btn-dither:dir(rtl) .btn-dither__px { scale: -1 1; }
+.btn-dither__px::before { content: ""; position: absolute; inset: 0 52px 0 0; background: var(--fg, #111318); transition: right .28s steps(6, end); }
+.btn-dither__px::after { content: ""; position: absolute; inset-block: 0; right: 24px; width: 32px; background: var(--fg, #111318); -webkit-mask: linear-gradient(#000 4px, #0000 4px) 0px 0px / 4px 4px repeat-y, linear-gradient(#000 4px, #0000 4px) 4px 0px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 8px 4px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 12px 0px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 16px 4px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 24px 0px / 4px 16px repeat-y; mask: linear-gradient(#000 4px, #0000 4px) 0px 0px / 4px 4px repeat-y, linear-gradient(#000 4px, #0000 4px) 4px 0px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 8px 4px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 12px 0px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 16px 4px / 4px 8px repeat-y, linear-gradient(#000 4px, #0000 4px) 24px 0px / 4px 16px repeat-y; transition: right .28s steps(6, end); }
+.btn-dither:hover:not(:disabled) .btn-dither__px::before { right: 28px; }
+.btn-dither:hover:not(:disabled) .btn-dither__px::after { right: 0; }
+.btn-dither:active:not(:disabled) .btn-dither__px::before { right: 60px; }
+.btn-dither:active:not(:disabled) .btn-dither__px::after { right: 32px; }
+@media (forced-colors: active) { .btn-dither { border: 1px solid ButtonText; color: ButtonText; } .btn-dither__label { background: none; color: ButtonText; } .btn-dither__px { display: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-dither__px::before, .btn-dither__px::after { transition: none; } }

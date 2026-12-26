@@ -130,7 +130,14 @@ _vspec = _u.spec_from_file_location("_button_visual", _P(__file__).with_name("_b
 _visual = _u.module_from_spec(_vspec)
 _vspec.loader.exec_module(_visual)
 
-STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"] + _visual.VISUAL
+_nspec = _u.spec_from_file_location("_button_scenes", _P(__file__).with_name("_button_scenes.py"))
+_scenes = _u.module_from_spec(_nspec)
+_nspec.loader.exec_module(_scenes)
+_tspec = _u.spec_from_file_location("_button_tactile", _P(__file__).with_name("_button_tactile.py"))
+_tactile = _u.module_from_spec(_tspec)
+_tspec.loader.exec_module(_tactile)
+
+STYLES = LOOK_STYLES + PATTERNS + _creative.CREATIVE["button"] + _scenes.SCENES + _tactile.TACTILE + _visual.VISUAL
 
 # Spotlight set: styles/_spotlight.py
 import importlib.util as _su

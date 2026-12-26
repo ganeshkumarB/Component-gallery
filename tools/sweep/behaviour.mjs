@@ -660,7 +660,7 @@ const CASES = {
   // there only when the style has words, every format in More draws code and takes the focus, Esc closes a menu and not the
   // style, and on a phone no menu leaves the screen. Asked of a look with a model and of a fixed style.
   async "inspector-tools"(pg, b) {
-    const out = [], wide = await b.page({ w: 1440, h: 900, allStates: false }), phone = await b.page({ w: 390, h: 844, allStates: false });
+    const out = [], wide = await b.page({ w: 1440, h: 900, allStates: false }), phone = await b.page({ w: 320, h: 700, allStates: false });
     const open = `const W = ms => new Promise(r => setTimeout(r, ms)), I = UG.inspect, q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)], on = e => !!e && e.getClientRects().length > 0;
       const key = (el, k) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
       const L = Object.keys(I.looks || {}).filter(id => !(I.free || {})[id])[0], F = Object.keys(I.free || {})[0], ids = [L && "look-" + L, F && "style-" + F].filter(Boolean), bad = [];`;
@@ -688,8 +688,9 @@ const CASES = {
           } return bad; })()`, true);
         await phone.goto(BASE + slug + "/index.html", 150);
         const c = await phone.evaluate(`(async () => { ${open}
-          for (const id of ids) { location.hash = id; await W(120);
+          for (const id of ids.concat(Object.keys(I.free || {}).slice(1).map(f => "style-" + f))) { location.hash = id; await W(40);
             for (const m of qa("[data-insp] .imenu")) { m.open = true; const r = m.querySelector(".imenu__pop").getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth || !r.width) bad.push(id + ": a menu leaves the phone's screen"); m.open = false; }
+            const h = q(".insp__view").getBoundingClientRect().height; if (h > 50) bad.push(id + ": the phone toolbar is " + Math.round(h) + "px, more than one row"); const rp = q(".insp__bar .act--replay"), nm = q(".insp__bar .insp__name"); if (on(rp) && on(nm)) { const A = rp.getBoundingClientRect(), R = document.createRange(); R.selectNodeContents(nm); const B = R.getBoundingClientRect(); if (A.left < B.right && B.left < A.right && A.top < B.bottom && B.top < A.bottom) bad.push(id + ": Replay covers the name"); }
             if (document.documentElement.scrollWidth > innerWidth) bad.push(id + ": the phone page scrolls sideways"); } return bad; })()`, true);
         const bad = [...(a || ["no answer"]), ...(c || ["no answer on the phone"])];
         out.push({ look: slug, pass: !bad.length, detail: bad.length ? bad.length + ": " + bad.slice(0, 3).join("; ") : "toolbar, 4 tabs, 8 formats, 3 menus" });

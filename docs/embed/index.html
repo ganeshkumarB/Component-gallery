@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Embedded style · UI Gallery</title>
-<link rel="stylesheet" href="../tokens/tokens.css?v=1798264629">
+<link rel="stylesheet" href="../tokens/tokens.css?v=1798265891">
 <style>
   html, body { height: 100%; margin: 0; }
   body { display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: var(--bg, #fff); color: var(--fg, #111318); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -26,12 +26,12 @@
   function fail(t) { box.innerHTML = '<p class="ue__msg"></p>'; box.firstChild.textContent = t; }
   if (q.get("bare")) document.querySelector("[data-ue-by]").hidden = true;
   if (!c || !id) return fail("Add ?c=<component>&s=<style> to the address.");
-  fetch("../" + c + "/styles.json?v=1798264629").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  fetch("../" + c + "/styles.json?v=1798265891").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var st = d.styles[id]; if (!st) return fail("That style isn't in the gallery any more.");
-    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../" + c + "/styles.css?v=1798264629"; document.head.appendChild(css);
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "../" + c + "/styles.css?v=1798265891"; document.head.appendChild(css);
     box.innerHTML = st.html; document.title = st.name + " · " + d.name + " · UI Gallery";
     var by = document.querySelector("[data-ue-by]"); by.href = "../" + c + "/#" + (st.look ? "look-" + id : "styles"); by.textContent = st.name + " · UI Gallery";
-    if (d.script) { var s = document.createElement("script"); s.src = "../assets/js/patterns/" + d.script + "?v=1798264629"; document.body.appendChild(s); }
+    if (d.script) { var s = document.createElement("script"); s.src = "../assets/js/patterns/" + d.script + "?v=1798265891"; document.body.appendChild(s); }
     /* tell a parent page how tall the style is, so it can size the frame (the gallery's front page does) */
     /* a menu or popover that opens past the style (positioned, so it doesn't change the style's own height) grows
        the frame by its overflow, added as bottom padding so the centred style stays put; kept once grown, so the

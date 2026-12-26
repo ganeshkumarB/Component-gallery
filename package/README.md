@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.47.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [UI Gallery](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.48.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -36,7 +36,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 32 | – |
+| Buttons | `css/button.css` | 47 | – |
 | Split buttons | `css/split.css` | 7 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 8 | `js/toolbar.js` |
 | Rich text toolbars | `css/richtext.css` | 10 | `js/toolbar.js` |

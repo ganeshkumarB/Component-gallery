@@ -700,7 +700,7 @@ def page(comp, comps, B):
   <div class="panes">
 {fold("states", "States", len(states), states_body)}{fold("edges", "Edge cases", len(edges), edges_body)}{fold("guidelines", "Guidelines", None, guide_body)}  </div>
 </main>
-<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),t="all";if(/^(look|style)-/.test(s[0])){{t=/^(states|edges|guidelines)$/.test(s[1]||"")?s[1]:"looks"}}document.getElementById("main").dataset.tab=t}})()</script>
+<script>(function(){{var h="";try{{h=decodeURIComponent(location.hash.slice(1))}}catch(e){{}}var s=h.split("/"),k=/^(states|edges|guidelines)$/,t="looks",e;if(/^(look|style)-/.test(s[0])){{if(k.test(s[1]||""))t=s[1]}}else if(h&&(e=document.getElementById(h))&&(e=e.closest(".pane"))&&k.test(e.id)){{t=e.id}}document.getElementById("main").dataset.tab=t}})()</script>
 {B.footer(rel)}
 </div></div>
 {B.code_dialog()}

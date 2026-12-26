@@ -7,6 +7,7 @@ Pills (100px and up), circles (%), 0 and values already using var() or calc() ar
 so a pill stays a pill and an avatar stays a circle at any setting."""
 import re
 
+import calm
 import depth
 import forced
 import motion
@@ -26,10 +27,10 @@ def _val(v):
 
 def apply(css):
     """Corners, then the theme's edge and lift (tools/depth.py), smooth popups (tools/motion.py) and forced colours
-    for looks without a rule of their own (tools/forced.py): every place that builds a style's CSS calls this."""
+    and reduced motion for looks without a rule of their own (tools/forced.py, tools/calm.py): every place that builds a style's CSS calls this."""
     if css and "--rounding" not in css:
         css = DECL.sub(lambda m: m.group("prop") + m.group("sep") + _val(m.group("val")), css)
-    return forced.apply(motion.apply(depth.apply(css)))
+    return calm.apply(forced.apply(motion.apply(depth.apply(css))))
 
 
 if __name__ == "__main__":

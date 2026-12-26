@@ -234,6 +234,7 @@
 .check-draw-in-tick__input:focus-visible + .check-draw-in-tick__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .check-draw-in-tick__path { transition: none; } }
 @media (forced-colors: active) { :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]):focus-visible, :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]) :focus-visible, :is(.check-draw-in-tick, [class*="check-draw-in-tick__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }
+@media (prefers-reduced-motion: reduce) { .check-draw-in-tick__input:checked + .check-draw-in-tick__box .check-draw-in-tick__path { transition: none; } }
 
 /* Swatch radios · .check-swatch-radios */
 .check-swatch-radios { display: inline-flex; gap: 10px; }
@@ -346,6 +347,7 @@
 .check-magnetic__item:has(:disabled) .check-magnetic__box { translate: none; rotate: none; scale: 1; }
 @media (forced-colors: active) { .check-magnetic__box { border-color: CanvasText; } .check-magnetic__box::before, .check-magnetic__tick { forced-color-adjust: none; } .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box { color: HighlightText; } .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box::before { background: Highlight; } .check-magnetic__tick { color: HighlightText; } }
 @media (prefers-reduced-motion: reduce) { .check-magnetic__box { translate: none; rotate: none; transition: none; } .check-magnetic__box::before, .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__box::before, .check-magnetic__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-magnetic__input:checked + .check-magnetic__mag .check-magnetic__path { transition: none; } }
 
 /* Liquid fill · .check-liquid-fill */
 .check-liquid-fill { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
@@ -365,7 +367,8 @@
 .check-liquid-fill__input:disabled + .check-liquid-fill__box { opacity: .45; }
 @keyframes check-liquid-fill-spin { to { rotate: 360deg; } }
 @media (forced-colors: active) { .check-liquid-fill__box { border-color: CanvasText; } .check-liquid-fill__wave, .check-liquid-fill__tick { forced-color-adjust: none; } .check-liquid-fill__input:checked + .check-liquid-fill__box { color: HighlightText; } .check-liquid-fill__wave { background: Highlight; } .check-liquid-fill__tick { color: HighlightText; } }
-@media (prefers-reduced-motion: reduce) { .check-liquid-fill__wave { border-radius: 0; animation: none; transition: none; } .check-liquid-fill__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-liquid-fill__wave { border-radius: 0; animation: none; transition: none; } .check-liquid-fill__box, .check-liquid-fill__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-liquid-fill__input:checked + .check-liquid-fill__box .check-liquid-fill__path { transition: none; } }
 
 /* Key press · .check-key-press */
 .check-key-press { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
@@ -384,6 +387,7 @@
 .check-key-press__input:disabled + .check-key-press__key { opacity: .45; translate: 0 2px; box-shadow: none; }
 @media (forced-colors: active) { .check-key-press__key { border-color: CanvasText; box-shadow: 0 4px 0 CanvasText; } .check-key-press__input:checked + .check-key-press__key { background: Highlight; color: HighlightText; } }
 @media (prefers-reduced-motion: reduce) { .check-key-press__key, .check-key-press__item:active .check-key-press__key, .check-key-press__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-key-press__input:checked + .check-key-press__key .check-key-press__path { transition: none; } }
 
 /* Flip · .check-flip */
 .check-flip { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
@@ -421,6 +425,7 @@
 .check-shape-shift__input:disabled + .check-shape-shift__box { opacity: .45; }
 @media (forced-colors: active) { .check-shape-shift__shape { border-color: CanvasText; } .check-shape-shift__shape, .check-shape-shift__tick { forced-color-adjust: none; } .check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__shape { background: Highlight; } .check-shape-shift__tick { color: HighlightText; } }
 @media (prefers-reduced-motion: reduce) { .check-shape-shift__shape, .check-shape-shift__path { transition: none; } .check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__shape { rotate: none; } }
+@media (prefers-reduced-motion: reduce) { .check-shape-shift__input:checked + .check-shape-shift__box .check-shape-shift__path { transition: none; } }
 
 /* Border trace · .check-border-trace */
 .check-border-trace { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
@@ -440,7 +445,8 @@
 .check-border-trace__input:focus-visible + .check-border-trace__box { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .check-border-trace__input:disabled + .check-border-trace__box { opacity: .45; }
 @media (forced-colors: active) { .check-border-trace__box { border-color: CanvasText; } .check-border-trace__frame { stroke: Highlight; filter: none; } .check-border-trace__tick { color: CanvasText; } .check-border-trace__input:checked + .check-border-trace__box { forced-color-adjust: none; background: Highlight; } .check-border-trace__input:checked + .check-border-trace__box .check-border-trace__tick { color: HighlightText; } }
-@media (prefers-reduced-motion: reduce) { .check-border-trace__edge, .check-border-trace__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-border-trace__box, .check-border-trace__edge, .check-border-trace__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-border-trace__input:checked + .check-border-trace__box .check-border-trace__path, .check-border-trace__input:checked + .check-border-trace__box .check-border-trace__edge { transition: none; } }
 
 /* Strike through · .check-strike-through */
 .check-strike-through { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; }
@@ -463,6 +469,7 @@
 .check-strike-through__input:disabled + .check-strike-through__box { opacity: .45; }
 @media (forced-colors: active) { .check-strike-through__box { border-color: CanvasText; } .check-strike-through__input:checked + .check-strike-through__box { background: Highlight; color: HighlightText; } .check-strike-through__input:checked ~ .check-strike-through__text { color: GrayText; } }
 @media (prefers-reduced-motion: reduce) { .check-strike-through__box, .check-strike-through__path, .check-strike-through__text, .check-strike-through__text::after, .check-strike-through__input:checked ~ .check-strike-through__text::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-strike-through__input:checked + .check-strike-through__box .check-strike-through__path { transition: none; } }
 
 /* Cascade · .check-cascade */
 .check-cascade { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); display: grid; gap: 8px; box-sizing: border-box; min-inline-size: 0; width: 220px; max-width: 100%; margin: 0; padding: 12px 14px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
@@ -489,6 +496,7 @@
 .check-cascade__input:disabled + .check-cascade__box { opacity: .45; }
 @media (forced-colors: active) { .check-cascade__box { border-color: CanvasText; } .check-cascade__input:checked + .check-cascade__box, .check-cascade__input:indeterminate + .check-cascade__box, .check-cascade__input[data-mixed] + .check-cascade__box { background: Highlight; color: HighlightText; } .check-cascade__box::after { background: HighlightText; } }
 @media (prefers-reduced-motion: reduce) { .check-cascade__box, .check-cascade__box::after, .check-cascade__path, .check-cascade__input:checked + .check-cascade__box .check-cascade__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-cascade__input:indeterminate + .check-cascade__box::after, .check-cascade__input[data-mixed] + .check-cascade__box::after { transition: none; } }
 
 /* Partial count · .check-partial-count */
 .check-partial-count { --_ink: var(--fg, #111318); --_paper: var(--bg, #ffffff); --_well: var(--bg-2, #f4f5f7); --_edge: var(--muted, #666e7b); position: relative; display: grid; justify-items: start; gap: 12px; min-inline-size: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.3; counter-reset: check-partial-count-n; }
@@ -520,4 +528,5 @@
 .check-partial-count__chip:has(:disabled), .check-partial-count__kid:has(:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
 @keyframes check-partial-count-in { from { opacity: 0; translate: 0 4px; } }
 @media (forced-colors: active) { .check-partial-count__box, .check-partial-count__mini { border-color: CanvasText; } .check-partial-count__input:checked + .check-partial-count__box, .check-partial-count__input:checked + .check-partial-count__mini, .check-partial-count__input:indeterminate + .check-partial-count__box, .check-partial-count__input[data-mixed] + .check-partial-count__box { background: Highlight; color: HighlightText; } .check-partial-count__box::after { background: HighlightText; } .check-partial-count__chip:has(:focus-visible), .check-partial-count__kid:has(:focus-visible) { outline: 2px solid Highlight; outline-offset: 2px; } }
-@media (prefers-reduced-motion: reduce) { .check-partial-count__t { animation: none; } .check-partial-count__box, .check-partial-count__mini, .check-partial-count__box::after, .check-partial-count__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-partial-count__t { animation: none !important; } .check-partial-count__box, .check-partial-count__mini, .check-partial-count__box::after, .check-partial-count__path { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .check-partial-count__input:indeterminate + .check-partial-count__box::after, .check-partial-count__input[data-mixed] + .check-partial-count__box::after, .check-partial-count__input:checked + .check-partial-count__box .check-partial-count__path, .check-partial-count__input:checked + .check-partial-count__mini .check-partial-count__path { transition: none; } }

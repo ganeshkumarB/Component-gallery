@@ -50,19 +50,21 @@ def _gradient():
 def _aurora():
     b = "btn-aurora"
     html = f'<button class="{b}" type="button">{_svg(SPARK, b + "__icon", 16, "currentColor")}Generate</button>'
-    css = f'''{_base(b, "border-radius: 999px; background: #0b1020; color: #ffffff; box-shadow: inset 0 0 0 1px #3b4a7a;")}
-.{b}::before {{ content: ""; position: absolute; z-index: -1; inset: -3px; border-radius: inherit; background: linear-gradient(90deg, #22d3ee, #818cf8, #e879f9, #34d399, #22d3ee) 0 0 / 300% 100%; filter: blur(10px); opacity: .55; transition: opacity .3s, inset .3s, background-position 1.6s {EASE}; }}
-.{b}::after {{ content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #0b1020; box-shadow: inset 0 0 0 1px #3b4a7a; }}
-.{b}__icon {{ color: #a5f3fc; transition: rotate .6s {EASE}; }}
-.{b}:hover:not(:disabled)::before {{ opacity: .95; inset: -6px; background-position: 100% 0; }}
+    css = f'''{_base(b, "min-height: 50px; padding-inline: 27px; border-radius: 999px; background: #05070d; color: #ffffff;")}
+.{b}::before {{ content: ""; position: absolute; z-index: -2; inset: -3px; border-radius: inherit; background: linear-gradient(90deg, #0fb5c9, #1c6fe0, #ff7a59, #0fb5c9) 0 0 / 300% 100%; filter: blur(12px); opacity: .4; transition: opacity .3s, inset .3s, background-position 1.6s {EASE}; }}
+.{b}::after {{ content: ""; position: absolute; z-index: -1; inset: 0; box-sizing: border-box; border: 5px solid #05070d; border-radius: inherit; background: radial-gradient(40% 90% at 50% 110%, #1fc7b6cc, #1fc7b600) 20% 0 / 200% 100%, radial-gradient(34% 110% at 50% 0, #2f7bff, #2f7bff00) 80% 0 / 220% 100%, #0b2f66; background-clip: padding-box; box-shadow: inset 0 0 0 5px #05070d, inset 0 0 9px 5px #bfeaff99; transition: background-position 1.6s {EASE}; }}
+.{b}__icon {{ color: #c9f7ff; transition: rotate .6s {EASE}; }}
+.{b}:hover:not(:disabled)::before {{ opacity: .85; inset: -6px; background-position: 100% 0; }}
+.{b}:hover:not(:disabled)::after {{ background-position: 90% 0, 10% 0, 0 0; }}
 .{b}:hover:not(:disabled) .{b}__icon {{ rotate: 90deg; }}
 .{b}:active:not(:disabled) {{ scale: .98; }}
-.{b}:active:not(:disabled)::before {{ opacity: .4; inset: -2px; }}
-@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::before {{ display: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}__icon {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ rotate: none; }} }}'''
+.{b}:active:not(:disabled)::before {{ opacity: .3; inset: -2px; }}
+@media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::before, .{b}::after {{ display: none; }} }}
+@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}::after, .{b}__icon {{ transition: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ rotate: none; }} }}'''
     return _done("aurora", "Aurora glow", ["glow", "dark", "ai", "hover"], html, css,
-                 "A blurred band of four colours sits behind a dark pill. Hovering widens it and slides the colours along, like light "
-                 "moving behind the button; pressing pulls it back in. The face stays one dark colour, so the label never loses contrast.")
+                 "Northern lights inside a black ring: teal and blue drift across a deep blue face, with a thin rim of light where the "
+                 "colour meets the ring and a soft glow outside. Hovering slides the colours along and widens the glow; pressing pulls "
+                 "it back in. The face stays deep enough for white text all the way across.")
 
 
 def _neon():
@@ -125,18 +127,21 @@ def _liquid_chrome():
 
 def _prism():
     b = "btn-prism"
-    html = f'<button class="{b}" type="button"><span class="{b}__face">Explore themes</span></button>'
-    css = f'''{_base(b, "padding: 2px; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, " + INK + " 22%, " + PAPER + "); color: " + INK + "; transition: box-shadow .25s;")}
-.{b}::before {{ content: ""; position: absolute; z-index: -1; inset: -150% -25%; background: conic-gradient(#ff3d7f, #ffb23d, #3dd8ff, #7c5cff, #ff3d7f); opacity: 0; transition: opacity .3s, rotate 1.4s {EASE}; }}
-.{b}__face {{ display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding-inline: 20px; border-radius: 10px; background: {PAPER}; color: {INK}; }}
-.{b}:hover:not(:disabled) {{ box-shadow: -4px 0 12px -4px #ff3d7f, 4px 0 12px -4px #3dd8ff; }}
-.{b}:hover:not(:disabled)::before {{ opacity: 1; rotate: 270deg; }}
+    html = f'<button class="{b}" type="button"><span class="{b}__face">Explore themes{_svg(ARROW, b + "__icon", 16)}</span></button>'
+    css = f'''{_base(b, "min-height: 48px; padding: 2px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, " + INK + " 20%, " + PAPER + "); color: " + INK + ";")}
+.{b}::before {{ content: ""; position: absolute; z-index: -1; inset-inline: 0; top: 50%; aspect-ratio: 1; translate: 0 -50%; background: conic-gradient(from 45deg, #ff3d7f00, #ff3d7f 5%, #ff9a3d 10%, #ffd93d 16%, #35d07f 24%, #3dc8ff 34%, #3d7bff 42%, #3d7bff00 52%); transition: rotate 1.4s {EASE}; }}
+.{b}__face {{ display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding-inline: 22px 20px; border-radius: 999px; background: {PAPER}; color: {INK}; transition: background-color .15s; }}
+.{b}__icon {{ transition: translate .3s {EASE}; }}
+.{b}__icon:dir(rtl) {{ scale: -1 1; }}
+.{b}:hover:not(:disabled)::before {{ rotate: 360deg; }}
+.{b}:hover:not(:disabled) .{b}__icon {{ translate: 3px 0; }}
+.{b}:dir(rtl):hover:not(:disabled) .{b}__icon {{ translate: -3px 0; }}
 .{b}:active:not(:disabled) .{b}__face {{ background: color-mix(in srgb, {INK} 6%, {PAPER}); }}
 @media (forced-colors: active) {{ .{b} {{ border: 1px solid ButtonText; }} .{b}::before {{ display: none; }} }}
-@media (prefers-reduced-motion: reduce) {{ .{b}::before {{ transition: opacity .3s; }} .{b}:hover:not(:disabled)::before {{ rotate: none; }} }}'''
+@media (prefers-reduced-motion: reduce) {{ .{b}::before, .{b}__icon {{ transition: none; }} .{b}:hover:not(:disabled)::before {{ rotate: none; }} .{b}:hover:not(:disabled) .{b}__icon {{ translate: none; }} }}'''
     return _done("prism", "Prism", ["prism", "spectrum", "border", "hover"], html, css,
-                 "A plain face in the page's own colours with a quiet grey edge. Hovering splits light around it: the edge turns into "
-                 "a spectrum that sweeps three quarters of the way round, with a red and a blue fringe on either side.")
+                 "A plain face in the page's own colours with a hairline edge that catches the light on one side: grey for half the way "
+                 "round, a full spectrum on the rest. Hovering runs the light once around the whole edge and nudges the arrow.")
 
 
 def _cyber():

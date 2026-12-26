@@ -681,7 +681,7 @@ const CASES = {
     return out;
   },
 
-  // 0.48.1: a button's words stay readable (4.5:1) while it is hovered and while it is pressed, in light and dark, in every tone.
+  // 0.49.1: a button's words stay readable (4.5:1) while it is hovered and while it is pressed, in light and dark, in every tone.
   // A general `.x__btn:hover` that outranks `.x__btn--primary` leaves white words on a pale fill, and black mixed into a fill
   // that carries dark words does the same in dark mode; neither shows at rest. The browser holds the state (forcePseudoState).
   // Left out, because their own colour is not what is behind the words: a fill drawn by ::before or ::after, an image, a

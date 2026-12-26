@@ -9,9 +9,10 @@ def body(look, layout, app):
     ready, row, loading, error = split_list(look, "Requests", time="{{amount}}")
     tag = lambda k, tone, word: part(f"badge-{k}", look("badge", "soft", (), tone=tone, labels={tone: word}))
     feed, parts = events(look, create="{actor} asked for approval", made=dict(type="create"), changed=dict(type="change", field="{{field}}", old="{{old}}", new="{{new}}"), said=dict(type="comment", text="{{text}}"))
+    h = "h2" if one else "h1"   # one column: the page already has its title
     det = f"""<article class="tpl-record">
     <a class="tpl-crumb tpl-crumb--phone" href="#all"><span aria-hidden="true">←</span> Requests</a>
-    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><h1 class="tpl-title">{{{{name}}}}</h1><p class="tpl-sum">{{{{amount}}}}</p></div></header>
+    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><{h} class="tpl-title">{{{{name}}}}</{h}><p class="tpl-sum">{{{{amount}}}}</p></div></header>
     <div data-notes></div>
     <p class="tpl-why">{{{{why}}}}</p>
     {facts(look, [("From", "{{from}}"), ("Supplier", "{{supplier}}"), ("Budget", "{{budget}}"), ("Needed by", "{{by}}")])}

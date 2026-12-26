@@ -37,7 +37,7 @@ var Flow = (function () {
 
   /* one screen at a time: [data-view]; one state at a time inside a [data-states] box: [data-when] */
   F.view = function (name, quiet) {
-    all("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    all("[data-view]:not([data-ug])").forEach(function (v) { v.hidden = v.dataset.view !== name; });
     if (!quiet) { var h = $('[data-view="' + name + '"] h1'); scrollTo(0, 0); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   };
   F.state = function (box, name) {
@@ -57,8 +57,10 @@ var Flow = (function () {
     });
   };
   /* a button that is working says so and ignores more clicks; call the result to put it back */
+  function slotOf(btn) { return $('[class$="__label"], [class$="__text"]', btn) || btn; }
+  F.label = function (btn, text) { slotOf(btn).textContent = text; };
   F.busy = function (btn, text) {
-    var slot = $('[class$="__label"], [class$="__text"]', btn) || btn, was = slot.textContent;
+    var slot = slotOf(btn), was = slot.textContent;
     btn.setAttribute("aria-disabled", "true"); btn.setAttribute("aria-busy", "true"); if (text) slot.textContent = text;
     return function () { btn.removeAttribute("aria-disabled"); btn.removeAttribute("aria-busy"); slot.textContent = was; };
   };
@@ -131,6 +133,14 @@ var Flow = (function () {
     if (opt.reset) opt.reset(scene);
     last = location.hash; opt.scenes[scene](quiet); F.at(scene); still = false;
   }
+  /* when what had the focus is taken away (a deleted row, a closed dialog, a screen that changed), the title gets it */
+  var had, wait;
+  d.addEventListener("focusin", function (e) { had = e.target; });
+  function keep() {
+    var now = d.activeElement; if (!had || (now && now !== d.body && now.checkVisibility()) || (had.isConnected && had.checkVisibility() && !had.closest("dialog:not([open])"))) return;   /* a dialog that is still fading out is gone */
+    var h = all("dialog[open] h2, h1").filter(function (x) { return x.checkVisibility(); }).pop() || $("main"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  new MutationObserver(function () { var now = d.activeElement; if (now && now !== d.body) had = now; clearTimeout(wait); wait = setTimeout(keep, 80); }).observe(d.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "open", "data-open"] });
   F.start = function (o) { opt = o; addEventListener("hashchange", function () { if (location.hash !== last || mine) run(); last = null; }); if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", run); else run(); };
   return F;
 })();

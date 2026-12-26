@@ -36,7 +36,7 @@
   }
   function show(id, quiet, extra) {
     open = id; var x = find(id); if (x && !inBox(x)) pick(x.state === "wait" || x.state === "sent" ? x.state : "done");
-    return Flow.swap(function () { if (!one) main.setAttribute("data-open", ""); paint(extra); draw(); if (!quiet) { var h = $("[data-detail] h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } });
+    return Flow.swap(function () { if (!one) main.setAttribute("data-open", ""); paint(extra); draw(); if (!quiet) { var h = $("[data-detail] .tpl-title"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } });
   }
   function pick(v) { box = v; $('.tpl-find input[value="' + v + '"]').checked = true; }
   function go(v, quiet) { pick(v); var h = items.filter(inBox); open = h[0] ? h[0].id : ""; return Flow.swap(function () { main.removeAttribute("data-open"); paint(); draw(); Flow.at(v === "wait" ? (open ? "list" : "empty") : v === "sent" ? "sent" : "history"); }); }

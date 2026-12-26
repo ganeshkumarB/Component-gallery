@@ -94,6 +94,7 @@ def note(look, name, tone, text="", action="", act=""):
                 tones={tone: dict(title="", text=text or "…", action=action, busy="", link="")})
     if act:
         html = html.replace('type="button">' + action, f'type="button" data-act="{act}">{action}')
+    html = re.sub(r'<a [^>]*__link"[^>]*>\s*</a>', "", html)   # no link was asked for
     return f'<div class="tpl-notice" data-note="{name}" hidden>{html}</div>'
 
 

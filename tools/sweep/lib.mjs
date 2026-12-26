@@ -118,6 +118,7 @@ export async function browser() {
     let errors = [];
     const L = m => {
       if (m.sessionId !== sessionId) return;
+      if (m.method === "Page.javascriptDialogOpening") S("Page.handleJavaScriptDialog", { accept: true });   // "Leave this page?" would hold the next goto
       if (m.method === "Runtime.exceptionThrown") errors.push("exception: " + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).slice(0, 200));
       if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errors.push("console: " + m.params.args.map(a => a.value ?? a.description).join(" ").slice(0, 200));
       if (m.method === "Network.responseReceived" && m.params.response.status >= 400 && !/fonts\.g|\/favicon\.ico$/.test(m.params.response.url)) errors.push("http " + m.params.response.status + " " + m.params.response.url);

@@ -15,7 +15,7 @@
   var K = global.SUNNY_KNOWLEDGE;
   if (!K) { if (global.console) console.warn("Ask Sunny: ai/knowledge.js did not load, the panel is off."); return; }
   var MAIL = K.mail;
-  /* Hosted on another site (UI Gallery sets window.SUNNY_SITE = { page: "gallery", ... }): every portfolio link opens
+  /* Hosted on another site (Kalai Kit sets window.SUNNY_SITE = { page: "gallery", ... }): every portfolio link opens
      on the live portfolio, and questions about that site are answered first. */
   var SITE = global.SUNNY_SITE || {}, AWAY = !!SITE.page, ON_GALLERY = SITE.page === "gallery";
   var isHome = !AWAY && /\/portfolio(\.html)?$/.test(location.pathname);
@@ -44,7 +44,7 @@
     if (typeof h !== "string") return null;
     h = h.trim();
     if (/^mailto:/.test(h)) return h.indexOf("mailto:" + MAIL) === 0 ? h : null;
-    var gm = h.match(/^https:\/\/gallery\.ganeshuxcraft\.in\/(.*)$/); /* UI Gallery: absolute here, root-relative on the gallery itself */
+    var gm = h.match(/^https:\/\/gallery\.ganeshuxcraft\.in\/(.*)$/); /* Kalai Kit: absolute here, root-relative on the gallery itself */
     if (gm) return ON_GALLERY ? "/" + gm[1] : h;
     var hash = "", path = h;
     var i = h.indexOf("#"); if (i > -1) { hash = h.slice(i); path = h.slice(0, i); }
@@ -122,7 +122,7 @@
   }
 
   /* fixed answers about Ganesh, the site and Sunny; keys are words to match */
-  /* ---------- UI Gallery: facts from the gallery's own build (sunny.json) ----------
+  /* ---------- Kalai Kit: facts from the gallery's own build (sunny.json) ----------
      K.gallery is the snapshot baked into knowledge.js (portfolio-motion tools/sync_gallery.py). The live file is read
      once per tab, when the Ask panel first opens, so a new gallery release reaches Sunny on the portfolio without a
      portfolio deploy. Nothing is sent; a failed fetch keeps the snapshot. The gallery's own build writes its current
@@ -160,22 +160,22 @@
     });
     return best;
   }
-  var GQ = { what: "What is UI Gallery?", fresh: "What's new in UI Gallery?", figma: "How do I use a style in Figma?", code: "Can I copy a style as React or Vue?", list: "Which components are in it?", sets: "What are the Spotlight and Creative sets?", who: "Who made UI Gallery?" };
+  var GQ = { what: "What is Kalai Kit?", fresh: "What's new in Kalai Kit?", figma: "How do I use a style in Figma?", code: "Can I copy a style as React or Vue?", list: "Which components are in it?", sets: "What are the Spotlight and Creative sets?", who: "Who made Kalai Kit?" };
   function gAns(text, actions, follow, topic) { last = { project: null, field: null, list: null, topic: "g-" + topic }; return reply(text, actions, follow, { entry: "g-" + topic }); }
   function galleryAnswer(n) {
     var G = K.gallery; if (!G) return null;
-    var named = /\b(ui gallery|component gallery|the gallery|gallery ganeshuxcraft|copy paste ui|copy-paste ui)\b/.test(n) || /\bui ?gallery\b/.test(n);
+    var named = /\b(kalai ?kit|kalai|ui gallery|component gallery|the gallery|gallery ganeshuxcraft|copy paste ui|copy-paste ui)\b/.test(n) || /\bui ?gallery\b/.test(n);
     if (!named && !ON_GALLERY) return null;
-    var C = G.counts, open = A(gUrl(), "Open UI Gallery"), chl = A(gUrl("changelog/"), "Changelog");
+    var C = G.counts, open = A(gUrl(), "Open Kalai Kit"), chl = A(gUrl("changelog/"), "Changelog");
     var comp = componentIn(n);
     if (/new|latest|release|version|changelog|update|recent|added|lately/.test(n)) {
       var rel = G.latest.length ? clip(G.latest[0].text, 220) + (G.latest.length > 1 ? " And " + (G.latest.length - 1) + " more " + (G.latest.length > 2 ? "changes" : "change") + " in the changelog." : "") : "";
       var before = G.releases.slice(1, 3).map(function (r) { return r.version + " " + r.title; }).join(", ");
-      return gAns("UI Gallery " + G.version + (G.released ? ", released " + dateText(G.released) : "") + ": " + G.releaseTitle + ". " + rel + (before ? " Before that: " + before + "." : ""), [chl, open], [GQ.list, GQ.figma, GQ.what], "new");
+      return gAns("Kalai Kit " + G.version + (G.released ? ", released " + dateText(G.released) : "") + ": " + G.releaseTitle + ". " + rel + (before ? " Before that: " + before + "." : ""), [chl, open], [GQ.list, GQ.figma, GQ.what], "new");
     }
     if (comp && !/figma|react|vue|svelte|angular|token|icon|template/.test(n)) {
       var f = feature("Copy code");
-      return gAns(comp.name + ": " + num(comp.styles) + " styles in UI Gallery. " + (f ? f.what : ""), [A(gUrl(comp.path), comp.name), open], [GQ.figma, GQ.code, GQ.fresh], "comp");
+      return gAns(comp.name + ": " + num(comp.styles) + " styles in Kalai Kit. " + (f ? f.what : ""), [A(gUrl(comp.path), comp.name), open], [GQ.figma, GQ.code, GQ.fresh], "comp");
     }
     if (/how many|number of|count|styles|components|size|big|large/.test(n) && !/which|list|what components|kinds/.test(n)) {
       return gAns(num(C.styles) + " styles across " + num(C.components) + " components in " + C.groups + " groups, as of version " + G.version + ". " + num(C.looks) + " are looks with every state; the rest are patterns and the Creative and Spotlight sets. Plus " + num(C.icons) + " icons in " + C.iconStyles + " styles and " + C.templates + " page templates.", [open], [GQ.list, GQ.sets, GQ.fresh], "count");
@@ -209,7 +209,7 @@
       return gAns(G.description, [open], [GQ.code, GQ.fresh], "a11y");
     }
     if (/who (made|built|makes|designed|created)|author|whose|by whom/.test(n)) {
-      return gAns("UI Gallery is made by " + G.author + ", a senior product designer. It's his side product, in the Products section of his portfolio.", [A("portfolio.html", "His portfolio"), open], ["Who is " + HIM + "?", GQ.fresh], "who");
+      return gAns("Kalai Kit is made by " + G.author + ", a senior product designer. It's his side product, in the Products section of his portfolio.", [A("portfolio.html", "His portfolio"), open], ["Who is " + HIM + "?", GQ.fresh], "who");
     }
     if (named || /^(what is this|what's this|what is this site|where am i|what can i do here)/.test(n)) {
       var lastLine = G.description.split(/\. (?=[A-Z])/).pop();
@@ -223,7 +223,7 @@
     { k: ["who is", "who's", "about ganesh", "introduce", "intro", "what does he do", "kind of designer", "what does ganesh do"], a: P.oneLiner + " " + P.summary, act: [A("portfolio.html#story", "Read the story"), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["What roles is he looking for?", "Show me his best projects", "How does he use AI?"], t: "who" },
     { k: ["60 second", "60-second", "sixty second", "overview", "elevator", "summary", "summarise", "summarize", "tl dr", "in short", "quick version", "recruiter"], a: R.overview, act: [A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume"), A("hire.html", "Hiring page"), A(MAIL_LINK, "Email " + HIM)], f: ["What are his strongest skills?", "Show me the most relevant projects", "What leadership experience does he have?"], t: "overview" },
     { k: ["strongest", "strengths", "strength", "best at", "good at", "superpower", "skills", "skill set", "capabilities"], a: R.strengths + " Skills, grouped: " + Object.keys(P.skills).map(function (g) { return g + " (" + P.skills[g].join(", ") + ")"; }).join("; ") + ".", act: [A("portfolio.html#skills", "How I think. How I build."), A("/assets/Ganeshkumar-B-Resume.pdf", "Download the resume")], f: ["Show me the most relevant projects", "Has he worked with AI?", "What products has he worked on?"], t: "skills" },
-    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products + (K.gallery ? " On the side he makes UI Gallery, copy-paste UI styles in plain HTML and CSS." : ""), act: [A("portfolio.html#work", "Selected work")].concat(K.gallery ? [A(GALLERY_URL, "UI Gallery")] : []), f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
+    { k: ["products", "worked on", "what has he built", "what has he designed", "kind of products", "industry", "domain"], a: R.products + (K.gallery ? " On the side he makes Kalai Kit, copy-paste UI styles in plain HTML and CSS." : ""), act: [A("portfolio.html#work", "Selected work")].concat(K.gallery ? [A(GALLERY_URL, "Kalai Kit")] : []), f: ["Tell me about Zobot", "Tell me about the Operator Console", "Give me a 60-second overview of " + HIM], t: "products" },
     { k: ["design system experience", "experience with design systems", "experience with the design system", "systems experience"], a: byId("design-system").summary + " " + P.leadership, act: [A("case-design-system.html", "Design system case study")], f: ["How does Figma connect to code?", "How does the system scale across platforms?", "Where does AI fit in the system?"], t: "ds-exp" },
     { k: ["leadership", "led a team", "lead a team", "leads", "manage", "managed", "manager", "reports", "mentor", "people"], a: P.leadership, act: [A("hire.html", "Hiring page")], f: ["What roles is he looking for?", "Does he code?", "Email him"], t: "team" },
     { k: ["roles", "role is he", "looking for", "open to", "hiring", "hire", "job", "position", "opportunit", "what kind of role"], a: P.lookingFor + " Notice period " + P.notice + ". " + P.workModes, act: [A("hire.html", "Hiring me? Quick answers"), A(MAIL_LINK, "Email " + HIM)], f: ["Notice period?", "Where is he based?", "Give me a 60-second overview of " + HIM], t: "role" },
@@ -335,7 +335,7 @@
     var c = context();
     if (ON_GALLERY) return SITE.suggest || [GQ.what, GQ.fresh, GQ.figma, GQ.who];
     if (c.page === "case") { var p = byId(c.project); if (p) return p.questions.slice(0, 4); }
-    if (c.page === "home") return ["Who is " + HIM + "?", "What is UI Gallery?", "Show me his best projects", "What is his design process?", "How does he use AI?"];
+    if (c.page === "home") return ["Who is " + HIM + "?", "What is Kalai Kit?", "Show me his best projects", "What is his design process?", "How does he use AI?"];
     if (c.page === "hire" || c.page === "resume") return ["Give me a 60-second overview of " + HIM, "What roles is he looking for?", "What is his design system experience?", "Has he worked with AI?"];
     if (c.page === "how-i-use-ai" || c.page === "prompts" || c.page === "how-this-site-was-built") return ["How does he use AI?", "When did AI get it wrong?", "How was this site built?", "Show me the prompts"];
     return ["Who is " + HIM + "?", "Show me his best projects", "Is he open to roles?"];

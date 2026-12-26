@@ -2200,9 +2200,12 @@ body:has(> .shell)::before { display: none; }
 :root .twk__row + .twk__row { margin-top: 10px; }
 @media (max-width: 1180px) { :root .insp { grid-template-columns: minmax(0, 1fr) 292px; } .insp__view .imenu > summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 900px) { :root .insp { grid-template-columns: minmax(0, 1fr); } .insp__ptabs { min-height: 52px; } .insp__code { border-top: 1px solid var(--line); } .insp__bar { border-radius: 17px 17px 0 0; } .insp__code { border-radius: 0 0 17px 17px; } }
-@media (max-width: 560px) { :root .insp__bar { flex-wrap: wrap; padding-left: 16px; } .insp__view { flex: 1 0 100%; flex-wrap: wrap; margin-left: 0; justify-content: space-between; } :root .insp__codebar { flex-wrap: nowrap; gap: 12px; padding-left: 16px; } .insp__ptabs { padding: 0 16px; } .insp__pp { padding-inline: 16px; }
+@media (max-width: 560px) { :root .insp__bar { flex-wrap: wrap; padding-left: 16px; } .insp__view { flex: 1 0 100%; flex-wrap: wrap; margin-left: 0; justify-content: space-between; }
+  :root .insp__bar { position: relative; }  /* Replay sits beside the name, so the tools keep to one row under it */
+  .insp__bar:has(.act--replay:not([hidden])) .insp__name { max-width: calc(100% - 84px); }
+  :root .insp__bar .act--replay { position: absolute; top: 10px; inset-inline-end: 12px; } :root .insp__codebar { flex-wrap: nowrap; gap: 12px; padding-left: 16px; } .insp__ptabs { padding: 0 16px; } .insp__pp { padding-inline: 16px; }
   :is(.insp__bar, .insp__codebar) { position: relative; } :is(.insp__bar, .insp__codebar) .imenu { position: static; } .insp .imenu__pop { top: calc(100% - 4px); left: 12px; right: 12px; width: auto; } .insp .imenu--left .imenu__pop { top: auto; } }
-@media (max-width: 380px) { .insp__view { gap: 4px; } .insp__bar .seg button { min-width: 28px; padding: 0 5px; } }
+@media (max-width: 380px) { .insp__view { gap: 4px; } .insp__bar .seg button { min-width: 28px; padding: 0 5px; } .insp__view .imenu__chev { display: none; } }
 @media (hover: none) { :root .twk__sw { width: 30px; height: 30px; } :root .insp__bar .act, :root .insp__bar .seg, .imenu__it, .insp__panel .sw { min-height: 44px; } .insp__bar .seg button { height: 36px; } }
 @media (forced-colors: active) { .insp :is(.seg button[aria-pressed="true"], .insp__panel .pick input:checked + span) { outline: 2px solid Highlight; outline-offset: -2px; } .insp__flag { forced-color-adjust: none; background: Mark; } }
 @media (prefers-reduced-motion: reduce) { .insp-back__side { transition: none; } }

@@ -838,6 +838,8 @@ body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); fon
 [data-numbers] a { display: inline-block; padding: 2px 0; color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line, #e5e7eb); } [data-numbers] a:hover { text-decoration-color: currentColor; }
 .tpl-bar:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 6px; }
 .tpl-bar small { position: absolute; top: calc(100% + 8px); color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; white-space: nowrap; }
+/* with many thin bars the last date is wider than its bar: it ends with the chart, so no font can push it off a phone */
+.tpl-chart[role="slider"] .tpl-bar[aria-current] small { inset-inline-end: 0; }
 .tpl-bar[aria-current] small { color: var(--fg, #111318); font-weight: 600; }
 .tpl-tip { position: absolute; z-index: 3; padding: 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); box-shadow: 0 10px 28px -12px rgb(0 0 0 / .4); font-size: 13px; line-height: 18px; pointer-events: none; white-space: nowrap; transform: translate(-50%, -100%); }
 .tpl-tip strong, .tpl-tip span { display: block; } .tpl-tip strong { font-size: 15px; font-weight: 600; } .tpl-tip span { color: var(--muted, #666e7b); }

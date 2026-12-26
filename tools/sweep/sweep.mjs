@@ -17,18 +17,22 @@
 // them from screenshots. Totals are counts of findings, so "better" is always "lower".
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { args, browser, serve, sleep, COMPONENTS, ROOT, hostPages, RUNSETS, urlOf, compareTotals, reportComparison } from "./lib.mjs";
+import { args, browser, serve, sleep, COMPONENTS, MODULES, ROOT, hostPages, RUNSETS, urlOf, compareTotals, reportComparison } from "./lib.mjs";
 
 const A = args();
 const HOST = !!A.host;
 const OTHER = ["home", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "backgrounds", "mascots", "changelog", "collection", "quiz", "describe", "design-tokens", "accessibility", "guidelines"];
 const ALL = HOST ? COMPONENTS() : [...OTHER, ...COMPONENTS()];
-const PAGES = A.pages ? String(A.pages).split(",") : ALL;
+// --templates: every step and state of every template, and the page that shows it. Neighbours in the list are different
+// files, so each one is a fresh load. No baseline: anything but a control between 24 and 36px fails (--part 1/2 for half)
+const T = A.templates ? MODULES() : [], [PART, PARTS] = String(A.part || "1/1").split("/").map(Number);
+const SCENES = [...T.map(m => `templates/${m.id}/index`), ...Array.from({ length: Math.max(0, ...T.map(m => m.scenes.length)) }, (_, i) => [0, 1].flatMap(l => T.filter(m => m.scenes[i]).map(m => `templates/${m.files[l]}#${m.scenes[i]}`))).flat()].filter((_, i) => i % PARTS === PART - 1);
+const PAGES = A.templates ? SCENES : A.pages ? String(A.pages).split(",") : ALL;
 
 const RUNS = (A.runs ? String(A.runs).split(",") : HOST ? ["host-light", "host-dark", "host-bare", "host-narrow"] : ["light", "dark", "phone"])
   .map(k => ({ key: k, ...RUNSETS[k] }));
 const MODE = HOST ? "host" : "gallery";
-const OUT = A.out || join(ROOT, "tools/sweep/out", `${MODE}${A.pages ? "-part" : ""}.json`);
+const OUT = A.out || join(ROOT, "tools/sweep/out", `${A.templates ? "templates" : MODE}${A.pages ? "-part" : ""}.json`);
 const BASELINE = process.env.UG_BASELINE || join(ROOT, "tools/sweep/baseline.json");
 
 // Runs in the page. Returns one record of findings; window.__ugForced marks a forced-colours run.
@@ -155,7 +159,8 @@ const EVAL = String.raw`(() => {
     });
   }
   out.imgNoAlt = [...document.images].filter(i => !i.hasAttribute("alt")).length;
-  out.h1 = document.querySelectorAll("h1").length;
+  // one main heading a page. A template holds all its views in one file, so there it is one on screen in every state
+  out.h1 = [...document.querySelectorAll("h1")].filter(e => !/\/templates\/[\w-]+\.html$/.test(location.pathname) || (e.textContent.trim() && !hiddenUp(e) && e.checkVisibility())).length;
   return out;
 })()`;
 
@@ -218,6 +223,11 @@ async function main() {
   // a page whose measurement failed has no findings: the run is incomplete, like a --pages run
   const failed = results.filter(v => v.error).map(v => `${v.run} ${v.page}: ${v.error}`);
   if (failed.length) console.error("MEASUREMENT FAILED on " + failed.length + " page(s):\n  " + failed.join("\n  "));
+  if (A.templates) {   // strict: nothing here is old enough to be excused
+    const bad = results.flatMap(v => METRICS.filter(m => !["errors", "overflowPages", "imgNoAlt", "h1Bad", "under36"].includes(m) && (v[m] || []).length).map(m => `${v.run} ${v.page} ${m}: ${JSON.stringify(v[m][0]).slice(0, 220)}${v[m].length > 1 ? ` (+${v[m].length - 1})` : ""}`)
+      .concat((v.errors || []).map(e => `${v.run} ${v.page} error: ${e}`), v.overflowX > 0 ? [`${v.run} ${v.page} is ${v.overflowX}px too wide`] : [], v.imgNoAlt ? [`${v.run} ${v.page}: ${v.imgNoAlt} images without alt`] : [], v.h1 !== 1 ? [`${v.run} ${v.page} has ${v.h1} main headings on screen`] : []));
+    console.log(bad.length ? bad.map(x => "FAIL " + x).join("\n") : "nothing wrong in " + results.length + " template states"); process.exitCode = bad.length || failed.length ? 1 : 0; return;
+  }
   if (A["write-baseline"]) {
     if (A.pages) { console.error("--write-baseline needs a full run (no --pages)"); process.exit(2); }
     if (failed.length) { console.error("--write-baseline refused: the run is incomplete"); process.exit(2); }

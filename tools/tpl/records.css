@@ -1,0 +1,14 @@
+.tpl-id { color: inherit; text-decoration: none; }
+.tpl-id::after { content: ""; position: absolute; inset: 0; }
+.tpl-id:focus-visible { outline: 0; }
+.tpl-id:focus-visible::after { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.table-hairline__row { position: relative; }
+.table-hairline__td--check { position: relative; z-index: 1; }
+.table-hairline__check { width: 20px; height: 20px; }
+@media (max-width: 960px) { .table-hairline__check { width: 24px; height: 24px; } .tpl-bulk { bottom: calc(76px + env(safe-area-inset-bottom)) !important; } }
+[aria-sort="ascending"] .table-hairline__sort svg { transform: rotate(180deg); }
+.tpl-bulk { position: sticky; bottom: 20px; z-index: 3; margin-top: 20px; }
+[data-readonly] :is(.table-hairline__th--check, .table-hairline__td--check) { display: none; }
+
+[data-rows] .table-hairline__td { overflow-wrap: anywhere; }
+[data-rows] :is([data-label="Invoice"], [data-label="Status"], [data-label="Due"]) { white-space: nowrap; overflow-wrap: normal; }

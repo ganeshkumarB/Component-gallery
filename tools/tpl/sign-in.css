@@ -1,0 +1,26 @@
+.tpl-form { display: grid; gap: 20px; }
+.tpl-form .tpl-title { text-wrap: balance; }
+.tpl-form :is([data-field] > *, .btn-solid) { width: 100%; max-width: none; }
+.tpl-form .tpl-notice { margin: 0; }
+.tpl-card [data-view], .tpl-gate [data-view] { display: grid; gap: 20px; }
+.tpl-card [data-view][hidden], .tpl-gate [data-view][hidden] { display: none; }
+.tpl-link--btn { padding: 4px; border: 0; background: none; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.tpl-tick { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--success, #1f7a4d) 14%, var(--bg, #fff)); color: var(--success, #1f7a4d); }
+.tpl-tick path { stroke-dasharray: 24; animation: tick .4s .1s cubic-bezier(.2, 0, 0, 1) backwards; }
+@keyframes tick { from { stroke-dashoffset: 24; } }
+[data-wait] { font-variant-numeric: tabular-nums; }
+.tpl-main, .tpl-card, .tpl-gate__box { view-transition-name: page; }
+/* Side panel */
+.tpl-gate { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; min-height: 100dvh; }
+.tpl-gate__side { display: flex; flex-direction: column; justify-content: space-between; padding: 40px; background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.tpl-gate__side .tpl-mark { background: var(--bg, #ffffff); color: var(--fg, #111318); }
+.tpl-gate__say { max-width: 11ch; margin: 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.tpl-gate__main { display: grid; place-items: center; padding: 40px 24px; }
+.tpl-gate__box { width: min(380px, 100%); }
+@media (max-width: 860px) {
+  .tpl-gate { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .tpl-gate__side { padding: 20px 24px; } .tpl-gate__say { display: none; }
+  .tpl-gate__main { place-items: start center; padding-top: 32px; }
+}
+@media (max-width: 480px) { .tpl-auth { place-items: start stretch; padding: 0; background: var(--bg, #fff); } .tpl-card { width: auto; padding: 28px 20px; border: 0; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .tpl-tick path { animation: none; } }

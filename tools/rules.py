@@ -1,4 +1,4 @@
-"""Audit rules R1–R10: static checks on each style's *shipped* HTML and CSS (after behaviour, rounding, depth and motion).
+"""Audit rules R1–R11: static checks on each style's *shipped* HTML and CSS (after behaviour, rounding, depth and motion).
 
 Added by the 0.24.3 audit (Phase 2 plan, Step 0). Each rule starts as a warning and becomes an error in the commit that
 fixes its last violation: flip its entry in LEVEL. The rules are heuristics, tuned so that every case the audit found
@@ -18,10 +18,13 @@ is caught; the rendered checks in tools/sweep/ are the acceptance test, these on
   R8  a transition over 250ms on an element that has a :hover rule
   R9  shipped CSS over 80 non-blank lines (SCHEMA's absolute maximum)
   R10 a <form method="get"> around a password or one-time-code field (the secret ends up in the URL)
+  R11 a dialog whose root sets position: relative and whose :modal rule does not set position: fixed again: it opens in
+      the page, not on the screen, and a scrolled page jumps to the top
 """
 import re
 
-LEVEL = {f"R{i}": "warn" for i in range(1, 11)}
+LEVEL = {f"R{i}": "warn" for i in range(1, 12)}
+LEVEL["R11"] = "error"  # 0.54.0: every drawer, modal and palette is fixed
 LEVEL["R10"] = "error"  # FG-01 fixed its one violation
 LEVEL["R1"] = "error"  # FG-02 fixed the last fixed fill under theme ink
 LEVEL["R4"] = "error"  # FG-12 rewrote the last font shorthand with inherit
@@ -42,6 +45,7 @@ TITLE = {
     "R8": "hover transition over 250ms",
     "R9": "shipped CSS over 80 lines",
     "R10": "secret field in a GET form",
+    "R11": "a modal dialog that is not fixed to the screen",
 }
 
 NAMED = r"(?:white|black|yellow|gold|ivory|cream|beige|linen|snow|wheat|khaki|orange|red|blue|navy|pink|lime|cyan|aqua|silver|gray|grey)"
@@ -240,6 +244,13 @@ def look(slug, sid, html, css, hand_built):
     for form in re.findall(r"<form\b[^>]*>.*?</form>", html or "", flags=re.S | re.I):
         if re.search(r'method="get"', form, re.I) and re.search(r'type="password"|one-time-code', form):
             found["R10"] = "form method=get"
+    # R11
+    for sel, body in bl:
+        root = sel.strip()
+        if decls(body).get("position") == "relative" and re.fullmatch(r"\.[\w-]+", root):
+            own = [decls(b).get("position") for s, b in bl if s.strip() == root + ":modal"]
+            if own and "fixed" not in own:
+                found["R11"] = root
     return found
 
 

@@ -30,7 +30,7 @@ tools/rules.py            the audit rules R1–R10 the checker runs on shipped C
 tools/lookdiff.py         which looks a change touched, against a git ref
 tools/hostpages.py        every look as copied code alone (docs/_host/, not committed)
 tools/sweep/              rendered checks in headless Chrome: sweep, pixel contrast, CSS validity, behaviour
-tools/templates.py        the page templates
+tools/templates.py        the page templates; each module is in tools/tpl/ (add it to tpl/__init__.py), tested by tools/sweep/templates.mjs
 figma-plugin/             the Figma plugin; the build zips it with the tokens inside
 docs/                     the built site, served by GitHub Pages
 ```

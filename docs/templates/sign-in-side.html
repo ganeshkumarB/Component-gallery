@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in, side panel · Kalai Kit template</title>
+<!-- Kalai Kit template: Sign in, side panel. Built from Alerts & toasts, Buttons, Checkboxes & radios, Code inputs, Password strength, Text inputs, Toasts. MIT licensed.
+     Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
+<style>
+/* Kalai Kit tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
+   Light by default; dark follows the system, or set data-theme="light" | "dark" on <html>. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f5f7;
+  --fg: #111318;
+  --fg-hover: #2a2d36;
+  --muted: #666e7b;
+  --line: #e5e7eb;
+  --accent: #2f62e8;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --success: #067647;
+  --warning: #b54708;
+  --density: 1;
+  --rounding: 1;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.14);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lift: 0 0 #0000;
+  --raise: 0 0 #0000;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0d;
+    --bg-2: #151518;
+    --fg: #f4f4f5;
+    --fg-hover: #ffffff;
+    --muted: #9a9aa3;
+    --line: #27272c;
+    --accent: #6d8cff;
+    --on-accent: #0b0b0d;
+    --danger: #f97066;
+    --on-danger: #0b0b0d;
+    --success: #47cd89;
+    --warning: #fdb022;
+    --density: 1;
+    --rounding: 1;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 15px;
+    --text-lg: 18px;
+    --text-xl: 22px;
+    --text-2xl: 28px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --lift: 0 0 #0000;
+    --raise: 0 0 #0000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0d;
+  --bg-2: #151518;
+  --fg: #f4f4f5;
+  --fg-hover: #ffffff;
+  --muted: #9a9aa3;
+  --line: #27272c;
+  --accent: #6d8cff;
+  --on-accent: #0b0b0d;
+  --danger: #f97066;
+  --on-danger: #0b0b0d;
+  --success: #47cd89;
+  --warning: #fdb022;
+  --density: 1;
+  --rounding: 1;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lift: 0 0 #0000;
+  --raise: 0 0 #0000;
+  color-scheme: dark;
+}
+/* Checkboxes & radios · Classic */
+.check-classic { --_tick: var(--on-accent, #fff);  min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.check-classic__legend { float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }
+.check-classic__legend + * { clear: both; }
+.check-classic__hint { margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-classic__list { display: grid; gap: 2px; }
+.check-classic__option { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; cursor: pointer; }
+.check-classic__input { -webkit-appearance: none; appearance: none; flex: none; box-sizing: border-box; display: grid; place-content: center; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--muted, #666e7b); border-radius: calc(4px * var(--rounding, 1)); background: var(--bg, #fff); cursor: inherit; transition: background-color .12s, border-color .12s, box-shadow .12s, transform .12s; box-shadow: var(--lift, 0 0 #0000); }
+.check-classic__input::before { content: ""; box-sizing: border-box; width: 6px; height: 10px; margin-top: -2px; border: solid var(--_tick); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .12s ease-out; }
+.check-classic__input:checked { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.check-classic__input:checked::before { transform: rotate(45deg) scale(1); }
+.check-classic__input[type="checkbox"]:indeterminate, .check-classic__input[data-mixed] { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }
+.check-classic__input[type="checkbox"]:indeterminate::before, .check-classic__input[data-mixed]::before { width: 8px; height: 0; margin: 0; border-width: 0 0 2px; transform: none; }
+.check-classic--radio .check-classic__input { border-radius: 50%; }
+.check-classic--radio .check-classic__input::before { width: 8px; height: 8px; margin: 0; border: 0; border-radius: 50%; background: var(--_tick); transform: scale(0); }
+.check-classic--radio .check-classic__input:checked::before { transform: scale(1); }
+.check-classic__option:hover .check-classic__input:not(:disabled) { border-color: var(--fg, #111318); }
+.check-classic__option:active .check-classic__input:not(:disabled) { transform: scale(.9); }
+.check-classic__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.check-classic__text { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.check-classic__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.check-classic__list:has(.check-classic__option--all) > .check-classic__option:not(.check-classic__option--all) { padding-inline-start: 28px; }
+.check-classic--end .check-classic__option { flex-direction: row-reverse; justify-content: space-between; }
+.check-classic--cols .check-classic__list { display: block; columns: 2; column-gap: 16px; }
+.check-classic--cols .check-classic__option { break-inside: avoid; }
+.check-classic--s .check-classic__option { gap: 8px; font-size: 13px; }
+.check-classic--s .check-classic__input { width: 16px; height: 16px; margin-top: 2px; }
+.check-classic--s .check-classic__input::before { width: 5px; height: 9px; }
+.check-classic--l .check-classic__option { align-items: center; min-height: 44px; gap: 12px; padding-block: 8px; font-size: 16px; }
+.check-classic--l .check-classic__input { width: 24px; height: 24px; margin: 0; }
+.check-classic--l .check-classic__input::before { width: 7px; height: 13px; border-width: 0 2.5px 2.5px 0; }
+.check-classic--s.check-classic--radio .check-classic__input::before { width: 7px; height: 7px; }
+.check-classic--l.check-classic--radio .check-classic__input::before { width: 10px; height: 10px; }
+.check-classic__option:has(.check-classic__input:disabled) { color: var(--muted, #666e7b); cursor: not-allowed; }
+.check-classic__input:disabled { border-color: color-mix(in srgb, var(--muted, #666e7b) 55%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; }
+.check-classic__input:disabled:checked { --_tick: var(--bg, #fff); border-color: var(--muted, #666e7b); background: var(--muted, #666e7b); }
+.check-classic__input[aria-invalid="true"] { border-color: var(--danger, #b42318); }
+.check-classic__msg { display: flex; gap: 6px; margin: 8px 0 0; color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); font-size: 12px; font-weight: 500; line-height: 16px; }
+.check-classic__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) { .check-classic__input, .check-classic__input::before, .check-classic__option { transition: none; } .check-classic__option:active .check-classic__input:not(:disabled) { transform: none; } }
+@media (forced-colors: active) { .check-classic__input { forced-color-adjust: none; border-color: ButtonText; background: Canvas; --_tick: Canvas; } .check-classic__input:checked, .check-classic__input:indeterminate, .check-classic__input[data-mixed] { border-color: Highlight; background: Highlight; --_tick: HighlightText; } .check-classic__input:disabled { border-color: GrayText; } .check-classic__input:focus-visible { outline-color: Highlight; } }
+/* Code inputs · Outline */
+.otp-outline { --_k: var(--density, 1); --_n: 6; --_h: 44px; --_fs: 20px; --_ls: .3em; --_ps: 14px; --_pe: 40px; --_si: 12px; container-type: inline-size; display: grid; gap: calc(8px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.otp-outline--backup { --_n: 8; }
+.otp-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.otp-outline__control { position: relative; display: flex; align-items: center; gap: calc(12px * var(--_k)); min-width: 0; }
+.otp-outline__field { box-sizing: border-box; min-width: 0; margin: 0; color: var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; caret-color: var(--accent, #2f62e8); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.otp-outline__field:focus-visible { outline: none; }
+.otp-outline__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.otp-outline__field[readonly] { cursor: default; }
+.otp-outline--verifying .otp-outline__field { cursor: progress; }
+.otp-outline__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); pointer-events: none; }
+.otp-outline--success .otp-outline__status { color: var(--success, #067647); }
+.otp-outline__spin { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: otp-outline-spin .8s linear infinite; }
+@keyframes otp-outline-spin { to { transform: rotate(360deg); } }
+.otp-outline__msg { display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+.otp-outline__msg:empty { display: none; }
+.otp-outline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.otp-outline:has(.otp-outline__field[aria-invalid="true"]) .otp-outline__msg, .otp-outline:has(.otp-outline__field:disabled) .otp-outline__msg { color: var(--danger, #b42318); font-weight: 500; }
+.otp-outline--success .otp-outline__msg { color: var(--success, #067647); font-weight: 500; }
+.otp-outline__foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; }
+.otp-outline__alt { margin-inline-start: auto; }
+.otp-outline__resend, .otp-outline__alt { min-height: 32px; margin: 0 -4px; padding: 0 4px; border: 0; border-radius: calc(4px * var(--rounding, 1)); background: transparent; color: var(--accent, #2f62e8); font: inherit; font-weight: 500; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.otp-outline__resend:hover, .otp-outline__alt:hover { text-decoration-thickness: 2px; }
+.otp-outline__resend:focus-visible, .otp-outline__alt:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.otp-outline__resend:active, .otp-outline__alt:active { color: var(--fg, #111318); }
+.otp-outline__resend[aria-disabled="true"], .otp-outline__resend:disabled { color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; text-decoration: none; cursor: not-allowed; }
+.otp-outline__field { flex: 1; width: 100%; height: calc(var(--_h) * var(--_k)); padding: 0 var(--_pe) 0 var(--_ps); border: 1px solid var(--muted, #666e7b); background: var(--bg, #ffffff); font-size: var(--_fs); letter-spacing: var(--_ls); box-shadow: var(--lift, 0 0 #0000); }
+.otp-outline:dir(rtl) .otp-outline__field { padding: 0 var(--_ps) 0 var(--_pe); text-align: right; }
+.otp-outline__status { position: absolute; inset-inline-end: var(--_si); top: 50%; transform: translateY(-50%); }
+.otp-outline__field:hover { border-color: var(--fg, #111318); }
+.otp-outline__field:focus-visible { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.otp-outline__field[aria-invalid="true"] { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.otp-outline--success .otp-outline__field { border-color: var(--success, #067647); }
+.otp-outline__field[readonly] { background: var(--bg-2, #f4f5f7); }
+.otp-outline__field[readonly]:focus-visible { outline-color: var(--muted, #666e7b); }
+.otp-outline__field:disabled { border-color: transparent; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); opacity: .7; }
+.otp-outline__control { max-width: 240px; }
+.otp-outline__field { border-radius: calc(8px * var(--rounding, 1)); }
+@media (prefers-reduced-motion: reduce) { .otp-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .otp-outline__field { transition: none; } }
+@media (forced-colors: active) { .otp-outline .otp-outline__field { border: 1px solid CanvasText; } .otp-outline .otp-outline__field:focus-visible { outline: 2px solid Highlight; } .otp-outline .otp-outline__field:disabled { border-color: GrayText; color: GrayText; } .otp-outline__resend[aria-disabled="true"] { color: GrayText; } }
+/* Alerts & toasts · Soft */
+.alert-soft { --_k: var(--density, 1); --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }
+.alert-soft--info { --_t: var(--accent, #2f62e8); --_s: #2f62e8; --_on: #fff; --_tl: #8fb0ff; --_p: #dbeafe; }
+.alert-soft--success { --_t: var(--success, #067647); --_s: #067647; --_on: #fff; --_tl: #6ce9a6; --_p: #dcfce7; }
+.alert-soft--warning { --_t: var(--warning, #b54708); --_s: #b54708; --_on: #fff; --_tl: #fdb022; --_p: #fef0c7; }
+.alert-soft--danger { --_t: var(--danger, #b42318); --_s: #b42318; --_on: #fff; --_tl: #fda29b; --_p: #fee4e2; }
+.alert-soft__icon { display: grid; flex: none; place-items: center; height: calc(20px * var(--_fk)); color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); }
+.alert-soft__content { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.alert-soft__title { margin: 0; color: var(--fg, #111318); font-weight: 600; }
+.alert-soft__text { margin: 0; color: color-mix(in srgb, var(--fg, #111318) 78%, var(--bg, #fff)); }
+.alert-soft__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: calc(8px * var(--_k)); }
+.alert-soft__action { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(30px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_t) 35%, var(--line, #e5e7eb)); border-radius: calc(7px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s; }
+.alert-soft__action:hover:not(:disabled) { background: color-mix(in srgb, var(--_t) 10%, var(--bg, #fff)); }
+.alert-soft__action:active:not(:disabled) { transform: translateY(1px); }
+.alert-soft__action:disabled { cursor: progress; }
+.alert-soft__link { color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.alert-soft__link:hover { text-decoration-thickness: 2px; }
+.alert-soft__close { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; }
+.alert-soft__close:hover { background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }
+.alert-soft :is(.alert-soft__action, .alert-soft__close, .alert-soft__link):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.alert-soft__action:first-child:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.alert-soft__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: alert-soft-spin .7s linear infinite; }
+@keyframes alert-soft-spin { to { transform: rotate(1turn); } }
+.alert-soft--inline { align-items: center; max-width: none; }
+.alert-soft--inline .alert-soft__content { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.alert-soft--inline .alert-soft__text { flex: 1 1 220px; }
+.alert-soft--inline .alert-soft__actions { margin: 0; }
+.alert-soft--inline .alert-soft__icon { align-self: center; }
+.alert-soft--s { --_k: calc(.8 * var(--density, 1)); --_fk: .93; }
+.alert-soft--l { --_k: calc(1.2 * var(--density, 1)); --_fk: 1.05; }
+.alert-soft--l :is(.alert-soft__action, .alert-soft__close) { min-height: 44px; min-width: 44px; }
+.alert-soft { border: 1px solid color-mix(in srgb, var(--_t) 28%, var(--bg, #fff)); border-radius: calc(10px * var(--rounding, 1)); background: color-mix(in srgb, var(--_t) 8%, var(--bg, #fff)); }
+@media (prefers-reduced-motion: reduce) { .alert-soft__action { transition: none; } .alert-soft__action:active:not(:disabled) { transform: none; } .alert-soft__spin { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .alert-soft { border: 1px solid CanvasText; } .alert-soft__icon { color: CanvasText; } :is(.alert-soft__action, .alert-soft__close, .alert-soft__link):focus-visible { outline-color: Highlight; } }
+/* Text inputs · Outline */
+.input-outline { display: grid; gap: 6px; width: 260px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; }
+.input-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.input-outline__opt { font-weight: 400; color: var(--muted, #666e7b); }
+.input-outline__control { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 12px; border-radius: calc(8px * var(--rounding, 1)); border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); transition: border-color .15s, background-color .15s, box-shadow .15s; cursor: text; box-shadow: var(--lift, 0 0 #0000); }
+.input-outline__control:hover { border-color: var(--fg, #111318); }
+.input-outline:has(.input-outline__field:focus-visible) .input-outline__control { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.input-outline__field { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: 38px; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; text-overflow: ellipsis; }
+.input-outline__field:focus-visible { outline: none; }
+.input-outline__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.input-outline__field:is(textarea) { height: auto; min-height: 76px; padding-block: 9px; line-height: 20px; resize: vertical; }
+.input-outline__control:has(textarea) { align-items: flex-start; }
+.input-outline__field:-webkit-autofill { -webkit-text-fill-color: var(--fg, #111318); transition: background-color 9999s; }
+.input-outline__control:has(.input-outline__field:autofill) { background: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #fff)); }
+.input-outline__icon, .input-outline__status { flex: none; display: grid; place-items: center; color: var(--muted, #666e7b); }
+.input-outline__affix { flex: none; color: var(--muted, #666e7b); font-size: 14px; white-space: nowrap; }
+.input-outline__action { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-inline-end: -6px; padding: 0; border: 0; border-radius: calc(6px * var(--rounding, 1)); background: transparent; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.input-outline__action[hidden] { display: none; }
+.input-outline__action:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.input-outline__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.input-outline__action[aria-pressed="true"] { color: var(--accent, #2f62e8); }
+.input-outline__foot { display: flex; align-items: flex-start; gap: 12px; font-size: 12px; line-height: 16px; color: var(--muted, #666e7b); }
+.input-outline__msg { display: flex; gap: 6px; margin: 0; overflow-wrap: anywhere; }
+.input-outline__msg svg { flex: none; width: 14px; height: 14px; margin-top: 1px; }
+.input-outline[data-ug="field"]:not(.input-outline--success):not(:has(.input-outline__field[aria-invalid="true"])) .input-outline__msg svg { display: none; }
+.input-outline__count { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) .input-outline__control { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.input-outline:has(.input-outline__field[aria-invalid="true"]:focus-visible) .input-outline__control { outline-color: var(--danger, #b42318); }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) :is(.input-outline__msg, .input-outline__count) { color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); font-weight: 500; }
+.input-outline:has(.input-outline__field[aria-invalid="true"]) .input-outline__status { color: var(--danger, #b42318); }
+.input-outline--success .input-outline__control { border-color: var(--success, #067647); }
+.input-outline--success .input-outline__msg { color: color-mix(in srgb, var(--success, #067647) 72%, var(--fg, #111318)); font-weight: 500; }
+.input-outline--success .input-outline__status { color: var(--success, #067647); }
+.input-outline__spin { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--line, #e5e7eb); border-top-color: var(--accent, #2f62e8); border-radius: 50%; animation: input-outline-spin .8s linear infinite; }
+@keyframes input-outline-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .input-outline__spin { animation: none; border-top-color: var(--muted, #666e7b); } .input-outline__control, .input-outline__label { transition: none; } }
+.input-outline:has(.input-outline__field:disabled) { color: var(--muted, #666e7b); }
+.input-outline:has(.input-outline__field:disabled) .input-outline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; opacity: .7; cursor: not-allowed; }
+.input-outline__field:disabled { cursor: not-allowed; -webkit-text-fill-color: currentColor; }
+.input-outline:has(.input-outline__field[readonly]) .input-outline__control { background: var(--bg-2, #f4f5f7); border-color: transparent; box-shadow: none; cursor: default; }
+.input-outline:has(.input-outline__field[readonly]:focus-visible) .input-outline__control { outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }
+@media (forced-colors: active) { .input-outline__control { border: 1px solid CanvasText; } .input-outline:has(.input-outline__field:focus-visible) .input-outline__control { outline: 2px solid Highlight; } }
+/* Buttons · Solid */
+.btn-solid { --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318));  position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: calc(8px * var(--rounding, 1)); font: inherit; font-size: 14px; font-weight: 500; line-height: 20px; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000); }
+.btn-solid--accent { --_t: var(--accent, #2f62e8); --_on: var(--on-accent, #fff); --_ink: color-mix(in srgb, var(--accent, #2f62e8) 65%, var(--fg, #111318)); }
+.btn-solid--danger { --_t: #b42318; --_on: #fff; --_to: #111318; --_ink: color-mix(in srgb, #b42318 65%, var(--fg, #111318)); }
+.btn-solid:hover:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 86%, var(--_to, var(--bg, #fff))); }
+.btn-solid:active:not(:disabled):not([aria-disabled="true"]) { background: color-mix(in srgb, var(--_t) 74%, var(--_to, var(--bg, #fff))); }
+.btn-solid:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;  }
+.btn-solid--s { min-height: 32px; padding: 6px 12px; gap: 6px; font-size: 13px; }
+.btn-solid--l { min-height: 48px; padding: 12px 20px; gap: 10px; font-size: 16px; }
+.btn-solid--block { display: flex; width: 100%; }
+.btn-solid--icon-only { width: 40px; padding: 0; }
+.btn-solid--icon-only.btn-solid--s { width: 32px; }
+.btn-solid--icon-only.btn-solid--l { width: 48px; }
+.btn-solid__icon, .btn-solid__arrow { flex: none; display: grid; place-items: center; }
+.btn-solid__arrow { transition: translate .15s; }
+.btn-solid:hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: 2px 0; }
+.btn-solid:dir(rtl) .btn-solid__arrow svg { transform: scaleX(-1); }
+.btn-solid:dir(rtl):hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: -2px 0; }
+.btn-solid__count { flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.btn-solid__wrap { display: inline-grid; justify-items: start; gap: 8px; }
+.btn-solid__why { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+.btn-solid:disabled, .btn-solid[aria-disabled="true"]:not(.btn-solid--loading) { opacity: .45; cursor: not-allowed; }
+.btn-solid--loading { cursor: progress; }
+.btn-solid--loading > :not(.btn-solid__spin) { opacity: 0; }
+.btn-solid__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btn-solid-spin .8s linear infinite; }
+@keyframes btn-solid-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn-solid, .btn-solid__arrow { transition: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]), .btn-solid:active:not(:disabled):not([aria-disabled="true"]) { transform: none; } .btn-solid:hover:not(:disabled):not([aria-disabled="true"]) .btn-solid__arrow { translate: none; } .btn-solid__spin { animation: none; border-right-color: currentColor; opacity: .6; } }
+@media (forced-colors: active) { .btn-solid { border: 1px solid ButtonText; } .btn-solid:focus-visible { outline: 2px solid Highlight; } .btn-solid:disabled, .btn-solid[aria-disabled="true"] { border-color: GrayText; color: GrayText; opacity: 1; } }
+/* Password strength · Outline */
+.pw-outline { --_k: var(--density, 1); --_h: 40px; --_r: calc(8px * var(--rounding, 1)); --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b);  position: relative; display: grid; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.pw-outline__label { font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
+.pw-outline__hint { margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-outline__control { display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 12px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.pw-outline__field, .pw-outline__confirm { flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 4px) * var(--_k)); margin: 0; padding: 0; padding-inline-end: 8px; border: 0; background: transparent; color: inherit; font: inherit; }
+.pw-outline__field:focus-visible, .pw-outline__confirm:focus-visible { outline: none; }
+.pw-outline__toggle { flex: none; align-self: stretch; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 58px; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-inline-start: 1px solid var(--line, #e5e7eb); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.pw-outline__toggle:hover { background: var(--bg-2, #f4f5f7); }
+.pw-outline__toggle:active { background: var(--line, #e5e7eb); }
+.pw-outline__toggle:focus-visible { outline: 2px solid var(--_fc); outline-offset: -3px; }
+.pw-outline__toggle:disabled { cursor: not-allowed; }
+.pw-outline__strength { display: grid; gap: 4px; }
+.pw-outline__meter { display: flex; gap: var(--_sg); }
+.pw-outline__seg { flex: var(--_sf); box-sizing: border-box; height: var(--_sh); border-radius: var(--_sr); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); transition: background-color .2s; }
+.pw-outline__seg[data-on] { background: var(--_lv); box-shadow: none; }
+.pw-outline__strength[data-level="weak"] { --_lv: var(--danger, #b42318); }
+.pw-outline__strength[data-level="fair"] { --_lv: var(--warning, #b54708); }
+.pw-outline__strength[data-level="strong"] { --_lv: var(--success, #067647); }
+.pw-outline__level { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-outline__word { color: var(--fg, #111318); font-weight: 600; }
+.pw-outline__word:empty { display: none; }
+.pw-outline__err, .pw-outline__caps, .pw-outline__space, .pw-outline__match { display: flex; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.pw-outline__err svg, .pw-outline__caps svg, .pw-outline__space svg { flex: none; margin-top: 1px; }
+.pw-outline__space, .pw-outline__match { color: var(--muted, #666e7b); }
+.pw-outline__err, .pw-outline__match[data-state="mismatch"] { color: var(--danger, #b42318); font-weight: 500; }
+.pw-outline__err[hidden], .pw-outline__caps[hidden], .pw-outline__space[hidden], .pw-outline__match:not([data-state]) { display: none; }
+.pw-outline__control:has(.pw-outline__field[aria-invalid="true"]), .pw-outline__control:has(.pw-outline__confirm[aria-invalid="true"]) { border-color: var(--danger, #b42318); box-shadow: inset 0 0 0 1px var(--danger, #b42318); }
+.pw-outline__rules { display: grid; gap: calc(4px * var(--_k)); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; }
+.pw-outline__rule { position: relative; display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.pw-outline__rule[data-state="met"] { color: var(--muted, #666e7b); }
+.pw-outline__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; width: var(--_ms); height: var(--_ms); margin-top: 1px; border: 1.5px solid var(--muted, #666e7b); border-radius: var(--_mr); transition: background-color .15s, border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.pw-outline__rule[data-state="met"] .pw-outline__mark { border-color: var(--success, #067647); background: var(--success, #067647); }
+.pw-outline__rule[data-state="met"] .pw-outline__mark::after { content: ""; box-sizing: border-box; width: 8px; height: 5px; margin-top: -2px; border: solid var(--bg, #fff); border-width: 0 0 2px 2px; rotate: -45deg; }
+.pw-outline:not([data-ug-ready]) .pw-outline__toggle, .pw-outline:not([data-ug-ready]) .pw-outline__strength, .pw-outline:not([data-ug-ready]) .pw-outline__mark { display: none; }
+.pw-outline:not([data-ug-ready]) .pw-outline__control { padding-inline-end: 12px; }
+.pw-outline:not([data-ug-ready]) .pw-outline__rules { padding-inline-start: 18px; list-style: disc; color: var(--muted, #666e7b); }
+.pw-outline:not([data-ug-ready]) .pw-outline__rule { display: list-item; }
+.pw-outline:has(.pw-outline__field:disabled) { color: var(--muted, #666e7b); }
+.pw-outline:has(.pw-outline__field:disabled) .pw-outline__control { border-color: color-mix(in srgb, var(--muted, #666e7b) 45%, transparent); background: var(--bg-2, #f4f5f7); box-shadow: none; cursor: not-allowed; }
+.pw-outline:has(.pw-outline__field:disabled) .pw-outline__strength { display: none; }
+.pw-outline__sr, .pw-outline__live { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pw-outline__live { inset-block-start: 0; inset-inline-start: 0; }
+.pw-outline__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000); }
+.pw-outline__control:hover { border-color: var(--fg, #111318); }
+.pw-outline__control:has(.pw-outline__field:focus-visible), .pw-outline__control:has(.pw-outline__confirm:focus-visible) { border-color: var(--accent, #2f62e8); outline: 2px solid var(--_fc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pw-outline__control, .pw-outline__toggle, .pw-outline__seg, .pw-outline__mark { transition: none; } }
+@media (forced-colors: active) { .pw-outline__control { border: 1px solid CanvasText; box-shadow: none; } .pw-outline__seg { border: 1px solid CanvasText; box-shadow: none; } .pw-outline__seg[data-on] { forced-color-adjust: none; background: CanvasText; } .pw-outline__rule[data-state="met"] .pw-outline__mark { forced-color-adjust: none; border-color: Highlight; background: Highlight; } .pw-outline__rule[data-state="met"] .pw-outline__mark::after { border-color: HighlightText; } .pw-outline__control:has(.pw-outline__field[aria-invalid="true"]), .pw-outline__control:has(.pw-outline__confirm[aria-invalid="true"]) { border-width: 2px; } .pw-outline__control:has(.pw-outline__field:focus-visible), .pw-outline__control:has(.pw-outline__confirm:focus-visible), .pw-outline__toggle:focus-visible { outline-color: Highlight; } }
+/* Toasts · Classic */
+.toast-classic { --_w: 360px; --_fy: 8px; position: fixed; z-index: 1000; inset-block: auto max(16px, env(safe-area-inset-bottom)); inset-inline: auto 16px; box-sizing: border-box; width: var(--_w); max-width: calc(100vw - 32px); margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 1.4; text-align: start; pointer-events: none; }
+.toast-classic--top { --_fy: -8px; inset-block: max(16px, env(safe-area-inset-top)) auto; }
+.toast-classic--center { inset-inline: 0; margin-inline: auto; }
+.toast-classic__stack { display: flex; flex-direction: column; gap: 8px; }
+.toast-classic--top .toast-classic__stack { flex-direction: column-reverse; }
+.toast-classic__toast { --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 6px; box-sizing: border-box; width: 100%; padding-block: 8px; padding-inline: 14px 8px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: toast-classic-in .2s ease-out; }
+@keyframes toast-classic-in { from { opacity: 0; transform: translateY(var(--_fy)); } }
+.toast-classic__toast--neutral { --_tl: #5d6679; --_ti: #c3c8d2; }
+.toast-classic__toast--info { --_tl: #2f62e8; --_ti: #8fb0ff; }
+.toast-classic__toast--success { --_tl: #067647; --_ti: #75e0a7; }
+.toast-classic__toast--warning { --_tl: #b54708; --_ti: #fec84b; }
+.toast-classic__toast--danger { --_tl: #b42318; --_ti: #fda29b; }
+.toast-classic__icon { display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-block: 8px; margin-inline-end: 4px; color: color-mix(in srgb, var(--_t) 75%, var(--fg, #111318)); }
+.toast-classic__content { flex: 1; min-width: 0; padding-block: 8px; }
+.toast-classic__text { margin: 0; font-weight: 500; }
+.toast-classic__detail { margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.toast-classic__action { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--accent, #2f62e8); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.toast-classic__action:hover { background: var(--bg-2, #f4f5f7); }
+.toast-classic__action:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-classic__action[aria-disabled="true"] { cursor: progress; }
+.toast-classic__close { display: grid; flex: none; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, color .15s; }
+.toast-classic__close:hover { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }
+.toast-classic__close:active { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast-classic :is(.toast-classic__action, .toast-classic__close):focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-classic__action:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.toast-classic__spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: toast-classic-spin .7s linear infinite; }
+@keyframes toast-classic-spin { to { transform: rotate(1turn); } }
+.toast-classic__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--_t) 70%, transparent); transform-origin: left; animation: toast-classic-drain 6s linear forwards; }
+.toast-classic__timer:dir(rtl) { transform-origin: right; }
+.toast-classic__toast:hover .toast-classic__timer, .toast-classic__toast:focus-within .toast-classic__timer { animation-play-state: paused; }
+@keyframes toast-classic-drain { to { transform: scaleX(0); } }
+@media (max-width: 480px) { .toast-classic { inset-inline: 8px; width: auto; max-width: none; margin-inline: 0; } }
+.toast-classic__toast { border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #fff); box-shadow: var(--lift, 0 0 #0000), 0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1); backdrop-filter: var(--blur, none); }
+@media (prefers-reduced-motion: reduce) { .toast-classic__toast { animation: none; } .toast-classic__timer { animation: none; } .toast-classic__spin { animation-duration: 2.4s; } .toast-classic :is(.toast-classic__action, .toast-classic__close) { transition: none; } }
+@media (forced-colors: active) { .toast-classic__toast { border: 1px solid CanvasText; } .toast-classic__icon { color: CanvasText; } .toast-classic :is(.toast-classic__action, .toast-classic__close):focus-visible { outline-color: Highlight; } .toast-classic__timer { background: CanvasText; forced-color-adjust: none; } }
+/* Page layout. The components above are the gallery's looks; only this part is the template's. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg, #ffffff); color: var(--fg, #111318); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tpl-app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.tpl-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line, #e5e7eb); }
+.tpl-side > * { height: 100%; border-width: 0; border-radius: 0; box-shadow: none; }
+.tpl-main { min-width: 0; padding: 32px clamp(16px, 4vw, 48px) 48px; }
+.tpl-wrap { max-width: 1040px; margin-inline: auto; }
+.tpl-tabs { display: none; }
+.tpl-skip { position: fixed; top: 8px; left: 8px; z-index: 10; padding: 10px 14px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg-2, #f4f5f7); font-weight: 600; }
+.tpl-skip:not(:focus) { clip-path: inset(50%); }
+.tpl-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.tpl-title { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.tpl-sub { margin: 4px 0 0; color: var(--muted, #666e7b); }
+.tpl-sec { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; padding: 28px 0; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-sec__h { margin: 0; font-size: 15px; font-weight: 600; }
+.tpl-sec__p { margin: 4px 0 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-fields { display: grid; gap: 20px; max-width: 440px; }
+/* fields fill their column here; on their own the looks keep a fixed width */
+.tpl-fields > [class^="input-"], .tpl-fields > [class^="select-"], .tpl-card > [class^="input-"] { width: 100%; }
+.tpl-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line, #e5e7eb); }
+.tpl-stack { display: grid; gap: 16px; }
+.tpl-auth { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: var(--bg-2, #f4f5f7); }
+.tpl-card { display: grid; gap: 20px; width: min(400px, 100%); padding: 32px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); }
+.tpl-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.tpl-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 700; }
+.tpl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tpl-link { color: var(--fg, #111318); font-size: 13px; text-underline-offset: 3px; }
+.tpl-note { margin: 0; color: var(--muted, #666e7b); font-size: 13px; }
+.tpl-note:empty { display: none; }
+.tpl-foot { margin: 0; color: var(--muted, #666e7b); font-size: 13px; text-align: center; }
+.tpl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Under 960px the side navigation becomes a bar at the bottom, within reach of a thumb. */
+@media (max-width: 959px) {
+  .tpl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .tpl-side { display: none; }
+  .tpl-tabs { display: block; position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line, #e5e7eb); }
+  .tpl-main { padding-top: 24px; }
+}
+@media (max-width: 720px) { .tpl-sec { grid-template-columns: minmax(0, 1fr); } }
+/* The flow: one screen at a time, soft changes, messages. */
+[hidden] { display: none !important; }
+.tpl-main :is(h1, .tpl-title):focus { outline: none; }
+.tpl-wrong { margin: 6px 0 0; color: var(--danger, #b42318); font-size: 13px; line-height: 18px; }
+:is(input, textarea, select)[aria-invalid="true"] { border-color: var(--danger, #b42318) !important; }
+[aria-busy="true"]:is(button, a) { cursor: progress; opacity: .72; }
+.tpl-crumb { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin-bottom: 12px; color: var(--muted, #666e7b); font-size: 13px; text-decoration: none; }
+.tpl-crumb:hover { color: var(--fg, #111318); text-decoration: underline; text-underline-offset: 3px; }
+.tpl-crumb:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; border-radius: 4px; }
+.tpl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tpl-empty { display: grid; place-items: center; min-height: 420px; }
+.tpl-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tpl-pager p { margin: 0; color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tpl-notice > * { width: 100%; max-width: none; }
+/* only the page changes; the navigation stays put */
+.tpl-main { view-transition-name: page; }
+::view-transition-group(page) { animation-duration: 0s; }
+::view-transition-old(page) { animation: tpl-out .12s ease-in both; }
+::view-transition-new(page) { animation: tpl-in .22s cubic-bezier(.2, 0, 0, 1) both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@keyframes tpl-out { to { opacity: 0; } }
+@keyframes tpl-in { from { opacity: 0; transform: translateY(6px); } }
+/* on a phone, messages and the selection bar sit above the tab bar */
+@media (max-width: 959px) { .tpl-app ~ [data-toasts] > *, .tpl-app + * [data-toasts] > * { inset-block-end: calc(76px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+.tpl-bad { color: var(--danger, #b42318); }
+[tabindex="-1"]:focus { outline: none; }
+.tpl-notice { margin-bottom: 20px; }
+[data-readonly] [data-can="edit"] { display: none; }
+.tpl-find { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.tpl-find > [class^="input-"] { flex: 0 1 320px; }
+.tpl-find [class$="__label"][for] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tpl-kick { margin: 0 0 8px; }
+.tpl-sum { margin: 4px 0 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+.tpl-record > [class^="desc-"] { width: 100%; max-width: none; padding-block: 8px 0; }
+.tpl-record .tpl-head { margin-bottom: 20px; }
+.tpl-record .tpl-title { overflow-wrap: anywhere; }
+.tpl-activity { margin-top: 36px; max-width: 640px; }
+.tpl-activity > * { width: 100%; max-width: none; }
+.tpl-activity [class$="__date"] { display: none; }
+.tpl-activity > div { margin-top: 16px; }
+.tpl-activity [class$="__tools"] > [type="button"] { display: none; }
+/* Split view: the list keeps its place, the open record sits beside it */
+.tpl-crumb--phone { display: none; }
+.tpl-split { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); height: 100vh; height: 100dvh; padding: 0; }
+.tpl-split .tpl-pane { overflow-y: auto; padding: 32px 20px; border-inline-end: 1px solid var(--line, #e5e7eb); }
+.tpl-split .tpl-open { overflow-y: auto; padding: 32px clamp(20px, 3vw, 48px) 48px; }
+.tpl-split [data-ug="list"] { width: 100%; max-width: none; }
+.tpl-split [data-ug="list"], .tpl-split [data-ug="list"] > * { border: 0; background: none; box-shadow: none; }
+.tpl-split [data-rows] > li { border-radius: 10px; }
+.tpl-split [data-rows] > li:has([aria-current]) { background: var(--bg-2, #f4f5f7); }
+.tpl-split .tpl-find > * { flex: 1 1 100%; }
+.tpl-split .tpl-empty { min-height: 320px; }
+.tpl-split .late { color: var(--danger, #b42318); }
+@media (forced-colors: active) { .tpl-split [data-rows] > li:has([aria-current]) { outline: 2px solid Highlight; outline-offset: -2px; } }
+@media (max-width: 1179px) {
+  .tpl-split { display: block; height: auto; padding: 24px 16px 40px; }
+  .tpl-split :is(.tpl-pane, .tpl-open) { overflow: visible; padding: 0; border: 0; }
+  .tpl-split:not([data-open]) .tpl-open, .tpl-split[data-open] .tpl-pane { display: none; }
+  .tpl-crumb--phone { display: inline-flex; }
+  .tpl-split:not([data-open]) [data-rows] > li:has([aria-current]) { background: none; }
+}
+@media (max-width: 560px) { .tpl-find > *, .tpl-find > [class^="input-"] { flex: 1 1 100%; } .tpl-record .tpl-actions { width: 100%; } }
+/* a quiet pick inside a row */
+.tpl-pick { min-height: 32px; padding: 0 26px 0 8px; border: 1px solid transparent; border-radius: 8px; appearance: none; background: no-repeat right 8px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23808792' stroke-width='1.6'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E"); color: inherit; font: inherit; cursor: pointer; }
+.tpl-pick:hover:not(:disabled) { border-color: var(--line, #e5e7eb); }
+.tpl-pick:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }
+.tpl-pick:disabled { cursor: default; background-image: none; opacity: 1; }
+.tpl-pick option { background: var(--bg, #fff); color: var(--fg, #111318); }
+.tpl-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.tpl-person > :last-child { min-width: 0; }
+.tpl-person strong, .tpl-person small { display: block; overflow-wrap: anywhere; }
+.tpl-person strong { font-weight: 600; } .tpl-person small { color: var(--muted, #666e7b); font-size: 13px; }
+@media (pointer: coarse) { .tpl-pick { min-height: 44px; } }
+[data-field]:has(.tpl-wrong) :is([class$="__hint"], [class$="__help"], [class$="__msg"], [class$="__message"]) { display: none; }
+[class$="__td"] > :is([class^="badge-"], .tpl-pick) { justify-self: start; }
+.tpl-form { display: grid; gap: 20px; }
+.tpl-form .tpl-title { text-wrap: balance; }
+.tpl-form :is([data-field] > *, .btn-solid) { width: 100%; max-width: none; }
+.tpl-form .tpl-notice { margin: 0; }
+.tpl-card [data-view], .tpl-gate [data-view] { display: grid; gap: 20px; }
+.tpl-card [data-view][hidden], .tpl-gate [data-view][hidden] { display: none; }
+.tpl-link--btn { padding: 4px; border: 0; background: none; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.tpl-tick { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--success, #1f7a4d) 14%, var(--bg, #fff)); color: var(--success, #1f7a4d); }
+.tpl-tick path { stroke-dasharray: 24; animation: tick .4s .1s cubic-bezier(.2, 0, 0, 1) backwards; }
+@keyframes tick { from { stroke-dashoffset: 24; } }
+[data-wait] { font-variant-numeric: tabular-nums; }
+.tpl-main, .tpl-card, .tpl-gate__box { view-transition-name: page; }
+/* Side panel */
+.tpl-gate { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; min-height: 100dvh; }
+.tpl-gate__side { display: flex; flex-direction: column; justify-content: space-between; padding: 40px; background: var(--fg, #111318); color: var(--bg, #ffffff); }
+.tpl-gate__side .tpl-mark { background: var(--bg, #ffffff); color: var(--fg, #111318); }
+.tpl-gate__say { max-width: 11ch; margin: 0; font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.tpl-gate__main { display: grid; place-items: center; padding: 40px 24px; }
+.tpl-gate__box { width: min(380px, 100%); }
+@media (max-width: 860px) {
+  .tpl-gate { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .tpl-gate__side { padding: 20px 24px; } .tpl-gate__say { display: none; }
+  .tpl-gate__main { place-items: start center; padding-top: 32px; }
+}
+@media (max-width: 480px) { .tpl-auth { place-items: start stretch; padding: 0; background: var(--bg, #fff); } .tpl-card { width: auto; padding: 28px 20px; border: 0; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .tpl-tick path { animation: none; } }
+</style>
+<script data-ug-gallery>(function(){var d=document,s=d.createElement("style");s.id="ug-page";d.head.appendChild(s);function a(){try{var m=localStorage.getItem("ug-theme");s.textContent=localStorage.getItem("ug-page")||"";if(m==="light"||m==="dark")d.documentElement.setAttribute("data-theme",m);else d.documentElement.removeAttribute("data-theme")}catch(e){}}a();addEventListener("storage",a)})()</script>
+</head>
+<body>
+<main class="tpl-gate" id="main" data-layout="side">
+  <aside class="tpl-gate__side"><div class="tpl-brand"><span class="tpl-mark" aria-hidden="true">FO</span>Field Operations</div><p class="tpl-gate__say">Every crew, every visit, one place.</p></aside>
+  <div class="tpl-gate__main"><div class="tpl-gate__box"><section data-view="signin" aria-labelledby="h-signin">
+    <form class="tpl-form" data-form="signin" method="post" novalidate>
+      <div><h1 class="tpl-title" id="h-signin">Sign in</h1><p class="tpl-sub">Good to see you again.</p></div>
+      <div class="tpl-notice" data-note="signin" hidden><div class="alert-soft alert-soft--danger" role="alert">
+  <span class="alert-soft__icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+  <div class="alert-soft__content"><p class="alert-soft__text">…</p></div>
+</div></div><div class="tpl-notice" data-note="changed" hidden><div class="alert-soft alert-soft--success" role="status">
+  <span class="alert-soft__icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span>
+  <div class="alert-soft__content"><p class="alert-soft__text">Password changed. Sign in with the new one.</p></div>
+</div></div><div data-field><div class="input-outline">
+  <label class="input-outline__label" for="in-email">Work email</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="in-email" type="email" placeholder="you@company.com" autocomplete="username">
+  </div>
+</div></div><div data-field><div class="input-outline">
+  <label class="input-outline__label" for="in-pass">Password</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="in-pass" type="password" autocomplete="current-password">
+    <button class="input-outline__action" type="button" data-ug="reveal" aria-label="Show password" aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+</div></div><div class="tpl-row"><div class="check-classic">
+  <div class="check-classic__list">
+    <label class="check-classic__option">
+      <input class="check-classic__input" type="checkbox" name="t281-checkbox" value="keep">
+      <span class="check-classic__text"><span class="check-classic__label">Keep me signed in</span></span>
+    </label>
+  </div>
+</div><a class="tpl-link" href="#to/forgot">Forgot password?</a></div><button class="btn-solid btn-solid--accent btn-solid--block" type="submit">
+  <span class="btn-solid__label">Sign in</span>
+</button>
+    </form><p class="tpl-foot">New here? <a class="tpl-link" href="#to/signup">Create an account</a></p>
+  </section>
+  <section data-view="signup" hidden aria-labelledby="h-signup">
+    <form class="tpl-form" data-form="signup" method="post" novalidate>
+      <div><h1 class="tpl-title" id="h-signup">Create your account</h1><p class="tpl-sub">Free for up to 3 people.</p></div>
+      <div class="tpl-notice" data-note="signup" hidden><div class="alert-soft alert-soft--danger" role="alert">
+  <span class="alert-soft__icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+  <div class="alert-soft__content"><p class="alert-soft__text">…</p></div>
+</div></div><div data-field><div class="input-outline">
+  <label class="input-outline__label" for="up-name">Your name</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="up-name" type="text" autocomplete="name">
+  </div>
+</div></div><div data-field><div class="input-outline">
+  <label class="input-outline__label" for="up-email">Work email</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="up-email" type="email" placeholder="you@company.com" autocomplete="username">
+  </div>
+</div></div><div data-field><div class="pw-outline" data-ug="password" data-levels="Weak|Fair|Strong">
+  <label class="pw-outline__label" for="up-pass">Password</label>
+  <div class="pw-outline__control">
+    <input class="pw-outline__field" id="up-pass" name="new-password" type="password" autocomplete="new-password" minlength="12" required spellcheck="false" autocapitalize="none" aria-describedby="up-pass-err up-pass-rules" data-error="Choose a stronger password. Still needed: {rules}.">
+    <button class="pw-outline__toggle" type="button" aria-controls="up-pass" data-show="Show" data-hide="Hide" data-shown-text="Password shown." data-hidden-text="Password hidden."><span class="pw-outline__verb">Show</span><span class="pw-outline__sr"> password</span></button>
+  </div>
+  <div class="pw-outline__strength">
+    <div class="pw-outline__meter" aria-hidden="true"><span class="pw-outline__seg"></span><span class="pw-outline__seg"></span><span class="pw-outline__seg"></span></div>
+    <p class="pw-outline__level" data-text="{n} of {total} rules met"><span class="pw-outline__cap">Strength:</span><span class="pw-outline__word"></span><span class="pw-outline__count">0 of 3 rules met</span></p>
+  </div>
+  <p class="pw-outline__err" id="up-pass-err" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span></span></p>
+  <p class="pw-outline__space" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This password starts or ends with a space. It is kept exactly as typed.</span></p>
+  <ul class="pw-outline__rules" id="up-pass-rules" data-met-text=", met" data-unmet-text=", not met yet" data-sep="; ">
+    <li class="pw-outline__rule" data-rule="length" data-min="12"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">At least 12 characters</span><span class="pw-outline__sr"></span></li>
+    <li class="pw-outline__rule" data-rule="mix"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">A letter and a number</span><span class="pw-outline__sr"></span></li>
+    <li class="pw-outline__rule" data-rule="common"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">Not a common password</span><span class="pw-outline__sr"></span></li>
+  </ul>
+  <p class="pw-outline__live" role="status" data-text="{level} password. {n} of {total} rules met." data-need="Still needed: {rules}."></p>
+</div></div><button class="btn-solid btn-solid--accent btn-solid--block" type="submit">
+  <span class="btn-solid__label">Create account</span>
+</button>
+    </form><p class="tpl-foot">Already have one? <a class="tpl-link" href="#to/signin">Sign in</a></p>
+  </section>
+  <section data-view="forgot" hidden aria-labelledby="h-forgot">
+    <form class="tpl-form" data-form="forgot" method="post" novalidate>
+      <div><h1 class="tpl-title" id="h-forgot">Forgot your password?</h1><p class="tpl-sub">We'll email you a code to set a new one.</p></div>
+      <div class="tpl-notice" data-note="forgot" hidden><div class="alert-soft alert-soft--danger" role="alert">
+  <span class="alert-soft__icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+  <div class="alert-soft__content"><p class="alert-soft__text">…</p></div>
+</div></div><div data-field><div class="input-outline">
+  <label class="input-outline__label" for="fo-email">Work email</label>
+  <div class="input-outline__control">
+    <input class="input-outline__field" id="fo-email" type="email" placeholder="you@company.com" autocomplete="username">
+  </div>
+</div></div><button class="btn-solid btn-solid--accent btn-solid--block" type="submit">
+  <span class="btn-solid__label">Email me a code</span>
+</button>
+    </form><p class="tpl-foot"><a class="tpl-link" href="#to/signin">Back to sign in</a></p>
+  </section>
+  <section data-view="code" hidden aria-labelledby="h-code">
+    <form class="tpl-form" data-form="code" method="post" novalidate>
+      <div><h1 class="tpl-title" id="h-code">Check your email</h1><p class="tpl-sub"></p></div>
+      <div data-field><div class="otp-outline" data-ug="code">
+  <label class="otp-outline__label" for="code">Verification code</label>
+  <div class="otp-outline__control">
+    <input class="otp-outline__field" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" dir="ltr" data-length="6" aria-describedby="code-msg">
+  </div>
+  <p class="otp-outline__msg" id="code-msg" aria-live="polite">…</p>
+  <div class="otp-outline__foot"><span class="otp-outline__ask">Didn&#x27;t get it?</span><button class="otp-outline__resend" type="button" data-action="resend" data-wait="Resend code in {t}" data-ready="Resend code">Resend code</button></div>
+</div></div><button class="btn-solid btn-solid--accent btn-solid--block" type="submit">
+  <span class="btn-solid__label">Continue</span>
+</button>
+    </form><p class="tpl-foot"><a class="tpl-link" href="#to/forgot">Use a different email</a></p>
+  </section>
+  <section data-view="reset" hidden aria-labelledby="h-reset">
+    <form class="tpl-form" data-form="reset" method="post" novalidate>
+      <div><h1 class="tpl-title" id="h-reset">Choose a new password</h1><p class="tpl-sub">You'll be signed out everywhere else.</p></div>
+      <div class="tpl-notice" data-note="reset" hidden><div class="alert-soft alert-soft--danger" role="alert">
+  <span class="alert-soft__icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+  <div class="alert-soft__content"><p class="alert-soft__text">…</p></div>
+</div></div><div data-field><div class="pw-outline" data-ug="password" data-levels="Weak|Fair|Strong">
+  <label class="pw-outline__label" for="re-pass">New password</label>
+  <div class="pw-outline__control">
+    <input class="pw-outline__field" id="re-pass" name="new-password" type="password" autocomplete="new-password" minlength="12" required spellcheck="false" autocapitalize="none" aria-describedby="re-pass-err re-pass-rules" data-error="Choose a stronger password. Still needed: {rules}.">
+    <button class="pw-outline__toggle" type="button" aria-controls="re-pass" data-show="Show" data-hide="Hide" data-shown-text="Password shown." data-hidden-text="Password hidden."><span class="pw-outline__verb">Show</span><span class="pw-outline__sr"> password</span></button>
+  </div>
+  <div class="pw-outline__strength">
+    <div class="pw-outline__meter" aria-hidden="true"><span class="pw-outline__seg"></span><span class="pw-outline__seg"></span><span class="pw-outline__seg"></span></div>
+    <p class="pw-outline__level" data-text="{n} of {total} rules met"><span class="pw-outline__cap">Strength:</span><span class="pw-outline__word"></span><span class="pw-outline__count">0 of 3 rules met</span></p>
+  </div>
+  <p class="pw-outline__err" id="re-pass-err" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span></span></p>
+  <p class="pw-outline__space" hidden><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This password starts or ends with a space. It is kept exactly as typed.</span></p>
+  <ul class="pw-outline__rules" id="re-pass-rules" data-met-text=", met" data-unmet-text=", not met yet" data-sep="; ">
+    <li class="pw-outline__rule" data-rule="length" data-min="12"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">At least 12 characters</span><span class="pw-outline__sr"></span></li>
+    <li class="pw-outline__rule" data-rule="mix"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">A letter and a number</span><span class="pw-outline__sr"></span></li>
+    <li class="pw-outline__rule" data-rule="common"><span class="pw-outline__mark" aria-hidden="true"></span><span class="pw-outline__text">Not a common password</span><span class="pw-outline__sr"></span></li>
+  </ul>
+  <p class="pw-outline__live" role="status" data-text="{level} password. {n} of {total} rules met." data-need="Still needed: {rules}."></p>
+</div></div><button class="btn-solid btn-solid--accent btn-solid--block" type="submit">
+  <span class="btn-solid__label">Save password</span>
+</button>
+    </form>
+  </section>
+  <section data-view="locked" hidden aria-labelledby="h-locked"><div class="tpl-form">
+      <div><h1 class="tpl-title" id="h-locked">Try again in <span data-wait>15:00</span></h1><p class="tpl-sub">Five wrong passwords in a row. We paused sign-in to keep your account safe.</p></div>
+      <button data-act="forgot"  class="btn-solid btn-solid--accent btn-solid--block" type="button">
+  <span class="btn-solid__label">Set a new password</span>
+</button>
+    </div><p class="tpl-foot">Not you? <a class="tpl-link" href="mailto:help@fieldops.example">Tell us</a></p></section>
+  <section data-view="done" hidden aria-labelledby="h-done"><div class="tpl-form tpl-form--done">
+      <span class="tpl-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      <div><h1 class="tpl-title" id="h-done">You're in</h1><p class="tpl-sub" data-hello></p></div>
+      <button data-act="enter"  class="btn-solid btn-solid--accent btn-solid--block" type="button">
+  <span class="btn-solid__label">Go to your dashboard</span>
+</button>
+    </div><p class="tpl-foot"><button class="tpl-link tpl-link--btn" type="button" data-act="out">Sign out</button></p></section></div></div>
+</main>
+<div data-toasts><section class="toast-classic" aria-label="Notifications">
+  <div class="toast-classic__stack" aria-live="polite"></div>
+</section></div>
+<p class="tpl-sr" role="status" data-say></p>
+<template data-part="toast-neutral"><div class="toast-classic__toast toast-classic__toast--neutral"><span class="toast-classic__icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg></span><div class="toast-classic__content"><p class="toast-classic__text">{{text}}</p></div><button class="toast-classic__action" type="button">Undo</button><button class="toast-classic__close" type="button" aria-label="Dismiss"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
+<template data-part="toast-success"><div class="toast-classic__toast toast-classic__toast--success"><span class="toast-classic__icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><div class="toast-classic__content"><p class="toast-classic__text">{{text}}</p></div><button class="toast-classic__action" type="button">View</button><button class="toast-classic__close" type="button" aria-label="Dismiss"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
+<template data-part="toast-danger"><div class="toast-classic__toast toast-classic__toast--danger"><span class="toast-classic__icon"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><div class="toast-classic__content"><p class="toast-classic__text">{{text}}</p></div><button class="toast-classic__action" type="button">Retry</button><button class="toast-classic__close" type="button" aria-label="Dismiss"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></template>
+<script>
+/* Kalai Kit · checkbox.js · keeps a "Select all" checkbox in sync with its group. MIT, no dependencies.
+   Works by event delegation, so groups added later need no setup.
+   - The checkbox with data-ug="all" checks or unchecks every enabled box in its fieldset.
+   - When some of them are checked it shows the mixed state (input.indeterminate, announced as "mixed");
+     when all are, it is checked. data-mixed in the HTML is the same look before this script runs. */
+(function () {
+  function items(group) {
+    return Array.prototype.filter.call(group.querySelectorAll('input[type="checkbox"]:not([data-ug="all"])'), function (i) { return !i.disabled; });
+  }
+  function sync(group) {
+    var all = group && group.querySelector('input[data-ug="all"]'); if (!all) return;
+    var list = items(group), n = list.filter(function (i) { return i.checked; }).length;
+    all.removeAttribute("data-mixed");
+    all.checked = n > 0 && n === list.length;
+    all.indeterminate = n > 0 && n < list.length;
+  }
+  document.addEventListener("change", function (e) {
+    var t = e.target, group = t.closest && t.closest("fieldset"); if (!group) return;
+    if (t.matches('input[data-ug="all"]')) items(group).forEach(function (i) { i.checked = t.checked; });
+    sync(group);
+  });
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll('input[data-ug="all"]'), function (a) { sync(a.closest("fieldset")); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+  /* groups drawn later (a gallery redrawing its preview): only the added nodes are searched, never the whole page */
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+      var n = list[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+      if (n.matches('input[data-ug="all"]')) sync(n.closest("fieldset"));
+      else if (n.firstElementChild) Array.prototype.forEach.call(n.querySelectorAll('input[data-ug="all"]'), function (a) { sync(a.closest("fieldset")); });
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+</script>
+<script>
+/* Kalai Kit · code.js · one-time code fields. MIT, no dependencies.
+   Works by event delegation on [data-ug="code"], so fields added later need no setup.
+   - Typing, paste and autofill: full-width, Arabic-Indic and Persian digits become 0–9; spaces, dashes and dots
+     go; a numeric field (inputmode="numeric") keeps digits only, a backup-code field letters and digits in
+     capitals; the value stops at data-length. The caret stays where it was. There is no maxlength on purpose:
+     it would cut a pasted "123 456" to "123 45" before this script sees it.
+   - Once the code changes after an error, aria-invalid goes and the helper text (data-hint on the message) returns.
+   - A wrong code is selected on focus, so typing replaces it.
+   - When the code reaches data-length, the field fires a bubbling "codecomplete" event (detail.code). It never
+     submits the form by itself; submit from that event only if your helper text says so.
+   - Resend ([data-action="resend"]): while it has data-cooldown, its label counts down once a second (data-wait,
+     with {t}); at 0, aria-disabled goes and the label becomes data-ready. Clicks while it waits are stopped.
+     After your code sends a new one, set aria-disabled="true" and data-cooldown="60" again to restart it. */
+(function () {
+  var OTHER = /[٠-٩۰-۹]/g;  // Arabic-Indic and Persian digits; full-width ones go through NFKC
+  var ends = new WeakMap();
+
+  function isField(f) { return !!(f && f.matches && f.matches('[data-ug="code"] input[data-length]')); }
+  function host(f) { return f.closest('[data-ug="code"]'); }
+  function clean(f, s) {
+    if (s.normalize) s = s.normalize("NFKC");
+    s = s.replace(OTHER, function (ch) { var k = ch.charCodeAt(0); return String(k - (k >= 0x06F0 ? 0x06F0 : 0x0660)); });
+    s = f.getAttribute("inputmode") === "numeric" ? s.replace(/\D+/g, "") : s.toUpperCase().replace(/[^A-Z0-9]+/g, "");
+    var n = +f.getAttribute("data-length") || 0;
+    return n ? s.slice(0, n) : s;
+  }
+  function msgOf(f) { return host(f).querySelector('[id="' + (f.getAttribute("aria-describedby") || "").split(/\s+/)[0] + '"]'); }
+  function reset(f) {
+    f.removeAttribute("aria-invalid");
+    var msg = msgOf(f);
+    if (msg && msg.hasAttribute("data-hint")) {
+      msg.textContent = msg.getAttribute("data-hint");
+      msg.removeAttribute("data-hint");
+    }
+  }
+
+  document.addEventListener("input", function (e) {
+    var f = e.target;
+    if (!isField(f)) return;
+    var v = clean(f, f.value);
+    if (v !== f.value) {
+      var at = clean(f, f.value.slice(0, f.selectionStart == null ? f.value.length : f.selectionStart)).length;
+      f.value = v;
+      try { f.setSelectionRange(at, at); } catch (x) { /* some input types don't allow a selection */ }
+    }
+    if (f.getAttribute("aria-invalid") === "true") reset(f);
+    var n = +f.getAttribute("data-length");
+    if (n && v.length === n && f.getAttribute("data-done") !== v) {
+      f.setAttribute("data-done", v);
+      f.dispatchEvent(new CustomEvent("codecomplete", { bubbles: true, detail: { code: v } }));
+    } else if (v.length < n) f.removeAttribute("data-done");
+  });
+
+  document.addEventListener("focusin", function (e) {
+    var f = e.target;
+    if (isField(f) && f.getAttribute("aria-invalid") === "true" && f.value) setTimeout(function () { f.select(); }, 0);
+  });
+
+  // Resend: stop clicks while it waits, so your handler never sends a code too early
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('[data-ug="code"] [data-action="resend"][aria-disabled="true"]');
+    if (b) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  function fmt(t) { return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60); }
+  function tick() {
+    var now = Date.now();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ug="code"] [data-action="resend"][data-cooldown]'), function (b) {
+      var s = b.getAttribute("data-cooldown"), end = ends.get(b);
+      // count from the clock, not the number of ticks, so a background tab doesn't slow the countdown
+      if (!end || end.s !== s) end = { until: now + (+s || 0) * 1000 };
+      var t = Math.ceil((end.until - now) / 1000);
+      if (t > 0) {
+        end.s = String(t);
+        ends.set(b, end);
+        b.setAttribute("data-cooldown", end.s);
+        b.textContent = (b.getAttribute("data-wait") || "{t}").replace("{t}", fmt(t));
+      } else {
+        ends.delete(b);
+        b.removeAttribute("data-cooldown");
+        b.removeAttribute("aria-disabled");
+        b.textContent = b.getAttribute("data-ready") || b.textContent;
+      }
+    });
+  }
+  function init() { setInterval(tick, 1000); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+<script>
+/* Kalai Kit · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
+   Works by event delegation, so fields added later need no setup.
+   - <button data-ug="clear"> beside the field empties it, fires an input event and returns focus.
+     Esc in that field clears it too, and the button hides while the field is empty.
+   - <button data-ug="reveal" aria-pressed="false"> switches the field between password and text.
+   - A field with data-max inside data-ug="field": the "n / max" counter (the -count element it is
+     described by) updates as people type or paste. Over the limit, the field gets aria-invalid and
+     the message says how far over it is; back under, the helper text returns. */
+(function () {
+  function field(btn) { return btn.parentElement.querySelector("input, textarea"); }
+  function clearBtn(f) { return f.parentElement.querySelector('[data-ug="clear"]'); }
+  function byRef(f, end) {
+    var ids = (f.getAttribute("aria-describedby") || "").split(/\s+/);
+    for (var i = 0; i < ids.length; i++) if (ids[i].slice(-end.length) === end) return document.getElementById(ids[i]);
+    return null;
+  }
+  function sync(f) {
+    var c = clearBtn(f); if (c) c.hidden = !f.value;
+    var max = +f.dataset.max; if (!max) return;
+    var n = f.value.length, count = byRef(f, "-count"), msg = byRef(f, "-msg");
+    if (count) count.textContent = n + " / " + max;
+    if (!msg) return;
+    var text = msg.lastChild && msg.lastChild.nodeType === 3 ? msg.lastChild : msg.appendChild(document.createTextNode(""));
+    if (!("hint" in msg.dataset)) msg.dataset.hint = f.getAttribute("aria-invalid") === "true" ? "" : text.nodeValue;
+    if (n > max) {
+      f.setAttribute("aria-invalid", "true");
+      text.nodeValue = (n - max) + (n - max === 1 ? " character" : " characters") + " over the limit. Shorten it to save.";
+    } else {
+      f.removeAttribute("aria-invalid");
+      text.nodeValue = msg.dataset.hint;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-ug="clear"], [data-ug="reveal"]'); if (!b) return;
+    var f = field(b); if (!f) return;
+    if (b.dataset.ug === "clear") {
+      f.value = ""; f.dispatchEvent(new Event("input", { bubbles: true })); f.focus();
+    } else {
+      var on = f.type === "password"; f.type = on ? "text" : "password";
+      b.setAttribute("aria-pressed", String(on));
+    }
+  });
+  document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("input, textarea")) sync(e.target); });
+  document.addEventListener("keydown", function (e) {
+    var f = e.target;
+    if (e.key === "Escape" && f.matches && f.matches("input, textarea") && f.value && clearBtn(f)) {
+      f.value = ""; f.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ug="clear"]'), function (b) { var f = field(b); if (f) b.hidden = !f.value; });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
+<script>
+/* Kalai Kit · password.js · rule-based password feedback for data-ug="password". MIT, no dependencies.
+   Parts are found by their class suffix under the root's first class: __field (the new-password input, always
+   there), __toggle (a button with a __verb span, data-show and data-hide), __strength (gets data-level) with __seg
+   segments, __word and __count inside a __level (data-text "{n} of {total} rules met"), __rules (a list with
+   data-met-text, data-unmet-text and data-sep) holding the rules, __err (the field's error, with a span), __caps
+   and __space (hidden notices), __confirm with __match (data-match, data-mismatch) and __live (a role="status" with
+   data-text and data-need). Any of them but the field may be left out, and the root can be a <form>.
+   - On load the root gets data-ug-ready: the look's CSS then shows the meter, the marks and the Show button.
+     Without this file the field, its hint and the rules as help text are the whole component.
+   - Rules are elements with data-rule inside __rules: "length" (data-min, counted in characters, spaces included),
+     "mix" (a letter and a number, in any script), "common" (not in the short COMMON list below, plus the root's
+     data-common="one|two") and "pattern" (data-pattern, a regular expression). A rule with any other data-rule is
+     yours: set data-state="met" or "unmet" on it and it is counted. Each rule gets data-state and hidden text.
+   - The level only counts the rules: all met is Strong, one short is Fair, anything less is Weak (names from the
+     root's data-levels="Weak|Fair|Strong"). There is no scoring library and no entropy estimate: COMMON is a small
+     floor, not a breach check. Check the same rules, and a real breached-password list, on the server.
+   - The value is never trimmed, changed or capped, and paste is never blocked. A space at either end shows __space.
+   - The level and what is still needed are said once in __live, a second after the last change, and only when
+     they differ from what was said last. Each change also fires "passwordrate" on the root
+     ({ detail: { level: -1 | 0 | 1 | 2, met, total, unmet: [rule texts] } }).
+   - Show / Hide swaps the field (and a confirm field) between type="password" and type="text", renames itself from
+     data-show / data-hide, says data-shown-text / data-hidden-text in __live and keeps focus on the button. The
+     fields are masked again when their form is submitted.
+   - Caps Lock: while the field has focus and Caps Lock is on, __caps is shown and said once.
+   - On submit (and on the browser's own "invalid" event) unmet rules stop the form: the field gets
+     aria-invalid="true", __err names the unmet rules (the field's data-error, "… {rules}.") and focus returns to
+     the field. The error follows the typing and clears when every rule is met. An empty field that isn't
+     required passes. Other submit handlers should respect event.defaultPrevented.
+   - A confirm field is compared on every change; "don't match" shows only after leaving it, or on submit. */
+(function () {
+  var SEL = '[data-ug="password"]';
+  var COMMON = ["password", "password1", "password12", "password123", "password1234", "password12345", "passwordpassword",
+    "passw0rd", "p@ssw0rd", "123456", "1234567", "12345678", "123456789", "1234567890", "123456789012",
+    "111111", "000000", "qwerty", "qwerty123", "qwertyuiop", "qwertyuiop123", "abc123", "abcd1234", "letmein",
+    "welcome", "welcome1", "welcome123", "iloveyou", "admin", "admin123", "changeme", "changeme123", "monkey",
+    "dragon", "football", "sunshine", "princess", "trustno1", "correct horse battery staple"];
+  var LETTER, DIGIT;
+  try { LETTER = new RegExp("\\p{L}", "u"); DIGIT = new RegExp("\\p{Nd}", "u"); } catch (e) { LETTER = /[A-Za-z]/; DIGIT = /[0-9]/; }
+  var NAMES = ["weak", "fair", "strong"];
+
+  function fill(text, vals) { Object.keys(vals).forEach(function (k) { text = text.split("{" + k + "}").join(String(vals[k])); }); return text; }
+  /* true or false for the kinds this file knows; null for a rule the page rates itself */
+  function passes(li, v, extra) {
+    switch (li.getAttribute("data-rule")) {
+      case "length": return Array.from(v).length >= (parseInt(li.getAttribute("data-min"), 10) || 0);
+      case "mix": return LETTER.test(v) && DIGIT.test(v);
+      case "common": var t = v.trim().toLowerCase(); return COMMON.indexOf(t) < 0 && extra.indexOf(t) < 0;
+      case "pattern": try { return new RegExp(li.getAttribute("data-pattern") || "", "u").test(v); } catch (e) { return true; }
+      default: return null;
+    }
+  }
+
+  function wire(root) {
+    if (root._ugPassword || !root.classList.length) return;
+    var c = root.classList[0];
+    function q(s) { return root.querySelector("." + c + "__" + s); }
+    var field = q("field");
+    if (!field) return;
+    root._ugPassword = true;
+    var toggle = q("toggle"), verb = q("verb"), strength = q("strength"), word = q("word"), count = q("count"), levelLine = q("level"),
+        err = q("err"), caps = q("caps"), space = q("space"), list = q("rules"), confirm = q("confirm"), match = q("match"), live = q("live");
+    var segs = Array.prototype.slice.call(root.querySelectorAll("." + c + "__seg"));
+    var rules = list ? Array.prototype.slice.call(list.querySelectorAll("[data-rule]")) : [];
+    var levels = (root.getAttribute("data-levels") || "Weak|Fair|Strong").split("|");
+    var extra = (root.getAttribute("data-common") || "").toLowerCase().split("|").filter(Boolean);
+    var sep = (list && list.getAttribute("data-sep")) || "; ";
+    var errText = err && (err.querySelector("span") || err), matchText = match && (match.querySelector("span") || match);
+    var timer = 0, said = "", left = !!(match && match.getAttribute("data-state") === "mismatch");
+    root.setAttribute("data-ug-ready", "");
+
+    function textOf(li) { var t = li.querySelector("." + c + "__text"); return (t || li).textContent.trim(); }
+    function say(text) { if (live && text) live.textContent = text; }
+
+    /* tick the rules, fill the meter, name the level: only from the rules listed in the markup */
+    function rate() {
+      var v = field.value, any = v !== "", unmet = [];
+      var n = rules.filter(function (li) {
+        var r = passes(li, v, extra), ok = r === null ? li.getAttribute("data-state") === "met" : any && r;
+        if (r !== null) { if (any) li.setAttribute("data-state", ok ? "met" : "unmet"); else li.removeAttribute("data-state"); }
+        var sr = li.querySelector("." + c + "__sr");
+        if (sr) sr.textContent = any ? list.getAttribute(ok ? "data-met-text" : "data-unmet-text") || "" : "";
+        if (!ok) unmet.push(textOf(li));
+        return ok;
+      }).length, total = rules.length;
+      var lv = !any ? -1 : n === total ? 2 : n && n === total - 1 ? 1 : 0;
+      segs.forEach(function (s, i) { if (i < n) s.setAttribute("data-on", ""); else s.removeAttribute("data-on"); });
+      if (strength) { if (lv < 0) strength.removeAttribute("data-level"); else strength.setAttribute("data-level", NAMES[lv]); }
+      if (word) word.textContent = lv < 0 ? "" : levels[lv] || "";
+      if (count && levelLine) count.textContent = fill(levelLine.getAttribute("data-text") || "", { n: n, total: total });
+      if (space) space.hidden = !(any && v !== v.trim());
+      return { any: any, level: lv, met: n, total: total, unmet: unmet };
+    }
+    function settle() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var r = rate();
+        if (!r.any || !live) return;
+        var t = fill(live.getAttribute("data-text") || "", { level: levels[r.level] || "", n: r.met, total: r.total });
+        if (r.unmet.length && live.getAttribute("data-need")) t += " " + fill(live.getAttribute("data-need"), { rules: r.unmet.join(sep) });
+        if (t !== said) { said = t; say(t); }
+      }, 1000);
+    }
+    function fail(r) {
+      field.setAttribute("aria-invalid", "true");
+      if (err) { errText.textContent = fill(field.getAttribute("data-error") || "", { rules: r.unmet.join(sep) }); err.hidden = false; }
+    }
+    function clear() {
+      field.removeAttribute("aria-invalid");
+      if (err) { err.hidden = true; errText.textContent = ""; }
+    }
+    /* the confirm field: "match" as soon as they agree, "don't match" only once the person has left it (or on submit) */
+    function compare(strict) {
+      if (!confirm) return true;
+      var a = field.value, b = confirm.value, same = !!b && a === b, bad = !same && (strict || (left && !!b));
+      if (bad) confirm.setAttribute("aria-invalid", "true"); else confirm.removeAttribute("aria-invalid");
+      if (match) {
+        if (same || bad) match.setAttribute("data-state", same ? "match" : "mismatch"); else match.removeAttribute("data-state");
+        matchText.textContent = same ? match.getAttribute("data-match") || "" : bad ? match.getAttribute("data-mismatch") || "" : "";
+      }
+      return same;
+    }
+    function check() {
+      var r = rate();
+      if (!r.any && !field.required) { clear(); return true; }
+      if (r.unmet.length) { fail(r); return false; }
+      clear();
+      return true;
+    }
+    function shown(on) {
+      field.type = on ? "text" : "password";
+      if (confirm) confirm.type = field.type;
+      if (toggle && verb) verb.textContent = toggle.getAttribute(on ? "data-hide" : "data-show") || verb.textContent;
+    }
+    function changed() {
+      var r = rate();
+      if (field.getAttribute("aria-invalid") === "true") { if (r.unmet.length) fail(r); else clear(); }
+      compare(false);
+      settle();
+      root.dispatchEvent(new CustomEvent("passwordrate", { bubbles: true, detail: { level: r.level, met: r.met, total: r.total, unmet: r.unmet } }));
+    }
+    function capsLock(e) {
+      if (!caps || !e.getModifierState) return;
+      var on = e.getModifierState("CapsLock");
+      if (on && caps.hidden) say(caps.textContent.trim());
+      caps.hidden = !on;
+    }
+
+    field.addEventListener("input", changed);
+    field.addEventListener("change", changed);
+    field.addEventListener("invalid", function (e) {        /* the browser's own minlength / required check: say it our way */
+      e.preventDefault(); check();
+      var form = field.form;
+      if (!form || form.querySelector(":invalid") === field) field.focus();
+    });
+    [field, confirm].forEach(function (f) {
+      if (!f) return;
+      f.addEventListener("keydown", capsLock);
+      f.addEventListener("keyup", capsLock);
+      f.addEventListener("blur", function () { if (caps) caps.hidden = true; });
+    });
+    if (confirm) {
+      confirm.addEventListener("input", function () { compare(false); });
+      confirm.addEventListener("change", function () { left = true; compare(false); });
+    }
+    if (toggle) toggle.addEventListener("click", function () {
+      var on = field.type === "password";
+      shown(on);
+      say(toggle.getAttribute(on ? "data-shown-text" : "data-hidden-text"));
+    });
+
+    root._ugPasswordSubmit = function () {                    /* false stops the form and returns the element to focus */
+      var ok = check(), same = !confirm || (!field.value && !field.required) || compare(true);
+      if (ok && same) { shown(false); return null; }
+      return ok ? confirm : field;
+    };
+    rate();
+  }
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target, first = null;
+    if (!form || !form.querySelectorAll) return;
+    var roots = Array.prototype.slice.call(form.querySelectorAll(SEL));
+    if (form.matches(SEL)) roots.unshift(form);
+    roots.forEach(function (r) { var bad = r._ugPasswordSubmit && r._ugPasswordSubmit(); if (bad && !first) first = bad; });
+    if (first) { e.preventDefault(); first.focus(); }
+  }, true);
+
+  function init(scope) { Array.prototype.forEach.call((scope || document).querySelectorAll(SEL), wire); }
+  /* fields drawn later (the gallery's Inspector, an app's own rendering) are wired as they arrive */
+  if (window.MutationObserver) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.matches(SEL)) wire(n);
+          init(n);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.UGPassword = { wire: wire, init: init, common: COMMON };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); }); else init();
+})();
+
+</script>
+<script>
+/* Flow: which screen is open, what is loading and what went wrong. Plain DOM, no library.
+   Nothing leaves this page: Flow.send() stands in for your server. Put your own request there. */
+var Flow = (function () {
+  "use strict";
+  var d = document, calm = matchMedia("(prefers-reduced-motion: reduce)"), noop = function () {};
+  var F = { fail: 0, offline: false, delay: 600 }, opt = {}, mine = false, runs = 0, last = null, still = false;
+  var $ = F.$ = function (s, r) { return (r || d).querySelector(s); };
+  var all = F.all = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+  F.esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+
+  /* a copy of <template data-part="name"> with every {{key}} filled in (escaped) */
+  F.part = function (name, data) {
+    var t = d.createElement("template");
+    t.innerHTML = $('template[data-part="' + name + '"]').innerHTML.trim().replace(/\{\{(\w+)\}\}/g, function (m, k) { return F.esc((data || {})[k]); });
+    return t.content.firstElementChild;
+  };
+  F.put = function (box, nodes) { box.replaceChildren.apply(box, [].concat(nodes).filter(Boolean)); return box; };
+
+  /* change the page, softly where the browser can */
+  F.swap = function (fn) {
+    if (still || !d.startViewTransition || calm.matches || d.hidden || $("dialog:modal")) { fn(); return Promise.resolve(); }
+    var t = d.startViewTransition(fn); t.ready.catch(noop); t.finished.catch(noop);
+    return t.updateCallbackDone;
+  };
+  /* rows ([data-key]) glide to their new place and new ones fade in */
+  F.glide = function (box, fn) {
+    var was = {}, rows = function () { return all("[data-key]", box); };
+    if (calm.matches || d.hidden) return fn();
+    rows().forEach(function (n) { was[n.dataset.key] = n.getBoundingClientRect(); });
+    fn();
+    rows().forEach(function (n) {
+      var a = was[n.dataset.key], b = n.getBoundingClientRect(), ease = { duration: 220, easing: "cubic-bezier(.2, 0, 0, 1)" };
+      if (!a) n.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], ease);
+      else if (Math.abs(a.top - b.top) > 1 || Math.abs(a.left - b.left) > 1) n.animate([{ transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px)" }, { transform: "none" }], ease);
+    });
+  };
+
+  /* one screen at a time: [data-view]; one state at a time inside a [data-states] box: [data-when] */
+  F.view = function (name, quiet) {
+    all("[data-view]:not([data-ug])").forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    if (!quiet) { var h = $('[data-view="' + name + '"] h1'); scrollTo(0, 0); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  };
+  F.state = function (box, name) {
+    box = typeof box === "string" ? $('[data-states="' + box + '"]') : box;
+    box.dataset.state = name;
+    all("[data-when]", box).forEach(function (n) { if (n.closest("[data-states]") === box) n.hidden = n.dataset.when.split(" ").indexOf(name) < 0; });
+  };
+
+  F.wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms == null ? F.delay : ms); }); };
+  /* stands in for a request. Rejects while offline, or as many times as F.fail says */
+  F.send = function (value, ms) {
+    var run = runs;
+    return F.wait(ms).then(function () {
+      if (run !== runs) return new Promise(noop);   /* the person moved on */
+      if (F.offline || F.fail > 0) { if (F.fail) F.fail--; throw new Error(F.offline ? "offline" : "failed"); }
+      return value;
+    });
+  };
+  /* a button that is working says so and ignores more clicks; call the result to put it back */
+  function slotOf(btn) { return $('[class$="__label"], [class$="__text"]', btn) || btn; }
+  F.label = function (btn, text) { slotOf(btn).textContent = text; };
+  F.busy = function (btn, text) {
+    var slot = slotOf(btn), was = slot.textContent;
+    btn.setAttribute("aria-disabled", "true"); btn.setAttribute("aria-busy", "true"); if (text) slot.textContent = text;
+    return function () { btn.removeAttribute("aria-disabled"); btn.removeAttribute("aria-busy"); slot.textContent = was; };
+  };
+  d.addEventListener("click", function (e) { var b = e.target.closest('[aria-busy="true"]'); if (b && b.matches("button, a")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+  F.say = function (text) { var n = $("[data-say]"); if (n) { n.textContent = ""; setTimeout(function () { n.textContent = text; }, 30); } };
+  /* a message in the corner: { text, tone: neutral | success | danger, act: "Undo", then: fn } */
+  F.toast = function (o) {
+    var box = $("[data-toasts] [aria-live]"), n = F.part("toast-" + (o.tone || "neutral"), { text: o.text }), b = $('[class$="__action"]', n), left = 7000, t;
+    if (o.act) b.textContent = o.act; else b.remove();
+    while (box.children.length > 1) box.firstElementChild.remove();
+    function shut() {
+      clearTimeout(t); if (!n.isConnected) return;
+      if (calm.matches) return n.remove();
+      n.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 160, fill: "forwards" }).onfinish = function () { n.remove(); };
+    }
+    function tick() { clearTimeout(t); if (o.tone !== "danger") t = setTimeout(shut, left); }
+    n.addEventListener("click", function (e) { var c = e.target.closest("button"); if (!c) return; shut(); if (c === b && o.then) o.then(); });
+    n.addEventListener("pointerenter", function () { clearTimeout(t); }); n.addEventListener("pointerleave", tick);
+    n.addEventListener("focusin", function () { clearTimeout(t); }); n.addEventListener("focusout", tick);
+    box.appendChild(n); tick();
+    return shut;
+  };
+
+  /* a message on the page: Flow.note("name", "text") shows it, true shows it as written, nothing hides it */
+  F.note = function (name, text) {
+    var n = $('[data-note="' + name + '"]'); if (!n) return;
+    if (typeof text === "string") { n.hidden = false; $('[class$="__text"]', n).textContent = text; } else n.hidden = !text;
+  };
+  /* fields: say what is wrong under the box, and clear it as soon as it is changed */
+  F.wrong = function (input, text) {
+    var id = input.id + "-wrong", p = d.getElementById(id);
+    if (!text) { input.removeAttribute("aria-invalid"); if (p) { p.remove(); input.removeAttribute("aria-describedby"); } return false; }
+    if (!p) { p = d.createElement("p"); p.id = id; p.className = "tpl-wrong"; (input.closest("[data-field]") || input.parentNode).appendChild(p); }
+    p.textContent = text; input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", id);
+    return true;
+  };
+  d.addEventListener("input", function (e) { if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") F.wrong(e.target); });
+  /* rules: [[input, message or ""], …]. Shows each message, moves to the first, returns true when all is well */
+  F.check = function (rules) {
+    var bad = rules.filter(function (r) { return F.wrong(r[0], r[1]); });
+    if (bad[0]) bad[0][0].focus();
+    return !bad.length;
+  };
+  /* asks in a dialog; resolves true only when the person confirms */
+  F.ask = function (name) {
+    var g = $('[data-dialog="' + name + '"] dialog');
+    return new Promise(function (ok) {
+      g.returnValue = ""; g.showModal();
+      if (!$("input, textarea", g)) $('button[value="cancel"]', g).focus();   /* the safe answer is the one under Enter */
+      g.addEventListener("close", function () { ok(g.returnValue === "confirm"); }, { once: true });
+    });
+  };
+
+  /* where we are. #empty starts a scene; #invoice/INV-2043 opens a page; both work with Back and with a link */
+  F.at = function (step) { if (parent !== window) parent.postMessage({ kk: "at", at: step }, "*"); };
+  F.go = function (hash) { if (location.hash === "#" + hash) return run(); mine = true; location.hash = hash; };
+  F.play = function (scene) { location.replace("#" + scene); mine = false; run(); };   /* used by a page that shows this one in a frame */
+  function run() {
+    var parts = decodeURIComponent(location.hash.slice(1)).split("/"), name = parts[0], quiet = !mine; mine = false;
+    if (opt.routes && opt.routes[name]) {
+      if (!runs) { runs++; if (opt.reset) opt.reset(opt.home); }   /* opened from a link */
+      return opt.routes[name](parts[1], quiet);
+    }
+    runs++; F.fail = 0; F.offline = false;
+    all("dialog[open]").forEach(function (g) { g.close(); });
+    var t = $("[data-toasts] [aria-live]"); if (t) t.replaceChildren();
+    var scene = opt.scenes[name] ? name : opt.home;
+    still = true;   /* a scene is set up at once; only what the person does moves softly */
+    if (opt.reset) opt.reset(scene);
+    last = location.hash; opt.scenes[scene](quiet); F.at(scene); still = false;
+  }
+  /* when what had the focus is taken away (a deleted row, a closed dialog, a screen that changed), the title gets it */
+  var had, wait;
+  d.addEventListener("focusin", function (e) { had = e.target; });
+  function keep() {
+    var now = d.activeElement; if (!had || (now && now !== d.body && now.checkVisibility()) || (had.isConnected && had.checkVisibility() && !had.closest("dialog:not([open])"))) return;   /* a dialog that is still fading out is gone */
+    var h = all("dialog[open] h2, h1, .tpl-title").filter(function (x) { return x.checkVisibility() && !x.matches(".tpl-sr"); }).pop() || $("main"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  new MutationObserver(function () { var now = d.activeElement; if (now && now !== d.body) had = now; clearTimeout(wait); wait = setTimeout(keep, 80); }).observe(d.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "open", "data-open"] });
+  F.start = function (o) { opt = o; addEventListener("hashchange", function () { if (location.hash !== last || mine) run(); last = null; }); if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", run); else run(); };
+  return F;
+})();
+</script>
+<script>
+(function () {
+  /* Where your sign-in service goes: replace the Flow.send() calls. Until then any password of eight characters or
+     more gets in, any six digits but 000000 are accepted, and dana.okafor@northwind.example is an address in use. */
+  var $ = Flow.$, all = Flow.all, USED = "dana.okafor@northwind.example", me = "priya.nair@fieldops.example";
+  var tries, email, next, clock, name;
+  var form = function (n) { return $('[data-form="' + n + '"]'); }, val = function (id) { return $("#" + id).value.trim(); };
+  function goodMail(v) { return !v ? "Enter your work email." : /^\S+@\S+\.\S+$/.test(v) ? "" : "This doesn't look like an email address."; }
+
+  function show(view, quiet) {
+    if (view === "code" && !email) view = "forgot";
+    return Flow.swap(function () {
+      Flow.view(view, true); Flow.at(view);
+      if (view === "code") $("#code").value = "";
+      if (!quiet) { var f = $('[data-view="' + view + '"] :is(input:not([type="checkbox"]), h1)'); if (f.tagName === "H1") f.tabIndex = -1; f.focus({ preventScroll: true }); scrollTo(0, 0); }
+    });
+  }
+  function code(text, bad) {
+    var m = $("#code-msg"); m.textContent = text; m.classList.toggle("tpl-bad", !!bad);
+    if (bad) $("#code").setAttribute("aria-invalid", "true"); else $("#code").removeAttribute("aria-invalid");
+  }
+  function ask(to) {   /* send a code, then go to `to` once it is right */
+    next = to; $('[data-view="code"] .tpl-sub').textContent = "We sent a 6-digit code to " + email + ".";
+    code("It can take a minute to arrive."); wait(30);
+  }
+  function wait(s) {
+    var b = $('[data-action="resend"]'); if (!b) return;
+    b.setAttribute("data-cooldown", s); b.setAttribute("aria-disabled", "true"); b.textContent = (b.getAttribute("data-wait") || "Resend code in {t}").replace("{t}", "0:" + s);
+  }
+  function failed(where) { Flow.note(where, "We can't reach the server. Check your connection and try again."); }
+  function work(f, text, then, where) {
+    var b = $('button[type="submit"]', f), done = Flow.busy(b, text);
+    return Flow.send().then(function () { done(); then(); }, function () { done(); failed(where); });
+  }
+  function lock() {
+    var left = 900, w = $("[data-wait]"); clearInterval(clock); w.textContent = "15:00";
+    clock = setInterval(function () { left--; w.textContent = Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2); if (left <= 0) { clearInterval(clock); tries = 0; show("signin", true); } }, 1000);
+    return show("locked");
+  }
+  function welcome() { $("[data-hello]").textContent = "Signed in as " + (name || email) + "."; show("done"); }
+
+  var does = {
+    signin: function (f) {
+      Flow.note("changed"); var p = $("#in-pass").value;
+      if (!Flow.check([[$("#in-email"), goodMail(val("in-email"))], [$("#in-pass"), p ? "" : "Enter your password."]])) return;
+      email = val("in-email");
+      work(f, "Signing in…", function () {
+        if (p.length >= 8) { tries = 0; Flow.note("signin"); name = ""; return welcome(); }
+        tries++; if (tries >= 5) return lock();
+        Flow.note("signin", "That email and password don't match." + (tries > 2 ? " " + (5 - tries) + (tries === 4 ? " try left." : " tries left.") : ""));
+        $("#in-pass").value = ""; $("#in-pass").focus(); Flow.at("wrong");
+      }, "signin");
+    },
+    signup: function (f) {
+      var p = $("#up-pass").value, weak = p.length < 12 || !/\d/.test(p) || !/[a-z]/i.test(p);
+      if (!Flow.check([[$("#up-name"), val("up-name") ? "" : "Enter your name."], [$("#up-email"), goodMail(val("up-email"))], [$("#up-pass"), weak ? "Use at least 12 characters, with a letter and a number." : ""]])) return;
+      email = val("up-email"); name = val("up-name");
+      work(f, "Creating…", function () {
+        if (email === USED) { Flow.note("signup", "There's already an account for this email. Sign in instead, or reset your password."); $("#up-email").focus(); return Flow.at("taken"); }
+        Flow.note("signup"); ask(welcome); show("code");
+      }, "signup");
+    },
+    forgot: function (f) {
+      if (!Flow.check([[$("#fo-email"), goodMail(val("fo-email"))]])) return;
+      email = val("fo-email"); name = "";
+      work(f, "Sending…", function () { Flow.note("forgot"); ask(function () { show("reset"); }); show("code"); }, "forgot");
+    },
+    code: function (f) {
+      var v = val("code"); if (v.length < 6) { code("Enter all 6 digits.", true); return $("#code").focus(); }
+      var b = $('button[type="submit"]', f), done = Flow.busy(b, "Checking…"); code("");
+      Flow.send().then(function () { done(); if (v === "000000") { code("That code isn't right. Check the email and try again.", true); $("#code").select(); return Flow.at("badcode"); } next(); },
+        function () { done(); code("We can't reach the server. Try again.", true); });
+    },
+    reset: function (f) {
+      var p = $("#re-pass").value; if (!Flow.check([[$("#re-pass"), p.length < 12 || !/\d/.test(p) || !/[a-z]/i.test(p) ? "Use at least 12 characters, with a letter and a number." : ""]])) return;
+      work(f, "Saving…", function () { Flow.note("reset"); $("#in-email").value = email; $("#in-pass").value = ""; Flow.note("changed", true); show("signin").then(function () { $("#in-pass").focus(); }); }, "reset");
+    }
+  };
+  document.addEventListener("submit", function (e) { var f = e.target.closest("[data-form]"); if (!f) return; e.preventDefault(); if (!$('[aria-busy="true"]', f)) does[f.dataset.form](f); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act], [data-action='resend']"); if (!b) return;
+    if (b.dataset.action === "resend") { if (b.getAttribute("aria-disabled") === "true") return; code("A new code is on its way. The old one no longer works."); $("#code").value = ""; wait(30); return $("#code").focus(); }
+    if (b.dataset.act === "forgot") { $("#fo-email").value = email; Flow.go("to/forgot"); }
+    if (b.dataset.act === "enter") location.href = "dashboard.html";
+    if (b.dataset.act === "out") Flow.go("to/signin");
+  });
+
+  function fill(o) { Object.keys(o).forEach(function (k) { $("#" + k).value = o[k]; $("#" + k).dispatchEvent(new Event("input", { bubbles: true })); }); }
+  function send(n) { form(n).requestSubmit($('button[type="submit"]', form(n))); }
+  Flow.start({
+    home: "signin",
+    reset: function () {
+      tries = 0; email = me; name = ""; next = welcome; clearInterval(clock);
+      all("form").forEach(function (f) { f.reset(); all("[aria-invalid]", f).forEach(function (i) { Flow.wrong(i); }); });
+      all("[data-note]").forEach(function (n) { n.hidden = true; }); code("");
+    },
+    routes: { to: function (view, quiet) { show(view, quiet); } },
+    scenes: {
+      signin: function () { show("signin", true); }, signup: function () { show("signup", true); }, forgot: function () { show("forgot", true); },
+      code: function () { ask(function () { show("reset"); }); show("code", true); }, reset: function () { show("reset", true); },
+      done: function () { name = "Priya Nair"; welcome(); },
+      busy: function () { show("signin", true); fill({ "in-email": me, "in-pass": "harbour lantern" }); Flow.busy($('button[type="submit"]', form("signin")), "Signing in…"); },
+      wrong: function () { show("signin", true); tries = 2; fill({ "in-email": me, "in-pass": "guess" }); send("signin"); },
+      locked: function () { lock(); },
+      taken: function () { show("signup", true); fill({ "up-name": "Dana Okafor", "up-email": USED, "up-pass": "harbour lantern 42" }); send("signup"); },
+      badcode: function () { ask(welcome); show("code", true).then(function () { $("#code").value = "000000"; send("code"); }); },
+      expired: function () { ask(welcome); wait(0); var b = $('[data-action="resend"]'); b.removeAttribute("aria-disabled"); b.removeAttribute("data-cooldown"); b.textContent = b.getAttribute("data-ready") || "Resend code"; show("code", true).then(function () { $("#code").value = "482913"; code("This code has expired. Send a new one to carry on.", true); }); },
+      offline: function () { Flow.offline = true; show("signin", true); fill({ "in-email": me, "in-pass": "harbour lantern" }); send("signin"); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

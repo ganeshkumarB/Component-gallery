@@ -546,7 +546,7 @@ def _ie_roll():
 def _pal_base(b, w=520):
     return f'''.{b} {{ position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: {w}px; max-width: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.4; text-align: start; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 24px 48px -16px rgba(16, 24, 40, .3); }}
 .{b}:not([open]) {{ display: none; }}
-.{b}:modal {{ max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 32px)); margin: 12vh auto auto; }}
+.{b}:modal {{ position: fixed; max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 32px)); margin: 12vh auto auto; }}
 .{b}::backdrop {{ background: rgba(15, 17, 21, .45); }}
 .{b}__search {{ display: flex; flex: none; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); }}
 .{b}__search:focus-within {{ box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }}
@@ -678,7 +678,7 @@ def _pal_burst():
 
 def _modal_head(b):
     return f'''.{b} {{ position: relative; display: grid; gap: 14px; box-sizing: border-box; width: 420px; max-width: 100%; padding: 20px; border-radius: 14px; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.45; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 20px 48px -16px rgba(16, 24, 40, .32); }}
-.{b}:modal {{ max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); }}
+.{b}:modal {{ position: fixed; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); }}
 .{b}__form {{ display: contents; }}
 .{b}__title {{ margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }}
 .{b}__text {{ margin: -8px 0 0; color: var(--muted, #666e7b); }}
@@ -804,7 +804,7 @@ def _drawer_base(b, w=380):
     return f'''.{b} {{ position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: {w}px; max-width: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #111318); font-size: 14px; line-height: 1.45; text-align: start; box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 16px 40px -16px rgba(16, 24, 40, .28); }}
 .{b}:not([open]) {{ display: none; }}
 .{b}:not(:modal) {{ border-radius: 12px; }}
-.{b}:modal {{ height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; }}
+.{b}:modal {{ position: fixed; height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; }}
 .{b}::backdrop {{ background: rgba(15, 17, 21, .45); }}
 .{b}__form {{ display: contents; }}
 .{b}__head {{ display: flex; flex: none; align-items: center; gap: 10px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line, #e5e7eb); }}

@@ -1,0 +1,18 @@
+/* Kalai Kit · Buttons · Peel · https://gallery.ganeshuxcraft.in/button/#look-peel */
+.btn-peel { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 48px; padding-inline: 24px 48px; border-radius: calc(12px * var(--rounding, 1)); background: none; color: #111318; }
+.btn-peel:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-peel:disabled { opacity: .45; cursor: not-allowed; }
+.btn-peel__label { background: #ffb3d1; }
+.btn-peel__sheet { position: absolute; z-index: -1; inset: 0; direction: ltr; border-radius: calc(12px * var(--rounding, 1)); overflow: hidden; background: #5b1236; }
+.btn-peel:dir(rtl) .btn-peel__sheet { scale: -1 1; }
+.btn-peel__sheet::before { content: ""; position: absolute; inset: 0; background: #ffb3d1; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); transition: clip-path .35s cubic-bezier(.2, .8, .2, 1); }
+.btn-peel__sheet::after { content: ""; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; border-radius: calc(5px * var(--rounding, 1)) 0 0 0; background: linear-gradient(135deg, #ffe9f2, #ee7fae 50%, #ee7fae00 50%); transition: width .35s cubic-bezier(.2, .8, .2, 1), height .35s cubic-bezier(.2, .8, .2, 1); }
+.btn-peel__icon { position: absolute; right: 4px; bottom: 4px; color: #ffb3d1; opacity: 0; transition: opacity .2s; }
+.btn-peel:hover:not(:disabled) .btn-peel__sheet::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0 100%); }
+.btn-peel:hover:not(:disabled) .btn-peel__sheet::after { width: 38px; height: 38px; }
+.btn-peel:hover:not(:disabled) .btn-peel__icon { opacity: 1; transition-delay: .12s; }
+.btn-peel:active:not(:disabled) .btn-peel__sheet::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%); }
+.btn-peel:active:not(:disabled) .btn-peel__sheet::after { width: 28px; height: 28px; }
+@media (forced-colors: active) { .btn-peel { border: 1px solid ButtonText; } .btn-peel__sheet { display: none; } .btn-peel__label { background: none; color: ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .btn-peel__sheet::before, .btn-peel__sheet::after, .btn-peel__icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-peel:hover:not(:disabled) .btn-peel__icon { transition: none; } }

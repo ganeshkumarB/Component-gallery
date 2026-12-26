@@ -27,7 +27,7 @@ Paste any Kalai Kit style as auto layout, or a look with every state as an inter
 
 ## Description
 
-Kalai Kit is a free library of copy-paste interface styles: 87 components and 865 styles, each with every state
+Kalai Kit is a free library of copy-paste interface styles: 87 components and 880 styles, each with every state
 and the edge cases real products hit. This plugin brings them into Figma as proper design work, not flat pictures.
 
 - **Auto layout, not a screenshot.** Click Figma on any card in Kalai Kit, paste here, and get nested auto layout

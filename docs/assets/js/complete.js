@@ -109,7 +109,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     scope("");
     if (was && lastLook && !quiet) { var a = $('[data-open-look="' + lastLook + '"]') || $('[data-grow="' + lastLook + '"]'); if (a) { a.focus({ preventScroll: true }); a.closest(".card").scrollIntoView({ block: "center" }); } }
   };
-  var toGrid = function () { history.pushState(null, "", location.pathname + location.search); setTab("all"); closeLook(); };
+  var toGrid = function () { history.pushState(null, "", location.pathname + location.search); setTab("looks"); closeLook(); };
   if (grid && view) {
     view.hidden = true;
     document.addEventListener("click", function (e) {
@@ -126,26 +126,22 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     });
   }
 
-  /* ---- tabs: Styles, States, Edge cases and Guidelines show one at a time. data-tab on the page picks the panel
-     (gallery.css); a small script in the page sets it before the first paint, and this keeps it in step. */
+  /* ---- tabs: Styles, States, Edge cases and Guidelines show one at a time, with a style open or not. data-tab on the
+     page picks the panel (gallery.css); a small script in the page sets it before the first paint, and this keeps it in step. */
   var jump = $("[data-jump]"), tabs = jump ? $$("a", jump) : [], TABS = tabs.map(function (t) { return t.dataset.tab; });
-  var asTabs = null;
-  var roles = function (on) {
-    if (!jump || asTabs === on) return; asTabs = on;
-    if (on) jump.setAttribute("role", "tablist"); else jump.removeAttribute("role");
-    jump.setAttribute("aria-label", on ? "Sections" : "On this page");
+  /* the sweep's page shows every panel at once, so what a tab hides from a visitor is still measured */
+  if (window.__ugAllStates) document.documentElement.classList.add("ug-all");
+  if (jump) {
+    jump.setAttribute("role", "tablist");
     tabs.forEach(function (t) {
-      var id = t.dataset.tab, p = document.getElementById(id); t.id = "tab-" + id;
-      ["role", "aria-controls", "aria-selected"].forEach(function (a) { t.removeAttribute(a); }); t.removeAttribute("tabindex");
-      if (on) { t.setAttribute("role", "tab"); t.setAttribute("aria-controls", id); }
-      if (p) { if (on) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); } else { p.removeAttribute("role"); p.removeAttribute("aria-labelledby"); } }
+      var id = t.dataset.tab, p = document.getElementById(id);
+      t.id = "tab-" + id; t.setAttribute("role", "tab"); t.setAttribute("aria-controls", id);
+      if (p) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); }
     });
-  };
+  }
   var setTab = function (id) {
     if (pg) pg.dataset.tab = id;
-    roles(id !== "all");
-    if (id === "all") { setTimeout(function () { if (typeof spy === "function") spy(); }, 0); return; }
-    tabs.forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; t.removeAttribute("aria-current"); });
+    tabs.forEach(function (t) { var on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
   };
 
   /* ---- the tabs follow the open style. #look-solid is its preview; #look-solid/states, /edges and /guidelines
@@ -232,9 +228,15 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   /* ---- the hash: a look or style opens (on the tab the hash names); anything inside another tab shows that tab first */
   var route = function (first) {
     var hash = decodeURIComponent(location.hash.slice(1)), cut = hash.indexOf("/"), base = cut < 0 ? hash : hash.slice(0, cut), sub = cut < 0 ? "" : hash.slice(cut + 1);
-    var was = (pg && pg.dataset.tab) || "all";
+    var was = (pg && pg.dataset.tab) || "looks";
     if (/^edge-/.test(base) && typeof drawPending === "function") drawPending();  /* nothing above the case moves after landing */
-    var up = function () { if (first !== true && bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" }); };
+    /* a new panel starts at its top: when the tab bar is stuck, go back to where it sits (it is sticky, so measure what comes before it) */
+    var up = function () {
+      if (first === true || !bar) return;
+      var head = $(".cph", pg), h = head && head.offsetHeight ? head.getBoundingClientRect().bottom : pg.getBoundingClientRect().top;
+      var y = Math.max(0, h + window.scrollY - (parseFloat(getComputedStyle(bar).top) || 0));
+      if (window.scrollY > y) window.scrollTo(0, y);
+    };
     var m = /^(look|style)-(.+)$/.exec(base), look = m && m[2];
     if (look && (m[1] === "look" ? LOOKS : FIXED)[look]) {
       var t = TABS.indexOf(sub) > 0 ? sub : "looks";
@@ -247,12 +249,13 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     /* links from before the styles shared one grid: #patterns, #creative and #spotlight lead to the first such card */
     var old = !el && { patterns: ".card--view", creative: '.card[data-family="Creative"]', spotlight: '.card[data-family="Spotlight"]' }[hash];
     if (old) el = $(old);
-    /* no style open: every section is on the page, so a link to one scrolls to it */
-    var back = was !== "all";
-    setTab("all"); closeLook(!!el);
+    /* no style open: the hash names a tab, or something inside one; anything else is the grid of styles */
+    var pane = el && tabs.map(function (x) { return document.getElementById(x.dataset.tab); }).filter(function (p) { return p && p.contains(el); })[0];
+    var to = pane ? pane.id : "looks", opened = view && !view.hidden;
+    setTab(to); closeLook(!!el);
     if (old) el.scrollIntoView({ block: "center" });
-    else if (el) el.scrollIntoView({ block: "start" });  /* not smooth: previews below render as they come into view, so a smooth scroll lands short */
-    else if (back && first !== true) window.scrollTo(0, 0);
+    else if (el && el !== pane) el.scrollIntoView({ block: "start" });  /* not smooth: previews below render as they come into view, so a smooth scroll lands short */
+    else if (to !== was || (opened && el)) up();
   };
   window.addEventListener("hashchange", route);
   window.addEventListener("popstate", route);
@@ -277,7 +280,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       e.preventDefault(); go(t, true);
     });
     jump.addEventListener("keydown", function (e) {
-      var i = tabs.indexOf(document.activeElement); if (i < 0 || !asTabs) return;
+      var i = tabs.indexOf(document.activeElement); if (i < 0) return;
       if (e.key === " ") { e.preventDefault(); go(tabs[i], true); return; }
       var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (n === undefined) return;
@@ -286,21 +289,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   }
 
 
-  /* ---- the whole page, no style open: the section links mark the section in view */
   var calm = function () { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
-  if (jump && tabs.length) {
-    var secs = tabs.map(function (t) { return document.getElementById(t.dataset.tab); }).filter(Boolean), ticking = false;
-    var spy = function () {
-      ticking = false; if (asTabs) return;
-      var line = jump.getBoundingClientRect().bottom + 24, cur = secs[0];
-      secs.forEach(function (x) { if (x.getBoundingClientRect().top <= line) cur = x; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = secs[secs.length - 1];
-      tabs.forEach(function (t) { if (t.dataset.tab === cur.id) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
-    };
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
-    window.addEventListener("resize", spy);
-    setTimeout(spy, 0);
-  }
 
   /* ---- a style grows in place: two columns wide and two tiles tall, with its states, its code and the way to the full Inspector.
      One grows at a time; Esc, the close button or its name again puts it back. */
@@ -801,7 +790,10 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   if ($(".edges .edge__demo[data-pending]")) {
     if (window.__ugAllStates || !("IntersectionObserver" in window)) drawPending();
     else {
-      eio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) drawEdge(en.target); }); }, { rootMargin: "900px 0px" });
+      /* an empty row is short, so several count as near at once: each is measured again after the one above it has grown,
+         and one pushed out of reach waits until it comes back (the observer reports it again) */
+      var AHEAD = 900, near = function (li) { var r = li.getBoundingClientRect(); return r.bottom >= -AHEAD && r.top <= window.innerHeight + AHEAD; };
+      eio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && near(en.target)) drawEdge(en.target); }); }, { rootMargin: AHEAD + "px 0px" });
       edgeItems().forEach(function (li) { var cv = $(".edge__demo", li); if (cv && cv.dataset.pending !== undefined) eio.observe(li); });
     }
     window.addEventListener("beforeprint", drawPending);

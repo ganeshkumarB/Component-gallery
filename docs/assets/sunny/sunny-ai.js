@@ -166,6 +166,7 @@
     var G = K.gallery; if (!G) return null;
     var named = /\b(kalai ?kit|kalai|ui gallery|component gallery|the gallery|gallery ganeshuxcraft|copy paste ui|copy-paste ui)\b/.test(n) || /\bui ?gallery\b/.test(n);
     if (!named && !ON_GALLERY) return null;
+    n = n.replace(/\bkalai ?kit\b/g, "the gallery"); /* the name holds the word "kit", which below means the zip */
     var C = G.counts, open = A(gUrl(), "Open Kalai Kit"), chl = A(gUrl("changelog/"), "Changelog");
     var comp = componentIn(n);
     if (/new|latest|release|version|changelog|update|recent|added|lately/.test(n)) {
@@ -271,7 +272,7 @@
   function answerLocal(q) {
     var n = norm(q), c = context();
     var named = projectsIn(n), here = c.project ? byId(c.project) : null;
-    if (ON_GALLERY || /gallery/.test(n)) { var ga = galleryAnswer(n); if (ga) return ga; }
+    if (ON_GALLERY || /gallery|kalai/.test(n)) { var ga = galleryAnswer(n); if (ga) return ga; }
     var wantsField = has(n, /who designed|his role|ganesh.?s role|responsib|sole designer|what was his part|team/) ? "role"
       : has(n, /learn|takeaway|reflection|lesson|differently|regret/) ? "learned"
       : has(n, /outcome|result|impact|changed after|after the redesign|what shipped|did it work|success|metric/) ? "outcome"

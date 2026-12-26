@@ -1,0 +1,23 @@
+/* Kalai Kit · Buttons · Ask · https://gallery.ganeshuxcraft.in/button/#look-ask */
+.btn-ask { position: relative; display: inline-flex; align-items: center; box-sizing: border-box; width: 108px; max-width: 100%; height: 50px; border-radius: calc(17px * var(--rounding, 1)); background: linear-gradient(color-mix(in srgb, var(--fg, #111318) 3%, var(--bg, #ffffff)), color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff))); color: var(--fg, #111318); font-size: 16px; font-weight: 600; line-height: 1.2; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, #111318) 16%, transparent), inset 0 2px 1px -1px color-mix(in srgb, var(--bg, #ffffff) 80%, transparent), 0 6px 14px -8px color-mix(in srgb, #111318 55%, transparent); transition: width .45s cubic-bezier(.2, .8, .2, 1), border-radius .45s cubic-bezier(.2, .8, .2, 1), box-shadow .2s; }
+.btn-ask__open { position: relative; display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; height: 100%; padding-inline: 20px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn-ask__star { flex: none; width: 24px; height: 24px; background: radial-gradient(circle at 50% 6%, #f2694c, #f2694c00 46%), radial-gradient(circle at 4% 54%, #f7c23c, #f7c23c00 46%), #3f86f0; clip-path: path("M12 0C12.800 7.200 16.800 11.200 24 12C16.800 12.800 12.800 16.800 12 24C11.200 16.800 7.200 12.800 0 12C7.200 11.200 11.200 7.200 12 0Z"); transition: rotate .6s cubic-bezier(.2, .8, .2, 1), scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.btn-ask__word { white-space: nowrap; transition: opacity .15s; }
+.btn-ask__field { position: absolute; inset-block: 0; inset-inline: 54px 0; box-sizing: border-box; min-width: 0; width: calc(100% - 54px); margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; opacity: 0; outline: 0; cursor: pointer; transition: opacity .2s; }
+.btn-ask__field::placeholder { color: var(--muted, #666e7b); opacity: 1; }
+.btn-ask__send { flex: none; display: grid; place-items: center; width: 0; height: 36px; margin: 0; padding: 0; border: 0; border-radius: calc(12px * var(--rounding, 1)); background: var(--fg, #111318); color: var(--bg, #ffffff); cursor: pointer; visibility: hidden; scale: .6; transition: scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.btn-ask:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, #111318) 30%, transparent), inset 0 2px 1px -1px color-mix(in srgb, var(--bg, #ffffff) 80%, transparent), 0 8px 18px -8px #3f86f0; }
+.btn-ask:hover .btn-ask__star { rotate: 90deg; }
+.btn-ask:active .btn-ask__star { scale: .82; }
+.btn-ask:focus-within, .btn-ask:has(.btn-ask__field:not(:placeholder-shown)) { width: 288px; border-radius: calc(25px * var(--rounding, 1)); }
+.btn-ask:focus-within .btn-ask__word, .btn-ask:has(.btn-ask__field:not(:placeholder-shown)) .btn-ask__word { opacity: 0; }
+.btn-ask:focus-within .btn-ask__field, .btn-ask:has(.btn-ask__field:not(:placeholder-shown)) .btn-ask__field { opacity: 1; cursor: text; }
+.btn-ask:focus-within .btn-ask__send, .btn-ask:has(.btn-ask__field:not(:placeholder-shown)) .btn-ask__send { visibility: visible; width: 36px; margin-inline: 7px; border-radius: 50%; scale: 1; }
+.btn-ask:has(.btn-ask__field:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-ask__send:hover { background: var(--fg-hover, #2a2d36); }
+.btn-ask__send:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.btn-ask:has(.btn-ask__field:disabled) { opacity: .45; }
+.btn-ask__field:disabled { cursor: not-allowed; }
+@media (forced-colors: active) { .btn-ask { border: 1px solid ButtonText; } .btn-ask__star { forced-color-adjust: none; } .btn-ask__send { border: 1px solid ButtonText; } }
+@media (prefers-reduced-motion: reduce) { .btn-ask, .btn-ask__star, .btn-ask__word, .btn-ask__field, .btn-ask__send { transition: none; } .btn-ask:hover .btn-ask__star { rotate: none; } .btn-ask:active .btn-ask__star { scale: none; } }
+.btn-ask__send:disabled, .btn-ask__send[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; transform: none; }

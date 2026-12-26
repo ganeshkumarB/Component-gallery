@@ -1,11 +1,14 @@
 /* Kalai Kit · Buttons · Prism · https://gallery.ganeshuxcraft.in/button/#look-prism */
-.btn-prism { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; padding: 2px; border-radius: calc(12px * var(--rounding, 1)); overflow: hidden; background: color-mix(in srgb, var(--fg, #111318) 22%, var(--bg, #ffffff)); color: var(--fg, #111318); transition: box-shadow .25s; }
+.btn-prism { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 48px; padding: 2px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--fg, #111318) 20%, var(--bg, #ffffff)); color: var(--fg, #111318); }
 .btn-prism:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
 .btn-prism:disabled { opacity: .45; cursor: not-allowed; }
-.btn-prism::before { content: ""; position: absolute; z-index: -1; inset: -150% -25%; background: conic-gradient(#ff3d7f, #ffb23d, #3dd8ff, #7c5cff, #ff3d7f); opacity: 0; transition: opacity .3s, rotate 1.4s cubic-bezier(.2, .8, .2, 1); }
-.btn-prism__face { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding-inline: 20px; border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); }
-.btn-prism:hover:not(:disabled) { box-shadow: -4px 0 12px -4px #ff3d7f, 4px 0 12px -4px #3dd8ff; }
-.btn-prism:hover:not(:disabled)::before { opacity: 1; rotate: 270deg; }
+.btn-prism::before { content: ""; position: absolute; z-index: -1; inset-inline: 0; top: 50%; aspect-ratio: 1; translate: 0 -50%; background: conic-gradient(from 45deg, #ff3d7f00, #ff3d7f 5%, #ff9a3d 10%, #ffd93d 16%, #35d07f 24%, #3dc8ff 34%, #3d7bff 42%, #3d7bff00 52%); transition: rotate 1.4s cubic-bezier(.2, .8, .2, 1); }
+.btn-prism__face { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding-inline: 22px 20px; border-radius: 999px; background: var(--bg, #ffffff); color: var(--fg, #111318); transition: background-color .15s; }
+.btn-prism__icon { transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+.btn-prism__icon:dir(rtl) { scale: -1 1; }
+.btn-prism:hover:not(:disabled)::before { rotate: 360deg; }
+.btn-prism:hover:not(:disabled) .btn-prism__icon { translate: 3px 0; }
+.btn-prism:dir(rtl):hover:not(:disabled) .btn-prism__icon { translate: -3px 0; }
 .btn-prism:active:not(:disabled) .btn-prism__face { background: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg, #ffffff)); }
 @media (forced-colors: active) { .btn-prism { border: 1px solid ButtonText; } .btn-prism::before { display: none; } }
-@media (prefers-reduced-motion: reduce) { .btn-prism::before { transition: opacity .3s; } .btn-prism:hover:not(:disabled)::before { rotate: none; } }
+@media (prefers-reduced-motion: reduce) { .btn-prism::before, .btn-prism__icon { transition: none; } .btn-prism:hover:not(:disabled)::before { rotate: none; } .btn-prism:hover:not(:disabled) .btn-prism__icon { translate: none; } }

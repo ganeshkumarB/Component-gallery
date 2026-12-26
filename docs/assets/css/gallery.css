@@ -281,6 +281,7 @@ code, pre, kbd { font-family: var(--ug-mono); }
   .card--wide { grid-column: auto; }
   .canvas { padding: 20px 16px; }
   .specimen { justify-content: safe center; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: thin; }
+  .specimen:has(> [class^="btn-"]) { overflow: visible; padding-bottom: 0; }  /* a button fits a phone; its shadow, focus ring and tip must not be cut by a scroll box */
   .code { width: 100%; max-height: 86dvh; margin: auto 0 0; border-radius: 8px 8px 0 0; border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1597,6 +1598,7 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .ug-js .page--complete .pane { display: none; }
 .ug-js .page--complete[data-tab="states"] #states, .ug-js .page--complete[data-tab="edges"] #edges,
 .ug-js .page--complete[data-tab="guidelines"] #guidelines { display: block; }
+.ug-js.ug-all .page--complete:not([data-sel]) .pane { display: block; }  /* the sweep only: every panel at once, so all of it is measured */
 .ug-js .page--complete[data-tab]:not([data-tab="looks"]) > .styles-grid,
 .ug-js .page--complete[data-tab]:not([data-tab="looks"]) > .insp-view { display: none; }
 .ug-js .pane__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1747,20 +1749,12 @@ body:has(> .shell)::before { content: ""; position: absolute; top: 0; right: 0; 
 .cph__end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .page--complete:has(> [data-insp-view]:not([hidden])) > .cph { display: none; }
 
-/* the section links stay at the top of the page as it scrolls */
+/* the tabs stay at the top of the page as it scrolls */
 .ug-js .page--complete > .tabsbar { position: sticky; top: var(--ug-nav); z-index: 20; margin: 0 -16px; padding: 0 16px; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.page--complete[data-tab="all"] .jump a[aria-current="true"] { color: var(--fg); }
-.page--complete[data-tab="all"] .jump a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--fg); }
-@media (forced-colors: active) { .page--complete[data-tab="all"] .jump a[aria-current="true"]::after { background: Highlight; } }
-
-/* no style open: every section shows, each under its heading */
-.ug-js .page--complete[data-tab="all"] .pane { display: block; }
-.ug-js .page--complete[data-tab="all"][data-component] > .styles-grid { display: block; }
-.ug-js .page--complete[data-tab="all"] .pane__title { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 .page--complete .pane__title { margin: 56px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
 .page--complete .styles-grid > .pane__title { margin-top: 32px; }
 .page--complete .styles-grid > .grid { margin-top: 18px; }
-.ug-js .page--complete:not([data-tab="all"]) .styles-grid > .pane__title { display: none; }
+.ug-js .page--complete .styles-grid > .pane__title { display: none; }
 .page--complete .pane, .page--complete .styles-grid { scroll-margin-top: 44px; }
 
 /* ---- a style grows in place: two columns, two tiles tall; its states, its code and the full Inspector under the preview */
@@ -2091,7 +2085,7 @@ body:has(> .shell)::before { display: none; }
 :root .ov__grid[data-view="list"] .ov__n { order: 2; width: 72px; text-align: right; }
 .ov__grid[data-view="list"] .ov__fav { top: 10px; left: 12px; opacity: 1; }
 @media (max-width: 720px) {
-  .ovt__q { flex: 1; margin-right: 0; } :root .ovt__q input { width: 100%; min-width: 0; }
+  .ovt__q { flex: 1 1 100%; margin-right: 0; } :root .ovt__q input { width: 100%; min-width: 0; }  /* a row of its own, so its hint is never cut */
   .ovt__lab, .chip--fav .chip__t { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .ovt__sort select { padding-left: 12px; }
   .ov__grid[data-view="list"] > .ov::before { display: none; }
 }
@@ -2281,6 +2275,8 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 :root .card--tile[hidden] { display: none; }
 .new { display: inline-flex; align-items: center; flex: none; height: 20px; padding: 0 8px; border-radius: 999px; background: var(--ug-tint); color: var(--ug-accent); font: 600 11px/1 var(--ug-sans); letter-spacing: .02em; }
 .card--tile .card__name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.page--complete .grid > .card--tile { grid-template-columns: minmax(0, 1fr); }  /* a long name never widens the card */
+@media (max-width: 700px) { .card--tile :is(.card__name, .card__view, .card__open) { white-space: normal; } .card--tile .card__act { flex: none; } }
 .ov__foot .new { margin: 0 auto 0 8px; }
 .ov__grid[data-view="list"] .new { order: 1; margin: 0 8px 0 0; }
 /* the marks are a quiet row under the well, on the name's left edge: they never take room from the name, the actions

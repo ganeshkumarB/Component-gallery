@@ -57,6 +57,7 @@ MORE = [
     dict(
         id="hold-confirm",
         name="Hold to confirm",
+        js=True,
         family="Pattern",
         tags=["destructive", "confirm", "press-and-hold"],
         html='''<button class="btn-hold-confirm" type="button" data-hold="1200"><span class="btn-hold-confirm__text">''' + _svg("btn-hold-confirm__icon", _TRASH) + '''Hold to delete</span><span class="btn-hold-confirm__fill" aria-hidden="true">''' + _svg("btn-hold-confirm__icon", _TRASH) + '''Hold to delete</span><span class="btn-hold-confirm__ok">''' + _svg("btn-hold-confirm__icon", _CHECK) + '''Deleted</span></button>''',
@@ -73,7 +74,8 @@ MORE = [
 .btn-hold-confirm[data-state="done"] .btn-hold-confirm__ok {{ visibility: visible; }}
 .btn-hold-confirm[data-state="done"] .btn-hold-confirm__text {{ visibility: hidden; }}
 .btn-hold-confirm:focus-visible {{ {_FOCUS} }}
-@media (forced-colors: active) {{ .btn-hold-confirm {{ border-color: ButtonText; }} .btn-hold-confirm__fill, .btn-hold-confirm__ok {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} }}''',
+@media (forced-colors: active) {{ .btn-hold-confirm {{ border-color: ButtonText; }} .btn-hold-confirm__fill, .btn-hold-confirm__ok {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} }}
+@media (prefers-reduced-motion: reduce) {{ .btn-hold-confirm {{ transition: none; }} }}  /* the fill stays: it shows how long to hold */''',
         note="Press and hold for 1.2 seconds to delete; letting go early cancels. Your script sets data-state=\"holding\" on pointerdown or Space and Enter, \"done\" when the time is up, and clears it on release; the fill is a clipped copy of the label, so the text stays readable as it fills. Keep an Undo: holding is a speed bump, not a safety net.",
     ),
     dict(
@@ -162,21 +164,25 @@ MORE = [
     ),
     dict(
         id="glass",
-        name="Glass",
+        name="Liquid glass",
         family="Pattern",
-        tags=["glass", "blur", "violet", "translucent"],
+        tags=["glass", "blur", "refraction", "translucent"],
         html='<div class="btn-glass"><button class="btn-glass__btn" type="button">Get started' + _svg("btn-glass__icon", _ARROW) + '</button></div>',
-        css=f'''.btn-glass {{ display: inline-grid; }}
-.btn-glass__btn {{ {_BTN} position: relative; overflow: hidden; height: 44px; padding: 0 18px 0 20px; border: 0; border-radius: 12px; background: color-mix(in srgb, #5b4fd6 14%, transparent); color: color-mix(in srgb, #5b4fd6 70%, var(--fg, #111318)); font-size: 15px; font-weight: 600; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px color-mix(in srgb, #5b4fd6 45%, transparent), inset 0 1px 0 1px color-mix(in srgb, var(--bg, #ffffff) 70%, transparent), 0 8px 18px -10px #5b4fd6; transition: background-color .2s, scale .15s; }}
-.btn-glass__btn::after {{ content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 40%; background: linear-gradient(100deg, #fff0, #ffffff80, #fff0); translate: -160% 0; transition: translate .6s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }}
+        css=f'''.btn-glass {{ position: relative; display: inline-grid; isolation: isolate; }}
+.btn-glass::before {{ content: ""; position: absolute; z-index: -1; inset-block: 14px; inset-inline: -9px; border-radius: 999px; background: linear-gradient(90deg, #ffb03d, #ff5f5f 38%, #2f7bff 74%, #36c6ff); rotate: -17deg; transition: rotate .7s cubic-bezier(.2, .8, .2, 1), scale .7s cubic-bezier(.2, .8, .2, 1); }}
+.btn-glass__btn {{ {_BTN} position: relative; overflow: hidden; height: 50px; padding: 0 22px 0 26px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--bg, #ffffff) 74%, transparent); color: var(--fg, #111318); font-size: 15px; font-weight: 600; -webkit-backdrop-filter: blur(7px) saturate(1.5); backdrop-filter: blur(7px) saturate(1.5); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, #111318) 14%, transparent), inset 2px 2px 1px -1px #ffffffd9, inset -2px -2px 1px -1px #ffffff80, inset 0 0 10px color-mix(in srgb, var(--bg, #ffffff) 60%, transparent), 0 8px 18px -10px #11131866; transition: background-color .2s, scale .15s; }}
 .btn-glass__icon {{ flex: none; }}
-.btn-glass__btn:hover {{ background: color-mix(in srgb, #5b4fd6 22%, transparent); }}
-.btn-glass__btn:hover::after {{ translate: 320% 0; }}
-.btn-glass__btn:active {{ scale: .97; background: color-mix(in srgb, #5b4fd6 28%, transparent); }}
+.btn-glass__icon:dir(rtl) {{ scale: -1 1; }}
+.btn-glass:hover::before {{ rotate: 17deg; }}
+.btn-glass__btn:hover {{ background: color-mix(in srgb, var(--bg, #ffffff) 68%, transparent); }}
+.btn-glass__btn:active {{ scale: .97; background: color-mix(in srgb, var(--bg, #ffffff) 80%, transparent); }}
 .btn-glass__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; }}
-@media (prefers-reduced-motion: reduce) {{ .btn-glass__btn, .btn-glass__btn::after {{ transition: none; }} .btn-glass__btn:active {{ scale: none; }} .btn-glass__btn:hover::after {{ translate: -160% 0; }} }}
-@media (forced-colors: active) {{ .btn-glass__btn {{ border: 1px solid ButtonText; }} .btn-glass__btn::after {{ display: none; }} }}''',
-        note="Violet glass that needs nothing behind it: a translucent violet fill, a rim of light and a soft violet shadow, in the page's own light and dark. A sheen crosses the face once on hover. Over a photo or a gradient the blur shows through; on a plain page it reads as tinted glass.",
+.btn-glass:has(:disabled) {{ opacity: .45; }}
+.btn-glass__btn:disabled {{ cursor: not-allowed; }}
+.btn-glass:has(:disabled):hover::before {{ rotate: -17deg; }}
+@media (prefers-reduced-motion: reduce) {{ .btn-glass::before, .btn-glass__btn {{ transition: none; }} .btn-glass:hover::before {{ rotate: -17deg; }} .btn-glass__btn:active {{ scale: none; }} }}
+@media (forced-colors: active) {{ .btn-glass__btn {{ border: 1px solid ButtonText; }} .btn-glass::before {{ display: none; }} }}''',
+        note="Clear glass over a streak of light. The pill blurs what is behind it and catches light on two edges; hovering tilts the streak, so the colours move inside the glass. The page colour stays at 68% or more under the label, which keeps it readable in both themes. Over your own photo, drop the .btn-glass::before rule and let the picture do the work.",
     ),
     dict(
         id="neumorphic",

@@ -167,6 +167,7 @@ PATTERNS = [
 .modal-bottom-sheet__option:hover { background: var(--bg-2, #f4f5f7); }
 .modal-bottom-sheet__option:active { background: var(--line, #e5e7eb); }
 .modal-bottom-sheet__option[aria-pressed="true"] { font-weight: 600; color: var(--accent, #2f62e8); }
+.modal-bottom-sheet__option[aria-pressed="true"]:active { color: color-mix(in srgb, var(--accent, #2f62e8) 72%, var(--fg, #111318)); }
 .modal-bottom-sheet__option:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }''',
         note="The outer box stands in for the scrim and shows the sheet docked to the bottom edge. Options are 44px tall for thumbs; the chosen one carries aria-pressed.",
     ),
@@ -249,6 +250,7 @@ PATTERNS = [
 .modal-text-only__btn:hover { background: var(--bg-2, #f4f5f7); }
 .modal-text-only__btn:active { background: var(--line, #e5e7eb); }
 .modal-text-only__btn--danger { color: color-mix(in srgb, #dc2626 75%, var(--fg, #111318)); }
+.modal-text-only__btn--danger:active { color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); }
 .modal-text-only__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }''',
         note="No heading, no fills: the question is the whole dialog. The danger red is mixed toward --fg so it darkens on light and lightens on dark, keeping 4.5:1 either way.",
     ),

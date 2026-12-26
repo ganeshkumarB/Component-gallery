@@ -164,6 +164,7 @@ PATTERNS = [
 .menu-sheet-blocks__item--cancel { font-weight: 600; }
 .menu-sheet-blocks__item:hover { background: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); }
 .menu-sheet-blocks__item:active { background: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg-2, #f4f5f7)); }
+.menu-sheet-blocks__item:not(.menu-sheet-blocks__item--danger):hover, .menu-sheet-blocks__item:not(.menu-sheet-blocks__item--danger):active { color: color-mix(in srgb, var(--accent, #2f62e8) 72%, var(--fg, #111318)); }
 .menu-sheet-blocks__item:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -3px; border-radius: 12px; }''',
         note="Action-sheet pattern: centred labels, hairline dividers inside a 14px block, Cancel in its own block. Heights are 34px here to fit the card; use 44px on touch screens.",
     ),

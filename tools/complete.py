@@ -493,6 +493,9 @@ def page(comp, comps, B):
           <p class="twk__warn" data-twk-warn role="status" hidden></p>
           <button class="act" type="button" data-twk-reset hidden>Reset tweaks</button>
         </fieldset>
+        <div class="insp__sec axl" data-ax-live data-ax-state="ok"><p class="insp__h">Accessibility <span class="axl__sum" data-ax-sum role="status"></span></p>
+          <dl class="axl__rows" data-ax-rows></dl>
+          <p class="insp__hint">Measured on the style as drawn now: this theme, state and your tweaks. WCAG 2.2 AA. <a href="#a11y">What the build checks</a>.</p></div>
         <div class="insp__sec" data-insp-free data-insp-varsec hidden><p class="insp__h">Theme variables</p>
           <p class="insp__vars" data-insp-vars></p>
           <p class="insp__hint">Optional. Each one has a fallback in the CSS.</p></div>
@@ -712,6 +715,7 @@ def page(comp, comps, B):
 <script src="{rel}assets/js/playground.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/render-{esc(comp["slug"])}.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/tweak.js?v={B.VER}" defer></script>
+<script src="{rel}assets/js/a11y-live.js?v={B.VER}" defer></script>
 <script src="{rel}assets/js/complete.js?v={B.VER}" defer></script>
 {f'<script src="{rel}assets/js/patterns/{js["file"]}?v={B.VER}" defer></script>' if js else ""}
 </body>

@@ -200,7 +200,7 @@ def look_css(L):
         f".{c}__card .{c}__move:focus-visible {{ {FOCUS} }}",
         f".{c}__grip:focus-visible, .{c}__select:focus-visible {{ {FOCUS} }}",
         f":is(.{c}__view, .{c}__btn, .{c}__fold):focus-visible {{ {FOCUS} }}",
-        f".{c}__card .{c}__move:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--_card)); transform: translateY(1px); }}",
+        f".{c}__card .{c}__move:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--_card)); color: var(--fg, #111318); transform: translateY(1px); }}",
         f":is(.{c}__view, .{c}__btn, .{c}__fold, .{c}__grip):active {{ transform: translateY(1px); }}",
         f'.{c}__move[aria-disabled="true"], .{c}__grip[aria-disabled="true"] {{ border-color: var(--_edge); background: none; opacity: .5; cursor: not-allowed; transform: none; }}',
         # List layout: the columns stacked, each one full width

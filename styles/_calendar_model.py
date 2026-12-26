@@ -103,7 +103,8 @@ def look_css(L):
         f'.{c}__view[aria-pressed="true"] {{ border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #ffffff); }}',
         f":is(.{c}__btn, .{c}__view, .{c}__more):hover {{ background: var(--bg-2, #f4f5f7); }}",
         f'.{c}__btn--primary:hover, .{c}__view[aria-pressed="true"]:hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }}',
-        f".{c}__date:not(.{c}__date--out):hover {{ background: var(--bg-2, #f4f5f7); }}",
+        f'.{c}__date:not(.{c}__date--out):not([aria-current="date"]):hover {{ background: var(--bg-2, #f4f5f7); }}',
+        f'.{c}__date[aria-current="date"]:hover {{ text-decoration: underline; text-underline-offset: 2px; }}',  # today keeps its fill
         f":is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more):focus-visible {{ {FOCUS} }}",
         f":is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more):active {{ transform: translateY(1px); }}",
         f'.{c}__btn:disabled, .{c}__btn[aria-disabled="true"] {{ opacity: .5; cursor: not-allowed; }}',

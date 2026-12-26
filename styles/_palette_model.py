@@ -86,7 +86,7 @@ def look_css(L):
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_w: 560px; --_r: 12px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--_r); background: var(--bg, #fff); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; text-align: start; }}",
         f".{c}:not([open]) {{ display: none; }}",
         f".{c} [hidden] {{ display: none; }}",
-        f".{c}:modal {{ max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 32px)); margin: 12vh auto auto; animation: {c}-in .14s ease-out; }}",
+        f".{c}:modal {{ position: fixed; max-width: calc(100vw - 32px); max-height: min(560px, calc(100dvh - 32px)); margin: 12vh auto auto; animation: {c}-in .14s ease-out; }}",
         f".{c}::backdrop {{ background: rgba(15, 17, 21, .45); }}",
         f"@keyframes {c}-in {{ from {{ opacity: 0; transform: scale(.98); }} }}",
         f".{c}__search {{ display: flex; flex: none; align-items: center; gap: 10px; padding: 0 calc(16px * var(--_k)); border-bottom: 1px solid var(--line, #e5e7eb); }}",

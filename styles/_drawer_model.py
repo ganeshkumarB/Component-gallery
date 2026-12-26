@@ -101,7 +101,7 @@ def look_css(L):
         f".{c}:not([open]) {{ display: none; }}",
         f".{c}::backdrop {{ background: rgba(15, 17, 21, .45); }}",
         # modal: docked to the inline-end edge, full height
-        f".{c}:modal {{ height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: {c}-in .2s ease-out; }}",
+        f".{c}:modal {{ position: fixed; height: 100dvh; max-width: calc(100vw - 48px); max-height: none; margin-block: 0; margin-inline: auto 0; animation: {c}-in .2s ease-out; }}",
         f".{c}:dir(rtl), .{c}--start {{ --_fx: -24px; }}",
         f".{c}--start:dir(rtl) {{ --_fx: 24px; }}",
         f".{c}--start:modal {{ margin-inline: 0 auto; }}",

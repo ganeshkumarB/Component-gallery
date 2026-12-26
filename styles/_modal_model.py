@@ -108,7 +108,7 @@ def look_css(L):
     D = "var(--danger, #b42318)"
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_w: 440px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: var(--_w); max-width: 100%; max-height: 100%; padding: 0; overflow: hidden; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; text-align: start; overflow-wrap: break-word; }}",
-        f".{c}:modal {{ max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); animation: {c}-in .18s ease-out; }}",
+        f".{c}:modal {{ position: fixed; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); animation: {c}-in .18s ease-out; }}",
         f"@keyframes {c}-in {{ from {{ opacity: 0; transform: translateY(8px) scale(.98); }} }}",
         f".{c}__form {{ display: contents; }}",
         f".{c}__header {{ display: flex; align-items: flex-start; gap: 12px; padding: calc(20px * var(--_k)) calc(20px * var(--_k)) 0; }}",

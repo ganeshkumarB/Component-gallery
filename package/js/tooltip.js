@@ -1,4 +1,4 @@
-/* UI Gallery · tooltip.js · makes CSS tooltips meet WCAG 1.4.13 and reach screen readers. MIT, no dependencies.
+/* Kalai Kit · tooltip.js · makes CSS tooltips meet WCAG 1.4.13 and reach screen readers. MIT, no dependencies.
    Mark each bubble with data-ug="tip"; its trigger is the first button, link or field beside it.
    - role="tooltip" bubbles are linked to the trigger with aria-describedby (generated id), unless the
      trigger's name already says the same thing or the trigger already points at the bubble.

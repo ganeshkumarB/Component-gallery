@@ -1,4 +1,4 @@
-/* UI Gallery · kanban.js · moving cards on data-ug="kanban" boards. MIT, no dependencies.
+/* Kalai Kit · kanban.js · moving cards on data-ug="kanban" boards. MIT, no dependencies.
    Works by event delegation on the document, so boards drawn later need no setup, and everything is scoped to the
    board an event comes from, so many boards can share a page. The markup: columns ({look}__col, data-limit when they
    have a work-in-progress limit) with a card list ({look}__list) of <li> items, each holding one card ({look}__card)

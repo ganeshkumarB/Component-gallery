@@ -1,4 +1,4 @@
-/* UI Gallery · frame behaviour: theme, filter, copy, code dialog. No dependencies. */
+/* Kalai Kit · frame behaviour: theme, filter, copy, code dialog. No dependencies. */
 (function () {
   "use strict";
   var root = document.documentElement, $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -156,10 +156,10 @@
     var svg = "", set = !card.classList.contains("card") ? null : card.dataset.family === "Creative" ? (creativeStates(spec, s) || arrivalStates(spec, s) || pointerStates(spec, s)) : pointerStates(spec, s);
     try { svg = set ? window.UGFigma.toClipboardSet(spec, set) : window.UGFigma.toClipboard(spec, s.name); } catch (err) { try { svg = window.UGFigma.toSVG(spec, s.name); } catch (e2) { svg = ""; } }
     if (!svg) { say("Could not draw " + s.name + " for Figma"); return; }
-    copy(svg, function () { flash(b); say("Copied " + s.name + (set && set.motion === "spring" ? (set.variants[0].props.State === "Start" ? " from its first frame to rest, on a spring" : " at rest and chosen, joined by a spring") : set ? " with hover, press and focus" : "") + " · paste on the Figma canvas, or into the UI Gallery plugin for " + (set ? "an interactive component" : "auto layout")); });
+    copy(svg, function () { flash(b); say("Copied " + s.name + (set && set.motion === "spring" ? (set.variants[0].props.State === "Start" ? " from its first frame to rest, on a spring" : " at rest and chosen, joined by a spring") : set ? " with hover, press and focus" : "") + " · paste on the Figma canvas, or into the Kalai Kit plugin for " + (set ? "an interactive component" : "auto layout")); });
   });
 
-  /* a Creative card at rest and chosen (its first checkbox, radio or fold changed), so the UI Gallery plugin joins them
+  /* a Creative card at rest and chosen (its first checkbox, radio or fold changed), so the Kalai Kit plugin joins them
      with a click and a spring Smart Animate. The keyframe parts (drops, sparks) can't travel to Figma; the spring
      between the two end states carries the feel. The demo is left as it was, without replaying its motion. */
   function creativeStates(spec, s) {
@@ -214,7 +214,7 @@
       description: s.note || "", url: location.origin + location.pathname + "#creative", motion: "spring", variants: variants };
   }
 
-  /* a card's look with its pointer states (forced.css draws them), one variant each, so the UI Gallery plugin makes
+  /* a card's look with its pointer states (forced.css draws them), one variant each, so the Kalai Kit plugin makes
      an interactive component: hover, press and Tab work in a prototype. States that look the same are left out;
      null when only the default differs, and the copy stays a plain auto layout frame. */
   function pointerStates(spec, s) {

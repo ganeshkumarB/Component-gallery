@@ -1,4 +1,4 @@
-/* UI Gallery: the mind map renderer for the Inspector. A line-for-line port of render() and compose() in
+/* Kalai Kit: the mind map renderer for the Inspector. A line-for-line port of render() and compose() in
    styles/_mindmap_model.py; tools/check.py runs both over every state, content case, edge case and Inspector
    combination and fails the build if a single character differs. Data (base model, bones, parts) comes from the page,
    so the two can't drift apart. */

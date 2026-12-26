@@ -1,4 +1,4 @@
-/* UI Gallery · overview: the list's filters (a group comes from the address, #forms) and fitting each tile's specimen into its frame. No dependencies. */
+/* Kalai Kit · overview: the list's filters (a group comes from the address, #forms) and fitting each tile's specimen into its frame. No dependencies. */
 (function () {
   "use strict";
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };

@@ -1,4 +1,4 @@
-/* UI Gallery · checkbox.js · keeps a "Select all" checkbox in sync with its group. MIT, no dependencies.
+/* Kalai Kit · checkbox.js · keeps a "Select all" checkbox in sync with its group. MIT, no dependencies.
    Works by event delegation, so groups added later need no setup.
    - The checkbox with data-ug="all" checks or unchecks every enabled box in its fieldset.
    - When some of them are checked it shows the mixed state (input.indeterminate, announced as "mixed");

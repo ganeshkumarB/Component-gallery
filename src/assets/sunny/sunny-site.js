@@ -1,4 +1,4 @@
-/* Sunny on UI Gallery: the portfolio's mascot in the corner of every gallery page.
+/* Sunny on Kalai Kit: the portfolio's mascot in the corner of every gallery page.
    The engine (sunny.js, puppy.js, sunny.css, sunny-ai.js, knowledge.js) is the portfolio's own, copied unchanged by
    tools/sync_sunny.py. This file is the gallery's part: what Sunny says here, the Mascot setting in the theme panel,
    small reactions to the gallery (a copy, the sound setting), and loading it all once the page is idle.
@@ -22,8 +22,8 @@
     factsUrl: null, /* the build wrote this release's facts into knowledge.js */
     hello: "I'm Sunny. Ask me anything about the gallery.",
     endLine: "That's the lot. Copy something nice.",
-    askHello: "Hi, I'm Sunny, from Ganesh's portfolio. Ask me about UI Gallery: what's in it, what's new, or how to take a style into your code or Figma.",
-    placeholder: "Ask about UI Gallery…",
+    askHello: "Hi, I'm Sunny, from Ganesh's portfolio. Ask me about Kalai Kit: what's in it, what's new, or how to take a style into your code or Figma.",
+    placeholder: "Ask about Kalai Kit…",
     quips: [
       "Pssst. Try clicking me.", "Fun fact: I'm real 3D, running in your browser.", "My favourite colour? #FFC93C. Obviously.",
       "Every style here works in light and dark. I checked. Twice.", "Copy, paste, done. No framework required.",

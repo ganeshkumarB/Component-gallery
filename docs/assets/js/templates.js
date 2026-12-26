@@ -1,4 +1,4 @@
-/* UI Gallery · Templates page. The width the previews are drawn at, and Download with the theme you picked: the file
+/* Kalai Kit · Templates page. The width the previews are drawn at, and Download with the theme you picked: the file
    is fetched, the line that follows the gallery's theme is taken out and the theme's CSS is written in. The previews
    follow the theme on their own (tools/templates.py THEME_LINE). Without this script the links still open and download. */
 (function () {

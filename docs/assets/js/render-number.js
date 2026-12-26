@@ -1,4 +1,4 @@
-/* UI Gallery · render-number.js · the Number input anatomy, rendered in the browser for the Inspector.
+/* Kalai Kit · render-number.js · the Number input anatomy, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_number_model.py; the data (base, icons,
    parts) comes from that file through the page. tools/check.py runs both over every look, control, state,
    content case, edge case and part combination and fails the build if one character differs. */

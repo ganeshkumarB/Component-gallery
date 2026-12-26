@@ -1,4 +1,4 @@
-/* UI Gallery · render-testimonial.js · the testimonial cards, rendered in the browser for the Inspector.
+/* Kalai Kit · render-testimonial.js · the testimonial cards, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_testimonial_model.py; the data (base, star, mark, parts,
    looks) comes from that file through the page. tools/check.py runs both over every look, state, content case, edge
    case, part and control combination and fails the build if one character differs. */

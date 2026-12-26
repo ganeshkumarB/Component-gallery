@@ -115,8 +115,8 @@ def make(comps, tokens_css, script_src):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{H.escape(t["name"])} · UI Gallery template</title>
-<!-- UI Gallery template: {H.escape(t["name"])}. Built from {", ".join(sorted({comps[s]["name"] for s, _ in used}))}. MIT licensed.
+<title>{H.escape(t["name"])} · Kalai Kit template</title>
+<!-- Kalai Kit template: {H.escape(t["name"])}. Built from {", ".join(sorted({comps[s]["name"] for s, _ in used}))}. MIT licensed.
      Every style below is the gallery's look as it is today; swap any for another look of the same component. -->
 <style>
 {chr(10).join(css)}

@@ -1,4 +1,4 @@
-/* UI Gallery · menu.js · keyboard and opening for role="menu" (WAI-ARIA APG menu button pattern). MIT, no dependencies.
+/* Kalai Kit · menu.js · keyboard and opening for role="menu" (WAI-ARIA APG menu button pattern). MIT, no dependencies.
    Mark each menu with data-ug="menu". It gets roving focus: ↑ ↓ move, Home and End jump, typing jumps to the
    next item whose label starts with what was typed, Enter and Space choose. Checkbox and radio items flip
    aria-checked. Items with aria-disabled="true" stay focusable (so people learn they exist) but can't be chosen.

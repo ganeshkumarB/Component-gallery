@@ -1,4 +1,4 @@
-/* UI Gallery · number.js · keys, steppers, checking and locale formatting for number inputs. MIT, no dependencies.
+/* Kalai Kit · number.js · keys, steppers, checking and locale formatting for number inputs. MIT, no dependencies.
    Works by event delegation on [data-ug="number"], so fields added later need no setup. The field is an
    <input type="text" role="spinbutton"> with aria-valuemin / aria-valuemax (optional) and data-step.
    - ↑ ↓ step, Page Up / Page Down step by ten, Home / End go to the minimum / maximum when there is one.

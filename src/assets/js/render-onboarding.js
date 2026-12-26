@@ -1,4 +1,4 @@
-/* UI Gallery · render-onboarding.js · onboarding checklists, rendered in the browser for the Inspector.
+/* Kalai Kit · render-onboarding.js · onboarding checklists, rendered in the browser for the Inspector.
    A line-for-line port of render(), tally() and compose() in styles/_onboarding_model.py; the data (base, the padlock,
    parts, looks) comes from that file through the page. tools/check.py runs both over every look, state, content case,
    edge case, part and control combination and fails the build if one character differs. */

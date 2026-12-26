@@ -1,4 +1,4 @@
-/* UI Gallery: the collection page. Draws the styles saved in this browser (or shared in the link's ?s=),
+/* Kalai Kit: the collection page. Draws the styles saved in this browser (or shared in the link's ?s=),
    loading each component's styles.json and styles.css only when one of its styles is in the list. */
 (function () {
   "use strict";
@@ -132,7 +132,7 @@
   }
   q("[data-coll-css]").addEventListener("click", function () {
     var list = keys().filter(function (k) { return UG.styles[k]; }), one = oneFile(list);
-    var css = "/* " + list.length + " styles from UI Gallery · " + location.origin + location.pathname + "\n   Add tokens.css for light and dark; every value has a fallback." +
+    var css = "/* " + list.length + " styles from Kalai Kit · " + location.origin + location.pathname + "\n   Add tokens.css for light and dark; every value has a fallback." +
       (one.dropped ? "\n   " + one.dropped + (one.dropped === 1 ? " rule" : " rules") + " shared by two of these styles " + (one.dropped === 1 ? "is" : "are") + " written once." : "") + " */\n\n" +
       list.map(function (k) { return "/* " + UG.styles[k].componentName + " · " + UG.styles[k].name + " */\n" + one.parts[k] + "\n"; }).join("\n");
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([css], { type: "text/css" })); a.download = "ui-gallery-collection.css";
@@ -175,7 +175,7 @@
         var custom = window.UGTheme && UGTheme.custom(), accent = custom ? UGTheme.accent().light.accent : "";
         files.push({ name: P + "tokens.css", text: tokens });
         if (tokensJson) files.push({ name: P + "tokens.json", text: tokensJson });
-        files.push({ name: P + "styles.css", text: "/* Your UI system: " + list.length + " styles from UI Gallery. Link tokens.css first. */\n\n" +
+        files.push({ name: P + "styles.css", text: "/* Your UI system: " + list.length + " styles from Kalai Kit. Link tokens.css first. */\n\n" +
           order.map(function (c) { return "/* ==== " + c + " ==== */\n\n" + by[c].map(function (k) { return "/* " + UG.styles[k].name + " */\n" + one.parts[k] + "\n"; }).join("\n"); }).join("\n") });
         list.forEach(function (k) { var p = k.split(":"); files.push({ name: P + "components/" + p[0] + "/" + p[1] + ".html", text: UG.styles[k].html.trim() + "\n" }); });
         var shipped = [];
@@ -199,15 +199,15 @@
           ".sys-mode { font: inherit; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line, #e4e7ec); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }\n" +
           "</style>\n</head>\n<body>\n<main>\n<header><h1>Your UI system</h1>" +
           '<button class="sys-mode" type="button" aria-pressed="false" onclick="var d=document.documentElement,on=d.dataset.theme!==\'dark\';d.dataset.theme=on?\'dark\':\'light\';this.setAttribute(\'aria-pressed\',on)">Dark mode</button></header>\n' +
-          "<p>" + list.length + " styles from " + order.length + (order.length === 1 ? " component" : " components") + ", picked in UI Gallery" + (custom ? ", themed with accent " + esc(accent) : "") + ".</p>\n" +
+          "<p>" + list.length + " styles from " + order.length + (order.length === 1 ? " component" : " components") + ", picked in Kalai Kit" + (custom ? ", themed with accent " + esc(accent) : "") + ".</p>\n" +
           sections + "\n</main>\n" + shipped.map(function (n) { return '<script src="js/' + n + '" defer></script>'; }).join("\n") + "\n</body>\n</html>\n" });
-        files.push({ name: P + "README.md", text: "# Your UI system\n\n" + list.length + " styles from " + order.length + " components, picked in [UI Gallery](" + gallery + ")" +
+        files.push({ name: P + "README.md", text: "# Your UI system\n\n" + list.length + " styles from " + order.length + " components, picked in [Kalai Kit](" + gallery + ")" +
           (custom ? ", with your theme (accent " + accent + ")" : "") + ". Open `index.html` to see them all, in light and dark.\n\n" +
           "## Use it\n\n1. Link `tokens.css`, then `styles.css`.\n2. Copy a style's markup from `components/<component>/<style>.html`.\n" +
           (shipped.length ? "3. Interactive styles need their script from `js/`: " + shipped.map(function (n) { return "`" + n + "`"; }).join(", ") + ". Load it with `defer`; it finds its elements by `data-ug`.\n" : "") +
           "\nEvery colour reads a token with a fallback, so a style works without `tokens.css`, but only the tokens give you dark mode and your theme.\n\n" +
           "## What's inside\n\n" + order.map(function (c) { return "### " + c + "\n\n" + by[c].map(function (k) { var p = k.split(":"); return "- " + UG.styles[k].name + ": `components/" + p[0] + "/" + p[1] + ".html` ([source](" + gallery + p[0] + "/))"; }).join("\n"); }).join("\n\n") +
-          "\n\nMIT licensed, like UI Gallery.\n" });
+          "\n\nMIT licensed, like Kalai Kit.\n" });
         return files;
       });
   }

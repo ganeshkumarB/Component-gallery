@@ -1,4 +1,4 @@
-/* UI Gallery · password.js · rule-based password feedback for data-ug="password". MIT, no dependencies.
+/* Kalai Kit · password.js · rule-based password feedback for data-ug="password". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __field (the new-password input, always
    there), __toggle (a button with a __verb span, data-show and data-hide), __strength (gets data-level) with __seg
    segments, __word and __count inside a __level (data-text "{n} of {total} rules met"), __rules (a list with

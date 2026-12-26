@@ -1,4 +1,4 @@
-/* UI Gallery · render-colorpicker.js · colour pickers, rendered in the browser for the Inspector.
+/* Kalai Kit · render-colorpicker.js · colour pickers, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_colorpicker_model.py; the data (base, colour info, contrast,
    icons, parts, looks) comes from that file through the page, so this file does no colour maths. tools/check.py runs
    both over every look, state, content case, edge case, part and control combination and fails the build if one

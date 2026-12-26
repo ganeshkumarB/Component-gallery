@@ -1,4 +1,4 @@
-/* UI Gallery · render-palette.js · the command palette, rendered in the browser for the Inspector.
+/* Kalai Kit · render-palette.js · the command palette, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_palette_model.py; the data (base, icons, keymap,
    parts) comes from that file through the page. tools/check.py runs both over every look, platform, size, state,
    content case, edge case and part combination and fails the build if one character differs. */

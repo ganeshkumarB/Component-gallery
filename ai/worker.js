@@ -1,4 +1,4 @@
-/* UI Gallery · the server behind "Describe it" (docs/describe/). A Cloudflare Worker: it holds the Claude API key,
+/* Kalai Kit · the server behind "Describe it" (docs/describe/). A Cloudflare Worker: it holds the Claude API key,
    keeps the limits and passes on only what ai/assemble.js accepts. Setup, cost and limits: ai/README.md.
 
    POST  { ask: "dark pricing cards, three plans, middle one highlighted" }        → build it from the gallery

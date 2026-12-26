@@ -1,4 +1,4 @@
-/* UI Gallery · countdown.js · countdown timers for data-ug="countdown". MIT, no dependencies.
+/* Kalai Kit · countdown.js · countdown timers for data-ug="countdown". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __timer (role="timer", shipped hidden), __unit
    (with data-unit="d|h|m|s", holding a __num and a __name), __verb ("Ends", with data-ended="Ended"), __flag (with
    data-ending and data-paused, holding a __flag-label), __pause (a button with data-pause and data-resume, holding a
@@ -23,7 +23,7 @@
    - A button with data-cd-extend inside the root fires a cancelable "countdownextend" event. Extending is your code's
      job: ask the server, then write the new moment to the <time> element's datetime (and its words); the countdown
      follows any change to datetime.
-   - data-cd-demo="2d 14h 6m 40s" (or "hold", which leaves the markup untouched) is for the UI Gallery's own demos: a
+   - data-cd-demo="2d 14h 6m 40s" (or "hold", which leaves the markup untouched) is for the Kalai Kit's own demos: a
      deadline that far from page load, so the demos never run out. It only works on a page whose <html> has the
      gallery's ug-js class; anywhere else it is ignored and the real datetime is used, so a copied demo can't become
      a timer that restarts for each visitor. */
@@ -61,7 +61,7 @@
   function read(st) {
     var demo = st.root.getAttribute("data-cd-demo"), iso = st.time ? st.time.getAttribute("datetime") || "" : "";
     if (demo && !GALLERY) {
-      if (!warned && window.console) { warned = true; console.warn("countdown.js: data-cd-demo only works in the UI Gallery. Using the datetime of the <time> element."); }
+      if (!warned && window.console) { warned = true; console.warn("countdown.js: data-cd-demo only works in the Kalai Kit. Using the datetime of the <time> element."); }
       demo = "";
     }
     st.iso = iso;

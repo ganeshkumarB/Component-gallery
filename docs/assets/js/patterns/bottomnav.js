@@ -1,4 +1,4 @@
-/* UI Gallery · bottomnav.js · hides a bottom navigation bar while scrolling down. MIT, no dependencies.
+/* Kalai Kit · bottomnav.js · hides a bottom navigation bar while scrolling down. MIT, no dependencies.
    Optional: the bar works without it. Mark the <nav> with data-ug="bottomnav" and its --autohide class; this adds
    and removes its --hidden class (the first class of the nav + "--hidden"), which slides it below the screen.
    - Scrolling down hides it; any scroll up, reaching the top, or focus entering the bar brings it back.

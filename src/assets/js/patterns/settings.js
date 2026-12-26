@@ -1,4 +1,4 @@
-/* UI Gallery · settings.js · settings that save as they change, for data-ug="settings". MIT, no dependencies.
+/* Kalai Kit · settings.js · settings that save as they change, for data-ug="settings". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __row (with data-name; a row that depends on a
    switch also has data-parent="<that row's data-name>"), one control per row (a checkbox with role="switch" or a
    <select>; rows that hold only a button are left alone), __label, __fail (shipped hidden, holding __error and a
@@ -25,7 +25,7 @@
      aria-describedby, and both are undone when the switch goes on. A row with a __lock is never touched.
    - If nothing answers a change (no listener called preventDefault(), resolve() or reject()), the script steps back:
      Save changes is shown again and the panel is a plain form from then on. A row is never marked Saved on a guess.
-   - On the UI Gallery's own pages (<html class="ug-js">) there is no server, so a timer answers instead, and a row
+   - On the Kalai Kit's own pages (<html class="ug-js">) there is no server, so a timer answers instead, and a row
      with data-demo="fail" fails once. The gallery's "failed save" demos also flip a switch back themselves; the
      script shows that as a failed save. None of this happens anywhere else.
    - A row drawn with data-state already set (a still frame of a state) is left as it is until someone changes it. */

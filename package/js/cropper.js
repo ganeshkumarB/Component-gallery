@@ -1,4 +1,4 @@
-/* UI Gallery · cropper.js · image croppers for data-ug="cropper". MIT, no dependencies.
+/* Kalai Kit · cropper.js · image croppers for data-ug="cropper". MIT, no dependencies.
    The markup is honest without this file: the picture shows, the crop box has the hidden attribute, every control
    sits in one <fieldset disabled> and the hint says that cropping needs JavaScript. This script shows the box,
    enables the controls and swaps the hint for its data-ready text.

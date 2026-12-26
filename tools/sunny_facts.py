@@ -1,4 +1,4 @@
-"""docs/sunny.json: what Sunny (the portfolio's mascot) knows about UI Gallery.
+"""docs/sunny.json: what Sunny (the portfolio's mascot) knows about Kalai Kit.
 
 Written by every full build, from the same data the site is built from (the style modules, changelog.json, the
 icon set and the templates), so the numbers Sunny says are the numbers the site shows. Sunny reads this file live

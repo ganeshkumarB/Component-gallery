@@ -1,4 +1,4 @@
-/* UI Gallery · audio.js · audio players for data-ug="audio". MIT, no dependencies.
+/* Kalai Kit · audio.js · audio players for data-ug="audio". MIT, no dependencies.
    The markup works without this file: a native <audio controls>, its title and a transcript. Play and the controls
    group ship with the hidden attribute. This script removes `controls` from the <audio> element, shows the custom
    controls and keeps them in step with the media element.
@@ -23,7 +23,7 @@
    - An error (the file can't be loaded or played) hides the controls and shows __fail; focus moves to Retry when it
      was on a control. Retry loads the source again.
    - The length shown before the file's metadata loads is the root's data-duration, in seconds.
-   - No source yet: the code copied from the UI Gallery has no src, because the gallery ships no media. While the
+   - No source yet: the code copied from the Kalai Kit has no src, because the gallery ships no media. While the
      <audio> element has no src and no <source>, and the root has data-duration, the same interface runs on a clock of
      that length so the player can be tried: a gallery demo. data-demo="paused 130" (state, then second) poses that
      demo without playing it and is read in this mode only. With a real source the media element drives everything.

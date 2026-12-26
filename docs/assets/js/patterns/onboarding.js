@@ -1,4 +1,4 @@
-/* UI Gallery · onboarding.js · getting-started checklists for data-ug="onboarding". MIT, no dependencies.
+/* Kalai Kit · onboarding.js · getting-started checklists for data-ug="onboarding". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __steps (an <ol> with the status words in
    data-done, data-todo, data-locked and data-skipped), __step (an <li> with data-step="key" and data-state="done", "todo",
    "locked" or "skipped", holding a __toggle row, a __name, a __status and a __panel), __count (with data-text
@@ -27,7 +27,7 @@
      ("onboardingrestore"). Without a __gone line the root gets hidden. data-state="dismissed" starts that way.
    - When every step that isn't skipped is done, the list gives way to __complete and the root gets
      data-state="complete".
-   - data-onb-demo is for the UI Gallery's own demos: pressing a step's action there finishes the step instead of
+   - data-onb-demo is for the Kalai Kit's own demos: pressing a step's action there finishes the step instead of
      following the link. It only works on a page whose <html> has the gallery's ug-js class; anywhere else it is
      ignored, so a copied demo can't hand out progress nobody earned. */
 (function () {

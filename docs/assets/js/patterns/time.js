@@ -1,4 +1,4 @@
-/* UI Gallery · time.js · time pickers for data-ug="time" (WAI-ARIA APG editable combobox with a listbox popup). MIT, no dependencies.
+/* Kalai Kit · time.js · time pickers for data-ug="time" (WAI-ARIA APG editable combobox with a listbox popup). MIT, no dependencies.
    The markup: one text field with role="combobox" and aria-controls="<listbox id>" (two for a range: start, then end),
    and the role="listbox" inside its popup. The list's data-step (minutes), data-clock (12 or 24) and the optional
    data-min and data-max (HH:MM), data-busy and data-skip (space-separated HH:MM, with data-busy-text and

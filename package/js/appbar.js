@@ -1,4 +1,4 @@
-/* UI Gallery · appbar.js · the top app bar's narrow menu and its shortcut hint. MIT, no dependencies.
+/* Kalai Kit · appbar.js · the top app bar's narrow menu and its shortcut hint. MIT, no dependencies.
    Mark the <header> with data-ug="appbar". Works by event delegation, so bars added later need no setup.
    - Menu button (aria-expanded, aria-controls="<nav id>"): shown by CSS only on narrow bars. A click flips
      aria-expanded and CSS shows the links under the bar. Esc inside the open menu closes it and returns focus to

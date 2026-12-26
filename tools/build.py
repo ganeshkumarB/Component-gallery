@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build UI Gallery into docs/ (GitHub Pages serves that folder).
+"""Build Kalai Kit into docs/ (GitHub Pages serves that folder).
 
     python3 tools/build.py            # all components
     python3 tools/build.py button     # one component (plus the entry redirect)
@@ -73,7 +73,7 @@ def updated_in(slug):
     return next((r for r in CHANGES if any(slug in e.get("components", []) or "*" in e.get("components", []) for e in r["entries"])), None)
 
 SITE = dict(
-    name="UI Gallery",
+    name="Kalai Kit",
     tagline="Copy-paste UI styles. Plain HTML and CSS, no framework.",
     description="A gallery of UI component styles you can copy and paste: buttons, inputs, toggles, cards, badges and more. Plain HTML and CSS, light and dark, with focus and reduced-motion states built in.",
     url="https://gallery.ganeshuxcraft.in/",  # GitHub Pages custom domain (docs/CNAME); the github.io address forwards here
@@ -1126,7 +1126,7 @@ def discover_page(comps):
 # ---------------------------------------------------------------- figma plugin
 
 def plugin_zip():
-    """docs/figma-plugin.zip: the UI Gallery Figma plugin, with fixed dates so rebuilds do not churn."""
+    """docs/figma-plugin.zip: the Kalai Kit Figma plugin, with fixed dates so rebuilds do not churn."""
     import zipfile
     src = ROOT / "figma-plugin"
     with zipfile.ZipFile(OUT / "figma-plugin.zip", "w", zipfile.ZIP_DEFLATED) as z:

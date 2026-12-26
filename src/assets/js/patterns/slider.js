@@ -1,4 +1,4 @@
-/* UI Gallery · slider.js · keeps a slider's fill, its visible value, aria-valuetext and its number fields in step.
+/* Kalai Kit · slider.js · keeps a slider's fill, its visible value, aria-valuetext and its number fields in step.
    MIT, no dependencies. Works by event delegation on [data-ug="slider"], so sliders added later need no setup.
    - data-format ("€{v}") and data-sep (",") say how a value is written; the visible value and aria-valuetext use it.
    - --_a and --_b on the slider (0 to 100) draw the fill; a range's two thumbs never cross, and the one moved

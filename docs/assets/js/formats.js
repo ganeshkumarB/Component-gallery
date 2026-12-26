@@ -1,4 +1,4 @@
-/* UI Gallery: the same look as a React component (JSX + its CSS file), a Vue single-file component, a Svelte
+/* Kalai Kit: the same look as a React component (JSX + its CSS file), a Vue single-file component, a Svelte
    component, an Angular standalone component or a web component (custom element).
    Made from the HTML and CSS the copy buttons give, so all three always match. */
 (function () {
@@ -207,7 +207,7 @@
   function prompt(s) {
     var comp = s.componentName || (window.UG && UG.componentName) || "component", js = s.script || (window.UG && UG.script);
     var lines = [
-      "Add this " + singular(comp.replace(/\s*&.*$/, "").trim()).toLowerCase() + " (\"" + (s.name || "style") + "\" from UI Gallery) to my project.",
+      "Add this " + singular(comp.replace(/\s*&.*$/, "").trim()).toLowerCase() + " (\"" + (s.name || "style") + "\" from Kalai Kit) to my project.",
       "",
       "- Use my project's framework, file layout and naming; turn the markup into a component if that's how my code works.",
       "- Keep the class names, and keep the CSS custom properties (--accent, --bg, --fg, --line…) with their fallbacks, so my theme tokens restyle it.",
@@ -231,8 +231,8 @@
     if (!s.slug || !s.sid) return "<!-- Open a style from its component page to embed it. -->";
     var base = new URL("../embed/", location.href).href, src = base + "?c=" + encodeURIComponent(s.slug) + "&s=" + encodeURIComponent(s.sid);
     return [
-      "<!-- " + (s.name || "Style") + " from UI Gallery, live. Add &theme=dark or &theme=light to fix the theme; otherwise it follows the reader's system. -->",
-      '<iframe src="' + src + '" title="' + (s.name || "UI Gallery style").replace(/"/g, "&quot;") + ', from UI Gallery" width="100%" height="240" loading="lazy" style="border: 0; border-radius: 12px;"></iframe>',
+      "<!-- " + (s.name || "Style") + " from Kalai Kit, live. Add &theme=dark or &theme=light to fix the theme; otherwise it follows the reader's system. -->",
+      '<iframe src="' + src + '" title="' + (s.name || "Kalai Kit style").replace(/"/g, "&quot;") + ', from Kalai Kit" width="100%" height="240" loading="lazy" style="border: 0; border-radius: 12px;"></iframe>',
       ""
     ].join("\n");
   }

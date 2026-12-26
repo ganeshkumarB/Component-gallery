@@ -1,4 +1,4 @@
-/* UI Gallery · usage numbers. Counts page views and a few named events with GoatCounter: no cookies, nothing that
+/* Kalai Kit · usage numbers. Counts page views and a few named events with GoatCounter: no cookies, nothing that
    identifies a person, no data sold. The site's code comes from <meta name="ug-analytics"> (SITE["analytics"] in
    tools/build.py); without it nothing is loaded and nothing is sent.
    Nothing is sent either when the browser asks not to be tracked (Do Not Track or Global Privacy Control), on a local

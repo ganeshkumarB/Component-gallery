@@ -1,4 +1,4 @@
-/* UI Gallery · Describe it. What someone types, or a screenshot, goes to the gallery's server (ai/), which answers with
+/* Kalai Kit · Describe it. What someone types, or a screenshot, goes to the gallery's server (ai/), which answers with
    the names of styles and values for their fields. This page draws them with the same render-<component>.js files the
    component pages use, so what comes out is always the gallery's own markup and CSS.
 
@@ -87,7 +87,7 @@
     css.push(LAYOUT);
     var policy = preview ? '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data: ' + location.origin + "; media-src " + location.origin + '">\n<base href="' + location.href.split(/[?#]/)[0] + '">\n' : "";
     var tell = preview ? "<script>(function(){var h=0;function t(){var n=Math.ceil(document.querySelector('.made').getBoundingClientRect().height);if(n!==h){h=n;parent.postMessage({ug:'made',h:n},'*')}}new ResizeObserver(t).observe(document.querySelector('.made'));t();addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)e.preventDefault()});addEventListener('submit',function(e){e.preventDefault()},true)})();</" + "script>\n" : "";
-    return "<!DOCTYPE html>\n<html lang=\"en\"" + (m.mode ? ' data-theme="' + m.mode + '"' : "") + ">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + esc(m.pieces.map(function (p) { return p.comp; }).join(", ")) + " · UI Gallery</title>\n" + policy +
+    return "<!DOCTYPE html>\n<html lang=\"en\"" + (m.mode ? ' data-theme="' + m.mode + '"' : "") + ">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + esc(m.pieces.map(function (p) { return p.comp; }).join(", ")) + " · Kalai Kit</title>\n" + policy +
       "<style>\n" + css.filter(Boolean).join("\n\n") + "</style>\n</head>\n<body>\n<main class=\"made\">\n" +
       m.pieces.map(function (p) { return "<div>\n" + (preview ? p.demo.replace(/<dialog\b(?![^>]*\sopen\b)/g, "<dialog open").replace(/ autofocus(?=[\s>])/g, "") : p.html) + "\n</div>"; }).join("\n") + "\n</main>\n" +
       js.map(function (f) { return "<script>\n" + m.scripts[f] + "\n</" + "script>\n"; }).join("") + tell + "</body>\n</html>\n";

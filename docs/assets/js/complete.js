@@ -1,4 +1,4 @@
-/* UI Gallery · complete component pages. No dependencies.
+/* Kalai Kit · complete component pages. No dependencies.
    - Four tabs: Styles (every look, pattern, Creative and Spotlight style on one grid), States, Edge cases and
      Guidelines. One shows at a time. With a style open, all four are about that style (#look-solid/states). The URL hash still leads everywhere: #states, #edge-rtl, #anatomy and
      #pattern-<id> pick the tab they sit in and scroll there, so links, search and the back button work.
@@ -625,7 +625,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
       });
       return out;
     };
-    /* Figma component: every state of the look as it's set up now, one variant each, for the UI Gallery plugin */
+    /* Figma component: every state of the look as it's set up now, one variant each, for the Kalai Kit plugin */
     var setBtn = $("[data-figma-set]", insp);
     if (setBtn) setBtn.addEventListener("click", function () {
       if (!window.UGFigma || !window.UGCopy) return;
@@ -649,7 +649,7 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
         url: location.origin + location.pathname + (free ? "#style-" : "#look-") + look, variants: variants
       });
       if (!svg) { UGCopy.say("Could not draw " + L.name + " for Figma"); return; }
-      UGCopy.copy(svg, function () { UGCopy.flash(setBtn); UGCopy.say("Copied " + L.name + " with " + variants.length + " states · paste into the UI Gallery plugin"); });
+      UGCopy.copy(svg, function () { UGCopy.flash(setBtn); UGCopy.say("Copied " + L.name + " with " + variants.length + " states · paste into the Kalai Kit plugin"); });
     });
     /* live code under the canvas: always exactly what the copy buttons copy */
     var codeEl = $("[data-insp-code]", insp), ctabs = $$(".insp__tabs [role=tab]", insp), lang = "html", codeCopy = $("[data-insp-copy]", insp);

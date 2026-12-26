@@ -110,7 +110,7 @@ def tailwind_preset(t):
     def group(prefix, key):
         r = [f'        {json.dumps(n[len(prefix):])}: "var(--{n}, {t["light"][n]})",' for n in t["names"] if n.startswith(prefix) and t["type"][n] in ("dimension", "shadow")]
         return f"      {key}: {{\n" + "\n".join(r) + "\n      },\n" if r else ""
-    return ("/* UI Gallery tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.\n"
+    return ("/* Kalai Kit tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.\n"
             "   module.exports = { presets: [require(\"ui-gallery-css/tailwind.preset.js\")] } */\n"
             "module.exports = {\n  theme: {\n    extend: {\n      colors: {\n" + "\n".join(rows) + "\n      },\n"
             + group("radius-", "borderRadius") + group("text-", "fontSize") + group("shadow-", "boxShadow") + "    },\n  },\n};\n")
@@ -119,7 +119,7 @@ def tailwind_preset(t):
 def tailwind_theme(t):
     """Tailwind v4: the same tokens as @theme colours. @import it after tailwindcss and tokens.css."""
     rows = [f"  --color-{n}: var(--{n}, {t['light'][n]});" for n in t["names"] if t["type"].get(n, "color") == "color"]
-    return ("/* UI Gallery tokens for Tailwind v4: @import \"tailwindcss\"; @import \"./tokens.css\"; @import \"./tailwind.css\";\n"
+    return ("/* Kalai Kit tokens for Tailwind v4: @import \"tailwindcss\"; @import \"./tokens.css\"; @import \"./tailwind.css\";\n"
             "   Gives bg-accent, text-muted, border-line and the rest; dark mode follows tokens.css. */\n"
             "@theme inline {\n" + "\n".join(rows) + "\n}\n"
             "/* Corners, type sizes and shadows use Tailwind's own names (rounded-md, text-sm, shadow-lg). tokens.css sets the\n"
@@ -129,7 +129,7 @@ def tailwind_theme(t):
 
 def public_css(t):
     """tokens.css for people who copy the styles: light by default, dark from the OS or data-theme."""
-    return f"""/* UI Gallery tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
+    return f"""/* Kalai Kit tokens. Generated from tokens/*.json by tools/tokens.py; edit those, not this.
    Light by default; dark follows the system, or set data-theme="light" | "dark" on <html>. */
 :root {{
 {declarations(t["light"])}

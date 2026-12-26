@@ -1,4 +1,4 @@
-/* UI Gallery · coachmark.js · coachmarks and short product tours. MIT, no dependencies. Optional: without it a tip is
+/* Kalai Kit · coachmark.js · coachmarks and short product tours. MIT, no dependencies. Optional: without it a tip is
    a non-modal <dialog open> whose Skip tour, Done and Got it are submit buttons of a method="dialog" form, so they
    close it. Works by event delegation on any [data-ug="coachmark"] root, so tours added later need no setup.
    No page-wide keys: Esc acts only while focus is inside a tip.

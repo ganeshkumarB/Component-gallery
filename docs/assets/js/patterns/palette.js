@@ -1,4 +1,4 @@
-/* UI Gallery · palette.js · a command palette: a <dialog> with a combobox and a grouped listbox (the WAI-ARIA APG
+/* Kalai Kit · palette.js · a command palette: a <dialog> with a combobox and a grouped listbox (the WAI-ARIA APG
    combobox pattern, focus in the field, aria-activedescendant on the result). MIT, no dependencies.
    Mark the dialog with data-ug="palette". Typing filters the results and underlines the match with <mark>; ↑ ↓ move
    the active result (and scroll it into view), Home and End jump, Enter or a click opens it. Esc clears the query

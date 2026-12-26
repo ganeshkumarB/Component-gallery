@@ -1,4 +1,4 @@
-/* UI Gallery · calendar.js · keyboard and busy days for data-ug="calendar" (WAI-ARIA APG grid pattern). MIT, no dependencies.
+/* Kalai Kit · calendar.js · keyboard and busy days for data-ug="calendar" (WAI-ARIA APG grid pattern). MIT, no dependencies.
    The markup: a role="grid" (a table for the month, a row of day columns for the week) whose days are cells with the
    class {look}__day, each holding a date button ({look}__date, data-date="YYYY-MM-DD") and its events (buttons or links,
    {look}__event). A busy day ends with a {look}__more button (aria-expanded, aria-controls on the day's list).

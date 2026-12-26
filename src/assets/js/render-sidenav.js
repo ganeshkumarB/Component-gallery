@@ -1,4 +1,4 @@
-/* UI Gallery · render-sidenav.js · the side navigation, rendered in the browser for the Inspector.
+/* Kalai Kit · render-sidenav.js · the side navigation, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_sidenav_model.py; the data (base, icons, parts)
    comes from that file through the page. tools/check.py runs both over every look, size, state, content case,
    edge case and part combination and fails the build if one character differs. */

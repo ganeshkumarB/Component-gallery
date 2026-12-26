@@ -1,4 +1,4 @@
-/* UI Gallery · form.js · form sections: unsaved changes and the error summary. MIT, no dependencies.
+/* Kalai Kit · form.js · form sections: unsaved changes and the error summary. MIT, no dependencies.
    Works by event delegation, so sections added later need no setup. Everything is scoped to the form an
    event comes from, so many sections can share a page.
    - A <form data-ug="form"> compares its fields with the values it loaded with. When one differs, the form

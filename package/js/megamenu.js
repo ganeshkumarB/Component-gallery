@@ -1,4 +1,4 @@
-/* UI Gallery · megamenu.js · the panels of a mega menu: a disclosure navigation, not a menu. MIT, no dependencies.
+/* Kalai Kit · megamenu.js · the panels of a mega menu: a disclosure navigation, not a menu. MIT, no dependencies.
    Mark the <nav> with data-ug="megamenu". Class names are yours: the script reads the structure, not the names.
 
    The markup works alone. Each top item with a panel is a native <details name="…"> holding a <summary> and one

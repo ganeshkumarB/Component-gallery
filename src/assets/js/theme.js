@@ -1,4 +1,4 @@
-/* UI Gallery · theme panel. Restyles every preview through the design tokens: accent (with the text colour
+/* Kalai Kit · theme panel. Restyles every preview through the design tokens: accent (with the text colour
    on it picked for contrast, and a dark-mode shade derived from it), light or dark, density, corners, font and
    direction. Kept per browser; exports a tokens.css with the chosen values. */
 (function () {
@@ -267,7 +267,7 @@
 
   /* ---- export */
   function tokensCss(t) {
-    var p = palette(), out = ["/* UI Gallery tokens with your theme. Light by default; dark follows the system, or set data-theme on <html>. */"];
+    var p = palette(), out = ["/* Kalai Kit tokens with your theme. Light by default; dark follows the system, or set data-theme on <html>. */"];
     function block(mode) { var v = Object.assign({}, t[mode], p[mode], ramp(p[mode].accent), { density: +state.density, rounding: +state.rounding }); return Object.keys(v).map(function (k) { return "  --" + k + ": " + v[k] + ";"; }).join("\n"); }
     out.push(":root {\n" + block("light") + "\n  color-scheme: light;\n}");
     out.push('@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n' + block("dark").replace(/^/gm, "  ") + "\n    color-scheme: dark;\n  }\n}");

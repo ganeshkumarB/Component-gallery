@@ -681,6 +681,56 @@ const CASES = {
     return out;
   },
 
+  // 0.48.1: a button's words stay readable (4.5:1) while it is hovered and while it is pressed, in light and dark, in every tone.
+  // A general `.x__btn:hover` that outranks `.x__btn--primary` leaves white words on a pale fill, and black mixed into a fill
+  // that carries dark words does the same in dark mode; neither shows at rest. The browser holds the state (forcePseudoState).
+  // Left out, because their own colour is not what is behind the words: a fill drawn by ::before or ::after, an image, a
+  // see-through colour. Disabled controls are exempt in WCAG.
+  async "pressed-contrast"(pg0, b) {
+    const out = [], lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4, L = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+    const ratio = (a, z) => { const [x, y] = [L(a), L(z)].sort((p, q) => q - p); return (x + .05) / (y + .05); }, bad = {}, seen = {};
+    for (const theme of String(A.themes || "light,dark").split(",")) {
+      const pg = await b.page({ w: 1280, h: 900, theme });
+      try {
+        await pg.S("DOM.enable"); await pg.S("CSS.enable");
+        for (const slug of SLUGS()) {
+          await pg.goto(BASE + "_host/blank.html", 30);
+          await pg.evaluate(`(() => { document.documentElement.classList.toggle("dark", ${theme === "dark"}); const st = document.createElement("style"); st.id = "pc"; document.head.append(st);
+            const v = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), px = x => { v.clearRect(0, 0, 1, 1); v.fillStyle = x; v.fillRect(0, 0, 1, 1); return [...v.getImageData(0, 0, 1, 1).data]; };
+            window.__pc = i => { const e = document.querySelector('[data-pc="' + i + '"]'), c = getComputedStyle(e), over = ["::before", "::after"].some(p => { const q = getComputedStyle(e, p); return q.content !== "none" && q.display !== "none" && (q.backgroundImage !== "none" || px(q.backgroundColor)[3] > 0) && q.position === "absolute" && parseFloat(q.width) >= e.clientWidth * .9 && parseFloat(q.height) >= e.clientHeight * .9; });
+              // the words may sit in a child: its ink on the control's fill, unless something between them paints its own
+              const w = document.createTreeWalker(e, 4); let t = null, own = false; while (w.nextNode()) { const q = w.currentNode.parentElement; if (w.currentNode.data.trim() && q.getClientRects().length && q.offsetWidth > 1 && getComputedStyle(q).opacity === "1") { t = q; break; } }
+              for (let q = t; q && q !== e; q = q.parentElement) { const z = getComputedStyle(q); if (z.backgroundImage !== "none" || px(z.backgroundColor)[3] > 0) own = true; }
+              return { fg: px(getComputedStyle(t || e).color), bg: px(c.backgroundColor), skip: !t || own || over || c.backgroundImage !== "none", cls: String(e.className).split(" ").pop(), text: e.textContent.trim().replace(/\\s+/g, " ").slice(0, 24) }; }; })()`);
+          bad[slug] ??= []; seen[slug] ??= 0;
+          for (const [id, s] of Object.entries(data(slug).styles)) {
+            const root = (s.html.match(/class="([\w-]+)/) || [])[1] || "", tones = root && s.css.includes(`.${root}--danger `) ? ["", "tone"] : [""];
+            for (const tone of tones) {
+              const n = await pg.evaluate(`(() => { document.getElementById("pc").textContent = ${JSON.stringify(s.css)} + " *, *::before, *::after { transition: none !important; animation: none !important }";
+                const h = document.getElementById("host"), kinds = new Set(); h.innerHTML = ${JSON.stringify(s.html)}; ${tone ? `h.querySelector(".${root}").classList.toggle("${root}--danger");` : ""}
+                h.querySelectorAll("dialog").forEach(e => e.setAttribute("open", "")); h.querySelectorAll("[popover]").forEach(e => e.removeAttribute("popover")); let i = 0;
+                h.querySelectorAll("button:not(:disabled):not([aria-disabled='true']), a[href]:not([aria-disabled='true'])").forEach(e => { if (!e.getClientRects().length || !e.textContent.trim()) return;
+                  const k = e.className + ["aria-current", "aria-pressed", "aria-selected", "aria-checked"].map(a => e.getAttribute(a)).join(); if (kinds.has(k)) return; kinds.add(k); e.setAttribute("data-pc", i++); }); return i; })()`);
+              if (!n) continue;
+              const { result: { root: doc } } = await pg.S("DOM.getDocument", { depth: 0 });
+              for (let i = 0; i < n; i++) {
+                const { result: { nodeId } } = await pg.S("DOM.querySelector", { nodeId: doc.nodeId, selector: `[data-pc="${i}"]` });
+                for (const f of [["hover"], ["active"], ["hover", "active"]]) {
+                  await pg.S("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: f }); const c = await pg.evaluate(`__pc(${i})`);
+                  if (c.skip || c.bg[3] < 255 || c.fg[3] < 255) continue;
+                  seen[slug]++; const r = ratio(c.fg, c.bg); if (r < 4.5) bad[slug].push(`${id} .${c.cls} "${c.text}" ${theme} ${f.join("+")} ${r.toFixed(2)}`);
+                }
+                await pg.S("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
+              }
+            }
+          }
+        }
+      } finally { await pg.close(); }
+    }
+    for (const slug of SLUGS()) out.push({ look: slug, pass: !bad[slug].length, detail: bad[slug].length ? bad[slug].length + " under 4.5: " + bad[slug].slice(0, 6).join("; ") : seen[slug] + " states measured" });
+    return out;
+  },
+
   // FG-26: pattern scripts on a host page. A gallery script must not search the whole page each time the host app adds
   // something, must still set up a component the app adds later, and must leave keys and values to what owns them.
   async "script-robustness"(pg) {

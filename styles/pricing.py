@@ -105,6 +105,7 @@ PATTERNS.append(dict(
 .{c}__btn:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); }}
 .{c}__btn--primary {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }}
 .{c}__btn--primary:hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }}
+.{c}__btn--primary:active {{ background: color-mix(in srgb, var(--accent, #2f62e8) 76%, var(--fg, #111318)); }}
 .{c}__btn:focus-visible {{ {_RING} }}
 @media (prefers-reduced-motion: reduce) {{ .{c}__btn {{ transition: none; }} }}
 @media (forced-colors: active) {{ .{c}__btn {{ border-color: ButtonText; }} }}''',

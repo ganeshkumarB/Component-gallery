@@ -790,7 +790,10 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   if ($(".edges .edge__demo[data-pending]")) {
     if (window.__ugAllStates || !("IntersectionObserver" in window)) drawPending();
     else {
-      eio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) drawEdge(en.target); }); }, { rootMargin: "900px 0px" });
+      /* an empty row is short, so several count as near at once: each is measured again after the one above it has grown,
+         and one pushed out of reach waits until it comes back (the observer reports it again) */
+      var AHEAD = 900, near = function (li) { var r = li.getBoundingClientRect(); return r.bottom >= -AHEAD && r.top <= window.innerHeight + AHEAD; };
+      eio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && near(en.target)) drawEdge(en.target); }); }, { rootMargin: AHEAD + "px 0px" });
       edgeItems().forEach(function (li) { var cv = $(".edge__demo", li); if (cv && cv.dataset.pending !== undefined) eio.observe(li); });
     }
     window.addEventListener("beforeprint", drawPending);

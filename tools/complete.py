@@ -417,25 +417,32 @@ def page(comp, comps, B):
     back_row = (f'<div class="insp-back" data-sel-row hidden><a class="insp-back__link" href="#looks" data-insp-back>{ico("arrow", "ico ico--back")}<span>All styles</span></a>'
                 f'<span class="insp-back__hint">Esc</span><span class="insp-back__sel"><b data-sel-name></b><span data-sel-fam></span></span>'
                 f'<button class="insp-back__side" type="button" data-side-toggle aria-expanded="true" aria-controls="ug-side">{ico("rows")}<span data-side-label>Hide component list</span></button></div>')
+    CODE_MORE = [("tsx", "React TS"), ("vue", "Vue"), ("svelte", "Svelte"), ("angular", "Angular"), ("wc", "Web component"), ("prompt", "AI prompt"), ("embed", "Embed"), ("changes", "Changes")]
+    ptab = lambda k, n, on=False: (f'<button type="button" role="tab" id="insp-pt-{k}" aria-controls="insp-pp-{k}" aria-selected="{"true" if on else "false"}" data-ptab="{k}"{"" if on else ' tabindex="-1"'}>{n}</button>')
+    pane = lambda k: f'<div class="insp__pp" role="tabpanel" id="insp-pp-{k}" aria-labelledby="insp-pt-{k}" data-pp="{k}">'
     inspector = f'''<div class="insp{" insp--inline" if getattr(M, "INLINE", False) else ""}" data-insp>
       <div class="insp__work">
         <div class="insp__bar">
           <h3 class="insp__name" tabindex="-1" data-insp-title><b data-insp-name>{esc(outline["name"])}</b><span class="insp__sr" data-insp-kind> look</span><span data-insp-fam hidden>{esc(outline["family"])}</span></h3>
+          <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{outline["id"]}" data-name="{esc(outline["name"])}" aria-pressed="false" data-label="Save %s to your collection" aria-label="Save {esc(outline["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
           <div class="insp__view">
-            <div class="seg" role="group" aria-label="Canvas theme">{seg("data-canvas-theme", [("light", "Light"), ("dark", "Dark")], "")}</div>
-            <div class="seg" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
-            <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
-            <label class="insp__pair"><span>Compare with</span><select class="insp__select" data-pair><option value="">Nothing</option></select></label>
-            <div class="seg" data-compare-wrap hidden><button type="button" data-compare aria-pressed="false" title="Drag to compare the gallery's own theme with yours">Before and after</button></div>
-          </div>
-          <div class="insp__act">
-            <button class="act" type="button" data-copy="html" data-for="insp-{outline["id"]}" data-label="Copy HTML of %s" aria-label="Copy HTML of {esc(outline["name"])}">{ico("copy")}<span>HTML</span></button>
-            <button class="act" type="button" data-copy="css" data-for="insp-{outline["id"]}" data-label="Copy CSS of %s" aria-label="Copy CSS of {esc(outline["name"])}">{ico("copy")}<span>CSS</span></button>
-            <button class="act act--figma" type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma</span></button>
-            <button class="act act--figma" type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Component</span></button>
-            <button class="act" type="button" data-insp-link data-label="Copy a link to %s as set up" aria-label="Copy a link to {esc(outline["name"])} as set up" title="A link that reopens this style with its state, words and canvas">{ico("link")}<span>Link</span></button>
             <button class="act act--replay" type="button" data-insp-replay aria-label="Replay the motion" title="Play the motion again" hidden>{ico("replay")}<span>Replay</span></button>
-            <button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{outline["id"]}" data-name="{esc(outline["name"])}" aria-pressed="false" data-label="Save %s to your collection" aria-label="Save {esc(outline["name"])} to your collection" title="Save to your collection">{ico("star")}</button>
+            <div class="seg seg--ico" role="group" aria-label="Canvas theme"><button type="button" data-canvas-theme="light" aria-pressed="false" aria-label="Light canvas" title="Light canvas">{ico("sun")}</button><button type="button" data-canvas-theme="dark" aria-pressed="false" aria-label="Dark canvas" title="Dark canvas">{ico("moon")}</button></div>
+            <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
+            <details class="imenu imenu--view" data-menu><summary class="act" title="View">{ico("sliders")}<span>View</span>{ico("down", "ico imenu__chev")}</summary>
+              <div class="imenu__pop">
+                <p class="imenu__h">{esc(getattr(M, "WIDTH_LABEL", "Field width"))}</p>
+                <div class="seg seg--fill" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
+                <label class="insp__pair"><span>Compare with</span><select class="insp__select" data-pair><option value="">Nothing</option></select></label>
+                <div class="seg" data-compare-wrap hidden><button type="button" data-compare aria-pressed="false" title="Drag to compare the gallery's own theme with yours">Before and after</button></div>
+                <p class="imenu__hint">Close the device preview to use these.</p>
+              </div></details>
+            <details class="imenu" data-menu><summary class="act" title="Export">{ico("export")}<span>Export</span>{ico("down", "ico imenu__chev")}</summary>
+              <div class="imenu__pop">
+                <button class="imenu__it" data-menu-pick type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma layers</span></button>
+                <button class="imenu__it" data-menu-pick type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Figma component, every state</span></button>
+                <button class="imenu__it" data-menu-pick type="button" data-insp-link data-label="Copy a link to %s as set up" aria-label="Copy a link to {esc(outline["name"])} as set up" title="A link that reopens this style with its state, words and canvas">{ico("link")}<span>Link to this setup</span></button>
+              </div></details>
           </div>
         </div>
         <div class="insp__canvas canvas" data-width="default">
@@ -450,15 +457,17 @@ def page(comp, comps, B):
               <button type="button" role="tab" id="insp-tab-css" aria-selected="false" aria-controls="insp-code" data-lang="css" tabindex="-1">CSS</button>
               <button type="button" role="tab" id="insp-tab-tailwind" aria-selected="false" aria-controls="insp-code" data-lang="tailwind" tabindex="-1">Tailwind</button>
               <button type="button" role="tab" id="insp-tab-react" aria-selected="false" aria-controls="insp-code" data-lang="react" tabindex="-1">React</button>
-              <button type="button" role="tab" id="insp-tab-tsx" aria-selected="false" aria-controls="insp-code" data-lang="tsx" tabindex="-1">React TS</button>
-              <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1">Vue</button>
-              <button type="button" role="tab" id="insp-tab-svelte" aria-selected="false" aria-controls="insp-code" data-lang="svelte" tabindex="-1">Svelte</button>
-              <button type="button" role="tab" id="insp-tab-angular" aria-selected="false" aria-controls="insp-code" data-lang="angular" tabindex="-1">Angular</button>
-              <button type="button" role="tab" id="insp-tab-wc" aria-selected="false" aria-controls="insp-code" data-lang="wc" tabindex="-1">Web component</button>
-              <button type="button" role="tab" id="insp-tab-prompt" aria-selected="false" aria-controls="insp-code" data-lang="prompt" tabindex="-1">Prompt</button>
-              <button type="button" role="tab" id="insp-tab-embed" aria-selected="false" aria-controls="insp-code" data-lang="embed" tabindex="-1">Embed</button>
-              <button type="button" role="tab" id="insp-tab-changes" aria-selected="false" aria-controls="insp-code" data-lang="changes" tabindex="-1">Changes</button>
+              <button type="button" role="tab" id="insp-tab-tsx" aria-selected="false" aria-controls="insp-code" data-lang="tsx" tabindex="-1" hidden>React TS</button>
+              <button type="button" role="tab" id="insp-tab-vue" aria-selected="false" aria-controls="insp-code" data-lang="vue" tabindex="-1" hidden>Vue</button>
+              <button type="button" role="tab" id="insp-tab-svelte" aria-selected="false" aria-controls="insp-code" data-lang="svelte" tabindex="-1" hidden>Svelte</button>
+              <button type="button" role="tab" id="insp-tab-angular" aria-selected="false" aria-controls="insp-code" data-lang="angular" tabindex="-1" hidden>Angular</button>
+              <button type="button" role="tab" id="insp-tab-wc" aria-selected="false" aria-controls="insp-code" data-lang="wc" tabindex="-1" hidden>Web component</button>
+              <button type="button" role="tab" id="insp-tab-prompt" aria-selected="false" aria-controls="insp-code" data-lang="prompt" tabindex="-1" hidden>Prompt</button>
+              <button type="button" role="tab" id="insp-tab-embed" aria-selected="false" aria-controls="insp-code" data-lang="embed" tabindex="-1" hidden>Embed</button>
+              <button type="button" role="tab" id="insp-tab-changes" aria-selected="false" aria-controls="insp-code" data-lang="changes" tabindex="-1" hidden>Changes</button>
             </div>
+            <details class="imenu imenu--left" data-menu><summary class="act act--bare"><span>More<span class="sr"> formats</span></span>{ico("down", "ico imenu__chev")}</summary>
+              <div class="imenu__pop imenu__pop--two">{"".join(f'<button class="imenu__it" type="button" data-menu-pick data-lang-pick="{k}">{n}</button>' for k, n in CODE_MORE)}</div></details>
             {js_note}
             <button class="act" type="button" data-insp-copy aria-label="Copy the code shown">{ico("copy")}<span>Copy</span></button>
           </div>
@@ -468,24 +477,35 @@ def page(comp, comps, B):
       </div>
       <div class="insp__panel">
         <input type="hidden" name="insp-look" value="{outline["id"]}">  <!-- the look comes from the card opened in the grid -->
+        <div class="insp__ptabs" role="tablist" aria-label="Settings" data-ptabs>{ptab("setup", "Setup", True)}{ptab("text", "Text")}{ptab("tweak", "Tweak")}{ptab("checks", 'Checks<span class="insp__flag" data-pt-flag hidden><span class="sr"> (fails AA)</span></span>')}</div>
+        <span class="sr" role="status" data-pt-say></span>
+        {pane("setup")}
         <div class="insp__sec insp__about" data-insp-free hidden><p class="insp__h">About</p>
           <p class="insp__what" data-insp-about></p>
           <p class="insp__tags"><span class="tag" data-insp-set></span><span class="tag" data-insp-js></span></p></div>
         {"".join(control(k) for k in controls)}
         <div class="insp__sec" data-insp-model><label class="insp__h" for="insp-content">Content</label>
           <select id="insp-content" class="insp__select"><option value="">Plain</option>{"".join(f'<option value="{x["id"]}">{esc(x["name"])}</option>' for x in inspect_content)}</select></div>
-        <fieldset class="insp__sec insp__play" data-insp-text><legend>Your text</legend>
+        <fieldset class="insp__sec" data-insp-model><legend>Parts</legend>
+          <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
+          {"".join(switch(p) for p in M.PARTS)}
+        </fieldset>
+        <div class="insp__sec" data-insp-free data-insp-varsec hidden><p class="insp__h">Theme variables</p>
+          <p class="insp__vars" data-insp-vars></p>
+          <p class="insp__hint">Optional. Each one has a fallback in the CSS.</p></div>
+        </div>
+        {pane("text")}
+        <fieldset class="insp__sec insp__play" data-insp-text><legend class="sr">Text</legend>
           <div class="insp__fields" data-insp-fields></div>
           <div class="insp__fld" data-insp-iconrow hidden><label for="insp-icon">Main icon</label>
             <select id="insp-icon" class="insp__select" data-insp-icon><option value="">As designed</option><option value="none">None</option><option value="plus">Plus</option><option value="check">Check</option><option value="arrow">Arrow</option><option value="download">Download</option><option value="trash">Trash</option><option value="star">Star</option></select></div>
           <p class="insp__hint">Every code tab and Figma copy what you type.</p>
           <button class="act" type="button" data-insp-reset hidden>Reset text and icon</button>
         </fieldset>
-        <fieldset class="insp__sec" data-insp-model><legend>Parts</legend>
-          <label class="sw sw--locked"><input type="checkbox" checked disabled><span class="sw__track" aria-hidden="true"></span><span>{esc(locked_name)} <small>{esc(locked_note)}</small></span></label>
-          {"".join(switch(p) for p in M.PARTS)}
-        </fieldset>
-        <fieldset class="insp__sec twk" data-tweak><legend>Tweak</legend>
+        </div>
+        {pane("tweak")}
+        <fieldset class="insp__sec twk" data-tweak><legend class="sr">Tweak</legend>
+          <p class="insp__h">Accent</p>
           <div class="twk__sws" role="group" aria-label="Accent"><button type="button" class="twk__sw twk__sw--none" data-twk-accent="" aria-pressed="true" aria-label="As themed" title="As themed"></button><button type="button" class="twk__sw" data-twk-accent="#2f62e8" aria-pressed="false" aria-label="Blue" title="Blue" style="--sw:#2f62e8"></button><button type="button" class="twk__sw" data-twk-accent="#111318" aria-pressed="false" aria-label="Ink" title="Ink" style="--sw:#111318"></button><button type="button" class="twk__sw" data-twk-accent="#0f766e" aria-pressed="false" aria-label="Teal" title="Teal" style="--sw:#0f766e"></button><button type="button" class="twk__sw" data-twk-accent="#0a7a36" aria-pressed="false" aria-label="Green" title="Green" style="--sw:#0a7a36"></button><button type="button" class="twk__sw" data-twk-accent="#a8431d" aria-pressed="false" aria-label="Rust" title="Rust" style="--sw:#a8431d"></button><button type="button" class="twk__sw" data-twk-accent="#be123c" aria-pressed="false" aria-label="Rose" title="Rose" style="--sw:#be123c"></button><label class="twk__sw twk__sw--pick" title="Pick a colour"><input type="color" data-twk-custom value="#2f62e8" aria-label="Custom accent"></label></div>
           <div class="twk__row"><label class="twk__lab" for="twk-round">Corners</label><input id="twk-round" class="twk__range" type="range" min="0" max="2" step="0.25" value="1" data-twk-round><output class="twk__out" for="twk-round" data-twk-round-out>1×</output></div>
           <div class="twk__row"><label class="twk__lab" for="twk-scale">Scale</label><input id="twk-scale" class="twk__range" type="range" min="0.8" max="1.3" step="0.05" value="1" data-twk-scale><output class="twk__out" for="twk-scale" data-twk-scale-out>100%</output></div>
@@ -493,12 +513,12 @@ def page(comp, comps, B):
           <p class="twk__warn" data-twk-warn role="status" hidden></p>
           <button class="act" type="button" data-twk-reset hidden>Reset tweaks</button>
         </fieldset>
-        <div class="insp__sec axl" data-ax-live data-ax-state="ok"><p class="insp__h">Accessibility <span class="axl__sum" data-ax-sum role="status"></span></p>
+        </div>
+        {pane("checks")}
+        <div class="insp__sec axl" data-ax-live data-ax-state="ok"><p class="insp__h">Accessibility<span class="axl__sum" data-ax-sum></span></p>
           <dl class="axl__rows" data-ax-rows></dl>
           <p class="insp__hint">Measured on the style as drawn now: this theme, state and your tweaks. WCAG 2.2 AA. <a href="#a11y">What the build checks</a>.</p></div>
-        <div class="insp__sec" data-insp-free data-insp-varsec hidden><p class="insp__h">Theme variables</p>
-          <p class="insp__vars" data-insp-vars></p>
-          <p class="insp__hint">Optional. Each one has a fallback in the CSS.</p></div>
+        </div>
       </div>
     </div>'''
 

@@ -135,6 +135,7 @@ ICO = {
     "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
     "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
+    "export": '<path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M4 11v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/>',
     "down": '<path d="m5 8 5 5 5-5"/>',
     "eye": '<path d="M1.8 10S5 4.5 10 4.5 18.2 10 18.2 10 15 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/>',
     # the accessibility marks on a card (tools/a11y.py) and the Inspector's device preview

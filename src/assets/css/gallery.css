@@ -2688,3 +2688,29 @@ html { scrollbar-gutter: stable; }
 .axl__row dd { grid-column: 2; margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
 .axl__list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; color: var(--fg); font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) { .axl__row::before { forced-color-adjust: none; background: CanvasText; color: Canvas; } .axl__sum { box-shadow: none; border: 1px solid CanvasText; } }
+
+/* Backgrounds page (tools/backgrounds.py): live grounds with a line of sample text, two to a row where there is room */
+.bgx__bar { margin-bottom: 32px; }
+.bgx__ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bgx__ctl .act, .bgx__act .act { height: 36px; padding: 0 12px; border-color: var(--kt-line-2); border-radius: 10px; background: var(--kt-panel); color: var(--kt-ink); font-size: 13px; }
+.bgx__ctl .act:hover, .bgx__act .act:hover { background: var(--kt-panel-2); }
+.bgx__ctl .act:disabled { opacity: .5; cursor: not-allowed; }
+.bgx__ctl .seg { height: 36px; align-items: center; border-color: var(--kt-line-2); border-radius: 10px; background: var(--kt-panel); }
+.bgx__ctl .seg button { height: 30px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
+.bgx__set + .bgx__set { margin-top: 64px; }
+.bgx__set-h { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; color: var(--kt-ink); font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
+.bgx__set-p { margin: 0 0 24px; max-width: 60ch; color: var(--kt-mut); }
+.bgx__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 40px 24px; margin: 0; padding: 0; list-style: none; }
+.bgx { display: grid; gap: 14px; min-width: 0; scroll-margin-top: 24px; }
+.bgx__view { border: 1px solid var(--kt-line); border-radius: var(--kt-r); overflow: hidden; }
+.bgx__view .mesh { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 24px; }
+.bgx__view .mesh[data-bg-off] .mesh__l { animation-play-state: paused; }
+.bgx__copy { text-align: center; }
+.bgx__h { margin: 0 0 6px; font-size: clamp(22px, 2.4vw, 30px); font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
+.bgx__p { margin: 0; font-size: 14px; }
+.bgx__body { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.bgx__name { margin: 0 0 2px; color: var(--kt-ink); font-size: 15px; font-weight: 600; }
+.bgx__blurb { margin: 0; max-width: 46ch; color: var(--kt-mut); font-size: 13.5px; line-height: 1.5; }
+.bgx__act { display: flex; flex: none; gap: 6px; }
+.bgx:target .bgx__view { outline: 2px solid var(--ug-accent); outline-offset: 3px; }
+@media (max-width: 560px) { .bgx__body { flex-direction: column; } .bgx__act .act { height: 44px; padding: 0 16px; } .bgx__ctl .act, .bgx__ctl .seg { height: 44px; } .bgx__ctl .seg button { height: 38px; } }

@@ -7,15 +7,24 @@ only thing written here, and it reads the same tokens as the looks."""
 
 import html as H
 
+import tpl
+import tpl.kit
+
 # The templates link to each other; anything else stays on the page (no 404 when one is opened alone).
 APP_NAV = [
     {"label": "", "items": [
         {"icon": "home", "text": "Dashboard", "href": "dashboard.html"},
         {"icon": "inbox", "text": "Messages", "href": "chat.html", "count": 3},
-        {"icon": "reports", "text": "Invoices", "href": "records.html", "count": 5},
+        {"icon": "tasks", "text": "Approvals", "href": "approvals.html"},
+    ]},
+    {"label": "Work", "items": [
+        {"icon": "doc", "text": "Invoices", "href": "records.html"},
+        {"icon": "plan", "text": "Planning", "href": "planning.html"},
+        {"icon": "projects", "text": "Files", "href": "files.html"},
     ]},
     {"label": "Workspace", "items": [
-        {"icon": "customers", "text": "Members", "href": "#members"},
+        {"icon": "customers", "text": "Team", "href": "team.html"},
+        {"icon": "card", "text": "Billing", "href": "billing.html"},
         {"icon": "settings", "text": "Settings", "href": "settings.html"},
     ]},
 ]
@@ -23,9 +32,13 @@ APP_NAV = [
 TAB_NAV = [
     {"icon": "home", "text": "Dashboard", "href": "dashboard.html"},
     {"icon": "inbox", "text": "Messages", "href": "chat.html", "count": 3, "unit": "unread"},
-    {"icon": "reports", "text": "Invoices", "href": "records.html", "count": 5, "unit": "due"},
+    {"icon": "doc", "text": "Invoices", "href": "records.html"},
     {"icon": "settings", "text": "Settings", "href": "settings.html"},
 ]
+# three icons the side navigation doesn't carry itself
+NAV_ICONS = {"doc": '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/>',
+             "plan": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+             "card": '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'}
 
 LAYOUT_CSS = """/* Page layout. The components above are the gallery's looks; only this part is the template's. */
 *, *::before, *::after { box-sizing: border-box; }
@@ -85,16 +98,20 @@ def make(comps, tokens_css, script_src):
     """[(template dict, html file text)]. comps: slug → component (with model); script_src(file) → JS text."""
     n = [0]
 
-    def look(slug, look_id, parts=(), **m):
+    for k, v in NAV_ICONS.items():
+        comps["sidenav"]["model"].ICONS.setdefault(k, v)
+        comps["bottomnav"]["model"].ICONS.setdefault(k, v)
+
+    def look(slug, look_id, parts=(), uid=None, **m):
         M = comps[slug]["model"]
         L = next(x for x in M.LOOKS if x["id"] == look_id)
         n[0] += 1
         used.append((slug, look_id))
-        return M.render(L, {**M.compose(None, None, list(parts), {}), **m}, f"t{n[0]}-{slug}")
+        return M.render(L, {**M.compose(None, None, list(parts), {}), **m}, uid or f"t{n[0]}-{slug}")
 
     look.model = lambda slug: comps[slug]["model"]
     out = []
-    for t in TEMPLATES:
+    for t in FILES:
         used = []
         body = t["body"](look)
         css, seen, scripts = [tokens_css.strip()], set(), []
@@ -108,6 +125,8 @@ def make(comps, tokens_css, script_src):
             if js and js not in scripts:
                 scripts.append(js)
         css.append(LAYOUT_CSS.strip())
+        if t.get("flow"):
+            css.append(tpl.kit.text("flow.css").strip())
         if t.get("css"):
             css.append(t["css"].strip())
         doc = f"""<!DOCTYPE html>
@@ -124,7 +143,7 @@ def make(comps, tokens_css, script_src):
 {THEME_LINE}</head>
 <body>
 {body}
-{f"<script>{chr(10)}{t['script'].strip()}{chr(10)}</script>{chr(10)}" if t.get("script") else ""}{"".join(f"<script>{chr(10)}{script_src(f)}{chr(10)}</script>{chr(10)}" for f in scripts)}</body>
+{f"<script>{chr(10)}{t['script'].strip()}{chr(10)}</script>{chr(10)}" if t.get("script") and not t.get("flow") else ""}{"".join(f"<script>{chr(10)}{script_src(f)}{chr(10)}</script>{chr(10)}" for f in scripts)}{f"<script>{chr(10)}{tpl.kit.text('flow.js').strip()}{chr(10)}</script>{chr(10)}<script>{chr(10)}{t['script'].strip()}{chr(10)}</script>{chr(10)}" if t.get("flow") else ""}</body>
 </html>
 """
         uses = []
@@ -145,138 +164,6 @@ def app(look, current, main):
 {main}
 <div class="tpl-tabs">{tabs}</div>
 </div>"""
-
-
-# A form that has nowhere to go yet says so, instead of leaving the page or claiming it saved.
-FORM_JS = """/* This template has no server: its forms say so. Give the form your own action and remove this. */
-document.querySelectorAll("[data-tpl-form]").forEach(function (f) {
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    f.querySelector("[data-tpl-note]").textContent = "This template isn't connected to a server, so nothing was sent.";
-  });
-});"""
-
-
-def settings(look):
-    name = look("input", "outline", (), label="Workspace name", value="Field Operations", placeholder="", hint="Shown on invoices, receipts and emails to customers.")
-    url = look("input", "outline", (), label="Workspace URL", value="field-ops", placeholder="", prefix="app.example.com/", hint="Lowercase letters, numbers and dashes.")
-    owner = look("select", "outline", ("hint",), label="Billing contact", placeholder="Choose a person", hint="Gets receipts and failed-payment emails.")
-    save = look("button", "solid", (), label="Save changes", tone="accent")
-    prefs = look("settings", "aside", ("lead", "danger"), title="Preferences", lead="Saved as you change them.", action="#", sections=[
-        dict(id="notify", title="Notifications", rows=[
-            dict(name="mentions", kind="switch", label="Mentions", desc="An email when someone mentions you.", on=True),
-            dict(name="late", kind="switch", label="Late visits", desc="An alert when a crew is more than 15 minutes late.", on=True),
-            dict(name="digest", kind="switch", label="Weekly summary", desc="Last week's visits and payments, every Monday.", on=False),
-        ]),
-        dict(id="region", title="Language and region", rows=[
-            dict(name="week", kind="select", label="Week starts on", desc="Used in schedules and reports.", value="mon", options=[["mon", "Monday"], ["sun", "Sunday"], ["sat", "Saturday"]]),
-            dict(name="distance", kind="select", label="Distance", desc="Used in routes and mileage.", value="km", options=[["km", "Kilometres"], ["mi", "Miles"]]),
-        ]),
-        dict(id="security", title="Security", rows=[
-            dict(name="twostep", kind="switch", label="Two-step sign in", desc="Ask everyone for a code when they sign in.", on=True, locked=True),
-        ]),
-    ], danger=dict(id="danger", title="Delete", danger=True, rows=[
-        dict(name="delete", kind="button", label="Delete workspace", desc="Removes every visit, invoice and file for all members. This can't be undone.", act="Delete workspace…", danger=True)]))
-    ask = look("modal", "classic", ("field",), tone="danger", d_title="Delete Field Operations?", d_text="Every visit, invoice and file goes, for all 14 members. You can't undo this.",
-               d_primary="Delete workspace", field_label="Type the workspace name to confirm", field_value="", field_error="The name doesn't match. Type “Field Operations”.")
-    return app(look, "settings.html", f"""<main class="tpl-main" id="main" tabindex="-1"><div class="tpl-wrap tpl-set">
-  <header class="tpl-head"><div><h1 class="tpl-title">Settings</h1><p class="tpl-sub">Field Operations workspace</p></div></header>
-  <form class="tpl-general" action="#" method="post" data-tpl-form>
-    <h2 class="tpl-sec__h">General</h2>
-    <div class="tpl-fields">{name}{url}{owner}
-      <div class="tpl-save">{save}<p class="tpl-note" role="status" data-tpl-note></p></div>
-    </div>
-  </form>
-  {prefs}
-  <p class="tpl-note" role="status" data-delete-note></p>
-</div></main>""") + f"\n<div data-delete-dialog>{ask}</div>"
-
-
-SETTINGS_CSS = """
-/* General lines up with the panel under it: names on the left, controls on the right. */
-.tpl-set { max-width: 880px; }
-.tpl-general { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 32px; padding: 28px 0 40px; border-top: 1px solid var(--line, #e5e7eb); }
-.tpl-general .tpl-fields { max-width: none; }
-.tpl-save { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.tpl-set > [class^="set-"] { width: 100%; max-width: none; padding-top: 32px; border-top: 1px solid var(--line, #e5e7eb); }
-/* the box to type in shows its edge */
-[data-delete-dialog] input { border-color: var(--muted, #666e7b); }
-.tpl-set .set-aside__section { column-gap: 32px; }
-.tpl-set .set-aside__heading { flex: 0 0 200px; }
-.tpl-set .set-aside__rows { flex: 1 1 300px; }
-@media (max-width: 720px) { .tpl-general { grid-template-columns: minmax(0, 1fr); } .tpl-set .set-aside__heading { flex-basis: 100%; } }
-"""
-
-SETTINGS_JS = FORM_JS + """
-
-/* Preferences are kept in this browser. Send them to your server here instead. */
-(function () {
-  var KEY = "field-ops-settings", panel = document.querySelector('[data-ug="settings"]'), kept = {};
-  try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  panel.querySelectorAll("[data-name]").forEach(function (row) {
-    var c = row.querySelector('input[type="checkbox"], select'), v = kept[row.getAttribute("data-name")];
-    if (!c || c.disabled || v === undefined) return;
-    if (c.type === "checkbox") c.checked = v; else c.value = v;
-  });
-  panel.addEventListener("ug:setting", function (e) {
-    e.preventDefault();
-    kept[e.detail.name] = e.detail.value;
-    try { localStorage.setItem(KEY, JSON.stringify(kept)); e.detail.resolve(); } catch (x) { e.detail.reject(); }
-  });
-
-  /* Deleting asks first, and only a matching name gets through. */
-  var dialog = document.querySelector("[data-delete-dialog] dialog"), field = dialog.querySelector("input"), open = panel.querySelector('[data-name="delete"] button');
-  open.addEventListener("click", function () { field.value = ""; field.setCustomValidity(""); dialog.returnValue = ""; dialog.showModal(); });
-  field.addEventListener("input", function () { field.setCustomValidity(""); });
-  dialog.querySelector("form").addEventListener("submit", function (e) {
-    if (e.submitter && e.submitter.value === "cancel") return;
-    if (field.value.trim() !== "Field Operations") { e.preventDefault(); field.setCustomValidity("Type Field Operations to confirm."); field.reportValidity(); }
-  });
-  dialog.addEventListener("close", function () {
-    document.querySelector("[data-delete-note]").textContent = dialog.returnValue === "confirm" ? "This template isn't connected to a server, so nothing was deleted." : "";
-    open.focus();
-  });
-})();"""
-
-
-def sign_in(look):
-    email = look("input", "outline", (), label="Work email", value="", placeholder="you@company.com", hint="", type="email", autocomplete="email")
-    password = look("input", "outline", (), label="Password", value="", placeholder="", hint="", type="password", action="reveal", autocomplete="current-password")
-    keep = look("checkbox", "classic", (), single=True, checked=[], options=[{"value": "keep", "label": "Keep me signed in"}])
-    go = look("button", "solid", ("block",), label="Sign in", tone="accent")
-    return f"""<main class="tpl-auth">
-  <form class="tpl-card" action="#" method="post" data-tpl-form novalidate>
-    <div class="tpl-brand"><span class="tpl-mark" aria-hidden="true">FO</span>Field Operations</div>
-    <div><h1 class="tpl-title">Sign in</h1><p class="tpl-sub">Use the email your workspace invited.</p></div>
-    {email}
-    {password}
-    <div class="tpl-row">{keep}<a class="tpl-link" href="#">Forgot password?</a></div>
-    {go}
-    <p class="tpl-note" role="status" data-tpl-note></p>
-    <p class="tpl-foot">New here? <a class="tpl-link" href="#">Ask an admin for an invite</a></p>
-  </form>
-</main>"""
-
-
-def records(look):
-    new = look("button", "solid", ("icon",), label="New invoice", tone="accent", icon="plus")
-    export = look("button", "outline", (), label="Export")
-    filt = look("filter", "toolbar", ("count",), count="128 invoices")
-    table = look("table", "hairline", ("select", "sort", "actions"), caption="Invoices", caption_on=False, stack=True, rows=[
-        ["INV-2043", "Bluebird Studio", "overdue", "02 Mar 2026", "$4,980.00"],
-        ["INV-2045", "Juniper Foods", "due", "30 Mar 2026", "$2,115.00"],
-        ["INV-2041", "Northwind Traders", "paid", "12 Mar 2026", "$1,240.00"],
-        ["INV-2044", "Halcyon Health", "paid", "18 Mar 2026", "$860.00"],
-        ["INV-2046", "Meridian Labs", "paid", "21 Mar 2026", "$640.00"],
-        ["INV-2042", "Acme Logistics", "due", "28 Mar 2026", "$312.50"],
-    ])
-    pages = look("pagination", "classic", ("range",), page=1, count=128, per=6)
-    return app(look, "records.html", f"""<main class="tpl-main" id="main" tabindex="-1"><div class="tpl-wrap tpl-stack">
-  <header class="tpl-head"><div><h1 class="tpl-title">Invoices</h1><p class="tpl-sub">128 invoices · $48,920 outstanding</p></div><div class="tpl-row">{export}{new}</div></header>
-  {filt}
-  {table}
-  {pages}
-</div></main>""")
 
 
 # ------------------------------------------------------------------ dashboard
@@ -501,7 +388,18 @@ CHAT_JS = """/* Marks the open conversation, clears its new messages, and puts w
 TEMPLATES = [
     dict(id="dashboard", name="Dashboard", blurb="A day's work on one page: key figures, what needs attention, a round on a map, activity and the weather.", body=dashboard, css=DASHBOARD_CSS),
     dict(id="chat", name="Chat app", blurb="Conversations beside the open one. Send a message and it joins the thread; on a phone each takes the whole screen.", body=chat, css=CHAT_CSS, script=CHAT_JS),
-    dict(id="settings", name="Workspace settings", blurb="General details with a Save button, preferences that save as you change them, and a delete that asks first.", body=settings, css=SETTINGS_CSS, script=SETTINGS_JS),
-    dict(id="records", name="Records list", blurb="A list of records to work through: page actions, a filter bar, a selectable sortable table and pagination.", body=records, css="\n/* bigger boxes for thumbs */\n@media (max-width: 960px) { .table-hairline__check { width: 24px; height: 24px; } }\n"),
-    dict(id="sign-in", name="Sign in", blurb="A centred sign-in card: email, password with show and hide, keep me signed in, and a way in for people without an account.", body=sign_in, script=FORM_JS),
 ]
+
+
+def _files():
+    """One file for each layout of each module: the first keeps the module's own name."""
+    out = list(TEMPLATES)
+    for m in tpl.MODULES:
+        css, js = tpl.kit.text(f"{m['id']}.css"), tpl.kit.text(f"{m['id']}.js")
+        for i, (lid, lname) in enumerate(m["layouts"]):
+            out.append(dict(id=m["id"] if not i else f"{m['id']}-{lid}", name=m["name"] if not i else f"{m['name']}, {lname.lower()}", blurb=m["blurb"], module=m["id"], layout=lid,
+                            css=css, script=js, flow=True, body=lambda look, m=m, lid=lid: m["body"](look, lid, app)))
+    return out
+
+
+FILES = _files()

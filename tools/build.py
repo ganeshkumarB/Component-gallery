@@ -25,6 +25,7 @@ import rounding
 import history
 import complete
 import templates
+import tpl
 import backgrounds
 import ai_catalog
 import icons
@@ -397,7 +398,8 @@ def side_own(rel, current, own=()):
     parts = "".join(row(*o) for o in own)
     if current in ("templates", "icons"):
         name, n = ("All templates", len(own)) if current == "templates" else ("All icons", f"{len(icons.icons()):,}")
-        top = row("#main" if current == "templates" else "#", name, n, page, ' data-side-cat=""' if current == "icons" else "")
+        inside = any(o[3:4] and o[3] for o in own)
+        top = row(("../" if inside else "#main") if current == "templates" else "#", name, n, "" if inside else page, ' data-side-cat=""' if current == "icons" else "")
         return f'<ul class="side__top">{top}</ul><ul class="side__items">{parts}</ul>'
     if current == "backgrounds":
         return f'<ul class="side__top">{row("#main", "All backgrounds", len(own), page)}</ul><ul class="side__items">{parts}</ul>'
@@ -614,10 +616,10 @@ def search_index(comps):
     add("Page", "Accessibility", None, "accessibility/", "accessibility a11y contrast keyboard focus forced colours reduced motion checks")
     add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
-    add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(t["name"] for t in templates.TEMPLATES))
+    add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(m["name"] for m in tpl.MODULES))
     add("Page", "Describe it", None, "describe/", "ai describe build generate ask screenshot match picture image find similar")
-    for t in templates.TEMPLATES:
-        add("Template", t["name"], None, f"templates/#{t['id']}", t["blurb"])
+    for m in tpl.ordered():
+        add("Template", m["name"], None, f"templates/{m['id']}/", " ".join([m["blurb"], m["group"], *(n for _k, n in m["steps"] + m["states"])]))
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
     for i in icons.icons():
         add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
@@ -1395,46 +1397,87 @@ def collection_page(comps):
 '''
 
 
+def tpl_rows(rel, current=None):
+    """The column's list on the template pages: every template, the open one marked."""
+    return [(f"{rel}{m['id']}/", m["name"], "", ' aria-current="page"' if m["id"] == current else "") for m in tpl.ordered()]
+
+
+def tpl_scripts(rel):
+    return "".join(f'<script src="{rel}assets/js/{f}.js?v={VER}" defer></script>\n' for f in ("gallery", "demos", "templates"))
+
+
 def templates_page(comps, made):
     rel = "../"
-    by = {c["slug"]: c for c in comps}
-    items = []
-    for t, _doc in made:
-        uses = ", ".join(f'<a href="{rel}{s}/#look-{lid}">{esc(by[s]["name"])} · {esc(nm)}</a>' for s, lid, nm in t["uses"])
-        items.append(f'''<li class="tplv" id="{t["id"]}">
-    <div class="tplv__frame"><iframe src="{t["id"]}.html" title="{esc(t["name"])} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
-    <div class="tplv__body">
-      <h2 class="tplv__name">{esc(t["name"])}</h2>
-      <p class="tplv__blurb">{esc(t["blurb"])}</p>
-      <p class="tplv__uses"><span>Built from</span> {uses}</p>
-      <div class="tplv__act">
-        <a class="act" href="{t["id"]}.html">{ico("arrow")}<span>Open</span></a>
-        <a class="act" href="{t["id"]}.html" download="{t["id"]}.html">{ico("download")}<span>Download HTML</span></a>
-      </div>
-    </div>
-  </li>''')
-    sizes = "".join(f'<button type="button" data-tpl-size="{k}" aria-pressed="{"true" if k == "desktop" else "false"}">{n}</button>' for k, n in (("desktop", "Desktop"), ("tablet", "Tablet"), ("phone", "Phone")))
-    desc = f"Whole pages made from {SITE['name']} components: a dashboard, a chat app, settings, a records list and sign in. One HTML file each."
-    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates", [(f'#{t["id"]}', t["name"]) for t in templates.TEMPLATES]) + f'''<main id="main" class="page">
+    def card(m):
+        return f'''<li class="tplv" id="{m["id"]}"><a class="tplv__link" href="{m["id"]}/">
+    <span class="tplv__frame"><iframe src="{m["id"]}.html" title="{esc(m["name"])} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
+    <span class="tplv__body"><span class="tplv__name">{esc(m["name"])}</span><span class="tplv__blurb">{esc(m["blurb"])}</span></span>
+  </a></li>'''
+    groups = "".join(f'''<section class="tplv__grp" aria-labelledby="tg-{g.lower()}">
+    <h2 class="tplv__h" id="tg-{g.lower()}">{esc(g)}</h2>
+    <ul class="tplv__list">{"".join(card(m) for m in ms)}</ul>
+  </section>''' for g, ms in tpl.grouped())
+    n = len(tpl.MODULES)
+    desc = f"{n} working page templates made from {SITE['name']} components. Each one runs its whole flow, with its empty, loading and error states."
+    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates", tpl_rows("")) + f'''<main id="main" class="page">
   <section class="head">
     {page_crumbs(rel, "Templates")}
-    <h1 class="head__title">Page templates <span class="head__n">{len(made)}</span></h1>
-    <p class="head__blurb">Whole pages made only from the gallery's components, in the theme you pick. Each is one HTML file: open it, or download it and start from there.</p>
+    <h1 class="head__title">Page templates <span class="head__n">{n}</span></h1>
+    <p class="head__blurb">Open one and use it. Every template runs its whole flow, including the parts that go wrong.</p>
   </section>
-  <div class="tplv__bar">
-    <div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div>
-    {theme_pick()}
-  </div>
-  <ul class="tplv__list" aria-label="Templates" data-tpl-list>
-  {"".join(items)}
-  </ul>
+  <div class="tplv__bar">{theme_pick()}</div>
+  <div data-tpl-list>{groups}</div>
 </main>
 {footer(rel)}
 </div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
-<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
-<script src="{rel}assets/js/templates.js?v={VER}" defer></script>
-</body>
+{tpl_scripts(rel)}</body>
+</html>
+'''
+
+
+def template_page(comps, m, made):
+    """One template, in use: its steps and states beside the live page, each a link that goes straight there."""
+    rel, by = "../../", {c["slug"]: c for c in comps}
+    files = [(t["layout"], t["id"], dict(m["layouts"])[t["layout"]], t["uses"]) for t, _doc in made if t.get("module") == m["id"]]
+    skip = m.get("skip") or {}
+    def steps(rows, numbered):
+        return "".join(f'''<li><a href="#{k}" data-step="{k}"{f' data-not="{" ".join(l for l, ks in skip.items() if k in ks)}"' if any(k in ks for ks in skip.values()) else ""}>{f'<span class="tpu__n" aria-hidden="true">{i + 1}</span>' if numbered else ""}<span>{esc(n)}</span></a></li>''' for i, (k, n) in enumerate(rows))
+    opts = lambda rows: "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in rows)
+    layouts = "" if len(files) < 2 else '<div class="seg" role="group" aria-label="Layout">' + "".join(
+        f'<button type="button" data-layout="{lid}" data-file="{fid}.html" aria-pressed="{"true" if not i else "false"}">{esc(n)}</button>' for i, (lid, fid, n, _u) in enumerate(files)) + "</div>"
+    sizes = "".join(f'<button type="button" data-tpl-size="{k}" aria-pressed="{"true" if k == "desktop" else "false"}" aria-label="{n} preview" title="{n}">{ico("dev-" + k)}</button>' for k, n in (("desktop", "Desktop"), ("tablet", "Tablet"), ("phone", "Phone")))
+    uses = {}
+    for _l, _f, _n, us in files:
+        for s, lid, nm in us:
+            uses.setdefault(s, (lid, nm))
+    chips = "".join(f'<li><a href="{rel}{s}/#look-{lid}">{comp_ico(s)}<span>{esc(short(by[s]))}</span></a></li>' for s, (lid, nm) in uses.items())
+    order = tpl.ordered()
+    at = [x["id"] for x in order].index(m["id"])
+    near = lambda x, word, cls: f'<a class="tpu__near {cls}" href="../{x["id"]}/"><span>{word}</span><strong>{esc(x["name"])}</strong></a>'
+    first = files[0][1]
+    sunny = f'<script src="{rel}assets/sunny/sunny-site.js?v={VER}" defer></script>\n'   # stands where the template shows its own messages
+    desc = f"{m['name']} template: {m['blurb']} {len(m['steps'])} steps and {len(m['states'])} states, in one HTML file."
+    return head(f"{m['name']} template · {SITE['name']}", desc, rel, "", f"{SITE['url']}templates/{m['id']}/") + sidebar(rel, comps, "templates", tpl_rows("../", m["id"])) + f'''<main id="main" class="page page--tpu">
+  <header class="tpu__head">
+    <nav class="cph__crumbs" aria-label="Breadcrumb"><a href="{rel}">{esc(SITE["name"])}</a><span aria-hidden="true">/</span><a href="../">Templates</a><span aria-hidden="true">/</span><span aria-current="page">{esc(m["name"])}</span></nav>
+    <div class="tpu__title"><div><h1>{esc(m["name"])}</h1><p>{esc(m["blurb"])}</p></div>
+      <div class="tpu__get"><a class="act" href="../{first}.html" data-tpl-open>{ico("arrow")}<span>Open full page</span></a><button class="act" type="button" data-tpl-copy>{ico("copy")}<span>Copy code</span></button><a class="act act--code" href="../{first}.html" download="{first}.html">{ico("download")}<span>Download</span></a></div></div>
+  </header>
+  <section class="tpu" data-tpu="{m["id"]}" aria-label="{esc(m["name"])}, working">
+    <div class="tpu__bar">{layouts}<label class="tpu__pick"><span>Show</span><select data-tpl-step><optgroup label="Flow">{opts(m["steps"])}</optgroup><optgroup label="States">{opts(m["states"])}</optgroup></select>{ico("down")}</label>
+      <div class="tpu__tools">{theme_pick()}<div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div></div></div>
+    <nav class="tpu__rail" aria-label="Steps and states">
+      <h2 id="tpu-flow">Flow</h2><ol aria-labelledby="tpu-flow">{steps(m["steps"], True)}</ol>
+      <h2 id="tpu-states">States</h2><ul aria-labelledby="tpu-states">{steps(m["states"], False)}</ul>
+    </nav>
+    <div class="tpu__stage" data-size="desktop"><div class="tpu__frame"><iframe src="../{first}.html" title="{esc(m["name"])}, working template"></iframe></div></div>
+  </section>
+  <section class="tpu__uses" aria-labelledby="tpu-uses"><h2 id="tpu-uses">Built from</h2><ul>{chips}</ul></section>
+  <nav class="tpu__more" aria-label="More templates">{near(order[at - 1], "Previous", "") if at else "<span></span>"}{near(order[at + 1], "Next", "tpu__near--next") if at + 1 < len(order) else ""}</nav>
+</main>
+{footer(rel).replace(sunny, "")}
+</div></div>
+{tpl_scripts(rel)}</body>
 </html>
 '''
 
@@ -1649,7 +1692,7 @@ def write_kit(comps):
                 put(z, ("tokens/" + rel) if f.parent == PKG and f.suffix in (".css", ".json", ".js") else rel, f.read_bytes())
         for f in sorted(tokens.DIR.glob("*.json")):
             put(z, "tokens/source/" + f.name, f.read_bytes())
-        for t in templates.TEMPLATES:
+        for t in templates.FILES:
             put(z, f"templates/{t['id']}.html", templates.standalone((OUT / "templates" / f"{t['id']}.html").read_text()).encode())
         with zipfile.ZipFile(OUT / "figma-plugin.zip") as fz:
             for n in sorted(fz.namelist()):
@@ -1982,7 +2025,7 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
-    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES, [t["name"] for t in templates.TEMPLATES])
+    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES, [m["name"] for m in tpl.ordered()])
     sunny_facts.inject(OUT / "assets" / "sunny" / "knowledge.js", facts)
     (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
     (OUT / "assets" / "search.json").write_text(json.dumps(search_index(comps_all), ensure_ascii=False, separators=(",", ":")))
@@ -2025,6 +2068,9 @@ def main(argv):
     for t, doc in made:
         (tdir / f"{t['id']}.html").write_text(doc)
     (tdir / "index.html").write_text(templates_page(comps_all, made))
+    for m in tpl.MODULES:
+        (tdir / m["id"]).mkdir(exist_ok=True)
+        (tdir / m["id"] / "index.html").write_text(template_page(comps_all, m, made))
     (OUT / "backgrounds").mkdir(exist_ok=True)
     (OUT / "backgrounds" / "styles.css").write_text(backgrounds.css_all())
     (OUT / "backgrounds" / "index.html").write_text(backgrounds_page(comps_all))

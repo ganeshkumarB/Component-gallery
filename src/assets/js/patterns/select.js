@@ -1,4 +1,4 @@
-/* UI Gallery · select.js · selects and comboboxes (WAI-ARIA APG combobox with a listbox popup). MIT, no dependencies.
+/* Kalai Kit · select.js · selects and comboboxes (WAI-ARIA APG combobox with a listbox popup). MIT, no dependencies.
    Mark the field's wrapper with data-ug="select". Inside it: one element with role="combobox" and
    aria-controls="<listbox id>" (a <button> for a plain select, an <input> for a searchable or multiple one), and the
    role="listbox" inside the popup that is its parent. Focus stays on the combobox; the highlighted option is

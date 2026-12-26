@@ -1,4 +1,6 @@
-# UI Gallery
+# Kalai Kit
+
+*Called UI Gallery until release 0.52.0. Kalai is Tamil for art.*
 
 Copy-paste UI component styles in plain HTML and CSS. No framework, no build step for the visitor, no sign-up. 87 components and 880 styles, each component covered end to end: several looks, every state, the edge cases real products hit, and guidelines. Light and dark through a small set of design tokens with fallbacks, and scoped classes that never collide with your code.
 

@@ -1,4 +1,4 @@
-/* UI Gallery · colorpicker.js · colour pickers for data-ug="colorpicker". MIT, no dependencies.
+/* Kalai Kit · colorpicker.js · colour pickers for data-ug="colorpicker". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __field (a text input, always there), __native
    (an <input type="color">), __trigger (a button with aria-controls="<panel id>"), __swatch, __pop (the panel, a
    role="dialog"), __area (a role="slider" with a __thumb), __hue and __alpha (range inputs), __opt (format buttons

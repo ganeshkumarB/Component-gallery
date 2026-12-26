@@ -1,4 +1,4 @@
-/* UI Gallery · render-stat.js · the stat card, rendered in the browser for the Inspector.
+/* Kalai Kit · render-stat.js · the stat card, rendered in the browser for the Inspector.
    A line-for-line port of render(), tile() and compose() in styles/_stat_model.py; the data (base, icons, sparklines,
    parts) comes from that file through the page. tools/check.py runs both over every look, interaction, direction,
    size, state, content case, edge case and part combination and fails the build if one character differs. */

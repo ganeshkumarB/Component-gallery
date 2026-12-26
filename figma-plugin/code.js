@@ -1,4 +1,4 @@
-/* UI Gallery for Figma: builds a copied UI Gallery style as auto layout frames, or a look with every state as a
+/* Kalai Kit for Figma: builds a copied Kalai Kit style as auto layout frames, or a look with every state as a
    component set (variants, text and icon properties, usage notes), and adds the design tokens as variables.
    The site's Figma button copies SVG with a layout tree inside <metadata id="ug-layout">;
    ui.html reads that tree and sends it here. Schema: see src/assets/js/figma.js (toTree). */
@@ -61,7 +61,7 @@ function paint(p) {
   if (!type) return null;
   return { type: type, gradientTransform: p.m, gradientStops: p.st.map(function (s) { return { position: Math.min(1, Math.max(0, s.p)), color: { r: s.c.r, g: s.c.g, b: s.c.b, a: s.c.a == null ? 1 : s.c.a } }; }) };
 }
-var BIND = null; /* hex → variable, for the mode the style was copied in; null when the file has no UI Gallery variables */
+var BIND = null; /* hex → variable, for the mode the style was copied in; null when the file has no Kalai Kit variables */
 function hexOf(c) { return "#" + [c.r, c.g, c.b].map(function (v) { return ("0" + Math.round(v * 255).toString(16)).slice(-2); }).join(""); }
 function bound(p) {
   if (!BIND || !p || p.type !== "SOLID") return p;
@@ -195,6 +195,7 @@ function settle(node, n) {
 
 /* ---- variables: "UI Gallery primitives" (raw colours) and "UI Gallery theme" (semantic names, Light and Dark
    modes, pointing at the primitives). Running it again updates the values instead of adding copies. */
+/* these four names were set when the product was called UI Gallery; they stay, so a file made then is still found */
 var PRIM = "UI Gallery primitives", THEME = "UI Gallery theme";
 function rgbHex(h) { return { r: parseInt(h.substr(1, 2), 16) / 255, g: parseInt(h.substr(3, 2), 16) / 255, b: parseInt(h.substr(5, 2), 16) / 255, a: 1 }; }
 async function findTheme() {
@@ -207,7 +208,7 @@ async function findTheme() {
   return { collection: theme, vars: byName, light: mode("Light") || theme.modes[0].modeId, dark: mode("Dark") };
 }
 async function makeVariables() {
-  if (!TOKENS) throw new Error("this copy of the plugin has no tokens; download it again from UI Gallery");
+  if (!TOKENS) throw new Error("this copy of the plugin has no tokens; download it again from Kalai Kit");
   var cols = await figma.variables.getLocalVariableCollectionsAsync(), vars = await figma.variables.getLocalVariablesAsync();
   function coll(name) { return cols.filter(function (c) { return c.name === name; })[0] || figma.variables.createVariableCollection(name); }
   function variable(c, name, type) {
@@ -308,7 +309,7 @@ function swapIcons(set, nm, hits, visId, propName) {
   if (!hits.length) return false;
   var key = sig(hits[0]), same = hits.filter(function (h) { return sig(h) === key; }); if (!same.length) return false;
   var base = same[0], comp = figma.createComponent();
-  comp.name = "Icon / " + (set.name || "UI Gallery") + " / " + label(nm); comp.fills = []; comp.clipsContent = false;
+  comp.name = "Icon / " + (set.name || "Kalai Kit") + " / " + label(nm); comp.fills = []; comp.clipsContent = false;
   comp.resize(Math.max(1, base.width), Math.max(1, base.height));
   var art = base.clone(); comp.appendChild(art); art.x = 0; art.y = 0;
   iconShelf().appendChild(comp); swapped.push(comp);
@@ -482,7 +483,7 @@ async function buildSet(data) {
     comps.push(c);
   }
   var set = figma.combineAsVariants(comps, figma.currentPage);
-  set.name = data.name || "UI Gallery component";
+  set.name = data.name || "Kalai Kit component";
   set.description = data.description || "";
   if (data.url) try { set.documentationLinks = [{ uri: data.url }]; } catch (e) {}
   set.layoutMode = "HORIZONTAL"; set.layoutWrap = "WRAP"; set.itemSpacing = 24; set.counterAxisSpacing = 24;

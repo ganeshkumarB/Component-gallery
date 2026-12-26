@@ -1,4 +1,4 @@
-/* UI Gallery · datepicker.js · the calendar for data-ug="datepicker" (WAI-ARIA APG date picker dialog). MIT, no dependencies.
+/* Kalai Kit · datepicker.js · the calendar for data-ug="datepicker" (WAI-ARIA APG date picker dialog). MIT, no dependencies.
    The markup: a field (or two, for a range), a button with aria-haspopup="dialog" and aria-controls="<calendar id>",
    and the calendar: a role="dialog" with a month title (aria-live), two month buttons and a role="grid" table whose
    days are buttons with data-date="YYYY-MM-DD". The grid's data-month, data-week-start (1 Monday, 0 Sunday) and the

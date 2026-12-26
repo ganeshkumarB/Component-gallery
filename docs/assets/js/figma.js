@@ -1,4 +1,4 @@
-/* UI Gallery · "Copy for Figma".
+/* Kalai Kit · "Copy for Figma".
    Draws a rendered specimen as SVG, which Figma turns into layers when it is pasted on the canvas:
    boxes become rectangles (fill, border, radius, shadow), text stays editable text, icons stay vectors,
    and every group is named after the style's class parts. It reads what the browser rendered, so the
@@ -589,12 +589,12 @@
     for (var c = spec.firstChild; c; c = c.nextSibling) if (c.nodeType === 1) body += ex.node(c);
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" fill="none">' +
       (ex.defs.length ? "<defs>" + ex.defs.join("") + "</defs>" : "") +
-      '<g id="' + esc(name || "UI Gallery") + '">' + body + "</g></svg>";
+      '<g id="' + esc(name || "Kalai Kit") + '">' + body + "</g></svg>";
   }
 
 
   /* =====================================================================
-     Layout tree for the UI Gallery Figma plugin.
+     Layout tree for the Kalai Kit Figma plugin.
      The same rendered specimen, read as nested auto-layout frames: direction, gap, padding,
      alignment, hug / fill / fixed sizing, fills, strokes, radii, effects and styled text.
      Things auto layout cannot draw (ring masks, native checkboxes, clip-paths, rotated parts)

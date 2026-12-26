@@ -1,4 +1,4 @@
-/* UI Gallery · list.js · shows the full text of a cut-off row as a tooltip. MIT, no dependencies.
+/* Kalai Kit · list.js · shows the full text of a cut-off row as a tooltip. MIT, no dependencies.
    List rows keep the name and the preview to one line each, cut with an ellipsis. The full text is already in the
    markup, so screen readers read all of it; this adds it as a title for pointer users, only on rows where a line
    is actually cut, and removes it when the row is wide enough again.

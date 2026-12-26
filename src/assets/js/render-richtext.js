@@ -1,4 +1,4 @@
-/* UI Gallery: Rich text toolbars renderer. A line-for-line port of render() and compose() in
+/* Kalai Kit: Rich text toolbars renderer. A line-for-line port of render() and compose() in
    styles/_richtext_model.py; tools/check.py runs both and compares the HTML byte for byte.
    make(D) takes the model's render_data(): base, svg, icons, tools, groups, formats, parts, looks. */
 (function (root) {

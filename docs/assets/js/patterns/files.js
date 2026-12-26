@@ -1,4 +1,4 @@
-/* UI Gallery · files.js · file managers for data-ug="files". MIT, no dependencies.
+/* Kalai Kit · files.js · file managers for data-ug="files". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (fm-hairline__item → __item): __list (with
    data-sortby), holding either a __table (a __caption, header cells __col with an __order button each and a __label
    beside it, a __check--all label round the __all checkbox, and a __body of rows) or a __gridhead (the same __check--all

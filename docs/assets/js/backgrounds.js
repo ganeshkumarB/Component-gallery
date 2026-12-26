@@ -1,4 +1,4 @@
-/* UI Gallery · Backgrounds page. Copy for each look's HTML, CSS and script; one Pause for the page; a speed for all of them;
+/* Kalai Kit · Backgrounds page. Copy for each look's HTML, CSS and script; one Pause for the page; a speed for all of them;
    looks out of sight are held so only what is seen is drawn; the pointer look follows the pointer.
    Without this script the page still shows every look moving (or still, under reduced motion). */
 (function () {

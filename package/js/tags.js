@@ -1,4 +1,4 @@
-/* UI Gallery · tags.js · tag inputs (free entry of several values: recipients, labels, keywords). MIT, no dependencies.
+/* Kalai Kit · tags.js · tag inputs (free entry of several values: recipients, labels, keywords). MIT, no dependencies.
    Mark the wrapper with data-ug="tags". Inside it: a text input (class ending in __field), a role="list" of tags
    (__list) whose items are __tag with a __text and a __x remove button, an optional __msg and __count, and a
    visually hidden role="status" (__live) that is in the page from the start. The wrapper's data attributes hold the

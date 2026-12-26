@@ -1,4 +1,4 @@
-/* UI Gallery · orgchart.js · org charts for data-ug="orgchart". MIT, no dependencies.
+/* Kalai Kit · orgchart.js · org charts for data-ug="orgchart". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (org-hairline__node → __node): __node (an <li>),
    holding a __card with the person's __name and a __count (“3 reports”), and next to the card the person's __reports
    (a <ul> of more __node items). __scroll is the wrapper that scrolls when the chart is wider than its container.

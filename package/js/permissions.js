@@ -1,4 +1,4 @@
-/* UI Gallery · permissions.js · permission matrices: Select all per area, dependencies and unsaved changes. MIT, no dependencies.
+/* Kalai Kit · permissions.js · permission matrices: Select all per area, dependencies and unsaved changes. MIT, no dependencies.
    Works by event delegation on <form data-ug="permissions">, so matrices added later need no setup, and everything
    is scoped to the form an event comes from, so many matrices can share a page.
    - Select all (data-ug="perm-all") checks or clears every editable box of its role in its area (its <tbody>). It shows

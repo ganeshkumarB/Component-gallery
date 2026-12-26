@@ -1,4 +1,4 @@
-/* UI Gallery · consent.js · cookie consent for data-ug="consent". MIT, no dependencies.
+/* Kalai Kit · consent.js · cookie consent for data-ug="consent". MIT, no dependencies.
    Parts are found by their class suffix under the root's first class: __fold (a <details>) with its __toggle
    (the <summary>), __prefs (a <dialog> holding the switches), __cancel, __status (a role="status" with the sentences
    in data-reject, data-accept and data-custom, where {list} becomes the names of what is on) and __reopen. Any

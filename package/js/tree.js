@@ -1,4 +1,4 @@
-/* UI Gallery · tree.js · keyboard, opening and selection for role="tree" (WAI-ARIA APG tree view pattern). MIT, no dependencies.
+/* Kalai Kit · tree.js · keyboard, opening and selection for role="tree" (WAI-ARIA APG tree view pattern). MIT, no dependencies.
    Mark each tree with data-ug="tree". Items are role="treeitem"; a folder has aria-expanded and its children in a
    role="group" right inside it. One item is in the tab order (roving tabindex): ↑ ↓ move, → opens a folder or moves
    to its first child, ← closes it or moves to the parent (mirrored in right-to-left), Home and End jump, * opens

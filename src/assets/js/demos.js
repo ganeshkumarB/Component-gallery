@@ -1,4 +1,4 @@
-/* UI Gallery · demos.js · what the demos do when you use them. Gallery only: none of this is in the copied code.
+/* Kalai Kit · demos.js · what the demos do when you use them. Gallery only: none of this is in the copied code.
    Each part works by event delegation on the demos (.specimen), so cards drawn later need no setup.
    prefers-reduced-motion: changes still happen, without the movement; the hover preview and the count-up are off. */
 (function () {

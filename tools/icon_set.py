@@ -103,7 +103,7 @@ def fonts():
         fb.setupHorizontalHeader(ascent=ASC, descent=ASC - UPM)
         fb.setupNameTable({"familyName": fam, "styleName": "Regular", "uniqueFontIdentifier": f"{fam} {meta['$source'].split(',')[1].strip()}",
                            "fullName": fam, "psName": fam.replace(" ", ""), "version": "Version 1.000",
-                           "copyright": "Icons by Phosphor Icons, MIT licence. Font built by UI Gallery.",
+                           "copyright": "Icons by Phosphor Icons, MIT licence. Font built by Kalai Kit.",
                            "licenseDescription": "MIT", "licenseInfoURL": "https://opensource.org/license/mit"})
         fb.setupOS2(sTypoAscender=ASC, sTypoDescender=ASC - UPM, sTypoLineGap=0, usWinAscent=ASC, usWinDescent=UPM - ASC,
                     achVendID="UGAL", fsType=0)

@@ -1,4 +1,4 @@
-/* UI Gallery · video.js · a video player's own controls for data-ug="video". MIT, no dependencies.
+/* Kalai Kit · video.js · a video player's own controls for data-ug="video". MIT, no dependencies.
    The markup alone is a native <video controls> and its title: the browser's controls work before and without this
    script. The script takes controls off the video and shows the custom bar (shipped hidden) in one step.
    Parts are found by their class suffix under the root's first class. Only the <video> and __bar are needed:

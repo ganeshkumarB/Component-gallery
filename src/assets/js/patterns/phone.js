@@ -1,4 +1,4 @@
-/* UI Gallery · phone.js · phone inputs: a country code picker and the national number. MIT, no dependencies.
+/* Kalai Kit · phone.js · phone inputs: a country code picker and the national number. MIT, no dependencies.
    Mark the field's wrapper with data-ug="phone". Inside it: a <button role="combobox" aria-controls="<listbox id>">
    (the country), the <input type="tel"> beside it, and a popup (the listbox's parent) with a search field. Every
    option carries its country's rules: data-dial, data-min and data-max (digits after the code, without the trunk

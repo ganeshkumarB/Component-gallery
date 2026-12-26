@@ -1,4 +1,4 @@
-/* UI Gallery · the Inspector's live accessibility check.
+/* Kalai Kit · the Inspector's live accessibility check.
    Measures the open style as it is drawn right now (this theme, light or dark, this state, these tweaks) and says
    whether it passes WCAG 2.2 AA:
      Text contrast  1.4.3   4.5:1, or 3:1 for large text (24px and up, or 18.66px and up in bold)

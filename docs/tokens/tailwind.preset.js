@@ -1,4 +1,4 @@
-/* UI Gallery tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.
+/* Kalai Kit tokens for Tailwind v3. Load tokens.css too: the variables carry light and dark.
    module.exports = { presets: [require("ui-gallery-css/tailwind.preset.js")] } */
 module.exports = {
   theme: {

@@ -1,4 +1,4 @@
-/* UI Gallery · signature.js · signature pads for data-ug="signature". MIT, no dependencies.
+/* Kalai Kit · signature.js · signature pads for data-ug="signature". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (sig-card__pad → __pad): __pad, holding __draw
    (shipped hidden) with the __surface (an inline <svg> with a viewBox, data-empty and data-drawn for its name, and
    tabindex="-1") and __typed (a label) with the __input; __pick (the two radios, value "draw" and "type"; Draw is

@@ -1,4 +1,4 @@
-/* UI Gallery · toolbar.js · keyboard, toggling, menus and overflow for role="toolbar" (WAI-ARIA APG toolbar pattern).
+/* Kalai Kit · toolbar.js · keyboard, toggling, menus and overflow for role="toolbar" (WAI-ARIA APG toolbar pattern).
    MIT, no dependencies. Wrap each toolbar in an element with data-ug="toolbar".
    - One control holds tabindex="0"; ← → move between controls (↑ ↓ with aria-orientation="vertical"), following
      the reading direction, so → moves to the control on the right in right-to-left pages too. Home and End jump.

@@ -1,4 +1,4 @@
-/* UI Gallery · mindmap.js · fold and open the branches of a mind map. MIT, no dependencies.
+/* Kalai Kit · mindmap.js · fold and open the branches of a mind map. MIT, no dependencies.
    Mark the map with data-ug="mindmap". Parts are found by their class suffix under the root's block class
    (mind-curve__branch → __branch): each __branch holds a __head with the __name, and a list of __ideas.
 

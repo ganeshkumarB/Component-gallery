@@ -1,4 +1,4 @@
-/* UI Gallery · seats.js · seat pickers for data-ug="seats". MIT, no dependencies.
+/* Kalai Kit · seats.js · seat pickers for data-ug="seats". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (seat-block__row → __row): __plan (the map),
    holding __row groups of __seat labels, each around an __input (a native checkbox with a value, such as C4, and
    data-price, the price in whole minor units: 1800). Then __limit (role="status", with data-limit), __summary
@@ -24,7 +24,7 @@
    - Submitting with no seat ticked is stopped only when __error carries data-empty: that sentence is shown in __fail
      and focus goes to the map. Any change hides __fail again.
    - __best (Best available) only fires "ug:seats-best" (bubbles, cancelable) with detail { max, seats, free }: pick
-     the seats in your own code, tick their checkboxes and call UGSeats.sync(form). On the UI Gallery's own pages
+     the seats in your own code, tick their checkboxes and call UGSeats.sync(form). On the Kalai Kit's own pages
      (<html class="ug-js">) there is no server, so the script ticks the first free neighbours it finds, as a demo.
      None of that happens anywhere else.
    Ids are never guessed: parts are reached by class inside the root, so two pickers on a page don't meet. */

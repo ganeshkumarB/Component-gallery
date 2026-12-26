@@ -1,4 +1,4 @@
-# UI Gallery for Figma: Community listing
+# Kalai Kit for Figma: Community listing
 
 Everything the Figma Community publish form asks for. Publishing needs the owner's Figma account, so this folder is
 ready, but nothing has been published.
@@ -19,25 +19,25 @@ them again, serve `docs/` on port 8811, then run Chrome headless on each file:
 
 ## Name
 
-UI Gallery
+Kalai Kit
 
 ## Tagline (under 100 characters)
 
-Paste any UI Gallery style as auto layout, or a look with every state as an interactive component set.
+Paste any Kalai Kit style as auto layout, or a look with every state as an interactive component set.
 
 ## Description
 
-UI Gallery is a free library of copy-paste interface styles: 87 components and 880 styles, each with every state
+Kalai Kit is a free library of copy-paste interface styles: 87 components and 880 styles, each with every state
 and the edge cases real products hit. This plugin brings them into Figma as proper design work, not flat pictures.
 
-- **Auto layout, not a screenshot.** Click Figma on any card in UI Gallery, paste here, and get nested auto layout
+- **Auto layout, not a screenshot.** Click Figma on any card in Kalai Kit, paste here, and get nested auto layout
   frames with real text, fills, strokes, radii and shadows.
 - **Every state as a component set.** From the Inspector, copy a look as a component: one variant per state
   (Default, Hover, Focus, Pressed, Disabled, Loading and more), with text properties and an icon toggle.
 - **Plays like the real thing.** Every set is wired for prototypes: hover, press and Tab show their states, a click
   flips, opens, selects or starts the work (Saving, Uploading), which finishes on its own, and errors retry. A single
   look copied from a card comes as a small interactive component with its hover, press and focus.
-- **Tokens as variables.** One click adds the UI Gallery colours as variables, with Light and Dark modes, and
+- **Tokens as variables.** One click adds the Kalai Kit colours as variables, with Light and Dark modes, and
   colours that match a token are bound to it.
 
 Works offline: the plugin reads only what you paste and makes no network requests.
@@ -66,7 +66,7 @@ None (`"allowedDomains": ["none"]` in the manifest). The tokens are built into `
 1. Build the site (`python3 tools/build.py`), then unzip `docs/figma-plugin.zip`. Use the unzipped copy, because its
    `code.js` has the tokens inside; the copy in `figma-plugin/` does not.
 2. In Figma desktop, choose Plugins › Development › Import plugin from manifest, and pick the unzipped `manifest.json`.
-3. Choose Plugins › Development › Manage plugins in development, then Publish on UI Gallery.
+3. Choose Plugins › Development › Manage plugins in development, then Publish on Kalai Kit.
 4. Figma gives the plugin its real id. Copy it into `figma-plugin/manifest.json` (replacing `ui-gallery-paste`) and
    commit, so later versions publish as updates to the same plugin.
 5. Fill in the form from this file: icon, cover, name, tagline, description, tags, category, support contact.

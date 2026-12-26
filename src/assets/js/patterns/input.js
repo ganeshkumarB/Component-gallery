@@ -1,4 +1,4 @@
-/* UI Gallery · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
+/* Kalai Kit · input.js · clear button, password reveal and live character counter for text inputs. MIT, no dependencies.
    Works by event delegation, so fields added later need no setup.
    - <button data-ug="clear"> beside the field empties it, fires an input event and returns focus.
      Esc in that field clears it too, and the button hides while the field is empty.

@@ -1,4 +1,4 @@
-/* UI Gallery · mappins.js · map pins for data-ug="mappins". MIT, no dependencies.
+/* Kalai Kit · mappins.js · map pins for data-ug="mappins". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (pin-drop__pin → __pin): __plan (the map's box),
    holding the __ground (your map, or the drawing that stands in for it), a __pin per place (an <a> with data-place and
    --_x and --_y as percentages from the left and the top) or per cluster (__pin--many, with data-places, data-title and

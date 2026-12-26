@@ -1,4 +1,4 @@
-/* UI Gallery · render-loader.js · the loader, rendered in the browser for the Inspector.
+/* Kalai Kit · render-loader.js · the loader, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_loader_model.py; the data (base, parts) comes from
    that file through the page. tools/check.py runs both over every look, kind, progress, size, label, state,
    content case, edge case and part combination and fails the build if one character differs. */

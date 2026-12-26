@@ -1,4 +1,4 @@
-/* UI Gallery · comments.js · comment threads. MIT, no dependencies.
+/* Kalai Kit · comments.js · comment threads. MIT, no dependencies.
    Works by event delegation on [data-ug="comments"], so threads drawn or added later need no setup.
    - More actions is a disclosure: the ⋯ button (aria-expanded, aria-controls) shows and hides the list after it.
      Opening one closes any other; Esc closes it and returns focus to the button; Tab out of it or a click outside

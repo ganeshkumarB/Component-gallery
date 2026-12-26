@@ -1,4 +1,4 @@
-/* UI Gallery · the image cropper renderer, in the browser. A line-for-line port of render() and compose() in
+/* Kalai Kit · the image cropper renderer, in the browser. A line-for-line port of render() and compose() in
    styles/_cropper_model.py: the Inspector calls it on every change. tools/check.py renders every state both ways and
    fails the build if they differ. */
 (function (root) {

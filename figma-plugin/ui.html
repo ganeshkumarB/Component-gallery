@@ -19,8 +19,8 @@
 </style>
 <div class="drop">
   <div aria-hidden="true">
-    <strong>Paste a UI Gallery style</strong>
-    <span>Click Figma or Component in UI Gallery, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
+    <strong>Paste a Kalai Kit style</strong>
+    <span>Click Figma or Component in Kalai Kit, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
   </div>
   <textarea id="paste" aria-label="Paste the copied style here" autofocus spellcheck="false"></textarea>
 </div>
@@ -32,12 +32,12 @@
   function read(text) {
     var m = /<metadata id="ug-layout">([A-Za-z0-9+/=\s]+)<\/metadata>/.exec(text || "");
     if (!m) {
-      say(/<svg/.test(text || "") ? "This is plain SVG without layout. Copy the style again from UI Gallery." : "Nothing to build. Click Figma on a UI Gallery card first.", "error");
+      say(/<svg/.test(text || "") ? "This is plain SVG without layout. Copy the style again from Kalai Kit." : "Nothing to build. Click Figma on a Kalai Kit card first.", "error");
       return;
     }
     try {
       var data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, "")))));
-      if (!data || data.src !== "ui-gallery" || !(data.tree || (data.kind === "set" && data.variants))) throw new Error("not a UI Gallery layout");
+      if (!data || data.src !== "ui-gallery" || !(data.tree || (data.kind === "set" && data.variants))) throw new Error("not a Kalai Kit layout");
       say(data.kind === "set" ? "Building " + data.variants.length + " variants…" : "Building…");
       parent.postMessage({ pluginMessage: { type: "build", data: data } }, "*");
     } catch (e) { say("Could not read this paste: " + e.message, "error"); }

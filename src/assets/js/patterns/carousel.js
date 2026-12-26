@@ -1,4 +1,4 @@
-/* UI Gallery · carousel.js · arrows, dots, a counter and autoplay for carousels. MIT, no dependencies.
+/* Kalai Kit · carousel.js · arrows, dots, a counter and autoplay for carousels. MIT, no dependencies.
    Works by event delegation on any element with aria-roledescription="carousel", so carousels added later need no
    setup. Parts are found by their class suffix: __track (a scroll-snap list), __slide, __prev, __next, __dot,
    __count and __rotate. Swiping and scrolling move the track with no script; this file:

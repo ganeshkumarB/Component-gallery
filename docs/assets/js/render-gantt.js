@@ -1,4 +1,4 @@
-/* UI Gallery: the Gantt chart renderer for the Inspector. A line-for-line port of render() and compose() in
+/* Kalai Kit: the Gantt chart renderer for the Inspector. A line-for-line port of render() and compose() in
    styles/_gantt_model.py; tools/check.py runs both over every state, content case, edge case and Inspector
    combination and fails the build if a single character differs. Data (base model, icons, parts) comes from the
    page, so the two can't drift apart. Dates are worked out in whole day numbers, never with Date, so a bar sits

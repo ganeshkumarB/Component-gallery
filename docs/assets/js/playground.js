@@ -1,4 +1,4 @@
-/* UI Gallery · playground for Creative (and pattern) cards: change the words, the accent and the preview size,
+/* Kalai Kit · playground for Creative (and pattern) cards: change the words, the accent and the preview size,
    see it light or dark, replay the motion, and copy HTML and CSS that carry the words and the accent.
    One native modal dialog, built on first use: focus stays inside, Esc closes it, focus returns to the card. */
 (function () {

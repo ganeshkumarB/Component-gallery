@@ -1,4 +1,4 @@
-/* UI Gallery · composer.js · message composers. MIT, no dependencies. Optional: without it a composer is a plain
+/* Kalai Kit · composer.js · message composers. MIT, no dependencies. Optional: without it a composer is a plain
    <form> (Enter adds a line, Send sends, required stops an empty send). Works by event delegation on any
    form[data-ug="composer"], so composers added later need no setup. No page-wide shortcuts.
    - Enter sends (form.requestSubmit) unless Shift is held, an input method is composing (e.isComposing), the text is

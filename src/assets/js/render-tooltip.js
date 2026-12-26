@@ -1,4 +1,4 @@
-/* UI Gallery · render-tooltip.js · the tooltip, rendered in the browser for the Inspector.
+/* Kalai Kit · render-tooltip.js · the tooltip, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_tooltip_model.py; the data (base, the link icon,
    parts) comes from that file through the page. tools/check.py runs both over every look, trigger, placement,
    state, content case, edge case and part combination and fails the build if one character differs. */

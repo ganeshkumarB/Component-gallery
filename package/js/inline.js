@@ -1,4 +1,4 @@
-/* UI Gallery · inline.js · inline edit: one value edited in place on a record page or in a table cell. MIT, no dependencies.
+/* Kalai Kit · inline.js · inline edit: one value edited in place on a record page or in a table cell. MIT, no dependencies.
    Mark the root with data-ug="inline". Inside it (classes start with the root's first class): a __view with the
    __value and an __edit button, a hidden __editor with the __field (input, select or textarea) and __btn--save /
    __btn--cancel, and a role="status" __status line that is in the page from the start. The root's data attributes

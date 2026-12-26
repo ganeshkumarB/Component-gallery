@@ -1,4 +1,4 @@
-/* UI Gallery · chips.js · removes input chips and clears filter chips. MIT, no dependencies.
+/* Kalai Kit · chips.js · removes input chips and clears filter chips. MIT, no dependencies.
    Works by event delegation, so chip rows added later need no setup.
    - A button with data-ug="remove" removes its chip (on click, or Backspace or Delete while it has focus), moves
      focus to the next chip's Remove (the previous one at the end, or the group when none are left), and says

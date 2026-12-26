@@ -27,7 +27,7 @@
   var finePointer = global.matchMedia && global.matchMedia("(pointer: fine)").matches;
   var INK = "#111111", SUN = "#FFC93C", DEEP = "#F2AE2E";
   var SELF = (document.currentScript && document.currentScript.src) || "sunny.js"; /* to find puppy.js next to this file */
-  /* Another site can host Sunny (UI Gallery does) by setting window.SUNNY_SITE before this script:
+  /* Another site can host Sunny (Kalai Kit does) by setting window.SUNNY_SITE before this script:
      { page, quips, hello, endLine }. Without it, everything below is the portfolio's own. */
   var SITE = global.SUNNY_SITE || {};
 

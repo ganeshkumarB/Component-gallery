@@ -1,4 +1,4 @@
-/* UI Gallery · render-calendar.js · the calendar, rendered in the browser for the Inspector.
+/* Kalai Kit · render-calendar.js · the calendar, rendered in the browser for the Inspector.
    A line-for-line port of render() and compose() in styles/_calendar_model.py; the data (base strings, events, the
    sample month, icons, parts) comes from that file through the page. tools/check.py runs both over every look, view,
    week start, size, state, content case, edge case and part combination and fails the build if one character differs. */

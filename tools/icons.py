@@ -16,7 +16,7 @@ CAT_NAMES = {"arrows": "Arrows", "brands": "Brands", "commerce": "Commerce", "co
              "media": "Media", "nature": "Nature", "objects": "Objects", "office": "Office", "people": "People", "system": "System",
              "technology & development": "Development", "weather": "Weather"}
 FORMATS = ("woff2", "woff", "ttf")
-CREDIT = "Icons by Phosphor Icons (https://phosphoricons.com), MIT licence. Font and CSS built by UI Gallery."
+CREDIT = "Icons by Phosphor Icons (https://phosphoricons.com), MIT licence. Font and CSS built by Kalai Kit."
 
 
 @lru_cache(None)

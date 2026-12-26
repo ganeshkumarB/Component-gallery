@@ -1,4 +1,4 @@
-/* UI Gallery · searchbar.js · clear button and suggestions for search bars. MIT, no dependencies.
+/* Kalai Kit · searchbar.js · clear button and suggestions for search bars. MIT, no dependencies.
    Works by event delegation inside any role="search" element, so search bars added later need no setup.
    - <button data-ug="search-clear"> empties the field, fires an input event and returns focus to it.
    - Esc closes the suggestions; pressed again (or with none open) it clears the field.

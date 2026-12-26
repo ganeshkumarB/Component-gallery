@@ -1,4 +1,4 @@
-/* UI Gallery · search across every component: looks, patterns, states, edge cases and guideline sections.
+/* Kalai Kit · search across every component: looks, patterns, states, edge cases and guideline sections.
    The index (assets/search.json) is built with the site and fetched the first time search opens.
    Opens from the sidebar button, "/" or Ctrl/Cmd+K. A combobox with a listbox: arrows move, Enter goes, Esc closes. */
 (function () {

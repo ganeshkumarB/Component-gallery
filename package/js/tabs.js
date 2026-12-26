@@ -1,4 +1,4 @@
-/* UI Gallery · tabs.js · keyboard and panels for role="tablist" (WAI-ARIA APG tabs pattern). MIT, no dependencies.
+/* Kalai Kit · tabs.js · keyboard and panels for role="tablist" (WAI-ARIA APG tabs pattern). MIT, no dependencies.
    Wrap the tablist and its panels in an element with data-ug="tabs". Each tab finds its panel through
    aria-controls; without it, panels are matched to tabs in order and the script adds the ids and links.
    One tab stays in the Tab order and the selected panel shows.

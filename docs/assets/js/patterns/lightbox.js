@@ -1,4 +1,4 @@
-/* UI Gallery · lightbox.js · a photo viewer for a grid of thumbnails. MIT, no dependencies.
+/* Kalai Kit · lightbox.js · a photo viewer for a grid of thumbnails. MIT, no dependencies.
    Works by event delegation on any [data-ug="lightbox"] root, so galleries added later need no setup. Parts are found
    by their class suffix: __thumb (a link to the full photo), __view (the <dialog>), __stage, __img, __wait, __fail,
    __cap, __count, __dl, __prev, __next and __live. Without this file each thumbnail is a link that opens its file.

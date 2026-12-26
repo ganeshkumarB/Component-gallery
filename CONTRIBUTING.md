@@ -1,4 +1,4 @@
-# Contributing to UI Gallery
+# Contributing to Kalai Kit
 
 Thanks for helping. The most useful contributions, in order:
 

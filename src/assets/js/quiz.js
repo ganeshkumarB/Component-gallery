@@ -1,4 +1,4 @@
-/* UI Gallery · quiz: each answer shows whether it's right and why; the score counts what's answered. */
+/* Kalai Kit · quiz: each answer shows whether it's right and why; the score counts what's answered. */
 (function () {
   "use strict";
   var qz = document.querySelector("[data-qz]"); if (!qz) return;

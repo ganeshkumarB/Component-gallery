@@ -440,7 +440,7 @@ def page(comp, comps, B):
             <details class="imenu" data-menu><summary class="act" title="Export">{ico("export")}<span>Export</span>{ico("down", "ico imenu__chev")}</summary>
               <div class="imenu__pop">
                 <button class="imenu__it" data-menu-pick type="button" data-figma="insp-{outline["id"]}" data-label="Copy %s as Figma layers" aria-label="Copy {esc(outline["name"])} as Figma layers" title="Copy as layers, then paste in Figma">{ico("figma")}<span>Figma layers</span></button>
-                <button class="imenu__it" data-menu-pick type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the UI Gallery plugin">{ico("figma")}<span>Figma component, every state</span></button>
+                <button class="imenu__it" data-menu-pick type="button" data-figma-set data-label="Copy %s as a Figma component with every state" aria-label="Copy {esc(outline["name"])} as a Figma component with every state" title="Every state as a variant, for the Kalai Kit plugin">{ico("figma")}<span>Figma component, every state</span></button>
                 <button class="imenu__it" data-menu-pick type="button" data-insp-link data-label="Copy a link to %s as set up" aria-label="Copy a link to {esc(outline["name"])} as set up" title="A link that reopens this style with its state, words and canvas">{ico("link")}<span>Link to this setup</span></button>
               </div></details>
           </div>

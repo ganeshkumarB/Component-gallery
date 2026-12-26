@@ -1,4 +1,4 @@
-/* UI Gallery · code.js · one-time code fields. MIT, no dependencies.
+/* Kalai Kit · code.js · one-time code fields. MIT, no dependencies.
    Works by event delegation on [data-ug="code"], so fields added later need no setup.
    - Typing, paste and autofill: full-width, Arabic-Indic and Persian digits become 0–9; spaces, dashes and dots
      go; a numeric field (inputmode="numeric") keeps digits only, a backup-code field letters and digits in

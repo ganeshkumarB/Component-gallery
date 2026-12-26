@@ -1,4 +1,4 @@
-/* UI Gallery · tweaks on an open style: its accent, corners, scale and a motion of your choice, live on the canvas.
+/* Kalai Kit · tweaks on an open style: its accent, corners, scale and a motion of your choice, live on the canvas.
    The CSS tab, the copy buttons and every other code tab carry the same tweaks, as one block after the style's CSS:
      .btn-solid { --accent: #0f766e; --on-accent: #ffffff; --rounding: 0.75; zoom: 1.1; }
    Nothing is stored: a tweak lasts until the page is left or Reset is pressed. A brand that should stay belongs in the
@@ -72,7 +72,7 @@
   function block(html) {
     if (!active()) return "";
     var R = roots(html), d = vars();
-    return "\n\n/* Tweaks from UI Gallery */\n" + (d.length ? R.sel.join(", ") + " { " + d.join("; ") + "; }\n" : "") + motion(R, false);
+    return "\n\n/* Tweaks from Kalai Kit */\n" + (d.length ? R.sel.join(", ") + " { " + d.join("; ") + "; }\n" : "") + motion(R, false);
   }
   function paint() {
     var d = vars(), s = window.UG && UG.styles && UG.styles[(insp.querySelector('[name="insp-look"]') || {}).value];

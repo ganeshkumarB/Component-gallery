@@ -1,4 +1,4 @@
-/* UI Gallery · cart.js · shopping carts for data-ug="cart". MIT, no dependencies.
+/* Kalai Kit · cart.js · shopping carts for data-ug="cart". MIT, no dependencies.
    Parts are found by their class suffix under the root's block class (cart-plain__line → __line): __lines (the list,
    with data-gone, data-undo and data-undo-name), __line (with data-price, the unit price as a plain number: 48.00),
    holding a __name, a __qty with two __step buttons (data-step="-1" and "1", shipped hidden) around an __input

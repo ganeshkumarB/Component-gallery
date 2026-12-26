@@ -138,7 +138,7 @@ def css_of(look):
 
 
 def css_all():
-    return ("/* UI Gallery · Backgrounds. Plain CSS: copy the first block and the look you want. */\n" + BASE_CSS + "\n\n"
+    return ("/* Kalai Kit · Backgrounds. Plain CSS: copy the first block and the look you want. */\n" + BASE_CSS + "\n\n"
             + "\n\n".join(f"/* {l['name']} */\n{l['css']}" for l in LOOKS) + "\n")
 
 

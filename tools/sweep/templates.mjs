@@ -83,7 +83,7 @@ async function scenes(pg, base, f, w, h) {
     for (const f of frames) { const d = f.contentDocument, no = t => bad.push(f.name + ": " + t), live = [...d.querySelectorAll("body *:not(template):not(script):not(style)")].filter(e => e.checkVisibility());
       if (d.documentElement.scrollWidth > ${w} + 1) no("wider than the screen, " + d.documentElement.scrollWidth);
       if (/\\{\\{|undefined|NaN|\\[object/.test([...d.querySelectorAll("body, dialog[open]")].map(e => e.innerText).join(" "))) no("a placeholder shows");
-      const h1 = live.filter(e => e.localName === "h1"), panes = live.filter(e => e.matches(".tpl-pane, .tpl-open")).length || 1; if (h1.length > panes || !live.some(e => /^h[123]$/.test(e.localName))) no(h1.length + " page titles");
+      const h1 = live.filter(e => e.localName === "h1" && e.textContent.trim()); if (h1.length !== 1) no(h1.length + " page titles");
       const ids = [...d.querySelectorAll("[id]")].map(e => e.id), twice = ids.filter((x, i) => ids.indexOf(x) !== i); if (twice.length) no("id used twice: " + twice[0]);
       const mute = live.filter(e => e.matches("button, a[href]") && !(e.getAttribute("aria-label") || e.textContent.trim() || e.title)); if (mute.length) no("a control has no name: " + mute[0].className);
       if (!(at[f.name] || []).includes(f.name)) no("marks " + (at[f.name] || "nothing") + " in the list");

@@ -1,5 +1,5 @@
 """Approvals: ask, get told, decide, and say why when the answer is no."""
-from .kit import btn, dialog, drawer, empty, events, facts, note, part, split_list, toasts
+from .kit import btn, dialog, drawer, empty, events, facts, note, part, split_head, split_list, toasts
 
 
 def body(look, layout, app):
@@ -9,10 +9,9 @@ def body(look, layout, app):
     ready, row, loading, error = split_list(look, "Requests", time="{{amount}}")
     tag = lambda k, tone, word: part(f"badge-{k}", look("badge", "soft", (), tone=tone, labels={tone: word}))
     feed, parts = events(look, create="{actor} asked for approval", made=dict(type="create"), changed=dict(type="change", field="{{field}}", old="{{old}}", new="{{new}}"), said=dict(type="comment", text="{{text}}"))
-    h = "h2" if one else "h1"   # one column: the page already has its title
     det = f"""<article class="tpl-record">
     <a class="tpl-crumb tpl-crumb--phone" href="#all"><span aria-hidden="true">←</span> Requests</a>
-    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><{h} class="tpl-title">{{{{name}}}}</{h}><p class="tpl-sum">{{{{amount}}}}</p></div></header>
+    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><h2 class="tpl-title">{{{{name}}}}</h2><p class="tpl-sum">{{{{amount}}}}</p></div></header>
     <div data-notes></div>
     <p class="tpl-why">{{{{why}}}}</p>
     {facts(look, [("From", "{{from}}"), ("Supplier", "{{supplier}}"), ("Budget", "{{budget}}"), ("Needed by", "{{by}}")])}
@@ -29,7 +28,8 @@ def body(look, layout, app):
     if one:
         main = f'<main class="tpl-main" id="main" tabindex="-1" data-layout="one"><div class="tpl-wrap tpl-one">{head}{states}</div></main>'
     else:
-        main = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="split"><section class="tpl-pane" aria-label="Requests">{head}{states}</section>
+        title, head = split_head(head)
+        main = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="split">{title}<section class="tpl-pane" aria-label="Requests">{head}{states}</section>
   <section class="tpl-open" data-detail aria-label="Open request"></section></main>"""
     return "\n".join([app(look, "approvals.html", main), form, no, toasts(look), part("row", row), part("detail", det), parts,
                       tag("wait", "warning", "Waiting for you"), tag("sent", "info", "Waiting for Lena Fischer"), tag("approved", "success", "Approved"), tag("rejected", "danger", "Rejected"),

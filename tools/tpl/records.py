@@ -1,5 +1,7 @@
 """Records list: from nothing yet to a full list, one record, and back out again."""
-from .kit import cut, dialog, drawer, facts, inner, keyed, part, toasts
+import re
+
+from .kit import cut, dialog, drawer, facts, inner, keyed, part, split_head, toasts
 
 STATUS = dict(paid=("Paid", "success"), due=("Due", "warning"), overdue=("Overdue", "danger"))
 
@@ -21,9 +23,9 @@ def body(look, layout, app):
     if split:
         rows = lambda **m: look("list", "inset", ("secondary", "meta"), title="Invoices", menu=False, lead="none", loading_text="Loading invoices…", error_title="Couldn't load invoices", error_text="Check your connection and try again.", **m)
         for s, (word, tone) in STATUS.items():
-            one = look("list", "inset", ("secondary", "meta"), title="Invoices", menu=False, uid="{{id}}", rows=[dict(name="{{customer}}", text="{{id}} · {{dueWords}}", time="{{amount}}", dt="", status="", count="", initials="{{initials}}", icon="file", href="#invoice/{{id}}")])
+            one = look("list", "inset", ("secondary", "meta"), title="Invoices", menu=False, lead="none", uid="{{id}}", rows=[dict(name="{{customer}}", text="{{id}} · {{dueWords}}", time="{{amount}}", dt="", status="", count="", initials="{{initials}}", icon="file", href="#invoice/{{id}}")])
             out.append(part(f"row-{s}", keyed(cut(one, "<li", "</li>")).replace('<time ', '<span ').replace("</time>", "</span>").replace(' datetime=""', "")))
-        whole = look("list", "inset", ("secondary", "meta"), title="Invoices", menu=False, rows=[dict(name="x", text="x", time="x", dt="", status="", count="", initials="x", icon="file", href="#x")])
+        whole = look("list", "inset", ("secondary", "meta"), title="Invoices", menu=False, lead="none", rows=[dict(name="x", text="x", time="x", dt="", status="", count="", initials="x", icon="file", href="#x")])
         ready = whole.replace(inner(whole, "ul"), "").replace("<ul ", "<ul data-rows ", 1)
         loading, error = rows(rows=[], loading=True), rows(rows=[], error=True)
     else:
@@ -58,9 +60,10 @@ def body(look, layout, app):
     back = "" if split else '<a class="tpl-crumb" href="#all"><span aria-hidden="true">←</span> Invoices</a>'
     if split:
         back = '<a class="tpl-crumb tpl-crumb--phone" href="#all"><span aria-hidden="true">←</span> Invoices</a>'
+    h = "h2" if split else "h1"
     out.append(part("detail", f"""<article class="tpl-record">
     {back}
-    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><h1 class="tpl-title">{{{{customer}}}}</h1><p class="tpl-sum">{{{{amount}}}}</p></div>
+    <header class="tpl-head"><div><p class="tpl-kick"><span data-badge></span></p><{h} class="tpl-title">{{{{customer}}}}</{h}><p class="tpl-sum">{{{{amount}}}}</p></div>
       <div class="tpl-actions" {can}>{btn("Delete", "delete", "ghost")}{btn("Edit", "edit")}{btn("Mark as paid", "paid", "solid", tone="accent")}</div></header>
     {details}
     <div class="tpl-activity">{feed}<div {can}>{write}</div></div>
@@ -86,7 +89,8 @@ def body(look, layout, app):
   </div>"""
     head = f'<header class="tpl-head"><div><h1 class="tpl-title">Invoices</h1><p class="tpl-sub" data-sum></p></div><div class="tpl-actions"><span data-some>{export}</span>{new}</div></header>'
     if split:
-        page = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="split">
+        title, head = split_head(head)
+        page = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="split">{title}
   <section class="tpl-pane" aria-label="Invoices">{head.replace(f'<span data-some>{export}</span>', "")}{only}{lists}</section>
   <section class="tpl-open" data-detail aria-label="Open invoice"></section>
 </main>"""
@@ -95,6 +99,8 @@ def body(look, layout, app):
   <section data-view="list">{head}{only}{lists}<div class="tpl-bulk" data-bulk hidden>{bulk}</div></section>
   <section data-view="detail" data-detail hidden></section>
 </div></main>"""
+    if not split:   # here it is the whole page
+        gone = re.sub(r'<(\w+)( class="[\w-]*__title".*?)</\1>', r'<h1\2</h1>', gone, count=1)
     out.append(part("gone", f'<div class="tpl-empty">{gone}</div>'))
     return app(look, "records.html", page) + "\n" + form + "\n" + drop + "\n" + toasts(look) + "\n" + "\n".join(out)
 

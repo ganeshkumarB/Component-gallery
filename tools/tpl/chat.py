@@ -34,8 +34,8 @@ def body(look, layout, app):
     new = btn(look, "New message", "new", "solid", ("icon",), tone="accent", icon="plus")
     first = f'<div class="tpl-empty">{empty(look, "first", "No messages yet", "Write to your crew or a customer. Answers land here.", "New message", "new")}</div>'
     none = f'<div class="tpl-empty">{empty(look, "search", "Nothing found", "Try a name or a word from the message.", "Clear search", "clear")}</div>'
-    main = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="{layout}"><section class="tpl-pane" aria-label="Conversations">
-    <header class="tpl-head"><h1 class="tpl-title">Messages</h1><div class="tpl-actions">{new}</div></header>
+    main = f"""<main class="tpl-main tpl-split" id="main" tabindex="-1" data-layout="{layout}"><h1 class="tpl-sr">Messages</h1><section class="tpl-pane" aria-label="Conversations">
+    <header class="tpl-head"><h2 class="tpl-title">Messages</h2><div class="tpl-actions">{new}</div></header>
     <div data-states="list" class="tpl-stack"><div class="tpl-find" data-when="ready none">{search}</div><div data-when="ready">{ready}</div><div data-when="loading">{loading}</div><div data-when="error">{error}</div><div data-when="empty">{first}</div><div data-when="none">{none}</div></div></section>
   <section class="tpl-open" data-detail aria-label="Open conversation"></section></main>"""
     badge = look("badge", "soft", (), tone="info", dot=False, labels={"info": "{{n}}"})

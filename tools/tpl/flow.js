@@ -138,7 +138,7 @@ var Flow = (function () {
   d.addEventListener("focusin", function (e) { had = e.target; });
   function keep() {
     var now = d.activeElement; if (!had || (now && now !== d.body && now.checkVisibility()) || (had.isConnected && had.checkVisibility() && !had.closest("dialog:not([open])"))) return;   /* a dialog that is still fading out is gone */
-    var h = all("dialog[open] h2, h1").filter(function (x) { return x.checkVisibility(); }).pop() || $("main"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    var h = all("dialog[open] h2, h1, .tpl-title").filter(function (x) { return x.checkVisibility() && !x.matches(".tpl-sr"); }).pop() || $("main"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   new MutationObserver(function () { var now = d.activeElement; if (now && now !== d.body) had = now; clearTimeout(wait); wait = setTimeout(keep, 80); }).observe(d.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "open", "data-open"] });
   F.start = function (o) { opt = o; addEventListener("hashchange", function () { if (location.hash !== last || mine) run(); last = null; }); if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", run); else run(); };

@@ -114,6 +114,13 @@ def grid(look, caption, cols, cells, style="hairline", **m):
     return html.replace(inner(html), "").replace("<tbody>", "<tbody data-rows>"), row
 
 
+def split_head(html):
+    """The head of a split view: (the page's own title, for screen readers, and the head with a level-two title). Beside
+    each other a list and an open record are two parts of one page; on a phone only one shows, and the page keeps its title."""
+    title = re.search(r'<h1 class="tpl-title">(.*?)</h1>', html).group(1)
+    return f'<h1 class="tpl-sr">{title}</h1>', html.replace(f'<h1 class="tpl-title">{title}</h1>', f'<h2 class="tpl-title">{title}</h2>')
+
+
 def split_list(look, title, name="{{name}}", text="{{text}}", time="{{time}}", href="#item/{{id}}", lead="none", initials="{{initials}}"):
     """A list to stand at the left of a split view. Returns (list, row, loading, error)."""
     draw = lambda **m: look("list", "inset", ("secondary", "meta"), title=title, menu=False, lead=lead, loading_text=f"Loading {title.lower()}…", error_title=f"Couldn't load {title.lower()}", error_text="Check your connection and try again.", **m)

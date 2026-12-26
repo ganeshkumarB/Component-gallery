@@ -159,7 +159,8 @@ const EVAL = String.raw`(() => {
     });
   }
   out.imgNoAlt = [...document.images].filter(i => !i.hasAttribute("alt")).length;
-  out.h1 = document.querySelectorAll("h1").length;
+  // one main heading a page. A template holds all its views in one file, so there it is one on screen in every state
+  out.h1 = [...document.querySelectorAll("h1")].filter(e => !/\/templates\/[\w-]+\.html$/.test(location.pathname) || (e.textContent.trim() && !hiddenUp(e) && e.checkVisibility())).length;
   return out;
 })()`;
 
@@ -224,7 +225,7 @@ async function main() {
   if (failed.length) console.error("MEASUREMENT FAILED on " + failed.length + " page(s):\n  " + failed.join("\n  "));
   if (A.templates) {   // strict: nothing here is old enough to be excused
     const bad = results.flatMap(v => METRICS.filter(m => !["errors", "overflowPages", "imgNoAlt", "h1Bad", "under36"].includes(m) && (v[m] || []).length).map(m => `${v.run} ${v.page} ${m}: ${JSON.stringify(v[m][0]).slice(0, 220)}${v[m].length > 1 ? ` (+${v[m].length - 1})` : ""}`)
-      .concat((v.errors || []).map(e => `${v.run} ${v.page} error: ${e}`), v.overflowX > 0 ? [`${v.run} ${v.page} is ${v.overflowX}px too wide`] : [], v.imgNoAlt ? [`${v.run} ${v.page}: ${v.imgNoAlt} images without alt`] : []));
+      .concat((v.errors || []).map(e => `${v.run} ${v.page} error: ${e}`), v.overflowX > 0 ? [`${v.run} ${v.page} is ${v.overflowX}px too wide`] : [], v.imgNoAlt ? [`${v.run} ${v.page}: ${v.imgNoAlt} images without alt`] : [], v.h1 !== 1 ? [`${v.run} ${v.page} has ${v.h1} main headings on screen`] : []));
     console.log(bad.length ? bad.map(x => "FAIL " + x).join("\n") : "nothing wrong in " + results.length + " template states"); process.exitCode = bad.length || failed.length ? 1 : 0; return;
   }
   if (A["write-baseline"]) {

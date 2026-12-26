@@ -85,7 +85,7 @@
     open = id;
     return Flow.swap(function () {
       paint();
-      if (split) { main.setAttribute("data-open", ""); all("[data-rows] a").forEach(function (a) { if (a.hash === "#invoice/" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); if (!quiet) { var h = $("[data-detail] h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } }
+      if (split) { main.setAttribute("data-open", ""); all("[data-rows] a").forEach(function (a) { if (a.hash === "#invoice/" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); if (!quiet) { var h = $("[data-detail] :is(.tpl-title, h1)"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } }
       else Flow.view("detail", quiet);
       Flow.at(find(id) ? "detail" : "gone");
     });

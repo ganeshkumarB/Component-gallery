@@ -626,7 +626,7 @@ const CASES = {
     return out;
   },
 
-  // 0.47.0: Styles, States, Edge cases and Guidelines are tabs. One panel shows at a time; the hash, the arrow keys, Back and a
+  // 0.48.0: Styles, States, Edge cases and Guidelines are tabs. One panel shows at a time; the hash, the arrow keys, Back and a
   // link into a panel all land on the right one, and a new panel starts at its top.
   async "page-tabs"(pg, b) {
     const out = [], plain = await b.page({ w: 1280, h: 900, allStates: false });
@@ -655,7 +655,7 @@ const CASES = {
     return out;
   },
 
-  // 0.47.0: with reduced motion asked for, no part of a copied look slides, grows, turns or runs an animation (colours may still
+  // 0.48.0: with reduced motion asked for, no part of a copied look slides, grows, turns or runs an animation (colours may still
   // fade where a look's own rule keeps that). The browser is asked, not the text: a rule that loses to a more specific state
   // passes a search for "prefers-reduced-motion" and still moves. MEANT: the movement shows how long to hold.
   async "reduced-motion-rule"(pg0, b) {

@@ -1,4 +1,4 @@
-"""Scenes set, buttons: seven looks that are each a small object or scene, not a surface effect (release 0.47.0).
+"""Scenes set, buttons: seven looks that are each a small object or scene, not a surface effect (release 0.48.0).
 
 Ticket, Nightfall, Keycaps, Peek, Sketch, Dither and Peel. Each is a real <button> with a :focus-visible ring, a disabled
 state, a forced-colors rule and a prefers-reduced-motion block. Looks with a colour identity pin the fill and its ink

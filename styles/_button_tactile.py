@@ -1,4 +1,4 @@
-"""Tactile set, buttons: eight looks about light, liquid and touch (release 0.47.0).
+"""Tactile set, buttons: eight looks about light, liquid and touch (release 0.48.0).
 
 Drip, Rainbow, Crystal, Gel, Docked icons, Horizon, Hold ring and Ask. The ideas come from references the owner picked; the
 drawing, colours and code are the gallery's own. Same rules as the other creative sets: a real control with a

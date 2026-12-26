@@ -641,6 +641,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix > table > tbody > tr > th { position: sticky; left: 0; z-index: 1; padding: 14px; background: var(--ug-soft); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .matrix > table > thead > tr > th:first-child { position: sticky; left: 0; z-index: 2; }
 .canvas--cell { min-height: 0; padding: 18px; border-radius: 0; }
+/* glass needs something to look through: these looks stand on a coloured ground instead of the plain canvas */
+:is(.canvas, .insp__canvas, .edge__demo):has(> .specimen > :is(.btn-glass, .pop-glass, .tip-glass, .pager-dark-glass-pills)) { background-image: radial-gradient(60% 80% at 12% 12%, light-dark(#ffd3b5, #6b3420), transparent), radial-gradient(60% 80% at 88% 18%, light-dark(#b5e0ff, #134a75), transparent), radial-gradient(70% 80% at 74% 96%, light-dark(#bdeed9, #10534a), transparent), radial-gradient(60% 70% at 22% 96%, light-dark(#fff0b8, #54451a), transparent); }
 /* a look card never clips its look: the column can shrink and the specimen is capped at it, so looks that cap
    themselves with max-width: 100% (fields, pickers, pagers) fit a three-column card instead of running under its edge */
 :where(.card .canvas) { grid-template-columns: minmax(0, auto); }
@@ -2132,6 +2134,7 @@ body:has(> .shell)::before { display: none; }
 .insp :is(.seg button[aria-pressed="true"], .insp__panel .pick input:checked + span) { background: color-mix(in srgb, var(--kt-ink) 10%, var(--kt-panel)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kt-ink) 16%, transparent); color: var(--kt-ink); font-weight: 600; }
 :root .insp__panel .insp__picks label:has(:checked) { background: none; }
 .insp :is(.act, .seg button):focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
+.insp__view .act--replay > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }  /* its icon and title say it; long names keep the row */
 .imenu { position: relative; flex: none; }
 .imenu > summary { list-style: none; user-select: none; }
 .imenu > summary::-webkit-details-marker { display: none; }
@@ -2187,14 +2190,17 @@ body:has(> .shell)::before { display: none; }
 .insp__fld { gap: 6px; }
 .insp__play [data-insp-iconrow] { margin-top: 14px; }
 .insp__panel .sw { min-height: 32px; padding: 0; }
-:root .twk__sws { gap: 8px; margin: 2px 0 18px; }
+:root .twk__sws { gap: 7px; margin: 2px 0 18px; }
+:root .twk__sw { width: 26px; height: 26px; }
+.twk__range { height: 24px; }
+.insp:has(.insp__about:not([hidden])) [data-insp-fam] { display: none; }  /* About names the set already */
 :root .twk__row + .twk__row { margin-top: 10px; }
-@media (max-width: 1180px) { :root .insp { grid-template-columns: minmax(0, 1fr) 292px; } .insp__view :is(.imenu > summary, .act--replay) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 1180px) { :root .insp { grid-template-columns: minmax(0, 1fr) 292px; } .insp__view .imenu > summary > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 900px) { :root .insp { grid-template-columns: minmax(0, 1fr); } .insp__ptabs { min-height: 52px; } .insp__code { border-top: 1px solid var(--line); } .insp__bar { border-radius: 17px 17px 0 0; } .insp__code { border-radius: 0 0 17px 17px; } }
 @media (max-width: 560px) { :root .insp__bar { flex-wrap: wrap; padding-left: 16px; } .insp__view { flex: 1 0 100%; flex-wrap: wrap; margin-left: 0; justify-content: space-between; } :root .insp__codebar { flex-wrap: nowrap; gap: 12px; padding-left: 16px; } .insp__ptabs { padding: 0 16px; } .insp__pp { padding-inline: 16px; }
   :is(.insp__bar, .insp__codebar) { position: relative; } :is(.insp__bar, .insp__codebar) .imenu { position: static; } .insp .imenu__pop { top: calc(100% - 4px); left: 12px; right: 12px; width: auto; } .insp .imenu--left .imenu__pop { top: auto; } }
 @media (max-width: 380px) { .insp__view { gap: 4px; } .insp__bar .seg button { min-width: 28px; padding: 0 5px; } }
-@media (hover: none) { :root .insp__bar .act, :root .insp__bar .seg, .imenu__it, .insp__panel .sw { min-height: 44px; } .insp__bar .seg button { height: 36px; } }
+@media (hover: none) { :root .twk__sw { width: 30px; height: 30px; } :root .insp__bar .act, :root .insp__bar .seg, .imenu__it, .insp__panel .sw { min-height: 44px; } .insp__bar .seg button { height: 36px; } }
 @media (forced-colors: active) { .insp :is(.seg button[aria-pressed="true"], .insp__panel .pick input:checked + span) { outline: 2px solid Highlight; outline-offset: -2px; } .insp__flag { forced-color-adjust: none; background: Mark; } }
 @media (prefers-reduced-motion: reduce) { .insp-back__side { transition: none; } }
 

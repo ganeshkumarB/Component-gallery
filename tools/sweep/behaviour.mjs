@@ -656,7 +656,7 @@ const CASES = {
     return out;
   },
 
-  // 0.49.2: the open style's tools. The toolbar is one row on a desktop, the settings are tabs with one panel showing, Text is
+  // 0.49.3: the open style's tools. The toolbar is one row on a desktop, the settings are tabs with one panel showing, Text is
   // there only when the style has words, every format in More draws code and takes the focus, Esc closes a menu and not the
   // style, and on a phone no menu leaves the screen. Asked of a look with a model and of a fixed style.
   async "inspector-tools"(pg, b) {

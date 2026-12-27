@@ -74,7 +74,9 @@ function chromePath() {
 async function launch() {
   const profile = mkdtempSync(join(tmpdir(), "ug-sweep-"));
   const proc = spawn(chromePath(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run",
-    "--no-default-browser-check", "--disable-extensions", "--no-proxy-server", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"],
+    "--no-default-browser-check", "--disable-extensions", "--no-proxy-server", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []),
+    // SWEEP_NO_MOUSE=1 draws pages as GitHub's Linux Chrome does: no mouse there, so (hover: none) rules apply
+    ...(process.env.SWEEP_NO_MOUSE ? ["--blink-settings=primaryHoverType=1,availableHoverTypes=1,primaryPointerType=1,availablePointerTypes=1"] : []), "about:blank"],
     { stdio: "ignore" });
   let port;
   for (let i = 0; i < 300 && !port && proc.exitCode === null; i++) {

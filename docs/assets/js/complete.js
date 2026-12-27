@@ -1030,3 +1030,21 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas); else window.addEventListener("resize", fit);
 })();
+
+/* A small piece (under 260px) is drawn up to a quarter larger on its card, so a button is not lost in it. Wide pieces, an open style
+   and copied code keep the real size. Set before the card is on screen, and the card's height never changes. */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      var spec = e.target.querySelector(".canvas > .specimen"), box = spec && spec.parentNode;
+      if (!spec || !spec.children.length || !box.clientWidth) return;
+      var w = 0; [].forEach.call(spec.children, function (c) { w = Math.max(w, c.getBoundingClientRect().width); });
+      var h = spec.getBoundingClientRect().height, k = Math.min(1.25, box.clientWidth * .7 / w, box.clientHeight * .6 / h);
+      if (w && w < 260 && k > 1.05) spec.style.zoom = k.toFixed(2);
+    });
+  }, { rootMargin: "400px" });
+  document.querySelectorAll(".card--tile").forEach(function (c) { near.observe(c); });
+})();

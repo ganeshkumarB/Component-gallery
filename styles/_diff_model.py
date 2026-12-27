@@ -192,7 +192,7 @@ def look_css(L):
         ".{c}__scroll:focus-visible, .{c}__fold:focus-visible, .{c}__retry:focus-visible, .{c}__radio:focus-visible + .{c}__opt { outline-color: Highlight; } " + L.get("forced", "") + "}",
         # on paper: black on white whatever the theme, no tints (the signs, the underline and the strike-through stay), long lines wrap
         "@media print { .{c} { --_bg: transparent; --_fg: #000; --_num: #333; --_mut: #333; --_plus: #000; --_minus: #000; --_bd: #999; --_gut: transparent; --_none: transparent; "
-        "--_add: transparent; --_del: transparent; --_addw: transparent; --_delw: transparent; width: auto; max-width: none; } .{c}__switch { display: none; } .{c}__scroll { overflow: visible; box-shadow: none; } "
+        "--_add: transparent; --_del: transparent; --_addw: transparent; --_delw: transparent; width: 100%; max-width: none; } .{c}__switch { display: none; } .{c}__scroll { overflow: visible; box-shadow: none; } "
         ".{c}--code .{c}__table { width: 100%; min-width: 0; } .{c}--code .{c}__text { white-space: pre-wrap; overflow-wrap: anywhere; } .{c}__row { break-inside: avoid; } " + L.get("print", "") + "}",
     ]
     return "\n".join(x.replace("{c}", c) for x in lines)

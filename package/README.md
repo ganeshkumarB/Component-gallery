@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.55.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.56.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -116,6 +116,9 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Mega menus | `css/megamenu.css` | 10 | `js/megamenu.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |
 | Save bars | `css/savebar.css` | 10 | `js/savebar.js` |
+| Approval chains | `css/approval.css` | 9 | `js/approval.js` |
+| Rule builders | `css/rules.css` | 9 | `js/rules.js` |
+| Import mappers | `css/mapper.css` | 9 | `js/mapper.js` |
 | Permission matrices | `css/permissions.css` | 8 | `js/permissions.js` |
 | Settings panels | `css/settings.css` | 10 | `js/settings.js` |
 | Notification centres | `css/notifications.css` | 8 | – |

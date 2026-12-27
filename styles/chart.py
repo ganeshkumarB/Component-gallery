@@ -85,7 +85,7 @@ PATTERNS = [
         ".{c}__head { grid-template-columns: minmax(0, 1fr); }  .{c}__title { color: var(--_muted); font-size: 14px; font-weight: 500; }  .{c}__total { grid-area: auto; font-size: 34px; line-height: 40px; }  .{c}__sub { font-size: 13px; }",
         ".{c}__ranges { display: flex; gap: 2px; width: fit-content; margin-block-start: 16px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__range { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: color-mix(in srgb, var(--muted, #666e7b) 70%, var(--fg, #111318)); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s; }  .{c}__range:hover { color: var(--fg, #111318); }  .{c}__range:focus-visible { " + _RING + " }",
-        ".{c}__range[aria-pressed=\"true\"] { background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }",
+        ".{c}__range[aria-pressed=\"true\"] { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
         ".{c}__line { stroke-width: 2.5; }  .{c}__fill { opacity: .14; }",
         "@media (forced-colors: active) { .{c}__range { border: 1px solid ButtonText; } .{c}__range[aria-pressed=\"true\"] { background: Highlight; color: HighlightText; forced-color-adjust: none; } }"],
         "One line, its total and three periods. Switching keeps the height, so nothing below it moves.", ["line", "range", "analytics"], _ranges),

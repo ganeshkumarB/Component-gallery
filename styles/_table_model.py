@@ -47,9 +47,9 @@ LOOKS = [
         ".{c}__row:hover .{c}__td { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); }"],
      note="Stripes instead of rules help the eye track across wide rows. Selection and hover still win over the stripe."),
     dict(id="boxed", name="Boxed", family="Contained", rules=[
-        ".{c} { --_head: var(--bg-2, #f4f5f7); border: 1px solid var(--line, #e5e7eb); border-radius: 10px; }",
+        ".{c} { --_head: var(--bg-2, #f4f5f7); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__th { background: var(--_head); }",
-        ".{c}__caption { padding: 12px var(--_px); }",
+        ".{c}__caption { padding: 16px var(--_px); }",
         ".{c}__bar { margin: 8px; }",
         ".{c}__table > :last-child > tr:last-child > * { border-bottom: 0; }"],
      note="A bordered box with a tinted header row: the usual SaaS table, at home on a page with other content around it."),
@@ -60,13 +60,17 @@ LOOKS = [
         ".{c}__foot :is(.{c}__total, .{c}__td) { border-top: 2px solid var(--fg, #111318); }"],
      note="A serif caption, a heavy rule under uppercase headers and dotted rows: reports, statements and printed exports."),
     dict(id="dark", name="Dark", family="Contained", rules=[
-        ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .09); --_head: #1b1e26; background: #14161c; color: var(--_fg); border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }",
+        ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .09); --_head: #1b1e26; background: #14161c; color: var(--_fg); border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }",
         ".{c} :is(.{c}__th, .{c}__td, .{c}__total) { border-color: var(--_line); }",
         ".{c} :is(.{c}__caption, .{c}__total, .{c}__sort:hover, .{c}__act:hover, .{c}__state-title) { color: var(--_fg); }",
         ".{c} :is(.{c}__th, .{c}__act, .{c}__state-text) { color: var(--_muted); }",
         ".{c}__th { background: var(--_head); }",
         ".{c}__caption { padding: 12px var(--_px); }",
         ".{c}__check { accent-color: #8fb0ff; }",
+        ".{c}__status { --_st: #c4cad4; --_sb: rgba(255, 255, 255, .08); }",
+        ".{c}__status--paid { --_st: #6ce9a6; --_sb: rgba(108, 233, 166, .12); }",
+        ".{c}__status--due { --_st: #fec84b; --_sb: rgba(254, 200, 75, .12); }",
+        ".{c}__status--overdue { --_st: #fda29b; --_sb: rgba(253, 162, 155, .12); }",
         ".{c}__row:hover .{c}__td { background: rgba(255, 255, 255, .05); }",
         ".{c}__row:has(.{c}__check:checked) .{c}__td { background: rgba(143, 176, 255, .14); }",
         ".{c} :is(.{c}__sort, .{c}__act):hover { background: rgba(255, 255, 255, .08); }",
@@ -89,6 +93,10 @@ LOOKS = [
         ".{c}__row:hover .{c}__td { background: color-mix(in srgb, var(--bg, #ffffff) 76%, #ffcd09); }",
         ".{c}__row:has(.{c}__check:checked) .{c}__td { background: #ffd23f; color: #111111; }",
         ".{c}__check { accent-color: var(--fg, #111318); }",
+        ".{c}__status { --_st: #111111; --_sb: #ebe5d2; border: 1.5px solid var(--fg, #111318); border-radius: 0; }",
+        ".{c}__status--paid { --_sb: #b9f2c8; }",
+        ".{c}__status--due { --_sb: #ffe58f; }",
+        ".{c}__status--overdue { --_sb: #ffc6ba; }",
         ".{c}__bar { border-radius: 0; border-bottom: 2px solid var(--fg, #111318); background: #ffd23f; color: #111111; }",
         ".{c}__btn { border: 2px solid var(--fg, #111318); border-radius: 0; background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); }",
         ".{c}__btn--primary { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
@@ -102,10 +110,10 @@ def look_css(L):
     c = f"table-{L['id']}"
     A = f"var(--accent, #2f62e8)"
     lines = [
-        f".{c} {{ --_py: 10px; --_px: 12px; --_fs: 14px; position: relative; box-sizing: border-box; width: 100%; overflow-x: auto; color: var(--fg, #111318); font-size: var(--_fs); line-height: 20px; }}",
+        f".{c} {{ --_py: 12px; --_px: 16px; --_fs: 14px; position: relative; box-sizing: border-box; width: 100%; overflow-x: auto; color: var(--fg, #111318); font-size: var(--_fs); line-height: 20px; }}",
         f".{c}__table {{ width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; }}",
-        f".{c}__caption {{ padding: 0 var(--_px) 10px; color: var(--fg, #111318); font-size: 15px; font-weight: 600; text-align: start; }}",
-        f".{c}__th {{ padding: 8px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
+        f".{c}__caption {{ padding: 0 var(--_px) 12px; color: var(--fg, #111318); font-size: 16px; font-weight: 650; letter-spacing: -.01em; text-align: start; }}",
+        f".{c}__th {{ padding: 10px var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; line-height: 16px; text-align: start; white-space: nowrap; vertical-align: bottom; }}",
         f".{c}__td {{ padding: var(--_py) var(--_px); border-bottom: 1px solid var(--line, #e5e7eb); vertical-align: middle; overflow-wrap: break-word; transition: background-color .12s; }}",
         f".{c} :is(.{c}__th--num, .{c}__td--num) {{ text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
         f".{c} :is(.{c}__th--check, .{c}__td--check, .{c}__th--act, .{c}__td--act) {{ width: 1%; }}",
@@ -124,12 +132,12 @@ def look_css(L):
         f".{c}__sort:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__sort:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); }}",
         f".{c}__sort:focus-visible {{ outline: 2px solid {A}; outline-offset: 0; }}",
-        f".{c}__status {{ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }}",
-        f".{c}__dot {{ flex: none; width: 8px; height: 8px; border-radius: 50%; background: #98a2b3; }}",
-        f".{c}__status--paid .{c}__dot {{ background: #12b76a; }}",
-        f".{c}__status--due .{c}__dot {{ background: #f79009; }}",
-        f".{c}__status--overdue {{ font-weight: 600; }}",
-        f".{c}__status--overdue .{c}__dot {{ background: #d92d20; }}",
+        f".{c}__status {{ --_st: #475467; --_sb: #f2f4f7; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; background: var(--_sb); color: var(--_st); font-size: 12.5px; font-weight: 600; line-height: 18px; white-space: nowrap; }}",
+        f".{c}__dot {{ flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }}",
+        f".{c}__status--paid {{ --_st: #067647; --_sb: #ecfdf3; }}",
+        f".{c}__status--due {{ --_st: #b54708; --_sb: #fffaeb; }}",
+        f".{c}__status--overdue {{ --_st: #b42318; --_sb: #fef3f2; }}",
+        f".{c}__row:has(.{c}__check:checked) .{c}__status {{ box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_st) 30%, transparent); }}",
         f".{c}__act {{ display: inline-grid; place-items: center; width: 28px; height: 28px; margin-block: -4px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); vertical-align: middle; cursor: pointer; }}",
         f".{c}__act:hover {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__act:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, transparent); }}",
@@ -169,7 +177,7 @@ def look_css(L):
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__td {{ transition: none; }} .{c}__skel {{ animation: none; }} .{c}__btn:active {{ transform: none; }} }}",
-        f"@media (forced-colors: active) {{ .{c} :is(.{c}__th, .{c}__td) {{ border-color: CanvasText; }} .{c}:focus-visible, .{c} :is(.{c}__sort, .{c}__act, .{c}__btn, .{c}__check):focus-visible {{ outline-color: Highlight; }} .{c}__bar {{ border: 1px solid CanvasText; }} .{c}__dot {{ forced-color-adjust: none; }} }}",
+        f"@media (forced-colors: active) {{ .{c} :is(.{c}__th, .{c}__td) {{ border-color: CanvasText; }} .{c}:focus-visible, .{c} :is(.{c}__sort, .{c}__act, .{c}__btn, .{c}__check):focus-visible {{ outline-color: Highlight; }} .{c}__bar {{ border: 1px solid CanvasText; }} .{c}__status {{ border: 1px solid CanvasText; }} .{c}__dot {{ forced-color-adjust: none; }} }}",
     ]
     return "\n".join(lines)
 

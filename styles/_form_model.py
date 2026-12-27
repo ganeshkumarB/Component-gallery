@@ -46,10 +46,10 @@ LOOKS = [
         ".{c}__body { flex: 999 1 0; min-width: min(100%, 420px); }"],
      note="Heading and description in a column beside the fields, so a long settings page scans by its section names. Stacks when the section is under about 680px."),
     dict(id="card", name="Card", family="Surface", rules=[
-        ".{c} { gap: 0; border: 1px solid var(--_line); border-radius: 12px; background: var(--_bg); }",
-        ".{c}__head { padding: calc(20px * var(--_k)) calc(20px * var(--_k)) 0; }",
-        ".{c}__body { padding: calc(20px * var(--_k)); }",
-        ".{c}__bar { margin: calc(4px * var(--_k)) calc(-20px * var(--_k)) calc(-20px * var(--_k)); padding: calc(12px * var(--_k)) calc(20px * var(--_k)); border-radius: 0 0 11px 11px; background: var(--_bg2); }"],
+        ".{c} { gap: 0; border: 1px solid var(--_line); border-radius: 16px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
+        ".{c}__head { padding: calc(24px * var(--_k)) calc(24px * var(--_k)) 0; }",
+        ".{c}__body { padding: calc(24px * var(--_k)); }",
+        ".{c}__bar { margin: calc(4px * var(--_k)) calc(-24px * var(--_k)) calc(-24px * var(--_k)); padding: calc(14px * var(--_k)) calc(24px * var(--_k)); border-radius: 0 0 15px 15px; background: var(--_bg2); }"],
      note="Each section is a card with its own Save in a tinted footer: settings pages where every section saves on its own."),
     dict(id="ruled", name="Ruled rows", family="Layout", rules=[
         ".{c} { --_col: 380px; }",
@@ -63,7 +63,7 @@ LOOKS = [
         ".{c}__bar { border-top: 0; }"],
      note="Labels beside the fields with a hairline between rows, like a properties panel: admin consoles with many short fields. Labels move above a field when its row gets narrow."),
     dict(id="floating", name="Floating bar", family="Surface", rules=[
-        ".{c}__bar { --_bg: var(--fg, #111318); --_fg: var(--bg, #ffffff); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 14%, var(--fg, #111318)); --_muted: color-mix(in srgb, var(--bg, #ffffff) 74%, var(--fg, #111318)); --_edge: color-mix(in srgb, var(--bg, #ffffff) 55%, var(--fg, #111318)); --_success: var(--_fg); --_danger: var(--_fg); --_ring: var(--_fg); position: sticky; bottom: calc(12px * var(--_k)); z-index: 1; padding: calc(8px * var(--_k)) calc(8px * var(--_k)) calc(8px * var(--_k)) calc(16px * var(--_k)); border: 0; border-radius: 12px; background: var(--_bg); color: var(--_fg); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .45); }",
+        ".{c}__bar { --_bg: var(--fg, #111318); --_fg: var(--bg, #ffffff); --_bg2: color-mix(in srgb, var(--bg, #ffffff) 14%, var(--fg, #111318)); --_muted: color-mix(in srgb, var(--bg, #ffffff) 74%, var(--fg, #111318)); --_edge: color-mix(in srgb, var(--bg, #ffffff) 55%, var(--fg, #111318)); --_success: var(--_fg); --_danger: var(--_fg); --_ring: var(--_fg); position: sticky; bottom: calc(12px * var(--_k)); z-index: 1; padding: calc(8px * var(--_k)) calc(8px * var(--_k)) calc(8px * var(--_k)) calc(16px * var(--_k)); border: 0; border-radius: 14px; background: var(--_bg); color: var(--_fg); box-shadow: 0 12px 32px -12px rgba(16, 24, 40, .45); }",
         ".{c}[data-state=\"dirty\"] .{c}__status { color: var(--_fg); }",
         # --_fg is inverted in the bar, so the hover is mixed from the page's own ink
         ".{c}__bar .{c}__btn--primary:hover:not(:disabled):not([aria-disabled=\"true\"]) { background: color-mix(in srgb, var(--_accent) 86%, var(--fg, #111318)); }"],
@@ -87,9 +87,9 @@ FAMILIES = ["Standard", "Layout", "Surface", "Playful"]
 def look_css(L):
     c = f"form-{L['id']}"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: color-mix(in srgb, var(--_muted) 85%, var(--_bg)); --_ring: var(--_accent); --_r: 8px; --_max: 720px; --_col: 240px; box-sizing: border-box; display: grid; gap: calc(20px * var(--_k)); max-width: var(--_max); margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: anywhere; }}",
-        f".{c}__head {{ display: grid; gap: 4px; min-width: 0; }}",
-        f".{c}__title {{ margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: color-mix(in srgb, var(--_muted) 85%, var(--_bg)); --_ring: var(--_accent); --_r: 10px; --_max: 720px; --_col: 240px; box-sizing: border-box; display: grid; gap: calc(20px * var(--_k)); max-width: var(--_max); margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: anywhere; }}",
+        f".{c}__head {{ display: grid; gap: 6px; min-width: 0; }}",
+        f".{c}__title {{ margin: 0; color: var(--_fg); font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.015em; }}",
         f".{c}__desc {{ max-width: 60ch; margin: 0; color: var(--_muted); }}",
         f".{c}__body {{ display: grid; gap: calc(20px * var(--_k)); min-width: 0; }}",
         # one column, or as many 240px columns as fit (two at the most): stacks by itself in a narrow container
@@ -120,7 +120,7 @@ def look_css(L):
         f".{c}__msg {{ display: flex; gap: 6px; margin: 0; color: var(--_danger); font-size: 13px; font-weight: 500; line-height: 18px; }}",
         f".{c}__msg svg, .{c}__notice svg, .{c}__sumtitle svg {{ flex: none; width: 16px; height: 16px; margin-top: 1px; }}",
         # the error summary: what to fix, each a link to its field; it takes focus after a submit
-        f".{c}__summary {{ display: grid; gap: 8px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_danger) 40%, var(--_bg)); border-inline-start: 4px solid var(--_danger); border-radius: var(--_r); background: color-mix(in srgb, var(--_danger) 6%, var(--_bg)); }}",
+        f".{c}__summary {{ display: grid; gap: 8px; padding: calc(16px * var(--_k)) calc(18px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_danger) 40%, var(--_bg)); border-inline-start: 4px solid var(--_danger); border-radius: var(--_r); background: color-mix(in srgb, var(--_danger) 6%, var(--_bg)); }}",
         f".{c}__summary:focus {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",
         f".{c}__summary[hidden], .{c}__msg[hidden] {{ display: none; }}",  # form.js hides them after Discard
         f".{c}__sumtitle {{ display: flex; gap: 8px; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; }}",
@@ -130,7 +130,7 @@ def look_css(L):
         f".{c}__sumlink:hover {{ text-decoration-thickness: 2px; }}",
         f".{c}__sumlink:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; border-radius: 2px; }}",
         # why it can't be edited (read-only or disabled), and the read-only values
-        f".{c}__notice {{ display: flex; gap: 8px; margin: 0; padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_r); background: var(--_bg2); color: var(--_fg); font-size: 13px; line-height: 18px; }}",
+        f".{c}__notice {{ display: flex; gap: 8px; margin: 0; padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border-radius: var(--_r); background: var(--_bg2); color: var(--_fg); font-size: 13px; line-height: 18px; }}",
         f".{c}__notice svg {{ color: var(--_muted); }}",
         f".{c}--ro .{c}__field {{ padding-bottom: calc(12px * var(--_k)); border-bottom: 1px solid var(--_line); }}",
         f".{c}--ro .{c}__label {{ color: var(--_muted); font-size: 13px; font-weight: 400; line-height: 18px; }}",
@@ -145,11 +145,13 @@ def look_css(L):
         f".{c}[data-state=\"dirty\"] .{c}__status::before {{ content: \"\"; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--_warn); }}",
         f".{c}[data-state=\"saving\"] .{c}__status::before {{ content: \"\"; flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
-        f".{c}[data-state=\"saved\"] .{c}__status {{ color: var(--_success); }}",
+        # saved and failed read as tinted pills: a 12% wash of the status colour behind its text, moved a fifth of the way
+        # to the ink so it holds 4.5:1 on the Card look's tinted footer too
+        f".{c}[data-state=\"saved\"] .{c}__status {{ color: color-mix(in srgb, var(--_success) 80%, var(--_fg)); flex: 0 1 auto; margin-inline-end: auto; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 600; }}",
         f".{c}[data-state=\"saved\"] .{c}__status::before {{ content: \"\"; flex: none; width: 5px; height: 10px; margin: -3px 3px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }}",
-        f".{c}[data-state=\"error\"] .{c}__status {{ color: var(--_danger); font-weight: 500; }}",
+        f".{c}[data-state=\"error\"] .{c}__status {{ color: color-mix(in srgb, var(--_danger) 80%, var(--_fg)); flex: 0 1 auto; margin-inline-end: auto; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 600; }}",
         f".{c}[data-state=\"error\"] .{c}__status::before {{ content: \"\"; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }}",
-        f".{c}__btn {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }}",
+        f".{c}__btn {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(16px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }}",
         f".{c}__btn:hover:not(:disabled):not([aria-disabled=\"true\"]) {{ background: var(--_bg2); }}",
         f".{c}__btn:active:not(:disabled):not([aria-disabled=\"true\"]) {{ transform: translateY(1px); }}",
         f".{c}__btn:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",

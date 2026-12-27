@@ -56,11 +56,11 @@ LOOKS = [
              ".{c}__heading { padding-block-end: calc(8px * var(--_k)); }",
              ".{c}__rows { border-block: " + LINE + "; }"],
          note="The reference panel: no surface at all, only hairlines between rows and small capital headings over each group. It sits on any page or inside a dialog without adding a box."),
-    dict(id="grouped", name="Grouped cards", family="Grouped", root="--_w: 480px; --_px: calc(16px * var(--_k));",
+    dict(id="grouped", name="Grouped cards", family="Grouped", root="--_w: 480px; --_px: calc(20px * var(--_k));",
          rules=[
              ".{c}__head, .{c}__heading { padding-inline: 4px; }",
              ".{c}__heading { padding-block-end: 4px; font-size: 13px; line-height: 18px; letter-spacing: 0; text-transform: none; }",
-             ".{c}__rows { border: " + LINE + "; border-radius: 12px; background-color: var(--_bg); }"],
+             ".{c}__rows { border: " + LINE + "; border-radius: 14px; background-color: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"],
          note="Each group of settings in its own rounded card with the heading above it, the way a phone's settings read. The cards carry the theme's edge and lift, so the panel can sit on a tinted page."),
     dict(id="aside", name="Side labels", family="Layout", root="--_w: 640px; --_py: 12px; gap: 0;",
          rules=[
@@ -74,7 +74,7 @@ LOOKS = [
          note="Two columns: the name of each group stands at the side in the main ink and its rows run beside it, with one line between groups and none between rows. For a full settings page; under about 460px the group name moves above its rows."),
     dict(id="compact", name="Compact list", family="Dense",
          root=("--_w: 420px; --_px: calc(12px * var(--_k)); --_py: 6px; --_tw: 36px; --_th: 20px; --_td: 12px; gap: 0; overflow: hidden; "
-               "border: " + LINE + "; border-radius: 10px; background-color: var(--_bg); font-size: 13px; line-height: 18px;"),
+               "border: " + LINE + "; border-radius: 12px; background-color: var(--_bg); font-size: 13px; line-height: 18px;"),
          rules=[
              ".{c}__head { padding: calc(10px * var(--_k)) var(--_px); } .{c}__title { font-size: 15px; line-height: 22px; letter-spacing: 0; } .{c}__lead, .{c}__desc, .{c}__lock, .{c}__why { font-size: 12px; line-height: 16px; }",
              ".{c}__section { gap: 0; }",
@@ -95,7 +95,7 @@ LOOKS = [
              ".{c}__section--danger .{c}__rows { padding: calc(8px * var(--_k)); }"],
          note="Every row is its own filled tile, 72px tall, with a 16px label and a large switch: built for thumbs, kiosks and tablets. Controls are 44px everywhere, not only where the pointer is coarse."),
     dict(id="brutalist", name="Brutalist", family="Playful",
-         root=("--_w: 460px; --_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_px: calc(14px * var(--_k)); --_tr: 0px; --_dr: 0px; gap: 0; "
+         root=("--_w: 460px; --_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_px: calc(16px * var(--_k)); --_tr: 0px; --_dr: 0px; gap: 0; "
                "border: " + INK + "; background-color: var(--_bg); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"),
          rules=[
              ".{c}__head { padding: calc(14px * var(--_k)) var(--_px); } .{c}__title { letter-spacing: .02em; text-transform: uppercase; } .{c}__section { gap: 0; }",
@@ -106,7 +106,7 @@ LOOKS = [
              ".{c}__input:enabled:hover::before { background-color: color-mix(in srgb, var(--fg, #111318) 14%, var(--_bg)); }",
              ".{c}__input:enabled:checked:hover::before { border-color: var(--fg-hover, #2a2d36); background-color: var(--fg-hover, #2a2d36); }",
              ".{c}__select, .{c}__btn, .{c}__retry, .{c}__save { border: " + INK + "; border-radius: 0; } .{c}__btn--danger { border-color: var(--danger, #b42318); }",
-             ".{c}__section--danger { margin-block-start: 0; } .{c}__section--danger .{c}__rows { --_px: calc(14px * var(--_k)); border: 0; border-radius: 0; }",
+             ".{c}__section--danger { margin-block-start: 0; } .{c}__section--danger .{c}__rows { --_px: calc(16px * var(--_k)); border: 0; border-radius: 0; }",
              ".{c}__section--danger .{c}__heading { background-color: var(--danger, #b42318); color: var(--on-danger, #ffffff); }",
              ".{c}__foot { padding: calc(12px * var(--_k)) var(--_px); border-block-start: " + INK + "; }"],
          note="A hard frame and a hard shadow on a warm fill that follows the page's theme, in monospace: inverted heading bars, square switches that fill with ink when on, and thick rules between rows. For internal tools and products with a personality."),
@@ -126,7 +126,7 @@ def look_css(L):
         f"position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(20px * var(--_k)); width: var(--_w, 480px); max-width: 100%; margin: 0; "
         f"color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; {L['root']} }}",
         f".{c}:dir(rtl) {{ --_dir: -1; }}",
-        f".{c}__head {{ display: grid; gap: 4px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 18px; font-weight: 600; line-height: 26px; letter-spacing: -.01em; overflow-wrap: anywhere; }} "
+        f".{c}__head {{ display: grid; gap: 4px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.01em; overflow-wrap: anywhere; }} "
         f".{c}__lead {{ margin: 0; color: {MUTED}; overflow-wrap: anywhere; }}",
         # groups: a <section> named by its heading, then its rows
         f".{c}__section {{ display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(4px * var(--_k)); min-width: 0; }}",
@@ -167,7 +167,7 @@ def look_css(L):
         f".{c}__select {{ -webkit-appearance: none; appearance: none; box-sizing: border-box; min-width: 0; max-width: 100%; height: var(--_ch); margin: 0; padding-block: 0; padding-inline: 12px 34px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; "
         f"background-color: var(--_bg); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; text-overflow: ellipsis; cursor: pointer; transition: border-color .15s; }}",
         f"{btn} {{ box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: var(--_ch); margin: 0; padding: 4px 14px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; "
-        f"background-color: var(--_bg); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; text-align: center; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }}",
+        f"background-color: var(--_bg); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; line-height: 18px; text-align: center; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }}",
         f".{c}__select:enabled:hover {{ border-color: var(--fg, #111318); }}",
         f".{c}__btn:enabled:hover, .{c}__retry:hover {{ border-color: var(--fg, #111318); background-color: color-mix(in srgb, var(--fg, #111318) 8%, var(--_bg)); }}",
         # destructive actions: buttons that say what they do, in the danger ink; Save changes (the no-script path) in solid ink
@@ -187,7 +187,7 @@ def look_css(L):
         f".{c}__fail[hidden], .{c}__why[hidden], .{c}__foot[hidden] {{ display: none; }}",
         # the danger zone: last, apart from the rest, in its own frame
         f".{c}__section--danger {{ margin-block-start: calc(8px * var(--_k)); }} .{c}__section--danger .{c}__heading {{ color: var(--danger, #b42318); }}",
-        f".{c}__section--danger .{c}__rows {{ --_px: calc(16px * var(--_k)); border: 1px solid color-mix(in srgb, var(--danger, #b42318) 70%, var(--_bg)); border-radius: 12px; }}",
+        f".{c}__section--danger .{c}__rows {{ --_px: calc(20px * var(--_k)); border: 1px solid color-mix(in srgb, var(--danger, #b42318) 70%, var(--_bg)); border-radius: 14px; }}",
         f".{c}__foot {{ display: flex; justify-content: flex-end; }} .{c}__status {{ {_HIDE} }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

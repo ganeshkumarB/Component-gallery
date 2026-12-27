@@ -50,9 +50,9 @@ TONES = dict(
           "--_hov: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_act: color-mix(in srgb, var(--fg, #111318) 13%, transparent);")
 
 LOOKS = [
-    dict(id="classic", name="Classic", family="Joined", geo=(36, 14, 8, 0, 0, 36, 32, 10), rules=[],
+    dict(id="classic", name="Classic", family="Joined", geo=(36, 16, 10, 0, 0, 36, 32, 12), rules=[],
          note="The reference: one 36px button split by a 1px seam, with the menu under the arrow. Start here; primary only for the page's main action."),
-    dict(id="dense", name="Dense", family="Joined", geo=(28, 10, 6, 0, 0, 28, 28, 8), rules=[
+    dict(id="dense", name="Dense", family="Joined", geo=(28, 12, 8, 0, 0, 28, 28, 10), rules=[
         ".{c} { --_fs: 13px; }",
         ".{c}__menu { padding: 3px; box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .3); }",
         ".{c}__sep { margin: 3px -3px; }"],
@@ -61,7 +61,7 @@ LOOKS = [
         ".{c}__toggle { padding-inline-end: 4px; }",
         ".{c}__menu { box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .28), 0 2px 6px -2px rgba(0, 0, 0, .08); }"],
      note="Rounded ends with a seam, for products whose buttons are already pills. The arrow half is 4px wider so the curve doesn't crowd the caret."),
-    dict(id="two-tone", name="Two-tone", family="Joined", geo=(36, 14, 8, 0, 0, 36, 32, 10),
+    dict(id="two-tone", name="Two-tone", family="Joined", geo=(36, 16, 10, 0, 0, 36, 32, 12),
          primary="--_bg2: color-mix(in srgb, var(--accent, #2f62e8) 78%, var(--fg, #111318)); --_seam: transparent;",
          secondary="--_bg2: var(--bg-2, #f4f5f7); --_seam: var(--_bd);",
          quiet="--_bg2: color-mix(in srgb, var(--fg, #111318) 6%, transparent); --_seam: transparent;",
@@ -117,7 +117,7 @@ def look_css(L):
         f".{c}__bar {{ position: relative; display: grid; grid-template-columns: minmax(0, auto); justify-items: start; max-width: 100%; }}",
         f".{c}__group {{ display: inline-flex; align-items: stretch; gap: {gap}px; max-width: 100%; }}",
         f"{M}, {T} {{ position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: max(24px, calc(var(--_h) * var(--_k))); margin: 0; "
-        f"border: var(--_bw) solid var(--_bd); background: var(--_bg); color: var(--_fg); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.25; cursor: pointer; "
+        f"border: var(--_bw) solid var(--_bd); background: var(--_bg); color: var(--_fg); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 600; line-height: 1.25; cursor: pointer; "
         f"-webkit-tap-highlight-color: transparent; transition: background-color .12s, border-color .12s, color .12s; }}",
         # logical corners: the rounded ends stay on the outside in right-to-left
         f"{M} {{ gap: 8px; min-width: 0; padding: calc(6px * var(--_k)) calc(var(--_px) * var(--_k)); border-start-start-radius: var(--_r); border-end-start-radius: var(--_r); "
@@ -144,12 +144,12 @@ def look_css(L):
         f".{c}__note {{ margin: 0; max-width: 36ch; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
         # the menu: under the arrow, growing towards the start, never wider than the screen
         f".{c}__menu {{ position: absolute; top: calc(100% + 4px); inset-inline-end: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 1px; justify-self: end; width: max-content; min-width: 200px; "
-        f"max-width: min(320px, 100vw - 16px); padding: 4px; border: 1px solid var(--line, #e5e7eb); border-radius: {mr}px; background: var(--bg, #fff); color: var(--fg, #111318); "
+        f"max-width: min(320px, 100vw - 16px); padding: 6px; border: 1px solid var(--line, #e5e7eb); border-radius: {mr}px; background: var(--bg, #fff); color: var(--fg, #111318); "
         f"box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); animation: {c}-in .12s ease-out; }}",
         f".{c}__menu[hidden] {{ display: none; }}",
         f"@keyframes {c}-in {{ from {{ opacity: 0; transform: translateY(-4px); }} }}",
         f"{I} {{ display: flex; align-items: center; box-sizing: border-box; width: 100%; min-height: calc(var(--_rh) * var(--_k)); margin: 0; padding: 0 calc(10px * var(--_k)); border: 0; "
-        f"border-radius: {max(0, mr - 4)}px; background: none; color: var(--fg, #111318); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); line-height: 1.25; text-align: start; cursor: pointer; transition: background-color .1s; }}",
+        f"border-radius: {max(0, mr - 6)}px; background: none; color: var(--fg, #111318); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.25; text-align: start; cursor: pointer; transition: background-color .1s; }}",
         f"{I}:hover{LIVE} {{ background: var(--bg-2, #f4f5f7); }}",
         f"{I}:active{LIVE} {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }}",
         f"{I}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}",
@@ -158,7 +158,7 @@ def look_css(L):
         f"{I}--danger:hover{LIVE} {{ background: color-mix(in srgb, var(--danger, #b42318) 10%, transparent); }}",
         f".{c}__text {{ display: grid; flex: 1; gap: 1px; min-width: 0; padding-block: 5px; }}",
         f".{c}__desc {{ color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
-        f".{c}__sep {{ height: 1px; margin: 4px -4px; background: var(--line, #e5e7eb); }}",
+        f".{c}__sep {{ height: 1px; margin: 4px -6px; background: var(--line, #e5e7eb); }}",
         # sizes: M is the default; L clears the 44px touch target on both halves and every option
         f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); --_fk: .93; }}",
         f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }}",

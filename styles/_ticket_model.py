@@ -73,11 +73,11 @@ _BITE = ("radial-gradient(circle at 0 %s, transparent var(--_n), black calc(var(
 _INK_BTN = "--_btn: var(--fg, #111318); --_btnfg: var(--bg, #ffffff); --_btnh: var(--fg-hover, #2a2d36);"
 LOOKS = [
     dict(id="side", name="Side stub", family="Classic", side=True,
-         vars="--_rc: 14px;",
+         vars="--_rc: 16px;",
          note="A white ticket with a quiet edge and the stub at the end, behind a dashed tear line. Both parts keep rounded corners, so the notches are drawn by the borders alone. The reference look for an order page or a confirmation email."),
     dict(id="tearoff", name="Tear-off", family="Tinted",
          vars=("--_w: 320px; --_bg: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #ffffff)); --_mut: color-mix(in srgb, var(--fg, #111318) 72%, var(--bg, #ffffff)); "
-               "--_bw: 0px; --_r: 16px; --_pad: 22px; --_fs: 22px; --_n: 9px;"),
+               "--_bw: 0px; --_r: 16px; --_pad: 24px; --_fs: 22px; --_n: 9px;"),
          extra=[".{c}__main { mask: %s; }" % (_BITE % ("100%", "100%")),
                 ".{c}__stub { flex-direction: column; align-items: stretch; mask: %s; }" % (_BITE % ("0", "0")),
                 ".{c}__art--bars { inline-size: 100%; block-size: 48px; } .{c}__art--grid { align-self: center; }",
@@ -104,7 +104,7 @@ LOOKS = [
     dict(id="line", name="Line ticket", family="Line", side=True,
          vars="--_bg: transparent; --_bw: 0px; --_r: 0px; --_pad: 0px; --_fs: 22px; --_tw: 1px; --_tc: var(--muted, #666e7b); " + _INK_BTN,
          extra=[".{c} { border-block-start: 2px solid var(--_fg); border-block-end: 1px solid var(--_bd); }",
-                ".{c}__main { padding-block: calc(18px * var(--_k)); } .{c}__stub { padding-block: calc(14px * var(--_k)); }",
+                ".{c}__main { padding-block: calc(20px * var(--_k)); } .{c}__stub { padding-block: calc(16px * var(--_k)); }",
                 ".{c}__kicker { font-family: %s; font-weight: 500; }" % _MONO,
                 "@container (min-width: 380px) { .{c}__main { padding-inline-end: calc(20px * var(--_k)); } .{c}__stub { padding: calc(18px * var(--_k)) 0; padding-inline-start: calc(20px * var(--_k)); } }"],
          forced=".{c} { --_bw: 0px; }",
@@ -118,8 +118,8 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Tinted", "Inverted", "Accent", "Line", "Playful"]
 
-_DEF = ("--_w: 440px; --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 14px; --_rc: 0px; --_pad: 20px; --_sh: none; "
-        "--_tc: color-mix(in srgb, var(--_fg) 34%, transparent); --_tw: 1.5px; --_tk: dashed; --_sbg: var(--_bg); --_sfg: var(--_fg); --_smut: var(--_mut); --_fs: 20px; --_fw: 600; "
+_DEF = ("--_w: 440px; --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 16px; --_rc: 0px; --_pad: 24px; --_sh: none; "
+        "--_tc: color-mix(in srgb, var(--_fg) 34%, transparent); --_tw: 1.5px; --_tk: dashed; --_sbg: var(--_bg); --_sfg: var(--_fg); --_smut: var(--_mut); --_fs: 20px; --_fw: 650; "
         "--_btn: var(--accent, #2f62e8); --_btnfg: var(--on-accent, #ffffff); --_btnh: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); --_ring: var(--accent, #2f62e8); "
         "--_warn: var(--warning, #b54708); --_bad: var(--danger, #b42318);")
 
@@ -132,17 +132,17 @@ def look_css(L):
         f"width: var(--_w); max-width: 100%; margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; filter: var(--_sh); }}",
         # two pieces, each with its own solid fill and edge: the main part, then the stub under it behind the tear line
         f".{c}__main, .{c}__stub {{ grid-column: 1 / -1; box-sizing: border-box; min-width: 0; border: var(--_bw) solid var(--_bd); background-color: var(--_bg); }}",
-        f".{c}__main {{ display: grid; align-content: start; gap: calc(14px * var(--_k)); padding: calc(var(--_pad) * var(--_k)); border-block-end-width: 0; border-radius: var(--_r) var(--_r) var(--_rc) var(--_rc); }}",
+        f".{c}__main {{ display: grid; align-content: start; gap: calc(16px * var(--_k)); padding: calc(var(--_pad) * var(--_k)); border-block-end-width: 0; border-radius: var(--_r) var(--_r) var(--_rc) var(--_rc); }}",
         f".{c}__head, .{c}__body {{ display: grid; align-content: start; gap: calc(6px * var(--_k)); min-width: 0; }} .{c}__body {{ gap: calc(12px * var(--_k)); }}",
         f".{c}__kicker {{ margin: 0; color: var(--_mut); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; }}",
-        f".{c}__title {{ margin: 0; font-size: var(--_fs); font-weight: var(--_fw); line-height: 1.25; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }}",
+        f".{c}__title {{ margin: 0; font-size: var(--_fs); font-weight: var(--_fw); line-height: 1.25; letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; }}",
         # used, expired, cancelled: a word and an icon of its own shape; the code fades and a cancelled time is struck
-        f".{c}__status {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 0; font-size: 13px; }}",
-        f".{c}__flag {{ display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }} .{c}__ico {{ flex: none; }} .{c}__why {{ color: var(--_mut); }}",
-        f".{c}--expired .{c}__ico {{ color: var(--_warn); }} .{c}--cancelled .{c}__ico {{ color: var(--_bad); }} .{c}--cancelled .{c}__date {{ text-decoration: line-through; }}",
+        f".{c}__status {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 13px; }}",
+        f".{c}__flag {{ display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--_tone, var(--_mut)) 12%, transparent); color: color-mix(in srgb, var(--_tone, var(--_mut)) 80%, var(--_fg)); font-size: 13px; font-weight: 600; line-height: 18px; }} .{c}__ico {{ flex: none; }} .{c}__why {{ color: var(--_mut); }}",
+        f".{c}--expired {{ --_tone: var(--_warn); }} .{c}--cancelled {{ --_tone: var(--_bad); }} .{c}--expired .{c}__ico {{ color: var(--_warn); }} .{c}--cancelled .{c}__ico {{ color: var(--_bad); }} .{c}--cancelled .{c}__date {{ text-decoration: line-through; }}",
         f".{c}--used .{c}__art, .{c}--expired .{c}__art, .{c}--cancelled .{c}__art {{ opacity: .3; }}",
         f".{c}__when {{ display: grid; gap: 2px; margin: 0; }} .{c}__date {{ font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }} .{c}__zone {{ color: var(--_mut); font-size: 13px; }}",
-        f".{c}__facts {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr)); gap: calc(10px * var(--_k)) calc(16px * var(--_k)); margin: 0; }}",
+        f".{c}__facts {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr)); gap: calc(12px * var(--_k)) calc(16px * var(--_k)); margin: 0; }}",
         f".{c}__fact {{ display: grid; align-content: start; gap: 2px; min-width: 0; }} .{c}__term {{ color: var(--_mut); font-size: 12px; line-height: 16px; }} .{c}__value {{ margin: 0; font-weight: 600; overflow-wrap: anywhere; }}",
         # at most two actions, both real buttons
         f".{c}__actions {{ display: flex; flex-wrap: wrap; gap: calc(8px * var(--_k)); margin-block-start: calc(4px * var(--_k)); }}",
@@ -155,7 +155,7 @@ def look_css(L):
         f".{c}__btn--quiet:active {{ background: color-mix(in srgb, var(--_fg) 14%, transparent); }}",
         f".{c}__btn:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",
         # the stub: the drawn code (decoration) and the reference as text that can be selected in one click
-        f".{c}__stub {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(10px * var(--_k)) calc(16px * var(--_k)); padding: calc(14px * var(--_k)) calc(var(--_pad) * var(--_k)); "
+        f".{c}__stub {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(10px * var(--_k)) calc(16px * var(--_k)); padding: calc(16px * var(--_k)) calc(var(--_pad) * var(--_k)); "
         f"border-block-start: var(--_tw) var(--_tk) var(--_tc); border-radius: var(--_rc) var(--_rc) var(--_r) var(--_r); background-color: var(--_sbg); color: var(--_sfg); }}",
         f".{c}__art {{ flex: none; display: block; max-width: 100%; }} .{c}__art--bars {{ inline-size: min(100%, 120px); block-size: 40px; }} .{c}__art--grid {{ inline-size: 56px; block-size: 56px; }}",
         f".{c}__ref {{ display: grid; gap: 2px; min-width: 0; margin: 0; }} .{c}__ref-label {{ color: var(--_smut); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: .04em; text-transform: uppercase; }}",
@@ -172,7 +172,7 @@ def look_css(L):
         # with room, the stub moves beside the main part and the tear line turns upright
         lines.append(
             f"@container (min-width: 380px) {{ .{c}__main {{ grid-column: 1; border-block-end-width: var(--_bw); border-inline-end-width: 0; border-radius: var(--_rc); border-start-start-radius: var(--_r); border-end-start-radius: var(--_r); }} "
-            f".{c}__stub {{ grid-column: 2; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; inline-size: calc(148px * var(--_k)); padding: calc(16px * var(--_k)); "
+            f".{c}__stub {{ grid-column: 2; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; inline-size: calc(148px * var(--_k)); padding: calc(20px * var(--_k)); "
             f"border-block-start: var(--_bw) solid var(--_bd); border-inline-start: var(--_tw) var(--_tk) var(--_tc); border-radius: var(--_rc); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); }} "
             f".{c}__art--bars {{ inline-size: 100%; }} .{c}__art--grid {{ align-self: flex-start; }} }}")
     lines += [x.replace("{c}", c) for x in L.get("extra", [])]

@@ -30,29 +30,29 @@ def icon(name, size=16, cls=""):
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 # geo: padding, radius (px). rules: the look's own CSS, with {c} for its class.
 LOOKS = [
-    dict(id="outline", name="Outline", family="Outline", geo=(16, 12), rules=[
-        ".{c} { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); transition: border-color .15s, background-color .15s; }",
+    dict(id="outline", name="Outline", family="Outline", geo=(20, 16), rules=[
+        ".{c} { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s, background-color .15s; }",
         ".{c}--link:hover, .{c}--select:hover { border-color: color-mix(in srgb, var(--fg, #111318) 32%, var(--line, #e5e7eb)); }",
         ".{c}--link:active, .{c}--select:active { background: var(--bg-2, #f4f5f7); }"],
-     note="The reference card: a hairline border and 16px of padding. Hover darkens the border; nothing moves."),
-    dict(id="elevated", name="Elevated", family="Elevated", geo=(16, 14), rules=[
+     note="The reference card: a hairline border and 20px of padding. Hover darkens the border; nothing moves."),
+    dict(id="elevated", name="Elevated", family="Elevated", geo=(20, 16), rules=[
         ".{c} { background: var(--bg, #fff); box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px -10px rgba(0, 0, 0, .16); transition: box-shadow .18s, transform .18s; }",
         ".{c}--link:hover, .{c}--select:hover { box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 2px 4px rgba(0, 0, 0, .06), 0 18px 36px -12px rgba(0, 0, 0, .22); transform: translateY(-2px); }",
         ".{c}--link:active, .{c}--select:active { transform: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .08); }"],
      note="Three layered shadows read as one soft lift, with a 1px ring so the edge holds on any background. Hover lifts it 2px."),
-    dict(id="soft", name="Soft", family="Surface", geo=(16, 12), rules=[
+    dict(id="soft", name="Soft", family="Surface", geo=(20, 16), rules=[
         ".{c} { background: var(--bg-2, #f4f5f7); transition: background-color .15s; }",
         ".{c}__footer { border-top-color: color-mix(in srgb, var(--fg, #111318) 8%, transparent); }",
         ".{c}__tag { background: var(--bg, #fff); }",
         ".{c}--link:hover, .{c}--select:hover { background: color-mix(in srgb, var(--fg, #111318) 7%, var(--bg, #fff)); }",
         ".{c}--link:active, .{c}--select:active { background: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg, #fff)); }"],
      note="No border or shadow: the tint alone separates it. For dashboards where dozens of cards sit together."),
-    dict(id="accent", name="Accent edge", family="Surface", geo=(16, 10), rules=[
-        ".{c} { border: 1px solid var(--line, #e5e7eb); border-inline-start: 3px solid var(--accent, #2f62e8); background: var(--bg, #fff); transition: border-color .15s; }",
+    dict(id="accent", name="Accent edge", family="Surface", geo=(20, 14), rules=[
+        ".{c} { border: 1px solid var(--line, #e5e7eb); border-inline-start: 3px solid var(--accent, #2f62e8); background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s; }",
         ".{c}--link:hover, .{c}--select:hover { border-color: color-mix(in srgb, var(--fg, #111318) 30%, var(--line, #e5e7eb)); border-inline-start-color: var(--accent, #2f62e8); }",
         ".{c}--link:active, .{c}--select:active { background: var(--bg-2, #f4f5f7); }"],
      note="A 3px accent edge on the start side: set it per status or category so a column of cards reads at a glance."),
-    dict(id="editorial", name="Editorial", family="Minimal", geo=(16, 0), rules=[
+    dict(id="editorial", name="Editorial", family="Minimal", geo=(20, 0), rules=[
         ".{c} { border-top: 2px solid var(--fg, #111318); }",
         ".{c}__body { padding-inline: 0; }",
         ".{c}__footer { padding-inline: 0; }",
@@ -61,7 +61,7 @@ LOOKS = [
         ".{c}--link:hover .{c}__title, .{c}--select:hover .{c}__title { color: var(--accent, #2f62e8); }",
         ".{c}--link:active, .{c}--select:active { scale: .985; }"],  # FG-34: no fade on press (text stays at 4.5:1)
      note="No box at all: a 2px rule on top and a serif title. For articles, reports and resource libraries."),
-    dict(id="dark", name="Dark", family="Elevated", geo=(16, 14), rules=[
+    dict(id="dark", name="Dark", family="Elevated", geo=(20, 16), rules=[
         ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); background: #14161c; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px -12px rgba(0, 0, 0, .5); transition: box-shadow .15s; }",
         ".{c} :is(.{c}__title, .{c}__menu:hover) { color: var(--_fg); }",
         ".{c} :is(.{c}__meta, .{c}__text, .{c}__reason, .{c}__menu) { color: var(--_muted); }",
@@ -76,7 +76,7 @@ LOOKS = [
         ".{c}--link:hover, .{c}--select:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 16px 36px -12px rgba(0, 0, 0, .6); }",
         ".{c}--link:active, .{c}--select:active { background: #1b1e26; }"],
      note="Its own dark surface and palette, so it reads the same on light and dark pages: media, analytics and canvases."),
-    dict(id="brutalist", name="Brutalist", family="Playful", geo=(16, 0), rules=[
+    dict(id="brutalist", name="Brutalist", family="Playful", geo=(20, 0), rules=[
         '.{c} { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; transition: transform .1s, box-shadow .1s; }',
         ".{c} :is(.{c}__title, .{c}__menu) { color: var(--fg, #111318); }",
         ".{c} :is(.{c}__meta, .{c}__text, .{c}__reason) { color: color-mix(in srgb, var(--fg, #111318) 66%, #757167); }",
@@ -99,9 +99,9 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: {r}px; position: relative; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: 320px; border-radius: var(--_r); color: var(--fg, #111318); font-size: 14px; line-height: 20px; overflow-wrap: break-word; }}",
         f".{c}__media {{ aspect-ratio: 2 / 1; border-start-start-radius: inherit; border-start-end-radius: inherit; background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #2f62e8) 80%, #000), color-mix(in srgb, var(--accent, #2f62e8) 30%, #fff)); }}",
-        f".{c}__body {{ display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; padding: calc({pad}px * var(--_k)); }}",
-        f".{c}__header {{ display: flex; align-items: flex-start; gap: 10px; }}",
-        f".{c}__title {{ flex: 1; min-width: 0; margin: 0; color: var(--fg, #111318); font-size: calc(15px * var(--_fk)); font-weight: 600; line-height: 1.35; }}",
+        f".{c}__body {{ display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; padding: calc({pad}px * var(--_k)); }}",
+        f".{c}__header {{ display: flex; align-items: flex-start; gap: 12px; }}",
+        f".{c}__title {{ flex: 1; min-width: 0; margin: 0; color: var(--fg, #111318); font-size: calc(15px * var(--_fk)); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }}",
         # one link or one label per card, stretched over it: the whole card is the target
         f".{c}__link, .{c}__pick {{ color: inherit; text-decoration: none; cursor: pointer; }}",
         f'.{c}__link::after, .{c}__pick::after {{ content: ""; position: absolute; inset: 0; border-radius: var(--_r); }}',
@@ -111,15 +111,15 @@ def look_css(L):
         f".{c}__check {{ flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent, #2f62e8); cursor: pointer; }}",
         f".{c}__check:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f".{c}--select:has(.{c}__check:checked) {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -1px; }}",
-        f".{c}__menu {{ position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; }}",
+        f".{c}__menu {{ position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px 0 0; margin-inline: 0 -6px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; }}",
         f".{c}__menu:hover:not(:disabled) {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",
         f".{c}__menu:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }}",
         f".{c}__meta {{ margin: 0; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
         f".{c}__text {{ display: -webkit-box; margin: 0; overflow: hidden; color: color-mix(in srgb, var(--muted, #666e7b) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); line-height: 1.5; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }}",
         f".{c}__tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }}",
-        f".{c}__tag {{ padding: 1px 8px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; line-height: 18px; }}",
-        f".{c}__footer {{ position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: auto; padding: calc(12px * var(--_k)) calc({pad}px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); }}",
-        f".{c}__btn {{ box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; }}",
+        f".{c}__tag {{ padding: 2px 10px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 18px; }}",
+        f".{c}__footer {{ position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: auto; padding: calc(14px * var(--_k)) calc({pad}px * var(--_k)); border-top: 1px solid var(--line, #e5e7eb); }}",
+        f".{c}__btn {{ box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 600; cursor: pointer; }}",
         f".{c}__btn:hover:not(:disabled) {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__btn:active:not(:disabled) {{ transform: translateY(1px); }}",
         f".{c}__btn:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

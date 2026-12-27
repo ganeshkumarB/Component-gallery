@@ -77,8 +77,8 @@ LOOKS = [
         ".{c}__tab:focus-visible { outline-offset: 2px; border-radius: 999px; }"],
      note="An ink pill on a soft track. The track says the set is exclusive before anyone reads a label; unselected labels stay in ink, for contrast on the grey."),
     dict(id="segmented", name="Segmented", family="Contained", geo=(30, 12, 13), rules=[
-        ".{c}__list { display: inline-flex; max-width: 100%; box-sizing: border-box; padding: 2px; border-radius: 9px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); vertical-align: top; }",
-        ".{c}__tab { min-width: 72px; border-radius: 7px; color: var(--fg, #111318); }",
+        ".{c}__list { display: inline-flex; max-width: 100%; box-sizing: border-box; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); vertical-align: top; }",
+        ".{c}__tab { min-width: 72px; border-radius: 8px; color: var(--fg, #111318); }",
         '.{c}__tab + .{c}__tab::before { content: ""; position: absolute; inset-inline-start: -.5px; top: 25%; bottom: 25%; width: 1px; background: var(--line, #e5e7eb); }',
         '.{c}__tab[aria-selected="true"] { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px var(--muted, #666e7b); }  /* FG-11: the chip needs a 3:1 edge on the track */',
         '.{c}__tab[aria-selected="true"]::before, .{c}__tab[aria-selected="true"] + .{c}__tab::before { opacity: 0; }',
@@ -87,12 +87,12 @@ LOOKS = [
      note="A raised segment on a recessed track. The dividers beside the selected segment disappear, the detail that makes it read as one control."),
     dict(id="boxed", name="Boxed", family="Contained", geo=(38, 14, 13), rules=[
         ".{c}__list { gap: 2px; padding-inline: 8px; box-shadow: inset 0 -1px 0 var(--line, #e5e7eb); }",
-        ".{c}__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; }",
+        ".{c}__tab { border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; }",
         '.{c}__tab[aria-selected="true"] { border-color: var(--muted, #666e7b); background: var(--bg, #fff); color: var(--fg, #111318); }',
         ".{c}__tab:hover{L} { color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }",
         ".{c}__tab:active{L} { color: var(--fg, #111318); background: var(--line, #e5e7eb); }",
-        ".{c}__panel { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 8px 8px; background: var(--bg, #fff); }",
-        ".{c}__why { margin: 0; padding: 12px 16px 0; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }"],
+        ".{c}__panel { padding: 20px; border: 1px solid var(--line, #e5e7eb); border-top: 0; border-radius: 0 0 14px 14px; background: var(--bg, #fff); }",
+        ".{c}__why { margin: 0; padding: 12px 20px 0; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }"],
      note="The selected tab covers the row's rule and opens into the panel below, like a file folder. For editors and dense detail views."),
     dict(id="brutalist", name="Brutalist", family="Playful", geo=(38, 16, 13), rules=[
         ".{c}__list { display: inline-flex; max-width: 100%; box-sizing: border-box; gap: 2px; margin-block-end: 4px; border: 2px solid var(--fg, #111318); background: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); vertical-align: top; }",
@@ -115,12 +115,12 @@ def look_css(L):
         # one row that scrolls instead of wrapping, whatever the labels or the container do
         f".{c}__list {{ display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }}",
         f"{T} {{ position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); margin: 0; padding: 0 calc(var(--_px) * var(--_k)); border: 0; background: none; color: var(--muted, #666e7b); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color .15s, background-color .15s, box-shadow .15s; }}",
-        f"{T}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 4px; }}",
+        f"{T}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; border-radius: 6px; }}",
         f'{T}[aria-disabled="true"] {{ opacity: .45; cursor: not-allowed; }}',
         f".{c}__icon {{ flex: none; width: 16px; height: 16px; }}",
         f".{c}__count {{ box-sizing: border-box; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 16px; font-variant-numeric: tabular-nums; text-align: center; }}",
         # panels: reachable with Tab when they hold no focusable content, and truly gone when hidden
-        f".{c}__panel {{ padding: 16px 2px 4px; color: var(--muted, #666e7b); font-size: 14px; line-height: 20px; }}",
+        f".{c}__panel {{ padding: 20px 2px 4px; color: var(--muted, #666e7b); font-size: 14px; line-height: 20px; }}",
         f".{c}__panel[hidden] {{ display: none; }}",
         f".{c}__panel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; border-radius: 4px; }}",
         f".{c}__text {{ margin: 0; }}",

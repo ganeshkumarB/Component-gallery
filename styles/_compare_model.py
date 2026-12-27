@@ -92,7 +92,7 @@ LOOKS = [
                 ".{c}__switch, .{c}__pick { border-radius: 999px; }"],
          note="A soft grey panel with no lines. The recommended plan is a white lane with round ends running down the panel, ticks are filled accent discs and buttons are pills. For a landing page where one plan should stand out."),
     dict(id="spec", name="Spec sheet", family="Tabular",
-         vars=("--_r: 8px; --_px: 12px; --_py: 8px; --_cr: 6px; --_band: var(--bg-2, #f4f5f7); --_gbg: var(--bg-2, #f4f5f7); --_yes: var(--fg, #111318); "
+         vars=("--_r: 10px; --_px: 12px; --_py: 8px; --_cr: 6px; --_band: var(--bg-2, #f4f5f7); --_gbg: var(--bg-2, #f4f5f7); --_yes: var(--fg, #111318); "
                "--_hi: var(--bg, #ffffff); --_hiw: 600; --_badge: transparent; --_badgefg: var(--on-accent, #ffffff);"),
          extra=[".{c}__table { font-size: 13px; }  .{c}__caption { font-size: 15px; }",
                 ".{c}__plans > :not(:last-child), .{c}__row > :not(:last-child) { border-inline-end: 1px solid var(--_bd); }",
@@ -103,7 +103,7 @@ LOOKS = [
                 "@container (max-width: 520px) { .{c}:has(.{c}__switch) :is(.{c}__plan, .{c}__cell) { border-inline-end: 0; } }"],
          note="Every cell ruled, group headings as grey bands and tighter rows at 13px: a matrix to look things up in. The recommended plan is an accent-filled header over a bolder column. Technical comparisons, admin consoles and long feature lists."),
     dict(id="inverted", name="Inverted header", family="Inverted",
-         vars="--_r: 14px; --_hbg: var(--fg, #111318); --_hfg: var(--bg, #ffffff);",
+         vars="--_r: 16px; --_hbg: var(--fg, #111318); --_hfg: var(--bg, #ffffff);",
          extra=[".{c}__caption { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
                 (".{c}__head { --_mut: color-mix(in srgb, var(--bg, #ffffff) 80%, var(--fg, #111318)); --_himut: var(--_mut); --_hifg: var(--bg, #ffffff); --_cta: var(--bg, #ffffff); "
                  "--_ring: var(--bg, #ffffff); --_hiring: var(--bg, #ffffff); --_acc: var(--bg, #ffffff); --_on: var(--fg, #111318); --_acch: color-mix(in srgb, var(--bg, #ffffff) 85%, var(--fg, #111318)); "
@@ -126,11 +126,11 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Document", "Soft", "Tabular", "Inverted", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; --_sh: none; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 14px; --_sh: none; "
         "--_px: 16px; --_py: 12px; --_al: center; --_t: transparent; --_hov: color-mix(in srgb, var(--fg, #111318) 5%, transparent); --_hbg: transparent; --_hfg: var(--_fg); "
         "--_hi: color-mix(in srgb, var(--accent, #2f62e8) 7%, var(--bg, #ffffff)); --_hifg: var(--_fg); --_himut: var(--_mut); --_hiyes: var(--_yes); --_hiring: var(--_ring); --_hibd: var(--_bd); --_hiw: 400; "
         "--_acc: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_acch: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); --_yes: var(--accent, #2f62e8); "
-        "--_cta: var(--muted, #666e7b); --_cr: 8px; --_ring: var(--accent, #2f62e8); --_band: transparent; --_gbg: var(--_bg); --_sw: var(--line, #e5e7eb); "
+        "--_cta: var(--muted, #666e7b); --_cr: 10px; --_ring: var(--accent, #2f62e8); --_band: transparent; --_gbg: var(--_bg); --_sw: var(--line, #e5e7eb); "
         "--_badge: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); --_badgefg: color-mix(in srgb, var(--accent, #2f62e8) 78%, var(--fg, #111318));")
 
 
@@ -154,7 +154,7 @@ def look_css(L):
         ".{c}--sticky .{c}__scroll { max-block-size: 420px; overflow-y: auto; }",
         ".{c}__table { table-layout: fixed; width: 100%; min-width: 520px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }",
         ".{c}__table:has(.{c}__plan:nth-child(5)) { min-width: 720px; }  .{c}__table:has(.{c}__plan:nth-child(6)) { min-width: 880px; }",
-        ".{c}__caption { padding: calc(16px * var(--_k)) calc(var(--_px) * var(--_k)) calc(6px * var(--_k)); font-size: 16px; font-weight: 600; line-height: 22px; text-align: start; }",
+        ".{c}__caption { padding: calc(20px * var(--_k)) calc(var(--_px) * var(--_k)) calc(8px * var(--_k)); font-size: 17px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; text-align: start; }",
         ".{c}__legend, .{c}__said, .{c}__sr, .{c}__word { " + _HIDE + " }",
         # cells: a hairline under each row; a row's tint (hover) is an inset layer, so it also lies over a filled column
         ".{c}__plan, .{c}__corner, .{c}__feat, .{c}__cell, .{c}__ghead { padding: calc(var(--_py) * var(--_k)) calc(var(--_px) * var(--_k)); border-block-end: 1px solid var(--_bd); "
@@ -166,10 +166,10 @@ def look_css(L):
         ".{c}__head { background-color: var(--_hbg); color: var(--_hfg); }  .{c}__head > :not(:last-child) > * { border-block-end-color: transparent; }",
         ".{c}__plans > * { vertical-align: top; box-shadow: var(--_top, 0 0 #0000), var(--_under, 0 0 #0000); }  .{c}__corner { width: 32%; }",
         ".{c}--sticky .{c}__plans > * { position: sticky; inset-block-start: 0; z-index: 2; --_under: 0 1px 0 var(--_bd); }  .{c}--sticky .{c}__corner { z-index: 3; }",
-        ".{c}__name { display: block; font-size: 15px; font-weight: 600; line-height: 22px; }",
+        ".{c}__name { display: block; font-size: 15px; font-weight: 650; line-height: 22px; letter-spacing: -.01em; }",
         ".{c}__badge { display: inline-block; margin-block-start: 4px; padding: 1px 8px; border-radius: 999px; background: var(--_badge); color: var(--_badgefg); font-size: 12px; font-weight: 600; line-height: 18px; }  "
         ".{c}__badge--now { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }",
-        ".{c}__num { display: block; font-size: 22px; font-weight: 700; line-height: 28px; letter-spacing: -.01em; }  .{c}__per { display: block; color: var(--_mut); font-size: 12px; line-height: 16px; }",
+        ".{c}__num { display: block; font-size: 24px; font-weight: 650; line-height: 30px; letter-spacing: -.03em; }  .{c}__per { display: block; color: var(--_mut); font-size: 12px; line-height: 16px; }",
         ".{c}__cta { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 36px; padding: 4px calc(12px * var(--_k)); border: 1px solid var(--_cta); "
         "border-radius: var(--_cr); background: var(--_ctabg, transparent); color: inherit; font-weight: 600; text-align: center; text-decoration: none; transition: background-color .15s, border-color .15s; }",
         ".{c}__cta:hover { background: var(--_ctah, color-mix(in srgb, currentColor 9%, transparent)); }",

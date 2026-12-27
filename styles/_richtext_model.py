@@ -82,23 +82,23 @@ LOOKS = [
      note="Each group is its own rounded well, so the bar reads as a few objects and not a dozen buttons. On is a solid ink chip; mixed is the same chip as a ring. For notes and comments that have room around the bar."),
     dict(id="segments", name="Segments", family="Boxed", vars="--_r: 0px;", rules=[
         ".{c}__bar { gap: calc(8px * var(--_k)); }",
-        ".{c}__group, .{c}__style, .{c}__item--more { gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #ffffff); }",
+        ".{c}__group, .{c}__style, .{c}__item--more { gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__sep { display: none; }",
         ".{c}__group > .{c}__item + .{c}__item { border-inline-start: 1px solid var(--line, #e5e7eb); }",
-        ".{c}__group > :first-child > .{c}__btn { border-start-start-radius: 7px; border-end-start-radius: 7px; } .{c}__group > :last-child > .{c}__btn { border-start-end-radius: 7px; border-end-end-radius: 7px; } .{c}__select, .{c}__more { border-radius: 7px; }",
+        ".{c}__group > :first-child > .{c}__btn { border-start-start-radius: 9px; border-end-start-radius: 9px; } .{c}__group > :last-child > .{c}__btn { border-start-end-radius: 9px; border-end-end-radius: 9px; } .{c}__select, .{c}__more { border-radius: 9px; }",
         '.{c}__btn[aria-pressed="true"] { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }',
         '.{c}__btn[aria-pressed="true"]:hover{L} { background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); }',
         '.{c}__btn[aria-pressed="mixed"] { border: 2px dashed var(--accent, #2f62e8); }'],
      note="Groups are outlined strips cut into square cells by hairlines, like a segmented control. On fills its cell with the accent; mixed leaves the cell empty inside a dashed accent frame. For forms and admin tools that are already boxed."),
     dict(id="bubble", name="Bubble", family="Dark", vars="", rules=[
-        ".{c}__bar { --_fg: #f3f4f6; --_hov: #33373f; --_act: #454a54; --_ln: #4a505a; position: relative; margin-block-end: 6px; padding: calc(4px * var(--_k)); border-radius: 10px; background: #1c1e23; color: #f3f4f6; box-shadow: inset 0 0 0 1px #4a505a, 0 6px 20px rgba(0, 0, 0, .22); }",
+        ".{c}__bar { --_fg: #f3f4f6; --_hov: #33373f; --_act: #454a54; --_ln: #4a505a; position: relative; margin-block-end: 6px; padding: calc(4px * var(--_k)); border-radius: 12px; background: #1c1e23; color: #f3f4f6; box-shadow: inset 0 0 0 1px #4a505a, 0 6px 20px rgba(0, 0, 0, .22); }",
         '.{c}__bar::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 22px; border: 6px solid transparent; border-block-start-color: #1c1e23; }',
         '.{c}__btn[aria-pressed="true"] { background: #f3f4f6; color: #111318; }',
         '.{c}__btn[aria-pressed="true"]:hover{L} { background: #ffffff; }',
         '.{c}__btn[aria-pressed="mixed"] { border: 1.5px dashed #f3f4f6; }',
         ".{c}__btn:focus-visible, .{c}__select:focus-visible { outline-color: #f3f4f6; }"],
      note="A dark bar with a pointer, the same on a light or a dark page, made to float over selected text. On flips to a light chip, mixed is a dashed light frame, and the focus ring is light so it shows on the dark fill."),
-    dict(id="dock", name="Dock", family="Raised", vars="--_h: 40px; --_r: 9px;", rules=[
+    dict(id="dock", name="Dock", family="Raised", vars="--_h: 40px; --_r: 10px;", rules=[
         ".{c}__bar { gap: calc(4px * var(--_k)); padding: calc(6px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); box-shadow: 0 10px 28px rgba(16, 24, 40, .1), 0 1px 2px rgba(16, 24, 40, .06); }",
         '.{c}__btn { padding-block-end: 4px; } .{c}__btn::after { content: ""; position: absolute; inset-block-end: 3px; inset-inline-start: calc(50% - 3px); width: 6px; }',
         '.{c}__btn[aria-pressed="true"] { background: var(--bg-2, #f4f5f7); } .{c}__btn[aria-pressed="true"]::after { height: 6px; border-radius: 50%; background: var(--accent, #2f62e8); }',
@@ -120,7 +120,7 @@ FAMILIES = ["Minimal", "Soft", "Boxed", "Dark", "Raised", "Playful"]
 # Rules with :hover, :active or :focus-visible stand alone on their line: the gallery's state switcher copies them
 # line by line (tools/complete.py forced_css).
 BASE_CSS = [
-    ".{c} { --_h: 36px; --_r: 6px; --_k: var(--density, 1); --_fg: var(--fg, #111318); --_hov: var(--bg-2, #f4f5f7); --_act: var(--line, #e5e7eb); --_ln: var(--line, #e5e7eb); {vars} anchor-scope: all; position: relative; box-sizing: border-box; display: grid; gap: calc(6px * var(--_k)); width: 100%; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }",
+    ".{c} { --_h: 36px; --_r: 8px; --_k: var(--density, 1); --_fg: var(--fg, #111318); --_hov: var(--bg-2, #f4f5f7); --_act: var(--line, #e5e7eb); --_ln: var(--line, #e5e7eb); {vars} anchor-scope: all; position: relative; box-sizing: border-box; display: grid; gap: calc(6px * var(--_k)); width: 100%; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }",
     # the bar wraps whole groups as a last resort, so nothing is clipped; toolbar.js measures it unwrapped (data-measure)
     ".{c}__frame { display: flex; min-width: 0; } .{c}__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px * var(--_k)); box-sizing: border-box; min-width: 0; max-width: 100%; } .{c}__frame[data-measure] .{c}__bar { flex-wrap: nowrap; }",
     ".{c}__group { display: flex; align-items: center; gap: inherit; } .{c}__item { position: relative; display: inline-flex; flex: none; }",
@@ -138,7 +138,7 @@ BASE_CSS = [
     ".{c}__select { appearance: none; box-sizing: border-box; max-width: 13em; height: calc(var(--_h) * var(--_k)); margin: 0; padding-block: 0; padding-inline: 10px 28px; border: 1px solid transparent; border-radius: var(--_r); background: transparent; color: var(--_fg); font: inherit; font-size: 14px; font-weight: 500; text-overflow: ellipsis; cursor: pointer; } .{c}__select option { background: var(--bg, #ffffff); color: var(--fg, #111318); } .{c}__caret { position: absolute; inset-inline-end: 8px; pointer-events: none; }",
     ".{c}__select:hover{L} { background: var(--_hov); }",
     # tooltips: the tool's name and its keys, after a pause on hover and at once on focus; hoverable; Esc hides them
-    ".{c}__tip { position: absolute; z-index: 3; inset-block-start: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0; display: none; box-sizing: border-box; width: max-content; max-width: 220px; padding: 4px 8px; border-radius: 6px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 500; line-height: 16px; text-align: center; } .{c}:dir(rtl) .{c}__tip { translate: 50% 0; }",
+    ".{c}__tip { position: absolute; z-index: 3; inset-block-start: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0; display: none; box-sizing: border-box; width: max-content; max-width: 220px; padding: 4px 8px; border-radius: 8px; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 12px; font-weight: 500; line-height: 16px; text-align: center; } .{c}:dir(rtl) .{c}__tip { translate: 50% 0; }",
     '.{c}__tip::before { content: ""; position: absolute; inset: -8px 0 100%; } .{c}__kbd { margin-inline-start: 6px; font: inherit; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11px; opacity: .75; }',
     # the first tool's tooltip lines up with the bar's start and More's with its end, so neither leaves the page
     ".{c}__bar > .{c}__group:first-child > .{c}__item:first-child > .{c}__tip { inset-inline-start: 0; translate: none; } .{c} .{c}__item--more > .{c}__tip { inset-inline: auto 0; translate: none; }",
@@ -146,9 +146,9 @@ BASE_CSS = [
     ".{c}__btn:focus-visible + .{c}__tip, .{c}__tip--show { display: block; animation: none; }",
     '.{c}__item[data-tip="off"] > .{c}__tip, .{c}__btn[aria-expanded="true"] + .{c}__tip { display: none; } @keyframes {c}-tip { from { opacity: 0; } }',
     # More: the --p2 groups as a menu of checkbox items that keep their state, mixed included
-    ".{c}__menu { position: absolute; z-index: 4; inset-block-start: calc(100% + 4px); inset-inline-end: 0; box-sizing: border-box; min-width: 220px; padding: 4px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }",
+    ".{c}__menu { position: absolute; z-index: 4; inset-block-start: calc(100% + 4px); inset-inline-end: 0; box-sizing: border-box; min-width: 220px; padding: 4px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }",
     ".{c}__menu[hidden] { display: none; }",
-    ".{c}__mi { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 34px; margin: 0; padding-block: 6px; padding-inline: 10px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; font-size: 14px; line-height: 20px; text-align: start; cursor: pointer; }",
+    ".{c}__mi { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 36px; margin: 0; padding-block: 8px; padding-inline: 12px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 14px; line-height: 20px; text-align: start; cursor: pointer; }",
     ".{c}__mi:hover{L}, .{c}__mi:focus-visible{L} { background: var(--bg-2, #f4f5f7); }",
     '.{c}__mi[aria-disabled="true"] { color: var(--muted, #666e7b); cursor: not-allowed; } .{c}__mlabel { flex: 1; min-width: 0; } .{c}__mkbd { color: var(--muted, #666e7b); font-size: 12px; } .{c}__msep { margin-block: 4px; border-block-start: 1px solid var(--line, #e5e7eb); }',
     '.{c}__tick { flex: none; box-sizing: border-box; width: 12px; height: 0; } .{c}__mi[aria-checked="true"] .{c}__tick { height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -2px; } .{c}__mi[aria-checked="mixed"] .{c}__tick { border-block-start: 2px solid currentColor; }',
@@ -158,11 +158,11 @@ BASE_CSS = [
     ".{c}__note { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; } .{c}__note svg { flex: none; }",
     # the link field: the browser's popover, next to the Link button where anchor positioning works, centred elsewhere;
     # --link draws it in place under the bar (the gallery's pictures and docs)
-    ".{c}__link { box-sizing: border-box; width: 280px; max-width: calc(100vw - 16px); padding: 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); font-size: 13px; line-height: 18px; }",
-    ".{c}__link:popover-open, .{c}--link .{c}__link { display: grid; gap: 10px; } .{c}--link .{c}__link:not(:popover-open) { position: relative; inset: auto; margin: 0; }",
+    ".{c}__link { box-sizing: border-box; width: 280px; max-width: calc(100vw - 16px); padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); font-size: 13px; line-height: 18px; }",
+    ".{c}__link:popover-open, .{c}--link .{c}__link { display: grid; gap: 12px; } .{c}--link .{c}__link:not(:popover-open) { position: relative; inset: auto; margin: 0; }",
     "@supports (position-area: block-end) { .{c}__btn[popovertarget] { anchor-name: --rte-link; } .{c}__link { inset: auto; margin: 0; margin-block-start: 6px; position-anchor: --rte-link; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; } }",
     ".{c}__field { display: grid; gap: 4px; font-weight: 500; } .{c}__url { box-sizing: border-box; width: 100%; height: 36px; margin: 0; padding: 0 10px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 14px; font-weight: 400; }",
-    ".{c}__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .{c}__act { box-sizing: border-box; height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; } .{c}__act--go { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #ffffff); }",
+    ".{c}__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } .{c}__act { box-sizing: border-box; height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; } .{c}__act--go { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #ffffff); }",
     ".{c}__act:hover { box-shadow: 0 0 0 1px var(--fg, #111318); }",
     ".{c}__act:active { translate: 0 1px; }",
     # Large, and every tool where the pointer is coarse: 44px

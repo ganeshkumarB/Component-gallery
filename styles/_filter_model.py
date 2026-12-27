@@ -36,7 +36,7 @@ LOOKS = [
         ".{c}__chip { --_chip: var(--bg-2, #f4f5f7); --_chipline: var(--line, #e5e7eb); }"],
      note="The reference bar: the controls sit straight on the page above the table, and the chips are quiet grey."),
     dict(id="toolbar", name="Toolbar", family="Bar", rules=[
-        ".{c} { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
+        ".{c} { --_muted: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__chip { --_chip: var(--bg, #fff); --_chipline: var(--line, #e5e7eb); }"],
      note="A framed strip in the raised surface: it groups the controls with the table it sits on, like a table's own header."),
     dict(id="soft", name="Soft", family="Tinted", rules=[
@@ -56,7 +56,7 @@ LOOKS = [
         ".{c}__chip { --_chip: transparent; --_chipline: color-mix(in srgb, var(--fg, #111318) 28%, transparent); }"],
      note="An underlined search, a text button and square outlined tags: the lightest bar, for dense data screens."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} { --_r: 0px; --_cr: 0px; --_field: var(--bg, #ffffff); --_ctl: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 60%, #84818b); padding: 12px; border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} { --_r: 0px; --_cr: 0px; --_field: var(--bg, #ffffff); --_ctl: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 60%, #84818b); padding: 16px; border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c} :is(.{c}__search, .{c}__add, .{c}__select) { border-width: 2px; color: var(--fg, #111318); }",
         ".{c}__input { color: var(--fg, #111318); }",
         ".{c}__add:hover { background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
@@ -71,9 +71,9 @@ def look_css(L):
     c = f"filter-{L['id']}"
     ring = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 8px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--muted, #666e7b); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 10px; --_cr: 999px; --_field: var(--bg, #fff); --_ctl: var(--muted, #666e7b); --_muted: var(--muted, #666e7b); display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; box-sizing: border-box; width: 100%; color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.4; }}",
         f".{c}__row {{ display: flex; flex: 1 1 420px; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }}",
-        f".{c}__search {{ display: flex; flex: 1 1 200px; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; max-width: 360px; height: calc(36px * var(--_k)); padding: 0 10px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--_muted); cursor: text; }}",
+        f".{c}__search {{ display: flex; flex: 1 1 200px; align-items: center; gap: 8px; box-sizing: border-box; min-width: 0; max-width: 360px; height: calc(36px * var(--_k)); padding: 0 12px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--_muted); cursor: text; }}",
         f".{c}__search:hover {{ border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }}",
         f".{c}__search:focus-within {{ {ring} }}",
         f".{c}__icon {{ flex: none; width: 16px; height: 16px; }}",
@@ -81,7 +81,7 @@ def look_css(L):
         f".{c}__input::placeholder {{ color: var(--_muted); opacity: 1; }}",
         f".{c}__view, .{c}__sort {{ position: relative; display: inline-flex; max-width: 100%; }}",
         f".{c}__caret {{ position: absolute; inset-inline-end: 10px; top: 50%; translate: 0 -50%; color: var(--_muted); pointer-events: none; }}",
-        f".{c}__select {{ appearance: none; box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding-block: 0; padding-inline: 10px 30px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }}",
+        f".{c}__select {{ appearance: none; box-sizing: border-box; max-width: 100%; height: calc(36px * var(--_k)); padding-block: 0; padding-inline: 12px 30px; border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; cursor: pointer; }}",
         f".{c}__select:hover {{ border-color: color-mix(in srgb, var(--_ctl) 50%, var(--fg, #111318)); }}",
         f".{c}__select:focus-visible {{ {ring} }}",
         f".{c}__add {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_ctl); border-radius: var(--_r); background: var(--_field); color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }}",
@@ -89,13 +89,13 @@ def look_css(L):
         f".{c}__add:active {{ transform: translateY(1px); }}",
         f".{c}__add:focus-visible {{ {ring} }}",
         f".{c}__n {{ display: inline-grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }}",
-        f".{c}__chips {{ display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; order: 3; min-width: 0; margin: 0; padding: 0; list-style: none; }}",
+        f".{c}__chips {{ display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 8px; order: 3; min-width: 0; margin: 0; padding: 0; list-style: none; }}",
         f".{c}__chip {{ --_chip: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); --_chipline: color-mix(in srgb, var(--accent, #2f62e8) 32%, var(--line, #e5e7eb)); --_chipfg: var(--fg, #111318); display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 0; height: calc(28px * var(--_k)); padding-inline: calc(10px * var(--_k)) 2px; border: 1px solid var(--_chipline); border-radius: var(--_cr); background: var(--_chip); color: var(--_chipfg); font-size: calc(13px * var(--_fk)); white-space: nowrap; }}",
         f".{c}__field {{ font-weight: 500; }}",
         f".{c}__value {{ min-width: 0; max-width: 28ch; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }}",
         f".{c}__remove {{ display: grid; flex: none; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--_cr); background: none; color: inherit; cursor: pointer; }}",
         f".{c}__remove:hover {{ background: color-mix(in srgb, currentColor 14%, transparent); }}",
-        f".{c} :is(.{c}__more, .{c}__clear) {{ box-sizing: border-box; height: calc(28px * var(--_k)); padding: 0 8px; border: 0; border-radius: 6px; background: none; color: {ACCENT_INK}; font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; }}",
+        f".{c} :is(.{c}__more, .{c}__clear) {{ box-sizing: border-box; height: calc(28px * var(--_k)); padding: 0 8px; border: 0; border-radius: 8px; background: none; color: {ACCENT_INK}; font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; cursor: pointer; }}",
         f".{c} :is(.{c}__more, .{c}__clear):hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); }}",
         f".{c} :is(.{c}__remove, .{c}__more, .{c}__clear):focus-visible {{ {ring} }}",
         f".{c}__count {{ display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; margin-inline: auto 0; color: var(--_muted); font-size: calc(13px * var(--_fk)); font-variant-numeric: tabular-nums; white-space: nowrap; }}",

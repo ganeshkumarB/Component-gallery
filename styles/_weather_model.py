@@ -65,7 +65,7 @@ _BARE = "--_bg: transparent; --_sf: var(--bg, #ffffff); --_r: 0px; --_pad: 0px;"
 LOOKS = [
     dict(id="week", name="Week card", family="Card", view="days",
          vars="--_ts: 44px;",
-         extra=[".{c} { border: 1px solid var(--line, #e5e7eb); }", ".{c}__temp { order: 1; }"],
+         extra=[".{c} { border: 1px solid var(--line, #e5e7eb); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }", ".{c}__temp { order: 1; }"],
          note="A white card with the week as a table: a day per row, the rain chance, the low and the high, and a bar between them that shows where the day sits in the week. The temperature stands at the end of the first line. For a dashboard or a travel page."),
     dict(id="curve", name="Temperature line", family="Surface", view="curve",
          vars="--_bg: var(--bg-2, #f4f5f7); --_mut: " + _ON2 + "; --_bd: color-mix(in srgb, var(--fg, #111318) 14%, transparent); --_r: 20px; --_pad: 24px; --_ts: 56px; --_gap: 20px;",
@@ -104,7 +104,7 @@ LOOKS = [
 FAMILIES = ["Card", "Surface", "Editorial", "Row", "Dark", "Mono"]
 
 _DEF = ("--_w: 520px; --_bg: var(--bg, #ffffff); --_sf: var(--_bg); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_acc: var(--accent, #2f62e8); "
-        "--_ring: var(--accent, #2f62e8); --_warn: var(--warning, #b54708); --_on: var(--_fg); --_onfg: var(--_sf); --_r: 14px; --_pad: 20px; --_gap: 16px; --_ts: 48px; --_tw: 500;")
+        "--_ring: var(--accent, #2f62e8); --_warn: var(--warning, #b54708); --_on: var(--_fg); --_onfg: var(--_sf); --_r: 16px; --_pad: 20px; --_gap: 16px; --_ts: 48px; --_tw: 600;")
 
 
 def look_css(L):
@@ -114,9 +114,9 @@ def look_css(L):
         "box-sizing: border-box; width: var(--_w); max-width: 100%; margin: 0; padding: calc(var(--_pad) * var(--_k)); border-radius: var(--_r); background-color: var(--_bg); color: var(--_fg); "
         "font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; text-align: start; }",
         ".{c} > * { grid-column: 1 / -1; min-width: 0; }",
-        ".{c}__place { margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }  .{c}__zone { margin: 2px 0 0; color: var(--_mut); font-size: 13px; }",
+        ".{c}__place { margin: 0; font-size: 15px; font-weight: 650; line-height: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; }  .{c}__zone { margin: 2px 0 0; color: var(--_mut); font-size: 13px; }",
         # a severe warning: a word, a triangle and a full edge, above the temperature
-        ".{c}__alert { display: flex; gap: 10px; box-sizing: border-box; margin: 0; padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border: 1px solid var(--_warn); border-radius: min(var(--_r), 10px); }  .{c}__alert .{c}__ico { color: var(--_warn); }  .{c}__strong { display: block; font-weight: 600; }",
+        ".{c}__alert { display: flex; gap: 10px; box-sizing: border-box; margin: 0; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--_warn); border-radius: min(var(--_r), 12px); background-color: color-mix(in srgb, var(--_warn) 7%, var(--_sf)); }  .{c}__alert .{c}__ico { color: var(--_warn); }  .{c}__strong { display: block; font-weight: 600; }",
         ".{c}__ico { flex: none; display: block; }",
         # now: the temperature, then the condition in words with the high and the low
         ".{c}__now { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }  .{c}__temp { margin: 0; font-size: var(--_ts); font-weight: var(--_tw); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }",

@@ -82,7 +82,7 @@ LOOKS = [
          root="--_in: 20px; --_fg: #f2f4f5; --_mut: #b3bbc4; --_rule: #7e8893; --_ring: #ffffff; --_l: 2px; --_x: 22px; --_c: 104px; ",
          rules=[".{c}__scroll { border: 1px solid transparent; border-radius: 22px; background: #15181c; }",
                 ".{c}__topic { border: 1px solid transparent; border-radius: calc(var(--_c) / 2); background: #7ddfb8; color: #10241c; --_mut: #10241c; }",
-                ".{c}__node { box-sizing: border-box; padding: 5px; border: 1px solid #3c444e; border-radius: 14px; background: #20252b; } .{c}__text { font-size: 13px; }",
+                ".{c}__node { box-sizing: border-box; padding: 6px; border: 1px solid #3c444e; border-radius: 16px; background: #20252b; } .{c}__text { font-size: 13px; }",
                 '.{c}__text[aria-current="true"] { background: #7ddfb8; color: #10241c; }'],
          map=[".{c}__map .{c}__topic { display: grid; place-content: center; min-height: var(--_c); padding: 8px; }"],
          note="A board on its own dark surface with fixed light inks, so it reads the same on a light or a dark page. The topic is a mint disc and each branch is one card that holds its ideas, so a branch can be found by its shape. For a presentation or a wall screen."),
@@ -110,13 +110,13 @@ BASE_CSS = [
     ".{c}__scroll { position: relative; box-sizing: border-box; padding: var(--_in); color: var(--_fg); } .{c}__scroll[tabindex] { overflow-x: auto; overscroll-behavior-x: contain; }",
     ".{c}__scroll:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }",
     ".{c}__map { display: grid; grid-template-columns: minmax(0, 1fr); }",
-    ".{c}__topic { position: relative; z-index: 1; display: block; box-sizing: border-box; justify-self: start; min-width: 0; max-width: 100%; padding: calc(12px * var(--_k)) 14px; font-size: 16px; hyphens: auto; hyphenate-limit-chars: 10; font-weight: 600; line-height: 21px; overflow-wrap: anywhere; } "
+    ".{c}__topic { position: relative; z-index: 1; display: block; box-sizing: border-box; justify-self: start; min-width: 0; max-width: 100%; padding: calc(12px * var(--_k)) 16px; font-size: 16px; hyphens: auto; hyphenate-limit-chars: 10; font-weight: 650; line-height: 21px; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__word, .{c}__sub { display: block; } .{c}__sub { margin-block-start: 2px; color: var(--_mut); font-size: 12px; font-weight: 400; line-height: 16px; }",
     ".{c}__branches, .{c}__ideas, .{c}__more { margin: 0; padding: 0; list-style: none; } .{c}__branch, .{c}__idea { min-width: 0; }",
     ".{c}__node { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; } .{c}__ideas { justify-self: stretch; min-width: 0; } .{c}__ideas[hidden] { display: none; }",
     # a branch's name: a span as it ships, a button once the script runs. Same class, same box
     ".{c}__head { display: inline-grid; grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); align-items: center; align-content: center; box-sizing: border-box; max-width: 100%; min-height: var(--_row); margin: 0; padding: 4px 8px; border: 0; border-radius: 8px; "
-    "background: none; color: inherit; font: inherit; font-weight: 600; text-align: inherit; overflow-wrap: anywhere; }",
+    "background: none; color: inherit; font: inherit; font-weight: 600; letter-spacing: -.005em; text-align: inherit; overflow-wrap: anywhere; }",
     ".{c}__toggle { cursor: pointer; transition: background-color .15s; } .{c}__chev { display: block; grid-area: 1 / 2; margin-inline-start: 6px; color: var(--_mut); transition: rotate .15s; }",
     ".{c}__toggle:hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); }",
     ".{c}__toggle:active { translate: 0 1px; }",

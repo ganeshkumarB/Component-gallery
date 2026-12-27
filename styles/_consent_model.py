@@ -58,14 +58,14 @@ IN_PLACE = ".{c}__prefs:not(:modal) .{c}__ptitle { " + _HIDE + " }"
 LOOKS = [
     dict(id="bar", name="Bottom bar", family="Bar",
          root=("--_w: 760px; --_bbg: var(--fg, #111318); --_bfg: var(--bg, #ffffff); --_bbd: var(--fg, #111318); --_bhv: var(--fg-hover, #2a2d36); "
-               "padding: calc(14px * var(--_k)) calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; box-shadow: 0 12px 32px -16px rgba(16, 24, 40, .3);"),
+               "padding: calc(16px * var(--_k)) calc(24px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; box-shadow: 0 12px 32px -16px rgba(16, 24, 40, .3);"),
          rules=[IN_PLACE],
          note="The reference: the message at the start, Reject all and Accept all as two identical ink buttons at the end, and Choose cookies as an underlined link after them. Add the --docked class to pin it to the bottom of the window; the page behind stays usable."),
     dict(id="card", name="Corner card", family="Card", dock="margin-inline: auto 0;",
-         root=("--_w: 360px; --_r: 10px; padding: calc(20px * var(--_k)) calc(20px * var(--_k)) calc(12px * var(--_k)); "
+         root=("--_w: 360px; --_r: 10px; padding: calc(24px * var(--_k)) calc(24px * var(--_k)) calc(16px * var(--_k)); "
                "border: 1px solid var(--line, #e5e7eb); border-radius: 16px; box-shadow: 0 16px 40px -20px rgba(16, 24, 40, .35);"),
          rules=[".{c}__form, .{c}__copy, .{c}__acts { flex-basis: 100%; } .{c}__title { font-size: 17px; line-height: 24px; }",
-                '.{c}__fold { flex: 1 1 100%; text-align: center; } .{c}__prefs { text-align: start; } .{r}[data-state="saved"] { padding-block-end: calc(20px * var(--_k)); }',
+                '.{c}__fold { flex: 1 1 100%; text-align: center; } .{c}__prefs { text-align: start; } .{r}[data-state="saved"] { padding-block-end: calc(24px * var(--_k)); }',
                 IN_PLACE],
          note="A small card for a bottom corner: a heading, the message, then two outlined buttons that split the width in half, so neither can be the bigger one. Choose cookies sits centred under them. With --docked it floats in the end corner."),
     dict(id="band", name="Top band", family="Inline", dock="position: sticky; inset-block: 0 auto; inset-inline: 0; max-width: 100%; margin: 0;",
@@ -97,9 +97,9 @@ LOOKS = [
     dict(id="brutalist", name="Brutalist", family="Playful", dock="margin-inline: auto 0;",
          root=("--_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_mut: var(--fg, #111318); --_edge: var(--fg, #111318); --_line: var(--fg, #111318); "
                "--_on: var(--fg, #111318); --_onfg: var(--bg, #ffffff); --_r: 0px; --_bw: 2px; --_bbg: var(--bg, #ffffff); --_w: 400px; "
-               "padding: calc(16px * var(--_k)) calc(16px * var(--_k)) calc(8px * var(--_k)); border: 2px solid var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); "
+               "padding: calc(20px * var(--_k)) calc(20px * var(--_k)) calc(12px * var(--_k)); border: 2px solid var(--fg, #111318); box-shadow: 5px 5px 0 var(--fg, #111318); "
                "font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"),
-         rules=['.{c}__form, .{c}__copy, .{c}__acts { flex-basis: 100%; } .{c}__title { letter-spacing: .04em; text-transform: uppercase; } .{r}[data-state="saved"] { padding-block-end: calc(16px * var(--_k)); }',
+         rules=['.{c}__form, .{c}__copy, .{c}__acts { flex-basis: 100%; } .{c}__title { letter-spacing: .04em; text-transform: uppercase; } .{r}[data-state="saved"] { padding-block-end: calc(20px * var(--_k)); }',
                 ".{c}__btn, .{c}__save, .{c}__reopen { box-shadow: 3px 3px 0 var(--_fg); }",
                 ".{c}__btn:hover { border-color: var(--_fg); background: var(--_fg); color: var(--_bg); }",
                 ".{c}__btn:active, .{c}__save:active, .{c}__reopen:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--_fg); }",
@@ -123,7 +123,7 @@ def look_css(L):
         # not a wall: in the page's flow as copied. --docked pins it to the window and leaves the page behind usable
         f".{r}--docked {{ position: fixed; z-index: 20; inset-block-end: 16px; inset-inline: 16px; max-width: calc(100% - 32px); max-height: calc(100dvh - 32px); margin-inline: auto; overflow-y: auto;{' ' + L['dock'] if L.get('dock') else ''} }}",
         f".{c}__form {{ flex: 1 1 320px; display: flex; flex-wrap: wrap; align-items: center; gap: calc(12px * var(--_k)) calc(20px * var(--_k)); min-width: 0; margin: 0; }}",
-        f".{c}__copy {{ flex: 999 1 240px; display: grid; gap: 2px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }} "
+        f".{c}__copy {{ flex: 999 1 240px; display: grid; gap: 4px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }} "
         f".{c}__text {{ margin: 0; color: var(--_mut); overflow-wrap: anywhere; }}",
         # equal weight: Reject all and Accept all are one class in two equal columns, so neither can be larger or louder.
         # Beside the message the pair keeps its own width; on a row of its own it fills the row
@@ -152,19 +152,19 @@ def look_css(L):
         f".{c}__prefs {{ position: static; box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: calc(8px * var(--_k)) 0 calc(12px * var(--_k)); border: 0; background: transparent; color: inherit; }}",
         # closing is immediate: once it stops being modal the dialog has its in-place style, which must never show over the page
         f".{c}__prefs:not([open]) {{ display: none; }} .{r} .{c}__prefs:not([open]) {{ transition: none; }}",
-        f".{r} .{c}__prefs:modal {{ position: fixed; inset: 0; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: calc(20px * var(--_k)); overflow: auto; "
+        f".{r} .{c}__prefs:modal {{ position: fixed; inset: 0; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: calc(24px * var(--_k)); overflow: auto; "
         f"overscroll-behavior: contain; border: 1px solid var(--_line); border-radius: 16px; background: var(--_bg); color: var(--_fg); box-shadow: 0 24px 48px -16px rgba(16, 24, 40, .4); }}",
         f".{c}__prefs::backdrop {{ background: rgba(15, 17, 21, .5); }}",
-        f".{c}__pform {{ display: grid; gap: calc(12px * var(--_k)); margin: 0; }} .{c}__ptitle {{ margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }}",
+        f".{c}__pform {{ display: grid; gap: calc(12px * var(--_k)); margin: 0; }} .{c}__ptitle {{ margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         # many categories scroll inside a named, focusable region; position: relative keeps the hidden inputs inside its clip
         f".{c}__scroll {{ position: relative; max-height: calc(236px * var(--_k)); overflow-y: auto; overscroll-behavior: contain; padding-inline-end: 8px; border-block: 1px solid var(--_line); border-radius: 4px; }}",
-        f".{c}__cats {{ display: grid; margin: 0; padding: 0; list-style: none; }} .{c}__cat {{ padding-block: calc(8px * var(--_k)); border-block-start: 1px solid var(--_line); }} "
+        f".{c}__cats {{ display: grid; margin: 0; padding: 0; list-style: none; }} .{c}__cat {{ padding-block: calc(12px * var(--_k)); border-block-start: 1px solid var(--_line); }} "
         f".{c}__cat:first-child {{ border-block-start: 0; }}",
         f".{c}__row {{ position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 0; font-weight: 600; cursor: pointer; }} "
         f".{c}__row--fixed {{ cursor: auto; }} .{c}__name {{ min-width: 0; overflow-wrap: anywhere; }}",
         # necessary cookies are a line of text, not a ticked box
         f".{c}__always {{ flex: none; color: var(--_mut); font-size: 13px; font-weight: 500; white-space: nowrap; }} "
-        f".{c}__desc {{ margin: 0; padding-inline-end: 52px; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
+        f".{c}__desc {{ margin: 2px 0 0; padding-inline-end: 52px; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
         # the switch: a native checkbox with role="switch" laid over its row; off is a hollow track, on a filled one with the thumb at the end
         f".{c}__input {{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }}",
         f".{c}__track {{ flex: none; box-sizing: border-box; display: inline-flex; align-items: center; width: 40px; height: 24px; padding: 2px; border: 1.5px solid var(--_edge); border-radius: 999px; "

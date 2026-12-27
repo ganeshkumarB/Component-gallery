@@ -83,12 +83,12 @@ LOOKS = [
          root="--_r: 10px; --_on: var(--_soft);",
          rules=[
              "@container (min-width: 400px) { {w} .{c}__trigger { border-radius: 999px; } "
-             "{w} .{c}__panel { inset-inline: var(--_px); margin-block-end: 14px; padding: calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 12px 32px rgb(16 24 40 / .12); } "
+             "{w} .{c}__panel { inset-inline: var(--_px); margin-block-end: 14px; padding: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 12px 32px rgb(16 24 40 / .12); } "
              "{w} .{c}__feature { margin-inline: 0; } }",
-             "@container (min-width: 680px) { {w} .{c}__panel--feature { grid-template-columns: minmax(0, 1fr) minmax(0, 264px); align-items: stretch; column-gap: calc(12px * var(--_k)); } {w} .{c}__feature { padding: calc(18px * var(--_k)); } }"],
+             "@container (min-width: 680px) { {w} .{c}__panel--feature { grid-template-columns: minmax(0, 1fr) minmax(0, 264px); align-items: stretch; column-gap: calc(12px * var(--_k)); } {w} .{c}__feature { padding: calc(20px * var(--_k)); } }"],
          note="Pill-shaped top items and a panel that is one raised card, set in from the bar's ends, with the featured card as a tinted tile inside it. Links are soft rows with a description each. For product sites with a handful of things to explain."),
     dict(id="rows", name="Index rows", family="Rows",
-         root="--_px: calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 12px;",
+         root="--_px: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04);",
          rules=[
              ".{c}__heading { color: var(--_fg); font-size: 13px; line-height: 20px; }",
              "@container (min-width: 400px) { {w} .{c}__panel { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0; border-block-start: 1px solid var(--_rule); } {w} .{c}__groups { grid-template-columns: minmax(0, 1fr); gap: 0; } "
@@ -111,7 +111,7 @@ LOOKS = [
          root="--_r: 10px; --_on: transparent; --_lhover: transparent;",
          rules=[
              ".{c}__links { gap: calc(8px * var(--_k)); } .{c}__heading { padding-inline: 2px; padding-block-end: calc(4px * var(--_k)); }",
-             ".{c}__link { padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; transition: border-color .15s, background-color .15s; }",
+             ".{c}__link { padding: calc(12px * var(--_k)) 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; transition: border-color .15s, background-color .15s; }",
              ".{c}__link:hover { border-color: var(--_fg); }",
              ".{c}__link[aria-current] { border-color: var(--_fg); box-shadow: inset 0 0 0 1px var(--_fg); }",
              OPEN + " { box-shadow: inset 0 0 0 1px var(--_fg); }",
@@ -139,7 +139,7 @@ FOCUS = "outline: 2px solid var(--_ring); outline-offset: 2px;"
 # The base is the stacked layout (an accordion); the wide layout is added from 400px of the nav's own width.
 BASE_CSS = [
     ".{c} { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_rule: var(--line, #e5e7eb); --_soft: var(--bg-2, #f4f5f7); --_ring: var(--accent, #2f62e8); "
-    "--_hover: color-mix(in srgb, var(--_fg) 7%, transparent); --_press: color-mix(in srgb, var(--_fg) 13%, transparent); --_h: calc(52px * var(--_k)); --_t: max(36px, calc(36px * var(--_k))); --_px: calc(12px * var(--_k)); --_lx: 10px; --_r: 8px; "
+    "--_hover: color-mix(in srgb, var(--_fg) 7%, transparent); --_press: color-mix(in srgb, var(--_fg) 13%, transparent); --_h: calc(52px * var(--_k)); --_t: max(36px, calc(36px * var(--_k))); --_px: calc(12px * var(--_k)); --_lx: 10px; --_r: 10px; "
     "container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; margin: 0; padding-block-end: var(--_open, 0px); background: var(--_bg); color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {root} }",
     # --float: the open panel lies over the page instead of making room for itself (so does the panel of a <details>
     # megamenu.js has not turned into a button: nothing has measured it)
@@ -164,10 +164,10 @@ BASE_CSS = [
     ".{c}__link:active { background: var(--_press); }",
     ".{c}__text { font-weight: 500; overflow-wrap: anywhere; } .{c}__desc { color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
     # the featured card: one promoted link, said in words, and the way to everything in the section
-    ".{c}__feature { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; gap: 2px; box-sizing: border-box; min-width: 0; margin-inline: var(--_lx); padding: calc(14px * var(--_k)); border: 1px solid transparent; border-radius: 12px; background: var(--_soft); }",
-    ".{c}__kicker { margin: 0 0 4px; padding: 1px 6px; border: 1px solid var(--_mut); border-radius: 4px; font-size: 12px; font-weight: 600; line-height: 16px; } .{c}__ftitle { margin: 0; font-weight: 600; overflow-wrap: anywhere; } "
+    ".{c}__feature { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; gap: 2px; box-sizing: border-box; min-width: 0; margin-inline: var(--_lx); padding: calc(20px * var(--_k)); border: 1px solid transparent; border-radius: 14px; background: var(--_soft); }",
+    ".{c}__kicker { margin: 0 0 6px; padding: 1px 8px; border: 1px solid var(--_mut); border-radius: 6px; font-size: 12px; font-weight: 600; line-height: 16px; } .{c}__ftitle { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__ftext { margin: 0; color: color-mix(in srgb, var(--_mut) 75%, var(--_fg)); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
-    ".{c}__cta, .{c}__all { display: inline-flex; align-items: center; gap: 6px; min-height: var(--_t); border-radius: 6px; color: inherit; font-weight: 600; text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .15s; }",
+    ".{c}__cta, .{c}__all { display: inline-flex; align-items: center; gap: 6px; min-height: var(--_t); border-radius: 8px; color: inherit; font-weight: 600; text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color .15s; }",
     ".{c}__cta:hover, .{c}__all:hover { text-decoration-color: currentColor; }",
     ".{c}__cta:active, .{c}__all:active { translate: 0 1px; }",
     ".{c}__foot { margin: 0; padding-inline: var(--_lx); } .{c}__arrow { flex: none; } .{c}:dir(rtl) .{c}__arrow { scale: -1 1; }",
@@ -175,7 +175,7 @@ BASE_CSS = [
     # wide: the top items in a row, the open panel placed under the bar across its whole width
     "@container (min-width: 400px) { {w} .{c}__bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 calc(2px * var(--_k)); min-height: var(--_h); padding: calc(6px * var(--_k)) var(--_px); } {w} .{c}__top { border: 0; } "
     "{w} .{c}__trigger { width: auto; gap: 4px; min-height: var(--_t); padding-inline: calc(8px * var(--_k)); white-space: nowrap; } "
-    "{w} .{c}__panel { position: absolute; z-index: 10; inset-inline: 0; inset-block-start: 100%; padding: calc(16px * var(--_k)) calc(var(--_px) + 8px * var(--_k) - var(--_lx)) calc(20px * var(--_k)); } {w} .{c}__panel[hidden] { display: none; } "
+    "{w} .{c}__panel { position: absolute; z-index: 10; inset-inline: 0; inset-block-start: 100%; padding: calc(20px * var(--_k)) calc(var(--_px) + 8px * var(--_k) - var(--_lx)) calc(24px * var(--_k)); } {w} .{c}__panel[hidden] { display: none; } "
     "{w} .{c}__groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: calc(20px * var(--_k)) calc(12px * var(--_k)); } {w} .{c}__link { min-height: var(--_t); } "
     ".{c}--float:not(.{c}--stacked) .{c}__panel, {w} .{c}__drop[open] > .{c}__panel { z-index: 30; max-height: calc(100dvh - var(--_h) - 16px); overflow-y: auto; overscroll-behavior: contain; background: var(--_bg); box-shadow: 0 12px 32px rgb(16 24 40 / .14); } }",
     "@container (min-width: 680px) { {w} .{c}__panel--feature { grid-template-columns: minmax(0, 1fr) minmax(0, 248px); align-items: start; column-gap: calc(24px * var(--_k)); } {w} .{c}__feature { margin-inline: 0; } {w} .{c}__foot { grid-column: 1 / -1; } }",

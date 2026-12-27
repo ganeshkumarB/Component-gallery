@@ -59,7 +59,7 @@ BARE = ('.{c}[data-state="error"] .{c}__pad { box-shadow: none; } .{c}[data-stat
 # space between rows). rules: its own CSS, {c} = the block, {btns…} = the three buttons. m: what it starts with.
 LOOKS = [
     dict(id="card", name="Signing card", family="Card",
-         root="--_w: 420px; " + ACCENT + " padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg);",
+         root="--_w: 420px; " + ACCENT + " padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);",
          rules=[".{c}__modes { gap: 0; padding: 2px; border-radius: 999px; background: var(--_well); } .{c}__mode { border-color: transparent; border-radius: 999px; }"],
          note="The reference pad: a bordered card with Draw and Type as one pill switch beside the title, the pad as a soft well with the line and its mark, the printed name and date under it, two quiet buttons and an accent Adopt signature."),
     dict(id="clause", name="Contract line", family="Document",
@@ -73,12 +73,12 @@ LOOKS = [
                 ".{c}__name, .{c}__date { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; } .{c}__undo, .{c}__clear { padding: 0 4px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; } .{c}__adopt { border-radius: 4px; }"],
          note="No surface at all: it sits in a contract as part of the page. The sentence is set in a serif, Draw and Type are two words with the chosen one underlined, the pad is only a heavy ink rule to sign on, and the name and date run under it in small capitals like a paper form."),
     dict(id="sheet", name="Touch sheet", family="Panel",
-         root=("--_w: 400px; --_gap: calc(14px * var(--_k)); --_h: 48px; " + ACCENT + " padding: calc(18px * var(--_k)) 18px calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); "
+         root=("--_w: 400px; --_gap: calc(14px * var(--_k)); --_h: 48px; " + ACCENT + " padding: calc(20px * var(--_k)) 20px calc(24px * var(--_k)); border: 1px solid var(--line, #e5e7eb); "
                "border-radius: 22px 22px 0 0; background: var(--_bg); font-size: 15px;"),
          rules=[STACK + " .{c}__title { font-size: 18px; text-align: center; }",
                 ".{c}__modes { gap: 0; padding: 3px; border-radius: 14px; background: var(--bg-2, #f4f5f7); } .{c}__mode { flex: 1 1 0; min-height: 44px; border-color: transparent; border-radius: 11px; font-size: 15px; }",
                 ".{c}__mode:has(:checked) { border-color: var(--_edge); background: var(--_bg); color: var(--_fg); }",
-                ".{c}__pad { --_base: 33%; margin-inline: -18px; aspect-ratio: 2 / 1; min-height: 160px; border-inline: 0; border-block-color: var(--line, #e5e7eb); border-radius: 0; }",
+                ".{c}__pad { --_base: 33%; margin-inline: -20px; aspect-ratio: 2 / 1; min-height: 160px; border-inline: 0; border-block-color: var(--line, #e5e7eb); border-radius: 0; }",
                 ".{c}__line, .{c}__cue, .{c}__label { inset-inline: 24px; } .{c}__cue, .{c}__label { font-size: 13px; } .{c}__input { inset-inline: 24px; width: calc(100% - 48px); height: 56px; font-size: 36px; line-height: 56px; }",
                 ".{c}__acts { gap: 10px; } .{c}__undo, .{c}__clear { flex: 1 1 0; border-radius: 12px; font-size: 15px; } .{c}__adopt { flex: 1 1 100%; min-height: 52px; margin: 0; border-radius: 14px; font-size: 16px; }"],
          note="A bottom sheet for a phone: the title centred, Draw and Type as two halves of one wide switch right above the pad, the pad running from edge to edge at twice the height, Undo and Clear at 48px and Adopt signature across the full width. Everything is sized for a thumb."),
@@ -87,7 +87,7 @@ LOOKS = [
          rules=[".{c}__title { font-size: 13px; line-height: 20px; letter-spacing: 0; } .{c}__modes { gap: 0; } .{c}__mode { min-width: 0; padding: 0 8px; border: 0; border-radius: 6px; color: var(--_mut); font-size: 12px; }",
                 ".{c}__mode:hover { color: var(--_fg); }",
                 ".{c}__mode:has(:checked) { background: var(--bg-2, #f4f5f7); color: var(--_fg); text-decoration: underline; text-underline-offset: 4px; }",
-                ".{c}__pad { aspect-ratio: auto; min-height: 0; height: 68px; border: 1px solid var(--_edge); border-radius: 8px; transition: height .2s; } .{c}__label { inset-block-start: 6px; }",
+                ".{c}__pad { aspect-ratio: auto; min-height: 0; height: 68px; border: 1px solid var(--_edge); border-radius: 10px; transition: height .2s; } .{c}__label { inset-block-start: 6px; }",
                 '.{c}[data-mode="draw"] .{c}__pad { height: 132px; } .{c}:not([data-mode="draw"]) .{c}__line { display: none; }',
                 '.{c}:not([data-mode="draw"]) .{c}__input { inset-block-end: 1px; height: 44px; padding-inline-start: 0; font-size: 24px; line-height: 44px; }',
                 ".{c}__acts { gap: 6px; } .{c}__undo, .{c}__clear { padding: 0 8px; border-color: transparent; color: var(--_mut); }",
@@ -166,7 +166,8 @@ BASE_CSS = [
     ".{c}__pad:has(:focus-visible) :focus-visible { outline: none; }",
     '{btns:disabled}, {btns[aria-disabled="true"]} { opacity: .5; pointer-events: none; } .{c}[aria-disabled="true"] .{c}__pad { opacity: .6; } .{c}[aria-disabled="true"] .{c}__surface { cursor: not-allowed; }',
     # the status line is a hidden live region until the signature is adopted; then it is the confirmation, in words with a tick
-    ".{c}__status { margin: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }",
+    ".{c}__status { justify-self: start; box-sizing: border-box; max-width: 100%; margin: 0; padding: 3px 12px 3px 10px; border: 1px solid transparent; border-radius: 999px; "
+    "background: color-mix(in srgb, var(--success, #067647) 12%, var(--_bg)); color: color-mix(in srgb, var(--success, #067647) 58%, var(--_fg)); font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }",
     '.{c}:not([data-state="signed"]) .{c}__status { ' + _HIDE + " }",
     '.{c}[data-state="signed"] .{c}__status::before { content: "✓"; content: "✓" / ""; margin-inline-end: 6px; }',
 ]

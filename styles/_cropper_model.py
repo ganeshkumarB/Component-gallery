@@ -74,13 +74,13 @@ def icon(name, cls="", size=18):
 LOOKS = [
     dict(id="card", name="Editor card", family="Card",
          root=("--_wd: 420px; --_ab: var(--accent, #2f62e8); --_af: var(--on-accent, #ffffff); "
-               "padding: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg);"),
+               "padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);"),
          rules=[".{c}__ratios { flex: 1 1 100%; } .{c}__ratio { flex: 1 1 0; }"],
          note="The reference cropper: the picture dimmed outside a white box with four round handles, the ratios as one row of equal chips, then zoom with Rotate beside it, and the size in pixels across from Reset and an accent Apply."),
     dict(id="side", name="Side panel", family="Layout", glyph=True, sides=True,
          root=("--_wd: 640px; --_scrim: rgba(10, 12, 16, .4); --_hf: var(--accent, #2f62e8); --_hb: #ffffff; --_hr: 2px; container-type: inline-size; "
                "grid-template-rows: auto auto auto 1fr; grid-auto-columns: minmax(0, 208px); column-gap: calc(20px * var(--_k)); "
-               "padding: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg);"),
+               "padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);"),
          rules=["@container (min-width: 500px) { .{c}__stage { grid-column: 1; grid-row: 1 / span 4; align-self: start; } .{c}__title, .{c}__hint, .{c}__controls { grid-column: 2; } }",
                 ".{c}__controls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; }",
                 ".{c}__ratios, .{c}__shape, .{c}__zoom, .{c}__fields, .{c}__acts { grid-column: 1 / -1; } .{c}__size { justify-self: end; }",
@@ -94,8 +94,8 @@ LOOKS = [
     dict(id="darkroom", name="Darkroom", family="Dark", m=dict(ratio_ui="select"),
          root=("--_bg: #15171c; --_fg: #f4f5f7; --_mut: #b4b9c2; --_edge: #7d838f; --_ring: #ffffff; --_stage: #0b0c0f; --_scrim: rgba(5, 6, 8, .72); --_wd: 480px; "
                "gap: 0; overflow: hidden; border-radius: 16px; background: #15171c; color-scheme: dark;"),
-         rules=[".{c}__title { padding: calc(12px * var(--_k)) calc(16px * var(--_k)); } .{c}__stage { border-radius: 0; } .{c}__grid { opacity: .45; }",
-                ".{c}__hint { padding: calc(12px * var(--_k)) calc(16px * var(--_k)) 0; } .{c}__controls { padding: calc(12px * var(--_k)) calc(16px * var(--_k)) calc(16px * var(--_k)); }",
+         rules=[".{c}__title { padding: calc(16px * var(--_k)) calc(20px * var(--_k)); } .{c}__stage { border-radius: 0; } .{c}__grid { opacity: .45; }",
+                ".{c}__hint { padding: calc(16px * var(--_k)) calc(20px * var(--_k)) 0; } .{c}__controls { padding: calc(12px * var(--_k)) calc(20px * var(--_k)) calc(20px * var(--_k)); }",
                 ".{c}__handle::after { inset: 50% 0 0 50%; border: solid #ffffff; border-width: 3px 0 0 3px; border-radius: 0; background: none; box-shadow: none; }",
                 '.{c}__handle[data-handle="ne"] { rotate: 90deg; } .{c}__handle[data-handle="se"] { rotate: 180deg; } .{c}__handle[data-handle="sw"] { rotate: 270deg; }',
                 ".{c}__zoom { flex: 1 1 120px; } .{c}__apply { padding: 0 18px; border-radius: 999px; }"],
@@ -111,7 +111,7 @@ LOOKS = [
          note="No surface at all. The part that will be cut fades towards the page's own colour instead of going dark, the box is a hairline in the text colour, the ratios are words with an underline on the chosen one, and only Apply is filled. For a settings page that is already quiet."),
     dict(id="measured", name="Measured", family="Mono", tag=True, m=dict(fields_on=True, size_on=False),
          root=("--_bg: var(--bg-2, #f4f5f7); --_mut: color-mix(in srgb, var(--fg, #111318) 72%, var(--bg-2, #f4f5f7)); --_stage: var(--bg, #ffffff); --_wd: 440px; --_hr: 0; --_hs: 8px; "
-               "padding: calc(12px * var(--_k)); border-radius: 10px; background: var(--_bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;"),
+               "padding: calc(16px * var(--_k)); border-radius: 12px; background: var(--_bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;"),
          rules=[".{c}__title { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; } .{c}__stage { border-radius: 4px; } .{c}__box { border-style: dashed; }",
                 '.{c}__box::before { content: ""; position: absolute; inset: calc(50% - 6px); background: linear-gradient(#ffffff, #ffffff) 50% 0 / 1px 100% no-repeat, linear-gradient(#ffffff, #ffffff) 0 50% / 100% 1px no-repeat; filter: drop-shadow(0 0 1px #111318); }',
                 ".{c}__tag { position: absolute; inset-block-start: 6px; inset-inline-start: 6px; box-sizing: border-box; max-width: calc(100% - 12px); overflow: hidden; padding: 1px 6px; border-radius: 3px; background-color: #111318; color: #ffffff; font-size: 11px; line-height: 16px; "
@@ -120,7 +120,7 @@ LOOKS = [
          note="For work where the numbers matter: monospace, a dashed box with a crosshair at its centre and its size in pixels written on it, square handles, and Left, Top, Width and Height as number fields under the picture, so a crop can be typed as well as dragged."),
     dict(id="brutalist", name="Brutalist", family="Playful",
          root=("--_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_mut: var(--fg, #111318); --_edge: var(--fg, #111318); --_wd: 420px; --_be: #ffcd05; --_bw: 3px; --_bo: #111318; "
-               "--_hf: #ffcd05; --_hb: #111318; --_hs: 12px; --_hr: 0; padding: calc(14px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); "
+               "--_hf: #ffcd05; --_hb: #111318; --_hs: 12px; --_hr: 0; padding: calc(16px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); "
                "font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"),
          rules=[".{c}__title { padding-block-end: calc(10px * var(--_k)); border-block-end: 2px solid var(--_fg); letter-spacing: .02em; text-transform: uppercase; } .{c}__stage { border: 2px solid var(--_fg); border-radius: 0; }",
                 ".{c}__ratio, .{c}__turn, .{c}__reset, .{c}__apply, .{c}__retry, .{c}__num, .{c}__select { border: 2px solid var(--_fg); border-radius: 0; }",
@@ -145,9 +145,9 @@ def look_css(L):
         f"position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); width: var(--_wd, 420px); max-width: 100%; "
         f"color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {L['root']} }}",
         f".{c} [hidden] {{ display: none; }}",
-        f".{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }}",
+        f".{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         # the frame keeps the picture's own ratio, and never mirrors: x is measured from the left in every language
-        f".{c}__stage {{ position: relative; container-type: size; display: grid; place-items: center; aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; border-radius: 10px; "
+        f".{c}__stage {{ position: relative; container-type: size; display: grid; place-items: center; aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; border-radius: 12px; "
         f"background-color: var(--_stage, var(--bg-2, #f4f5f7)); direction: ltr; }}",
         # the picture as it is turned: whole inside the frame, and the only place the box can be
         f".{c}__canvas {{ position: relative; container-type: size; width: min(100cqw, 100cqh * var(--_nw, 4) / var(--_nh, 3)); aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; }}",

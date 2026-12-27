@@ -50,7 +50,7 @@ LOOKS = [
         SEL + " .{c}__icon { color: inherit; }"],
      note="No fills at rest: the selected name turns accent and bold. For dense navigation trees where boxes would be noise."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} {  --bg-2: color-mix(in srgb, var(--bg, #ffffff) 89%, #6e6e6e); --muted: color-mix(in srgb, var(--fg, #111318) 56%, #93908a); --line: var(--fg, #111318); --accent: #2f62e8; --_r: 0px; padding: 6px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
+        '.{c} {  --bg-2: color-mix(in srgb, var(--bg, #ffffff) 89%, #6e6e6e); --muted: color-mix(in srgb, var(--fg, #111318) 56%, #93908a); --line: var(--fg, #111318); --accent: #2f62e8; --_r: 0px; padding: 8px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         SEL + " { background: #ffe066; box-shadow: inset 0 0 0 1.5px var(--fg, #111318); color: #111111; }",
         SEL + " .{c}__count { color: #575e69; }"],
      note="A framed panel with a hard shadow and a yellow selection; its own colours in light mode and the page's in dark mode."),
@@ -62,12 +62,12 @@ def look_css(L):
     c = f"tree-{L['id']}"
     sr = "position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_fs: 14px; --_r: 6px; --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fs: 14px; --_r: 8px; --_ind: calc(16px * var(--_k)); position: relative; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.3; }}",
         f".{c}__tree, .{c}__group {{ margin: 0; padding: 0; list-style: none; }}",
         f".{c}__item {{ display: block; }}",
         f".{c}__item:focus-visible {{ outline: none; }}",
         f".{c}__item:focus-visible > .{c}__row {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}",
-        f".{c}__row {{ display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px) 8px; border-radius: var(--_r); cursor: default; user-select: none; }}",
+        f".{c}__row {{ display: flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; min-height: calc(32px * var(--_k)); padding-block: 2px; padding-inline: calc(min(var(--_d, 0), 6) * var(--_ind) + 6px) 10px; border-radius: var(--_r); cursor: default; user-select: none; }}",
         f'.{c}__item:not([aria-disabled="true"]) > .{c}__row:hover {{ background: var(--bg-2, #f4f5f7); }}',
         f'.{c}__item:not([aria-disabled="true"]) > .{c}__row:active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }}',
         f".{c}__toggle {{ display: inline-grid; flex: none; place-items: center; width: max(24px, calc(18px * var(--_k))); height: max(24px, calc(18px * var(--_k))); margin: min(0px, calc((18px * var(--_k) - 24px) / 2)); color: var(--muted, #666e7b); }}",  # FG-16: a 24px target, same footprint
@@ -76,17 +76,17 @@ def look_css(L):
         f'.{c}__item[aria-expanded="true"] > .{c}__row .{c}__toggle svg {{ transform: rotate(90deg); }}',
         f".{c}__icon {{ flex: none; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); color: var(--muted, #666e7b); }}",
         f".{c}__label {{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}",
-        f".{c}__count {{ flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .86em; font-variant-numeric: tabular-nums; }}",
+        f".{c}__count {{ flex: none; color: color-mix(in srgb, var(--muted, #666e7b) 82%, var(--fg, #111318)); font-size: .86em; font-weight: 500; font-variant-numeric: tabular-nums; }}",
         f".{c}__sr, .{c}__status {{ {sr} }}",
         f'.{c}__item[aria-selected="true"] > .{c}__row {{ font-weight: 600; }}',
         f'.{c}__item[aria-disabled="true"] > .{c}__row {{ color: var(--muted, #666e7b); cursor: not-allowed; }}',
         f".{c}__item--note > .{c}__row {{ font-style: italic; }}",
-        f".{c}__check {{ display: inline-grid; flex: none; place-items: center; box-sizing: border-box; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); border: 1.5px solid var(--muted, #666e7b); border-radius: 4px; background: var(--bg, #fff); color: var(--on-accent, #fff); }}",
+        f".{c}__check {{ display: inline-grid; flex: none; place-items: center; box-sizing: border-box; width: calc(16px * var(--_k)); height: calc(16px * var(--_k)); border: 1.5px solid var(--muted, #666e7b); border-radius: 5px; background: var(--bg, #fff); color: var(--on-accent, #fff); }}",
         f'.{c}__item[aria-checked]:not([aria-checked="false"]) > .{c}__row .{c}__check {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); }}',
         f".{c}__spin {{ flex: none; box-sizing: border-box; width: calc(14px * var(--_k)); height: calc(14px * var(--_k)); border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; border-radius: 50%; animation: {c}-spin .8s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(360deg); }} }}",
-        f".{c}--lines .{c}__group {{ background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) 0; }}",
-        f".{c}--lines .{c}__group:dir(rtl) {{ background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 4px + 9px * var(--_k)) top 0; }}",
+        f".{c}--lines .{c}__group {{ background: linear-gradient(var(--line, #e5e7eb), var(--line, #e5e7eb)) no-repeat; background-size: 1px 100%; background-position: calc(min(var(--_d, 0), 6) * var(--_ind) + 6px + 9px * var(--_k)) 0; }}",
+        f".{c}--lines .{c}__group:dir(rtl) {{ background-position: right calc(min(var(--_d, 0), 6) * var(--_ind) + 6px + 9px * var(--_k)) top 0; }}",
         f".{c}--s {{ --_k: calc(.875 * var(--density, 1)); --_fs: 13px; }}",
         f".{c}--l {{ --_k: calc(1.125 * var(--density, 1)); --_fs: 15px; }}",
     ]

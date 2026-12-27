@@ -71,8 +71,8 @@ LOOKS = [
     dict(id="pills", name="Soft pills", family="Soft", when=False, fold=True,
          vars=("--_r: 16px; --_bh: 22px; --_ms: 14px; --_py: 9px; --_st: 116px; --_rule: transparent; --_grid: transparent; --_head: var(--bg-2, #f4f5f7); --_hfg: " + _ON2 + "; "
                "--_avbg: var(--_soft); --_avfg: var(--fg, #111318);"),
-         extra=[".{c}__state { padding: 2px 8px 2px 6px; border-radius: 999px; background-color: color-mix(in srgb, var(--_sc, var(--_mut)) 12%, var(--_bg)); "
-                "color: color-mix(in srgb, var(--_sc, var(--_fg)) 80%, var(--_fg)); font-size: 12px; }  .{c}__ico { color: inherit; }  .{c}__now { border-radius: 999px; }"],
+         extra=[".{c}__state { padding: 2px 10px 2px 8px; border-radius: 999px; background-color: color-mix(in srgb, var(--_sc, var(--_mut)) 12%, var(--_bg)); "
+                "color: color-mix(in srgb, var(--_sc, var(--_fg)) 80%, var(--_fg)); font-size: 12px; font-weight: 600; }  .{c}__ico { color: inherit; }  .{c}__now { border-radius: 999px; }"],
          forced=".{c}__state { border: 1px solid CanvasText; }",
          note="A rounded card with tall pill bars in a tint of the accent, each owner as initials in a circle and the status as a soft chip. No rules and no grid: the bars carry the picture. For a friendly team plan or a client-facing timeline."),
     dict(id="mono", name="Mono schedule", family="Mono", when=False, fold=False,
@@ -109,12 +109,12 @@ LOOKS = [
 ]
 FAMILIES = ["Line", "Soft", "Mono", "Grouped", "Inverted", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 14px; "
         "--_cell: var(--_bg); --_sf: var(--_cell); --_head: var(--_bg); --_hfg: var(--_mut); --_rule: var(--_bd); --_hov: color-mix(in srgb, var(--_fg) 4%, var(--_bg)); "
         "--_grid: color-mix(in srgb, var(--fg, #111318) 10%, transparent); --_wk: color-mix(in srgb, var(--fg, #111318) 6%, transparent); "
         "--_bar: var(--accent, #2f62e8); --_soft: color-mix(in srgb, var(--_bar) 18%, var(--_bg)); --_bh: 12px; --_cr: 999px; --_ms: 12px; --_by: 50%; --_va: middle; "
         "--_now: var(--_fg); --_nowfg: var(--_bg); --_ok: var(--success, #067647); --_late: var(--warning, #b54708); --_bad: var(--danger, #b42318); --_ring: var(--accent, #2f62e8); "
-        "--_avbg: transparent; --_avfg: var(--_mut); --_avr: 50%; --_ts: 15px; --_py: 10px; --_px: 12px; --_ps: var(--_px); --_pi: 0px; --_task: 132px; --_who: 36px; --_st: 108px; --_day: 4.2px;")
+        "--_avbg: transparent; --_avfg: var(--_mut); --_avr: 50%; --_ts: 16px; --_py: 10px; --_px: 14px; --_ps: var(--_px); --_pi: 0px; --_task: 132px; --_who: 36px; --_st: 108px; --_day: 4.2px;")
 _PRINT = ("--_bg: #fff; --_fg: #000; --_mut: #444; --_cell: #fff; --_head: #fff; --_hfg: #444; --_rule: #999; --_grid: #ccc; --_wk: #eee; --_bar: #000; --_soft: #ddd; --_now: #000; --_nowfg: #fff; "
           "--_ok: #000; --_late: #000; --_bad: #000; --_avbg: #fff; --_avfg: #000;")
 _GRID = "repeating-linear-gradient(var(--_to, to right), var(--_grid) 0 1px, transparent 1px calc(var(--_g) * var(--_u)))"
@@ -132,12 +132,12 @@ def look_css(L):
         # the table: three text columns of a fixed width, and the track takes the rest. --_u is one day of the track
         ".{c}__table { --_u: calc(100% / var(--_n)); --_gl: " + _GRID + "; table-layout: fixed; inline-size: 100%; min-inline-size: calc(var(--_task) + var(--_who) + var(--_st) + var(--_n) * var(--_day)); "
         "border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }",
-        ".{c}__caption { padding-block: calc(12px * var(--_k)) calc(10px * var(--_k)); text-align: start; }",
+        ".{c}__caption { padding-block: calc(16px * var(--_k)) calc(12px * var(--_k)); text-align: start; }",
         ".{c}__cap { position: sticky; inset-inline-start: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; box-sizing: border-box; inline-size: fit-content; "
         "max-inline-size: calc(100cqi - 2 * var(--_bw)); padding-inline: var(--_ps) var(--_px); }",
-        ".{c}__title { font-size: var(--_ts); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }  .{c}__range, .{c}__off { color: var(--_mut); font-size: 12px; line-height: 18px; }  .{c}__off { flex-basis: 100%; }",
+        ".{c}__title { font-size: var(--_ts); font-weight: 650; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }  .{c}__range, .{c}__off { color: var(--_mut); font-size: 12px; line-height: 18px; }  .{c}__off { flex-basis: 100%; }",
         ".{c}__col { box-sizing: border-box; padding-block: calc(8px * var(--_k)); padding-inline: var(--_pi) var(--_px); border-block-end: 1px solid var(--_rule); background-color: var(--_head); color: var(--_hfg); "
-        "font-size: 12px; font-weight: 500; line-height: 16px; text-align: start; vertical-align: bottom; white-space: nowrap; }",
+        "font-size: 12px; font-weight: 600; line-height: 16px; text-align: start; vertical-align: bottom; white-space: nowrap; }",
         ".{c}__col--task { inline-size: var(--_task); padding-inline-start: var(--_ps); }  .{c}__col--who { inline-size: var(--_who); }  .{c}__col--status { inline-size: var(--_st); }  .{c}__col--time { padding: 0; }",
         # the task names stay in view while the dates scroll under them
         ".{c}__col--task, .{c}__task, .{c}__gname { position: sticky; inset-inline-start: 0; z-index: 2; }",
@@ -152,7 +152,7 @@ def look_css(L):
         "background-color: var(--_cell); font-weight: 400; text-align: start; vertical-align: var(--_va); transition: background-color .12s; }",
         ".{c}__task, .{c}__gname { padding-inline-start: var(--_ps); }  .{c}__track { position: relative; padding-inline: 0; }  .{c}__group:last-child > tr:last-child > * { border-block-end: 0; }",
         ".{c}__row:hover > * { background-color: var(--_hov); }",
-        ".{c}__name { display: block; font-weight: 500; overflow-wrap: anywhere; }  .{c}__gname { font-weight: 600; overflow-wrap: anywhere; }",
+        ".{c}__name { display: block; font-weight: 500; overflow-wrap: anywhere; }  .{c}__gname { font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; }",
         ".{c}__dep, .{c}__fold, .{c}__detail, .{c}__gmeta { color: var(--_mut); font-size: 12px; line-height: 16px; }  .{c}__dep, .{c}__detail { display: block; }  .{c}__fold { display: none; }",
         ".{c}__who { white-space: nowrap; }  .{c}__avatar { display: inline-grid; place-items: center; box-sizing: border-box; inline-size: 24px; block-size: 24px; border-radius: var(--_avr); background-color: var(--_avbg); "
         "color: var(--_avfg); font-size: 11px; font-weight: 600; line-height: 1; vertical-align: middle; }",

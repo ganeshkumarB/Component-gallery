@@ -30,14 +30,14 @@ LOOKS = [
         ".{c}__icon { box-shadow: 0 0 0 6px var(--_panel), 0 0 0 7px var(--line, #e5e7eb); }"],
      note="The reference empty state: no box, an icon with a hairline halo, a heading, one line and one action. It sits where the content will be."),
     dict(id="card", name="Card", family="Contained", rules=[
-        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--_panel); }"],
+        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_panel); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"],
      note="Framed like the cards it stands in for: for dashboards and grids where the empty cell keeps the layout."),
     dict(id="dashed", name="Dashed", family="Contained", rules=[
-        ".{c} { border: 1.5px dashed var(--line, #e5e7eb); border-radius: 12px; }",
+        ".{c} { border: 1.5px dashed var(--line, #e5e7eb); border-radius: 16px; }",
         ".{c}__icon { background: var(--_panel); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }"],
      note="A dashed outline says “something goes here”: for upload areas and slots people fill themselves."),
     dict(id="tinted", name="Tinted", family="Contained", rules=[
-        ".{c} { --_tone: var(--_ac); border-radius: 12px; background: color-mix(in srgb, var(--_ac) 6%, var(--bg, #fff)); }",
+        ".{c} { --_tone: var(--_ac); border-radius: 16px; background: color-mix(in srgb, var(--_ac) 6%, var(--bg, #fff)); }",
         ".{c}__icon { background: color-mix(in srgb, var(--_tone) 14%, var(--bg, #fff)); }",
         ".{c}__help { color: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--fg, #111318)); }"],
      note="A light tint of the accent: for first-run screens that should feel like an invitation."),
@@ -48,7 +48,7 @@ LOOKS = [
         ".{c}__action:hover { background: color-mix(in srgb, var(--fg, #111318) 82%, var(--bg, #fff)); }"],
      note="A serif heading, a square ink icon and an ink button: for documentation and reading tools."),
     dict(id="dark", name="Dark panel", family="Bold", rules=[
-        ".{c} { --_panel: #14161c; --_ink: #f4f5f7; border-radius: 12px; background: #14161c; color: #f4f5f7; }",
+        ".{c} { --_panel: #14161c; --_ink: #f4f5f7; border-radius: 16px; background: #14161c; color: #f4f5f7; }",
         ".{c}__icon { background: #22252d; }",
         ".{c}__help { color: #a3a9b6; }",
         ".{c}__action { background: #fff; color: #111318; }",
@@ -71,19 +71,19 @@ FAMILIES = ["Open", "Contained", "Bold"]
 def look_css(L):
     c = f"empty-{L['id']}"
     lines = [
-        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: var(--density, 1); --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(28px * var(--_k)) calc(24px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
+        f".{c} {{ --_ac: #2f62e8; --_panel: var(--bg, #fff); --_ink: var(--fg, #111318); --_tone: var(--muted, #666e7b); --_k: var(--density, 1); --_fk: 1; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; max-width: 480px; padding: calc(40px * var(--_k)) calc(32px * var(--_k)); color: var(--fg, #111318); font-size: 13px; text-align: center; }}",
         f".{c}--start {{ align-items: flex-start; max-width: none; text-align: start; }}",
     ]
     for k, col in TONES.items():
         lines.append(f".{c}--{k} {{ --_tone: {col}; }}")
     lines += [
-        f".{c}__icon {{ display: grid; flex: none; place-items: center; width: calc(44px * var(--_k)); height: calc(44px * var(--_k)); margin-bottom: calc(14px * var(--_k)); border-radius: 50%; background: color-mix(in srgb, var(--_tone) 12%, var(--_panel)); color: color-mix(in srgb, var(--_tone) 75%, var(--_ink)); }}",
+        f".{c}__icon {{ display: grid; flex: none; place-items: center; width: calc(48px * var(--_k)); height: calc(48px * var(--_k)); margin-bottom: calc(16px * var(--_k)); border-radius: 50%; background: color-mix(in srgb, var(--_tone) 12%, var(--_panel)); color: color-mix(in srgb, var(--_tone) 75%, var(--_ink)); }}",
         f".{c}__icon svg {{ width: 48%; height: 48%; }}",
-        f".{c}__title {{ max-width: 36ch; margin: 0; font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 1.3; text-wrap: balance; overflow-wrap: break-word; }}",
-        f".{c}__help {{ max-width: 46ch; margin: 6px 0 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }}",
-        f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: calc(18px * var(--_k)); }}",
+        f".{c}__title {{ max-width: 36ch; margin: 0; font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }}",
+        f".{c}__help {{ max-width: 46ch; margin: 8px 0 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.5; text-wrap: pretty; }}",
+        f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: calc(20px * var(--_k)); }}",
         f".{c}--start .{c}__actions {{ justify-content: flex-start; }}",
-        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: inherit; font-weight: 500; font-size: 13px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--_ac); color: #fff; font: inherit; font-weight: 600; font-size: 13px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__action:hover {{ background: color-mix(in srgb, var(--_ac) 84%, #000); }}",
         f".{c}__action:active {{ transform: translateY(1px); }}",
         f".{c}__action:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

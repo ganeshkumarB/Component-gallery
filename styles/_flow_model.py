@@ -42,7 +42,7 @@ MONO = "font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"
 TINT = "color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff))"
 LOOKS = [
     dict(id="hairline", name="Hairline cards", family="Outlined", root="",
-         rules=[".{c}__icon { color: var(--_acc); }"], late=[],
+         rules=[".{c}__icon { color: var(--_acc); } .{c}__step { box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"], late=[],
          note="The reference builder: white cards with a hairline edge on a soft grey canvas, joined by thin grey lines with rounded elbows. The kind is a small grey word beside an accent icon. Quiet enough to sit inside a settings page."),
     dict(id="tiles", name="Soft tiles", family="Soft",
          root="--_canvas: var(--bg, #ffffff); --_card: var(--bg-2, #f4f5f7); --_edge: transparent; --_rule: color-mix(in srgb, var(--muted, #666e7b) 84%, var(--bg, #ffffff)); --_l: 2px; --_ls: dotted; --_r: 16px; --_e: 14px; --_in: 12px; ",
@@ -52,11 +52,11 @@ LOOKS = [
          note="Borderless grey tiles on the page itself, each with its icon in a tinted square beside the kind and the title. Dotted lines and tinted branch labels keep it light. For a product that already uses filled cards."),
     dict(id="compact", name="Compact ink", family="Dense",
          root="--_canvas: var(--bg, #ffffff); --_edge: var(--fg, #111318); --_rule: var(--fg, #111318); --_l: 1px; --_r: 6px; --_e: 0px; --_g: max(32px, calc(32px * var(--_k))); --_g2: calc(10px * var(--_k)); --_in: 12px; font-size: 13px; line-height: 18px; ",
-         rules=[".{c}__scroll { border-radius: 8px; } .{c}__step { padding: calc(7px * var(--_k)) 10px; } .{c}__sum { font-size: 12px; line-height: 16px; } .{c}__label { border-radius: 4px; } .{c}__tool { border-radius: 4px; }"],
+         rules=[".{c}__scroll { border-radius: 8px; } .{c}__step { padding: calc(8px * var(--_k)) 12px; } .{c}__sum { font-size: 12px; line-height: 16px; } .{c}__label { border-radius: 4px; } .{c}__tool { border-radius: 4px; }"],
          late=[],
          note="Ink on the page and nothing else: one-pixel black edges, square elbows, small type and tight spacing. The densest look, for long flows and for screens where the builder shares the room with a side panel."),
     dict(id="bands", name="Header bands", family="Bold",
-         root="--_r: 10px; --_e: 6px; --_sb: var(--_fg); ",
+         root="--_r: 12px; --_e: 6px; --_sb: var(--_fg); ",
          rules=[".{c}__step { padding-block-start: 6px; background: linear-gradient(var(--_fg) 0 28px, var(--_card) 28px); }",
                 ".{c}__icon { color: var(--_card); } .{c}__kind { overflow: hidden; background: var(--_fg); color: var(--_card); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .{c}__title { margin-block-start: 11px; } .{c}__bone:first-child { margin-block-end: 20px; }"],
          late=[".{c}__step--off { background: linear-gradient(var(--_mut) 0 28px, var(--_canvas) 28px); } .{c}__step--off .{c}__kind { background: var(--_mut); }"],
@@ -69,7 +69,7 @@ LOOKS = [
          root="--_canvas: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_mut: var(--fg, #111318); --_edge: var(--fg, #111318); --_rule: var(--fg, #111318); --_l: 2px; --_r: 0px; --_e: 0px; --_in: 18px; " + MONO + " font-size: 13px; ",
          rules=[".{c}__scroll { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 4px 4px 0 var(--fg, #111318); }",
                 ".{c}__step { border-width: 2px; box-shadow: 3px 3px 0 var(--fg, #111318); } .{c}__title::after { inset: -2px; }",
-                ".{c}__kind { justify-self: start; padding: 0 6px; background: var(--fg, #111318); color: var(--bg, #ffffff); text-transform: uppercase; } .{c}__label { border-width: 2px; border-radius: 0; } .{c}__add, .{c}__tool { border-radius: 0; }"],
+                ".{c}__kind { justify-self: start; padding: 0 6px; background: var(--fg, #111318); color: var(--bg, #ffffff); text-transform: uppercase; } .{c}__label { border-width: 2px; border-radius: 0; } .{c}__add, .{c}__tool, .{c}__status { border-radius: 0; }"],
          late=[],
          note="Hard black frames, a hard shadow and monospace on a warm fill that follows the page's theme. The kind is a solid ink tab, and lines, elbows and add buttons are all square. For a tool with a loud voice."),
 ]
@@ -80,8 +80,8 @@ LINE = "var(--_l) var(--_ls) var(--_rule)"
 BASE_CSS = [
     ".{c} { --_k: var(--density, 1); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_canvas: var(--bg-2, #f4f5f7); --_card: var(--bg, #ffffff); --_edge: var(--line, #e5e7eb); --_rule: color-mix(in srgb, var(--muted, #666e7b) 78%, var(--bg-2, #f4f5f7)); "
     "--_ring: var(--accent, #2f62e8); --_acc: var(--accent, #2f62e8); --_warn: var(--warning, #b54708); --_err: var(--danger, #b42318); --_l: 1.5px; --_ls: solid; --_w: 184px; --_g: max(36px, calc(40px * var(--_k))); --_g2: calc(12px * var(--_k)); "
-    "--_c: 16px; --_r: 12px; --_e: 10px; --_a: 24px; --_in: 20px; container-type: inline-size; box-sizing: border-box; width: 560px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; {root}}",
-    ".{c}__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-block-end: 10px; padding-inline: 4px; } .{c}__name { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; } "
+    "--_c: 16px; --_r: 14px; --_e: 10px; --_a: 24px; --_in: 20px; container-type: inline-size; box-sizing: border-box; width: 560px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; {root}}",
+    ".{c}__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-block-end: 12px; padding-inline: 4px; } .{c}__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__state { display: inline-flex; align-items: center; gap: 6px; color: var(--muted, #666e7b); font-size: 13px; }",
     # the canvas: the only thing that scrolls. --_x is where the lines run (the middle, or a rail when there is no room)
     ".{c}__scroll { --_x: 50%; --_al: center; position: relative; box-sizing: border-box; padding: var(--_in); overflow: auto; overscroll-behavior: contain; border: 1px solid transparent; border-radius: 16px; background: var(--_canvas); color: var(--_fg); }",
@@ -92,13 +92,14 @@ BASE_CSS = [
     # one line down the middle of the flow and of every branch, behind the steps that sit on it
     '.{c}__scroll > .{c}__steps::before, .{c}__branch::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(var(--_x) - var(--_l) / 2); border-inline-start: ' + LINE + "; }",
     ".{c}__item { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: var(--_al); min-width: 0; }",
-    ".{c}__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; box-sizing: border-box; width: var(--_w); padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--_sb, var(--_edge)); "
+    ".{c}__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; box-sizing: border-box; width: var(--_w); padding: calc(12px * var(--_k)) 16px; border: 1px solid var(--_sb, var(--_edge)); "
     "border-radius: var(--_r); background: var(--_card); print-color-adjust: exact; }",
     ".{c}__icon, .{c}__sico { flex: none; } .{c}__icon { color: var(--_mut); } .{c}__kind { color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 16px; }",
     # the title is the step's one link; its ::after covers the card, so the whole card is the target
     '.{c}__title { grid-column: 1 / -1; margin-block: -3px; padding-block: 3px; color: var(--_fg); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; } .{c}__title::after { content: ""; position: absolute; inset: -1px; border-radius: var(--_r); transition: background-color .15s; }',
     ".{c}__sum { grid-column: 1 / -1; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
-    ".{c}__status { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-block-start: 4px; color: var(--_mut); font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }",
+    ".{c}__status { --_st: var(--_mut); grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 6px; box-sizing: border-box; max-width: 100%; margin-block-start: 6px; padding: 2px 10px 2px 8px; border: 1px solid transparent; border-radius: 999px; "
+    "background: color-mix(in srgb, var(--_st) 12%, var(--_card)); color: color-mix(in srgb, var(--_st) 80%, var(--_fg)); font-size: 12px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }",
     ".{c}__tools { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; gap: 4px; margin-block-start: 8px; padding-block-start: 8px; border-block-start: 1px solid var(--_edge); }",
     ".{c}__tool, .{c}__add { display: grid; place-items: center; box-sizing: border-box; margin: 0; padding: 0; color: var(--_fg); font: inherit; cursor: pointer; transition: background-color .15s, color .15s; }",
     ".{c}__tool { position: relative; width: 28px; height: 28px; border: 1px solid var(--_edge); border-radius: 8px; background: none; } .{c}__tool--remove { margin-inline-start: auto; }",
@@ -121,7 +122,7 @@ STATE_CSS = [
     ".{c}__title:focus-visible { outline: none; }",
     ".{c}__title:focus-visible::after { outline: 2px solid var(--_ring); outline-offset: 3px; }",
     '.{c}__title[aria-current="true"]::after { box-shadow: 0 0 0 2px var(--_sel, var(--_ring)); }',
-    ".{c}__status--setup { color: var(--_warn); } .{c}__status--error { color: var(--_err); } .{c}__status--run { color: var(--_acc); }",
+    ".{c}__status--setup { --_st: var(--_warn); } .{c}__status--error { --_st: var(--_err); } .{c}__status--run { --_st: var(--_acc); }",
     ".{c}__step--setup { border-style: dashed; border-color: var(--_warn); } .{c}__step--error { border-color: var(--_err); } .{c}__step--off { border-style: dashed; border-color: var(--_rule); background: var(--_canvas); } "
     ".{c}__step--off .{c}__title { color: var(--_mut); } .{c}__step--run { border-color: var(--_acc); } .{c}--off { --_ls: dashed; }",
     ".{c}__status--run .{c}__sico { animation: {c}-spin 1s linear infinite; } @keyframes {c}-spin { to { rotate: 360deg; } }",

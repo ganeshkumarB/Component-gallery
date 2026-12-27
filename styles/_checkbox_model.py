@@ -28,7 +28,7 @@ def icon(name, size=14):
 # vars: private properties (--_tick: the mark's colour). box: the resting box. on: the box when checked or mixed.
 # hover: the box under the pointer. extra: further rules, with {c} for the look's class.
 LOOKS = [
-    dict(id="classic", name="Classic", family="Classic", radius="4px",
+    dict(id="classic", name="Classic", family="Classic", radius="5px",
          on="border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8);",
          hover="border-color: var(--fg, #111318);",
          note="The baseline: an 18px box that fills with the accent when checked. The resting border uses --muted, so the box passes 3:1 on light and dark."),
@@ -36,14 +36,14 @@ LOOKS = [
          on="border-color: var(--accent, #2f62e8);",
          hover="border-color: var(--fg, #111318);",
          note="Stays outlined when checked; the accent mark does the work. Quieter in dense forms with many checked boxes."),
-    dict(id="ink", name="Ink", family="Filled", radius="4px", vars="--_tick: var(--bg, #fff);",
+    dict(id="ink", name="Ink", family="Filled", radius="5px", vars="--_tick: var(--bg, #fff);",
          on="border-color: var(--fg, #111318); background: var(--fg, #111318);",
          hover="border-color: var(--fg, #111318);",
          note="No accent at all: for products that keep the brand colour for primary actions."),
-    dict(id="soft", name="Soft row", family="Filled", radius="4px",
+    dict(id="soft", name="Soft row", family="Filled", radius="5px",
          on="border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8);",
          hover="border-color: var(--fg, #111318);",
-         extra=[".{c}__option { padding: 6px 10px; border-radius: 6px; transition: background-color .15s; }",
+         extra=[".{c}__option { padding: 8px 12px; border-radius: 10px; transition: background-color .15s; }",
                 ".{c}__option:hover:not(:has(.{c}__input:checked)):not(:has(.{c}__input:disabled)) { background: var(--bg-2, #f4f5f7); }",
                 ".{c}__option:has(.{c}__input:disabled) { background: transparent; }",
                 ".{c}__option:has(.{c}__input:checked) { background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); }"],
@@ -57,15 +57,15 @@ LOOKS = [
          on="border-color: var(--fg, #111318); background: #ffd60a; color: #111111;",
          hover="box-shadow: 3px 3px 0 var(--fg, #111318);",
          note="Hard shadow, zero radius and a yellow fill. Loud on purpose: campaigns, playful products, one group per screen."),
-    dict(id="card", name="Card", family="Card", radius="4px",
+    dict(id="card", name="Card", family="Card", radius="5px",
          on="border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8);",
          hover="border-color: var(--fg, #111318);",
-         extra=[".{c}__list { gap: 8px; }",
-                ".{c}__option { padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); transition: border-color .15s, box-shadow .15s, background-color .15s; }",
+         extra=[".{c}__list { gap: 10px; }",
+                ".{c}__option { padding: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s, box-shadow .15s, background-color .15s; }",
                 ".{c}__option:hover:not(:has(.{c}__input:checked)):not(:has(.{c}__input:disabled)) { border-color: var(--muted, #666e7b); }",
-                ".{c}__option:has(.{c}__input:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 4%, var(--bg, #fff)); }",
+                ".{c}__option:has(.{c}__input:checked) { border-color: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8); background: color-mix(in srgb, var(--accent, #2f62e8) 5%, var(--bg, #fff)); }",
                 ".{c}__option:has(.{c}__input:disabled) { border-color: var(--line, #e5e7eb); box-shadow: none; background: var(--bg-2, #f4f5f7); }",
-                ".{c}__list:has(.{c}__option--all) > .{c}__option:not(.{c}__option--all) { padding-inline-start: 14px; margin-inline-start: 28px; }"],
+                ".{c}__list:has(.{c}__option--all) > .{c}__option:not(.{c}__option--all) { padding-inline-start: 16px; margin-inline-start: 28px; }"],
          note="Each option is a card, for plans, roles and choices with a line of explanation. The whole card is the label."),
 ]
 FAMILIES = ["Classic", "Filled", "Playful", "Card"]
@@ -75,7 +75,7 @@ def look_css(L):
     c = f"check-{L['id']}"
     lines = [
         f".{c} {{ --_tick: var(--on-accent, #fff); {L.get('vars', '')} min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}__legend {{ float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; overflow-wrap: anywhere; }}",
+        f".{c}__legend {{ float: left; width: 100%; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         f".{c}__legend + * {{ clear: both; }}",
         f".{c}__hint {{ margin: 0 0 8px; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
         f".{c}__list {{ display: grid; gap: 2px; }}",
@@ -96,6 +96,7 @@ def look_css(L):
         f".{c}__option:active .{c}__input:not(:disabled) {{ transform: scale(.9); }}",
         f".{c}__input:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f".{c}__text {{ display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }}",
+        f".{c}__label {{ font-weight: 500; }}",
         f".{c}__desc {{ color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
         f".{c}__list:has(.{c}__option--all) > .{c}__option:not(.{c}__option--all) {{ padding-inline-start: 28px; }}",
         # layouts and sizes

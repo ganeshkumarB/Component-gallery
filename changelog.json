@@ -2,7 +2,7 @@
   "$description": "Kalai Kit releases (called UI Gallery until 0.52.0), newest first. Versions follow semver: minor for new components and features, patch for fixes; a change that renames a class or token a copied style relies on is called out under Changed. A release with date null is not live yet: set the date when it is pushed. 'components' lists the slugs an entry touches, or [\"*\"] for every component (their pages say 'Updated in').",
   "releases": [
     {
-      "version": "0.56.0",
+      "version": "0.60.0",
       "date": "2026-12-27",
       "title": "Approval chains, a rule builder and an import mapper",
       "entries": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "version": "0.55.0",
+      "version": "0.59.0",
       "date": "2026-12-27",
       "title": "Charts, a data grid and a save bar",
       "entries": [
@@ -53,6 +53,41 @@
           "text": "Save bars: a bar that appears when something changed, in six looks, plus four forms that use it. It names what is unsaved, offers Undo after Discard, saves with Ctrl+S, and has a state for each thing that can go wrong. New script: savebar.js.",
           "components": [
             "savebar"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.58.0",
+      "date": "2026-12-27",
+      "title": "Workflow builder",
+      "entries": [
+        {
+          "type": "Added",
+          "text": "Workflow builder: six looks (Hairline cards, Soft tiles, Compact ink, Header bands, Night canvas, Brutalist blocks). The canvas of an automation: steps run top to bottom from one trigger, and a condition splits into two or three named branches that sit side by side and join again or end. It is a structured flow, not a free diagram: the flow is one ordered list, a condition holds a named group of branches and each branch its own list, so it reads in order with no script. The lines are CSS and follow from the lists; nothing is measured or drawn with SVG. Each step says its kind in words (Trigger, Condition, Action, Delay, End) and its status as an icon and words (Needs setup, Failed on last run, Paused, Running). Add buttons sit on the lines and each one says where the new step goes. Under 400px of container the branches stack under each other with their labels. 10 states, 20 edge cases and full guidelines. Patterns: Lead routing, Approval with a wait, Onboarding emails, Ticket escalation.",
+          "components": [
+            "flow"
+          ]
+        },
+        {
+          "type": "Added",
+          "text": "flow.js, optional. Enter on a step selects it (aria-current) and shows Move up, Move down and Remove. Alt+↑ and Alt+↓ move a step within its list, and a polite live region says the result: “Notify sales moved to step 2 of 3”. Remove moves focus to the step before. The trigger stays first and an End stays last. It fires ug:flow-select, ug:flow-move, ug:flow-remove and ug:flow-add, and stores and sends nothing. There is no pointer dragging in this version: the buttons and keys do the same job for everyone.",
+          "components": [
+            "flow"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.57.0",
+      "date": "2026-12-27",
+      "title": "Version compare",
+      "entries": [
+        {
+          "type": "Added",
+          "text": "Version compare: six looks (Classic, Redline, Soft panel, Ruled sheet, Night, Brutalist). An older and a newer version of a text, line by line, for reading a change, not for editing or merging. Two layouts from the same rows: side by side, with a changed line and its older wording in one row, and one column, with the removed line above the added one. Two native radios switch between them with no script, and under 560px of container it is always one column. Change is never colour alone: every added line has a + and every removed line a − in a cell of its own, with Added or Removed as hidden text, and changed words are real <ins> and <del> with an underline and a strike-through. A line above the table says the count in words (“3 lines added, 2 removed”) and names both versions. It is a real table, so a screen reader says which version a cell belongs to and its line number in either layout. Long lines wrap; code keeps its spaces and scrolls sideways inside a named region. Without a script every line is shown; the optional diff.js gives each long run of unchanged lines a button that folds it and says how many lines it holds, and fires ug:toggle. 8 states, 20 edge cases and full guidelines. Patterns: Contract clause, Settings file, Price list, Review comment.",
+          "components": [
+            "diff"
           ]
         }
       ]

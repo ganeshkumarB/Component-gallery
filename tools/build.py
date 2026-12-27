@@ -98,10 +98,10 @@ GROUPS = [
     ("Surfaces", ["card", "pricing", "testimonial", "ticket", "carousel", "table", "modal", "drawer", "popover", "alert", "toast", "consent"]),
     ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty"]),
-    ("Data", ["datagrid", "chart", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "savebar", "permissions", "settings", "approval", "rules", "mapper", "onboarding", "kanban", "cart", "invoice"]),
+    ("Data", ["datagrid", "chart", "filter", "bulk", "tree", "files", "description", "compare", "diff", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "savebar", "permissions", "settings", "approval", "rules", "mapper", "onboarding", "kanban", "flow", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "datagrid", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "chart", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "savebar", "approval", "rules", "mapper", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "datagrid", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "chart", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "diff", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "savebar", "approval", "rules", "mapper", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "flow", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -231,6 +231,7 @@ COMP_ICO = {
     "permissions": '<rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
     "richtext": '<path d="M5.5 4.5h4a2.5 2.5 0 0 1 0 5h-4zM5.5 9.5h5a2.75 2.75 0 0 1 0 5.5h-5z"/><path d="M14.5 5h3M16 5v9.5"/>',
     "compare": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M8.5 3.5v13M13 3.5v13M2.5 8h15M2.5 12h15"/>',
+    "diff": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M10 3.5v13M5 10h2.5M12.5 10H15M13.75 8.75v2.5"/>',
     "video": '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="m8.5 7.5 4 2.5-4 2.5z"/>',
     "audio": '<path d="M3.5 8v4M6.75 5.5v9M10 3.5v13M13.25 6.5v7M16.5 8.5v3"/>',
     "onboarding": '<path d="m3 5 1.5 1.5L7 4M3 10l1.5 1.5L7 9"/><circle cx="5" cy="15.5" r="1.75"/><path d="M10 5.5h7M10 10.5h7M10 15.5h7"/>',
@@ -257,6 +258,7 @@ COMP_ICO = {
     "consent": '<path d="M10 2.5a7.5 7.5 0 1 0 7.5 7.5 3.5 3.5 0 0 1-4-4 3.5 3.5 0 0 1-3.5-3.5z"/><path d="M7 8.5h.01M11 12h.01M7.5 13h.01"/>',
     "settings": '<path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/>',
     "kanban": '<rect x="2.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="8" y="3.5" width="4" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="4" height="10.5" rx="1.2"/>',
+    "flow": '<rect x="5" y="2.5" width="10" height="4.5" rx="1.5"/><rect x="5" y="13" width="10" height="4.5" rx="1.5"/><path d="M10 7v6M8 10h4"/>',
 }
 
 

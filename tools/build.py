@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
 TOKENS = tokens.load()
-FRAME_BG = {"light": "#ffffff", "dark": "#12101c"}  # the frame's page colour, --kt-page in gallery.css
+FRAME_BG = {"light": "#ffffff", "dark": "#0a0a0b"}  # the frame's page colour, --kt-page in gallery.css
 
 
 def load_changelog():

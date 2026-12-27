@@ -120,7 +120,7 @@ def look_css(L):
     lines += [
         # under 280px every other date goes; the table and the tip still say them all
         f"@container (max-width: 279px) {{ .{c}__band:nth-child(even of .{c}__band) .{c}__label:not(.{c}__label--wide) {{ visibility: hidden; }} .{c}__label {{ inset-inline: -14px; }} .{c}--values .{c}__band:nth-child(even of .{c}__band) .{c}__cap {{ visibility: hidden; }} }}",
-        f"@media (prefers-reduced-motion: reduce) {{ .{c} :is(.{c}__bar, .{c}__slice) {{ transition: none; animation: none; }} }}",
+        f"@media (prefers-reduced-motion: reduce) {{ .{c}[data-kind] :is(.{c}__bar, .{c}__slice) {{ transition: none; animation: none; }} }}",
         f"@media (forced-colors: active) {{ .{c} {{ --_1: Highlight; --_2: CanvasText; --_3: GrayText; --_4: LinkText; --_grid: transparent; --_base: CanvasText; --_surface: Canvas; }} .{c} :is(.{c}__bar, .{c}__dot, .{c}__swatch, .{c}__line, .{c}__slice) {{ forced-color-adjust: none; }} .{c}__band--on {{ outline: 2px solid Highlight; outline-offset: -2px; }} .{c}__tip {{ border: 1px solid CanvasText; }} .{c} :is(.{c}__plot, .{c}__sum, .{c}__toggle, .{c}__retry):focus-visible {{ outline-color: Highlight; }} }}",
         f"@media print {{ .{c} {{ break-inside: avoid; }} .{c} :is(.{c}__bar, .{c}__swatch, .{c}__dot) {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }} }}",
     ]

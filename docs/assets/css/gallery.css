@@ -591,7 +591,8 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .anat__demo[data-box=""] .specimen > [class^="savebar-"] { width: 100%; max-width: 620px; }
 .anat:has(.specimen > [class^="savebar-"]) { grid-template-columns: minmax(0, 1fr); }
 /* a page is not scrolled inside a specimen: the bar stands where it is drawn */
-.specimen > [class^="savebar-"][data-ug="savebar"] { position: relative; bottom: auto; z-index: 0; }
+.specimen > [class^="savebar-"][data-ug="savebar"] { position: relative; bottom: auto; }
+.anat__demo .specimen > [class^="savebar-"][data-ug="savebar"] { z-index: 0; }  /* under the numbers; in a card it stays above the card's own link */
 /* Mind maps: the root measures itself (container query: a map from 400px, a list under it), so its specimen needs a definite width and a track that may shrink. */
 .insp__spec:has(> [class^="mind-"]) { width: min(640px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="mind-"]) { width: 320px; }

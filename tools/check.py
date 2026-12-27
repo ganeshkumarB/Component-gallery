@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "flow", "weather", "mappins", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -89,6 +89,12 @@ COMPLETE = {
         states={"default", "hover", "focus", "selected", "collapsed", "empty", "loading"},
         edges={"nested-lists", "reading-order", "two-sides", "branch-not-colour", "collapse", "keyboard", "long-topic", "many-branches",
                "deep-levels", "scroll-region", "no-script", "touch-size", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "flow": dict(
+        states={"default", "hover", "focus", "selected", "needs-setup", "error", "paused", "running", "empty", "loading"},
+        edges={"nested-lists", "reading-order", "kind-not-colour", "status-not-colour", "branches", "joins-and-ends", "long-title", "many-steps", "deep-nesting",
+               "add-button-names", "keyboard-reorder", "focus-return", "scroll-region", "no-script", "touch-size", "translation", "rtl", "narrow",
+               "forced-colors", "print"},
     ),
     "weather": dict(
         states={"default", "hover", "focus", "night", "warning", "stale", "error", "loading"},

@@ -567,6 +567,16 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix .specimen:has(> [class^="mind-"]) { width: 480px; }
 .edge__demo--narrow .specimen:has(> [class^="mind-"]) { width: 320px; max-width: 100%; }
 .anat:has(.specimen > [class^="mind-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Workflow builder: the root measures itself (container query: branches side by side from 400px, stacked under it), so its specimen needs a definite width and a track that may shrink. */
+.insp__spec:has(> [class^="flow-"]) { width: min(640px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="flow-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="flow-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="flow-"])) { width: 100%; }
+.specimen > [class^="flow-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > [class^="flow-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="flow-"]) { width: 480px; }
+.edge__demo--narrow .specimen:has(> [class^="flow-"]) { width: 320px; max-width: 100%; }
+.anat:has(.specimen > [class^="flow-"]) { grid-template-columns: minmax(0, 1fr); }
 /* Org charts: the root measures itself (container query), so its specimen needs a definite width and a track that may shrink. */
 .insp__spec:has(> [class^="org-"]) { width: min(560px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="org-"]) { width: 320px; }

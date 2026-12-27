@@ -99,9 +99,9 @@ GROUPS = [
     ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty"]),
     ("Data", ["filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "settings", "onboarding", "kanban", "cart", "invoice"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "settings", "onboarding", "kanban", "flow", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "flow", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -251,6 +251,7 @@ COMP_ICO = {
     "consent": '<path d="M10 2.5a7.5 7.5 0 1 0 7.5 7.5 3.5 3.5 0 0 1-4-4 3.5 3.5 0 0 1-3.5-3.5z"/><path d="M7 8.5h.01M11 12h.01M7.5 13h.01"/>',
     "settings": '<path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/>',
     "kanban": '<rect x="2.5" y="3.5" width="4" height="13" rx="1.2"/><rect x="8" y="3.5" width="4" height="8" rx="1.2"/><rect x="13.5" y="3.5" width="4" height="10.5" rx="1.2"/>',
+    "flow": '<rect x="5" y="2.5" width="10" height="4.5" rx="1.5"/><rect x="5" y="13" width="10" height="4.5" rx="1.5"/><path d="M10 7v6M8 10h4"/>',
 }
 
 

@@ -98,10 +98,10 @@ GROUPS = [
     ("Surfaces", ["card", "pricing", "testimonial", "ticket", "carousel", "table", "modal", "drawer", "popover", "alert", "toast", "consent"]),
     ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty"]),
-    ("Data", ["filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "permissions", "settings", "onboarding", "kanban", "cart", "invoice"]),
+    ("Data", ["datagrid", "chart", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "savebar", "permissions", "settings", "onboarding", "kanban", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "datagrid", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "chart", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "savebar", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -239,6 +239,9 @@ COMP_ICO = {
     "mindmap": '<circle cx="10" cy="10" r="2.5"/><path d="M7.7 9C6 8 6.5 5 3 5M7.7 11C6 12 6.5 15 3 15M12.3 9C14 8 13.5 5 17 5M12.3 11c1.7 1 1.2 4 4.7 4"/>',
     "weather": '<circle cx="7.5" cy="7" r="2.75"/><path d="M7.5 1.5v1M2 7h1M3.6 3.1l.7.7M11.4 3.1l-.7.7"/><path d="M7 16.5h7.5a2.75 2.75 0 0 0 .2-5.5 4 4 0 0 0-7.7 1 2.3 2.3 0 0 0 0 4.5z"/>',
     "mappins": '<path d="M10 17.5s5.5-5 5.5-9a5.5 5.5 0 0 0-11 0c0 4 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/>',
+    "chart": '<path d="M3 3v14h14"/><path d="M7 14V9.5M10.5 14V6M14 14v-3"/>',
+    "datagrid": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 7.75h15M2.5 12.25h15M7.5 3.5v13"/><path d="M10.5 10h4" stroke-width="2.4"/>',
+    "savebar": '<rect x="2.5" y="10.5" width="15" height="6" rx="2"/><path d="M5.5 13.5h3M12 13.5h2.5M5 3.5h10M5 6.75h6"/>',
     "cropper": '<path d="M6 2.5V14h11.5M2.5 6H14v11.5"/>',
     "signature": '<path d="M3 12.5c2-5 3.5-7 4.5-7s.5 6.5 2 6.5 2-3 3-3 1 2.5 4.5 2.5"/><path d="M3 16.5h14"/>',
     "megamenu": '<path d="M2.5 4.5h15"/><rect x="2.5" y="8" width="15" height="9" rx="1.5"/><path d="M10 8v9"/>',

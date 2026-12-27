@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
+INTERACTIVE = {"button", "datagrid", "chart", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "savebar", "toggle", "tabs", "menu", "pagination", "accordion", "modal"}
 
 
 def load(path):
@@ -49,6 +49,21 @@ COMPLETE = {
         states={"default", "hover", "focus", "playing", "paused", "buffering", "ended", "muted", "error"},
         edges={"native-fallback", "no-autoplay", "transcript", "keyboard", "scrub", "announce", "speed", "long-title", "no-src",
                "one-at-a-time", "touch-size", "translation", "rtl", "narrow", "forced-colors", "reduced-motion"},
+    ),
+    "chart": dict(
+        states={"default", "hover", "focus", "partial", "loading", "empty", "error"},
+        edges={"table", "from-zero", "missing", "partial", "zero", "one-value", "many-points", "big-numbers", "colour", "too-many", "keyboard",
+               "touch", "loading", "empty", "error", "long-names", "translation", "rtl", "narrow", "print", "forced-colors"},
+    ),
+    "datagrid": dict(
+        states={"default", "hover", "focus", "editing", "range", "saving", "saved", "invalid", "sorted", "loading", "empty", "error"},
+        edges={"type-or-edit", "escape", "invalid", "saving", "failed", "undo", "range", "paste", "freeze", "width", "read-only", "blank", "keyboard",
+               "many-rows", "touch", "empty", "loading", "translation", "rtl", "forced-colors"},
+    ),
+    "savebar": dict(
+        states={"default", "hover", "focus", "pressed", "saving", "saved", "invalid", "failed", "conflict"},
+        edges={"count", "changed-back", "discard", "validation", "never-disabled", "double-save", "saved", "failed", "conflict", "leaving",
+               "covers", "keyboard", "announce", "long-text", "translation", "rtl", "narrow", "reduced-motion", "forced-colors"},
     ),
     "cropper": dict(
         states={"default", "hover", "focus", "dragging", "zoomed", "locked-ratio", "loading", "error", "disabled"},

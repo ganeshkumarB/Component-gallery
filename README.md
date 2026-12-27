@@ -54,4 +54,4 @@ On every release:
 
 ## Licence
 
-MIT for the code and the styles. The gallery's own type is Geist and Geist Mono (SIL Open Font License), loaded from Google Fonts; the styles themselves use your page's font.
+MIT for the code and the styles. The gallery's own type is Geist and Geist Mono, loaded from Google Fonts, and Space Grotesk, shipped in `src/assets/fonts/` (all three under the SIL Open Font License); the styles themselves use your page's font. Icons, fonts and scripts by others are listed with their licences in `THIRD-PARTY-NOTICES.md`. Company and product names and logos in the examples belong to their owners and are not covered by this licence.

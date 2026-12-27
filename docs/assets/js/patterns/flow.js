@@ -15,7 +15,9 @@
    - Remove takes the step out, with its branches if it is a condition, and moves focus to the step before it, or to
      the condition that holds the branch, or to the next step.
    - Every change is said in the __live line (role="status"). The words come from the root, with {name}, {pos} and {n}
-     filled in: data-up, data-down, data-remove (button names), data-moved, data-stuck, data-removed (announcements).
+     filled in: data-up, data-down, data-remove, data-join (button names), data-moved, data-stuck, data-removed (announcements).
+   - Removing an End step lets its branch join the flow again, so the condition above gets its "after the branches"
+     add button (data-join) when the flow shows add buttons.
    - Events, all bubbling from the root: "ug:flow-select" { step, name, selected }, "ug:flow-move" { step, name, from,
      to, of, list, undo() }, "ug:flow-remove" { step, name } before the step goes (cancel it with preventDefault() to
      ask first or to remove it yourself) and "ug:flow-add" { trigger, after, branch } from an add button (after: the step
@@ -28,7 +30,7 @@
   var SEL = '[data-ug="flow"]';
   var ICON = '<svg class="{c}__tico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>';
   var PATHS = { up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', remove: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/>' };
-  var WORDS = { up: "Move {name} up", down: "Move {name} down", remove: "Remove {name}", moved: "{name} moved to step {pos} of {n}", stuck: "{name} cannot move further", removed: "{name} removed" };
+  var WORDS = { up: "Move {name} up", down: "Move {name} down", remove: "Remove {name}", moved: "{name} moved to step {pos} of {n}", stuck: "{name} cannot move further", removed: "{name} removed", join: "Add a step after the branches of {name}" };
 
   /* the block class: the one the parts are named after */
   function blockOf(root) {
@@ -175,6 +177,17 @@
     });
   }
 
+  /* a condition whose branches all ended has no add button under them. Once one of them joins the flow again
+     (its End step was removed) the button is due: a copy of one the flow already has, named for this condition */
+  function join(X, group) {
+    var c = X.c, item = group.parentNode, model = X.root.querySelector("." + c + "__add");
+    if (!model || !has(item, c, "item") || group.classList.contains(c + "__branches--end")) return;
+    if (Array.prototype.some.call(item.children, function (x) { return has(x, c, "add"); })) return;
+    var b = model.cloneNode(true);
+    b.setAttribute("aria-label", words(X.root, "join", nameOf(item, c), "", ""));
+    item.appendChild(b);
+  }
+
   function remove(item) {
     var X = ctx(item);
     if (!X) return false;
@@ -188,7 +201,10 @@
     item.remove();
     if (!kids(list, c).length && has(list.parentNode, c, "branch")) list.remove();   /* an empty branch keeps its label and its add button */
     else kids(list, c).forEach(function (x) { if (titleOf(x, c) && titleOf(x, c).getAttribute("aria-current") === "true") tools(X, x); });
-    for (; group; group = group.parentNode.closest("." + c + "__branches")) shape(group, c);
+    for (; group; group = group.parentNode.closest("." + c + "__branches")) {
+      shape(group, c);
+      join(X, group);
+    }
     var title = to && titleOf(to, c);
     if (title) title.focus();
     say(X, words(X.root, "removed", name, "", ""));

@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.58.1; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.59.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -81,6 +81,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Audio players | `css/audio.css` | 10 | `js/audio.js` |
 | Image croppers | `css/cropper.css` | 10 | `js/cropper.js` |
 | Tables | `css/table.css` | 13 | – |
+| Data grids | `css/datagrid.css` | 10 | `js/datagrid.js` |
 | Dialogs & modals | `css/modal.css` | 14 | – |
 | Drawers & side sheets | `css/drawer.css` | 8 | – |
 | Popovers | `css/popover.css` | 10 | – |
@@ -90,6 +91,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Badges & chips | `css/badge.css` | 16 | – |
 | Avatars | `css/avatar.css` | 13 | – |
 | Stat cards | `css/stat.css` | 9 | – |
+| Charts | `css/chart.css` | 12 | `js/charts.js` |
 | Tooltips | `css/tooltip.css` | 12 | `js/tooltip.js` |
 | Coachmarks | `css/coachmark.css` | 10 | `js/coachmark.js` |
 | Loaders & progress | `css/loader.css` | 13 | – |
@@ -114,6 +116,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Top app bars | `css/appbar.css` | 7 | `js/appbar.js` |
 | Mega menus | `css/megamenu.css` | 10 | `js/megamenu.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |
+| Save bars | `css/savebar.css` | 10 | `js/savebar.js` |
 | Permission matrices | `css/permissions.css` | 8 | `js/permissions.js` |
 | Settings panels | `css/settings.css` | 10 | `js/settings.js` |
 | Notification centres | `css/notifications.css` | 8 | – |

@@ -477,6 +477,23 @@
     }
   });
 
+  /* 23 · data grids: no server here, so each cell takes a moment to save and works */
+  document.addEventListener("ug:cell", function (e) {
+    if (!spec(e.target)) return;
+    e.preventDefault();
+    setTimeout(e.detail.done, 600);
+  });
+
+  /* 22 · save bars: there is no server here, so a save takes a second and works; a bar with no form around it comes back */
+  document.addEventListener("ug:save", function (e) {
+    if (!spec(e.target)) return;
+    e.preventDefault();
+    setTimeout(function () {
+      e.detail.done();
+      if (!e.detail.form) setTimeout(function () { if (window.UGSavebar) UGSavebar.state(e.target); }, 2200);
+    }, 1100);
+  });
+
   /* 21 · keyboard map (Guidelines): a key pressed in the demo lights its cap and the table rows about it */
   function keyTok(e) {
     if (e.key === " ") return "Space";

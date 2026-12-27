@@ -1,0 +1,32 @@
+/* Kalai Kit · Save bars · Raised · https://gallery.ganeshuxcraft.in/savebar/#look-raised */
+.savebar-raised { --_k: var(--density, 1); --_fk: 1; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_wait: var(--warning, #b54708); --_run: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_ring: var(--accent, #2f62e8); --_tone: var(--_wait); --_dot: #f79009; position: sticky; bottom: 16px; z-index: 3; container-type: inline-size; box-sizing: border-box; width: 100%; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 20px; transition: opacity .2s, transform .25s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+.savebar-raised[data-state="saving"] { --_tone: var(--_run); --_dot: var(--_run); }  .savebar-raised[data-state="saved"] { --_tone: var(--_good); --_dot: var(--_good); }  .savebar-raised[data-state="failed"], .savebar-raised[data-state="invalid"], .savebar-raised[data-state="conflict"] { --_tone: var(--_bad); --_dot: var(--_bad); }
+.savebar-raised[data-state="clean"] { visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.savebar-raised__bar { display: flex; align-items: center; gap: calc(12px * var(--_k)); box-sizing: border-box; min-height: calc(60px * var(--_k)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)) calc(10px * var(--_k)) calc(16px * var(--_k)); }
+.savebar-raised__mark { --_m: calc(20px * var(--_k)); position: relative; display: grid; flex: none; place-items: center; box-sizing: border-box; width: var(--_m); height: var(--_m); color: var(--_dot); font-size: 15px; font-weight: 700; line-height: 1; }
+.savebar-raised__mark::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.savebar-raised[data-state="saving"] .savebar-raised__mark::before { width: 16px; height: 16px; border: 2px solid currentColor; border-inline-end-color: transparent; background: none; animation: savebar-raised-turn .8s linear infinite; }
+.savebar-raised[data-state="saved"] .savebar-raised__mark::before { width: 7px; height: 13px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 0; background: none; transform: rotate(45deg); }
+.savebar-raised[data-state="failed"] .savebar-raised__mark::before, .savebar-raised[data-state="invalid"] .savebar-raised__mark::before, .savebar-raised[data-state="conflict"] .savebar-raised__mark::before { content: "!"; display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid currentColor; background: none; font-size: 12px; }
+@keyframes savebar-raised-turn { to { transform: rotate(1turn); } }
+.savebar-raised__text { flex: 1 1 auto; min-width: 0; }
+.savebar-raised__status { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.savebar-raised__detail { margin: 0; overflow: hidden; color: var(--_muted); font-size: calc(13px * var(--_fk)); text-overflow: ellipsis; white-space: nowrap; }
+.savebar-raised__actions { display: flex; flex: none; align-items: center; gap: 6px; }
+.savebar-raised__btn { box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.savebar-raised__btn:hover { background: var(--_hover); }
+.savebar-raised__btn:active { transform: translateY(1px); }
+.savebar-raised__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.savebar-raised__save { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }
+.savebar-raised__save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+.savebar-raised__btn[aria-disabled="true"] { opacity: .55; cursor: progress; transform: none; }
+.savebar-raised__btn[hidden] { display: none; }  .savebar-raised[data-state="saved"] .savebar-raised__btn[hidden] { display: block; visibility: hidden; }
+.savebar-raised--s { --_k: calc(.89 * var(--density, 1)); --_fk: .93; }
+.savebar-raised--l { --_k: calc(1.23 * var(--density, 1)); --_fk: 1.07; }
+.savebar-raised--end { position: relative; bottom: auto; }
+.savebar-raised__bar { padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(18px * var(--rounding, 1)); background: var(--bg, #ffffff); box-shadow: var(--lift, 0 0 #0000), 0 24px 48px -20px rgba(16, 24, 40, .28); backdrop-filter: var(--blur, none); }
+.savebar-raised__mark { --_m: calc(40px * var(--_k)); border-radius: calc(12px * var(--rounding, 1)); background: color-mix(in srgb, var(--_dot) 14%, transparent); }
+.savebar-raised__btn { border-radius: calc(10px * var(--rounding, 1)); }
+@container (max-width: 419px) { .savebar-raised__bar { flex-wrap: wrap; width: auto; } .savebar-raised__text { flex-basis: 60%; } .savebar-raised__detail { white-space: normal; } .savebar-raised__actions { flex: 1 0 100%; } .savebar-raised__btn { flex: 1 1 0; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .savebar-raised, .savebar-raised[data-state="clean"], .savebar-raised__btn { transition: none; transform: none; } .savebar-raised[data-state="saving"] .savebar-raised__mark::before { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .savebar-raised__bar { border: 1px solid CanvasText; } .savebar-raised__btn { border: 1px solid ButtonText; } .savebar-raised__btn:focus-visible { outline-color: Highlight; } .savebar-raised__mark::before { forced-color-adjust: none; color: CanvasText; } .savebar-raised[data-state="dirty"] .savebar-raised__mark::before { background: CanvasText; } }

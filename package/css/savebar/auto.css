@@ -1,0 +1,25 @@
+/* Kalai Kit · Save bars · Saves itself · https://gallery.ganeshuxcraft.in/savebar/#look-auto */
+.savebar-auto { box-sizing: border-box; width: 460px; max-width: 100%; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(16px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; backdrop-filter: var(--blur, none); box-shadow: var(--lift, 0 0 #0000); }
+.savebar-auto__title { margin: 0; font-size: 17px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }
+.savebar-auto__field { display: grid; gap: 6px; min-width: 0; font-weight: 500; }
+.savebar-auto__input { box-sizing: border-box; width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-weight: 400; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.savebar-auto__input:hover { border-color: var(--fg, #111318); }
+.savebar-auto__input:focus-visible { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.savebar-auto__dock { --_tone: var(--warning, #b54708); --_dot: #f79009; transition: opacity .2s, transform .25s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+.savebar-auto__dock[data-state="saving"] { --_tone: var(--accent, #2f62e8); --_dot: var(--_tone); }  .savebar-auto__dock[data-state="saved"] { --_tone: var(--success, #067647); --_dot: var(--_tone); }  .savebar-auto__dock[data-state="failed"], .savebar-auto__dock[data-state="invalid"], .savebar-auto__dock[data-state="conflict"] { --_tone: var(--danger, #b42318); --_dot: var(--_tone); }
+.savebar-auto__dock[data-state="clean"] { visibility: hidden; opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.savebar-auto__status { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.savebar-auto__btn { box-sizing: border-box; height: 28px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.savebar-auto__btn:hover { background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }  .savebar-auto__btn:active { transform: translateY(1px); }  .savebar-auto__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.savebar-auto__save { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }  .savebar-auto__save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+.savebar-auto__btn[aria-disabled="true"] { opacity: .55; cursor: progress; transform: none; }  .savebar-auto__btn[hidden] { display: none; }
+.savebar-auto__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 0 24px; }
+.savebar-auto__dock { display: flex; flex: none; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--_dot) 11%, var(--bg, #ffffff)); }
+.savebar-auto__status { color: color-mix(in srgb, var(--_tone) 88%, var(--fg, #111318)); font-size: 13px; }
+.savebar-auto__mark { box-sizing: border-box; width: 10px; height: 10px; border: 2px solid var(--_dot); border-radius: 50%; }  .savebar-auto__dock[data-state="saved"] .savebar-auto__mark { background: var(--_dot); }
+.savebar-auto__dock[data-state="saving"] .savebar-auto__mark { border-inline-end-color: transparent; animation: savebar-auto-turn .8s linear infinite; }
+@keyframes savebar-auto-turn { to { transform: rotate(1turn); } }
+.savebar-auto__pad { display: block; box-sizing: border-box; width: calc(100% - 16px); margin: 8px; padding: 8px 16px 16px; border: 0; border-radius: calc(10px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; font-size: 15px; line-height: 24px; resize: vertical; }
+.savebar-auto__pad:hover { background: color-mix(in srgb, var(--fg, #111318) 3%, transparent); }  .savebar-auto__pad:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .savebar-auto__dock, .savebar-auto__dock[data-state="clean"], .savebar-auto__btn { transition: none; transform: none; } .savebar-auto__dock[data-state="saving"] .savebar-auto__mark { animation-duration: 2.4s; } }
+@media (forced-colors: active) { .savebar-auto, .savebar-auto__dock { border: 1px solid CanvasText; } .savebar-auto__btn { border: 1px solid ButtonText; } }

@@ -557,6 +557,42 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix .specimen:has(> [class^="wx-"]) { width: 480px; }
 .edge__demo--narrow .specimen:has(> [class^="wx-"]) { width: 288px; max-width: 100%; }
 .anat:has(.specimen > [class^="wx-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Data grids: as wide as their columns, scrolling inside themselves when there is less room */
+.insp__spec:has(> [class^="datagrid-"]) { max-width: calc(100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="datagrid-"]) { width: 320px; }
+:where(.specimen:has(> [class^="datagrid-"])) { width: 100%; }
+.specimen > [class^="datagrid-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > [class^="datagrid-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="datagrid-"]) { width: 640px; }
+.edge__demo--narrow .specimen:has(> [class^="datagrid-"]) { width: 320px; max-width: 100%; }
+.anat:has(.specimen > [class^="datagrid-"]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Charts: the figure measures itself (container query), so its specimen needs a definite width and a track that may shrink. */
+.insp__spec:has(> [class^="chart-"]) { width: min(600px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="chart-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="chart-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="chart-"])) { width: 100%; }
+.specimen > [class^="chart-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > [class^="chart-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="chart-"]) { width: 440px; }
+.edge__demo--narrow .specimen:has(> [class^="chart-"]) { width: 320px; max-width: 100%; }
+.anat__demo[data-box=""] .specimen > [class^="chart-"] { width: 100%; max-width: 600px; }
+.anat:has(.specimen > [class^="chart-"]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Save bars: the root measures itself (container query), so its specimen needs a definite width and a track that may shrink. */
+.insp__spec:has(> [class^="savebar-"]) { width: min(620px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="savebar-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="savebar-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="savebar-"])) { width: 100%; }
+.specimen > [class^="savebar-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > [class^="savebar-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="savebar-"]) { width: 520px; }
+.edge__demo--narrow .specimen:has(> [class^="savebar-"]) { width: 320px; max-width: 100%; }
+.anat__demo[data-box=""] .specimen > [class^="savebar-"] { width: 100%; max-width: 620px; }
+.anat:has(.specimen > [class^="savebar-"]) { grid-template-columns: minmax(0, 1fr); }
+/* a page is not scrolled inside a specimen: the bar stands where it is drawn */
+.specimen > [class^="savebar-"][data-ug="savebar"] { position: relative; bottom: auto; }
+.anat__demo .specimen > [class^="savebar-"][data-ug="savebar"] { z-index: 0; }  /* under the numbers; in a card it stays above the card's own link */
 /* Mind maps: the root measures itself (container query: a map from 400px, a list under it), so its specimen needs a definite width and a track that may shrink. */
 .insp__spec:has(> [class^="mind-"]) { width: min(640px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="mind-"]) { width: 320px; }

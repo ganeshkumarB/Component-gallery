@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.55.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.59.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -105,6 +105,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | File managers | `css/files.css` | 10 | `js/files.js` |
 | Description lists | `css/description.css` | 8 | – |
 | Comparison tables | `css/compare.css` | 10 | – |
+| Version compare | `css/diff.css` | 10 | `js/diff.js` |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Gantt charts | `css/gantt.css` | 10 | – |
@@ -124,6 +125,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Comment threads | `css/comments.css` | 10 | `js/comments.js` |
 | Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 8 | `js/kanban.js` |
+| Workflow builder | `css/flow.css` | 10 | `js/flow.js` |
 | Shopping carts | `css/cart.css` | 10 | `js/cart.js` |
 | Invoices | `css/invoice.css` | 10 | – |
 

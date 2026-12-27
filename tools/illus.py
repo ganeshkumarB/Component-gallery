@@ -302,6 +302,36 @@ D["kanban"] = "".join(T(84 + c * 76, 62, h, 10, 700, "t-mut", "start") + "".join
                       for c, h in enumerate(("TO DO", "DOING", "DONE")))
 
 
+# The part of the 320 x 216 box each drawing uses, so it fills its tile (at most 1.65 times larger). Measured in Chrome from the
+# drawing's own box; a drawing without a line here is shown whole. After changing a drawing, delete its line or measure it again.
+FIT = {
+    "button": "56.6 37.5 208.8 140.9", "split": "63.0 42.5 193.9 130.9", "toolbar": "62.4 42.1 195.3 131.8", "richtext": "24.4 16.5 271.2 183.1",
+    "menu": "45.1 30.5 229.7 155.1", "pagination": "53.3 26.5 241.4 162.9", "tabs": "58.1 26.6 227.8 153.8", "stepper": "80.7 51.8 198.8 134.2",
+    "accordion": "51.5 34.8 216.9 146.4", "appbar": "8.1 5.5 303.7 205.0", "megamenu": "19.0 12.8 282.0 190.4", "sidenav": "28.7 19.4 262.6 177.2",
+    "breadcrumb": "52.8 37.1 211.1 142.5", "bottomnav": "29.8 22.1 260.3 175.7", "palette": "40.7 27.5 238.6 161.1", "input": "63.0 43.9 193.9 130.9",
+    "searchbar": "46.1 31.1 227.8 153.8", "number": "63.0 42.5 193.9 130.9", "select": "57.4 44.8 205.1 138.5", "tags": "38.0 25.6 244.1 164.7",
+    "phone": "38.0 25.6 244.1 164.7", "code": "53.2 31.9 219.7 148.3", "datepicker": "63.5 35.5 193.9 130.9", "time": "67.7 39.5 203.0 137.0",
+    "colorpicker": "41.0 29.7 237.9 160.6", "password": "62.4 41.5 195.3 131.8", "checkbox": "52.7 44.5 193.9 130.9", "radio": "60.7 44.4 193.9 130.9",
+    "toggle": "63.0 43.5 193.9 130.9", "segmented": "54.2 36.6 211.5 142.8", "chips": "56.7 27.5 238.6 161.1", "rating": "63.0 52.4 193.9 130.9",
+    "seats": "35.9 16.9 246.2 166.2", "slider": "51.5 26.3 216.9 146.4", "upload": "53.3 36.0 213.3 144.0", "signature": "40.7 27.5 238.6 161.1",
+    "form": "23.4 29.2 273.2 184.4", "card": "20.5 13.8 279.0 188.3", "pricing": "16.4 11.1 287.2 193.8", "testimonial": "44.6 29.9 230.7 155.7",
+    "ticket": "24.4 16.5 271.2 183.1", "carousel": "48.8 36.4 222.4 150.1", "table": "40.7 27.5 238.6 161.1", "modal": "53.3 36.0 213.3 144.0",
+    "drawer": "28.7 19.4 262.6 177.2", "popover": "53.3 32.0 213.3 144.0", "alert": "29.8 20.1 260.3 175.7", "toast": "63.0 41.5 193.9 130.9",
+    "consent": "24.4 16.5 271.2 183.1", "lightbox": "16.4 11.1 287.2 193.8", "video": "27.9 21.2 264.2 178.3", "audio": "29.8 20.1 260.3 175.7",
+    "cropper": "28.7 19.4 262.6 177.2", "badge": "60.9 37.4 206.1 139.1", "avatar": "58.0 42.5 193.9 130.9", "stat": "61.5 41.5 196.9 132.9",
+    "tooltip": "63.0 39.5 193.9 130.9", "coachmark": "38.8 35.7 245.4 165.7", "loader": "66.0 49.9 193.9 130.9", "meter": "63.0 43.9 193.9 130.9",
+    "countdown": "56.9 50.8 206.1 139.1", "weather": "56.0 37.5 213.6 144.2", "empty": "34.9 34.5 250.3 168.9", "datagrid": "21.7 7.6 276.6 186.7",
+    "chart": "24.6 8.6 270.8 182.8", "filter": "46.1 38.5 227.8 153.8", "bulk": "21.7 15.6 276.6 186.7", "tree": "60.0 45.4 193.9 130.9",
+    "files": "28.7 19.4 262.6 177.2", "description": "63.0 38.4 193.9 130.9", "compare": "28.7 19.4 262.6 177.2", "diff": "19.0 12.8 282.0 190.4",
+    "list": "60.5 40.9 193.9 130.9", "timeline": "66.0 42.4 193.9 130.9", "gantt": "19.0 12.8 282.0 190.4", "calendar": "39.8 28.3 240.4 162.3",
+    "orgchart": "24.4 11.5 271.2 183.1", "mindmap": "5.9 6.9 298.9 201.7", "mappins": "28.7 19.4 262.6 177.2", "chat": "48.5 33.4 225.1 151.9",
+    "composer": "38.0 25.6 244.1 164.7", "comments": "53.2 46.0 193.9 130.9", "notifications": "63.0 45.5 193.9 130.9", "inline": "63.0 48.0 193.9 130.9",
+    "savebar": "24.4 12.5 271.2 183.1", "permissions": "47.7 41.5 215.9 145.7", "settings": "35.3 23.8 249.5 168.4", "approval": "24.6 8.6 270.8 182.8",
+    "rules": "32.5 20.0 254.9 172.1", "mapper": "19.0 2.8 282.0 190.4", "onboarding": "28.7 19.4 262.6 177.2", "kanban": "43.6 19.0 292.9 197.7",
+    "flow": "39.0 17.3 242.1 163.4", "cart": "32.8 22.2 254.4 171.7", "invoice": "8.2 5.5 303.6 204.9",
+}
+
+
 def svg(slug):
     """The drawing for one component, as an inline SVG (decorative: the tile names the component)."""
-    return f'<svg class="il" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">{D[slug]}</svg>'
+    return f'<svg class="il" viewBox="{FIT.get(slug, f'0 0 {W} {H}')}" aria-hidden="true" focusable="false">{D[slug]}</svg>'

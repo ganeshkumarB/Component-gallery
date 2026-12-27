@@ -2874,3 +2874,187 @@ html { scrollbar-gutter: stable; }
 .nav__worlds:hover { background: var(--bg-2); }
 .nav__worlds:focus-visible { outline: 2px solid var(--ug-accent); outline-offset: 2px; }
 @media (max-width: 1023px) { .nav__worlds { display: none; } }
+
+/* ---------- Quiet ground (2026-12-27): grey ground, white pieces, black type, one blue (the one the components use) ----------
+   The flow, markup and names are unchanged. White is where something can be used; blue is where you are; black is what is chosen.
+   The looks keep theme.css, their white canvas and Geist. */
+:root {
+  --ug-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --kt-page: #f2f2f0; --kt-panel: #ffffff; --kt-panel-2: #f2f2f0; --kt-line: #e4e4e0; --kt-line-2: #cdcdc7;
+  --kt-ink: #121210; --kt-mut: #5c5c57; --kt-acc: #2456e6; --kt-acc-text: #1f4bd0; --kt-on-acc: #ffffff;
+  --kt-tint: #e3ebff; --kt-chip-on: #121210; --kt-chip-on-fg: #ffffff; --kt-r: 24px;
+  --hm-track: #ffcb3d; --hm-rim: rgb(255 255 255 / .22); --hm-knob: #ffffff; --hm-yel: #ffcb3d;
+  --lk-card: #ffffff; --lk-lift: 0 1px 2px rgb(18 18 16 / .04), 0 24px 48px -28px rgb(18 18 16 / .28);
+  --lk-code: #151513; --lk-yel: #ffd45c;
+  --ug-nav: 72px; --ug-side: 220px; --lk-key: #fff;
+}
+:root[data-theme="dark"] {
+  --kt-page: #0f0f0e; --kt-panel: #1a1a18; --kt-panel-2: #232321; --kt-line: #2c2c29; --kt-line-2: #474742;
+  --kt-ink: #f4f4f0; --kt-mut: #aeaea6; --kt-acc: #8fadff; --kt-acc-text: #9db7ff; --kt-on-acc: #0f0f0e;
+  --kt-tint: #1e2947; --kt-chip-on: #f4f4f0; --kt-chip-on-fg: #0f0f0e;
+  --hm-track: #ffcb3d; --hm-rim: rgb(255 255 255 / .18);
+  --lk-card: #1a1a18; --lk-lift: 0 24px 48px -24px rgb(0 0 0 / .8); --lk-code: #1a1a18;
+}
+
+/* top bar */
+:root header.nav { height: var(--ug-nav); min-height: var(--ug-nav); background: color-mix(in srgb, var(--kt-page) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root .nav__brand { font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
+:root .tb a, :root .tb summary { height: 40px; padding-inline: 14px; border-radius: 12px; font-size: 14px; font-weight: 500; }
+html:root header.nav .tb ul a[aria-current="page"] { background: var(--lk-card); color: var(--kt-ink); font-weight: 600; box-shadow: 0 1px 2px rgb(18 18 16 / .06); }
+:root .gs-open { height: 42px; border-color: transparent; border-radius: 14px; background: var(--lk-card); }
+:root .gs-open__key { border-color: var(--kt-line); background: var(--kt-page); }
+
+/* the list: names, and one white row where you are */
+:root .side__nav a, :root .side__grp > .side__label { min-height: 34px; border-radius: 11px; font-size: 14px; }
+:root .side__nav a[aria-current="page"], :root .side__nav a[aria-current="page"]:hover { background: var(--lk-here); color: var(--lk-on-here); font-weight: 600; box-shadow: none; }
+:root .side__nav a[aria-current="page"] .side__n { color: var(--lk-on-here); font-weight: 600; opacity: 1; }
+:root .side__nav a[aria-current="location"] { color: var(--kt-acc-text); font-weight: 600; }
+:root .side__grp:has(a[aria-current="page"]) > .side__label { color: var(--kt-acc-text); font-weight: 600; }
+:root { --lk-here: #2456e6; --lk-on-here: #ffffff; } :root[data-theme="dark"] { --lk-here: #8fadff; --lk-on-here: #0f0f0e; }
+
+:root .side__nav a:not([aria-current="page"]):hover { background: color-mix(in srgb, var(--kt-ink) 5%, transparent); }
+:root .side__kit { border-radius: 20px; background: var(--lk-card); }
+:root .side hr, :root .side__end { border-color: transparent; }
+
+/* the banner: a quiet strip in the ground's own grey, so the components below lead */
+.hm__big { font-weight: 600; letter-spacing: -.07em; }
+.hm__sw::before, .hm__o { box-shadow: none; } .hm__sw i { box-shadow: 0 .03em .06em rgb(18 18 16 / .3); } .hm__o::after { box-shadow: none; }
+.hm__copy img { filter: grayscale(1) brightness(2.15) contrast(.95); } .hm__copy b { color: #121210; }
+.hm { --kt-ink: #121210; margin-bottom: 16px; background: #e8e8e4; --hm-track: #121210; --hm-rim: transparent; --hm-yel: #121210; }
+.hm__o::after { background: #e8e8e4; }
+:root[data-theme="dark"] .hm { --kt-ink: #f4f4f0; background: #1a1a18; --hm-track: #f4f4f0; --hm-knob: #1a1a18; --hm-yel: #f4f4f0; }
+:root[data-theme="dark"] .hm__o::after { background: #1a1a18; }
+.hm__p { color: var(--kt-mut); font-size: 16px; }
+.hm__copy-in, .hm__copy:active .hm__copy-in { filter: drop-shadow(0 5cqw 5cqw rgb(18 18 16 / .16)); }
+.hm__sw:focus-visible, .hm__copy:focus-visible, .hm__sunny:focus-visible { outline-color: var(--ug-accent); }
+@container (max-width: 619px) { .hm { padding: 22px 20px 20px; border-radius: 24px; } .hm__big { font-size: clamp(30px, 10cqw, 52px); } .hm__copy { width: 26cqw; max-width: 120px; } .hm__sunny { width: 58px; } }
+@container (min-width: 620px) { .hm { padding: 28px 32px 26px; border-radius: 24px; } .hm__big { font-size: min(8cqw, 52px); } .hm__copy { top: 24px; right: 28px; width: 120px; } .hm__sunny { width: 66px; } }
+@container (min-width: 940px) { .hm { padding: 30px 36px 28px; } .hm__big { font-size: 54px; } .hm__p { margin-top: 8px; font-size: 16px; } .hm__copy { top: 34px; right: 32px; width: 128px; } .hm__sunny { right: 178px; width: 78px; } }
+
+/* filter row: white fields on the ground, no rule under it */
+:root .bar { margin-bottom: 14px; border-color: transparent; }
+:root :is(.ovt__q, .ovt__sort, .ovt__view) { min-height: 44px; border-color: transparent; border-radius: 14px; background: var(--lk-card); }
+:root :is(.ovt__q, .ovt__sort):hover { border-color: var(--kt-line-2); }
+:root .ovt__view { display: flex; align-items: center; padding: 5px; } :root .ovt__view button { height: 34px; width: 36px; border-radius: 10px; }
+:root .ovt__view button[aria-pressed="true"] { background: var(--kt-ink); color: var(--kt-page); border-color: transparent; box-shadow: none; }
+
+/* component tiles: white, the drawing at reading size, name and count on one line */
+.ov__grid:not([data-view="list"]) { gap: 16px; }
+:root .ov { background: var(--lk-card); }
+:root li.ov:not([data-tone]):hover { background: var(--lk-card); }
+:root li.ov:hover { box-shadow: var(--lk-lift); }
+:root .ov__grid:not([data-view="list"]) > .ov { padding: 10px 10px 12px; }
+.ov__grid:not([data-view="list"]) .ov__canvas { min-height: 244px; border-radius: 16px; }
+:root .ov__grid:not([data-view="list"]) .il { width: 100%; height: 100%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+:root .ov__grid:not([data-view="list"]) > .ov:hover .il { transform: scale(1.04); }
+:root .ov__name { font-size: 16px; letter-spacing: -.015em; }
+:root .ov[data-tone="yellow"] { background: var(--lk-yel); --il-ink: #121210; --il-mut: #4a4226; --il-panel: #ffffff; --il-inv: #ffffff; --il-acc: #121210; --il-onacc: #ffd45c; --il-edge: rgb(18 18 16 / .3); --il-line: rgb(18 18 16 / .2); --il-tint: rgb(18 18 16 / .1); }
+:root .ov[data-tone="accent"] { background: #1f4fe0; --il-ink: #fff; --il-acc: #fff; --il-onacc: #1f4fe0; --il-mut: #dbe5ff; --il-inv: #1f4fe0; --il-panel: #3a66ea; --il-edge: #7f9ff5; --il-line: #6289f0; }
+:root .ov[data-tone="ink"] { --il-acc: #ffcb3d; --il-onacc: #121210; }
+:root[data-theme="dark"] .ov[data-tone="ink"] { --il-acc: #1f4fe0; --il-onacc: #fff; }
+
+/* page heads */
+:root .head__title, .dv__h h2, :root .pane__title, :root :is(.tk, .gd, .ax) > h2, .favs__h, .tplv h2 { font-weight: 600; }
+html:root .page .head__title, :root .page.page--complete .head__title { font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -.065em; }
+:root .head__title .head__n { font-family: var(--ug-sans); letter-spacing: -.02em; }
+:root .head__blurb { max-width: 56ch; }
+:root :is(a.head__dl, .head__dl > summary) { height: 44px; padding-inline: 18px; border-radius: 14px; font-size: 14px; }
+:root .head--complete { border-bottom-color: transparent; }
+
+@media (min-width: 1024px) { :root .shell__main > .page.page--home { padding-top: 0; } :root .shell__main > .page.page--complete, :root .shell__main > .page:not(.page--complete):not(.page--home) { padding-top: 6px; } }
+:root :is(.jump, .cph, .insp, .ov__styles) { --muted: var(--kt-mut); }
+
+/* tabs: one track, the open one is the white key */
+:root .jump { gap: 2px; box-shadow: none; width: max-content; max-width: 100%; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--kt-ink) 7%, var(--kt-page)); }
+:root .jump a { isolation: isolate; height: 38px; padding: 0 16px; border-radius: 12px; }
+:root .jump a::after { inset: 0 !important; height: auto !important; border-radius: 12px; background: var(--lk-card) !important; box-shadow: 0 1px 3px rgb(18 18 16 / .12); z-index: -1; }
+:root .jump a:focus-visible { border-radius: 12px; }
+:root.ug-js .page--complete > .tabsbar { padding-block: 8px; }
+
+/* chips */
+:root .vibes .chip { height: 38px; padding-inline: 15px; border-color: transparent; background: var(--lk-card); }
+:root .vibes .chip:hover { border-color: var(--kt-line-2); }
+:root .vibes .chip[aria-pressed="true"] { border-color: transparent; background: var(--kt-chip-on); color: var(--kt-chip-on-fg); }
+:root .chip[aria-pressed="true"] .chip__n { color: color-mix(in srgb, var(--kt-chip-on-fg) 78%, var(--kt-chip-on)); }
+
+/* a style: the card is the canvas */
+.styles-grid > .grid, .page--complete .grid { gap: 16px; }
+:root .card.card--tile, :root .card.card--tile:hover { position: relative; padding: 10px 12px 14px; background: #ffffff; transition: box-shadow .2s, transform .2s; }
+:root[data-theme="dark"] .card.card--tile, :root[data-theme="dark"] .card.card--tile:hover { background: var(--lk-card); }
+:root .card.card--tile:hover { box-shadow: var(--lk-lift); transform: translateY(-2px); }
+:root .card--tile .card__head { padding: 2px 2px 0 8px; }
+:root .card--tile .card__name { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+:root .card--tile > .canvas, :root .card--tile:hover > .canvas, :root .card--tile:focus-within > .canvas { min-height: 236px; background-color: transparent; }
+:root .card--tile > .marks { position: absolute; left: 21px; top: 45px; margin: 0; opacity: 0; transition: opacity .2s; }
+:root .card--tile:is(:hover, :focus-within) > .marks { opacity: 1; }
+@media (hover: none) { :root .card--tile > .marks { opacity: 1; } }
+
+/* an open style: stage, code and settings as three pieces */
+:root .insp.insp--inline { gap: 12px; border: 0; background: none; overflow: visible; }
+:root .insp__work { gap: 0; background: none; }
+:root .insp__bar { padding: 14px 14px 14px 24px; border: 0; border-radius: 28px 28px 0 0; }
+:root .insp__name { font-size: 20px; letter-spacing: -.03em; }
+:root .insp__bar :is(.act, .seg) { border-color: transparent; background: var(--kt-panel-2); }
+:root .insp__bar .act:hover { background: color-mix(in srgb, var(--kt-ink) 10%, var(--kt-panel)); }
+:root .insp__bar .act--save { background: none; }
+.insp :is(.seg button[aria-pressed="true"]) { background: var(--kt-panel); box-shadow: 0 1px 3px rgb(18 18 16 / .16); }
+:root .insp--inline .insp__canvas { border-radius: 0 0 28px 28px; background-color: #ffffff; }
+:root[data-theme="dark"] .insp--inline .insp__canvas:not([data-theme="light"]) { background-color: var(--kt-panel); }
+:root .insp__dock { border-color: transparent; border-radius: 14px; background: var(--kt-panel-2); padding: 4px; }
+:root .insp__dock .pick span { border-radius: 10px; }
+:root .insp__code { --bg: var(--lk-code); --bg-2: #242421; --fg: #f4f4f0; --muted: #b3b3aa; --line: #2e2e2a; margin-top: 12px; border: 0; border-radius: 28px; background: var(--lk-code); overflow: visible; }
+:root .insp__codebar { min-height: 64px; padding: 0 14px 0 24px; border-color: transparent; }
+:root .insp__codebar [data-insp-copy], :root .insp__codebar [data-insp-copy]:hover { height: 40px; padding: 0 18px; border-radius: 12px; background: #ffcb3d; color: #121210; font-size: 14px; }
+:root .insp__codebar [data-insp-copy]:hover { background: #ffd866; }
+:root .insp__code .imenu__pop { --kt-panel: #242421; --kt-panel-2: #33332f; --kt-line-2: #44443e; }
+:root .insp__code :focus-visible { outline-color: #ffcb3d; }
+.insp__pre { padding: 6px 24px 26px; }
+:root .insp__panel { border: 0; border-radius: 28px; background: var(--kt-panel); }
+:root .insp__ptabs { padding: 0 24px; } .insp__pp { padding: 24px 24px 30px; }
+:root .tabsbar .insp-back { margin-bottom: 10px; }
+:root .insp-back__side { height: 36px; border-color: transparent; border-radius: 12px; background: var(--lk-card); }
+
+/* the other pages */
+:root :is(.tplv__frame, .edge, .states, .icn__tools) { border-color: transparent; }
+:root .tplv__frame { border-radius: 24px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+:root .tplv:hover .tplv__frame { box-shadow: var(--lk-lift); transform: translateY(-2px); }
+:root .tplv__name { font-size: 18px; letter-spacing: -.02em; }
+:root :is(.edge, .qz__set, .ds__box, .coll__empty) { background: var(--lk-card); }
+:root :is(.dv__tile, .tk__wrap) { border-color: transparent; background: var(--lk-card); }
+
+@media (prefers-reduced-motion: reduce) { :root .ov .il, :root .card.card--tile, :root .card.card--tile:hover, :root .tplv__frame, :root .tplv:hover .tplv__frame { transform: none !important; transition: none; } }
+@media (forced-colors: active) { :root .jump a::after { border: 1px solid Highlight; background: none !important; } }
+@media (max-width: 640px) { .ov__grid:not([data-view="list"]) .ov__canvas { min-height: 208px; } :root .jump { width: 100%; margin-inline: 0; } :root .jump a { padding: 0 13px; } :root :is(.insp__bar) { border-radius: 24px 24px 0 0; } }
+
+/* narrow: the open style's parts are one column, the toolbar stays joined to its stage */
+@media (max-width: 900px) { :root .insp--inline .insp__canvas { margin-top: -12px; } :root .insp__code { margin-top: 0; border-radius: 28px; } }
+/* phone: a note about the script gets a line of its own; beside the tabs it squeezed them to nothing */
+@media (max-width: 700px) {
+  :root .insp__codebar { padding-left: 18px; }
+  :root .insp__codebar:has(.insp__note:not([hidden])) { flex-wrap: wrap; row-gap: 0; }
+  :root .insp__codebar:has(.insp__note:not([hidden])) .insp__tabs { flex: 1 1 0; min-width: 0; min-height: 64px; }
+}
+:root[data-theme="dark"] { --lk-key: #3b3b37; }
+:root .jump a::after { background: var(--lk-key) !important; }
+:root .nav__menu { height: 44px; border-color: transparent; border-radius: 14px; background: var(--lk-card); }
+/* states, edge cases, guidelines, icons: white pieces on the ground, like the styles */
+:root .matrix { border-color: transparent; border-radius: 24px; background: #ffffff; } :root[data-theme="dark"] .matrix { background: var(--lk-card); }
+:root .matrix > table > * > tr > :is(th, td) { background: transparent; border-color: var(--kt-line); }
+:root .matrix > table > thead > tr > th { padding-block: 16px; }
+:root .scards > li, :root #guidelines .ov { background: var(--lk-card); }
+:root .edge { padding: 18px; } :root .edge__demo { border-color: transparent; border-radius: 16px; }
+:root #guidelines .ov { padding: 24px 28px; border-radius: 24px; }
+:root .icn__bar { margin-inline: 0; padding: 10px; border-color: transparent; border-radius: 18px; background: var(--lk-card); }
+:root .icn__grid { padding: 14px; border-radius: 24px; background: var(--lk-card); }
+/* a style opened in place: same card, wider, with its states and actions on one line */
+:root .card--tile.is-big { box-shadow: 0 0 0 1.5px var(--kt-ink); } :root .card--tile.is-big:hover { transform: none; box-shadow: 0 0 0 1.5px var(--kt-ink), var(--lk-lift); }
+:root .card--tile.is-big > .marks { display: none; }
+:root .grow { padding: 14px 8px 4px; gap: 14px 16px; } :root .grow__note { color: var(--kt-mut); font-size: 14px; }
+:root .grow__states { padding: 4px; border-color: transparent; border-radius: 13px; background: var(--kt-panel-2); }
+:root .grow__states button { height: 32px; padding: 0 12px; border-radius: 9px; color: var(--kt-mut); }
+:root .grow__states button[aria-checked="true"] { background: var(--kt-ink); color: var(--kt-page); box-shadow: none; }
+:root .grow__acts .act { height: 40px; padding: 0 14px; border-color: transparent; border-radius: 12px; background: var(--kt-panel-2); font-size: 13.5px; }
+:root .grow__acts .act:hover { background: color-mix(in srgb, var(--kt-ink) 10%, var(--kt-panel)); }
+:root .grow__acts .grow__insp, :root .grow__acts .grow__insp:hover { background: var(--kt-chip-on); color: var(--kt-chip-on-fg); }
+/* phone: an opened style never asks for a second column, and its name keeps its place (four hidden actions were taking it) */
+@media (max-width: 700px) { :root .card--tile.is-big { grid-column: 1 / -1 !important; } :root .card--tile.is-big .card__act > .act:is(.act--figma, .act--play, .act--replay, .act--save):not([aria-pressed="true"]) { display: none; } }

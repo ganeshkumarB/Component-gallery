@@ -3,7 +3,7 @@ a group of named branches and each branch its own ordered list), six looks, ever
 an automation. Rendered by render() here and, in the browser, by src/assets/js/render-flow.js (a line-for-line port;
 tools/check.py compares the two).
 
-Anatomy:  <div class="flow-{look}[ --wide][ --cap][ --off]" [lang] [dir] data-ug="flow" data-up data-down data-remove data-moved data-stuck data-removed>
+Anatomy:  <div class="flow-{look}[ --wide][ --cap][ --off]" [lang] [dir] data-ug="flow" data-up data-down data-remove data-moved data-stuck data-removed data-join>
             <div __head><strong __name>Lead routing</strong><span __state><svg> On</span></div>
             <div __scroll role="region" aria-label="Lead routing" [tabindex="0"]>
               <ol __steps role="list">
@@ -212,7 +212,7 @@ BASE = dict(
     status=dict(setup="Needs setup", error="Failed on last run", off="Paused", run="Running"),
     states=dict(on="On", off="Paused"),
     add_after="Add a step after {name}", add_join="Add a step after the branches of {name}", add_first="Add a step to the {label} branch of {name}", branches_of="Branches of {name}",
-    say=[["up", "Move {name} up"], ["down", "Move {name} down"], ["remove", "Remove {name}"], ["moved", "{name} moved to step {pos} of {n}"], ["stuck", "{name} cannot move further"], ["removed", "{name} removed"]],
+    say=[["up", "Move {name} up"], ["down", "Move {name} down"], ["remove", "Remove {name}"], ["moved", "{name} moved to step {pos} of {n}"], ["stuck", "{name} cannot move further"], ["removed", "{name} removed"], ["join", "Add a step after the branches of {name}"]],
     start="Add a trigger", empty="A workflow starts with a trigger. Pick what sets it off.", loading_text="Loading the workflow…",
     head_on=True, adds_on=True, sums_on=True, state="", wide=False, cap=False, scroll=False, nojs=False,
 )

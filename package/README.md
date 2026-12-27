@@ -103,6 +103,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | File managers | `css/files.css` | 10 | `js/files.js` |
 | Description lists | `css/description.css` | 8 | – |
 | Comparison tables | `css/compare.css` | 10 | – |
+| Version compare | `css/diff.css` | 10 | `js/diff.js` |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Gantt charts | `css/gantt.css` | 10 | – |

@@ -13,7 +13,7 @@ Live: https://gallery.ganeshuxcraft.in/
 - **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
 - **Page templates**: twelve modules that work from start to end (dashboard, records, planning, files, messages, team, approvals, sign in, getting started, settings, billing, booking), each with its edge cases and two layouts, one HTML file each, in the theme you pick.
 - **Describe it**: say what you need and get the closest styles. With its server running ([ai/](ai/README.md): cost, limits, setup), Claude fills them in too and can match a screenshot.
-- **The kit**: all of it in one zip, linked in the footer. `package/` is the same set as an npm package (not published yet).
+- **Package**: `package/` holds the tokens, every style's CSS and the scripts as an npm package (not published yet). The site no longer offers everything as one zip.
 - **Your collection**: star looks from any component, see them together, share them as a link.
 
 ## Layout

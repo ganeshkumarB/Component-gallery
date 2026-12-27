@@ -41,6 +41,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT, STYLES = ROOT / "src", ROOT / "docs", ROOT / "styles"
 VER = str(int(time.time()))
 TOKENS = tokens.load()
+# The logo: the portfolio's pendant lamp, shining on this product's letter. src/assets/favicon.svg and figma-plugin/ carry the same drawing.
+MARK = ('<svg class="nav__mark" viewBox="0 0 260 300" width="35" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="kk-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd861"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs>'
+        '<g class="kk__lamp"><polygon points="92,86 168,86 260,275 0,275" fill="url(#kk-cone)"/><circle cx="130" cy="86" r="13" fill="#ffd54a"/><path fill="currentColor" d="M78 84A52 40 0 0 1 182 84Z"/><rect fill="currentColor" x="76" y="82" width="108" height="5" rx="2.5"/><path fill="none" stroke="currentColor" d="M130 2V46" stroke-width="5" stroke-linecap="round"/></g>'
+        '<ellipse cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path transform="translate(-4 0)" d="M112 135 V267 Q112 275.6 125 276 V279.6 H78 V276 Q92 275.6 92 267 V156 Q92 146.6 78 146.2 V143 Q98 141.6 112 135 Z M125 226 L142 211 L174.5 263 Q182 274.6 192 276 V279.6 H146 V276 Q158 275 152.6 266.5 Z M111 237.5 V231.5 C131 219 143 207 151 197 C157 189.4 163.5 186.4 170.5 186.4 A9.4 9.4 0 1 1 161.4 198 C160.6 194.6 157.4 195.6 154.4 199.4 C146 210 132 224.4 111 237.5 Z" fill="#15161a"/></svg>')
 FRAME_BG = {"light": "#f2f2f0", "dark": "#0f0f0e"}  # the frame's page colour, --kt-page in gallery.css
 
 
@@ -476,7 +480,7 @@ def sidebar(rel, comps, current=None, own=()):
     if current == "collection":   # what you save comes from the components, so they stand under it
         nav = f'<ul class="side__top side__only"><li><a href="./" aria-current="page"><span>Your collection</span></a></li></ul>' + nav
     return f'''<header class="nav nav--rail">
-  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home"><img class="nav__mark" src="{rel}assets/clay/world.webp" width="128" height="124" alt=""><span>{esc(SITE["name"])}</span></a>
+  <a class="nav__brand" href="{home}" aria-label="{esc(SITE["name"])}, home">{MARK}<span>{esc(SITE["name"])}</span></a>
   <nav class="tb" aria-label="Site sections"><ul>{"".join(f"<li>{seclink(k, n)}</li>" for k, n in SECTIONS)}{explore}</ul></nav>
   <button class="gs-open" type="button" data-gs-open aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K">{ico("search")}<span class="gs-open__text">Search</span><kbd class="gs-open__key" aria-hidden="true">/</kbd></button>
   <div class="nav__tools">

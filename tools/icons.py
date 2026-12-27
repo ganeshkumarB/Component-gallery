@@ -131,6 +131,7 @@ def write(out, ver):
     the_css = css()
     (d / "ug-icons.css").write_text(the_css)
     lic = (DIR / "LICENSE").read_text()
+    (d / "LICENSE").write_text(lic)   # the licence sits beside the served fonts too, not only inside the zips
     with zipfile.ZipFile(d / "ug-icons-font.zip", "w", zipfile.ZIP_DEFLATED) as z:
         _put(z, "ug-icons/README.md", readme("font"))
         _put(z, "ug-icons/LICENSE", lic)

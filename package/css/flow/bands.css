@@ -9,7 +9,7 @@
 .flow-bands__item { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: var(--_al); min-width: 0; }
 .flow-bands__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 6px; box-sizing: border-box; width: var(--_w); padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--_sb, var(--_edge)); border-radius: var(--_r); background: var(--_card); print-color-adjust: exact; }
 .flow-bands__icon, .flow-bands__sico { flex: none; } .flow-bands__icon { color: var(--_mut); } .flow-bands__kind { color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 16px; }
-.flow-bands__title { grid-column: 1 / -1; color: var(--_fg); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; } .flow-bands__title::after { content: ""; position: absolute; inset: -1px; border-radius: var(--_r); transition: background-color .15s; }
+.flow-bands__title { grid-column: 1 / -1; margin-block: -3px; padding-block: 3px; color: var(--_fg); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; } .flow-bands__title::after { content: ""; position: absolute; inset: -1px; border-radius: var(--_r); transition: background-color .15s; }
 .flow-bands__sum { grid-column: 1 / -1; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
 .flow-bands__status { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin-block-start: 4px; color: var(--_mut); font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }
 .flow-bands__tools { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; gap: 4px; margin-block-start: 8px; padding-block-start: 8px; border-block-start: 1px solid var(--_edge); }
@@ -24,7 +24,7 @@
 .flow-bands__bone { grid-column: 1 / -1; display: block; width: var(--_b, 72px); max-width: 100%; height: 10px; margin-block: 4px; border-radius: calc(5px * var(--rounding, 1)); background: currentColor; opacity: .22; }
 .flow-bands__wait { margin: 8px 0 0; padding-inline: 4px; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; } .flow-bands__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .flow-bands__step { padding-block-start: 6px; background: linear-gradient(var(--_fg) 0 28px, var(--_card) 28px); }
-.flow-bands__icon { color: var(--_card); } .flow-bands__kind { overflow: hidden; color: var(--_card); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .flow-bands__title { margin-block-start: 14px; } .flow-bands__bone:first-child { margin-block-end: 20px; }
+.flow-bands__icon { color: var(--_card); } .flow-bands__kind { overflow: hidden; background: var(--_fg); color: var(--_card); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .flow-bands__title { margin-block-start: 11px; } .flow-bands__bone:first-child { margin-block-end: 20px; }
 .flow-bands__title:hover::after { background: color-mix(in srgb, var(--_fg) 5%, transparent); }
 .flow-bands__title:active::after { background: color-mix(in srgb, var(--_fg) 10%, transparent); }
 .flow-bands__title:focus-visible { outline: none; }
@@ -39,7 +39,7 @@
 .flow-bands__tool:active, .flow-bands__add:active, .flow-bands__start:active { translate: 0 1px; }
 .flow-bands__tool[aria-disabled="true"] { background: none; color: color-mix(in srgb, var(--_mut) 50%, transparent); cursor: default; translate: none; }
 .flow-bands__tool:focus-visible, .flow-bands__add:focus-visible, .flow-bands__start:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
-.flow-bands__step--off { background: linear-gradient(var(--_mut) 0 28px, var(--_canvas) 28px); }
+.flow-bands__step--off { background: linear-gradient(var(--_mut) 0 28px, var(--_canvas) 28px); } .flow-bands__step--off .flow-bands__kind { background: var(--_mut); }
 @container (width < 400px) {
 .flow-bands__scroll { --_x: 20px; --_al: stretch; } .flow-bands__scroll > .flow-bands__steps { width: auto; } .flow-bands__step { width: auto; }
 .flow-bands__branch::before { inset-block: calc(var(--_g2) + 12px) var(--_g2); } .flow-bands__branch--end::before { inset-block-end: 0; }

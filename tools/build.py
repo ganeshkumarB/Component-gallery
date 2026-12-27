@@ -99,9 +99,9 @@ GROUPS = [
     ("Media", ["lightbox", "video", "audio", "cropper"]),
     ("Display", ["badge", "avatar", "stat", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty"]),
     ("Data", ["datagrid", "chart", "filter", "bulk", "tree", "files", "description", "compare", "diff", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins"]),
-    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "savebar", "permissions", "settings", "onboarding", "kanban", "flow", "cart", "invoice"]),
+    ("Workflows", ["chat", "composer", "comments", "notifications", "inline", "savebar", "permissions", "settings", "approval", "rules", "mapper", "onboarding", "kanban", "flow", "cart", "invoice"]),
 ]
-ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "datagrid", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "chart", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "diff", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "savebar", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "flow", "cart", "invoice"]
+ORDER = ["button", "split", "toolbar", "richtext", "input", "searchbar", "number", "select", "tags", "phone", "code", "datepicker", "time", "colorpicker", "password", "checkbox", "radio", "toggle", "segmented", "chips", "rating", "seats", "slider", "upload", "signature", "form", "tabs", "menu", "pagination", "stepper", "accordion", "sidenav", "breadcrumb", "bottomnav", "palette", "card", "pricing", "testimonial", "ticket", "carousel", "lightbox", "video", "audio", "cropper", "table", "datagrid", "modal", "drawer", "popover", "alert", "toast", "consent", "badge", "avatar", "stat", "chart", "tooltip", "coachmark", "loader", "meter", "countdown", "weather", "empty", "filter", "bulk", "tree", "files", "description", "compare", "diff", "list", "timeline", "gantt", "calendar", "orgchart", "mindmap", "mappins", "appbar", "megamenu", "inline", "savebar", "approval", "rules", "mapper", "permissions", "settings", "notifications", "chat", "composer", "comments", "onboarding", "kanban", "flow", "cart", "invoice"]
 
 # Small inline icons for the frame (16px, stroke).
 ICO = {
@@ -242,6 +242,9 @@ COMP_ICO = {
     "mappins": '<path d="M10 17.5s5.5-5 5.5-9a5.5 5.5 0 0 0-11 0c0 4 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/>',
     "chart": '<path d="M3 3v14h14"/><path d="M7 14V9.5M10.5 14V6M14 14v-3"/>',
     "datagrid": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 7.75h15M2.5 12.25h15M7.5 3.5v13"/><path d="M10.5 10h4" stroke-width="2.4"/>',
+    "approval": '<circle cx="5" cy="5" r="2.5"/><path d="M5 7.5v5M10 5h7.5M10 15h7.5"/><circle cx="5" cy="15" r="2.5"/><path d="M3.9 5l.8.8 1.4-1.6"/>',
+    "rules": '<rect x="2.5" y="3" width="8" height="5" rx="1.5"/><path d="M6.5 8v6.5h3M6.5 10.5h3" /><rect x="9.5" y="12" width="8" height="5" rx="1.5"/>',
+    "mapper": '<path d="M3 5h4M3 10h4M3 15h4M13 5h4M13 10h4M13 15h4"/><path d="M8.5 5c2.5 0 0.5 5 3 5M8.5 10c2.5 0 .5-5 3-5M8.5 15h3"/>',
     "savebar": '<rect x="2.5" y="10.5" width="15" height="6" rx="2"/><path d="M5.5 13.5h3M12 13.5h2.5M5 3.5h10M5 6.75h6"/>',
     "cropper": '<path d="M6 2.5V14h11.5M2.5 6H14v11.5"/>',
     "signature": '<path d="M3 12.5c2-5 3.5-7 4.5-7s.5 6.5 2 6.5 2-3 3-3 1 2.5 4.5 2.5"/><path d="M3 16.5h14"/>',

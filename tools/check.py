@@ -14,7 +14,7 @@ VAR = re.compile(r"var\(\s*--([\w-]+)\s*(?:,\s*([^()]*?(?:\([^()]*\))?[^()]*?))?
 
 REQUIRED_COMPONENT = ("slug", "name", "prefix", "blurb", "families")
 REQUIRED_STYLE = ("id", "name", "family", "tags", "html", "css")
-INTERACTIVE = {"button", "datagrid", "chart", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "diff", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "savebar", "toggle", "tabs", "menu", "pagination", "accordion", "modal", "flow"}
+INTERACTIVE = {"button", "approval", "rules", "mapper", "datagrid", "chart", "input", "checkbox", "radio", "segmented", "chips", "searchbar", "rating", "carousel", "chat", "composer", "popover", "coachmark", "pricing", "lightbox", "colorpicker", "password", "countdown", "onboarding", "testimonial", "richtext", "compare", "diff", "video", "audio", "cropper", "cart", "invoice", "ticket", "consent", "settings", "signature", "megamenu", "files", "seats", "gantt", "orgchart", "mindmap", "weather", "mappins", "savebar", "toggle", "tabs", "menu", "pagination", "accordion", "modal", "flow"}
 
 
 def load(path):
@@ -64,6 +64,21 @@ COMPLETE = {
         states={"default", "hover", "focus", "pressed", "saving", "saved", "invalid", "failed", "conflict"},
         edges={"count", "changed-back", "discard", "validation", "never-disabled", "double-save", "saved", "failed", "conflict", "leaving",
                "covers", "keyboard", "announce", "long-text", "translation", "rtl", "narrow", "reduced-motion", "forced-colors"},
+    ),
+    "approval": dict(
+        states={"default", "hover", "focus", "saving", "passed", "asking", "reason", "returned", "approved", "declined", "failed"},
+        edges={"who-now", "reason", "where-back", "returned", "undo", "any-of", "both", "away", "same-person", "late", "reminded", "changed",
+               "someone-first", "no-right", "failed", "many", "long-text", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "rules": dict(
+        states={"default", "hover", "focus", "group", "empty", "missing", "removed", "checking", "none"},
+        edges={"all-any", "groups", "field-change", "no-value", "missing", "empty", "nothing", "impossible", "removed", "last-action", "two-actions",
+               "gone", "many", "keyboard", "announce", "translation", "rtl", "narrow", "forced-colors"},
+    ),
+    "mapper": dict(
+        states={"default", "hover", "focus", "reading", "fix", "need", "skipped", "importing", "done", "failed"},
+        edges={"guess", "unknown", "need", "twice", "fix", "many-bad", "skip", "dates", "choice", "empty-file", "reading", "importing", "failed", "undo",
+               "keyboard", "announce", "long-text", "translation", "rtl", "narrow", "forced-colors"},
     ),
     "cropper": dict(
         states={"default", "hover", "focus", "dragging", "zoomed", "locked-ratio", "loading", "error", "disabled"},

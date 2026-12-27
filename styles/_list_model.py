@@ -105,7 +105,7 @@ LOOKS = [
         ".{c}__foot { border-top: 2px solid var(--fg, #111318); }",
         ".{c}__lead { border: 2px solid var(--fg, #111318); border-radius: 0; background: #ffd23f; color: #111; }",
         ".{c}__lead--icon { background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
-        ".{c} :is(.{c}__dot, .{c}__sd, .{c}__status) { border-radius: 0; }",
+        ".{c} :is(.{c}__dot, .{c}__sd, .{c}__status) { border-radius: 0; } .{c}__status { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }",
         ".{c}__dot { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
         ".{c}__status--open .{c}__sd { background: #1d4ed8; } .{c}__status--waiting .{c}__sd { background: #b54708; } .{c}__status--done .{c}__sd { background: #067647; }",
         ".{c}__count { border-radius: 0; background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",

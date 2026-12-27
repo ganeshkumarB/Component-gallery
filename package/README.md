@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.54.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.57.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -103,6 +103,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | File managers | `css/files.css` | 10 | `js/files.js` |
 | Description lists | `css/description.css` | 8 | – |
 | Comparison tables | `css/compare.css` | 10 | – |
+| Version compare | `css/diff.css` | 10 | `js/diff.js` |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Gantt charts | `css/gantt.css` | 10 | – |

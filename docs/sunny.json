@@ -8,20 +8,25 @@
  "authorUrl": "https://ganeshuxcraft.in/portfolio.html",
  "repo": "https://github.com/ganeshkumarB/Component-gallery",
  "licence": "MIT",
- "version": "0.58.0",
- "released": "2026-12-27",
- "releaseTitle": "Workflow builder",
+ "version": "0.61.0",
+ "released": null,
+ "releaseTitle": "Node canvas",
  "latest": [
   {
    "type": "Added",
-   "text": "Workflow builder: six looks (Hairline cards, Soft tiles, Compact ink, Header bands, Night canvas, Brutalist blocks). The canvas of an automation: steps run top to bottom from one trigger, and a condition splits into two or three named branches that sit side by side and join again or end. It is a structured flow, not a free diagram: the flow is one ordered list, a condition holds a named group of branches and each branch its own list, so it reads in order with no script. The lines are CSS and follow from the lists; nothing is measured or drawn with SVG. Each step says its kind in words (Trigger, Condition, Action, Delay, End) and its status as an icon and words (Needs setup, Failed on last run, Paused, Running). Add buttons sit on the lines and each one says where the new step goes. Under 400px of container the branches stack under each other with their labels. 10 states, 20 edge cases and full guidelines. Patterns: Lead routing, Approval with a wait, Onboarding emails, Ticket escalation."
+   "text": "Node canvas: six looks (Hairline, Soft tiles, Dot grid, Blueprint, Compact ink, Brutalist). The free counterpart of Workflow builder: steps sit anywhere on a surface that scrolls both ways, and curved lines with arrowheads run from a port on one step to another, so it can show a graph that is not top to bottom: two ways into one step, or a loop back. The whole diagram is drawn with no script, because the paths are worked out from the positions when the page is rendered. Under the drawing the steps are one ordered list, each title is a link, and each step says its connections in words (“Comes from Form submitted. Goes to Send welcome email (Yes), Add to list (No).”), since the SVG is hidden from screen readers. A step has one width per look and its lines meet it a fixed distance below its top edge, so a long title makes it taller without moving a line. Right to left, the surface is mirrored. 12 states, 24 edge cases and full guidelines, with a rule for when to use Workflow builder instead. Patterns: Data pipeline, Approval map, Support routing, Onboarding journey."
   },
   {
    "type": "Added",
-   "text": "flow.js, optional. Enter on a step selects it (aria-current) and shows Move up, Move down and Remove. Alt+↑ and Alt+↓ move a step within its list, and a polite live region says the result: “Notify sales moved to step 2 of 3”. Remove moves focus to the step before. The trigger stays first and an End stays last. It fires ug:flow-select, ug:flow-move, ug:flow-remove and ug:flow-add, and stores and sends nothing. There is no pointer dragging in this version: the buttons and keys do the same job for everyone."
+   "text": "canvas.js, optional. Drag a step to move it and drag from a port to another step to connect them, with mouse, touch or pen. Every drag has a way that is not a drag (WCAG 2.2, 2.5.7): the arrow keys move a focused step 8px, or 40px with Shift, and the selected step shows four Move buttons; a port is a real button, so press it and then press the step the line should reach. The selected step lists each connection that leaves it as a button that removes it, and has a Remove button; Delete does the same. A step can't connect to itself or twice to the same step: the script says why and changes nothing. Lines are drawn again after every change, each step's connections are written again in words, and a polite live region says the result (“Plan is Pro moved to 264, 88”) once the keys stop. It fires ug:canvas-select, ug:canvas-move, ug:canvas-connect, ug:canvas-disconnect and ug:canvas-remove, and stores and sends nothing."
   }
  ],
  "releases": [
+  {
+   "version": "0.61.0",
+   "date": null,
+   "title": "Node canvas"
+  },
   {
    "version": "0.58.0",
    "date": "2026-12-27",
@@ -46,20 +51,15 @@
    "version": "0.52.0",
    "date": "2026-12-26",
    "title": "A new name: Kalai Kit"
-  },
-  {
-   "version": "0.51.0",
-   "date": "2026-12-26",
-   "title": "Chat bubbles: video"
   }
  ],
  "counts": {
-  "components": 89,
-  "styles": 900,
-  "looks": 451,
+  "components": 90,
+  "styles": 910,
+  "looks": 457,
   "creative": 189,
   "spotlight": 17,
-  "patterns": 245,
+  "patterns": 249,
   "groups": 8,
   "icons": 1512,
   "iconStyles": 6,
@@ -191,6 +191,7 @@
     "Onboarding checklists",
     "Kanban boards",
     "Workflow builder",
+    "Node canvas",
     "Shopping carts",
     "Invoices"
    ]
@@ -720,6 +721,12 @@
    "path": "flow/"
   },
   {
+   "slug": "canvas",
+   "name": "Node canvas",
+   "styles": 10,
+   "path": "canvas/"
+  },
+  {
    "slug": "cart",
    "name": "Shopping carts",
    "styles": 10,
@@ -745,7 +752,7 @@
   },
   {
    "name": "Pattern",
-   "count": 245,
+   "count": 249,
    "what": "single-purpose patterns for a component's real jobs, each with its own markup"
   }
  ],

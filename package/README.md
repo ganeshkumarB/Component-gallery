@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.58.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.61.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -123,6 +123,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 8 | `js/kanban.js` |
 | Workflow builder | `css/flow.css` | 10 | `js/flow.js` |
+| Node canvas | `css/canvas.css` | 10 | `js/canvas.js` |
 | Shopping carts | `css/cart.css` | 10 | `js/cart.js` |
 | Invoices | `css/invoice.css` | 10 | – |
 

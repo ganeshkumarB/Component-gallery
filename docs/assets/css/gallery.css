@@ -587,6 +587,16 @@ code, pre, kbd { font-family: var(--ug-mono); }
 .matrix .specimen:has(> [class^="flow-"]) { width: 480px; }
 .edge__demo--narrow .specimen:has(> [class^="flow-"]) { width: 320px; max-width: 100%; }
 .anat:has(.specimen > [class^="flow-"]) { grid-template-columns: minmax(0, 1fr); }
+/* Node canvas: the root measures itself (container query: under 400px the surface is capped and scrolls both ways), so its specimen needs a definite width and a track that may shrink. */
+.insp__spec:has(> [class^="canvas-"]) { width: min(880px, 100% - 48px); }
+.insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="canvas-"]) { width: 320px; }
+.insp__canvas[data-width="wide"] .insp__spec:has(> [class^="canvas-"]) { width: calc(100% - 48px); }
+:where(.specimen:has(> [class^="canvas-"])) { width: 100%; }
+.specimen > [class^="canvas-"] { margin-inline: auto; }
+:is(.card .canvas, .insp__canvas, .edge__demo, .anat__demo, .kmap__demo, .dd .canvas):has(> .specimen > [class^="canvas-"]) { grid-template-columns: minmax(0, 1fr); }
+.matrix .specimen:has(> [class^="canvas-"]) { width: 560px; }
+.edge__demo--narrow .specimen:has(> [class^="canvas-"]) { width: 320px; max-width: 100%; }
+.anat:has(.specimen > [class^="canvas-"]) { grid-template-columns: minmax(0, 1fr); }
 /* Org charts: the root measures itself (container query), so its specimen needs a definite width and a track that may shrink. */
 .insp__spec:has(> [class^="org-"]) { width: min(560px, 100% - 48px); }
 .insp__canvas[data-width="narrow"] .insp__spec:has(> [class^="org-"]) { width: 320px; }
@@ -2416,6 +2426,7 @@ header.nav, .side, .usage, .foot, .card__more, .today__foot { --muted: var(--kt-
 /* players, comparison tables and editor bars are wider than a tile: two to a row, so each is seen near its real width */
 :root .page--complete .grid.grid--roomy { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
 :root .page--complete .grid:has(.specimen > [class^="diff-"]) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); }  /* version compare: two versions sit side by side from 560px, so a card takes the row */
+:root .page--complete .grid:has(.specimen > [class^="canvas-"]) { grid-template-columns: minmax(0, 1fr); }  /* node canvas: the diagram is 880px wide, so a card takes the row */
 /* a style card: no shell around it. The name sits above a white, hairline canvas */
 :root .card.card--tile { padding: 0; border: 0; border-radius: 0; background: none; }
 .card--tile .card__head { min-height: 32px; padding: 0 0 8px 2px; }

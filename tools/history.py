@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 60
 # releases dated in one commit with a later one: the commit that holds that version's own build
-BUILT_IN = {"0.42.0": "f8c3c3c1"}
+BUILT_IN = {"0.42.0": "f8c3c3c1",
+            # the feature commit's message names the release too; the dated commit on main holds the build that went out
+            "0.57.0": "4c29949a", "0.58.0": "19b295ae"}
 
 
 def _git(*args):

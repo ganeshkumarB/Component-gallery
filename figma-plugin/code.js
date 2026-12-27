@@ -3,7 +3,7 @@
    The site's Figma button copies SVG with a layout tree inside <metadata id="ug-layout">;
    ui.html reads that tree and sends it here. Schema: see src/assets/js/figma.js (toTree). */
 
-figma.showUI(__html__, { width: 320, height: 300, themeColors: true });
+figma.showUI(__html__, { width: 300, height: 360, themeColors: true });
 
 /* the design tokens, written in by tools/build.py when it zips the plugin: primitives, and per mode each
    semantic name with its value and the primitive it points at */

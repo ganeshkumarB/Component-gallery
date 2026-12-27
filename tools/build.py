@@ -785,16 +785,18 @@ def tile(comp, s, open_href="", view_href=""):
     anchor = "" if open_href else f' id="pattern-{sid}"'
     copy = (f'<button class="act" type="button" data-copy="both" data-for="{sid}" aria-label="Copy HTML and CSS of {nm}" '
             f'title="Copy HTML and CSS">{ico("copy")}</button>')
+    # Figma sits right beside Copy and is always shown: the two ways to take a style away, side by side
+    figma = (f'<button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
+             f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      ')
     if open_href:
         name = f'<button class="card__open" type="button" data-grow="{sid}" data-href="{esc(open_href)}" aria-expanded="false">{nm}</button>'
-        acts = copy
+        acts = figma + copy
     else:
         name = (f'<button class="card__view" type="button" data-grow="{sid}" data-href="{esc(view_href)}" aria-expanded="false">{nm}</button>' if view_href else
                 f'<button class="card__code" type="button" data-code="{sid}" aria-label="View code of {nm}" title="View code">{nm}</button>')
-        acts = (f'<button class="act act--figma" type="button" data-figma="{sid}" aria-label="Copy {nm} as Figma layers" '
-                f'title="Copy as layers, then paste in Figma">{ico("figma")}</button>\n      {replay(s)}'
+        acts = (f'{replay(s)}'
                 f'<button class="act act--save" type="button" data-save="{esc(comp["slug"])}:{sid}" data-name="{nm}" aria-pressed="false" '
-                f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>\n      ' + copy)
+                f'aria-label="Save {nm} to your collection" title="Save to your collection">{ico("star")}</button>\n      ' + figma + copy)
     note = f'<p class="card__note">{esc(s["note"])}</p>' if s.get("note") else ""
     added = style_added(comp, s)
     anchor += f' data-vibe="{vibes.vibe(comp["slug"], s)}"' + (f' data-added="{added}"' if added else "")

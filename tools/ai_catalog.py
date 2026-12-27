@@ -128,7 +128,7 @@ ALSO = dict(
     datepicker="date calendar", upload="uploader dropzone file attachment", stepper="wizard progress steps", tags="multiselect tokens", palette="command search",
     avatar="profile user photo", chat="message conversation assistant", composer="prompt message input", lightbox="gallery photo image", carousel="slider gallery slideshow",
     accordion="faq collapse expand", cart="checkout basket shopping order", testimonial="review quote", tooltip="hint", popover="popup", badge="label status pill",
-    onboarding="tour welcome setup", timeline="activity history feed log", kanban="board task", flow="automation workflow builder steps trigger condition branch", gantt="schedule project plan roadmap", mappins="map location", diff="changes revision history redline before after track",
+    onboarding="tour welcome setup", timeline="activity history feed log", kanban="board task", flow="automation workflow builder steps trigger condition branch", canvas="node editor graph diagram flowchart drag connect ports edges pipeline map", gantt="schedule project plan roadmap", mappins="map location", diff="changes revision history redline before after track",
     settings="preferences account", files="folder document manager", audio="music player podcast", video="player movie", empty="nothing zero state",
     code="otp verification pin", quiz="survey question", input="textfield email field", searchbar="search find")
 

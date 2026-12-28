@@ -150,7 +150,7 @@ LOOKS = [
         ".{c}__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }",
         ".{c}__control:hover { border-color: var(--fg, #111318); }",
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); " + FOCUS + " }",
-        ".{c}__pop { border: 1px solid var(--line, #e5e7eb); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }"],
+        ".{c}__pop { border: 1px solid var(--line, #e5e7eb); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .18), 0 2px 6px rgba(16, 24, 40, .05); }"],
      note="The reference picker: an outlined field with the swatch at its start and the value as text, and the panel on a raised card. Square-cornered swatches, round thumbs."),
     dict(id="soft", name="Soft", family="Filled", vars="--_sw: 26px; --_sr: 50%; --_ar: 12px; --_t: 14px; --_pr: 16px; --_cg: 4px;", rules=[
         ".{c}__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }",
@@ -200,7 +200,7 @@ def look_css(L):
     thumb = "box-sizing: border-box; width: 18px; height: 18px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(17, 19, 24, .6), 0 1px 4px rgba(17, 19, 24, .4);"
     big = f".{c}[data-open] .{c}__opt, .{c}[data-open] .{c}__drop"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_fr: 8px; --_sw: 24px; --_sr: 6px; --_ar: 8px; --_t: 12px; --_tr: 999px; --_pr: 12px; --_cg: 6px; --_to: right; "
+        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_fr: 10px; --_sw: 24px; --_sr: 6px; --_ar: 10px; --_t: 12px; --_tr: 999px; --_pr: 14px; --_cg: 6px; --_to: right; "
         f"--_pbg: var(--bg, #fff); --_pfg: var(--fg, #111318); --_psub: var(--muted, #666e7b); --_pline: var(--muted, #666e7b); --_phover: var(--bg-2, #f4f5f7); --_fc: var(--accent, #2f62e8); "
         f"--_edge: color-mix(in srgb, var(--fg, #111318) 32%, transparent); --_chk: repeating-conic-gradient(#d5d9df 0 25%, #fff 0 50%) 50% / 8px 8px; {L['vars']} "
         f"position: relative; display: inline-grid; gap: 6px; box-sizing: border-box; width: 264px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
@@ -229,7 +229,7 @@ def look_css(L):
         f".{c}:has(.{c}__field:disabled) .{c}__control {{ opacity: .7; cursor: not-allowed; }}",
         f".{c}:has(.{c}__field[readonly]:focus-visible) .{c}__control {{ outline: 2px solid var(--muted, #666e7b); outline-offset: 2px; }}",
         # the panel: a popover under the field once the script opens it; drawn in the flow when the markup ships it open
-        f".{c}__pop {{ position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: calc(10px * var(--_k)); width: 100%; min-width: min(240px, 100%); max-width: calc(100vw - 16px); padding: calc(12px * var(--_k)); border-radius: var(--_pr); background: var(--_pbg); color: var(--_pfg); }}",
+        f".{c}__pop {{ position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 20; box-sizing: border-box; display: grid; gap: calc(12px * var(--_k)); width: 100%; min-width: min(240px, 100%); max-width: calc(100vw - 16px); padding: calc(16px * var(--_k)); border-radius: var(--_pr); background: var(--_pbg); color: var(--_pfg); }}",
         f".{c}__pop[hidden], .{c}__drop[hidden], .{c}__contrast[hidden], .{c}__msg:empty, .{c}:not([data-ug-ready]) .{c}__trigger, .{c}:not([data-ug-ready]) .{c}__pop, .{c}[data-ug-ready] .{c}__native {{ display: none; }}",
         f".{c}:not([data-open]) .{c}__pop {{ position: relative; top: auto; }}",
         f".{c}__area {{ position: relative; height: calc(136px * var(--_k)); border-radius: var(--_ar); background: linear-gradient(to top, #000, transparent), linear-gradient(to var(--_to), #fff, hsl(var(--_hue, 0) 100% 50%)); box-shadow: inset 0 0 0 1px var(--_edge); cursor: crosshair; touch-action: none; }}",
@@ -241,12 +241,12 @@ def look_css(L):
         f".{c}__hue::-moz-range-thumb, .{c}__alpha::-moz-range-thumb {{ background: transparent; {thumb} }}",
         f".{c}__row {{ display: flex; align-items: center; gap: 8px; }}",
         f".{c}__formats {{ display: flex; flex: 1; gap: 2px; padding: 2px; border: 1px solid var(--_pline); border-radius: var(--_fr); }}",
-        f".{c}__opt {{ flex: 1; min-height: 28px; padding: 0 6px; border: 0; border-radius: max(0px, calc(var(--_fr) - 3px)); background: transparent; color: inherit; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .03em; cursor: pointer; }}",
+        f".{c}__opt {{ flex: 1; min-height: 28px; padding: 0 6px; border: 0; border-radius: max(0px, calc(var(--_fr) - 3px)); background: transparent; color: inherit; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .03em; cursor: pointer; transition: background-color .15s, color .15s; }}",
         f".{c}__opt:hover, .{c}__drop:hover {{ background: var(--_phover); }}",
         f'.{c}__opt[aria-pressed="true"] {{ background: var(--_pfg); color: var(--_pbg); }}',
         f".{c}__drop {{ flex: none; display: grid; place-items: center; box-sizing: border-box; width: 34px; height: 34px; padding: 0; border: 1px solid var(--_pline); border-radius: var(--_fr); background: transparent; color: inherit; cursor: pointer; }}",
-        f".{c}__set {{ display: grid; gap: 6px; }}",
-        f".{c}__h {{ margin: 0; color: var(--_psub); font-size: 12px; font-weight: 500; line-height: 16px; }}",
+        f".{c}__set {{ display: grid; gap: 8px; }}",
+        f".{c}__h {{ margin: 0; color: var(--_psub); font-size: 12px; font-weight: 600; line-height: 16px; }}",
         f".{c}__chips {{ display: flex; flex-wrap: wrap; gap: var(--_cg); }}",
         f".{c}__chip {{ display: grid; place-items: center; margin: 0; padding: 0; border: 0; cursor: pointer; transition: scale .12s, box-shadow .12s; }}",
         f".{c}__chip:hover {{ scale: 1.1; }}",
@@ -256,7 +256,7 @@ def look_css(L):
         f".{c}__chip:focus-visible {{ outline: 2px solid var(--_fc); outline-offset: 6px; }}",
         f".{c}__contrast {{ display: grid; gap: 4px; margin: 0; font-size: 12px; line-height: 16px; }}",
         f".{c}__ratio {{ display: flex; align-items: center; gap: 8px; }}",
-        f".{c}__aa {{ flex: none; display: grid; place-items: center; width: 28px; height: 20px; border-radius: 4px; background: #fff; color: var(--_c, #111318); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .3); }}",
+        f".{c}__aa {{ flex: none; display: grid; place-items: center; width: 28px; height: 20px; border-radius: 6px; background: #fff; color: var(--_c, #111318); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(17, 19, 24, .3); }}",
         f".{c}__ratio--dark .{c}__aa {{ background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); }}",
         f".{c}__live {{ position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         # phones: the panel as a bottom sheet with 44px targets (--sheet draws it in place, as the gallery shows it)
@@ -266,7 +266,7 @@ def look_css(L):
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [
-        f"@media (prefers-reduced-motion: reduce) {{ .{c}__control, .{c}__trigger, .{c}__chip {{ transition: none; }} .{c}__trigger:active, .{c}__chip:active, .{c}__opt:active, .{c}__drop:active, .{c}__chip:hover {{ scale: none; }} }}",
+        f"@media (prefers-reduced-motion: reduce) {{ .{c}__control, .{c}__trigger, .{c}__chip, .{c}__opt {{ transition: none; }} .{c}__trigger:active, .{c}__chip:active, .{c}__opt:active, .{c}__drop:active, .{c}__chip:hover {{ scale: none; }} }}",
         # forced colours: the swatches, the area and the sliders keep their real colours with a CanvasText edge; the
         # chosen swatch gets a Highlight outline (and keeps its tick), the chosen format Highlight
         f"@media (forced-colors: active) {{ .{c}__control, .{c}__pop {{ border: 1px solid CanvasText; }} .{c}__swatch, .{c}__chip, .{c}__area, .{c}__hue, .{c}__alpha, .{c}__aa {{ forced-color-adjust: none; border: 1px solid CanvasText; }} "

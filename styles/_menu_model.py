@@ -37,17 +37,17 @@ def icon(name, size=14, cls="", width=2):
 # rules: the look's own CSS, with {c} for its class and {L} for the guard that keeps hover off unavailable items.
 LIVE = ':not([aria-disabled="true"])'
 LOOKS = [
-    dict(id="classic", name="Classic", family="Classic", geo=(32, 10, 14, 6, 10, 6, 220), rules=[
+    dict(id="classic", name="Classic", family="Classic", geo=(32, 12, 14, 6, 12, 8, 220), rules=[
         ".{c}__menu { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); }",
         ".{c}__item:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__item:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }"],
      note="The reference menu: 32px rows, a 6px panel inset and a soft two-layer shadow. The focus ring sits inside the row, because rows touch."),
-    dict(id="dense", name="Dense", family="Classic", geo=(28, 8, 13, 4, 8, 4, 200), rules=[
+    dict(id="dense", name="Dense", family="Classic", geo=(28, 8, 13, 4, 10, 6, 200), rules=[
         ".{c}__menu { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .3); }",
         ".{c}__item:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__item:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }"],
      note="28px rows and 13px text for tools people open dozens of times a day. Below 28px, pointer accuracy drops faster than density helps."),
-    dict(id="elevated", name="Elevated", family="Classic", geo=(36, 12, 14, 8, 14, 8, 240), rules=[
+    dict(id="elevated", name="Elevated", family="Classic", geo=(36, 14, 14, 8, 16, 10, 240), rules=[
         ".{c}__menu { border: 1px solid color-mix(in srgb, var(--line, #e5e7eb) 70%, transparent); background: var(--bg, #fff); box-shadow: 0 24px 48px -16px rgba(0, 0, 0, .28), 0 4px 12px -4px rgba(0, 0, 0, .1); }",
         ".{c}__item:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__item:active{L} { background: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #fff)); }"],
@@ -66,7 +66,7 @@ LOOKS = [
         ".{c}__item--danger:hover{L} { background: var(--danger, #b42318); color: var(--on-danger, #fff); }",
         ".{c}__item:active{L} { filter: brightness(.92); }"],
      note="Like a desktop context menu: 26px rows, a tight radius and an accent highlight that carries the shortcut and icon with it."),
-    dict(id="dark", name="Dark", family="Native", geo=(32, 10, 14, 6, 12, 7, 220), rules=[
+    dict(id="dark", name="Dark", family="Native", geo=(32, 12, 14, 6, 14, 8, 220), rules=[
         ".{c}__menu { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .12); border: 1px solid var(--_line); background: rgba(20, 22, 28, .94); color: var(--_fg); box-shadow: 0 16px 40px -16px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08); }",
         ".{c}__menu .{c}__item { color: var(--_fg); }",
         ".{c}__menu :is(.{c}__desc, .{c}__kbd, .{c}__icon, .{c}__chev, .{c}__heading) { color: var(--_muted); }",
@@ -102,7 +102,7 @@ def look_css(L):
     lines = [
         f".{c} {{ --_rh: {rh}px; --_px: {px}px; --_fs: {fs}px; --_k: var(--density, 1); --_fk: 1; position: relative; display: inline-grid; justify-items: start; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         # the button that opens it: a secondary button, pressed-looking while its menu is open
-        f".{c}__trigger {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(10px * var(--_k)) 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .12s, border-color .12s; }}",
+        f".{c}__trigger {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(36px * var(--_k)); padding: 0 calc(10px * var(--_k)) 0 calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(14px * var(--_fk)); font-weight: 500; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background-color .12s, border-color .12s; }}",
         f".{c}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f'.{c}__trigger[aria-expanded="true"] {{ background: var(--bg-2, #f4f5f7); }}',
         f".{c}__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
@@ -118,9 +118,9 @@ def look_css(L):
         f"{I}--danger {{ color: var(--danger, #b42318); }}",
         f"{I}--danger:hover{LIVE} {{ background: color-mix(in srgb, var(--danger, #b42318) 10%, transparent); }}",
         f".{c}__text {{ display: grid; flex: 1; gap: 1px; min-width: 0; padding-block: 5px; }}",
-        f".{c}__desc {{ color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
+        f".{c}__desc {{ color: var(--muted, #666e7b); font-size: 12px; font-weight: 400; line-height: 16px; }}",
         f".{c}__icon {{ flex: none; color: var(--muted, #666e7b); }}",
-        f".{c}__kbd {{ flex: none; margin-inline-start: 12px; color: var(--muted, #666e7b); font: inherit; font-size: 12px; letter-spacing: .02em; }}",
+        f".{c}__kbd {{ flex: none; margin-inline-start: 12px; color: var(--muted, #666e7b); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; }}",
         f".{c}__chev {{ flex: none; margin-inline-start: 12px; color: var(--muted, #666e7b); }}",
         f".{c}:dir(rtl) .{c}__chev {{ transform: scaleX(-1); }}",
         f".{c}__group {{ display: grid; gap: 1px; }}",

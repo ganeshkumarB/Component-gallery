@@ -37,9 +37,9 @@ def icon(name, size=14, cls="", width=2):
 LOOKS = [
     dict(id="pill", name="Pill", family="Pill", geo=(44, 26, 22, 2, 0, 26), radius="13px",
          track="background: var(--line, #e5e7eb); box-shadow: inset 0 0 0 1px var(--muted, #666e7b);",
-         thumb="background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);", ic="#666e7b",  # the thumb is white in every theme
+         thumb="background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, .22), 0 1px 2px rgba(16, 24, 40, .14);", ic="#666e7b",  # the thumb is white in every theme
          on_track="background: var(--accent, #2f62e8); box-shadow: inset 0 0 0 1px var(--accent, #2f62e8);",
-         hover_thumb="box-shadow: 0 2px 6px rgba(0, 0, 0, .35);",
+         hover_thumb="box-shadow: 0 2px 6px rgba(16, 24, 40, .28), 0 1px 2px rgba(16, 24, 40, .14);",
          note="The reference switch: 44 × 26, white thumb, accent when on. The 1px muted inset keeps the off track at 3:1 against the page."),
     dict(id="outlined", name="Outlined", family="Pill", geo=(44, 26, 14, 4, 2, 26), radius="13px",
          track="border: 2px solid var(--muted, #666e7b); background: transparent;",
@@ -60,7 +60,7 @@ LOOKS = [
                 '.{c}__control:hover .{c}__input:checked:not(:disabled):not([aria-disabled="true"]) + .{c}__track .{c}__thumb { box-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 0 0 8px color-mix(in srgb, var(--accent, #2f62e8) 18%, transparent); }',
                 ".{c}__input:focus-visible + .{c}__track { outline-offset: 6px; }"],
          note="A thin track under a bigger thumb with a hover halo, the Material 2 switch. The focus ring is offset to clear the overhanging thumb."),
-    dict(id="ink", name="Ink", family="Classic", geo=(44, 24, 16, 3, 1, 24), radius="4px", thumb_radius="2px",
+    dict(id="ink", name="Ink", family="Classic", geo=(44, 24, 16, 3, 1, 24), radius="6px", thumb_radius="3px",
          track="border: 1px solid var(--muted, #666e7b); background: transparent;",
          thumb="background: var(--muted, #666e7b);",
          on_track="border-color: var(--fg, #111318); background: var(--fg, #111318);",

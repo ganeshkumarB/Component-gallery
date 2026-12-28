@@ -88,16 +88,16 @@ LOOKS = [
                "--_chover: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318));"),
          rules=[
              ".{c}__lines { gap: calc(8px * var(--_k)); border: 0; }",
-             '.{c}__line { grid-template-areas: "thumb info drop" "thumb unit unit" "thumb qty total" "thumb hint hint"; padding: calc(12px * var(--_k)); border: 1px solid transparent; border-radius: 16px; background: var(--bg-2, #f4f5f7); }',
+             '.{c}__line { grid-template-areas: "thumb info drop" "thumb unit unit" "thumb qty total" "thumb hint hint"; padding: calc(16px * var(--_k)); border: 1px solid transparent; border-radius: 16px; background: var(--bg-2, #f4f5f7); }',
              '@container (max-width: 308px) { .{c}__line { grid-template-areas: "thumb info drop" "unit unit unit" "qty qty total" "hint hint hint"; } }',
              ".{c}__thumb { border-radius: 12px; } .{c}__qty, .{c}__step, .{c}__input { border-radius: 999px; } .{c}__total { align-self: center; margin-block-start: calc(8px * var(--_k)); font-size: 15px; } .{c}__drop { align-self: start; margin-block-start: 0; }",
              *ICON_REMOVE,
              ".{c}__undo { padding: calc(8px * var(--_k)) calc(12px * var(--_k)); border: 1px dashed var(--_edge); border-radius: 16px; }",
-             ".{c}__row--total { padding: 0; border: 0; font-size: 22px; line-height: 28px; letter-spacing: -.01em; } .{c}__checkout { border-radius: 999px; }"],
+             ".{c}__row--total { padding: 0; border: 0; font-size: 22px; line-height: 28px; letter-spacing: -.02em; } .{c}__row--total .{c}__amount { letter-spacing: -.03em; } .{c}__checkout { border-radius: 999px; }"],
          note="Each line is its own soft card with a larger picture, a pill stepper and Remove as an icon in the corner; the summary has no box, only a large total and an accent pill. For shops where the picture sells the product."),
     dict(id="slip", name="Slip", family="Document", narrow=264,
          root=("--_w: 340px; --_th: 40px; --_bg: var(--bg-2, #f4f5f7); --_tile: transparent; --_rule: var(--muted, #666e7b); "
-               "padding: calc(20px * var(--_k)) 18px; border: 1px solid transparent; border-radius: 6px; background: var(--_bg);"),
+               "padding: calc(20px * var(--_k)) 20px; border: 1px solid transparent; border-radius: 6px; background: var(--_bg);"),
          rules=[
              ".{c}__head { flex-direction: column; align-items: center; text-align: center; } .{c}__title { font-size: 13px; line-height: 20px; letter-spacing: .14em; text-transform: uppercase; }",
              ".{c}__lines, .{c}__row--total { border-block-start-style: dashed; } .{c}__line, .{c}__undo { border-block-end-style: dashed; }",
@@ -106,11 +106,11 @@ LOOKS = [
              ".{c}__row--total { font-size: 20px; line-height: 28px; } .{c}__checkout, .{c}__button, .{c}__qty, .{c}__step, .{c}__input, .{c}__code { border-radius: 4px; }"],
          note="A narrow paper slip on a quiet fill: a centred title in capitals, dashed rules, figures in monospace and dotted leaders from each label to its amount. For an order summary beside a checkout form, or a cart in a narrow panel."),
     dict(id="ledger", name="Ledger", family="Dense",
-         root="--_w: 560px; --_th: 32px; --_qw: 40px; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--_bg); font-size: 13px;",
+         root="--_w: 560px; --_th: 32px; --_qw: 40px; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); font-size: 13px;",
          rules=[
-             ".{c}__head { padding: calc(10px * var(--_k)) 14px; border-block-end: 1px solid var(--_rule); border-radius: 11px 11px 0 0; background: var(--bg-2, #f4f5f7); } .{c}__title { font-size: 14px; line-height: 20px; letter-spacing: 0; }",
-             ".{c}__lines { border: 0; } .{c}--scroll .{c}__lines { margin-inline: 0; padding-inline: 0; } .{c}__line, .{c}__undo { padding-inline: 14px; } .{c}__thumb { margin-inline-end: 10px; border-radius: 6px; } .{c}__fail, .{c}__empty { margin: calc(12px * var(--_k)) 14px; }",
-             ".{c}__side { padding: calc(12px * var(--_k)) 14px calc(14px * var(--_k)); border-radius: 0 0 11px 11px; background: var(--bg-2, #f4f5f7); } .{c}__row--total { font-size: 15px; } .{c}__checkout { min-height: max(36px, calc(40px * var(--_k))); border-radius: 8px; font-size: 14px; }",
+             ".{c}__head { padding: calc(12px * var(--_k)) 16px; border-block-end: 1px solid var(--_rule); border-radius: 13px 13px 0 0; background: var(--bg-2, #f4f5f7); } .{c}__title { font-size: 14px; line-height: 20px; letter-spacing: 0; }",
+             ".{c}__lines { border: 0; } .{c}--scroll .{c}__lines { margin-inline: 0; padding-inline: 0; } .{c}__line, .{c}__undo { padding-inline: 16px; } .{c}__thumb { margin-inline-end: 12px; border-radius: 8px; } .{c}__fail, .{c}__empty { margin: calc(12px * var(--_k)) 16px; }",
+             ".{c}__side { padding: calc(16px * var(--_k)) 16px; border-radius: 0 0 13px 13px; background: var(--bg-2, #f4f5f7); } .{c}__row--total { font-size: 15px; } .{c}__checkout { min-height: max(36px, calc(40px * var(--_k))); border-radius: 8px; font-size: 14px; }",
              *ICON_REMOVE, ROW,
              "@container (min-width: 480px) { .{c}__side { grid-template-columns: minmax(0, 1fr) minmax(0, 250px); column-gap: 24px; align-items: start; } .{c}__promo { grid-column: 1; } .{c}__summary { grid-column: 2; } }"],
          note="One framed sheet with a tinted head and foot. From 480px each line is a single row that reads as a sum: unit price × quantity = line total; the promo code and the totals share the foot. For admin screens, order editors and anywhere many lines must fit."),
@@ -119,8 +119,8 @@ LOOKS = [
              ".{c}__thumb { border-radius: 50%; } .{c}__count { padding: 2px 10px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--_fg); font-weight: 600; }",
              ".{c}__summary { --_fg: var(--bg, #ffffff); --_bg: var(--fg, #111318); --_mut: color-mix(in srgb, var(--bg, #ffffff) 90%, var(--fg, #111318)); --_rule: color-mix(in srgb, var(--bg, #ffffff) 40%, var(--fg, #111318)); "
              "--_edge: color-mix(in srgb, var(--bg, #ffffff) 80%, var(--fg, #111318)); --_ring: var(--bg, #ffffff); --_chover: color-mix(in srgb, var(--bg, #ffffff) 86%, var(--fg, #111318)); "
-             "padding: calc(18px * var(--_k)); border: 1px solid transparent; border-radius: 18px; background: var(--_bg); color: var(--_fg); }",
-             ".{c}__row--total { font-size: 24px; line-height: 32px; letter-spacing: -.02em; } .{c}__checkout { border-radius: 12px; }",
+             "padding: calc(20px * var(--_k)); border: 1px solid transparent; border-radius: 16px; background: var(--_bg); color: var(--_fg); }",
+             ".{c}__row--total { font-size: 24px; line-height: 32px; letter-spacing: -.02em; } .{c}__row--total .{c}__amount { letter-spacing: -.03em; } .{c}__checkout { border-radius: 12px; }",
              "@media (forced-colors: active) { .{c}__summary { --_fg: CanvasText; --_bg: Canvas; --_mut: CanvasText; --_rule: CanvasText; --_edge: CanvasText; --_ring: Highlight; border-color: CanvasText; } }"],
          note="Quiet lines with round pictures, then the summary as one block in the page's ink with the total in large figures and a light Checkout. Fill and ink both come from the tokens, so they flip together in dark mode. For a cart where the next step is the point."),
     dict(id="brutalist", name="Brutalist", family="Playful", narrow=284,
@@ -129,7 +129,7 @@ LOOKS = [
                "padding: calc(16px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); " + MONO),
          rules=[
              ".{c}__title { font-size: 16px; letter-spacing: .04em; text-transform: uppercase; } .{c}__lines, .{c}__line, .{c}__undo, .{c}__row--total { border-block-width: 2px; }",
-             ".{c}__thumb, .{c}__qty, .{c}__step, .{c}__input, .{c}__button, .{c}__code, .{c}__checkout, .{c}__fail, .{c}__remove { border-radius: 0; } .{c}__thumb { box-sizing: border-box; border: 2px solid var(--_fg); } .{c}__qty, .{c}__button, .{c}__code, .{c}__fail { border-width: 2px; }",
+             ".{c}__thumb, .{c}__qty, .{c}__step, .{c}__input, .{c}__button, .{c}__code, .{c}__checkout, .{c}__fail, .{c}__remove, .{c}__tag { border-radius: 0; } .{c}__tag { border: 2px solid var(--_fg); background: transparent; color: var(--_fg); } .{c}__thumb { box-sizing: border-box; border: 2px solid var(--_fg); } .{c}__qty, .{c}__button, .{c}__code, .{c}__fail { border-width: 2px; }",
              ".{c}__rm { font-size: 12px; font-weight: 600; text-transform: uppercase; } .{c}__checkout { border: 2px solid var(--_fg); box-shadow: 3px 3px 0 var(--_fg); letter-spacing: .04em; text-transform: uppercase; transition: translate .12s, box-shadow .12s; }",
              ".{c}__checkout:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--_fg); }",
              ".{c}__checkout:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--_fg); }"],
@@ -154,7 +154,7 @@ BASE_CSS = [
     # a narrow container: the picture stays beside the name only, so the stepper and Remove get the full width
     '@container (max-width: {narrow}px) { .{c}__line { grid-template-areas: "thumb info total" "unit unit unit" "qty qty drop" "hint hint hint"; } .{c}__thumb { max-width: 40px; max-height: 40px; } }',
     ".{c}__thumb { grid-area: thumb; display: grid; place-items: center; width: var(--_th, 48px); height: var(--_th, 48px); margin-inline-end: 12px; border-radius: 10px; background: var(--_tile, var(--bg-2, #f4f5f7)); color: var(--_fg); }",
-    ".{c}__info { grid-area: info; display: grid; gap: 2px; min-width: 0; } .{c}__name { margin: 0; font-weight: 600; overflow-wrap: anywhere; } "
+    ".{c}__info { grid-area: info; display: grid; gap: 2px; min-width: 0; } .{c}__name { margin: 0; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__variant, .{c}__sku, .{c}__unit { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; } .{c}__unit { grid-area: unit; margin-block-start: 2px; }",
     # out of stock: said in words with an icon, the picture drawn as an outline, no quantity and no line total
     ".{c}__stock { display: flex; align-items: flex-start; gap: 6px; margin: 2px 0 0; font-size: 13px; font-weight: 500; line-height: 18px; } .{c}__flag { flex: none; margin-block-start: 2px; } "
@@ -198,13 +198,13 @@ BASE_CSS = [
     # the summary: every row a term and an amount; what is still to come is said in words
     ".{c}__summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); margin: 0; } .{c}__sums { display: grid; gap: calc(6px * var(--_k)); margin: 0; } "
     ".{c}__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .{c}__term { color: var(--_mut); } .{c}__amount { margin: 0; margin-inline-start: auto; text-align: end; }",
-    ".{c}__row--total { padding-block-start: calc(10px * var(--_k)); border-block-start: 1px solid var(--_rule); font-size: 16px; font-weight: 600; line-height: 24px; } .{c}__row--total .{c}__term { color: var(--_fg); } "
-    ".{c}__tag { padding: 1px 6px; border: 1px solid var(--_edge); border-radius: 4px; color: var(--_fg); font-size: 12px; font-weight: 600; } .{c}__fine { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; }",
+    ".{c}__row--total { padding-block-start: calc(12px * var(--_k)); border-block-start: 1px solid var(--_rule); font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; } .{c}__row--total .{c}__term { color: var(--_fg); } "
+    ".{c}__tag { padding: 2px 8px; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--success, #067647) 12%, var(--_bg)); color: color-mix(in srgb, var(--success, #067647) 50%, var(--_fg)); font-size: 12px; font-weight: 600; } .{c}__fine { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; }",
     ".{c}__acts { display: flex; flex-wrap: wrap; gap: 8px; } .{c}__checkout { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(44px * var(--_k)); margin: 0; padding: 0 20px; "
     "border: 0; border-radius: 10px; background: var(--_cbg, var(--_fg)); color: var(--_cfg, var(--_bg)); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }",
     ".{c}__checkout:hover { background: var(--_chover, var(--fg-hover, #2a2d36)); }",
     # a failed update, an empty cart and a cart still loading
-    ".{c}__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--danger, #b42318); border-radius: 10px; } .{c}__warn { flex: none; color: var(--danger, #b42318); } "
+    ".{c}__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(12px * var(--_k)) 16px; border: 1px solid var(--danger, #b42318); border-radius: 12px; } .{c}__warn { flex: none; color: var(--danger, #b42318); } "
     ".{c}__error { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; }",
     ".{c}__empty { display: grid; justify-items: start; gap: calc(10px * var(--_k)); } .{c}__none { margin: 0; color: var(--_mut); } "
     ".{c}__bone { display: block; width: 100%; height: 12px; margin-block: 4px; border-radius: 4px; background: color-mix(in srgb, var(--_fg) 14%, transparent); } .{c}__bone--short { width: 55%; } .{c}__bone--sum { width: 56px; }",

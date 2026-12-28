@@ -1,8 +1,8 @@
 /* Kalai Kit · Image croppers · Darkroom · https://gallery.ganeshuxcraft.in/cropper/#look-darkroom */
 .crop-darkroom { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_edge: color-mix(in srgb, var(--_fg) 46%, var(--_bg)); --_ring: var(--accent, #2f62e8); position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); width: var(--_wd, 420px); max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; --_bg: #15171c; --_fg: #f4f5f7; --_mut: #b4b9c2; --_edge: #7d838f; --_ring: #ffffff; --_stage: #0b0c0f; --_scrim: rgba(5, 6, 8, .72); --_wd: 480px; gap: 0; overflow: hidden; border-radius: calc(16px * var(--rounding, 1)); background: #15171c; color-scheme: dark; }
 .crop-darkroom [hidden] { display: none; }
-.crop-darkroom__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
-.crop-darkroom__stage { position: relative; container-type: size; display: grid; place-items: center; aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; border-radius: calc(10px * var(--rounding, 1)); background-color: var(--_stage, var(--bg-2, #f4f5f7)); direction: ltr; }
+.crop-darkroom__title { margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.crop-darkroom__stage { position: relative; container-type: size; display: grid; place-items: center; aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; border-radius: calc(12px * var(--rounding, 1)); background-color: var(--_stage, var(--bg-2, #f4f5f7)); direction: ltr; }
 .crop-darkroom__canvas { position: relative; container-type: size; width: min(100cqw, 100cqh * var(--_nw, 4) / var(--_nh, 3)); aspect-ratio: var(--_nw, 4) / var(--_nh, 3); overflow: hidden; }
 .crop-darkroom[data-turn="90"] .crop-darkroom__canvas, .crop-darkroom[data-turn="270"] .crop-darkroom__canvas { width: min(100cqw, 100cqh * var(--_nh, 3) / var(--_nw, 4)); aspect-ratio: var(--_nh, 3) / var(--_nw, 4); }
 .crop-darkroom__pic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; translate: calc(var(--_px, 0) * 1cqw) calc(var(--_py, 0) * 1cqh); rotate: calc(var(--_t, 0) * 1deg); scale: var(--_z, 1); user-select: none; pointer-events: none; }
@@ -45,8 +45,8 @@
 .crop-darkroom__wait, .crop-darkroom__error { margin: 0; font-size: 13px; line-height: 18px; text-align: center; overflow-wrap: anywhere; } .crop-darkroom__wait { padding: 0 16px; } .crop-darkroom__fail { display: grid; justify-items: center; gap: 8px; padding: 8px 16px; }
 .crop-darkroom[data-state="loading"] .crop-darkroom__stage::after { content: ""; position: absolute; inset-block-end: 0; inset-inline: 0; height: 3px; background: var(--_fg); animation: crop-darkroom-wait 1.1s ease-in-out infinite alternate; }
 @keyframes crop-darkroom-wait { to { opacity: .15; } }
-.crop-darkroom__title { padding: calc(12px * var(--_k)) calc(16px * var(--_k)); } .crop-darkroom__stage { border-radius: 0; } .crop-darkroom__grid { opacity: .45; }
-.crop-darkroom__hint { padding: calc(12px * var(--_k)) calc(16px * var(--_k)) 0; } .crop-darkroom__controls { padding: calc(12px * var(--_k)) calc(16px * var(--_k)) calc(16px * var(--_k)); }
+.crop-darkroom__title { padding: calc(16px * var(--_k)) calc(20px * var(--_k)); } .crop-darkroom__stage { border-radius: 0; } .crop-darkroom__grid { opacity: .45; }
+.crop-darkroom__hint { padding: calc(16px * var(--_k)) calc(20px * var(--_k)) 0; } .crop-darkroom__controls { padding: calc(12px * var(--_k)) calc(20px * var(--_k)) calc(20px * var(--_k)); }
 .crop-darkroom__handle::after { inset: 50% 0 0 50%; border: solid #ffffff; border-width: 3px 0 0 3px; border-radius: 0; background: none; box-shadow: none; }
 .crop-darkroom__handle[data-handle="ne"] { rotate: 90deg; } .crop-darkroom__handle[data-handle="se"] { rotate: 180deg; } .crop-darkroom__handle[data-handle="sw"] { rotate: 270deg; }
 .crop-darkroom__zoom { flex: 1 1 120px; } .crop-darkroom__apply { padding: 0 18px; border-radius: 999px; }

@@ -43,19 +43,21 @@ def icon(name, size=16, cls=""):
 LIFT = "0 12px 32px -12px rgba(16, 24, 40, .28), 0 2px 6px -2px rgba(16, 24, 40, .1)"
 LOOKS = [
     dict(id="classic", name="Classic", family="Standard", rules=[
-        ".{c}__toast { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }"],
+        ".{c}__toast { border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }",
+        # the tone in a 32px tinted square, centred on the first line of text
+        ".{c}__icon { width: 32px; height: 32px; margin-block: 2px; border-radius: 10px; background: color-mix(in srgb, var(--_t) 12%, transparent); }"],
      note="The reference toast: a raised card in the page's colours with the tone on the icon. Fits any product."),
     dict(id="accent", name="Accent bar", family="Standard", rules=[
-        ".{c}__toast { border: 1px solid var(--line, #e5e7eb); border-inline-start: 4px solid var(--_t); border-radius: 8px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }"],
+        ".{c}__toast { border: 1px solid var(--line, #e5e7eb); border-inline-start: 4px solid var(--_t); border-radius: 12px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }"],
      note="A thick edge in the tone, so a stack of toasts can be told apart at a glance; the icon and words still say it."),
     dict(id="soft", name="Soft", family="Tinted", rules=[
-        ".{c}__toast { border: 1px solid color-mix(in srgb, var(--_t) 30%, var(--bg, #fff)); border-radius: 10px; background: color-mix(in srgb, var(--_t) 9%, var(--bg, #fff)); box-shadow: " + LIFT + "; }",
+        ".{c}__toast { border: 1px solid color-mix(in srgb, var(--_t) 30%, var(--bg, #fff)); border-radius: 14px; background: color-mix(in srgb, var(--_t) 9%, var(--bg, #fff)); box-shadow: " + LIFT + "; }",
         ".{c}__detail { color: color-mix(in srgb, var(--muted, #666e7b) 75%, var(--fg, #111318)); }",
         ".{c}__action { color: color-mix(in srgb, var(--accent, #2f62e8) 80%, var(--fg, #111318)); }",
         ".{c}__action:hover { background: color-mix(in srgb, var(--_t) 14%, transparent); }"],
      note="A light tint of the tone with text in the page's colours: for products where every message carries a tone."),
     dict(id="inverted", name="Inverted", family="Inverted", rules=[
-        ".{c}__toast { --_t: var(--_ti); border-radius: 10px; background: #1d2027; color: #f3f4f6; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); }",
+        ".{c}__toast { --_t: var(--_ti); border-radius: 14px; background: #1d2027; color: #f3f4f6; box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); }",
         ".{c} :is(.{c}__detail, .{c}__close) { color: #b4bac6; }",
         ".{c}__icon { color: var(--_t); }",
         ".{c}__action { color: #8fb0ff; }",
@@ -63,7 +65,7 @@ LOOKS = [
         ".{c} :is(.{c}__action, .{c}__close):active { background: rgba(255, 255, 255, .16); }"],
      note="Its own near-black card that stands out over light and dark pages alike: the classic snackbar."),
     dict(id="pill", name="Pill", family="Minimal", rules=[
-        ".{c}__toast { padding-inline: 16px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 26px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }",
+        ".{c}__toast { padding-inline: 18px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 28px; background: var(--bg, #fff); box-shadow: " + LIFT + "; }",
         ".{c} :is(.{c}__action, .{c}__close) { border-radius: 999px; }"],
      note="Fully rounded and compact: short confirmations in consumer and mobile-first products."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
@@ -89,7 +91,7 @@ def look_css(L):
         f".{c}--center {{ inset-inline: 0; margin-inline: auto; }}",
         f".{c}__stack {{ display: flex; flex-direction: column; gap: 8px; }}",
         f".{c}--top .{c}__stack {{ flex-direction: column-reverse; }}",
-        f".{c}__toast {{ --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 6px; box-sizing: border-box; width: 100%; padding-block: 8px; padding-inline: 14px 8px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: {c}-in .2s ease-out; }}",
+        f".{c}__toast {{ --_t: var(--_tl); position: relative; display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; width: 100%; padding-block: 10px; padding-inline: 16px 10px; overflow: hidden; overflow-wrap: break-word; pointer-events: auto; animation: {c}-in .2s ease-out; }}",
         f"@keyframes {c}-in {{ from {{ opacity: 0; transform: translateY(var(--_fy)); }} }}",
     ]
     for t in TONES:
@@ -98,8 +100,8 @@ def look_css(L):
     lines += [
         f".{c}__icon {{ display: grid; flex: none; place-items: center; width: 20px; height: 20px; margin-block: 8px; margin-inline-end: 4px; color: color-mix(in srgb, var(--_t) 75%, var(--fg, #111318)); }}",
         f".{c}__content {{ flex: 1; min-width: 0; padding-block: 8px; }}",
-        f".{c}__text {{ margin: 0; font-weight: 500; }}",
-        f".{c}__detail {{ margin: 2px 0 0; color: var(--muted, #666e7b); font-size: 13px; }}",
+        f".{c}__text {{ margin: 0; font-weight: 600; letter-spacing: -.005em; }}",
+        f".{c}__detail {{ margin: 4px 0 0; color: var(--muted, #666e7b); font-size: 13px; }}",
         f".{c}__action {{ display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: {A}; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__action:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__action:active {{ background: color-mix(in srgb, currentColor 16%, transparent); }}",

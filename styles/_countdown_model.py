@@ -45,12 +45,12 @@ LOOKS = [
     dict(id="plain", name="Plain", family="Minimal", vars="--_gap: 22px;", rules=[SEP, SEP_CLIP],
          note="The reference countdown: large tabular numerals with the unit named under each and a quiet colon between, the date beside it. For checkout pages, event pages and anywhere the surface is already busy."),
     dict(id="tiles", name="Tiles", family="Boxed", vars="--_num: 26px; --_gap: 8px;", rules=[
-        ".{c}__unit { min-width: 54px; padding: calc(10px * var(--_k)) 6px calc(8px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
+        ".{c}__unit { min-width: 58px; padding: calc(12px * var(--_k)) 8px calc(10px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
         ".{c}--short .{c}__unit { min-width: 0; padding-inline: 10px; }"],
      note="Each unit in its own tile, so the four numbers read as one object from across a page. For event and launch pages; the tiles wrap two by two in a narrow column."),
     dict(id="strip", name="Strip", family="Dense", vars="--_num: 18px; --_gap: 1px;", rules=[
-        ".{c}__timer { gap: 1px; width: fit-content; max-width: 100%; overflow: hidden; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: var(--line, #e5e7eb); }",
-        ".{c}__unit { flex: 1 0 auto; padding: calc(6px * var(--_k)) 8px; background: var(--bg, #fff); }",
+        ".{c}__timer { gap: 1px; width: fit-content; max-width: 100%; overflow: hidden; border: 1px solid var(--muted, #666e7b); border-radius: 10px; background: var(--line, #e5e7eb); }",
+        ".{c}__unit { flex: 1 0 auto; padding: calc(8px * var(--_k)) 12px; background: var(--bg, #fff); }",
         ".{c}__name { font-size: 11px; line-height: 14px; letter-spacing: .03em; text-transform: uppercase; }",
         ".{c}--short .{c}__unit { padding-inline: 10px; }",
         "@media (forced-colors: active) { .{c}__unit { outline: 1px solid CanvasText; } }"],
@@ -73,7 +73,7 @@ LOOKS = [
         ".{c}__name { color: var(--fg, #111318); font-size: 11px; font-weight: 600; text-transform: uppercase; }",
         ".{c}--short .{c}__unit { min-width: 0; padding-inline: 8px; }",
         ".{c}__pause { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 2px 2px 0 var(--fg, #111318); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }",
-        ".{c}__flag { border-width: 2px; border-radius: 0; }"],
+        ".{c}__flag { border: 2px solid var(--fg, #111318); border-radius: 0; }"],
      note="Hard frames and a hard shadow on a warm fill that follows the page's theme, in monospace. For internal tools and campaign pages with a personality."),
 ]
 FAMILIES = ["Minimal", "Boxed", "Dense", "Inline", "Dark", "Playful"]
@@ -84,13 +84,13 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_num: 32px; --_gap: 14px; --_lh: 1.15; --_dim: var(--muted, #666e7b); --_sep: var(--muted, #666e7b); {L['vars']} "
         f"position: relative; box-sizing: border-box; display: grid; gap: calc(8px * var(--_k)); width: 320px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}__label {{ margin: 0; font-size: 14px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; }}",
+        f".{c}__label {{ margin: 0; font-size: 14px; font-weight: 650; line-height: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         # the units: tabular numerals in cells at least two digits wide, so nothing shifts as the numbers change
         f".{c}__timer {{ display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(8px * var(--_k)) calc(var(--_gap) * var(--_k)); font-variant-numeric: tabular-nums; }}",
         f".{c}__timer[hidden], .{c}__unit[hidden], .{c}__flag[hidden], .{c}__pause[hidden] {{ display: none; }}",
         f".{c}__unit {{ position: relative; box-sizing: border-box; display: grid; justify-items: center; gap: 2px; }}",
-        f".{c}__num {{ min-width: 2ch; font-size: var(--_num); font-weight: 600; line-height: var(--_lh); text-align: center; font-variant-numeric: tabular-nums; }}",
-        f".{c}__name, .{c}__abbr {{ color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
+        f".{c}__num {{ min-width: 2ch; font-size: var(--_num); font-weight: 650; line-height: var(--_lh); letter-spacing: -.03em; text-align: center; font-variant-numeric: tabular-nums; }}",
+        f".{c}__name, .{c}__abbr {{ color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; line-height: 16px; }}",
         # short unit names: d h m s on screen, the words kept for screen readers
         f".{c}--short .{c}__unit {{ display: inline-flex; align-items: baseline; gap: 3px; }}",
         f".{c}--short .{c}__name, .{c}__live {{ position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
@@ -98,8 +98,8 @@ def look_css(L):
         f".{c}__meta {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }}",
         f".{c}__when {{ flex: 1 1 10em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__ends {{ min-width: 0; }}",
-        f".{c}__flag {{ display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0 8px 0 6px; border: 1px solid var(--fg, #111318); border-radius: 999px; color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
-        f".{c}__pause {{ flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(32px * var(--_k)); margin: 0; padding: 0 10px 0 8px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }}",
+        f".{c}__flag {{ display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #ffffff)); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
+        f".{c}__pause {{ flex: none; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(32px * var(--_k)); margin: 0; padding: 0 10px 0 8px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: transparent; color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }}",
         f".{c}__pause:hover {{ border-color: var(--fg, #111318); background: var(--bg-2, #f4f5f7); }}",
         f".{c}__pause:active {{ background: var(--line, #e5e7eb); translate: 0 1px; }}",
         f".{c}__pause:focus-visible {{ {FOCUS} }}",

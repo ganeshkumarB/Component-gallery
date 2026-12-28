@@ -41,7 +41,7 @@ _CB = "border: 1px solid var(--line, #e5e7eb);"
 LOOKS = [
     dict(id="card", name="Card", family="Card", w=300, bw="1px",
          tip="--_bg: var(--bg, #ffffff); --_edge: var(--line, #e5e7eb); --_sub: var(--muted, #666e7b); --_well: var(--bg-2, #f4f5f7); "
-             "border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 12px 32px -8px rgba(17, 19, 24, .3);",
+             "border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 12px 32px -8px rgba(17, 19, 24, .3);",
          ring="outline: 2px solid var(--accent, #2f62e8); outline-offset: 3px; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent, #2f62e8) 16%, transparent);",
          next="border: 0; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff);",
          next_hover="background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318));",
@@ -50,7 +50,7 @@ LOOKS = [
          note="A white card with an arrow and a ring around the target: the everyday tour step. Works on any screen without dimming it."),
     dict(id="beacon", name="Beacon", family="Beacon", w=260, bw="0", m=dict(beacon=True),
          tip="--_bg: var(--fg, #111318); --_edge: var(--fg, #111318); --_sub: color-mix(in srgb, var(--bg, #ffffff) 80%, var(--fg, #111318)); --_fc: var(--bg, #ffffff); "
-             "--_well: color-mix(in srgb, var(--bg, #ffffff) 12%, var(--fg, #111318)); border: 0; border-radius: 10px; background: var(--fg, #111318); color: var(--bg, #ffffff); box-shadow: 0 10px 24px -10px rgba(17, 19, 24, .5); font-size: 13px;",
+             "--_well: color-mix(in srgb, var(--bg, #ffffff) 12%, var(--fg, #111318)); border: 0; border-radius: 14px; background: var(--fg, #111318); color: var(--bg, #ffffff); box-shadow: 0 10px 24px -10px rgba(17, 19, 24, .5); font-size: 13px;",
          ring="outline: 2px dashed var(--accent, #2f62e8); outline-offset: 3px;",
          next="border: 0; background: var(--bg, #ffffff); color: var(--fg, #111318);",
          next_hover="background: color-mix(in srgb, var(--bg, #ffffff) 85%, var(--fg, #111318));",
@@ -59,7 +59,7 @@ LOOKS = [
          note="A pulsing dot on the target that opens a small dark tip: the hint waits until people want it. Under reduced motion the dot is a still ring."),
     dict(id="spotlight", name="Spotlight", family="Spotlight", w=320, bw="1px", m=dict(dim=True),
          tip="--_bg: var(--bg, #ffffff); --_edge: var(--line, #e5e7eb); --_sub: var(--muted, #666e7b); --_well: var(--bg-2, #f4f5f7); "
-             "border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45);",
+             "border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); color: var(--fg, #111318); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .45);",
          ring="outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px;",
          next="border: 0; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff);",
          next_hover="background: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318));",
@@ -69,7 +69,7 @@ LOOKS = [
          note="Dims the page and lifts the target out of it: for the first run of a busy screen. The dim is a picture only, so the page stays readable and usable."),
     dict(id="minimal", name="Minimal", family="Minimal", w=280, bw="1px",
          tip="--_bg: color-mix(in srgb, var(--accent, #2f62e8) 8%, var(--bg, #ffffff)); --_edge: color-mix(in srgb, var(--accent, #2f62e8) 40%, var(--bg, #ffffff)); "
-             "--_sub: color-mix(in srgb, var(--fg, #111318) 75%, var(--bg, #ffffff)); --_well: var(--bg, #ffffff); border: 1px solid var(--_edge); border-radius: 10px; background: var(--_bg); color: var(--fg, #111318); font-size: 13px;",
+             "--_sub: color-mix(in srgb, var(--fg, #111318) 75%, var(--bg, #ffffff)); --_well: var(--bg, #ffffff); border: 1px solid var(--_edge); border-radius: 14px; background: var(--_bg); color: var(--fg, #111318); font-size: 13px;",
          ring="outline: 2px dashed var(--accent, #2f62e8); outline-offset: 3px;",
          next="border: 0; background: transparent; color: var(--accent, #2f62e8); text-decoration: underline; text-underline-offset: 3px;",
          next_hover="text-decoration-thickness: 2px;",
@@ -78,7 +78,7 @@ LOOKS = [
          note="A tinted hint bubble with no shadow and no dim, its buttons as words: quiet enough to sit inside a form or a settings page."),
     dict(id="accent", name="Accent", family="Filled", w=300, bw="0",
          tip="--_bg: var(--accent, #2f62e8); --_edge: var(--accent, #2f62e8); --_sub: var(--on-accent, #ffffff); --_fc: var(--on-accent, #ffffff); "
-             "--_well: color-mix(in srgb, var(--on-accent, #ffffff) 14%, transparent); border: 0; border-radius: 12px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); "
+             "--_well: color-mix(in srgb, var(--on-accent, #ffffff) 14%, transparent); border: 0; border-radius: 16px; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); "
              "box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent, #2f62e8) 70%, transparent);",
          ring="outline: 2px solid color-mix(in srgb, var(--accent, #2f62e8) 45%, transparent); outline-offset: 8px; box-shadow: 0 0 0 3px var(--bg, #ffffff), 0 0 0 5px var(--accent, #2f62e8);",
          next="border: 0; background: var(--on-accent, #ffffff); color: var(--accent, #2f62e8);",
@@ -107,9 +107,9 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fc: var(--accent, #2f62e8); position: relative; display: grid; justify-items: start; gap: calc(14px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 440px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }}",
         # the stand-in page and its targets
-        f".{c}__page {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; padding: calc(12px * var(--_k)); {_CB} border-radius: 10px; background: var(--bg, #ffffff); }}",
+        f".{c}__page {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; padding: calc(16px * var(--_k)); {_CB} border-radius: 14px; background: var(--bg, #ffffff); }}",
         f".{c}--scroll .{c}__page {{ flex-wrap: nowrap; overflow-x: auto; }}",
-        f".{c}__item {{ flex: none; min-height: 32px; margin: 0; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 6px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }}",
+        f".{c}__item {{ flex: none; min-height: 32px; margin: 0; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 8px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; }}",
         f".{c}__item--primary {{ border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #ffffff); }}",
         f".{c}__item:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__item--primary:hover {{ background: var(--fg-hover, #2a2d36); }}",
@@ -125,16 +125,16 @@ def look_css(L):
         f"{T} {{ position: static; z-index: 3; box-sizing: border-box; width: {L['w']}px; max-width: 100%; margin: 0; padding: 0; {L['tip']} }}",
         f"{T}:not([open]) {{ display: none; }}",
         f"{T}[hidden] {{ display: none; }}",
-        f".{c}__arrow {{ position: absolute; inset-inline-start: clamp(12px, calc(var(--_ax, 28px) - 6px), calc(min({L['w']}px, 100%) - 24px)); box-sizing: border-box; width: 12px; height: 12px; margin-block-start: -6px; border: {L['bw']} solid; border-color: var(--_edge) transparent transparent var(--_edge); background: var(--_bg); rotate: 45deg; }}",
-        f"@supports (anchor-name: --a) {{ .{c}__arrow {{ inset-inline-start: clamp(12px, calc(anchor(--{c}-on center, var(--_ax, 28px)) - 6px), calc(min({L['w']}px, 100%) - 24px)); }} }}",
-        f".{c}__form {{ position: relative; display: grid; gap: calc(10px * var(--_k)); margin: 0; padding: calc(16px * var(--_k)); }}",
-        f".{c}__dots {{ position: absolute; inset-block-start: calc(16px * var(--_k) + 5px); inset-inline-end: calc(16px * var(--_k)); display: flex; gap: 4px; }}",
+        f".{c}__arrow {{ position: absolute; inset-inline-start: clamp(16px, calc(var(--_ax, 28px) - 6px), calc(min({L['w']}px, 100%) - 28px)); box-sizing: border-box; width: 12px; height: 12px; margin-block-start: -6px; border: {L['bw']} solid; border-color: var(--_edge) transparent transparent var(--_edge); background: var(--_bg); rotate: 45deg; }}",
+        f"@supports (anchor-name: --a) {{ .{c}__arrow {{ inset-inline-start: clamp(16px, calc(anchor(--{c}-on center, var(--_ax, 28px)) - 6px), calc(min({L['w']}px, 100%) - 28px)); }} }}",
+        f".{c}__form {{ position: relative; display: grid; gap: calc(12px * var(--_k)); margin: 0; padding: calc(20px * var(--_k)); }}",
+        f".{c}__dots {{ position: absolute; inset-block-start: calc(20px * var(--_k) + 5px); inset-inline-end: calc(20px * var(--_k)); display: flex; gap: 4px; }}",
         f".{c}__dots > span {{ width: 6px; height: 6px; border-radius: 999px; background: currentColor; opacity: .3; }}",
         f".{c}__dots > [data-on] {{ width: 16px; background: var(--_fc); opacity: 1; }}",
-        f".{c}__media {{ display: block; box-sizing: border-box; width: 100%; height: auto; padding: 8px; border-radius: 8px; background: var(--_well); color: var(--_fc); }}",
+        f".{c}__media {{ display: block; box-sizing: border-box; width: 100%; height: auto; padding: 8px; border-radius: 10px; background: var(--_well); color: var(--_fc); }}",
         f".{c}__step {{ display: grid; gap: 4px; }}",
         f".{c}__step[hidden] {{ display: none; }}",
-        f".{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; }}",
+        f".{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: -.01em; }}",
         f".{c}__title:focus {{ outline: none; }}",
         f".{c}__title:focus-visible {{ outline: 2px solid var(--_fc); outline-offset: 2px; border-radius: 2px; }}",
         f".{c}__count {{ display: block; margin-block-end: 2px; padding-inline-end: 64px; color: var(--_sub); font-size: 12px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums; }}",
@@ -142,7 +142,7 @@ def look_css(L):
         f".{c}__body {{ max-height: calc(6 * 20px); margin: 0; overflow-y: auto; overflow-wrap: anywhere; }}",
         f".{c}__again {{ display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 13px; cursor: pointer; }}",
         f".{c}__check {{ flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--_fc); }}",
-        f".{c}__foot {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-block-start: 2px; }}",
+        f".{c}__foot {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-block-start: 4px; }}",
         f".{c}__skip {{ min-height: 32px; margin: 0; margin-inline-end: auto; padding: 0 4px; border: 0; background: transparent; color: var(--_sub); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }}",
         f".{c}__skip:hover {{ color: inherit; text-decoration-thickness: 2px; }}",
         f"{btns} {{ min-height: calc(32px * var(--_k)); margin: 0; padding: 0 calc(14px * var(--_k)); border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s, scale .1s; }}",
@@ -157,10 +157,10 @@ def look_css(L):
         f".{c}--dim [data-coach-on] {{ position: relative; z-index: 2; box-shadow: 0 0 0 4px var(--bg, #ffffff); }}",
         # docked as a bottom sheet on small screens; floating beside the target with data-coach-float
         f".{c}--sheet {T} {{ width: 100%; border-end-start-radius: 0; border-end-end-radius: 0; }}",
-        f".{c}--sheet .{c}__form {{ padding-block-end: max(calc(16px * var(--_k)), env(safe-area-inset-bottom)); }}",
+        f".{c}--sheet .{c}__form {{ padding-block-end: max(calc(20px * var(--_k)), env(safe-area-inset-bottom)); }}",
         f".{c}--sheet .{c}__arrow {{ display: none; }}",
         f".{c}[data-coach-float] {T} {{ position: absolute; inset-block-start: var(--_ty, auto); inset-inline-start: var(--_tx, auto); margin-block: 12px; position-anchor: --{c}-on; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }}",
-        f"@media (max-width: 480px) {{ .{c} {T} {{ width: 100%; border-end-start-radius: 0; border-end-end-radius: 0; }} .{c} .{c}__form {{ padding-block-end: max(calc(16px * var(--_k)), env(safe-area-inset-bottom)); }} .{c} .{c}__arrow {{ display: none; }} .{c}[data-coach-float] {T} {{ position: fixed; inset-inline: 0; inset-block: auto 0; margin: 0; }} }}",
+        f"@media (max-width: 480px) {{ .{c} {T} {{ width: 100%; border-end-start-radius: 0; border-end-end-radius: 0; }} .{c} .{c}__form {{ padding-block-end: max(calc(20px * var(--_k)), env(safe-area-inset-bottom)); }} .{c} .{c}__arrow {{ display: none; }} .{c}[data-coach-float] {T} {{ position: fixed; inset-inline: 0; inset-block: auto 0; margin: 0; }} }}",
         f".{c}:dir(rtl) .{c}__media {{ scale: -1 1; }}",
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__pulse::after {{ animation: none; inset: -5px; border: 2px solid var(--accent, #2f62e8); background: transparent; }} .{c}__pulse, {btns} {{ transition: none; }} .{c}__back:active, .{c}__next:active, .{c}__done:active {{ scale: none; }} }}",
         f"@media (forced-colors: active) {{ {T} {{ border: 1px solid CanvasText; }} .{c}__arrow {{ border: 1px solid; border-color: CanvasText transparent transparent CanvasText; }} .{c} [data-coach-on] {{ outline: 3px solid Highlight; outline-offset: 3px; }} .{c}--dim:has({T}[open]:not([hidden]))::before {{ display: none; }} .{c}__pulse, .{c}__pulse::after, .{c}__dots > span {{ forced-color-adjust: none; background: CanvasText; }} .{c}__pulse, .{c}__dots > [data-on] {{ background: Highlight; }} {btns} {{ border: 1px solid ButtonText; }} }}",

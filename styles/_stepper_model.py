@@ -32,25 +32,25 @@ def icon(name, size=14, cls="", width=2.5):
 # geo: marker size, marker radius (px; 999 for round), connector thickness.
 # rules: the look's own CSS, with {c} for its class.
 LOOKS = [
-    dict(id="classic", name="Classic", family="Line", geo=(28, 999, 2), rules=[
+    dict(id="classic", name="Classic", family="Line", geo=(32, 999, 2), rules=[
         ".{c}__marker { border: 2px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border-color: var(--accent, #2f62e8); color: var(--accent, #2f62e8); }",
         ".{c}__item--done .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
         ".{c}__item--done::after { background: var(--accent, #2f62e8); }"],
      note="The reference stepper: round markers, a 2px line that fills as steps are done, and the current step in bold."),
-    dict(id="ink", name="Ink", family="Line", geo=(28, 999, 1), rules=[
+    dict(id="ink", name="Ink", family="Line", geo=(32, 999, 1), rules=[
         ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border: 2px solid var(--fg, #111318); color: var(--fg, #111318); }",
         ".{c}__item--done .{c}__marker { border-color: var(--fg, #111318); background: var(--fg, #111318); color: var(--bg, #fff); }",
         ".{c}__item--done::after { background: var(--fg, #111318); }"],
      note="Monochrome: done steps filled in ink, the current one ringed. For products where the accent is kept for actions."),
-    dict(id="soft", name="Soft", family="Line", geo=(28, 999, 2), rules=[
+    dict(id="soft", name="Soft", family="Line", geo=(32, 999, 2), rules=[
         ".{c}__marker { background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }",
         ".{c}__item--done .{c}__marker { background: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #fff)); color: var(--accent, #2f62e8); }",
         ".{c}__item--current .{c}__marker { background: var(--accent, #2f62e8); color: var(--on-accent, #fff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2f62e8) 18%, transparent); }",
         ".{c}__item--done::after { background: color-mix(in srgb, var(--accent, #2f62e8) 45%, var(--line, #e5e7eb)); }"],
      note="Tinted markers with no borders; only the current step is solid, with a soft halo. Calm enough for long onboarding."),
-    dict(id="tiles", name="Tiles", family="Line", geo=(32, 8, 2), rules=[
+    dict(id="tiles", name="Tiles", family="Line", geo=(32, 10, 2), rules=[
         ".{c}__marker { border: 1px solid var(--line, #e5e7eb); background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); }",
         ".{c}__item--current .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
         ".{c}__item--done .{c}__marker { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); color: var(--accent, #2f62e8); }",
@@ -104,15 +104,15 @@ def look_css(L):
         # each step draws the connector to the next one, from the end of its marker to the end of the step
         f"{I}:not(:last-child)::after {{ content: \"\"; position: absolute; top: calc(var(--_m) * var(--_k) / 2 - {line / 2}px); inset-inline: calc(var(--_m) * var(--_k) + 8px) 8px; height: {line}px; background: var(--line, #e5e7eb); }}",
         f".{c}__step {{ display: grid; grid-template-columns: calc(var(--_m) * var(--_k)) minmax(0, 1fr); row-gap: 8px; align-content: start; color: inherit; text-decoration: none; }}",
-        f".{c}__step--link {{ border-radius: 6px; cursor: pointer; }}",
+        f".{c}__step--link {{ border-radius: 8px; cursor: pointer; }}",
         f".{c}__step--link:hover .{c}__label {{ text-decoration: underline; text-underline-offset: 3px; }}",
         f".{c}__step--link:active {{ opacity: .75; }}",
         f".{c}__step--link:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; }}",
-        f".{c}__marker {{ display: grid; place-items: center; box-sizing: border-box; width: calc(var(--_m) * var(--_k)); height: calc(var(--_m) * var(--_k)); border-radius: {r}px; font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }}",
+        f".{c}__marker {{ display: grid; place-items: center; box-sizing: border-box; width: calc(var(--_m) * var(--_k)); height: calc(var(--_m) * var(--_k)); border-radius: {r}px; font-size: calc(13px * var(--_fk)); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }}",
         f".{c}__text {{ display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; grid-column: 1 / -1; min-width: 0; padding-inline-end: 12px; overflow-wrap: break-word; }}",
         f".{c}__label {{ font-size: calc(14px * var(--_fk)); font-weight: 500; }}",
         f"{I}--current, {I}--done {{ color: var(--fg, #111318); }}",
-        f"{I}--current .{c}__label {{ font-weight: 600; }}",
+        f"{I}--current .{c}__label {{ font-weight: 650; letter-spacing: -.01em; }}",
         f".{c}__optional {{ color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); }}",
         f".{c}__desc, .{c}__error {{ flex-basis: 100%; color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
         f".{c}__error {{ color: var(--danger, #b42318); }}",
@@ -121,7 +121,7 @@ def look_css(L):
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",
         # vertical: the marker sits beside the text and the connector runs down from it
         f".{c}--vertical .{c}__list {{ flex-direction: column; }}",
-        f".{c}--vertical {I}:not(:last-child) {{ padding-bottom: 20px; }}",
+        f".{c}--vertical {I}:not(:last-child) {{ padding-bottom: 24px; }}",
         f".{c}--vertical {I}:not(:last-child)::after {{ top: calc(var(--_m) * var(--_k) + 4px); bottom: 4px; inset-inline: calc(var(--_m) * var(--_k) / 2 - {line / 2}px) auto; width: {line}px; height: auto; }}",
         f".{c}--vertical .{c}__step {{ column-gap: 12px; }}",
         f".{c}--vertical .{c}__text {{ grid-column: 2; padding-block-start: max(0px, (var(--_m) * var(--_k) - 20px) / 2); }}",

@@ -37,20 +37,20 @@ def icon(name, size=16, cls=""):
 # off ends that can't be followed.
 LIVE = ':not([aria-current="page"]):not([aria-disabled="true"])'
 LOOKS = [
-    dict(id="classic", name="Classic", family="Numbered", geo=(32, 6, 14, 4), rules=[
+    dict(id="classic", name="Classic", family="Numbered", geo=(32, 8, 14, 4), rules=[
         ".{c}__link:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }",
         '.{c}__link[aria-current="page"] { background: var(--fg, #111318); color: var(--bg, #fff); }'],
      note="The reference pager: 32px cells, the current page inverted in ink and bold, so it isn't told by colour alone."),
     dict(id="bordered", name="Bordered", family="Numbered", geo=(34, 0, 14, 0), rules=[
-        ".{c}__list { border: 1px solid var(--line, #e5e7eb); border-radius: 8px; overflow: hidden; }",
+        ".{c}__list { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__item + .{c}__item { border-inline-start: 1px solid var(--line, #e5e7eb); }",
         ".{c}__link:focus-visible { outline-offset: -2px; }",
         ".{c}__link:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #fff)); }",
         '.{c}__link[aria-current="page"] { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); color: var(--accent, #2f62e8); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }'],
      note="One outer border and hairlines between cells, like a button group. The current page is tinted and underlined inside its cell."),
-    dict(id="soft", name="Soft tiles", family="Numbered", geo=(32, 8, 14, 6), rules=[
+    dict(id="soft", name="Soft tiles", family="Numbered", geo=(32, 10, 14, 6), rules=[
         ".{c}__link { background: var(--bg-2, #f4f5f7); }",
         ".{c}__link:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }",
         ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 16%, var(--bg, #fff)); }",
@@ -107,13 +107,13 @@ def look_css(L):
         f".{c}__text {{ padding-inline: 2px; }}",
         f".{c}__gap {{ display: inline-grid; place-items: center; min-width: calc(var(--_h) * var(--_k) * .75); height: calc(var(--_h) * var(--_k)); color: var(--muted, #666e7b); font-size: calc({fs}px * var(--_fk)); }}",
         f".{c}__status {{ display: inline-flex; align-items: center; height: calc(var(--_h) * var(--_k)); padding: 0 calc(10px * var(--_k)); font-size: calc({fs}px * var(--_fk)); font-weight: 500; white-space: nowrap; }}",
-        f".{c}__range {{ margin: 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); white-space: nowrap; }}",
+        f".{c}__range {{ margin: 0; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); font-weight: 500; white-space: nowrap; }}",
         f".{c}__range b {{ color: var(--fg, #111318); font-weight: 600; }}",
         f".{c}__per, .{c}__field {{ display: inline-flex; align-items: center; gap: 8px; color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); white-space: nowrap; }}",
         f".{c}__jump {{ margin: 0; }}",
-        f".{c}__select, .{c}__input {{ box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 6px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); }}",
+        f".{c}__select, .{c}__input {{ box-sizing: border-box; height: calc(32px * var(--_k)); padding: 0 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); }}",
         f".{c}__input {{ width: calc(60px * var(--_k)); text-align: center; }}",
-        f".{c}__per {{ position: relative; }} .{c}__select {{ appearance: none; padding-inline: 8px 28px; cursor: pointer; }} .{c}__caret {{ position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }}",
+        f".{c}__per {{ position: relative; }} .{c}__select {{ appearance: none; padding-inline: 10px 28px; cursor: pointer; }} .{c}__caret {{ position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; color: var(--muted, #666e7b); pointer-events: none; }}",
         f".{c}__select:focus-visible, .{c}__input:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}",
         f".{c}__spinner {{ box-sizing: border-box; width: 14px; height: 14px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: {c}-spin .7s linear infinite; }}",
         f"@keyframes {c}-spin {{ to {{ transform: rotate(1turn); }} }}",

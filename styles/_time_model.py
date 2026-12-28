@@ -48,15 +48,15 @@ LOOKS = [
         ".{c}__control:hover { border-color: var(--fg, #111318); }",
         '.{c}:has(.{c}__field[aria-expanded="true"]) .{c}__control { border-color: var(--accent, #2f62e8); }',
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); " + FOCUS + " }",
-        ".{c}__pop { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }"],
+        ".{c}__pop { padding: calc(6px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 12px 32px -8px rgba(16, 24, 40, .2), 0 2px 6px rgba(16, 24, 40, .06); }"],
      note="The reference picker: an outlined field that lines up with text inputs and the Outline date picker, and a list on a raised card with a tinted, ticked choice."),
-    dict(id="soft", name="Soft", family="Filled", vars="--_or: 8px;", rules=[
+    dict(id="soft", name="Soft", family="Filled", vars="--_or: 10px;", rules=[
         ".{c}__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }",
         ".{c}__control:hover { border-bottom-color: var(--fg, #111318); }",
         '.{c}:has(.{c}__field[aria-expanded="true"]) .{c}__control { border-bottom-color: var(--accent, #2f62e8); }',
         ".{c}:has(.{c}__field:focus-visible) .{c}__control { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + FOCUS + " }",
         ".{c}__zone { background: var(--bg, #fff); }",
-        ".{c}__pop { border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 18px 40px -12px rgba(16, 24, 40, .25); }"],
+        ".{c}__pop { padding: calc(6px * var(--_k)); border-radius: 16px; background: var(--bg, #fff); box-shadow: 0 0 0 1px var(--line, #e5e7eb), 0 18px 40px -12px rgba(16, 24, 40, .25); }"],
      note="A filled field for settings panels and booking cards, with the zone on its own chip. The field keeps a --muted baseline so its edge passes 3:1."),
     dict(id="compact", name="Compact", family="Dense", vars="--_row: 30px; --_h: 32px; --_fr: 6px; --_or: 4px;", rules=[
         ".{c} { font-size: 13px; }",
@@ -102,7 +102,7 @@ def look_css(L):
     c = f"time-{L['id']}"
     sel = SELECTED.replace("{c}", c)
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: 8px; --_or: 6px; {L['vars']} position: relative; display: inline-grid; gap: 6px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_row: 36px; --_h: 40px; --_fr: 10px; --_or: 8px; {L['vars']} position: relative; display: inline-grid; gap: 8px; width: 232px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}--range {{ width: 320px; max-width: 100%; }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__control {{ display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline: calc(12px * var(--_k)); border-radius: var(--_fr); cursor: text; transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
@@ -114,7 +114,7 @@ def look_css(L):
         f".{c}__field:disabled {{ cursor: not-allowed; -webkit-text-fill-color: currentColor; }}",
         f".{c}__dash {{ flex: none; color: var(--muted, #666e7b); }}",
         # the zone is text, not decoration: the fields point at it with aria-describedby
-        f".{c}__zone {{ flex: none; padding: 1px 6px; border-radius: 4px; color: {META}; font-size: 12px; line-height: 16px; white-space: nowrap; unicode-bidi: isolate; }}",
+        f".{c}__zone {{ flex: none; padding: 2px 8px; border-radius: 6px; color: {META}; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; unicode-bidi: isolate; }}",
         f".{c}:dir(rtl) .{c}__zone {{ direction: ltr; }}",
         f".{c}__msg {{ display: flex; gap: 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
         f".{c}__msg svg {{ flex: none; width: 14px; height: 14px; margin-top: 1px; }}",
@@ -133,7 +133,7 @@ def look_css(L):
         f".{c}--range .{c}__pop {{ min-width: 220px; }}",
         f'.{c}--range:has(.{c}__dash ~ .{c}__field[aria-expanded="true"]) .{c}__pop {{ inset-inline: auto 0; }}',
         f".{c}__list {{ position: relative; display: grid; gap: 1px; max-height: calc(var(--_row) * 6.5 * var(--_k)); margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; }}",
-        f".{c}__option {{ display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_row) * var(--_k)); padding-inline: calc(8px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_or); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }}",
+        f".{c}__option {{ display: flex; align-items: center; gap: calc(8px * var(--_k)); box-sizing: border-box; min-height: calc(var(--_row) * var(--_k)); padding-inline: calc(10px * var(--_k)) calc(12px * var(--_k)); border-radius: var(--_or); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }}",
         f".{c}__check {{ flex: none; visibility: hidden; }}",
         f'.{c}__option:not([aria-selected="true"]):not([aria-disabled="true"]):hover {{ background: var(--bg-2, #f4f5f7); }}',
         f'.{c}__option:not([aria-disabled="true"]):active {{ background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }}',

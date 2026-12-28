@@ -72,7 +72,7 @@ LOOKS = [
          chart=TOP_DOWN + [
              ":is(.{c}__tree, .{c}__reports--row) > .{c}__node > .{c}__card { padding: 0; border-color: var(--_ln); background: var(--_bg); }",
              ":is(.{c}__tree, .{c}__reports--row) > .{c}__node > .{c}__card > .{c}__person { padding: 8px; } :is(.{c}__tree, .{c}__reports--row) > .{c}__node > .{c}__card > .{c}__also { padding: 0 8px 8px; }",
-             ":is(.{c}__tree, .{c}__reports--row) > .{c}__node > .{c}__card > .{c}__count { justify-content: space-between; padding: 0 8px; border-block-start: 1px solid var(--line, #e5e7eb); border-radius: 0 0 7px 7px; text-align: start; }",
+             ":is(.{c}__tree, .{c}__reports--row) > .{c}__node > .{c}__card > .{c}__count { justify-content: space-between; padding: 0 8px; border-block-start: 1px solid var(--line, #e5e7eb); border-radius: 0 0 9px 9px; text-align: start; }",
              ".{c}__reports--row > .{c}__node > .{c}__card--vacant { border-style: dashed; } .{c}__role { font-size: 12px; line-height: 16px; }",
              ".{c}__reports:not(.{c}__reports--row) { --_mid: 17px; } .{c}__reports:not(.{c}__reports--row) .{c}__avatar { display: none; } .{c}__reports:not(.{c}__reports--row) .{c}__also { padding: 0; }",
              # a folded branch leaves the edge of a second card behind its manager
@@ -98,7 +98,7 @@ LOOKS = [
          root="--_mut: " + _ON2 + "; --_gap: 6px; --_av: 28px; --_cp: 6px 8px; --_cr: 12px; --_avr: 8px;",
          rules=[".{c}__reports { padding: 0; } .{c}__tree > .{c}__node > .{c}__reports { gap: calc(10px * var(--_k)); margin-block-start: calc(12px * var(--_k)); }",
                 ".{c}__tree > .{c}__node > .{c}__card { padding: 0; } .{c}__tree > .{c}__node > .{c}__card .{c}__name { font-size: 16px; line-height: 22px; }",
-                ".{c}__reports > .{c}__node { padding: 6px; border: 1px solid transparent; border-radius: 16px; background: var(--bg-2, #f4f5f7); }",
+                ".{c}__reports > .{c}__node { padding: 8px; border: 1px solid transparent; border-radius: 16px; background: var(--bg-2, #f4f5f7); }",
                 # one surface per level, light on dark and back again
                 ".{c}__reports .{c}__reports > .{c}__node { padding: 0; border-radius: 12px; background: var(--bg, #ffffff); } .{c}__reports .{c}__reports > .{c}__node:has(> .{c}__reports) { padding: 6px; }",
                 ".{c}__reports .{c}__reports .{c}__reports > .{c}__node { background: var(--bg-2, #f4f5f7); } .{c}__reports .{c}__reports .{c}__reports .{c}__reports > .{c}__node { background: var(--bg, #ffffff); }",
@@ -113,7 +113,7 @@ LOOKS = [
          note="No lines at all: a team is a panel with its lead at the top and its people as cards inside, so who belongs where is said by what contains what. The panels share the row and wrap, so nothing ever scrolls sideways. For a team page or an intranet home."),
     dict(id="night", name="Night circles", family="Dark", region=True, lines=True, bp=400,
          root=("--_bg: #14161b; --_fg: #f4f5f7; --_mut: #b6bbc6; --_ln: #757c8a; --_sel: transparent; --_ring: #ffffff; --_in: 36px; --_x: 15px; --_mid: 22px; --_av: 28px; --_lr: 10px; --_cw: clamp(120px, " + _THIRD + ", 172px); "
-               "padding: calc(20px * var(--_k)) 16px; border: 1px solid transparent; border-radius: 20px; background: var(--_bg);"),
+               "padding: calc(20px * var(--_k)) 20px; border: 1px solid transparent; border-radius: 20px; background: var(--_bg);"),
          rules=[".{c}__avatar { border-color: #8d93a0; color: #f4f5f7; } .{c}__person[href]:hover .{c}__avatar { border-color: #f4f5f7; }",
                 ".{c}__person[aria-current=\"true\"] .{c}__avatar { border-color: #f4f5f7; background: #f4f5f7; color: #14161b; } .{c}__person[aria-current=\"true\"] .{c}__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }"],
          chart=TOP_DOWN + [
@@ -158,9 +158,9 @@ FOCUS = "outline: 2px solid var(--_ring); outline-offset: 2px;"
 # every look and every pattern starts from these rules; {c} = the block, {root} = the look's own root declarations
 BASE_CSS = [
     ".{c} { --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_ln: color-mix(in srgb, var(--fg, #111318) 52%, var(--bg, #ffffff)); --_lw: 1px; --_lr: 0px; "
-    "--_sel: var(--_fg); --_ring: var(--accent, #2f62e8); --_in: 28px; --_x: 14px; --_mid: 22px; --_gap: 6px; --_av: 28px; --_avr: 50%; --_cp: 0px; --_cr: 8px; "
+    "--_sel: var(--_fg); --_ring: var(--accent, #2f62e8); --_in: 28px; --_x: 14px; --_mid: 22px; --_gap: 6px; --_av: 28px; --_avr: 50%; --_cp: 0px; --_cr: 10px; "
     "container-type: inline-size; position: relative; box-sizing: border-box; inline-size: 100%; max-inline-size: var(--_max, none); margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {root} }",
-    ".{c}__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 calc(14px * var(--_k)); } .{c}__title { margin: 0; color: inherit; font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } "
+    ".{c}__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 calc(14px * var(--_k)); } .{c}__title { margin: 0; color: inherit; font-size: 17px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__sub, .{c}__load { margin: 0; color: var(--_mut); font-size: 13px; line-height: 20px; }",
     # the indented list: what a narrow container and paper get
     ".{c}__tree, .{c}__reports { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--_gap) * var(--_k)); margin: 0; padding: 0; list-style: none; }",
@@ -171,7 +171,7 @@ BASE_CSS = [
     ".{c}__person { grid-area: person; display: flex; align-items: flex-start; gap: 8px; box-sizing: border-box; min-inline-size: 0; min-block-size: 40px; padding-block: 2px; border-radius: 6px; color: inherit; text-decoration: none; }",
     ".{c}__avatar { flex: none; display: grid; place-content: center; box-sizing: border-box; inline-size: var(--_av); block-size: var(--_av); margin-block-start: calc(19px - var(--_av) / 2); border: 1px solid var(--_ln); border-radius: var(--_avr); font-size: 11px; font-weight: 600; line-height: 1; } "
     ".{c}__card--vacant .{c}__avatar { border-style: dashed; }",
-    ".{c}__who { flex: 1 1 auto; min-inline-size: 0; max-inline-size: 100%; } .{c}__name, .{c}__role { display: block; overflow-wrap: anywhere; } .{c}__name { font-weight: 600; } .{c}__role { color: var(--_mut); font-size: 13px; line-height: 18px; }",
+    ".{c}__who { flex: 1 1 auto; min-inline-size: 0; max-inline-size: 100%; } .{c}__name, .{c}__role { display: block; overflow-wrap: anywhere; } .{c}__name { font-weight: 600; letter-spacing: -.005em; } .{c}__role { color: var(--_mut); font-size: 13px; line-height: 18px; }",
     # long words in a job title break with a hyphen where the browser knows the language, and anywhere otherwise
     "@supports (hyphenate-limit-chars: 12 4 4) { .{c}__role { hyphens: auto; hyphenate-limit-chars: 12 4 4; } }",
     ".{c}__person[href]:hover .{c}__name { text-decoration: underline; text-underline-offset: 3px; }",

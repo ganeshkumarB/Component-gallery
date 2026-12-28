@@ -43,7 +43,7 @@ LOCK = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill
 RING = "box-shadow: inset 0 0 0 1px var(--muted, #666e7b);"
 LOOKS = [
     dict(id="card", name="Card", family="Card", vars="", rules=[
-        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: var(--_r); background: var(--bg, #fff); }",
+        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: var(--_r); background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__step + .{c}__step { border-top: 1px solid var(--line, #e5e7eb); }"],
      note="The reference: a bordered card with the count over a slim bar and rings that fill with a tick, the steps split by hairlines. For a dashboard's first screen or a Help panel."),
     dict(id="rail", name="Rail", family="Minimal", vars="--_pad: 0px; --_ms: 18px;", rules=[
@@ -55,7 +55,7 @@ LOOKS = [
         '.{c}__step[data-state="done"]:not(:last-child)::before { background: var(--_ok); }',
         "@media (forced-colors: active) { .{c}__step:not(:last-child)::before { background: CanvasText; } }"],
      note="No frame at all: the marks sit on a thin rail that fills in as steps are finished. It lies straight on the page, for a welcome screen or a settings page with room."),
-    dict(id="rows", name="Compact rows", family="Dense", vars="--_r: 6px; --_pad: 12px; --_ms: 16px; --_mr: 4px; --_bh: 4px; --_th: 36px; --_tp: 8px;", rules=[
+    dict(id="rows", name="Compact rows", family="Dense", vars="--_r: 8px; --_pad: 14px; --_ms: 16px; --_mr: 4px; --_bh: 4px; --_th: 36px; --_tp: 8px;", rules=[
         ".{c} { gap: calc(8px * var(--_k)); border: 1px solid var(--muted, #666e7b); border-radius: var(--_r); background: var(--bg, #fff); font-size: 13px; line-height: 20px; }",
         ".{c}__title { font-size: 14px; line-height: 20px; }",
         ".{c}__step { border-top: 1px solid var(--line, #e5e7eb); }",
@@ -64,20 +64,20 @@ LOOKS = [
         '.{c}__step[data-state="done"] .{c}__mark::after { width: 8px; height: 4px; }'],
      note="36px rows with square marks, a 4px bar and the status in small capitals: a tight list for sidebars, admin consoles and dense tools. Rows grow to 44px on touch screens."),
     dict(id="tiles", name="Step tiles", family="Boxed", vars="--_pad: 0px; --_gap: 6px; --_bh: 10px;", rules=[
-        ".{c}__steps { margin-inline: 0; } .{c}__toggle { padding-inline: 12px; border-radius: 10px; } .{c}__panel { padding-inline: 42px 12px; }",
-        ".{c}__step { border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
+        ".{c}__steps { margin-inline: 0; } .{c}__toggle { padding-inline: 14px; border-radius: 12px; } .{c}__panel { padding-inline: 44px 14px; }",
+        ".{c}__step { border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
         ".{c}[data-ug-ready] .{c}__toggle:hover { background: transparent; " + RING + " }",
         '.{c}__step:has(.{c}__toggle[aria-expanded="true"]) { background: var(--bg, #fff); ' + RING + " }",
         "@media (forced-colors: active) { .{c}__step { border: 1px solid CanvasText; } }"],
      note="Each step is its own soft tile and the open one lifts onto the page with an outline, under a thick bar. For onboarding pages and empty workspaces where the list is the main thing."),
     dict(id="banner", name="Accent header", family="Filled", vars="--_pad: 0px; --_ring: var(--on-accent, #fff);", rules=[
         ".{c} { gap: 0; overflow: hidden; border: 1px solid var(--line, #e5e7eb); border-radius: var(--_r); background: var(--bg, #fff); }",
-        ".{c}__head, .{c}__progress { padding: calc(14px * var(--_k)) 16px 0; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
-        ".{c}__progress { padding-block: calc(8px * var(--_k)) calc(14px * var(--_k)); } .{c}__count { color: var(--on-accent, #fff); }",
+        ".{c}__head, .{c}__progress { padding: calc(16px * var(--_k)) 20px 0; background: var(--accent, #2f62e8); color: var(--on-accent, #fff); }",
+        ".{c}__progress { padding-block: calc(8px * var(--_k)) calc(16px * var(--_k)); } .{c}__count { color: var(--on-accent, #fff); }",
         ".{c}__bar { background: color-mix(in srgb, var(--on-accent, #fff) 30%, var(--accent, #2f62e8)); box-shadow: inset 0 0 0 1px var(--on-accent, #fff); } .{c}__fill { background: var(--on-accent, #fff); }",
         ".{c}__fold { border-color: var(--on-accent, #fff); color: var(--on-accent, #fff); }",
         ".{c}__fold:hover { border-color: var(--on-accent, #fff); background: color-mix(in srgb, var(--on-accent, #fff) 18%, var(--accent, #2f62e8)); }",
-        ".{c}__body, .{c}__gone { padding: calc(12px * var(--_k)) 16px calc(16px * var(--_k)); } .{c}__head:not(:has(+ .{c}__progress)) { padding-block-end: calc(14px * var(--_k)); }"],
+        ".{c}__body, .{c}__gone { padding: calc(12px * var(--_k)) 20px calc(20px * var(--_k)); } .{c}__head:not(:has(+ .{c}__progress)) { padding-block-end: calc(16px * var(--_k)); }"],
      note="The title and the progress sit on a band in the accent colour, with the steps on the page colour below. It draws the eye once, so use it where setup is the first thing to do."),
     dict(id="brutalist", name="Brutalist", family="Playful", vars="--_r: 0px; --_mr: 0px; --_bh: 12px;", rules=[
         ".{c} { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); box-shadow: 4px 4px 0 var(--fg, #111318); }",
@@ -97,19 +97,19 @@ def look_css(L):
     quiet = f".{c}__skip, .{c}__fold, .{c}__dismiss, .{c}__restore"
     done = f'.{c}__step[data-state="done"]'
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_r: 12px; --_pad: 16px; --_gap: 0px; --_ms: 20px; --_mr: 50%; --_bh: 6px; --_th: 44px; --_tp: 11px; --_ok: var(--success, #067647); --_ring: var(--accent, #2f62e8); {L['vars']} "
-        f"position: relative; box-sizing: border-box; display: grid; gap: calc(12px * var(--_k)); width: 340px; max-width: 100%; padding: calc(var(--_pad) * var(--_k)) var(--_pad); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_r: 16px; --_pad: 20px; --_gap: 0px; --_ms: 20px; --_mr: 50%; --_bh: 6px; --_th: 44px; --_tp: 11px; --_ok: var(--success, #067647); --_ring: var(--accent, #2f62e8); {L['vars']} "
+        f"position: relative; box-sizing: border-box; display: grid; gap: calc(16px * var(--_k)); width: 340px; max-width: 100%; padding: calc(var(--_pad) * var(--_k)) var(--_pad); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }}",
-        f".{c}__title {{ flex: 1 1 8em; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }}",
+        f".{c}__title {{ flex: 1 1 8em; min-width: 0; margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         # progress: the count in words first, the bar repeats it and is hidden from screen readers
-        f".{c}__progress {{ display: grid; gap: 6px; }} .{c}__count {{ margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }}",
+        f".{c}__progress {{ display: grid; gap: 8px; }} .{c}__count {{ margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }}",
         f".{c}__bar {{ box-sizing: border-box; height: var(--_bh); overflow: hidden; border-radius: 999px; background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); }}",
         f".{c}__fill {{ display: block; width: calc(var(--_p, 0) * 1%); height: 100%; background: var(--_ok); transition: width .25s; }}",
         f".{c}__body {{ display: grid; gap: calc(12px * var(--_k)); }}",
         # the steps: an ordered list; eight or more scroll inside the list, so the card keeps its height
         f".{c}__steps {{ position: relative; display: grid; gap: var(--_gap); margin: 0 -8px; padding: 0; list-style: none; }}",
         f".{c}__steps:has(> :nth-child(8)) {{ max-height: 336px; overflow-y: auto; }}",
-        f".{c}__toggle {{ display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; width: 100%; min-height: calc(var(--_th) * var(--_k)); margin: 0; padding: calc(var(--_tp) * var(--_k)) 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: start; }}",
+        f".{c}__toggle {{ display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; width: 100%; min-height: calc(var(--_th) * var(--_k)); margin: 0; padding: calc(var(--_tp) * var(--_k)) 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: start; }}",
         f".{c}[data-ug-ready] .{c}__toggle {{ cursor: pointer; }}",
         f".{c}[data-ug-ready] .{c}__toggle:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}[data-ug-ready] .{c}__toggle:active {{ background: var(--bg-2, #f4f5f7); box-shadow: inset 0 0 0 1px var(--muted, #666e7b); }}",
@@ -127,7 +127,7 @@ def look_css(L):
         f'.{c}__toggle[aria-expanded="true"] .{c}__name {{ font-weight: 600; }} {done} .{c}__name {{ color: var(--muted, #666e7b); }}',
         f".{c}__tag {{ display: inline-block; margin-inline-start: 4px; padding: 0 6px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; color: var(--muted, #666e7b); font-size: 11px; font-weight: 500; line-height: 16px; vertical-align: 1px; }}",
         f".{c}__why {{ display: block; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }}",
-        f".{c}__status {{ flex: none; color: var(--muted, #666e7b); font-size: 12px; white-space: nowrap; }} {done} .{c}__status {{ color: var(--_ok); font-weight: 600; }}",
+        f".{c}__status {{ flex: none; color: var(--muted, #666e7b); font-size: 12px; white-space: nowrap; }} {done} .{c}__status {{ padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--_ok) 12%, transparent); color: color-mix(in srgb, var(--_ok) 85%, var(--fg, #111318)); font-weight: 600; line-height: 20px; }}",
         # the open step: one sentence and its action; a finished step keeps the sentence and drops the action
         f".{c}__panel {{ display: grid; gap: calc(10px * var(--_k)); padding: 0 8px calc(14px * var(--_k)); padding-inline-start: 38px; }}",
         f".{c}__panel[hidden], .{c}__body[hidden], .{c}__steps[hidden], .{c}__head[hidden], .{c}__progress[hidden], .{c}__fold[hidden], .{c}__skip[hidden], .{c}__foot[hidden], .{c}__complete[hidden], .{c}__gone[hidden], .{c}__why[hidden] {{ display: none; }}",

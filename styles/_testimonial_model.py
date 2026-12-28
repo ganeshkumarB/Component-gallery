@@ -46,7 +46,7 @@ _QUOTE_MARK = ('.{c}__quote::before { content: "\\201C"; content: "\\201C" / "";
                'font-family: Georgia, "Times New Roman", serif; font-size: %s; font-weight: 700; line-height: 1; }')
 LOOKS = [
     dict(id="classic", name="Classic", family="Classic",
-         vars="--_sh: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06));",
+         vars="--_sh: 0 1px 2px rgba(16, 24, 40, .04);",
          feat="--_bd: var(--accent, #2f62e8); --_bw: 2px; --_sh: var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10)); --_qs: 18px; --_ql: 27px; --_qw: 500;",
          extra=[_QUOTE_MARK % ("22px", "44px")],
          note="A white card with a quiet edge, a small accent quote mark and the person at the bottom. The featured card gets a 2px accent edge and larger type. The reference card for a customers page or a grid of quotes."),
@@ -59,8 +59,8 @@ LOOKS = [
     dict(id="bubble", name="Speech bubble", family="Bubble",
          vars="--_bg: transparent; --_bd: transparent; --_bw: 0px; --_pad: 0px; --_bub: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #ffffff)); --_bubfg: var(--fg, #111318);",
          feat="--_bub: var(--accent, #2f62e8); --_bubfg: var(--on-accent, #ffffff); --_qs: 17px; --_ql: 26px; --_qw: 500;",
-         extra=[".{c}__quote { padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border: 1px solid transparent; border-radius: 16px; border-end-start-radius: 4px; background: var(--_bub); color: var(--_bubfg); }",
-                '.{c}__quote::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 12px; border: 8px solid transparent; border-block-start-color: var(--_bub); }',
+         extra=[".{c}__quote { padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border: 1px solid transparent; border-radius: 16px; border-end-start-radius: 4px; background: var(--_bub); color: var(--_bubfg); }",
+                '.{c}__quote::after { content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 16px; border: 8px solid transparent; border-block-start-color: var(--_bub); }',
                 ".{c}__toggle:focus-visible { outline-color: currentColor; }"],
          forced=".{c}__quote { border-color: CanvasText; } .{c}--featured .{c}__quote { border: 3px solid Highlight; } .{c}__quote::after { display: none; }",
          note="The quote sits in a tinted bubble whose tail points at the person below it, so it reads as speech. The featured bubble is filled with the accent. For sign-up pages, chats and community pages."),
@@ -91,7 +91,7 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Minimal", "Bubble", "Serif", "Inverted", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; --_sh: none; --_pad: 20px; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 16px; --_sh: none; --_pad: 24px; "
         "--_qs: 16px; --_ql: 24px; --_qw: 400; --_star: var(--_fg); --_ring: var(--accent, #2f62e8); --_ar: 50%; "
         "--_avbg: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #ffffff)); --_avfg: color-mix(in srgb, var(--accent, #2f62e8) 78%, var(--fg, #111318));")
 
@@ -102,7 +102,7 @@ def look_css(L):
     link = ("display: inline-flex; align-items: center; min-height: 24px; border-radius: 2px; color: inherit; font-family: inherit; font-size: 13px; font-weight: 600; "
             "line-height: 20px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .15s;")
     lines = [
-        f".{c} {{ --_k: var(--density, 1); {_DEF} {L['vars']} position: relative; display: flex; flex-direction: column; gap: calc(14px * var(--_k)); "
+        f".{c} {{ --_k: var(--density, 1); {_DEF} {L['vars']} position: relative; display: flex; flex-direction: column; gap: calc(16px * var(--_k)); "
         f"box-sizing: border-box; width: 100%; max-width: 360px; margin: 0; padding: calc(var(--_pad) * var(--_k)); border: var(--_bw) solid var(--_bd); border-radius: var(--_r); "
         f"background: var(--_bg); color: var(--_fg); box-shadow: var(--_sh); font-size: 14px; line-height: 20px; text-align: start; }}",
         f".{c}--featured {{ {L['feat']} }}",
@@ -123,7 +123,7 @@ def look_css(L):
         f".{c}__by {{ display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: calc(8px * var(--_k)) calc(12px * var(--_k)); margin-block-start: auto; }}",
         f".{c}__avatar {{ display: grid; place-items: center; box-sizing: border-box; width: calc(40px * var(--_k)); height: calc(40px * var(--_k)); border-radius: var(--_ar); background: var(--_avbg); color: var(--_avfg); font-size: 14px; font-weight: 600; line-height: 1; }}",
         f".{c}__who {{ display: grid; min-width: 0; }} .{c}__who:first-child {{ grid-column: 1 / -1; }}",
-        f".{c}__name {{ font-weight: 600; overflow-wrap: anywhere; }}",
+        f".{c}__name {{ font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         f".{c}__meta {{ color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__source {{ grid-column: 1 / -1; justify-self: start; {link} }}",
         f".{c}__source:hover, .{c}__toggle:hover {{ text-decoration-thickness: 2px; }}",

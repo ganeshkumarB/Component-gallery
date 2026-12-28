@@ -20,7 +20,7 @@ COMPONENT = dict(
 
 LOOK_STYLES = [
     dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "kpi"],
-         html=MODEL.render(L, {}, f"mrr-{L['id']}"), css=MODEL.look_css(L), note=L["note"], look=True)
+         html=MODEL.render(L, {"spark": True}, f"mrr-{L['id']}"), css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]
 

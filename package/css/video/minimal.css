@@ -1,10 +1,10 @@
 /* Kalai Kit · Video players · Minimal · https://gallery.ganeshuxcraft.in/video/#look-minimal */
-.vid-minimal { --_k: var(--density, 1); --_w: 560px; --_r: calc(12px * var(--rounding, 1)); --_ink: #ffffff; --_dim: #ffffff; --_inv: #111318; --_soft: rgba(255, 255, 255, .22); --_off: color-mix(in srgb, var(--_ink) 50%, transparent); --_on: var(--_ink); --_ring: #ffffff; --_pop: #1c1f25; --_page: #000000; --_th: 3px; --_cue: 100px; --_to: to right; --_chip: rgba(13, 14, 18, .72); position: relative; container-type: inline-size; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); width: var(--_w); max-width: 100%; margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
+.vid-minimal { --_k: var(--density, 1); --_w: 560px; --_r: calc(16px * var(--rounding, 1)); --_ink: #ffffff; --_dim: #ffffff; --_inv: #111318; --_soft: rgba(255, 255, 255, .22); --_off: color-mix(in srgb, var(--_ink) 50%, transparent); --_on: var(--_ink); --_ring: #ffffff; --_pop: #1c1f25; --_page: #000000; --_th: 3px; --_cue: 100px; --_to: to right; --_chip: rgba(13, 14, 18, .72); position: relative; container-type: inline-size; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); width: var(--_w); max-width: 100%; margin: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }
 .vid-minimal:dir(rtl) { --_to: to left; }
 .vid-minimal__frame { position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 16 / 9; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }
 .vid-minimal__poster, .vid-minimal__media { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vid-minimal__cue, .vid-minimal__wait, .vid-minimal__fail { grid-area: 1 / 1; z-index: 1; margin: 0; }
-.vid-minimal__cue { align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: calc(4px * var(--rounding, 1)); background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }
+.vid-minimal__cue { align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: calc(6px * var(--rounding, 1)); background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }
 .vid-minimal__wait { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; font-size: 13px; } .vid-minimal__wait::before { content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: vid-minimal-spin .8s linear infinite; }
 @keyframes vid-minimal-spin { to { rotate: 1turn; } }
 .vid-minimal__fail { display: grid; justify-items: center; gap: calc(10px * var(--_k)); padding: 16px; font-size: 13px; line-height: 18px; text-align: center; } .vid-minimal__error { max-width: 34ch; margin: 0; }
@@ -13,7 +13,7 @@
 .vid-minimal__retry:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .vid-minimal[data-state="error"] .vid-minimal__poster { opacity: .2; } .vid-minimal[data-state="error"] .vid-minimal__bar { opacity: .5; }
 .vid-minimal__bar[hidden], .vid-minimal__cue[hidden], .vid-minimal__wait[hidden], .vid-minimal__fail[hidden], .vid-minimal__btn[hidden], .vid-minimal__ico[hidden] { display: none; }
-.vid-minimal__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.vid-minimal__bar { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(8px * var(--_k)) calc(12px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }
 .vid-minimal__play, .vid-minimal__btn { flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: calc(8px * var(--rounding, 1)); background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
 .vid-minimal__play:hover, .vid-minimal__btn:hover { background: var(--_soft); }
 .vid-minimal__play:active, .vid-minimal__btn:active { translate: 0 1px; }
@@ -27,7 +27,7 @@
 .vid-minimal__vol, .vid-minimal__opts { flex: none; display: flex; align-items: center; gap: calc(2px * var(--_k)); min-width: 0; } .vid-minimal__vol { margin-inline-start: auto; }
 .vid-minimal__speed { box-sizing: border-box; height: calc(36px * var(--_k)); margin: 0; padding: 0 6px; border: 1px solid var(--_off); border-radius: calc(8px * var(--rounding, 1)); background-color: transparent; color: inherit; font: inherit; cursor: pointer; } .vid-minimal__speed option { background-color: var(--_pop); color: var(--_ink); }
 .vid-minimal__speed:hover { border-color: var(--_ink); }
-.vid-minimal__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-block-start: calc(10px * var(--_k)); overflow-wrap: anywhere; } .vid-minimal__name { font-weight: 600; } .vid-minimal__meta { color: var(--muted, #666e7b); font-size: 13px; }
+.vid-minimal__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-block-start: calc(12px * var(--_k)); overflow-wrap: anywhere; } .vid-minimal__name { font-weight: 600; letter-spacing: -.01em; } .vid-minimal__meta { color: var(--muted, #666e7b); font-size: 13px; }
 .vid-minimal__live { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vid-minimal:fullscreen { --_r: 0px; grid-template-rows: minmax(0, 1fr); background: var(--_page); } .vid-minimal:fullscreen .vid-minimal__frame { aspect-ratio: auto; } .vid-minimal:fullscreen .vid-minimal__title { display: none; }
 .vid-minimal__frame, .vid-minimal__bar { grid-area: 1 / 1; }

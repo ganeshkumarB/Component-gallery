@@ -54,7 +54,7 @@ def look_css(L):
     lines = [
         f".{c} {{ --_fill: #2f62e8; --_track: #e5e7eb; --_h: 6px; --_w: 3px; --_d: 24px; --_r: 999px; color: var(--fg, #111318); font-size: 13px; line-height: 1.4; }}",
         # the bar: label and value above, the track (and Cancel) in the middle, the status line under it
-        f'.{c}--bar {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text text" "track cancel" "status status"; align-items: center; gap: 6px 12px; box-sizing: border-box; width: 100%; max-width: 420px; }}',
+        f'.{c}--bar {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text text" "track cancel" "status status"; align-items: center; gap: 8px 12px; box-sizing: border-box; width: 100%; max-width: 420px; }}',
         f".{c}--bar .{c}__text {{ grid-area: text; display: flex; gap: 12px; justify-content: space-between; align-items: baseline; min-width: 0; }}",
         f".{c}--bar .{c}__track {{ grid-area: track; position: relative; display: block; height: calc(var(--_h) * var(--_k, 1)); overflow: hidden; border-radius: var(--_r); background: var(--_track); }}",
         f".{c}__fill {{ position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--_v, 0) * 1%); border-radius: inherit; background: var(--_fill); transition: width .3s ease; }}",
@@ -66,10 +66,10 @@ def look_css(L):
         f".{c}--spinner .{c}__text {{ display: inline-flex; gap: 8px; min-width: 0; }}",
         f".{c}--spinner .{c}__status {{ flex-basis: 100%; }}",
         f".{c}--spinner .{c}__status:empty {{ display: contents; }}",
-        f".{c}__label {{ min-width: 0; overflow-wrap: anywhere; }}",
-        f".{c}__value {{ flex: none; color: var(--muted, #666e7b); font-variant-numeric: tabular-nums; }}",
+        f".{c}__label {{ min-width: 0; font-weight: 500; overflow-wrap: anywhere; }}",
+        f".{c}__value {{ flex: none; color: var(--muted, #666e7b); font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }}",
         f".{c}__status {{ color: var(--muted, #666e7b); font-size: 12px; }}",
-        f".{c}__cancel {{ height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 13px; line-height: 1; cursor: pointer; }}",
+        f".{c}__cancel {{ height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--fg, #111318); font: inherit; font-weight: 600; font-size: 13px; line-height: 1; cursor: pointer; }}",
         f".{c}__cancel:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__cancel:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 1px; }}",
         # indeterminate: a sliding segment on the bar, a turning arc on the spinner

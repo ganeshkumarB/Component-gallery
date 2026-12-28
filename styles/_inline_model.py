@@ -67,15 +67,15 @@ LOOKS = [
     dict(id="seamless", name="Seamless title", family="Seamless", rules=[
         ".{c} { --_h: calc(40px * var(--_k)); width: 360px; max-width: 100%; }",
         ".{c}__label { padding-inline: calc(8px * var(--_k)); }",
-        ".{c}__value { padding-inline: calc(8px * var(--_k)); border-radius: 6px; font-size: 20px; font-weight: 600; line-height: 28px; transition: background-color .15s; }",
+        ".{c}__value { padding-inline: calc(8px * var(--_k)); border-radius: 8px; font-size: 20px; font-weight: 650; line-height: 28px; letter-spacing: -.015em; transition: background-color .15s; }",
         ".{c}[data-open=\"value\"] .{c}__value:hover { background: var(--_bg2); }",
-        ".{c}__field { padding-inline: calc(8px * var(--_k) - 1px); font-size: 20px; font-weight: 600; line-height: 28px; }",
-        ".{c}--multi .{c}__value, .{c}--multi .{c}__field { font-size: 14px; font-weight: 400; line-height: 20px; }",
+        ".{c}__field { padding-inline: calc(8px * var(--_k) - 1px); font-size: 20px; font-weight: 650; line-height: 28px; letter-spacing: -.015em; }",
+        ".{c}--multi .{c}__value, .{c}--multi .{c}__field { font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; }",
         ".{c}__hint, .{c}__msg, .{c}__status, .{c}__reason { padding-inline: calc(8px * var(--_k)); }",
         ".{c}__actions { margin-inline-start: auto; }"],
      note="For the record's own name at the top of its page: the value is set like a heading and the field keeps the same type and padding, so nothing jumps when editing starts. Clicking the value opens it, so keep it to one per page."),
     dict(id="settings", name="Settings row", family="Surface", word=True, rules=[
-        ".{c} { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12px * var(--_k)); row-gap: calc(2px * var(--_k)); width: 440px; max-width: 100%; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 1px solid var(--_line); border-radius: 10px; background: var(--_bg); }",
+        ".{c} { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(12px * var(--_k)); row-gap: calc(2px * var(--_k)); width: 440px; max-width: 100%; padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border: 1px solid var(--_line); border-radius: 14px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__label { grid-column: 1; color: var(--_fg); font-size: 13px; font-weight: 600; line-height: 18px; }",
         ".{c}__view { display: contents; }",
         ".{c}__value { grid-column: 1; padding-block: 0; color: var(--_muted); }",
@@ -113,7 +113,7 @@ def look_css(L):
     c = f"ie-{L['id']}"
     sr_only = "position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--_muted); --_ring: var(--_accent); --_r: 6px; --_h: calc(36px * var(--_k)); position: relative; box-sizing: border-box; display: grid; gap: calc(4px * var(--_k)); width: 320px; max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; }}",
+        f".{c} {{ --_k: var(--density, 1); --_bg: var(--bg, #ffffff); --_bg2: var(--bg-2, #f4f5f7); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_accent: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_danger: var(--danger, #b42318); --_success: var(--success, #067647); --_warn: var(--warning, #b54708); --_edge: var(--_muted); --_ring: var(--_accent); --_r: 8px; --_h: calc(36px * var(--_k)); position: relative; box-sizing: border-box; display: grid; gap: calc(4px * var(--_k)); width: 320px; max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; }}",
         f".{c}--compact {{ --_k: calc(.85 * var(--density, 1)); }}",
         f".{c}__label {{ justify-self: start; color: var(--_muted); font-size: 12px; font-weight: 500; line-height: 16px; overflow-wrap: anywhere; }}",
         # view: the value and its Edit button (or the lock)
@@ -142,7 +142,7 @@ def look_css(L):
         f".{c}__field[readonly] {{ background: var(--_bg2); color: var(--_muted); cursor: progress; }}",
         f".{c}__field:disabled {{ background: var(--_bg2); color: var(--_muted); cursor: not-allowed; }}",
         f".{c}__actions {{ display: flex; flex-wrap: wrap; gap: calc(6px * var(--_k)); }}",
-        f".{c}__btn {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); min-height: var(--_h); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }}",
+        f".{c}__btn {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--_h); min-height: var(--_h); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_edge); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .1s; }}",
         f".{c}__btn--icon {{ padding: 0; }}",
         f".{c}__btn:hover:not([aria-disabled=\"true\"]) {{ background: var(--_bg2); }}",
         f".{c}__btn:active:not([aria-disabled=\"true\"]) {{ transform: translateY(1px); }}",

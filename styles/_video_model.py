@@ -66,7 +66,7 @@ def ico(c, name, hidden=False):
 # the captions sit above the bottom of the picture. rules: the look's own CSS, {c} = the look. forced: more rules
 # for forced colours. Looks whose controls sit on the picture use fixed light inks on fixed dark fills (rule R1);
 # looks whose controls sit on the page read the theme tokens.
-_VARS = dict(k="var(--density, 1)", w="560px", r="12px", ink="var(--fg, #111318)", dim="var(--muted, #666e7b)", inv="var(--bg, #ffffff)",
+_VARS = dict(k="var(--density, 1)", w="560px", r="16px", ink="var(--fg, #111318)", dim="var(--muted, #666e7b)", inv="var(--bg, #ffffff)",
              soft="color-mix(in srgb, var(--_ink) 12%, transparent)", off="color-mix(in srgb, var(--_ink) 50%, transparent)", on="var(--_ink)",
              ring="var(--accent, #2f62e8)", pop="var(--bg, #ffffff)", page="var(--bg, #ffffff)", th="4px", cue="12px", to="to right")
 _ON_DARK = dict(ink="#ffffff", dim="#c9ced6", inv="#111318", ring="#ffffff", pop="#1c1f25", page="#000000")
@@ -100,9 +100,9 @@ LOOKS = [
                 _IDLE],
          forced=".{c}__time, .{c}__vol, .{c}__opts { border: 1px solid CanvasText; }",
          note="One large Play button in the middle of the picture and a thin progress line in a strip along its bottom edge; the time and the other controls are small chips with their own dark backing, so they read on any frame. For product pages and landing pages."),
-    dict(id="card", name="Media card", family="Card", vars=dict(w="440px", r="10px", on="var(--accent, #2f62e8)"),
-         rules=[".{c} { gap: calc(12px * var(--_k)); padding: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); }",
-                ".{c}__title { order: 1; display: grid; gap: 2px; margin: 0; } .{c}__name { font-size: 16px; line-height: 22px; }",
+    dict(id="card", name="Media card", family="Card", vars=dict(w="440px", r="12px", on="var(--accent, #2f62e8)"),
+         rules=[".{c} { gap: calc(16px * var(--_k)); padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
+                ".{c}__title { order: 1; display: grid; gap: 4px; margin: 0; } .{c}__name { font-size: 16px; line-height: 22px; }",
                 '.{c}__bar { order: 2; gap: calc(6px * var(--_k)) 10px; padding: 0; } .{c}__bar::before { content: ""; order: 4; flex: 1 0 100%; }',
                 ".{c}__time { display: contents; } .{c}__sep { display: none; } .{c}__cur { order: 1; } .{c}__seek { order: 2; } .{c}__dur { order: 3; } .{c}__play { order: 5; } .{c}__vol { order: 6; } .{c}__opts { order: 7; }",
                 ".{c}__play { width: 44px; height: 44px; border-radius: 50%; background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }",
@@ -146,7 +146,7 @@ def look_css(L):
         f".{c}__frame {{ position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 16 / 9; border-radius: var(--_r); background-color: #14161a; color: #ffffff; }}",
         f".{c}__poster, .{c}__media {{ position: absolute; inset: 0; width: 100%; height: 100%; }}",
         f".{c}__cue, .{c}__wait, .{c}__fail {{ grid-area: 1 / 1; z-index: 1; margin: 0; }}",
-        f".{c}__cue {{ align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: 4px; background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }}",
+        f".{c}__cue {{ align-self: end; max-width: 86%; margin-block-end: var(--_cue); padding: 2px 8px; border-radius: 6px; background-color: rgba(0, 0, 0, .8); color: #ffffff; text-align: center; white-space: pre-line; }}",
         f".{c}__wait {{ display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background-color: rgba(0, 0, 0, .8); color: #ffffff; font-size: 13px; }} "
         f'.{c}__wait::before {{ content: ""; width: 14px; height: 14px; border: 2px solid rgba(255, 255, 255, .35); border-block-start-color: #ffffff; border-radius: 50%; animation: {c}-spin .8s linear infinite; }}',
         f"@keyframes {c}-spin {{ to {{ rotate: 1turn; }} }}",
@@ -158,7 +158,7 @@ def look_css(L):
         f'.{c}[data-state="error"] .{c}__poster {{ opacity: .2; }} .{c}[data-state="error"] .{c}__bar {{ opacity: .5; }}',
         f".{c}__bar[hidden], .{c}__cue[hidden], .{c}__wait[hidden], .{c}__fail[hidden], .{c}__btn[hidden], .{c}__ico[hidden] {{ display: none; }}",
         # the bar: real buttons, a native range and a native select; numbers that don't shift
-        f".{c}__bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(6px * var(--_k)) calc(8px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }}",
+        f".{c}__bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: calc(4px * var(--_k)) calc(8px * var(--_k)); min-width: 0; padding: calc(8px * var(--_k)) calc(12px * var(--_k)); color: var(--_ink); font-size: 13px; font-variant-numeric: tabular-nums; }}",
         f".{c}__play, .{c}__btn {{ flex: none; display: inline-grid; place-items: center; box-sizing: border-box; width: calc(36px * var(--_k)); height: calc(36px * var(--_k)); margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; transition: background-color .15s, box-shadow .15s; }}",
         f".{c}__play:hover, .{c}__btn:hover {{ background: var(--_soft); }}",
         f".{c}__play:active, .{c}__btn:active {{ translate: 0 1px; }}",
@@ -175,8 +175,8 @@ def look_css(L):
         f".{c}__speed {{ box-sizing: border-box; height: calc(36px * var(--_k)); margin: 0; padding: 0 6px; border: 1px solid var(--_off); border-radius: 8px; background-color: transparent; color: inherit; font: inherit; cursor: pointer; }} "
         f".{c}__speed option {{ background-color: var(--_pop); color: var(--_ink); }}",
         f".{c}__speed:hover {{ border-color: var(--_ink); }}",
-        f".{c}__title {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-block-start: calc(10px * var(--_k)); overflow-wrap: anywhere; }} "
-        f".{c}__name {{ font-weight: 600; }} .{c}__meta {{ color: var(--muted, #666e7b); font-size: 13px; }}",
+        f".{c}__title {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-block-start: calc(12px * var(--_k)); overflow-wrap: anywhere; }} "
+        f".{c}__name {{ font-weight: 600; letter-spacing: -.01em; }} .{c}__meta {{ color: var(--muted, #666e7b); font-size: 13px; }}",
         f".{c}__live {{ {_HIDE} }}",
         # full screen: the whole player, so the bar and the captions come along
         f".{c}:fullscreen {{ --_r: 0px; grid-template-rows: minmax(0, 1fr); background: var(--_page); }} .{c}:fullscreen .{c}__frame {{ aspect-ratio: auto; }} .{c}:fullscreen .{c}__title {{ display: none; }}",

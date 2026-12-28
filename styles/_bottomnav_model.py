@@ -64,9 +64,9 @@ LOOKS = [
      note="iOS-style: no shape behind the icon; the current icon fills in, thickens and turns bold in the accent, and a press dims the item. Feels native on iPhone."),
     dict(id="floating", name="Floating dock", family="Floating", rules=[
         ".{c} { padding: 0 calc(8px * var(--_k)) calc(12px * var(--_k) + var(--_inset, env(safe-area-inset-bottom, 0px))); background: transparent; }",
-        ".{c}__list { padding: calc(4px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bar); box-shadow: 0 8px 24px -8px rgb(16 24 40 / .28); }",
+        ".{c}__list { padding: calc(6px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 18px; background: var(--_bar); box-shadow: 0 8px 24px -8px rgb(16 24 40 / .28); }",
         ".{c} :is(.{c}__link, .{c}__action) { border-radius: 12px; }",
-        ".{c}__status { margin: 0 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }",
+        ".{c}__status { margin: 0 0 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; }",
         ".{c}__link:hover{L} { background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }",
         ".{c}__link:active{L} { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); color: var(--fg, #111318); }",  # FG-34: full ink on the pressed tint
         ".{c}__link[aria-current] { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
@@ -114,16 +114,16 @@ def look_css(L):
     T = f".{c} :is({A}, {B})"
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_g: 28px; --_bar: var(--bg, #ffffff); --_fab: var(--accent, #2f62e8); --_on-fab: var(--on-accent, #ffffff); position: sticky; bottom: 0; display: block; box-sizing: border-box; width: 100%; padding: 0 calc(4px * var(--_k)) var(--_inset, env(safe-area-inset-bottom, 0px)); background: var(--_bar); color: var(--fg, #111318); font-size: 12px; line-height: 14px; text-align: center; }}",
-        f".{c}__status {{ margin: 0 calc(-4px * var(--_k)); padding: calc(6px * var(--_k)) 12px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 12px; line-height: 16px; }}",
+        f".{c}__status {{ margin: 0 calc(-4px * var(--_k)); padding: calc(8px * var(--_k)) 16px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 12px; font-weight: 500; line-height: 16px; }}",
         f".{c}__list {{ display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }}",
         f".{c}__item {{ display: flex; flex: 1 1 72px; min-width: 0; max-width: 168px; }}",
-        f"{T} {{ position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; min-width: 0; min-height: max(48px, calc(56px * var(--_k))); margin: 0; padding: calc(6px * var(--_k)) 1px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, background-color .15s, opacity .15s; }}",
+        f"{T} {{ position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; gap: calc(4px * var(--_k)); box-sizing: border-box; min-width: 0; min-height: max(48px, calc(56px * var(--_k))); margin: 0; padding: calc(6px * var(--_k)) 1px; border: 0; border-radius: 12px; background: none; color: var(--muted, #666e7b); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color .15s, background-color .15s, opacity .15s; }}",
         f".{c}__glyph {{ display: grid; place-items: center; flex: none; width: 48px; max-width: 100%; height: var(--_g); border-radius: 999px; transition: background-color .15s; }}",
         f".{c}__icon {{ flex: none; width: 20px; height: 20px; }}",
         f".{c}__text {{ max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }}",
         f".{c}__text--long {{ font-size: 11px; line-height: 13px; letter-spacing: -.01em; }}",
         f"{A}[aria-current] {{ font-weight: 600; }}",
-        f".{c}__badge {{ position: absolute; top: calc(6px * var(--_k) - 4px); inset-inline-start: calc(50% + 4px); min-width: 20px; box-sizing: border-box; padding: 0 5px; border: 2px solid var(--_bar); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #ffffff); font-size: 11px; font-weight: 600; line-height: 14px; font-variant-numeric: tabular-nums; }}",
+        f".{c}__badge {{ position: absolute; top: calc(6px * var(--_k) - 4px); inset-inline-start: calc(50% + 4px); min-width: 20px; box-sizing: border-box; padding: 0 6px; border: 2px solid var(--_bar); border-radius: 999px; background: var(--danger, #b42318); color: var(--on-danger, #ffffff); font-size: 11px; font-weight: 600; line-height: 14px; font-variant-numeric: tabular-nums; }}",
         f".{c}__sr {{ {SR} }}",
         f"{B} {{ color: var(--fg, #111318); }}",
         f".{c}__fab {{ display: grid; place-items: center; flex: none; box-sizing: border-box; width: 48px; height: 48px; margin-top: -20px; border-radius: 999px; background: var(--_fab); color: var(--_on-fab); box-shadow: 0 4px 12px -2px rgb(16 24 40 / .3), 0 0 0 4px var(--_bar); transition: background-color .15s, transform .15s; }}",

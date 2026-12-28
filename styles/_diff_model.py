@@ -84,7 +84,7 @@ LOOKS = [
                 ".{c}__col { border-block-end-color: transparent; }  .{c}__switch, .{c}__opt { border-radius: 999px; }"],
          note="A soft grey panel with no lines at all. Each changed line is a rounded tinted strip, and the two versions sit apart with a gap between them instead of a rule. Calm enough for a help centre or a settings history."),
     dict(id="ruled", name="Ruled sheet", family="Tabular",
-         vars="--_r: 6px; --_py: 2px; --_px: 10px; --_nw: 40px; --_gut: var(--bg-2, #f4f5f7);",
+         vars="--_r: 10px; --_py: 2px; --_px: 10px; --_nw: 40px; --_gut: var(--bg-2, #f4f5f7);",
          extra=[".{c}__table { " + MONO + " font-size: 13px; line-height: 20px; }  .{c}__no { font-size: 11px; }",
                 ".{c}__no, .{c}__sign, .{c}__text, .{c}__void { border-block-end: 1px solid var(--_bd); }  .{c}__no { border-inline-end: 1px solid var(--_bd); }",
                 ".{c}__col { padding-block: calc(5px * var(--_k)); background: var(--bg-2, #f4f5f7); font-size: 12px; }  .{c}__switch { border-radius: 6px; }  .{c}__opt { border-radius: 4px; }"],
@@ -107,7 +107,7 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Document", "Soft", "Tabular", "Dark", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_num: color-mix(in srgb, var(--fg, #111318) 76%, var(--bg, #ffffff)); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; --_sh: none; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_num: color-mix(in srgb, var(--fg, #111318) 76%, var(--bg, #ffffff)); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 14px; --_sh: none; "
         "--_gut: transparent; --_add: color-mix(in srgb, var(--success, #067647) 12%, var(--bg, #ffffff)); --_del: color-mix(in srgb, var(--danger, #b42318) 10%, var(--bg, #ffffff)); "
         "--_addw: color-mix(in srgb, var(--success, #067647) 28%, var(--bg, #ffffff)); --_delw: color-mix(in srgb, var(--danger, #b42318) 24%, var(--bg, #ffffff)); "
         "--_plus: color-mix(in srgb, var(--success, #067647) 80%, var(--fg, #111318)); --_minus: color-mix(in srgb, var(--danger, #b42318) 80%, var(--fg, #111318)); "
@@ -118,11 +118,11 @@ _DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_num: color-mix
 def look_css(L):
     c = f"diff-{L['id']}"
     lines = [
-        ".{c} { --_k: var(--density, 1); " + _DEF + " " + L["vars"] + " container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(10px * var(--_k)); "
+        ".{c} { --_k: var(--density, 1); " + _DEF + " " + L["vars"] + " container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); "
         "box-sizing: border-box; width: 720px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 22px; text-align: start; }",
         # above the frame: what changed in words, both versions by name, and the layout switch (shown from 560px)
         ".{c}__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }",
-        ".{c}__sum { min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }  .{c}__what { display: block; color: var(--fg, #111318); font-size: 15px; font-weight: 600; line-height: 22px; }",
+        ".{c}__sum { min-width: 0; margin: 0; color: var(--muted, #666e7b); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }  .{c}__what { display: block; color: var(--fg, #111318); font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; }",
         ".{c}__switch { display: none; gap: 2px; min-width: 0; margin: 0; padding: 3px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__pick { position: relative; display: inline-flex; cursor: pointer; }  .{c}__radio { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }",
         ".{c}__opt { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 36px; padding: 4px 12px; border-radius: 7px; color: var(--muted, #666e7b); font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color .15s, color .15s; }",
@@ -149,7 +149,7 @@ def look_css(L):
         ".{c}__row--del .{c}__a, .{c}__row--chg .{c}__a { background: var(--_del); }  .{c}__row--add .{c}__b, .{c}__row--chg .{c}__b { background: var(--_add); }",
         _DEL_A + " { color: var(--_minus); }  " + _ADD_B + " { color: var(--_plus); }",
         ".{c}__ins, .{c}__del { padding-block: 1px; border-radius: 3px; color: inherit; }  .{c}__ins { background: var(--_addw); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }  .{c}__del { background: var(--_delw); text-decoration: line-through; }",
-        ".{c}__tag { display: inline-block; margin-inline-start: 8px; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; color: var(--_num); font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap; vertical-align: 1px; }",
+        ".{c}__tag { display: inline-block; margin-inline-start: 8px; padding: 0 7px; border: 1px solid currentColor; border-radius: 6px; color: var(--_num); font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap; vertical-align: 1px; }",
         ".{c}__row:hover > * { --_t: var(--_hov); }",
         # the line a comment or a link points at: a rule above and below it, across both versions
         '.{c}__row[aria-current="true"] > * { box-shadow: inset 0 2px 0 var(--_ring), inset 0 -2px 0 var(--_ring), inset 0 0 0 999px var(--_t, transparent); }  .{c}__row[aria-current="true"] .{c}__no { color: var(--_fg); font-weight: 700; }',

@@ -71,7 +71,7 @@ LOOKS = [
         ".{c}__week { border-width: 2px 0 0; border-color: var(--fg, #111318); }"],
      note="Rules only between weeks, a serif month name and events as plain lines: a read-mostly schedule in a report, a status page or an event listing."),
     dict(id="brutalist", name="Brutalist", family="Playful",
-         vars=" --fg-hover: var(--fg, #111318); --muted: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); --line: var(--fg, #111318); --bg-2: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); --accent: color-mix(in srgb, var(--fg, #111318) 12%, #1f56f2); --on-accent: #fff; --success: color-mix(in srgb, var(--fg, #111318) 30%, #17af4d); --danger: color-mix(in srgb, var(--fg, #111318) 29%, #fe201e); --warning: color-mix(in srgb, var(--fg, #111318) 29%, #dc8200); --_r: 0px; --_seam: calc(8px * var(--_k) + 2px); padding: 16px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
+         vars=" --fg-hover: var(--fg, #111318); --muted: color-mix(in srgb, var(--fg, #111318) 50%, #8597ae); --line: var(--fg, #111318); --bg-2: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); --accent: color-mix(in srgb, var(--fg, #111318) 12%, #1f56f2); --on-accent: #fff; --success: color-mix(in srgb, var(--fg, #111318) 30%, #17af4d); --danger: color-mix(in srgb, var(--fg, #111318) 29%, #fe201e); --warning: color-mix(in srgb, var(--fg, #111318) 29%, #dc8200); --_r: 0px; --_seam: calc(8px * var(--_k) + 2px); padding: 20px; border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, \"SF Mono\", Menlo, monospace;",
          rules=[
         ".{c}__grid .{c}__day, .{c}__week { border-width: 2px; }",
         ".{c}__day--weekend { --_wk: color-mix(in srgb, var(--bg, #ffffff) 78%, #fac800); }",
@@ -91,12 +91,12 @@ def look_css(L):
     week_rows = "calc(44px * var(--_k)) calc(var(--_lanes) * 24px * var(--_k) + 6px) calc(8 * var(--_hr) * var(--_k))"
     sr = "position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_row: 108px; --_hr: 44px; --_chip: 22px; --_r: 6px; --_rule: var(--line, #e5e7eb); --_seam: calc(8px * var(--_k) + 1px); {L['vars']} container-type: inline-size; box-sizing: border-box; display: grid; gap: calc(12px * var(--_k)); width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_row: 108px; --_hr: 44px; --_chip: 22px; --_r: 6px; --_rule: var(--line, #e5e7eb); --_seam: calc(8px * var(--_k) + 1px); {L['vars']} container-type: inline-size; box-sizing: border-box; display: grid; gap: calc(16px * var(--_k)); width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); }} .{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_chip: 28px; }}",
         f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }}",
-        f".{c}__title {{ flex: 1 1 auto; min-width: 8em; margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }} .{c}__time {{ flex: none; font-variant-numeric: tabular-nums; }} .{c}__cat {{ display: none; font-size: 11px; }}",
+        f".{c}__title {{ flex: 1 1 auto; min-width: 8em; margin: 0; font-size: 20px; font-weight: 650; line-height: 28px; letter-spacing: -.01em; overflow-wrap: anywhere; }} .{c}__time {{ flex: none; font-variant-numeric: tabular-nums; }} .{c}__cat {{ display: none; font-size: 11px; }}",
         f".{c}__nav, .{c}__views {{ display: flex; align-items: center; gap: 4px; }}",
-        f".{c}__btn, .{c}__view {{ box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: calc(32px * var(--_k)); min-height: calc(32px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: var(--_r); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }}",
+        f".{c}__btn, .{c}__view {{ box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: calc(32px * var(--_k)); min-height: calc(32px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: max(var(--_r), 8px); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }}",
         f".{c}--l :is(.{c}__btn, .{c}__view) {{ min-width: 44px; min-height: 44px; }}",
         f".{c}__btn--icon {{ padding: 0; }} .{c}:dir(rtl) .{c}__btn--icon svg {{ transform: scaleX(-1); }}",
         f".{c}__btn--primary {{ border-color: var(--accent, #2f62e8); background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }}",
@@ -108,7 +108,7 @@ def look_css(L):
         f":is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more):focus-visible {{ {FOCUS} }}",
         f":is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more):active {{ transform: translateY(1px); }}",
         f'.{c}__btn:disabled, .{c}__btn[aria-disabled="true"] {{ opacity: .5; cursor: not-allowed; }}',
-        f".{c}__badge {{ padding: 2px 8px; border: 1px solid var(--muted, #666e7b); border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }}",
+        f".{c}__badge {{ padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #ffffff)); color: var(--fg, #111318); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
         f".{c}__legend {{ display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }} .{c}__key {{ display: inline-flex; align-items: center; gap: 6px; }}",
         f".{c}__msg {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--muted, #666e7b); font-size: 13px; overflow-wrap: anywhere; }} .{c}__msg--error {{ color: color-mix(in srgb, var(--danger, #b42318) 72%, var(--fg, #111318)); font-weight: 500; }}",
         f".{c}__sr, .{c}__cont {{ {sr} }}",
@@ -118,7 +118,7 @@ def look_css(L):
         f".{c} :is(.{c}__event--customer, .{c}__key--customer) .{c}__mark {{ border-radius: 1px; }} .{c} :is(.{c}__event--deadline, .{c}__key--deadline) .{c}__mark {{ width: 10px; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }} .{c} :is(.{c}__event--away, .{c}__key--away) .{c}__mark {{ border-radius: 1px; transform: rotate(45deg) scale(.85); }} .{c} :is(.{c}__event--focus, .{c}__key--focus) .{c}__mark {{ border: 2px solid var(--_cat); background: none; }}",
         # the month grid
         f".{c}__grid {{ width: 100%; border-collapse: collapse; table-layout: fixed; }}",
-        f".{c}__wd {{ padding: 0 calc(6px * var(--_k)) 6px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 500; text-align: start; }}",
+        f".{c}__wd {{ padding: 0 calc(6px * var(--_k)) 8px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; text-align: start; }}",
         f".{c}__grid .{c}__day {{ position: relative; box-sizing: border-box; height: calc(var(--_row) * var(--_k)); padding: calc(4px * var(--_k)); border: 1px solid var(--_rule); background: var(--_wk, none); vertical-align: top; }}",
         f".{c}__day--weekend {{ --_wk: color-mix(in srgb, var(--fg, #111318) 4%, var(--bg, #ffffff)); }}",
         f".{c}__day--sel {{ box-shadow: inset 0 0 0 2px var(--accent, #2f62e8); }}",
@@ -138,7 +138,7 @@ def look_css(L):
         f".{c}__event:active {{ transform: translateY(1px); }}",
         f".{c}__name {{ min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }}",
         f".{c}__more {{ box-sizing: border-box; display: block; width: 100%; height: calc(var(--_chip) * var(--_k)); margin-top: 2px; padding: 0 6px; border: 0; border-radius: var(--_r); background: none; color: var(--fg, #111318); font: inherit; font-size: 12px; font-weight: 600; text-align: start; cursor: pointer; }}",
-        f".{c}__day--open {{ z-index: 2; }} .{c}__day--open .{c}__events {{ position: absolute; top: 100%; inset-inline-start: -1px; z-index: 3; box-sizing: border-box; min-width: max(100% + 2px, 200px); padding: 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #ffffff); box-shadow: 0 12px 28px -8px rgba(16, 24, 40, .25); }}",
+        f".{c}__day--open {{ z-index: 2; }} .{c}__day--open .{c}__events {{ position: absolute; top: 100%; inset-inline-start: -1px; z-index: 3; box-sizing: border-box; min-width: max(100% + 2px, 200px); padding: 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #ffffff); box-shadow: 0 12px 28px -8px rgba(16, 24, 40, .25); }}",
         f".{c}__day--open .{c}__item--extra {{ display: block; }} .{c}__day--open .{c}__item--span {{ width: auto; }}",
         f".{c}__skel {{ display: block; height: calc(14px * var(--_k)); margin-top: 6px; border-radius: 4px; background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); animation: {c}-pulse 1.2s ease-in-out infinite alternate; }}",
         f"@keyframes {c}-pulse {{ to {{ opacity: .4; }} }}",
@@ -165,7 +165,7 @@ def look_css(L):
         f".{c}__day--open .{c}__cont {{ position: static; width: auto; height: auto; clip-path: none; color: var(--muted, #666e7b); font-size: 12px; }}",
         f"@media (prefers-reduced-motion: reduce) {{ :is(.{c}__btn, .{c}__view, .{c}__event) {{ transition: none; }} .{c}__skel {{ animation: none; }} :is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more, .{c}__event):active {{ transform: none; }} }}",
         # forced colours drop fills and tints: events get a border, the shape markers and today keep system colours
-        f'@media (forced-colors: active) {{ :is(.{c}__event, .{c}__btn, .{c}__view) {{ border: 1px solid CanvasText; }} .{c}__mark {{ forced-color-adjust: none; background: CanvasText; }} .{c} :is(.{c}__event--focus, .{c}__key--focus) .{c}__mark {{ border-color: CanvasText; background: none; }} :is(.{c}__date[aria-current="date"], .{c}__view[aria-pressed="true"]) {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} .{c}__day--sel {{ outline: 2px solid Highlight; outline-offset: -3px; }} :is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more, .{c}__event):focus-visible {{ outline-color: Highlight; }} .{c}__grid .{c}__day, .{c}__week, .{c}__wrow > .{c}__day {{ border-color: CanvasText; }} }}',
+        f'@media (forced-colors: active) {{ :is(.{c}__event, .{c}__btn, .{c}__view, .{c}__badge) {{ border: 1px solid CanvasText; }} .{c}__mark {{ forced-color-adjust: none; background: CanvasText; }} .{c} :is(.{c}__event--focus, .{c}__key--focus) .{c}__mark {{ border-color: CanvasText; background: none; }} :is(.{c}__date[aria-current="date"], .{c}__view[aria-pressed="true"]) {{ forced-color-adjust: none; background: Highlight; color: HighlightText; }} .{c}__day--sel {{ outline: 2px solid Highlight; outline-offset: -3px; }} :is(.{c}__btn, .{c}__view, .{c}__date, .{c}__more, .{c}__event):focus-visible {{ outline-color: Highlight; }} .{c}__grid .{c}__day, .{c}__week, .{c}__wrow > .{c}__day {{ border-color: CanvasText; }} }}',
     ]
     return "\n".join(lines)
 

@@ -64,7 +64,7 @@ _BAND = ("background-color: var(--fg, #111318); color: var(--bg, #ffffff); --_bg
          "--_acc: var(--bg, #ffffff); --_on: var(--fg, #111318); --_acch: color-mix(in srgb, var(--bg, #ffffff) 85%, var(--fg, #111318)); --_cta: var(--bg, #ffffff); --_ring: var(--bg, #ffffff);")
 LOOKS = [
     dict(id="paper", name="Paper", family="Classic",
-         vars="--_sh: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06));",
+         vars="--_sh: 0 1px 2px rgba(16, 24, 40, .04);",
          note="A white sheet with a hairline edge: the seller at the top, the amount due and the buttons in one quiet strip, then the addresses, the dates and a table ruled with hairlines. The reference invoice for a customer portal or a billing page."),
     dict(id="ledger", name="Ledger", family="Document",
          vars=("--_bg: transparent; --_bw: 0px; --_r: 0; --_pad: 0px; --_padn: 0px; --_sbg: transparent; --_sp: 0px; --_ts: 20px; --_rule: var(--fg, #111318); --_rw: 2px; "
@@ -78,8 +78,8 @@ LOOKS = [
          forced=".{c}__sheet, .{c}__status { border: 0; } .{c}__head, .{c}__sum--due { border-color: CanvasText; }",
          note="No sheet, no fill and no colour: ink rules, small capitals for the labels and a double rule under the amount due, as in a ledger. The status is a word beside its icon and the second button is underlined text. For documents, statements and plain billing pages."),
     dict(id="split", name="Split header", family="Inverted",
-         vars=("--_r: 14px; --_sbg: var(--fg, #111318); --_sfg: var(--bg, #ffffff); --_smut: color-mix(in srgb, var(--bg, #ffffff) 90%, var(--fg, #111318)); --_sp: 0px; --_rc: 0; --_fig: 28px; "
-               "--_sh: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06));"),
+         vars=("--_r: 16px; --_sbg: var(--fg, #111318); --_sfg: var(--bg, #ffffff); --_smut: color-mix(in srgb, var(--bg, #ffffff) 90%, var(--fg, #111318)); --_sp: 0px; --_rc: 0; --_fig: 32px; "
+               "--_sh: 0 1px 2px rgba(16, 24, 40, .04);"),
          extra=[".{c}__sheet { overflow: hidden; }",
                 ".{c}__head, .{c}__summary { margin-inline: calc(var(--_pad) * var(--_k) * -1); padding-inline: calc(var(--_pad) * var(--_k)); " + _BAND + " }",
                 ".{c}__head { margin-block-start: calc(var(--_pad) * var(--_k) * -1); padding-block: calc(var(--_pad) * var(--_k)); }",
@@ -88,24 +88,24 @@ LOOKS = [
          forced=".{c}__summary { border: 0; border-block-end: 1px solid CanvasText; }",
          note="The seller, the number, the status, the amount due and the buttons sit in one block in the page's colours swapped: dark on a light page, light on a dark one. Fill and ink both come from the tokens, so they flip together, and the status there is told by its word and icon alone. Below it, the addresses and the lines on a plain sheet."),
     dict(id="summary", name="Summary first", family="Hero",
-         vars="--_r: 16px; --_gap: 24px; --_sbg: transparent; --_sp: 0px; --_rc: 0; --_fig: 40px; --_ts: 14px; --_bh: 44px; --_fr: 6px; --_ds: 14px;",
+         vars="--_r: 16px; --_gap: 24px; --_sbg: transparent; --_sp: 0px; --_rc: 0; --_fig: 44px; --_ts: 14px; --_bh: 44px; --_fr: 6px; --_ds: 14px;",
          extra=[".{c}__head { align-items: center; }  .{c}__mark { width: 24px; height: 24px; font-size: 12px; }  .{c}__id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }",
                 ".{c}__summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(16px * var(--_k)); padding-block-end: calc(24px * var(--_k)); border-block-end: 1px solid var(--_bd); }",
                 ".{c}__due { gap: 4px; }  .{c}__figure { letter-spacing: -.03em; }",
                 ".{c}__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }",
                 ".{c}__parties, .{c}__facts, .{c}__table, .{c}__totals, .{c}__terms { font-size: 13px; }",
-                "@container (max-width: 400px) { .{c}__figure { font-size: 32px; } }"],
+                "@container (max-width: 400px) { .{c}__figure { font-size: 36px; } }"],
          note="The answer first: how much, by when, and the button to pay, in the largest type on the page with two full-width buttons under it. The document itself follows in smaller type under a hairline. For a customer who opens the invoice to pay it, not to read it."),
     dict(id="grid", name="Ruled form", family="Tabular",
-         vars="--_r: 6px; --_pad: 0px; --_padn: 0px; --_gap: 0px; --_sp: 12px; --_rc: 0; --_tr: 4px; --_fr: 4px; --_cr: 4px; --_fig: 20px; --_ts: 16px; --_py: 8px;",
+         vars="--_r: 8px; --_pad: 0px; --_padn: 0px; --_gap: 0px; --_sp: 16px; --_rc: 0; --_tr: 4px; --_fr: 4px; --_cr: 4px; --_fig: 22px; --_ts: 16px; --_py: 8px;",
          extra=[".{c} { font-size: 13px; }  .{c}__sheet { overflow: hidden; }",
-                ".{c}__head, .{c}__terms { padding: calc(14px * var(--_k)) 12px; }  .{c}__summary, .{c}__parties, .{c}__facts, .{c}__table, .{c}__terms { border-block-start: 1px solid var(--_bd); }",
+                ".{c}__head, .{c}__terms { padding: calc(16px * var(--_k)) 16px; }  .{c}__summary, .{c}__parties, .{c}__facts, .{c}__table, .{c}__terms { border-block-start: 1px solid var(--_bd); }",
                 # the rule between two cells is the 1px gap: it runs down between columns and across between stacked cells
-                ".{c}__parties, .{c}__facts { gap: 1px; background-color: var(--_bd); }  .{c}__party, .{c}__fact { padding: calc(10px * var(--_k)) 12px; background-color: var(--_bg); }  .{c}__fact { flex: 1 1 96px; }",
-                ".{c}__col, .{c}__item, .{c}__qty, .{c}__unit, .{c}__amt { padding-inline: 12px; }  .{c}__col:not(:last-child), .{c}__line > :not(:last-child) { border-inline-end: 1px solid var(--_bd); }",
-                ".{c}__col, .{c}__sum--due { --_mut: var(--_smut); background-color: var(--_sbg); }  .{c}__col { padding-block: calc(8px * var(--_k)); }  .{c}__caption:not(.{c}__sr) { padding: calc(8px * var(--_k)) 12px; }",
-                ".{c}__totals { width: 100%; gap: 0; }  .{c}__sum { justify-content: flex-end; padding: calc(7px * var(--_k)) 12px; border-block-end: 1px solid var(--_bd); }  .{c}__sum > dd { min-width: 96px; }",
-                ".{c}__sum--due { margin: 0; padding-block: calc(9px * var(--_k)); border: 0; }"],
+                ".{c}__parties, .{c}__facts { gap: 1px; background-color: var(--_bd); }  .{c}__party, .{c}__fact { padding: calc(12px * var(--_k)) 16px; background-color: var(--_bg); }  .{c}__fact { flex: 1 1 96px; }",
+                ".{c}__col, .{c}__item, .{c}__qty, .{c}__unit, .{c}__amt { padding-inline: 16px; }  .{c}__col:not(:last-child), .{c}__line > :not(:last-child) { border-inline-end: 1px solid var(--_bd); }",
+                ".{c}__col, .{c}__sum--due { --_mut: var(--_smut); background-color: var(--_sbg); }  .{c}__col { padding-block: calc(8px * var(--_k)); }  .{c}__caption:not(.{c}__sr) { padding: calc(8px * var(--_k)) 16px; }",
+                ".{c}__totals { width: 100%; gap: 0; }  .{c}__sum { justify-content: flex-end; padding: calc(8px * var(--_k)) 16px; border-block-end: 1px solid var(--_bd); }  .{c}__sum > dd { min-width: 96px; }",
+                ".{c}__sum--due { margin: 0; padding-block: calc(12px * var(--_k)); border: 0; }"],
          forced=".{c}__party, .{c}__fact, .{c}__sum { border: 1px solid CanvasText; }",
          note="Every fact in its own ruled cell, like a printed form: the addresses side by side, the dates in boxes, column rules through the lines and grey bands for the headers and the amount due. Tighter, at 13px. For finance teams who check one invoice against another."),
     dict(id="brutalist", name="Brutalist", family="Playful",
@@ -119,9 +119,9 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Document", "Inverted", "Hero", "Tabular", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; --_sh: none; --_pad: 24px; --_padn: 16px; --_gap: 20px; "
-        "--_st: var(--_fg); --_tr: 999px; --_fr: 8px; --_mkbg: var(--fg, #111318); --_mkfg: var(--bg, #ffffff); --_ts: 18px; "
-        "--_sbg: var(--bg-2, #f4f5f7); --_sfg: var(--_fg); --_smut: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); --_sp: 16px; --_rc: 10px; --_fig: 24px; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 16px; --_sh: none; --_pad: 24px; --_padn: 20px; --_gap: 24px; "
+        "--_st: var(--_fg); --_tr: 999px; --_fr: 10px; --_mkbg: var(--fg, #111318); --_mkfg: var(--bg, #ffffff); --_ts: 18px; "
+        "--_sbg: var(--bg-2, #f4f5f7); --_sfg: var(--_fg); --_smut: color-mix(in srgb, var(--fg, #111318) 70%, var(--bg-2, #f4f5f7)); --_sp: 20px; --_rc: 12px; --_fig: 28px; "
         "--_acc: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_acch: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); --_cta: var(--muted, #666e7b); --_cr: 8px; --_bh: 36px; "
         "--_ring: var(--accent, #2f62e8); --_rule: var(--_bd); --_rw: 1px; --_py: 10px; --_ds: 16px;")
 _PRINT = ("--_pad: 0px; --_sp: 0px; --_bg: #fff; --_fg: #000; --_mut: #444; --_smut: #444; --_sfg: #000; --_sbg: transparent; --_bd: #999; --_rule: #000; --_st: #000; --_mkbg: #000; --_mkfg: #fff; "
@@ -150,7 +150,7 @@ def look_css(L):
         ".{c}__summary { --_mut: var(--_smut); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(12px * var(--_k)) 16px; padding: calc(var(--_sp) * var(--_k)); "
         "border-radius: var(--_rc); background: var(--_sbg); color: var(--_sfg); }",
         ".{c}__due { display: grid; gap: 2px; min-width: 0; margin: 0; }  .{c}__due-label, .{c}__by { color: var(--_mut); font-size: 13px; }",
-        ".{c}__figure { font-size: var(--_fig); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }",
+        ".{c}__figure { font-size: var(--_fig); font-weight: 650; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }",
         ".{c}__cur { color: var(--_mut); font-size: 12px; font-weight: 500; letter-spacing: .02em; }",
         ".{c}__actions { display: flex; flex-wrap: wrap; gap: 8px; }",
         ".{c}__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-height: var(--_bh); padding: 4px 14px; border: 1px solid var(--_cta); border-radius: var(--_cr); "
@@ -161,7 +161,7 @@ def look_css(L):
         ".{c}__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }",
         # from and to, then the dates
         ".{c}__parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16px * var(--_k)); }",
-        ".{c}__label { margin: 0 0 2px; color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 18px; }",
+        ".{c}__label { margin: 0 0 4px; color: var(--_mut); font-size: 12px; font-weight: 500; line-height: 18px; }",
         ".{c}__addr { display: grid; margin: 0; overflow-wrap: anywhere; }  .{c}__org { font-weight: 600; }",
         ".{c}__facts { display: flex; flex-wrap: wrap; gap: calc(12px * var(--_k)) 32px; margin: 0; }  .{c}__value { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }",
         # the lines: a real table. Money sits at the inline end in tabular figures and never wraps; descriptions do
@@ -175,7 +175,7 @@ def look_css(L):
         # the totals: label and figure pairs under the Amount column, and the amount due is the heaviest row
         ".{c}__totals { display: grid; gap: calc(6px * var(--_k)); justify-self: end; box-sizing: border-box; width: min(100%, 300px); margin: 0; font-variant-numeric: tabular-nums; }",
         ".{c}__sum { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }  .{c}__sum > dt { color: var(--_mut); }  .{c}__sum > dd { margin: 0; text-align: end; white-space: nowrap; }",
-        ".{c}__sum--due { margin-block-start: calc(4px * var(--_k)); padding-block-start: calc(10px * var(--_k)); border-block-start: var(--_rw) solid var(--_rule); font-size: var(--_ds); font-weight: 700; }  .{c}__sum--due > dt { color: inherit; }",
+        ".{c}__sum--due { margin-block-start: calc(4px * var(--_k)); padding-block-start: calc(10px * var(--_k)); border-block-start: var(--_rw) solid var(--_rule); font-size: var(--_ds); font-weight: 650; letter-spacing: -.01em; }  .{c}__sum--due > dt { color: inherit; }",
         ".{c}__terms { margin: 0; color: var(--_mut); font-size: 13px; overflow-wrap: break-word; }",
         ".{c}__sr { " + _HIDE + " }",
         # loading: bones at the sheet's size, hidden from screen readers, with one sentence said instead

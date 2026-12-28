@@ -74,17 +74,17 @@ WAVEFORM = [
 LOOKS = [
     dict(id="card", name="Cover card", family="Card", art=True, m=dict(skip_on=True, volume_on=True, speed_on=True),
          root=("--_w: 440px; --_ps: 48px; --_pbg: var(--accent, #2f62e8); --_pfg: var(--on-accent, #ffffff); "
-               "padding: calc(16px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg);"),
+               "padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);"),
          rules=[
-             ".{c}__art { flex: none; position: relative; overflow: hidden; width: calc(64px * var(--_k)); height: calc(64px * var(--_k)); border-radius: 10px; background-color: color-mix(in srgb, var(--_on) 16%, var(--_bg)); }",
+             ".{c}__art { flex: none; position: relative; overflow: hidden; width: calc(64px * var(--_k)); height: calc(64px * var(--_k)); border-radius: 12px; background-color: color-mix(in srgb, var(--_on) 16%, var(--_bg)); }",
              '.{c}__art::before { content: ""; position: absolute; inset: 30% -24% -24% 30%; border-radius: 50%; background: var(--_on); } '
              '.{c}__art::after { content: ""; position: absolute; inset: 16% 50% 50% 16%; border: 2px solid var(--_fg); border-radius: 50%; }',
              ".{c}__play { order: 1; } .{c}__media, .{c}__controls, .{c}__fail, .{c}__fold { order: 2; }",
              ".{c}__scrub { flex: 1 0 calc(100% - 9em); }"],
          note="The reference player: a drawn cover, the title and an accent Play on the first row, the scrubber between the two times, then Back, Forward, volume and speed. For a podcast episode, a recorded call or a lesson."),
     dict(id="bar", name="One-line bar", family="Bar", m=dict(skip_on=False, volume_on=False, speed_on=True),
-         root=("--_w: 640px; --_ps: 40px; padding-block: calc(8px * var(--_k)); padding-inline: calc(8px * var(--_k)) calc(16px * var(--_k)); "
-               "border: 1px solid var(--line, #e5e7eb); border-radius: 28px; background: var(--_bg);"),
+         root=("--_w: 640px; --_ps: 40px; padding-block: calc(8px * var(--_k)); padding-inline: calc(8px * var(--_k)) calc(20px * var(--_k)); "
+               "border: 1px solid var(--line, #e5e7eb); border-radius: 28px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);"),
          rules=[
              ".{c}__head { flex: 1 1 150px; } .{c}__title { font-size: 14px; line-height: 20px; }",
              ".{c}__controls { flex: 5 1 280px; } .{c}__scrub { flex-basis: 64px; } .{c}__fold { flex: 0 1 auto; } .{c}__fold[open] { flex-basis: 100%; padding-inline: calc(8px * var(--_k)); }"],
@@ -102,12 +102,12 @@ LOOKS = [
     dict(id="bubble", name="Voice bubble", family="Bubble", bars=30, m=dict(skip_on=False, volume_on=False, speed_on=True),
          root=("--_bg: var(--accent, #2f62e8); --_fg: var(--on-accent, #ffffff); --_mut: var(--on-accent, #ffffff); --_on: var(--on-accent, #ffffff); "
                "--_rail: color-mix(in srgb, var(--on-accent, #ffffff) 66%, var(--accent, #2f62e8)); --_ring: var(--on-accent, #ffffff); --_w: 380px; --_ps: 40px; --_tw: 3px; --_tt: 36px; --_tc: 2px; "
-               "padding: calc(10px * var(--_k)) calc(14px * var(--_k)); border-radius: 20px; border-end-end-radius: 6px; background: var(--_bg);"),
+               "padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border-radius: 20px; border-end-end-radius: 6px; background: var(--_bg);"),
          rules=WAVEFORM + [
              ".{c}__head { order: -1; flex-basis: 100%; } .{c}__title { font-size: 13px; line-height: 18px; } .{c}__controls { flex: 1 1 100px; }"],
          note="A sent voice message: an accent bubble with one tight corner, a small waveform to scrub, both times, mute and speed on one row, and the transcript inside the bubble. Unlike the Voice note in Chat bubbles, which is a still picture, this one plays, scrubs and carries its words."),
     dict(id="row", name="Episode row", family="Rows", m=dict(skip_on=True, volume_on=False, speed_on=True),
-         root="--_w: 560px; --_ps: 36px; --_pbg: transparent; --_pfg: var(--_fg); padding-block: calc(10px * var(--_k)); border-block-end: 1px solid var(--line, #e5e7eb);",
+         root="--_w: 560px; --_ps: 36px; --_pbg: transparent; --_pfg: var(--_fg); padding-block: calc(12px * var(--_k)); border-block-end: 1px solid var(--line, #e5e7eb);",
          rules=[
              ".{c}__play { border: 1.5px solid var(--_rail); }",
              ".{c}__controls { flex: 0 1 auto; } .{r}[data-state] .{c}__controls { flex: 1 1 100%; } .{r}:not([data-state]) .{c}__controls > :not(.{c}__time--left) { display: none; }",
@@ -115,7 +115,7 @@ LOOKS = [
          note="No surface, only a hairline under it: an outlined Play, the title and the length, for a list of episodes. The scrubber, Back, Forward, mute and speed appear under the row once it has been started, so a long list stays quiet."),
     dict(id="brutalist", name="Brutalist", family="Playful", m=dict(skip_on=True, volume_on=True, speed_on=True),
          root=("--_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_mut: var(--fg, #111318); --_on: var(--fg, #111318); --_rail: var(--fg, #111318); --_w: 440px; --_th: 12px; --_tw: 12px; --_tt: 22px; --_tc: 0px; "
-               "padding: calc(14px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"),
+               "padding: calc(16px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;"),
          rules=[
              ".{c}__head { order: -1; flex-basis: 100%; padding-block-end: calc(10px * var(--_k)); border-block-end: 2px solid var(--_fg); } .{c}__title { letter-spacing: .02em; text-transform: uppercase; }",
              ".{c}__controls { flex: 1 1 100px; } .{c}__scrub { flex: 1 0 calc(100% - 9em); }",
@@ -139,8 +139,8 @@ def look_css(L):
         f"--_rail: color-mix(in srgb, var(--_fg) 46%, var(--_bg)); --_ring: var(--accent, #2f62e8); "
         f"position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) calc(12px * var(--_k)); "
         f"width: var(--_w, 420px); max-width: 100%; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {L['root']} }}",
-        f".{c}__head {{ flex: 1 1 96px; display: grid; gap: 2px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }} "
-        f".{c}__meta {{ margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }}",
+        f".{c}__head {{ flex: 1 1 96px; display: grid; gap: 2px; min-width: 0; }} .{c}__title {{ margin: 0; font-size: 15px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }} "
+        f".{c}__meta {{ margin: 0; color: var(--_mut); font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         # without the script: the browser's own player. With it: Play and the controls group, which ship hidden
         f".{c}__media, .{c}__controls, .{c}__fail, .{c}__fold {{ flex: 1 1 100%; min-width: 0; }} .{c}__media {{ height: 40px; }}",
         f".{c}__play[hidden], .{c}__controls[hidden], .{c}__fail[hidden], .{c}__media:not([controls]) {{ display: none; }}",

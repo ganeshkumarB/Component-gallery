@@ -47,15 +47,15 @@ LOOKS = [
         ".{c}__foot { border-top: 1px solid var(--_line); }"],
      note="The reference list: full-width hairlines between rows and no box, so it sits on any surface. The default for inboxes and member lists."),
     dict(id="boxed", name="Boxed", family="Contained", rules=[
-        ".{c} { --_bg: var(--bg, #ffffff); border: 1px solid var(--_line); border-radius: 12px; overflow: hidden; }",
+        ".{c} { --_bg: var(--bg, #ffffff); border: 1px solid var(--_line); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__head { border-bottom: 1px solid var(--_line); background: var(--bg-2, #f4f5f7); }",
         ".{c}__foot { border-top: 1px solid var(--_line); }",
-        ".{c}--spacing { --_bg: transparent; border: 0; border-radius: 0; overflow: visible; }",
+        ".{c}--spacing { --_bg: transparent; border: 0; border-radius: 0; overflow: visible; box-shadow: none; }",
         ".{c}--spacing .{c}__head { border-bottom: 0; background: none; }",
         ".{c}--spacing .{c}__foot { border-top: 0; }"],
      note="A bordered box with a tinted header strip: the usual SaaS panel, at home beside forms and other content on a settings page."),
     dict(id="inset", name="Inset dividers", family="Grouped", rules=[
-        ".{c} { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); --_press: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg-2, #f4f5f7)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg-2, #f4f5f7)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 18%, var(--bg-2, #f4f5f7)); padding-block: 4px; border-radius: 12px; }",
+        ".{c} { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg-2, #f4f5f7)); --_press: color-mix(in srgb, var(--fg, #111318) 11%, var(--bg-2, #f4f5f7)); --_sel: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg-2, #f4f5f7)); --_selhover: color-mix(in srgb, var(--accent, #2f62e8) 18%, var(--bg-2, #f4f5f7)); padding-block: 6px; border-radius: 16px; }",
         ".{c}__row { --_i1: 0px; --_i2: 0px; }",
         ".{c}__row:has(.{c}__box) { --_i1: calc((var(--_box) + 16px) / 2 + var(--_gap)); }",
         ".{c}__row:has(.{c}__lead) { --_i2: calc(var(--_av) + var(--_gap)); }",
@@ -77,17 +77,18 @@ LOOKS = [
         ".{c}__head { border-bottom: 2px solid var(--fg, #111318); }",
         ".{c}__title { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }",
         '.{c} :is(.{c}__time, .{c}__count, .{c}__total, .{c}__shown) { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
-        ".{c}__status { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }",
+        ".{c}__status { border-radius: 3px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }",
         ".{c}__lead { border: 1px solid var(--_line); border-radius: 4px; background: none; color: var(--_fg); }",
         ".{c}__count { border-radius: 3px; background: var(--fg, #111318); color: var(--bg, #ffffff); }"],
      note="Monospaced times and counts, dashed rules and uppercase statuses: activity feeds, audit logs and integration lists that people read like a record."),
     dict(id="dark", name="Dark", family="Contained", rules=[
-        ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); --_bg: #14161c; --_cardbg: #1b1e26; --_hover: rgba(255, 255, 255, .05); --_press: rgba(255, 255, 255, .09); --_sel: rgba(143, 176, 255, .14); --_selhover: rgba(143, 176, 255, .2); --_ring: #8fb0ff; padding-block: 4px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }",
+        ".{c} { --_fg: #e6e8ee; --_muted: #9aa1ad; --_line: rgba(255, 255, 255, .1); --_bg: #14161c; --_cardbg: #1b1e26; --_hover: rgba(255, 255, 255, .05); --_press: rgba(255, 255, 255, .09); --_sel: rgba(143, 176, 255, .14); --_selhover: rgba(143, 176, 255, .2); --_ring: #8fb0ff; padding-block: 6px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07); }",
         ".{c}__lead { background: rgba(143, 176, 255, .16); color: #c9d7ff; }",
         ".{c}__lead--icon { background: rgba(255, 255, 255, .08); color: var(--_muted); }",
         ".{c} :is(.{c}__dot, .{c}__count, .{c}__status--open .{c}__sd) { background: #8fb0ff; }",
         ".{c}__count { color: #0b1020; }",
         ".{c}__status--waiting .{c}__sd { background: #fdb022; } .{c}__status--done .{c}__sd { background: #47cd89; }",
+        ".{c}__status--open { --_t: #8fb0ff; } .{c}__status--waiting { --_t: #fdb022; } .{c}__status--done { --_t: #47cd89; }",
         ".{c}__check { accent-color: #8fb0ff; color-scheme: dark; }",
         ".{c}__btn--primary { border-color: #8fb0ff; background: #8fb0ff; color: #0b1020; }",
         ".{c}__btn--primary:hover:not(:disabled) { background: #a9c1ff; }",
@@ -104,7 +105,7 @@ LOOKS = [
         ".{c}__foot { border-top: 2px solid var(--fg, #111318); }",
         ".{c}__lead { border: 2px solid var(--fg, #111318); border-radius: 0; background: #ffd23f; color: #111; }",
         ".{c}__lead--icon { background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
-        ".{c} :is(.{c}__dot, .{c}__sd) { border-radius: 0; }",
+        ".{c} :is(.{c}__dot, .{c}__sd, .{c}__status) { border-radius: 0; } .{c}__status { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }",
         ".{c}__dot { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
         ".{c}__status--open .{c}__sd { background: #1d4ed8; } .{c}__status--waiting .{c}__sd { background: #b54708; } .{c}__status--done .{c}__sd { background: #067647; }",
         ".{c}__count { border-radius: 0; background: var(--fg, #111318); color: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); }",
@@ -129,11 +130,11 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_bg: transparent; --_cardbg: var(--bg, #ffffff); "
         f"--_hover: var(--bg-2, #f4f5f7); --_press: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff)); --_sel: color-mix(in srgb, {A} 10%, var(--bg, #ffffff)); "
-        f"--_selhover: color-mix(in srgb, {A} 16%, var(--bg, #ffffff)); --_ring: {A}; --_r: 8px; --_rowr: 0px; --_px: calc(12px * var(--_k)); --_py: calc(10px * var(--_k)); "
+        f"--_selhover: color-mix(in srgb, {A} 16%, var(--bg, #ffffff)); --_ring: {A}; --_r: 10px; --_rowr: 0px; --_px: calc(12px * var(--_k)); --_py: calc(10px * var(--_k)); "
         f"--_gap: calc(12px * var(--_k)); --_av: calc(32px * var(--_k)); --_btn: max(24px, calc(28px * var(--_k))); --_box: max(24px, calc(28px * var(--_k))); --_fs: 14px; --_fs2: 13px; "
         f"position: relative; box-sizing: border-box; width: 100%; max-width: 560px; container-type: inline-size; background: var(--_bg); color: var(--_fg); font-size: var(--_fs); line-height: 20px; }}",
-        f".{c}__head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: calc(10px * var(--_k)) var(--_px); }} "
-        f".{c}__title {{ min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 600; line-height: 20px; }} .{c}__total {{ flex: none; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; }}",
+        f".{c}__head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: calc(12px * var(--_k)) var(--_px); }} "
+        f".{c}__title {{ min-width: 0; margin: 0; color: var(--_fg); font-size: 14px; font-weight: 650; letter-spacing: -.01em; line-height: 20px; }} .{c}__total {{ flex: none; margin: 0; color: var(--_muted); font-size: 12px; line-height: 16px; }}",
         f".{c}__list {{ margin: 0; padding: 0; list-style: none; }}",
         f".{c}__row {{ position: relative; display: flex; align-items: center; gap: var(--_gap); min-width: 0; padding: var(--_py) var(--_px); border-radius: var(--_rowr); transition: background-color .12s; }}",
         # dividers by default, spacing as an option; never both
@@ -154,7 +155,7 @@ def look_css(L):
         f".{c}__check {{ width: 16px; height: 16px; margin: 0; accent-color: {A}; cursor: pointer; }} .{c}__check:disabled {{ opacity: .5; cursor: not-allowed; }} .{c}__box:has(.{c}__check:disabled) {{ cursor: not-allowed; }}",
         f".{c}__check:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",
         f".{c}__lead {{ display: grid; flex: none; place-items: center; width: var(--_av); height: var(--_av); border-radius: 50%; background: color-mix(in srgb, {A} 14%, var(--bg, #ffffff)); color: color-mix(in srgb, {A} 70%, var(--fg, #111318)); font-size: 12px; font-weight: 600; line-height: 1; }}",
-        f".{c}__lead--icon {{ border-radius: 8px; background: var(--bg-2, #f4f5f7); color: var(--_muted); }}",
+        f".{c}__lead--icon {{ border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--_muted); }}",
         # one line each, cut with an ellipsis; the full text stays in the markup
         f".{c}__main {{ flex: 1; min-width: 0; }} .{c} :is(.{c}__primary, .{c}__secondary) {{ margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}",
         f".{c}__primary {{ color: var(--_fg); font-weight: 500; }} .{c}__secondary {{ color: var(--_muted); font-size: var(--_fs2); line-height: 18px; }}",
@@ -165,11 +166,11 @@ def look_css(L):
         f".{c}__row--off .{c}__primary {{ color: var(--_muted); }} .{c}__row--off .{c}__lead {{ opacity: .5; }}",
         f".{c}__meta {{ display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; }} .{c}__flags {{ display: flex; align-items: center; gap: 6px; }}",
         f".{c}__time {{ color: var(--_muted); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
-        f".{c}__status {{ display: inline-flex; align-items: center; gap: 5px; color: var(--_muted); font-size: 12px; line-height: 16px; white-space: nowrap; }}",
+        f".{c}__status {{ --_t: var(--_muted); display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--_t) 12%, transparent); color: color-mix(in srgb, var(--_t) 75%, var(--_fg)); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }} .{c}__status--open {{ --_t: {A}; }} .{c}__status--waiting {{ --_t: var(--warning, #b54708); }} .{c}__status--done {{ --_t: var(--success, #067647); }}",
         f".{c}__sd {{ flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--_muted); }} .{c}__status--open .{c}__sd {{ background: {A}; }} "
         f".{c}__status--waiting .{c}__sd {{ background: var(--warning, #b54708); }} .{c}__status--done .{c}__sd {{ background: var(--success, #067647); }}",
-        f".{c}__count {{ box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: {A}; color: var(--on-accent, #ffffff); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }}",
-        f".{c}__menu {{ position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); margin-inline-end: -4px; border: 0; border-radius: 6px; background: none; color: var(--_muted); cursor: pointer; }}",
+        f".{c}__count {{ box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 6px; border-radius: 999px; background: {A}; color: var(--on-accent, #ffffff); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }}",
+        f".{c}__menu {{ position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--_btn); height: var(--_btn); margin-inline-end: -4px; border: 0; border-radius: 8px; background: none; color: var(--_muted); cursor: pointer; }}",
         f".{c}__menu:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }} .{c}__menu:active:not(:disabled) {{ background: color-mix(in srgb, var(--_fg) 15%, transparent); }}",
         f".{c}__menu:focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 0; }} .{c}__menu:disabled {{ opacity: .45; cursor: not-allowed; }}",
         f".{c}__foot {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: calc(12px * var(--_k)) var(--_px); }}",
@@ -197,7 +198,7 @@ def look_css(L):
         f"@media (forced-colors: active) {{ .{c}:not(.{c}--spacing) .{c}__row + .{c}__row, .{c}--spacing .{c}__row {{ border-color: CanvasText; }} "
         f".{c}__link:focus-visible::after, .{c} :is(.{c}__check, .{c}__menu, .{c}__btn):focus-visible {{ outline-color: Highlight; }} "
         f".{c}__row:has(.{c}__check:checked) {{ outline: 2px solid Highlight; outline-offset: -2px; }} "
-        f".{c} :is(.{c}__dot, .{c}__sd) {{ forced-color-adjust: none; background: CanvasText; }} .{c}__count {{ border: 1px solid CanvasText; }} .{c}__btn {{ border-color: ButtonText; }} }}",
+        f".{c} :is(.{c}__dot, .{c}__sd) {{ forced-color-adjust: none; background: CanvasText; }} .{c} :is(.{c}__count, .{c}__status) {{ border: 1px solid CanvasText; }} .{c}__btn {{ border-color: ButtonText; }} }}",
     ]
     return "\n".join(lines)
 

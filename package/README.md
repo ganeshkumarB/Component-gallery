@@ -37,7 +37,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Component | All styles | Styles | Script |
 |---|---|---|---|
 | Buttons | `css/button.css` | 47 | – |
-| Split buttons | `css/split.css` | 7 | `js/menu.js` |
+| Split buttons | `css/split.css` | 13 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 12 | `js/toolbar.js` |
 | Rich text toolbars | `css/richtext.css` | 10 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 11 | `js/input.js` |

@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Toolbars",
     short="Toolbars",
     prefix="tb",
-    blurb="Toolbars covered end to end: one tab stop, groups, overflow into More, and the edge cases real editors hit.",
+    blurb="One tab stop, groups, overflow into More, and the edge cases real editors hit.",
     families=MODEL.FAMILIES,
 )
 

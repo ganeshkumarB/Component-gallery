@@ -1,4 +1,4 @@
-"""Toolbars, covered end to end. The anatomy, the seven looks, the three bars (editor, table, canvas), both
+"""Toolbars, covered end to end. The anatomy, the eleven looks, the three bars (editor, table, canvas), both
 orientations, sizes, every state and the edge cases live in styles/_toolbar_model.py; tools/build.py renders them
 into the complete component page. STYLES keeps the default of each look (for counts, the home tile and styles.css).
 No hand-built patterns: the editor, table and canvas bars are switches on the one anatomy, so every look gets them."""

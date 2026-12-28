@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Filter bars",
     short="Filters",
     prefix="filter",
-    blurb="Filter bars covered end to end: six looks, a search, Add filter and chips that read as phrases, a count that announces itself, and a Filters button for narrow screens.",
+    blurb="A search, Add filter and chips that read as phrases, a count that announces itself, and a Filters button for narrow screens.",
     families=MODEL.FAMILIES,
 )
 

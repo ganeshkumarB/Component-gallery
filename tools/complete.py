@@ -458,6 +458,7 @@ def page(comp, comps, B):
             <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
             <details class="imenu imenu--view" data-menu><summary class="act" title="View">{ico("sliders")}<span>View</span>{ico("down", "ico imenu__chev")}</summary>
               <div class="imenu__pop">
+                <label class="sw sw--notes imenu__sw" title="Plays every preview at a quarter of its speed"><input type="checkbox" data-slow><span class="sw__track" aria-hidden="true"></span><span>Slow-mo</span></label>
                 <p class="imenu__h">{esc(getattr(M, "WIDTH_LABEL", "Field width"))}</p>
                 <div class="seg seg--fill" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
                 <label class="insp__pair"><span>Compare with</span><select class="insp__select" data-pair><option value="">Nothing</option></select></label>
@@ -703,17 +704,19 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
-    vc = B.vibes.counts(comp["slug"], all_styles)
-    chips = "" if len(vc) < 2 else (
+    # a vibe chip shows only when it narrows the grid to at least three styles; with none of those, the row goes
+    # (the Theme panel in the top bar sets how the styles are drawn)
+    vc = {k: n for k, n in B.vibes.counts(comp["slug"], all_styles).items() if n >= 3}
+    if len(vc) == 1 and next(iter(vc.values())) == len(all_styles):
+        vc = {}   # one chip that holds every style is the same as All
+    chips = "" if not vc else (
         '<div class="vibes__chips" role="group" aria-label="Vibe">'
         f'<button class="chip" type="button" data-vibe="" aria-pressed="true">All<span class="chip__n">{len(all_styles)}</span></button>'
-        + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}"'
-                  f'{"" if k in vc else " disabled"}>{esc(n)}<span class="chip__n">{vc.get(k, 0)}</span></button>' for k, n, t in B.vibes.VIBES)
+        + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}">{esc(n)}<span class="chip__n">{vc[k]}</span></button>'
+                  for k, n, t in B.vibes.VIBES if k in vc)
         + "</div>")
-    # one row over the grid: which styles (vibe) on the left, how they are drawn (theme) on the right
-    vibe_bar = (f'<div class="vibes" data-vibes>{chips or "<span></span>"}<div class="vibes__end">'
-                + (f'<p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p>' if chips else "")
-                + f'{B.theme_pick()}</div></div>')
+    vibe_bar = (f'<div class="vibes" data-vibes>{chips}<div class="vibes__end">'
+                f'<p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p></div></div>') if chips else ""
     grp = B.group_of(comp["slug"])
     crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
@@ -727,7 +730,7 @@ def page(comp, comps, B):
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <div class="head__base">
       <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes" title="Plays every preview at a quarter of its speed"><input type="checkbox" data-slow><span class="sw__track" aria-hidden="true"></span><span>Slow-mo</span></label><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
     </div>
   </header>
   <div class="tabsbar" data-tabsbar>

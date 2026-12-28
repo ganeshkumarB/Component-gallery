@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="rating",
     name="Rating",
     prefix="rate",
-    blurb="Ratings covered end to end: six looks, an input and a read-only score, words for each point, No rating, three sizes, every state and the edge cases.",
+    blurb="An input and a read-only score, words for each point, No rating, three sizes, every state and the edge cases.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

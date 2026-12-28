@@ -31,7 +31,6 @@
     /* Mono: a terminal's manners. Monospace, square corners, compact, one green. */
     mono: { accent: "#0a7a36", night: "#4ade80", density: "0.9", rounding: "0", font: "mono" }
   };
-  var THEME_NAMES = { current: "Default", crisp: "Crisp", soft: "Soft", glass: "Glass", warm: "Warm", mono: "Mono" };
   /* colour blindness and low vision on the previews (SVG colour matrices, approximations) */
   var VISION = { protan: "0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0.242 0.758 0 0 0 0 0 1 0", deutan: "0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0.3 0.7 0 0 0 0 0 1 0",
     tritan: "0.95 0.05 0 0 0 0 0.433 0.567 0 0 0 0.475 0.525 0 0 0 0 0 1 0", achroma: "0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0" };
@@ -212,7 +211,6 @@
       css += UP.replace(":root", ':root[data-theme="dark"]') + '.insp__canvas[data-preview="light"]' + body("light");
     }
     document.documentElement.setAttribute("data-ug-look", state.style);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-pick]"), function (el) { el.value = state.style; });
     if (state.vision) {
       visionDefs();
       css += ".specimen, .edge__demo, .anat__demo, .ov__spec { filter: " + (state.vision === "blur" ? "blur(1.6px)" : "url(#ug-v-" + state.vision + ")") + "; }\n";
@@ -312,12 +310,6 @@
     });
     syncSlow();
     if (linked) setTimeout(function () { say("Theme from the link applied. Reset in the theme panel."); }, 300);
-    /* a page's own Theme menu (beside the vibes, on the Components page): the same choice as the panel's */
-    document.addEventListener("change", function (e) {
-      var t = e.target; if (!t.matches || !t.matches("[data-theme-pick]")) return;
-      pick(t.value); save(); apply(); if (panel && !panel.hidden) sync();
-      say("Theme: " + (THEME_NAMES[state.style] || state.style)); if (window.UGTrack) UGTrack("theme", state.style);
-    });
     if (!panel || !opener) return;
     readOut = panel.querySelector("[data-tp-read]");
     opener.addEventListener("click", function () { if (panel.hidden) open(); else close(false); });

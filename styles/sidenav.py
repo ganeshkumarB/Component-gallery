@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Side navigation",
     short="Side nav",
     prefix="sidenav",
-    blurb="Side navigation covered end to end: real links, labelled groups, counts that cap at 99+, a section that opens on its current page, and a collapsed rail that keeps every name.",
+    blurb="Real links, labelled groups, counts that cap at 99+, a section that opens on its current page, and a collapsed rail that keeps every name.",
     families=MODEL.FAMILIES,
 )
 

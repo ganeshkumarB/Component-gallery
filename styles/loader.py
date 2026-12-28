@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Loaders & progress',
     short='Loaders',
     prefix="loader",
-    blurb='Loaders covered end to end: one anatomy for bars and spinners in seven looks, determinate or not, a label that names the progress bar, and slow, done and failed announced once.',
+    blurb="One anatomy for bars and spinners, determinate or not, a label that names the progress bar, and slow, done and failed announced once.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

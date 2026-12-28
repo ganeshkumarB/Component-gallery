@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Inline edit",
     short="Inline edit",
     prefix="ie",
-    blurb="Inline edit covered end to end: six looks, saving and saved, errors with Retry, conflicts and a read-only view.",
+    blurb="Saving and saved, errors with Retry, conflicts and a read-only view.",
     families=MODEL.FAMILIES,
 )
 

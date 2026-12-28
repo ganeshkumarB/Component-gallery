@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Command palettes",
     short="Command palette",
     prefix="palette",
-    blurb="Command palettes covered end to end: six looks, grouped results with matches highlighted, shortcuts per platform, scoped search, and no-results and loading states.",
+    blurb="Grouped results with matches highlighted, shortcuts per platform, scoped search, and no-results and loading states.",
     families=MODEL.FAMILIES,
 )
 

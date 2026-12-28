@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Stat cards",
     short="Stat cards",
     prefix="stat",
-    blurb="KPI tiles covered end to end: six looks, link tiles, metrics where up is bad, loading, empty, failed, stale and hidden figures, and real number formats.",
+    blurb="KPI tiles: link tiles, metrics where up is bad, loading, empty, failed, stale and hidden figures, and real number formats.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

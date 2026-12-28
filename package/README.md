@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.66.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.67.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -62,7 +62,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | File uploads | `css/upload.css` | 9 | – |
 | Signature pads | `css/signature.css` | 10 | `js/signature.js` |
 | Form sections | `css/form.css` | 9 | `js/form.js` |
-| Tabs & segmented controls | `css/tabs.css` | 13 | `js/tabs.js` |
+| Tabs | `css/tabs.css` | 13 | `js/tabs.js` |
 | Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
 | Pagination | `css/pagination.css` | 13 | – |
 | Steppers & progress steps | `css/stepper.css` | 12 | – |
@@ -85,10 +85,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Dialogs & modals | `css/modal.css` | 14 | – |
 | Drawers & side sheets | `css/drawer.css` | 8 | – |
 | Popovers | `css/popover.css` | 10 | – |
-| Alerts & toasts | `css/alert.css` | 14 | – |
+| Alerts | `css/alert.css` | 14 | – |
 | Toasts | `css/toast.css` | 7 | – |
 | Cookie consent | `css/consent.css` | 10 | `js/consent.js` |
-| Badges & chips | `css/badge.css` | 16 | – |
+| Badges | `css/badge.css` | 16 | – |
 | Avatars | `css/avatar.css` | 13 | – |
 | Stat cards | `css/stat.css` | 9 | – |
 | Charts | `css/chart.css` | 12 | `js/charts.js` |

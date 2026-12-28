@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="carousel",
     name="Carousel",
     prefix="car",
-    blurb="Carousels covered end to end: six looks, one to three slides per view, arrows, dots, a counter, autoplay with a pause button, every state and the edge cases.",
+    blurb="One to three slides per view, arrows, dots, a counter, autoplay with a pause button, every state and the edge cases.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

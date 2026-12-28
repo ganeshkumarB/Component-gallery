@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Avatars',
     short='Avatars',
     prefix="avatar",
-    blurb='Avatars covered end to end: seven looks, one colour pair per person, four sizes, people and teams, presence that never rests on colour, counts, and unnamed, deactivated and loading people.',
+    blurb="One colour pair per person, four sizes, people and teams, presence that never rests on colour, counts, and unnamed, deactivated and loading people.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

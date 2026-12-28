@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Description lists",
     short="Details",
     prefix="desc",
-    blurb="Description lists covered end to end: six looks, columns that stack in narrow panels, values that are never blank, and copy, reveal and edit buttons named with their term.",
+    blurb="Columns that stack in narrow panels, values that are never blank, and copy, reveal and edit buttons named with their term.",
     families=MODEL.FAMILIES,
 )
 

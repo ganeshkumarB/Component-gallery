@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Tables',
     short='Tables',
     prefix="table",
-    blurb='Tables covered end to end: seven looks, three densities, a sticky header, stacked rows on narrow screens, selection, sorting, row actions, totals, and loading, empty and failed tables.',
+    blurb="Three densities, a sticky header, stacked rows on narrow screens, selection, sorting, row actions, totals, and loading, empty and failed tables.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

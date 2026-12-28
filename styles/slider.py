@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Sliders",
     short="Sliders",
     prefix="slider",
-    blurb="Sliders covered end to end: the native range input in six looks, one value or a range, the value said in words, ticks and a paired number field.",
+    blurb="The native range input: one value or a range, the value said in words, ticks and a paired number field.",
     families=MODEL.FAMILIES,
 )
 

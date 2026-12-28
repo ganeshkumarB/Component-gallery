@@ -32,7 +32,7 @@ FEATURES = [
     ("Describe it", "Say what you need in a sentence and get the gallery styles closest to it.", "describe/index.html"),
     ("The kit", "Tokens, every style's CSS, the scripts, page templates and the Figma plugin in one zip.", "ui-gallery-kit.zip"),
     ("Your collection", "Star looks from any component, see them together, and share them as a link. Kept in your browser.", "collection/index.html"),
-    ("Which component fits?", "A short quiz on choosing the right component.", "quiz/index.html"),
+    ("Which component fits?", "A short quiz on choosing the right component, at the end of Guidelines.", "guidelines/index.html"),
     ("Changelog", "Every release, with what was added, changed and fixed.", "changelog/index.html"),
 ]
 

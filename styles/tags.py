@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Tag inputs",
     short="Tag inputs",
     prefix="tags",
-    blurb="Tag inputs covered end to end: type or paste several values, with duplicates refused, bad addresses marked, a limit and every change announced.",
+    blurb="Type or paste several values, with duplicates refused, bad addresses marked, a limit and every change announced.",
     families=MODEL.FAMILIES,
 )
 

@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Calendars",
     short="Calendars",
     prefix="cal",
-    blurb="Calendars covered end to end: a month grid and a week of time slots, busy days, overlaps, multi-day events, an agenda on narrow screens and real arrow keys.",
+    blurb="A month grid and a week of time slots, busy days, overlaps, multi-day events, an agenda on narrow screens and real arrow keys.",
     families=MODEL.FAMILIES,
     xl=True,  # a month grid needs about 880px before event titles stop truncating: two cards a row on wide screens
 )

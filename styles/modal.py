@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Dialogs & modals',
     short='Dialogs',
     prefix="modal",
-    blurb='Dialogs covered end to end on the native <dialog>: seven looks, neutral or destructive, three sizes, a confirm field, working and failed states, and the edge cases real products hit.',
+    blurb="On the native <dialog>: neutral or destructive, three sizes, a confirm field, working and failed states, and the edge cases real products hit.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

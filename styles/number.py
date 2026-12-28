@@ -14,7 +14,7 @@ COMPONENT = dict(
     slug="number",
     name="Number inputs",
     prefix="num",
-    blurb="Number fields covered end to end: six looks, steppers, locale formats, limits and the edge cases real forms hit.",
+    blurb="Steppers, locale formats, limits and the edge cases real forms hit.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="segmented",
     name="Segmented control",
     prefix="seg",
-    blurb="Segmented controls covered end to end: six looks, fit and fill widths, icons, three sizes, every state, and when to use tabs or radios instead.",
+    blurb="Fit and fill widths, icons, three sizes, every state, and when to use tabs or radios instead.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

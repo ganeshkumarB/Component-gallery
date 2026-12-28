@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Phone inputs",
     short="Phone",
     prefix="phone",
-    blurb="Phone numbers covered end to end: a searchable country list, formatting as people type, paste that sets the country, length checks, extensions and E.164.",
+    blurb="A searchable country list, formatting as people type, paste that sets the country, length checks, extensions and E.164.",
     families=MODEL.FAMILIES,
 )
 

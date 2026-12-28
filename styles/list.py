@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="List rows",
     short="Lists",
     prefix="list",
-    blurb="List rows covered end to end: seven looks, one link per row, selection, unread, unavailable rows, loading, empty and load more.",
+    blurb="One link per row, selection, unread, unavailable rows, loading, empty and load more.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

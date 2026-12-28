@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="radio",
     name="Radio buttons",
     prefix="radio",
-    blurb="Radio groups covered end to end: seven looks from a plain list to plan cards, three layouts, every state, and the edge cases of choosing exactly one.",
+    blurb="From a plain list to plan cards, three layouts, every state, and the edge cases of choosing exactly one.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

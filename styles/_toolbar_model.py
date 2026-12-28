@@ -142,7 +142,7 @@ LOOKS = [
         ".{c}__menu { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}__btn:focus-visible { outline-width: 3px; outline-offset: 3px; }"],
      note="Keycaps in an ink frame with hard shadows; a pressed button inverts and sinks into its shadow. Loud on purpose, for playful and creative tools."),
-    # ---- 0.65.0: four more looks, each a different idea (same anatomy, bars, states and edge cases)
+    # ---- 0.66.0: four more looks, each a different idea (same anatomy, bars, states and edge cases)
     dict(id="dock", name="Dock", family="Raised", geo=(36, 999), rules=[
         ".{c}__bar { padding: calc(6px * var(--_k)); gap: calc(4px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: calc((var(--_h) + 12px) * var(--_k) / 2 + 1px); background: color-mix(in srgb, var(--bg, #ffffff) 88%, transparent); "
         "box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .24), 0 1px 2px rgba(0, 0, 0, .06); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }",

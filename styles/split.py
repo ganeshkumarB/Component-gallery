@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Split buttons",
     short="Split buttons",
     prefix="split",
-    blurb="A main action with a menu of its variants: thirteen looks, three tones, three sizes and the edge cases.",
+    blurb="A main action with a menu of its variants, in three tones and sizes, with the edge cases.",
     families=MODEL.FAMILIES,
 )
 

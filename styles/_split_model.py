@@ -1,5 +1,5 @@
 """Split buttons, covered end to end: one anatomy (a main action, a menu button beside it and the menu it opens),
-seven looks, three tones, three sizes, every state and the edge cases real product screens hit. Rendered by
+thirteen looks, three tones, three sizes, every state and the edge cases real product screens hit. Rendered by
 render() here and, in the browser, by src/assets/js/render-split.js (a line-for-line port; tools/check.py compares
 the two).
 
@@ -100,8 +100,116 @@ LOOKS = [
              ".{c}__item:hover{L} .{c}__desc { color: inherit; }",
              ".{c}__item:active{L} { background: #ffd23f; color: #111; }"],
      note="Its own yellow and cream, 2px rules and a hard shadow, so it reads on light and dark pages. Loud on purpose: one per screen."),
+    # ---- 0.65.0: six more looks, each a different idea (same anatomy, states, tones, sizes and edge cases)
+    dict(id="segmented", name="Segmented", family="Inset", geo=(36, 14, 8, 8, 2, 36, 32, 12),
+         primary="--_trk: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); --_tfg: var(--fg, #111318); "
+                 "--_ts: 0 1px 2px rgba(0, 0, 0, .16), 0 3px 8px -3px color-mix(in srgb, var(--accent, #2f62e8) 55%, transparent);",
+         secondary="--_trk: var(--bg-2, #f4f5f7); --_ts: 0 1px 2px rgba(0, 0, 0, .1), 0 0 0 1px var(--line, #e5e7eb);",
+         quiet="--_trk: transparent; --_bg: color-mix(in srgb, var(--fg, #111318) 8%, transparent); --_ts: none;",
+         rules=[
+             ".{c} { --_tww: max(24px, calc(var(--_tw) * var(--_k))); }",
+             ".{c}--l { --_tww: max(44px, calc(var(--_tw) * var(--_k))); }",
+             ".{c}__group { position: relative; padding: 2px; border-radius: calc(var(--_r) + 2px); background: var(--_trk); }",
+             # the thumb: under the main action, it slides to the arrow while the menu is open
+             '.{c}__group::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 2px; inset-inline-end: calc(4px + var(--_tww)); border-radius: var(--_r); '
+             "background: var(--_bg); box-shadow: var(--_ts); transition: inset-inline-start .24s cubic-bezier(.2, .8, .2, 1), inset-inline-end .24s cubic-bezier(.2, .8, .2, 1), opacity .12s; }",
+             '.{c}__group:has(> [aria-expanded="true"])::before { inset-inline-start: calc(100% - 2px - var(--_tww)); inset-inline-end: 2px; }',
+             '.{c}__group:has(> .{c}__main[aria-disabled="true"]:not(.{c}__main--loading))::before { opacity: .45; }',
+             # the half that holds the thumb carries its fill too, so contrast is measured on the real colours; the
+             # fills swap around the slide: the one leaving goes at once, the one arriving lands when the thumb does
+             ".{c}__main { --_fill: var(--_bg); }",
+             ".{c}__toggle { --_fill: transparent; color: var(--fg, #111318); }",
+             ".{c}__main, .{c}__toggle { z-index: 1; --_bd: transparent; --_hov: var(--_fill); --_act: var(--_fill); background: var(--_fill); font-weight: 600; "
+             "transition: background-color 0s .2s, color .2s, box-shadow .12s; }",
+             '.{c}__group:has(> [aria-expanded="true"]) > .{c}__main { --_fill: transparent; color: var(--fg, #111318); transition-delay: 0s; }',
+             '.{c}__group > .{c}__toggle[aria-expanded="true"] { --_fill: var(--_bg); color: var(--_fg); }',
+             ".{c}__group > .{c}__toggle:not([aria-expanded=\"true\"]) { transition-delay: 0s; }",
+             ".{c}__main:hover{N}, .{c}__toggle:hover{N} { box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--fg, #111318) 8%, transparent); }",
+             ".{c}__main:active{N}, .{c}__toggle:active{N} { box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--fg, #111318) 14%, transparent); }",
+             "@media (prefers-reduced-motion: reduce) { .{c}__group::before { transition: none; } }",
+             "@media (forced-colors: active) { .{c}__group::before { display: none; } }"],
+     note="A track holding both halves, with a raised thumb under the main action that slides to the arrow while the menu is open, so the open state is plain to see."),
+    dict(id="nested", name="Nested", family="Inset", geo=(36, 14, 999, 999, 2, 36, 32, 14),
+         primary="--_chip: color-mix(in srgb, var(--on-accent, #fff) 20%, var(--accent, #2f62e8)); --_chiph: color-mix(in srgb, var(--on-accent, #fff) 32%, var(--accent, #2f62e8));",
+         secondary="--_chip: var(--bg-2, #f4f5f7); --_chiph: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg-2, #f4f5f7));",
+         quiet="--_chip: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_chiph: color-mix(in srgb, var(--fg, #111318) 13%, transparent);",
+         rules=[
+             ".{c}__group { padding: 3px; padding-inline-start: 0; border: var(--_bw) solid var(--_bd); border-radius: 999px; background: var(--_bg); transition: background-color .12s; }",
+             ".{c}__main { --_bd: transparent; --_hov: transparent; --_act: transparent; background: transparent; padding-inline: calc(18px * var(--_k)) calc(10px * var(--_k)); font-weight: 600; }",
+             ".{c}__group:has(> .{c}__main:hover{N}) { background: var(--_hov); }",
+             ".{c}__group:has(> .{c}__main:active{N}) { background: var(--_act); }",
+             ".{c}__group:has(> .{c}__main:focus-visible) { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }",
+             ".{c}__main:focus-visible { outline: 2px solid var(--_fg); outline-offset: -4px; }",
+             ".{c}__toggle { --_bg: var(--_chip); --_hov: var(--_chiph); --_act: var(--_chiph); --_bd: transparent; }",
+             ".{c}__toggle:focus-visible { outline: 2px solid var(--_fg); outline-offset: 1px; }"],
+     note="The arrow is a round chip inside the pill, the way compose and deploy buttons are drawn now: one shape on the page, with the options one tap away at its end."),
+    dict(id="tactile", name="Tactile", family="Depth", geo=(38, 16, 10, 0, 0, 38, 34, 12),
+         primary="--_bd: color-mix(in srgb, var(--accent, #2f62e8) 78%, #000); --_seam: color-mix(in srgb, var(--accent, #2f62e8) 66%, #000); --_shine: rgba(255, 255, 255, .24); "
+                 "--_lift: 0 1px 2px rgba(0, 0, 0, .18), 0 4px 10px -4px color-mix(in srgb, var(--accent, #2f62e8) 60%, transparent);",
+         secondary="--_bd: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); --_seam: var(--_bd); --_shine: rgba(255, 255, 255, .1); "
+                   "--_lift: 0 1px 2px rgba(0, 0, 0, .08), 0 3px 8px -4px rgba(0, 0, 0, .14);",
+         quiet="--_shine: transparent; --_lift: 0 0 #0000;",
+         rules=[
+             ".{c}__group { border-radius: var(--_r); box-shadow: var(--_lift); transition: box-shadow .12s; }",
+             ".{c}__main, .{c}__toggle { font-weight: 600; box-shadow: inset 0 1px 0 var(--_shine), inset 0 -1px 0 rgba(0, 0, 0, .1); transition: background-color .12s, box-shadow .12s, translate .12s; }",
+             # pressed, the arrow while its menu is open, and the main action while it works: the key stays down
+             '.{c}__main:active{N}, .{c}__toggle:active{N}, .{c}__toggle[aria-expanded="true"], .{c}__main--loading { translate: 0 1px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .24); }',
+             ".{c}__group:has(> :active{N}) { box-shadow: 0 1px 1px rgba(0, 0, 0, .1); }",
+             ".{c}--quiet .{c}__main:hover{N}, .{c}--quiet .{c}__toggle:hover{N} { box-shadow: 0 1px 2px rgba(0, 0, 0, .14), inset 0 0 0 1px var(--line, #e5e7eb); }",
+             ".{c}__menu { border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .08), 0 14px 34px -12px rgba(0, 0, 0, .32); }"],
+     note="A physical key: light along the top edge, a soft drop shadow, and a press that sinks it. The arrow stays pressed while its menu is open, and the main action while it works."),
+    dict(id="docked", name="Docked", family="Joined", geo=(36, 16, 10, 0, 0, 36, 34, 12),
+         secondary="--_bd: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff));",
+         rules=[
+             ".{c}__bar { justify-items: end; }",
+             ".{c}__main, .{c}__toggle { font-weight: 600; }",
+             # the arrow is drawn in the menu's own surface, closed too: the menu is already there, folded away
+             ".{c}:not(.{c}--quiet) .{c}__toggle { --_seam: var(--_bd); --_bg: var(--bg, #fff); --_fg: var(--fg, #111318); --_hov: var(--bg-2, #f4f5f7); --_act: var(--bg-2, #f4f5f7); }",
+             # open: the arrow turns into a tab of the menu, the menu hangs from it
+             '.{c}__toggle[aria-expanded="true"] { z-index: 21; border-color: var(--line, #e5e7eb); border-bottom-color: transparent; border-end-start-radius: 0; border-end-end-radius: 0; background: var(--bg, #fff); color: var(--fg, #111318); }',
+             '.{c}__toggle[aria-expanded="true"]:hover{N} { background: var(--bg, #fff); }',
+             '.{c}__toggle[aria-expanded="true"]::after { content: ""; position: absolute; inset-inline: -1px; top: 100%; height: 6px; border-inline: 1px solid var(--line, #e5e7eb); background: var(--bg, #fff); }',
+             ".{c}__menu { border-start-end-radius: 0; animation: {c}-unroll .2s cubic-bezier(.2, .8, .2, 1); }",
+             "@keyframes {c}-unroll { from { clip-path: inset(0 0 100% 0); } }"],
+     note="The arrow is cut from the menu's own surface; opening it turns the arrow into a tab and the options hang from it, so it's clear which control opened them."),
+    dict(id="spotlight", name="Spotlight", family="Depth", geo=(36, 16, 10, 0, 0, 36, 34, 12),
+         primary="--_a: #8ab4ff; --_bg: #16181d; --_fg: #f4f5f7; --_bd: #646a76; --_seam: #2c3039; --_hov: #1f2229; --_act: #272b34; "
+                 "--_top: rgba(138, 180, 255, .45); --_glow: 0 10px 28px -12px rgba(138, 180, 255, .6), 0 1px 2px rgba(0, 0, 0, .3);",
+         secondary="--_bg: #16181d; --_fg: #f4f5f7; --_bd: #646a76; --_seam: #2c3039; --_hov: #1f2229; --_act: #272b34; --_top: rgba(255, 255, 255, .14); --_glow: 0 1px 2px rgba(0, 0, 0, .3);",
+         quiet="--_top: transparent; --_glow: none;",
+         rules=[
+             ".{c}__group { border-radius: var(--_r); box-shadow: var(--_glow); }",
+             ".{c}__main, .{c}__toggle { font-weight: 600; box-shadow: inset 0 1px 0 var(--_top); }",
+             ".{c}:not(.{c}--secondary):not(.{c}--quiet) .{c}__caret { color: var(--_a); }",
+             ".{c}__menu { border-color: #646a76; background: #16181d; color: #f4f5f7; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -12px rgba(0, 0, 0, .6); }",
+             ".{c}__menu .{c}__item { color: #f4f5f7; }",
+             ".{c}__menu .{c}__desc { color: #a3a9b5; }",
+             ".{c}__menu .{c}__item:hover{L} { background: rgba(255, 255, 255, .07); }",
+             ".{c}__menu .{c}__item:active{L} { background: rgba(255, 255, 255, .12); }",
+             ".{c}__menu .{c}__item:focus-visible { outline-color: #8ab4ff; }",
+             ".{c}__menu .{c}__item--danger { color: #ff9b91; }",
+             ".{c}__menu .{c}__item--danger:hover{L} { background: rgba(255, 155, 145, .12); }",
+             ".{c}__menu .{c}__sep { background: #2c3039; }"],
+     note="Its own dark surface, lit along the top edge, so it looks the same on light and dark pages; primary adds a blue glow and a blue arrow. For launch and deploy actions."),
+    dict(id="stack", name="Stack", family="Playful", geo=(36, 16, 10, 0, 0, 36, 32, 12),
+         primary="--_s1: color-mix(in srgb, var(--accent, #2f62e8) 55%, var(--bg, #fff)); --_s2: color-mix(in srgb, var(--accent, #2f62e8) 26%, var(--bg, #fff)); --_se: transparent;",
+         secondary="--_s1: var(--bg, #fff); --_s2: var(--bg, #fff); --_se: var(--_bd);",
+         quiet="--_s1: color-mix(in srgb, var(--fg, #111318) 12%, var(--bg, #fff)); --_s2: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg, #fff)); --_se: transparent;",
+         rules=[
+             ".{c} { --_o: 3px; --_d: 1; }",
+             ".{c}:dir(rtl) { --_d: -1; }",
+             ".{c}__group { margin-inline-end: 6px; margin-block-end: 6px; }",
+             ".{c}__main, .{c}__toggle { font-weight: 600; }",
+             # two cards peek out behind the arrow: the options it holds; they fan out on hover and slide in when it opens
+             ".{c}__toggle { box-shadow: calc(var(--_o) * var(--_d)) var(--_o) 0 -1px var(--_s1), calc(var(--_o) * var(--_d)) var(--_o) 0 0 var(--_se), "
+             "calc(var(--_o) * 2 * var(--_d)) calc(var(--_o) * 2) 0 -1px var(--_s2), calc(var(--_o) * 2 * var(--_d)) calc(var(--_o) * 2) 0 0 var(--_se); "
+             "transition: box-shadow .22s cubic-bezier(.2, .8, .2, 1), background-color .12s; }",
+             ".{c}--quiet { --_o: 0px; }",
+             ".{c}__toggle:hover{N} { --_o: 4px; }",
+             '.{c}__toggle[aria-expanded="true"], .{c}__toggle:disabled { --_o: 0px; }'],
+     note="Two cards peek out behind the arrow, a hint that it holds more; they fan out on hover and slide back in as the menu opens."),
 ]
-FAMILIES = ["Joined", "Separated", "Playful"]
+FAMILIES = ["Joined", "Separated", "Inset", "Depth", "Playful"]
 
 
 def look_css(L):

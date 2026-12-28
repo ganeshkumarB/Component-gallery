@@ -1,0 +1,65 @@
+/* Kalai Kit · Split buttons · Spotlight · https://gallery.ganeshuxcraft.in/split/#look-spotlight */
+.split-spotlight { --_k: var(--density, 1); --_fk: 1; --_fs: 14px; --_bw: 1px; --_h: 36px; --_px: 16px; --_r: calc(10px * var(--rounding, 1)); --_ir: 0px; --_tw: 36px; --_rh: 34px; --_bg: var(--accent, #2f62e8); --_fg: var(--on-accent, #fff); --_bd: var(--accent, #2f62e8); --_seam: color-mix(in srgb, var(--on-accent, #fff) 45%, var(--accent, #2f62e8)); --_hov: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); --_act: color-mix(in srgb, var(--accent, #2f62e8) 74%, var(--fg, #111318)); --_a: #8ab4ff; --_bg: #16181d; --_fg: #f4f5f7; --_bd: #646a76; --_seam: #2c3039; --_hov: #1f2229; --_act: #272b34; --_top: rgba(138, 180, 255, .45); --_glow: 0 10px 28px -12px rgba(138, 180, 255, .6), 0 1px 2px rgba(0, 0, 0, .3); position: relative; display: inline-grid; grid-template-columns: minmax(0, auto); justify-items: start; gap: 6px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.split-spotlight--secondary { --_bg: var(--bg, #fff); --_fg: var(--fg, #111318); --_bd: color-mix(in srgb, var(--muted, #666e7b) 80%, var(--bg, #fff)); --_seam: var(--_bd); --_hov: var(--bg-2, #f4f5f7); --_act: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); --_bg: #16181d; --_fg: #f4f5f7; --_bd: #646a76; --_seam: #2c3039; --_hov: #1f2229; --_act: #272b34; --_top: rgba(255, 255, 255, .14); --_glow: 0 1px 2px rgba(0, 0, 0, .3); }
+.split-spotlight--quiet { --_bg: transparent; --_fg: var(--fg, #111318); --_bd: transparent; --_seam: color-mix(in srgb, var(--muted, #666e7b) 60%, transparent); --_hov: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_act: color-mix(in srgb, var(--fg, #111318) 13%, transparent); --_top: transparent; --_glow: none; }
+.split-spotlight__bar { position: relative; display: grid; grid-template-columns: minmax(0, auto); justify-items: start; max-width: 100%; }
+.split-spotlight__group { display: inline-flex; align-items: stretch; gap: 0px; max-width: 100%; }
+.split-spotlight__main, .split-spotlight__toggle { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: max(24px, calc(var(--_h) * var(--_k))); margin: 0; border: var(--_bw) solid var(--_bd); background: var(--_bg); color: var(--_fg); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 600; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .12s, border-color .12s, color .12s; }
+.split-spotlight__main { gap: 8px; min-width: 0; padding: calc(6px * var(--_k)) calc(var(--_px) * var(--_k)); border-start-start-radius: var(--_r); border-end-start-radius: var(--_r); border-start-end-radius: var(--_ir); border-end-end-radius: var(--_ir); text-align: center; overflow-wrap: anywhere; }
+.split-spotlight__toggle { flex: none; width: max(24px, calc(var(--_tw) * var(--_k))); padding: 0; border-start-start-radius: var(--_ir); border-end-start-radius: var(--_ir); border-start-end-radius: var(--_r); border-end-end-radius: var(--_r); }
+.split-spotlight__main { border-inline-end-width: 0; }
+.split-spotlight__toggle { border-inline-start-color: var(--_seam); }
+.split-spotlight__main:hover:not(:disabled):not([aria-disabled="true"]), .split-spotlight__toggle:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--_hov); }
+.split-spotlight__main:active:not(:disabled):not([aria-disabled="true"]), .split-spotlight__toggle:active:not(:disabled):not([aria-disabled="true"]), .split-spotlight__toggle[aria-expanded="true"] { background: var(--_act); }
+.split-spotlight__main:focus-visible, .split-spotlight__toggle:focus-visible { z-index: 1; outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.split-spotlight__main[aria-disabled="true"]:not(.split-spotlight__main--loading), .split-spotlight__toggle:disabled, .split-spotlight__toggle[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.split-spotlight__main--loading { cursor: progress; }
+.split-spotlight__main--loading > :not(.split-spotlight__spin) { opacity: 0; }
+.split-spotlight__spin { position: absolute; inset: 0; box-sizing: border-box; width: 16px; height: 16px; margin: auto; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: split-spotlight-spin .8s linear infinite; }
+@keyframes split-spotlight-spin { to { transform: rotate(360deg); } }
+.split-spotlight__icon { flex: none; }
+.split-spotlight__caret { flex: none; transition: transform .15s; }
+.split-spotlight__toggle[aria-expanded="true"] .split-spotlight__caret { transform: rotate(180deg); }
+.split-spotlight__note { margin: 0; max-width: 36ch; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.split-spotlight__menu { position: absolute; top: calc(100% + 4px); inset-inline-end: 0; z-index: 20; box-sizing: border-box; display: grid; gap: 1px; justify-self: end; width: max-content; min-width: 200px; max-width: min(320px, 100vw - 16px); padding: 6px; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(12px * var(--rounding, 1)); background: var(--bg, #fff); color: var(--fg, #111318); box-shadow: var(--lift, 0 0 #0000), 0 10px 30px -12px rgba(0, 0, 0, .25), 0 2px 6px -2px rgba(0, 0, 0, .08); animation: split-spotlight-in .12s ease-out; backdrop-filter: var(--blur, none); }
+.split-spotlight__menu[hidden] { display: none; }
+@keyframes split-spotlight-in { from { opacity: 0; transform: translateY(-4px); } }
+.split-spotlight__item { display: flex; align-items: center; box-sizing: border-box; width: 100%; min-height: calc(var(--_rh) * var(--_k)); margin: 0; padding: 0 calc(10px * var(--_k)); border: 0; border-radius: calc(6px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; font-size: calc(var(--_fs) * var(--_fk)); font-weight: 500; line-height: 1.25; text-align: start; cursor: pointer; transition: background-color .1s; }
+.split-spotlight__item:hover:not([aria-disabled="true"]) { background: var(--bg-2, #f4f5f7); }
+.split-spotlight__item:active:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #fff)); }
+.split-spotlight__item:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }
+.split-spotlight__item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.split-spotlight__item--danger { color: var(--danger, #b42318); }
+.split-spotlight__item--danger:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--danger, #b42318) 10%, transparent); }
+.split-spotlight__text { display: grid; flex: 1; gap: 1px; min-width: 0; padding-block: 5px; }
+.split-spotlight__desc { color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; }
+.split-spotlight__sep { height: 1px; margin: 4px -6px; background: var(--line, #e5e7eb); }
+.split-spotlight--s { --_k: calc(.85 * var(--density, 1)); --_fk: .93; }
+.split-spotlight--l { --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }
+.split-spotlight--l .split-spotlight__main, .split-spotlight--l .split-spotlight__toggle { min-height: max(44px, calc(var(--_h) * var(--_k))); }
+.split-spotlight--l .split-spotlight__toggle { width: max(44px, calc(var(--_tw) * var(--_k))); }
+.split-spotlight--l .split-spotlight__item { min-height: max(44px, calc(var(--_rh) * var(--_k))); }
+.split-spotlight--block { display: grid; justify-items: stretch; width: 100%; }
+.split-spotlight--block .split-spotlight__bar { justify-items: stretch; }
+.split-spotlight--block .split-spotlight__group { display: flex; }
+.split-spotlight--block .split-spotlight__main { flex: 1; }
+.split-spotlight__group { border-radius: var(--_r); box-shadow: var(--_glow); }
+.split-spotlight__main, .split-spotlight__toggle { font-weight: 600; box-shadow: inset 0 1px 0 var(--_top); }
+.split-spotlight:not(.split-spotlight--secondary):not(.split-spotlight--quiet) .split-spotlight__caret { color: var(--_a); }
+.split-spotlight__menu { border-color: #646a76; background: #16181d; color: #f4f5f7; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 18px 40px -12px rgba(0, 0, 0, .6); }
+.split-spotlight__menu .split-spotlight__item { color: #f4f5f7; }
+.split-spotlight__menu .split-spotlight__desc { color: #a3a9b5; }
+.split-spotlight__menu .split-spotlight__item:hover:not([aria-disabled="true"]) { background: rgba(255, 255, 255, .07); }
+.split-spotlight__menu .split-spotlight__item:active:not([aria-disabled="true"]) { background: rgba(255, 255, 255, .12); }
+.split-spotlight__menu .split-spotlight__item:focus-visible { outline-color: #8ab4ff; }
+.split-spotlight__menu .split-spotlight__item--danger { color: #ff9b91; }
+.split-spotlight__menu .split-spotlight__item--danger:hover:not([aria-disabled="true"]) { background: rgba(255, 155, 145, .12); }
+.split-spotlight__menu .split-spotlight__sep { background: #2c3039; }
+@media (prefers-reduced-motion: reduce) { .split-spotlight__menu, .split-spotlight__spin { animation: none; } .split-spotlight__spin { border-right-color: currentColor; opacity: .6; } .split-spotlight__main, .split-spotlight__toggle, .split-spotlight__caret, .split-spotlight__item { transition: none; } }
+@media (forced-colors: active) { .split-spotlight__main, .split-spotlight__toggle { border: 1px solid ButtonText; } .split-spotlight__main:focus-visible, .split-spotlight__toggle:focus-visible, .split-spotlight__item:focus-visible { outline: 2px solid Highlight; } .split-spotlight__main[aria-disabled="true"], .split-spotlight__toggle:disabled, .split-spotlight__toggle[aria-disabled="true"], .split-spotlight__item[aria-disabled="true"] { color: GrayText; border-color: GrayText; opacity: 1; } .split-spotlight__menu { border: 1px solid CanvasText; } .split-spotlight__item:hover:not([aria-disabled="true"]) { outline: 2px solid Highlight; outline-offset: -2px; } .split-spotlight__sep { background: CanvasText; } }
+/* popups open and close smoothly */
+@media (prefers-reduced-motion: no-preference) {
+  .split-spotlight__menu { transition: opacity .14s ease, scale .16s cubic-bezier(.2, .8, .2, 1), display .16s allow-discrete; transform-origin: top; }
+  .split-spotlight__menu[hidden] { opacity: 0; scale: .97; }
+  @starting-style { .split-spotlight__menu:not([hidden]) { opacity: 0; scale: .97; } }
+}

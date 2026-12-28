@@ -37,7 +37,7 @@ def icon(name, size=16, cls=""):
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 LOOKS = [
     dict(id="sheet", name="Sheet", family="Classic", rules=[
-        ".{c} { --_head: var(--bg-2, #f4f5f7); border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }"],
+        ".{c} { --_head: var(--bg-2, #f4f5f7); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"],
      note="Every cell ruled, like a spreadsheet, so people see at once that they can type in it. The default."),
     dict(id="rows", name="Rows", family="Minimal", rules=[
         ".{c} { --_col: transparent; }",
@@ -45,18 +45,18 @@ LOOKS = [
         ".{c}__cell--on { border-radius: 4px; }"],
      note="Only a hairline under each row. It looks like a calm table until a cell is picked. For grids that are read more than edited."),
     dict(id="tiles", name="Tiles", family="Soft", rules=[
-        ".{c} { --_col: transparent; --_row: transparent; --_head: var(--bg-2, #f4f5f7); --_gap: 4px; padding: 8px; border-radius: 20px; background: var(--bg-2, #f4f5f7); }",
-        ".{c}__title { padding: 8px 10px 4px; }  .{c}__foot { padding-inline: 10px; }",
-        ".{c}__cell { border-radius: 8px; background: var(--_surface); }  .{c}__scroll { border-radius: 8px; }",
+        ".{c} { --_col: transparent; --_row: transparent; --_head: var(--bg-2, #f4f5f7); --_gap: 4px; padding: 8px; border-radius: 22px; background: var(--bg-2, #f4f5f7); }",
+        ".{c}__title { padding: 10px 12px 6px; }  .{c}__foot { padding-inline: 12px; }",
+        ".{c}__cell { border-radius: 10px; background: var(--_surface); }  .{c}__scroll { border-radius: 10px; }",
         ],
      note="Each cell is its own small tile on a tinted tray. Friendly, and easy to hit with a finger. For short grids."),
     dict(id="night", name="Night", family="Dark", rules=[
-        ".{c} { --_fg: #f4f4f5; --_muted: #a4a6b0; --_surface: #15161a; --_head: #1d1f25; --_col: rgba(255, 255, 255, .06); --_row: rgba(255, 255, 255, .1); --_on: #8fb4ff; --_bad: #fda29b; --_good: #47cd89; --_tone: #ffffff; border-radius: 16px; background: #15161a; }",
+        ".{c} { --_fg: #f4f4f5; --_muted: #a4a6b0; --_surface: #15161a; --_head: #1d1f25; --_col: rgba(255, 255, 255, .06); --_row: rgba(255, 255, 255, .1); --_on: #8fb4ff; --_bad: #fda29b; --_good: #47cd89; --_tone: #ffffff; border-radius: 18px; background: #15161a; }",
         ".{c}__input { color-scheme: dark; }"],
      note="Always dark, with one bright cell to work in. For operations rooms and long evenings with numbers."),
     dict(id="ledger", name="Ledger", family="Editorial", rules=[
         ".{c} { --_col: transparent; --_row: transparent; --_head: var(--bg, #ffffff); border-block: 2px solid var(--fg, #111318); }",
-        ".{c}__title { padding: 14px 12px 6px; font-size: calc(20px * var(--_fk)); letter-spacing: -.02em; line-height: 26px; }",
+        ".{c}__title { padding: 18px 12px 10px; font-size: calc(22px * var(--_fk)); letter-spacing: -.025em; line-height: 28px; }",
         ".{c}__th { border-block-end: 1px solid var(--fg, #111318); color: var(--_fg); }",
         # wide bands of three rows, the way ledger paper is printed
         ".{c}__row:nth-child(6n + 1) .{c}__cell, .{c}__row:nth-child(6n + 2) .{c}__cell, .{c}__row:nth-child(6n + 3) .{c}__cell { --_surface: color-mix(in srgb, var(--fg, #111318) 4%, var(--bg, #ffffff)); }",
@@ -76,12 +76,12 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_surface: var(--bg, #ffffff); --_head: var(--bg, #ffffff); --_row: var(--line, #e5e7eb); --_col: var(--line, #e5e7eb); --_line: solid; --_gap: 0px; --_on: var(--accent, #2f62e8); --_bad: var(--danger, #b42318); --_good: var(--success, #067647); --_tone: var(--fg, #111318); "
         f"box-sizing: border-box; width: fit-content; max-width: 100%; overflow: clip; background: var(--_surface); color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 20px; text-align: start; }}",
-        f".{c}__title {{ margin: 0; padding: calc(14px * var(--_k)) 12px calc(10px * var(--_k)); font-size: calc(15px * var(--_fk)); font-weight: 600; line-height: 22px; }}",
+        f".{c}__title {{ margin: 0; padding: calc(18px * var(--_k)) 12px calc(14px * var(--_k)); font-size: calc(16px * var(--_fk)); font-weight: 650; line-height: 24px; letter-spacing: -.01em; }}",
         f".{c}__scroll {{ position: relative; overflow: auto; overscroll-behavior-inline: contain; }}  .{c}__scroll:focus-visible {{ {ring} outline-offset: -2px; }}",
         f".{c}__table {{ margin: 0; border-collapse: separate; border-spacing: var(--_gap); table-layout: fixed; font-variant-numeric: tabular-nums; }}",
-        f".{c} :where(.{c}__th, .{c}__cell, .{c}__sum) {{ position: relative; box-sizing: border-box; height: calc(40px * var(--_k)); padding: 0 12px; overflow: hidden; border: 0; border-block-end: 1px var(--_line) var(--_row); border-inline-end: 1px var(--_line) var(--_col); font-weight: 400; text-align: start; text-overflow: ellipsis; white-space: nowrap; }}  .{c} :where(.{c}__th, .{c}__cell, .{c}__sum):last-child {{ border-inline-end: 0; }}",
+        f".{c} :where(.{c}__th, .{c}__cell, .{c}__sum) {{ position: relative; box-sizing: border-box; height: calc(44px * var(--_k)); padding: 0 12px; overflow: hidden; border: 0; border-block-end: 1px var(--_line) var(--_row); border-inline-end: 1px var(--_line) var(--_col); font-weight: 400; text-align: start; text-overflow: ellipsis; white-space: nowrap; }}  .{c} :where(.{c}__th, .{c}__cell, .{c}__sum):last-child {{ border-inline-end: 0; }}",
         f".{c}__th {{ position: sticky; inset-block-start: 0; z-index: 3; background: var(--_head); color: var(--_muted); font-size: calc(13px * var(--_fk)); user-select: none; }}  .{c}__th--num {{ text-align: end; }}  .{c}__th[data-type=\"check\"] {{ text-align: center; }}",
-        f".{c}__label {{ display: inline-block; max-width: 100%; overflow: hidden; font-weight: 500; text-overflow: ellipsis; vertical-align: middle; }}  .{c}__th[data-sortable] {{ cursor: pointer; }}  .{c}__th[data-sortable]:hover {{ color: var(--_fg); }}  .{c}__th[aria-sort] {{ color: var(--_fg); }}  .{c}__th[aria-sort=\"ascending\"] .{c}__label::after {{ content: \" ↑\" / \"\"; }}  .{c}__th[aria-sort=\"descending\"] .{c}__label::after {{ content: \" ↓\" / \"\"; }}",
+        f".{c}__label {{ display: inline-block; max-width: 100%; overflow: hidden; font-weight: 600; text-overflow: ellipsis; vertical-align: middle; }}  .{c}__th[data-sortable] {{ cursor: pointer; }}  .{c}__th[data-sortable]:hover {{ color: var(--_fg); }}  .{c}__th[aria-sort] {{ color: var(--_fg); }}  .{c}__th[aria-sort=\"ascending\"] .{c}__label::after {{ content: \" ↑\" / \"\"; }}  .{c}__th[aria-sort=\"descending\"] .{c}__label::after {{ content: \" ↓\" / \"\"; }}",
         # the pin shows when a header is pointed at, tapped or focused, and stays while it holds
         f".{c}__pin {{ position: absolute; inset-block: 0; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; margin: auto -6px; padding: 6px; border: 0; border-radius: 12px; background: var(--_head) content-box; color: var(--_muted); opacity: 0; cursor: pointer; }}  .{c}__th:is(:hover, :focus-within, :focus) .{c}__pin, .{c}__pin[aria-pressed=\"true\"] {{ opacity: 1; }}  .{c}__pin:hover {{ background-color: color-mix(in srgb, var(--_tone) 10%, var(--_head)); color: var(--_fg); }}  .{c}__pin[aria-pressed=\"true\"] {{ color: var(--_on); }}  .{c}__pin:focus-visible {{ {ring} outline-offset: -8px; }}  .{c}__th:not([data-sortable]) .{c}__pin {{ display: none; }}",
         f".{c}__th--num .{c}__pin {{ inset-inline: 2px auto; }}",
@@ -95,9 +95,9 @@ def look_css(L):
         f".{c} .{c}__cell[aria-invalid=\"true\"] {{ background: color-mix(in srgb, var(--_bad) 9%, var(--_surface)); color: var(--_bad); }}  .{c}__cell[aria-invalid=\"true\"].{c}__cell--on {{ outline-color: var(--_bad); }}",
         f".{c} .{c}__row .{c}__cell--saving, .{c} .{c}__row .{c}__cell--saved {{ background: linear-gradient(var(--_on), var(--_on)) no-repeat 0 100% / 100% 2px, var(--_surface); }}  .{c} .{c}__row .{c}__cell--saving {{ background-size: 40% 2px, auto; animation: {c}-save .9s ease-in-out infinite alternate; }}  .{c}__cell--saved {{ --_on: var(--_good); }}  @keyframes {c}-save {{ to {{ background-position: 100% 100%, 0 0; }} }}",
         f".{c} .{c}__row .{c}__cell--edit {{ padding: 0; overflow: visible; outline: 0; z-index: 3; }}  .{c}__cell--edit::after {{ display: none; }}  .{c}__input {{ position: absolute; inset: 0; box-sizing: border-box; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0 12px; border: 0; border-radius: 0; background: var(--_surface); color: var(--_fg); font: inherit; text-align: inherit; outline: 2px solid var(--_on); outline-offset: -2px; box-shadow: 0 6px 16px -6px rgba(16, 24, 40, .35); }}",
-        f".{c}__sum {{ height: calc(44px * var(--_k)); border-block-end: 0; background: var(--_head); font-weight: 600; }}  .{c}__sum--num {{ text-align: end; }}",
-        f".{c}__foot {{ display: flex; align-items: center; gap: 0 14px; min-height: calc(44px * var(--_k)); padding: 4px 12px; font-size: calc(13px * var(--_fk)); }}  .{c}__status {{ flex: 1; min-width: 0; margin: 0; color: var(--_muted); line-height: 17px; text-align: end; font-variant-numeric: tabular-nums; }}  .{c}__status--bad {{ color: var(--_bad); }}  .{c}__status:first-child {{ text-align: start; }}",
-        f".{c} :is(.{c}__add, .{c}__undo, .{c}__retry) {{ display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 36px; margin-inline: -8px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--_fg); font: inherit; font-weight: 500; cursor: pointer; }}  .{c} :is(.{c}__add, .{c}__undo, .{c}__retry):hover {{ background: color-mix(in srgb, var(--_tone) 7%, transparent); }}  .{c} :is(.{c}__add, .{c}__undo, .{c}__retry):focus-visible {{ {ring} outline-offset: -2px; }}  .{c}__undo[hidden] {{ display: none; }}",
+        f".{c}__sum {{ height: calc(48px * var(--_k)); border-block-end: 0; background: var(--_head); font-weight: 600; }}  .{c}__sum--num {{ text-align: end; }}",
+        f".{c}__foot {{ display: flex; align-items: center; gap: 0 14px; min-height: calc(52px * var(--_k)); padding: 6px 12px; font-size: calc(13px * var(--_fk)); }}  .{c}__status {{ flex: 1; min-width: 0; margin: 0; color: var(--_muted); line-height: 17px; text-align: end; font-variant-numeric: tabular-nums; }}  .{c}__status--bad {{ color: var(--_bad); }}  .{c}__status:first-child {{ text-align: start; }}",
+        f".{c} :is(.{c}__add, .{c}__undo, .{c}__retry) {{ display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 36px; margin-inline: -8px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--_fg); font: inherit; font-weight: 600; cursor: pointer; }}  .{c} :is(.{c}__add, .{c}__undo, .{c}__retry):hover {{ background: color-mix(in srgb, var(--_tone) 7%, transparent); }}  .{c} :is(.{c}__add, .{c}__undo, .{c}__retry):focus-visible {{ {ring} outline-offset: -2px; }}  .{c}__undo[hidden] {{ display: none; }}",
         f".{c}__state {{ height: calc(200px * var(--_k)); padding: 0 24px; color: var(--_muted); }}  .{c}__note {{ position: sticky; inset-inline-start: 24px; width: fit-content; max-width: 250px; }}  .{c}__state b {{ display: block; color: var(--_fg); font-weight: 600; }}  .{c} .{c}__note .{c}__retry {{ margin: 10px 0 0; padding-inline: 14px; border: 1px solid var(--_row); }}",
         f".{c}__bone {{ display: block; width: 60%; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--_tone) 11%, transparent); animation: {c}-wait 1.2s ease-in-out infinite alternate; }}  .{c}__cell--num .{c}__bone {{ margin-inline-start: auto; }}  @keyframes {c}-wait {{ to {{ opacity: .4; }} }}",
         f".{c}--s {{ --_k: calc(.8 * var(--density, 1)); --_fk: .93; }}  .{c}--l {{ --_k: calc(1.2 * var(--density, 1)); --_fk: 1.07; }}",

@@ -34,8 +34,8 @@ import re as _re
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 LOOKS = [
     dict(id="plain", name="Plain", family="Classic", rules=[
-        ".{c} { padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); }",
-        ".{c}__part--then { margin-block-start: calc(18px * var(--_k)); padding-block-start: calc(18px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }"],
+        ".{c} { padding: calc(24px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 18px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
+        ".{c}__part--then { margin-block-start: calc(22px * var(--_k)); padding-block-start: calc(20px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }"],
      note="The reference builder: one condition a line, When above, Then below. For any settings page."),
     dict(id="sentence", name="Sentence", family="Editorial", rules=[
         ".{c} { --_h: calc(36px * var(--_k)); font-size: calc(19px * var(--_fk)); line-height: 28px; }  .{c}__title { margin-block-end: calc(10px * var(--_k)); color: var(--_muted); font-size: calc(14px * var(--_fk)); font-weight: 500; }",
@@ -47,12 +47,12 @@ LOOKS = [
      note="Reads like a sentence; every word that can change is underlined. The clearest for people who don’t think in fields."),
     dict(id="joined", name="Joined", family="Soft", rules=[
         ".{c}__group { --_muted: color-mix(in srgb, var(--muted, #666e7b) 65%, var(--_fg)); }",
-        ".{c} { padding: calc(18px * var(--_k)); border-radius: 22px; background: var(--bg-2, #f4f5f7); }",
+        ".{c} { padding: calc(22px * var(--_k)); border-radius: 24px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__row:not(.{c}__row--nest) { gap: 0; padding: 3px; border-radius: 14px; background: var(--bg, #ffffff); }  .{c}__in { border-color: transparent; border-radius: 11px; background: none; }  .{c}__in:hover { border-color: transparent; background: var(--bg-2, #f4f5f7); }  .{c}__and { padding-inline-start: 10px; }",
         ".{c}__field { font-weight: 600; }  .{c}__group { background: color-mix(in srgb, var(--fg, #111318) 5%, transparent); border-radius: 16px; }  .{c}__part--join .{c}__in, .{c}__pick--join .{c}__in { background: var(--bg, #ffffff); }"],
      note="Each condition is one white bar, so field, operator and value read as one thing. Friendly and touchable."),
     dict(id="night", name="Night", family="Dark", rules=[
-        ".{c} { --_fg: #f4f4f5; --_muted: #a9abb4; --_line: #3a3d47; --_edge: #7d8190; --_paper: #17181c; --_field: #22242b; --_run: #8fb0ff; --_bad: #fda29b; color-scheme: dark; padding: calc(20px * var(--_k)); border-radius: 18px; background: #17181c; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }",
+        ".{c} { --_fg: #f4f4f5; --_muted: #a9abb4; --_line: #3a3d47; --_edge: #7d8190; --_paper: #17181c; --_field: #22242b; --_run: #8fb0ff; --_bad: #fda29b; color-scheme: dark; padding: calc(24px * var(--_k)); border-radius: 20px; background: #17181c; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }",
         ".{c}__in { border-color: var(--_line); }  .{c}__part--then { margin-block-start: calc(16px * var(--_k)); }  .{c}__group { background: #1e2026; }"],
      note="Always dark. For consoles, monitoring and alert rules."),
     dict(id="branch", name="Branch", family="Line", rules=[
@@ -63,7 +63,7 @@ LOOKS = [
      note="No boxes: a bracket holds the conditions that belong together. The one to pick when groups go inside groups."),
     dict(id="blocks", name="Blocks", family="Bold", rules=[
         ".{c}__group { --_muted: color-mix(in srgb, var(--muted, #666e7b) 65%, var(--_fg)); }",
-        ".{c}__part { padding: calc(16px * var(--_k)); border-radius: 18px; background: color-mix(in srgb, var(--accent, #2f62e8) 9%, var(--bg, #ffffff)); }  .{c}__part--then { position: relative; margin-block-start: 28px; background: color-mix(in srgb, var(--success, #067647) 11%, var(--bg, #ffffff)); }",
+        ".{c}__part { padding: calc(20px * var(--_k)); border-radius: 20px; background: color-mix(in srgb, var(--accent, #2f62e8) 9%, var(--bg, #ffffff)); }  .{c}__part--then { position: relative; margin-block-start: 28px; background: color-mix(in srgb, var(--success, #067647) 11%, var(--bg, #ffffff)); }",
         ".{c}__part--then::before { content: \"\"; position: absolute; inset-block-start: -28px; inset-inline-start: 34px; width: 3px; height: 28px; background: var(--_edge); }",
         ".{c}__word { font-size: calc(17px * var(--_fk)); font-weight: 700; }  .{c}__in { border-color: transparent; }  .{c}__in:hover { border-color: var(--_edge); }  .{c}__group { background: color-mix(in srgb, var(--accent, #2f62e8) 9%, transparent); }"],
      note="Two coloured blocks joined by a line: blue asks, green does. For a page where people build their first rule."),
@@ -76,11 +76,11 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_edge: color-mix(in srgb, var(--muted, #666e7b) 70%, var(--bg, #ffffff)); --_paper: var(--bg, #ffffff); --_field: var(--bg, #ffffff); --_run: var(--accent, #2f62e8); --_bad: var(--danger, #b42318); --_h: calc(40px * var(--_k)); "
         f"container-type: inline-size; box-sizing: border-box; width: 100%; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 20px; text-align: start; }}",
-        f".{c}__title {{ margin: 0 0 calc(16px * var(--_k)); font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }}",
+        f".{c}__title {{ margin: 0 0 calc(18px * var(--_k)); font-size: calc(17px * var(--_fk)); font-weight: 650; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         f".{c}__word {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: var(--_h); margin: 0 0 4px; font-weight: 600; }}  .{c}__rest {{ color: var(--_muted); font-weight: 400; }}",
         f".{c}__list {{ display: grid; gap: calc(8px * var(--_k)); margin: 0; padding: 0; list-style: none; }}  .{c}__list:empty {{ display: none; }}",
         f".{c}__row {{ display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr) auto; align-items: center; gap: 8px; }}  .{c}__row--do {{ grid-template-columns: auto minmax(0, 1.8fr) minmax(0, 1fr) auto; }}  .{c}__row--nest {{ grid-template-columns: auto minmax(0, 1fr); align-items: start; }}  .{c} .{c}__row--do:not(:has(.{c}__remove)) {{ grid-template-columns: auto minmax(0, 1.8fr) minmax(0, 1fr); }}",
-        f".{c}__and {{ min-width: 26px; color: var(--_muted); }}  .{c}__row--nest > .{c}__and {{ padding-block-start: 20px; }}  .{c}__group {{ min-width: 0; padding: 6px 12px 12px; border-radius: 12px; background: color-mix(in srgb, var(--_fg) 4%, transparent); }}",
+        f".{c}__and {{ min-width: 26px; color: var(--_muted); }}  .{c}__row--nest > .{c}__and {{ padding-block-start: 22px; }}  .{c}__group {{ min-width: 0; padding: 8px 14px 14px; border-radius: 14px; background: color-mix(in srgb, var(--_fg) 4%, transparent); }}",
         f".{c}__pick, .{c}__val {{ position: relative; display: block; min-width: 0; }}  .{c}__val:empty {{ visibility: hidden; }}",
         f".{c}__in {{ box-sizing: border-box; display: block; width: 100%; min-width: 0; height: var(--_h); margin: 0; padding: 0 12px; border: 1px solid var(--_edge); border-radius: 10px; background: var(--_field); color: var(--_fg); font: inherit; text-overflow: ellipsis; transition: border-color .15s, background-color .15s; }}",
         f".{c}__in:hover {{ border-color: var(--_fg); }}",
@@ -91,14 +91,14 @@ def look_css(L):
         f".{c}__val[data-pre]::before {{ content: attr(data-pre); position: absolute; inset-block-start: calc(50% - 10px); inset-inline-start: 12px; color: var(--_muted); }}  .{c}__val[data-pre] .{c}__in {{ padding-inline-start: 26px; }}  .{c}__val[data-pre] {{ display: flex; align-items: center; }}",
         f".{c}__remove {{ position: relative; box-sizing: border-box; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--_muted); cursor: pointer; transition: background-color .15s, color .15s; }}  .{c}__remove::before, .{c}__remove::after {{ content: \"\"; position: absolute; inset-block-start: 17px; inset-inline-start: 11px; width: 14px; height: 1.5px; background: currentColor; transform: rotate(45deg); }}  .{c}__remove::after {{ transform: rotate(-45deg); }}",
         f".{c}__remove:hover {{ background: color-mix(in srgb, var(--_fg) 8%, transparent); color: var(--_fg); }}",
-        f".{c}__adds {{ display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: 6px; margin-inline-start: -6px; }}  .{c}__add, .{c}__undo {{ display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--_fg); font: inherit; font-weight: 500; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__adds {{ display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: 6px; margin-inline-start: -6px; }}  .{c}__add, .{c}__undo {{ display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--_fg); font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__add:hover, .{c}__undo:hover {{ background: color-mix(in srgb, var(--_fg) 7%, transparent); }}",
         f".{c}__add::before {{ content: \"\"; width: 11px; height: 11px; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; }}",
         f".{c}__remove:focus-visible, .{c}__add:focus-visible, .{c}__undo:focus-visible {{ outline: 2px solid var(--_run); outline-offset: 0; }}",
         f".{c}__remove:active, .{c}__add:active, .{c}__undo:active {{ transform: translateY(1px); }}",
         f".{c}__undo[hidden] {{ display: none; }}",
         f".{c}__why {{ grid-column: 2 / -1; flex-basis: 100%; margin: 0; color: var(--_bad); font-size: calc(13px * var(--_fk)); line-height: 18px; }}",
-        f".{c}__foot {{ display: flex; align-items: center; gap: 12px; min-height: 36px; margin-block-start: calc(14px * var(--_k)); }}  .{c}__count {{ margin: 0; color: var(--_muted); font-variant-numeric: tabular-nums; }}  .{c}__count--bad {{ color: var(--_bad); font-weight: 500; }}",
+        f".{c}__foot {{ display: flex; align-items: center; gap: 12px; min-height: 36px; margin-block-start: calc(18px * var(--_k)); }}  .{c}__count {{ margin: 0; color: var(--_muted); font-variant-numeric: tabular-nums; }}  .{c}__count--bad {{ color: var(--_bad); font-weight: 500; }}",
         f".{c}--s {{ --_k: calc(.86 * var(--density, 1)); --_fk: .93; }}  .{c}--l {{ --_k: calc(1.15 * var(--density, 1)); --_fk: 1.07; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

@@ -33,8 +33,8 @@ _ALERT = ':is([data-state="failed"], [data-state="invalid"], [data-state="confli
 def _core(c, width):
     """What every pattern shares: the form's surface, its fields, and the bar's words and buttons in every state."""
     return [
-        f".{c} {{ box-sizing: border-box; width: {width}; max-width: 100%; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }}",
-        f".{c}__title {{ margin: 0; font-size: 17px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }}",
+        f".{c} {{ box-sizing: border-box; width: {width}; max-width: 100%; border: 1px solid var(--line, #e5e7eb); border-radius: 18px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; }}",
+        f".{c}__title {{ margin: 0; font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.015em; }}",
         f".{c}__field {{ display: grid; gap: 6px; min-width: 0; font-weight: 500; }}",
         f".{c}__input {{ box-sizing: border-box; width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: 10px; background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-weight: 400; transition: border-color .15s; }}",
         f".{c}__input:hover {{ border-color: var(--fg, #111318); }}",
@@ -48,7 +48,7 @@ def _core(c, width):
 
 def _buttons(c, h="40px", r="10px"):
     return [
-        f".{c}__btn {{ box-sizing: border-box; height: {h}; padding: 0 16px; border: 0; border-radius: {r}; background: none; color: var(--fg, #111318); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }}",
+        f".{c}__btn {{ box-sizing: border-box; height: {h}; padding: 0 16px; border: 0; border-radius: {r}; background: none; color: var(--fg, #111318); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }}",
         f".{c}__btn:hover {{ background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }}  .{c}__btn:active {{ transform: translateY(1px); }}  .{c}__btn:focus-visible {{ {_RING} }}",
         f".{c}__save {{ background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }}  .{c}__save:hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }}",
         f'.{c}__btn[aria-disabled="true"] {{ opacity: .55; cursor: progress; transform: none; }}  .{c}__btn[hidden] {{ display: none; }}',

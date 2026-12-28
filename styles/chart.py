@@ -57,7 +57,7 @@ def _pattern(id, name, m, rules, note, tags, edit=None, wide=True):
                 css=_trim(MODEL.look_css(look), html, m.get("kind", "columns")))
 
 
-_CARD = "padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff);"
+_CARD = "padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04);"
 _RING = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
 
 # 1. A trend whose period can be switched
@@ -82,7 +82,7 @@ def _ranges(html, c):
 PATTERNS = [
     _pattern("trend", "Trend by period", dict(kind="line", title="Visitors", sub="Last 7 days", unit="Visitors", when="Day", labels=_DAY, full=_DAYF, series=[["Visitors", _WK]], change="↑ 8%", change_label="up 8% on the week before"), [
         ".{c} { --_h: 220px; width: 600px; max-width: 100%; " + _CARD + " }",
-        ".{c}__head { grid-template-columns: minmax(0, 1fr); }  .{c}__title { color: var(--_muted); font-size: 14px; font-weight: 500; }  .{c}__total { grid-area: auto; font-size: 34px; line-height: 40px; }  .{c}__sub { font-size: 13px; }",
+        ".{c}__head { grid-template-columns: minmax(0, 1fr); }  .{c}__title { color: var(--_muted); font-size: 14px; font-weight: 500; }  .{c}__total { grid-area: auto; font-size: 36px; line-height: 42px; }  .{c}__sub { font-size: 13px; }",
         ".{c}__ranges { display: flex; gap: 2px; width: fit-content; margin-block-start: 16px; padding: 3px; border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__range { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: color-mix(in srgb, var(--muted, #666e7b) 70%, var(--fg, #111318)); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color .15s; }  .{c}__range:hover { color: var(--fg, #111318); }  .{c}__range:focus-visible { " + _RING + " }",
         ".{c}__range[aria-pressed=\"true\"] { background: var(--fg, #111318); color: var(--bg, #ffffff); }",
@@ -142,13 +142,13 @@ PATTERNS.append(dict(
     id="small", name="Small charts", family="Pattern", wide=True, tags=["pattern", "sparkline", "metrics", "list"],
     html=f'<ul class="{c}" aria-label="This week">\n' + "\n".join(_row(*x) for x in _SMALL) + "\n</ul>",
     css="\n".join([
-        f".{c} {{ container-type: inline-size; box-sizing: border-box; width: 520px; max-width: 100%; margin: 0; padding: 8px 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px; list-style: none; }}",
+        f".{c} {{ container-type: inline-size; box-sizing: border-box; width: 520px; max-width: 100%; margin: 0; padding: 8px 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 14px; line-height: 20px; list-style: none; }}",
         f".{c}__row {{ position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px 64px 52px; align-items: center; gap: 0 16px; min-height: 64px; border-block-start: 1px solid var(--line, #e5e7eb); }}  .{c}__row:first-child {{ border: 0; }}",
-        f".{c}__name {{ justify-self: start; color: inherit; font-weight: 500; text-decoration: none; }}  .{c}__name::after {{ content: \"\"; position: absolute; inset: 4px -12px; border-radius: 12px; transition: background-color .15s; }}  .{c}__row:hover .{c}__name::after {{ background: color-mix(in srgb, var(--fg, #111318) 4%, transparent); }}  .{c}__name:focus-visible {{ outline: 0; }}  .{c}__name:focus-visible::after {{ outline: 2px solid var(--accent, #2f62e8); }}  .{c}__value {{ font-size: 16px; font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }}",
+        f".{c}__name {{ justify-self: start; color: inherit; font-weight: 500; text-decoration: none; }}  .{c}__name::after {{ content: \"\"; position: absolute; inset: 4px -12px; border-radius: 12px; transition: background-color .15s; }}  .{c}__row:hover .{c}__name::after {{ background: color-mix(in srgb, var(--fg, #111318) 4%, transparent); }}  .{c}__name:focus-visible {{ outline: 0; }}  .{c}__name:focus-visible::after {{ outline: 2px solid var(--accent, #2f62e8); }}  .{c}__value {{ font-size: 17px; font-weight: 650; letter-spacing: -.01em; text-align: end; font-variant-numeric: tabular-nums; }}",
         f".{c}__spark {{ display: block; width: 120px; height: 32px; overflow: visible; }}  .{c}:dir(rtl) .{c}__spark {{ transform: scaleX(-1); }}",
         # the past is grey, today is the colour: the eye lands on the newest value
         f".{c}__line {{ fill: none; stroke: color-mix(in srgb, var(--muted, #666e7b) 60%, var(--bg, #ffffff)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}  .{c}__end {{ fill: var(--accent, #2f62e8); stroke: var(--bg, #ffffff); stroke-width: 2; paint-order: stroke; }}",
-        f".{c}__change {{ color: var(--success, #067647); font-size: 13px; font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }}  .{c}__change--bad {{ color: var(--danger, #b42318); }}",
+        f".{c}__change {{ --_st: var(--success, #067647); justify-self: end; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--_st) 12%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--_st) 80%, var(--fg, #111318)); font-size: 12.5px; font-weight: 600; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }}  .{c}__change--bad {{ --_st: var(--danger, #b42318); }}",
         f"@container (max-width: 399px) {{ .{c}__row {{ grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; padding-block: 14px; }} .{c}__spark {{ grid-row: 2; grid-column: 1 / -1; width: 100%; }} }}",
         f"@media (forced-colors: active) {{ .{c}__line {{ stroke: CanvasText; }} .{c}__end {{ fill: Highlight; stroke: Canvas; }} }}",
     ]),
@@ -174,9 +174,9 @@ PATTERNS.append(dict(
   <div class="{c}__foot"><a class="{c}__link" href="#">Plan the rota</a><p class="{c}__scale" aria-hidden="true">0 <span class="{c}__ramp"></span> 44</p></div>
 </div>''',
     css="\n".join([
-        f".{c} {{ --_c: var(--accent, #2f62e8); box-sizing: border-box; width: 520px; max-width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 13px; line-height: 20px; }}",
+        f".{c} {{ --_c: var(--accent, #2f62e8); box-sizing: border-box; width: 520px; max-width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 13px; line-height: 20px; }}",
         f".{c}__table {{ width: 100%; margin: 0; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-variant-numeric: tabular-nums; }}",
-        f".{c}__title {{ padding: 0 3px 16px; font-size: 15px; font-weight: 600; line-height: 22px; text-align: start; }}  .{c}__sub {{ display: block; color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; line-height: 20px; }}",
+        f".{c}__title {{ padding: 0 3px 16px; font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; text-align: start; }}  .{c}__sub {{ display: block; color: var(--muted, #666e7b); font-size: 13px; font-weight: 400; line-height: 20px; }}",
         f".{c}__corner {{ width: 34px; padding: 0; font-size: 0; }}  .{c}__hour {{ padding: 0 0 4px; color: var(--muted, #666e7b); font-size: 12px; font-weight: 400; text-align: center; }}  .{c}__day {{ padding: 0; color: var(--muted, #666e7b); font-weight: 400; text-align: start; }}",
         # one hue, pale to full; the number stays readable on both ends
         f".{c}__cell {{ height: 34px; padding: 0; border-radius: 6px; background: color-mix(in srgb, var(--_c) calc(var(--_v) * 1%), var(--bg-2, #f4f5f7)); text-align: center; transition: outline-color .15s; outline: 2px solid transparent; outline-offset: 1px; }}  .{c}__cell:hover {{ outline-color: var(--fg, #111318); }}",

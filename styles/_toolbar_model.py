@@ -1,5 +1,5 @@
 """Toolbars, covered end to end: one anatomy for three real bars (a text editor's formatting bar, a table's action bar
-and a canvas's tool and zoom bar), seven looks, two orientations, three sizes, every state (an unavailable control,
+and a canvas's tool and zoom bar), eleven looks, two orientations, three sizes, every state (an unavailable control,
 view only, working, failed) and the edge cases real products hit. Rendered by render() here and, in the browser,
 by src/assets/js/render-toolbar.js (a line-for-line port; tools/check.py compares the two).
 
@@ -142,8 +142,68 @@ LOOKS = [
         ".{c}__menu { border: 2px solid var(--fg, #111318); border-radius: 0; box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}__btn:focus-visible { outline-width: 3px; outline-offset: 3px; }"],
      note="Keycaps in an ink frame with hard shadows; a pressed button inverts and sinks into its shadow. Loud on purpose, for playful and creative tools."),
+    # ---- 0.65.0: four more looks, each a different idea (same anatomy, bars, states and edge cases)
+    dict(id="dock", name="Dock", family="Raised", geo=(36, 999), rules=[
+        ".{c}__bar { padding: calc(6px * var(--_k)); gap: calc(4px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: calc((var(--_h) + 12px) * var(--_k) / 2 + 1px); background: color-mix(in srgb, var(--bg, #ffffff) 88%, transparent); "
+        "box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .24), 0 1px 2px rgba(0, 0, 0, .06); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }",
+        ".{c}__sep { margin: calc(9px * var(--_k)) calc(3px * var(--_k)); }",
+        ".{c}--vertical .{c}__sep { margin: calc(3px * var(--_k)) calc(9px * var(--_k)); }",
+        ".{c}__btn { position: relative; transition: background-color .15s, color .15s, translate .2s cubic-bezier(.2, .8, .2, 1); }",
+        ".{c}__btn:hover{L} { translate: 0 -2px; }",
+        ".{c}__btn:hover{U} { background: var(--bg-2, #f4f5f7); }",
+        ".{c}__btn:active{U} { background: var(--line, #e5e7eb); translate: 0; }",
+        # pressed and checked: a soft fill and a short bar under the icon, as an open app sits in a dock
+        ".{c}__btn{P} { background: color-mix(in srgb, var(--fg, #111318) 9%, transparent); }",
+        ".{c}__btn{P}:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 13%, transparent); }",
+        '.{c}__btn{P}::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 2px; width: 12px; height: 3px; margin-inline: auto; border-radius: 2px; background: currentColor; }',
+        ".{c}--vertical .{c}__btn{P}::after { inset-block: 0; inset-inline: 2px auto; width: 3px; height: 12px; margin: auto 0; }",
+        ".{c}__select, .{c}__input { border-radius: 999px; }",
+        ".{c}__menu { border-radius: 14px; }",
+        "@media (prefers-reduced-motion: reduce) { .{c}__btn:hover { translate: none; } }"],
+     note="A frosted pill whose tools lift as the pointer passes; what is on gets a short bar under it, as an open app does in a dock. For canvases, whiteboards and photo tools."),
+    dict(id="islands", name="Islands", family="Grouped", geo=(32, 8), rules=[
+        ".{c}__bar { gap: calc(6px * var(--_k)); }",
+        ".{c}__group { gap: calc(2px * var(--_k)); padding: calc(3px * var(--_k)); border-radius: 11px; background: var(--bg-2, #f4f5f7); }",
+        ".{c}__sep, .{c}--vertical .{c}__sep { margin: 0; border-color: transparent; }",
+        ".{c}__btn:hover{U} { background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }",
+        ".{c}__btn:active{U} { background: color-mix(in srgb, var(--fg, #111318) 13%, transparent); }",
+        # on: a tinted chip with an accent edge and accent ink
+        ".{c}__btn{P} { background: color-mix(in srgb, var(--accent, #2f62e8) 13%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--accent, #2f62e8) 78%, var(--fg, #111318)); border-color: var(--accent, #2f62e8); }",
+        ".{c}__btn{P}:hover{L} { background: color-mix(in srgb, var(--accent, #2f62e8) 20%, var(--bg, #ffffff)); }"],
+     note="Each group of tools sits on its own island, with space instead of rules between them; what is on is a tinted chip with an accent edge. For editors with many groups."),
+    dict(id="keys", name="Keys", family="Raised", geo=(34, 8), rules=[
+        ".{c}__bar { gap: calc(6px * var(--_k)); padding-block-end: 3px; }",
+        ".{c}__group { gap: calc(6px * var(--_k)); }",
+        ".{c} { --_edge: color-mix(in srgb, var(--muted, #666e7b) 72%, var(--bg, #ffffff)); }",
+        ".{c}__btn, .{c}__select, .{c}__input { border-color: var(--_edge); box-shadow: 0 2px 0 var(--_edge), 0 3px 6px -2px rgba(0, 0, 0, .12); }",
+        ".{c}__btn { background: var(--bg, #ffffff); transition: background-color .12s, color .12s, translate .08s, box-shadow .08s; }",
+        ".{c}__btn:hover{U} { background: var(--bg-2, #f4f5f7); }",
+        ".{c}__btn:active{U} { translate: 0 2px; box-shadow: 0 0 0 var(--_edge); }",
+        # on: the key stays down, with an ink edge
+        ".{c}__btn{P} { translate: 0 2px; border-color: var(--fg, #111318); background: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg, #ffffff)); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .18); }",
+        ".{c}__btn{P}:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 14%, var(--bg, #ffffff)); }"],
+     note="Soft keycaps with a 2px base: a press sinks the key, and a tool that is on stays down with an ink edge. For tools used from the keyboard as much as the pointer."),
+    dict(id="ribbon", name="Ribbon", family="Labelled", geo=(52, 10), rules=[
+        # icon tools show their name under the icon; the caption is the button's accessible name, so the two always match
+        ".{c}__btn:not(.{c}__btn--text) { flex-direction: column; gap: 3px; height: auto; min-height: calc(var(--_h) * var(--_k)); min-width: calc(56px * var(--_k)); padding: calc(6px * var(--_k)) calc(6px * var(--_k)); }",
+        ".{c}__btn[aria-label]:not(.{c}__btn--text)::after { content: attr(aria-label); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: calc(76px * var(--_k)); "
+        "font-size: 11px; font-weight: 500; line-height: 14px; text-align: center; white-space: normal; }",
+        ".{c}__btn--text, .{c}__select, .{c}__input { height: calc(40px * var(--_k)); }",
+        ".{c}__item--more .{c}__btn { min-width: calc(40px * var(--_k)); }",
+        # too narrow for names: fold them away and become a compact icon bar, as a simplified ribbon does
+        ".{c} { container-type: inline-size; }",
+        "@container (max-width: 440px) { .{c}__bar { --_h: 36px; } .{c}__btn[aria-label]:not(.{c}__btn--text)::after { content: none; } "
+        ".{c}__btn:not(.{c}__btn--text), .{c}__btn--text, .{c}__select, .{c}__input { height: calc(var(--_h) * var(--_k)); min-height: 0; } .{c}__btn:not(.{c}__btn--text) { min-width: calc(var(--_h) * var(--_k)); padding: 0; } }",
+        ".{c}__btn:hover{U} { background: var(--bg-2, #f4f5f7); }",
+        ".{c}__btn:active{U} { background: var(--line, #e5e7eb); }",
+        # on: a lifted tile with an accent base line
+        ".{c}__btn{P} { background: var(--bg-2, #f4f5f7); box-shadow: inset 0 -2px 0 var(--accent, #2f62e8); }",
+        ".{c}__btn{P}:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg-2, #f4f5f7)); }",
+        ".{c}--vertical .{c}__btn{P} { box-shadow: inset 2px 0 0 var(--accent, #2f62e8); }",
+        ".{c}:dir(rtl).{c}--vertical .{c}__btn{P} { box-shadow: inset -2px 0 0 var(--accent, #2f62e8); }"],
+     note="Every tool shows its name under its icon, as in office ribbons and mobile editors. For people who don't use a tool every day; it takes more room, so let More catch the rest."),
 ]
-FAMILIES = ["Flat", "Raised", "Playful"]
+FAMILIES = ["Flat", "Raised", "Grouped", "Labelled", "Playful"]
 
 BASE_CSS = [
     ".{c} { --_h: {h}px; --_r: {r}px; --_k: var(--density, 1); box-sizing: border-box; width: 100%; min-width: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }",

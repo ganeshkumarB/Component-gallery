@@ -46,7 +46,7 @@ def _chips(html, c, keys):
 
 
 _BOX = "border: 1px solid var(--line, #e5e7eb); border-radius: 16px;"
-_CHIP = ".{c}__chip { --_hue: var(--muted, #666e7b); display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--_hue) 14%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--_hue) 55%, var(--fg, #111318)); font-size: 13px; font-weight: 500; text-overflow: ellipsis; vertical-align: middle; }"
+_CHIP = ".{c}__chip { --_hue: var(--muted, #666e7b); display: inline-block; max-width: 100%; box-sizing: border-box; overflow: hidden; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--_hue) 14%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--_hue) 55%, var(--fg, #111318)); font-size: 12.5px; font-weight: 600; text-overflow: ellipsis; vertical-align: middle; }"
 _FC = "@media (forced-colors: active) { .{c}__chip { border: 1px solid CanvasText; } }"
 
 # 1. A budget: every row and every month adds up as it is typed

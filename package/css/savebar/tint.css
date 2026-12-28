@@ -2,7 +2,7 @@
 .savebar-tint { --_k: var(--density, 1); --_fk: 1; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_wait: var(--warning, #b54708); --_run: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_hover: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_ring: var(--accent, #2f62e8); --_tone: var(--_wait); --_dot: #f79009; position: sticky; bottom: 16px; z-index: 3; container-type: inline-size; box-sizing: border-box; width: 100%; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 20px; transition: opacity .2s, transform .25s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
 .savebar-tint[data-state="saving"] { --_tone: var(--_run); --_dot: var(--_run); }  .savebar-tint[data-state="saved"] { --_tone: var(--_good); --_dot: var(--_good); }  .savebar-tint[data-state="failed"], .savebar-tint[data-state="invalid"], .savebar-tint[data-state="conflict"] { --_tone: var(--_bad); --_dot: var(--_bad); }
 .savebar-tint[data-state="clean"] { visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
-.savebar-tint__bar { display: flex; align-items: center; gap: calc(12px * var(--_k)); box-sizing: border-box; min-height: calc(60px * var(--_k)); padding: calc(10px * var(--_k)) calc(12px * var(--_k)) calc(10px * var(--_k)) calc(16px * var(--_k)); }
+.savebar-tint__bar { display: flex; align-items: center; gap: calc(12px * var(--_k)); box-sizing: border-box; min-height: calc(66px * var(--_k)); padding: calc(12px * var(--_k)) calc(14px * var(--_k)) calc(12px * var(--_k)) calc(20px * var(--_k)); }
 .savebar-tint__mark { --_m: calc(20px * var(--_k)); position: relative; display: grid; flex: none; place-items: center; box-sizing: border-box; width: var(--_m); height: var(--_m); color: var(--_dot); font-size: 15px; font-weight: 700; line-height: 1; }
 .savebar-tint__mark::before { content: ""; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .savebar-tint[data-state="saving"] .savebar-tint__mark::before { width: 16px; height: 16px; border: 2px solid currentColor; border-inline-end-color: transparent; background: none; animation: savebar-tint-turn .8s linear infinite; }
@@ -10,10 +10,10 @@
 .savebar-tint[data-state="failed"] .savebar-tint__mark::before, .savebar-tint[data-state="invalid"] .savebar-tint__mark::before, .savebar-tint[data-state="conflict"] .savebar-tint__mark::before { content: "!"; display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid currentColor; background: none; font-size: 12px; }
 @keyframes savebar-tint-turn { to { transform: rotate(1turn); } }
 .savebar-tint__text { flex: 1 1 auto; min-width: 0; }
-.savebar-tint__status { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.savebar-tint__status { margin: 0; font-weight: 650; letter-spacing: -.005em; font-variant-numeric: tabular-nums; }
 .savebar-tint__detail { margin: 0; overflow: hidden; color: var(--_muted); font-size: calc(13px * var(--_fk)); text-overflow: ellipsis; white-space: nowrap; }
 .savebar-tint__actions { display: flex; flex: none; align-items: center; gap: 6px; }
-.savebar-tint__btn { box-sizing: border-box; height: calc(36px * var(--_k)); padding: 0 calc(14px * var(--_k)); border: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: var(--_fg); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.savebar-tint__btn { box-sizing: border-box; height: calc(38px * var(--_k)); padding: 0 calc(16px * var(--_k)); border: 0; border-radius: calc(10px * var(--rounding, 1)); background: none; color: var(--_fg); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
 .savebar-tint__btn:hover { background: var(--_hover); }
 .savebar-tint__btn:active { transform: translateY(1px); }
 .savebar-tint__btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
@@ -25,7 +25,7 @@
 .savebar-tint--l { --_k: calc(1.23 * var(--density, 1)); --_fk: 1.07; }
 .savebar-tint--end { position: relative; bottom: auto; }
 .savebar-tint { --_muted: color-mix(in srgb, var(--muted, #666e7b) 70%, var(--fg, #111318)); }
-.savebar-tint__bar { border-radius: calc(12px * var(--rounding, 1)); background: color-mix(in srgb, var(--_dot) 12%, var(--bg, #ffffff)); }
+.savebar-tint__bar { border-radius: calc(16px * var(--rounding, 1)); background: color-mix(in srgb, var(--_dot) 12%, var(--bg, #ffffff)); }
 .savebar-tint__discard { background: color-mix(in srgb, var(--bg, #ffffff) 70%, transparent); }
 @container (max-width: 419px) { .savebar-tint__bar { flex-wrap: wrap; width: auto; } .savebar-tint__text { flex-basis: 60%; } .savebar-tint__detail { white-space: normal; } .savebar-tint__actions { flex: 1 0 100%; } .savebar-tint__btn { flex: 1 1 0; min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .savebar-tint, .savebar-tint[data-state="clean"], .savebar-tint__btn { transition: none; transform: none; } .savebar-tint[data-state="saving"] .savebar-tint__mark::before { animation-duration: 2.4s; } }

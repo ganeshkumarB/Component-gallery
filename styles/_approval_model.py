@@ -40,7 +40,7 @@ _ROW = [  # Path and Blocks: steps side by side
 ]
 LOOKS = [
     dict(id="rail", name="Rail", family="Classic", rules=[
-        ".{c} { padding: calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #ffffff); }"],
+        ".{c} { padding: calc(24px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 18px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"],
      note="The reference chain: people down one line, the line filled as far as it has got. Room for notes; the one for a request's own page."),
     dict(id="path", name="Path", family="Minimal", row=True, rules=_ROW + [
         ".{c}__step { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: calc(8px * var(--_k)); padding: 0 4px; text-align: center; }",
@@ -49,25 +49,25 @@ LOOKS = [
         ".{c}__form { display: grid; justify-items: center; }  .{c}__acts { justify-content: center; }  .{c}__head { justify-content: center; text-align: center; }  .{c}__status { text-align: center; }"],
      note="No box: the people stand side by side and the line runs between them. For the top of a page. On a phone it turns into a column."),
     dict(id="stack", name="Stack", family="Soft", rules=[
-        ".{c} { padding: calc(16px * var(--_k)); border-radius: 22px; background: var(--bg-2, #f4f5f7); }  .{c}__head { padding-inline: calc(6px * var(--_k)); }",
-        ".{c}__steps { gap: 6px; }",
-        ".{c}__step { padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border-radius: 14px; }  .{c}__step::before { display: none; }",
+        ".{c} { padding: calc(18px * var(--_k)); border-radius: 24px; background: var(--bg-2, #f4f5f7); }  .{c}__head { padding-inline: calc(6px * var(--_k)); }",
+        ".{c}__steps { gap: 8px; }",
+        ".{c}__step { padding: calc(14px * var(--_k)) calc(16px * var(--_k)); border-radius: 16px; }  .{c}__step::before { display: none; }",
         ".{c}__step:not([data-is=\"next\"]) { background: var(--bg, #ffffff); }  .{c}__step[aria-current] { box-shadow: 0 0 0 1.5px var(--_run), 0 12px 24px -16px rgba(16, 24, 40, .4); }",
         ".{c}__btn { border-radius: 999px; }  .{c}__input { border-radius: 12px; }"],
      note="Each person on a card of their own, the current one lifted. Friendly, and easy to hit on a phone."),
     dict(id="night", name="Night", family="Dark", rules=[
-        ".{c} { --_fg: #f4f4f5; --_muted: #a9abb4; --_line: #3a3d47; --_paper: #17181c; --_run: #8fb0ff; --_good: #47cd89; --_bad: #fda29b; --_wash: #262830; --_press: #8fb0ff; --_onpress: #10131a; --_edge: #7d8190; padding: calc(20px * var(--_k)); border-radius: 18px; background: #17181c; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }",
+        ".{c} { --_fg: #f4f4f5; --_muted: #a9abb4; --_line: #3a3d47; --_paper: #17181c; --_run: #8fb0ff; --_good: #47cd89; --_bad: #fda29b; --_wash: #262830; --_press: #8fb0ff; --_onpress: #10131a; --_edge: #7d8190; padding: calc(24px * var(--_k)); border-radius: 20px; background: #17181c; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }",
         ".{c}__step[aria-current] .{c}__face { box-shadow: 0 0 0 5px rgba(143, 176, 255, .18); }"],
      note="Always dark, with a glow round the person it waits on. For consoles, or to stand out on a light page."),
-    dict(id="ledger", name="Ledger", family="Editorial", rules=[
+    dict(id="ledger", plain=True, name="Ledger", family="Editorial", rules=[
         ".{c} { border-block: 2px solid var(--fg, #111318); padding-block: calc(16px * var(--_k)) calc(14px * var(--_k)); }",
         ".{c}__title { font-size: calc(22px * var(--_fk)); line-height: 28px; letter-spacing: -.02em; }",
         ".{c}__steps { counter-reset: n; border-block-start: 1px solid var(--fg, #111318); }",
-        ".{c}__steps .{c}__step { counter-increment: n; grid-template-columns: 24px minmax(0, 1fr) auto; padding-block: calc(12px * var(--_k)); border-block-end: 1px solid var(--_line); }  .{c}__step::before { display: none; }",
+        ".{c}__steps .{c}__step { counter-increment: n; grid-template-columns: 24px minmax(0, 1fr) auto; padding-block: calc(14px * var(--_k)); border-block-end: 1px solid var(--_line); }  .{c}__step::before { display: none; }",
         ".{c}__step .{c}__face, .{c}__step[data-is=\"next\"] .{c}__face { width: auto; height: auto; background: none; color: var(--_muted); font-size: 0; }  .{c}__face::before { content: counter(n); font-size: calc(14px * var(--_fk)); font-weight: 500; }  .{c}__mark { display: none; }",
         ".{c}__is { font-weight: 600; }  .{c}__btn { border-radius: 2px; }  .{c}__input { border-radius: 2px; }"],
      note="A numbered signature sheet: rules and words, no pictures. For contracts, policies and anything that gets printed."),
-    dict(id="blocks", name="Blocks", family="Bold", row=True, rules=_ROW + [
+    dict(id="blocks", plain=True, name="Blocks", family="Bold", row=True, rules=_ROW + [
         ".{c}__steps { gap: 0; }  .{c}__step::before { display: none; }",
         ".{c}__step { --_n: calc(14px * var(--_k)); --_ink: var(--_fg); grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; margin-inline-end: -8px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)) calc(14px * var(--_k)) calc(28px * var(--_k)); background: var(--bg-2, #f4f5f7); color: var(--_ink); clip-path: polygon(0 0, calc(100% - var(--_n)) 0, 100% 50%, calc(100% - var(--_n)) 100%, 0 100%, var(--_n) 50%); }",
         ".{c}__step:first-child { padding-inline-start: calc(18px * var(--_k)); clip-path: polygon(0 0, calc(100% - var(--_n)) 0, 100% 50%, calc(100% - var(--_n)) 100%, 0 100%); }  .{c}__step:last-child { margin-inline-end: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--_n) 50%); }",
@@ -86,11 +86,11 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_paper: var(--bg, #ffffff); --_run: color-mix(in srgb, var(--accent, #2f62e8) 90%, var(--fg, #111318)); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_wash: var(--bg-2, #f4f5f7); --_press: var(--accent, #2f62e8); --_onpress: var(--on-accent, #ffffff); --_edge: var(--muted, #666e7b); --_f: calc(36px * var(--_k)); "
         f"container-type: inline-size; box-sizing: border-box; width: 100%; color: var(--_fg); font-size: calc(14px * var(--_fk)); line-height: 20px; text-align: start; }}",
-        f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-block-end: calc(18px * var(--_k)); }}",
-        f".{c}__title {{ margin: 0; font-size: calc(16px * var(--_fk)); font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }}",
+        f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-block-end: calc(22px * var(--_k)); }}",
+        f".{c}__title {{ margin: 0; font-size: calc(17px * var(--_fk)); font-weight: 650; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
         f".{c}__status {{ margin: 0; color: var(--_muted); }}",
         f".{c}__steps {{ display: grid; margin: 0; padding: 0; list-style: none; }}",
-        f".{c}__step {{ position: relative; display: grid; grid-template-columns: var(--_f) minmax(0, 1fr) auto; align-items: start; gap: 0 calc(12px * var(--_k)); padding-block-end: calc(20px * var(--_k)); }}  .{c}__step:last-child {{ padding-block-end: 0; }}",
+        f".{c}__step {{ position: relative; display: grid; grid-template-columns: var(--_f) minmax(0, 1fr) auto; align-items: start; gap: 0 calc(12px * var(--_k)); padding-block-end: calc(24px * var(--_k)); }}  .{c}__step:last-child {{ padding-block-end: 0; }}",
         # the line to the next person: filled once this one has let it through
         f".{c}__step:not(:last-child)::before {{ content: \"\"; position: absolute; inset-block: calc(var(--_f) + 4px) 4px; inset-inline-start: calc(var(--_f) / 2 - 1px); width: 2px; border-radius: 2px; background: var(--_line); transition: background-color .25s; }}  {done}:not(:last-child)::before {{ background: var(--_good); }}",
         f".{c}__face {{ position: relative; display: grid; place-items: center; box-sizing: border-box; width: var(--_f); height: var(--_f); border-radius: 50%; background: color-mix(in srgb, var(--_fg) 9%, var(--_paper)); color: var(--_fg); font-size: calc(12.5px * var(--_fk)); font-weight: 600; }}  .{c}__step[data-is=\"next\"] .{c}__face {{ background: var(--_wash); color: var(--_muted); }}",
@@ -100,15 +100,17 @@ def look_css(L):
         f"{bad} .{c}__mark {{ background: var(--_bad); }}  {bad} .{c}__mark::before {{ content: \"!\"; }}  .{c}__step[aria-current] .{c}__mark::before {{ content: \"\"; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }}  .{c}__step[data-is=\"skipped\"] .{c}__mark {{ background: var(--_muted); }}  .{c}__step[data-is=\"skipped\"] .{c}__mark::before {{ content: \"\"; width: 7px; height: 1.5px; background: currentColor; }}",
         f".{c}__who {{ min-width: 0; }}  .{c}__name {{ display: block; font-weight: 600; overflow-wrap: anywhere; }}  .{c}__step[data-is=\"next\"] .{c}__name {{ font-weight: 500; }}  .{c}__role, .{c}__when {{ display: block; color: var(--_muted); font-size: calc(13px * var(--_fk)); }}",
         f".{c}__said {{ display: grid; justify-items: end; text-align: end; }}  .{c}__is {{ color: var(--_muted); }}  {done} .{c}__is {{ color: var(--_good); }}  .{c}__step[aria-current] .{c}__is {{ color: var(--_run); font-weight: 600; }}  {bad} .{c}__is {{ color: var(--_bad); font-weight: 600; }}",
-        f".{c}__note {{ grid-column: 2 / -1; margin: 6px 0 0; padding-inline-start: 10px; border-inline-start: 2px solid var(--_line); overflow-wrap: anywhere; text-align: start; }}",
-        f".{c}__form {{ margin-block-start: calc(18px * var(--_k)); }}  .{c}__ask {{ display: grid; gap: 12px; box-sizing: border-box; width: 100%; margin-block-end: 14px; text-align: start; }}  .{c}__ask[hidden] {{ display: none; }}",
+        # what each person did reads as a soft pill; the Ledger's plain words and the Blocks' own colours keep theirs
+        *([] if L.get("plain") else [f".{c}__said {{ row-gap: 3px; }}  :is({done}, {bad}, .{c}__step[aria-current]) .{c}__is {{ padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--_st) 12%, var(--_paper)); color: color-mix(in srgb, var(--_st) 80%, var(--_fg)); font-size: calc(12.5px * var(--_fk)); font-weight: 600; line-height: 18px; white-space: nowrap; }}  {done} {{ --_st: var(--_good); }}  {bad} {{ --_st: var(--_bad); }}  .{c}__step[aria-current] {{ --_st: var(--_run); }}"]),
+        f".{c}__note {{ grid-column: 2 / -1; margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--_line); overflow-wrap: anywhere; text-align: start; }}",
+        f".{c}__form {{ margin-block-start: calc(22px * var(--_k)); }}  .{c}__ask {{ display: grid; gap: 12px; box-sizing: border-box; width: 100%; margin-block-end: 14px; text-align: start; }}  .{c}__ask[hidden] {{ display: none; }}",
         f".{c}__field {{ display: grid; gap: 6px; font-weight: 500; }}  .{c}__input {{ box-sizing: border-box; width: 100%; min-height: 40px; padding: 9px 12px; border: 1px solid var(--_edge); border-radius: 10px; background: var(--_paper); color: var(--_fg); font: inherit; font-weight: 400; resize: vertical; }}",
         f".{c}__input:focus-visible {{ outline: 2px solid var(--_run); outline-offset: 1px; }}",
         f".{c}__input[aria-invalid=\"true\"] {{ border-color: var(--_bad); }}",
         f".{c}__pick {{ position: relative; display: block; }}  .{c}__pick .{c}__input {{ padding-inline-end: 34px; appearance: none; cursor: pointer; }}  .{c}__pick::after {{ content: \"\"; position: absolute; inset-block-start: 14px; inset-inline-end: 15px; width: 7px; height: 7px; border: solid var(--_muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }}",
         f".{c}__bad {{ margin: 0 0 12px; color: var(--_bad); font-weight: 500; text-align: start; }}  .{c}__bad[hidden] {{ display: none; }}",
         f".{c}__acts {{ display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; min-height: calc(40px * var(--_k)); }}",
-        f".{c}__btn {{ box-sizing: border-box; white-space: nowrap; min-height: calc(40px * var(--_k)); padding: 0 calc(16px * var(--_k)); border: 1px solid var(--_edge); border-radius: 10px; background: none; color: var(--_fg); font: inherit; font-weight: 500; cursor: pointer; transition: background-color .15s, transform .15s; }}",
+        f".{c}__btn {{ box-sizing: border-box; white-space: nowrap; min-height: calc(40px * var(--_k)); padding: 0 calc(16px * var(--_k)); border: 1px solid var(--_edge); border-radius: 10px; background: none; color: var(--_fg); font: inherit; font-weight: 600; cursor: pointer; transition: background-color .15s, transform .15s; }}",
         f".{c}__btn:hover {{ background: color-mix(in srgb, var(--_fg) 8%, transparent); }}",
         f".{c}__btn:active {{ transform: translateY(1px); }}",
         f".{c}__btn:focus-visible {{ outline: 2px solid var(--_run); outline-offset: 2px; }}",
@@ -127,7 +129,7 @@ def look_css(L):
     lines += [
         f"@container (max-width: {'519' if L.get('row') else '379'}px) {{ {small} }}",
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__step::before, .{c}__btn {{ transition: none; transform: none; }} }}",
-        f"@media (forced-colors: active) {{ .{c}__face, .{c}__mark, .{c}__btn {{ border: 1px solid CanvasText; }} .{c}__step[aria-current] {{ outline: 2px solid Highlight; outline-offset: 2px; }} .{c}__step::before {{ background: CanvasText; }} .{c}__btn:focus-visible, .{c}__input:focus-visible {{ outline-color: Highlight; }} }}",
+        f"@media (forced-colors: active) {{ .{c}__face, .{c}__mark, .{c}__is, .{c}__btn {{ border: 1px solid CanvasText; }} .{c}__step[aria-current] {{ outline: 2px solid Highlight; outline-offset: 2px; }} .{c}__step::before {{ background: CanvasText; }} .{c}__btn:focus-visible, .{c}__input:focus-visible {{ outline-color: Highlight; }} }}",
     ]
     return _flat.flat("\n".join(lines))
 

@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Alerts & toasts',
     short='Alerts',
     prefix="alert",
-    blurb='Alerts covered end to end: seven looks, four tones that never rest on colour alone, stacked or one line, announced or not, and the edge cases real products hit.',
+    blurb="Four tones that never rest on colour alone, stacked or one line, announced or not, and the edge cases real products hit.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

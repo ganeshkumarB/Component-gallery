@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Accordions',
     short='Accordions',
     prefix="acc",
-    blurb='Accordions covered end to end: native details and summary, seven looks, chevron or plus on either side, locked and loading sections, and the edge cases settings pages and FAQs hit.',
+    blurb="Native details and summary, chevron or plus on either side, locked and loading sections, and the edge cases settings pages and FAQs hit.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

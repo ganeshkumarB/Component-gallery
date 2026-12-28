@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="File uploads",
     short="File upload",
     prefix="upload",
-    blurb="File uploads covered end to end: a native input under a drop zone, six looks, one file or many, per-file progress, retry and cancel, and limits said up front.",
+    blurb="A native input under a drop zone, one file or many, per-file progress, retry and cancel, and limits said up front.",
     families=MODEL.FAMILIES,
 )
 

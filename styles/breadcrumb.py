@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Breadcrumbs",
     short="Breadcrumbs",
     prefix="crumb",
-    blurb="Breadcrumbs covered end to end: real links in an ordered list, separators screen readers skip, the current page as text, a folded middle for deep paths and a back link for small screens.",
+    blurb="Real links in an ordered list, separators screen readers skip, the current page as text, a folded middle for deep paths and a back link for small screens.",
     families=MODEL.FAMILIES,
 )
 

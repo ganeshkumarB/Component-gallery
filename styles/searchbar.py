@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="searchbar",
     name="Search bar",
     prefix="search",
-    blurb="Search bars covered end to end: six looks, scope, shortcut, Search button, suggestions, result counts, every state, and what to do with no results.",
+    blurb="Scope, shortcut, Search button, suggestions, result counts, every state, and what to do with no results.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

@@ -473,7 +473,7 @@ def sidebar(rel, comps, current=None, own=()):
            f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download the kit</span></a>'
            f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
            f'<div class="side__out">'
-           f'<a class="top__home" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'
+           f'<a class="top__home side__sheet" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'   # the top bar has it from 1024px
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
            f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
     mine = side_own(rel, current, own)
@@ -604,7 +604,7 @@ def changelog_page(comps):
   <section class="head">
     {page_crumbs(rel, "Explore")}
     <h1 class="head__title">Changelog</h1>
-    <p class="head__blurb">What changed in each release. Copied styles don't update themselves: read Changed before you copy a style again. Versions follow semver: new components and features raise the middle number, fixes the last.</p>
+    <p class="head__blurb">Copied styles don't update themselves: read Changed before you copy a style again.</p>
   </section>
   {"".join(rels)}
 </main>
@@ -660,7 +660,8 @@ def search_index(comps):
 
 def footer(rel):
     return f'''<footer class="foot">
-  <p>{esc(SITE["name"])} is made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a>. Every style is plain HTML and CSS, MIT licensed. <a href="{SITE["repo"]}" rel="noopener">Source and issues on GitHub</a>. <a href="{rel}quiz/">Which component fits?</a> is a short quiz on choosing. <a href="{rel}figma-plugin.zip" download>Figma plugin</a> for auto layout frames, component sets with every state, and the tokens as variables: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest. <a href="{rel}tokens/tokens.css" download>Design tokens</a> (CSS, light and dark; <a href="{rel}tokens/tokens.json" download>JSON</a>; Tailwind <a href="{rel}tokens/tailwind.css" download>v4</a> and <a href="{rel}tokens/tailwind.preset.js" download>v3</a>) set the colours every style reads. <a href="{rel}ui-gallery-kit.zip" download>The whole kit</a> (tokens, every style's CSS, the scripts, page templates and the Figma plugin) is one zip. <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> or <a href="{SITE["repo"]}/blob/main/CONTRIBUTING.md" rel="noopener">help build it</a>.</p>
+  <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
+  <p><a href="{rel}figma-plugin.zip" download>Figma plugin</a>: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="{rel}assets/sunny/sunny-site.js?v={VER}" defer></script>

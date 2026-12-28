@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Top app bars",
     short="App bars",
     prefix="bar",
-    blurb="Top app bars covered end to end: a skip link, a workspace switcher, labelled links that fold behind a menu button on narrow bars, search with its shortcut, counts in the name, and staging named in words.",
+    blurb="A skip link, a workspace switcher, labelled links that fold behind a menu button on narrow bars, search with its shortcut, counts in the name, and staging named in words.",
     families=MODEL.FAMILIES,
 )
 

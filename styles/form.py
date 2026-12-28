@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Form sections",
     short="Forms",
     prefix="form",
-    blurb="Form sections covered end to end: six looks, one or two columns, an error summary, unsaved, saving and saved states, and a read-only view.",
+    blurb="One or two columns, an error summary, unsaved, saving and saved states, and a read-only view.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

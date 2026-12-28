@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Badges & chips',
     short='Badges',
     prefix="badge",
-    blurb='Badges covered end to end: seven looks, five tones that never rest on colour alone, dot or icon markers, counts that cap at 99+, and empty and loading values. Interactive chips are patterns.',
+    blurb="Five tones that never rest on colour alone, dot or icon markers, counts that cap at 99+, and empty and loading values.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

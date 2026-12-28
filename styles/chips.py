@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="chips",
     name="Chips",
     prefix="chip",
-    blurb="Chips covered end to end: filter, choice, input and action chips in six looks, wrap or scroll, three sizes, every state, and the edge cases of chip rows.",
+    blurb="Filter, choice, input and action chips, wrap or scroll, three sizes, every state, and the edge cases of chip rows.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

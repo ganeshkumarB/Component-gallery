@@ -15,7 +15,7 @@ COMPONENT = dict(
     name="Dropdown menus",
     short="Menus",
     prefix="menu",
-    blurb="Menus covered end to end: the button and its menu, seven looks, two alignments, three sizes, submenus, and the edge cases real product screens hit.",
+    blurb="The button and its menu, two alignments, three sizes, submenus, and the edge cases real product screens hit.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Drawers & side sheets",
     short="Drawers",
     prefix="drawer",
-    blurb="Drawers covered end to end: six looks on the native dialog, docked to either side or the bottom, edit forms and read-only details, record arrows, unsaved changes, loading and failed saves.",
+    blurb="On the native dialog, docked to either side or the bottom: edit forms and read-only details, record arrows, unsaved changes, loading and failed saves.",
     families=MODEL.FAMILIES,
 )
 

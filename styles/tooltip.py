@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Tooltips',
     short='Tooltips',
     prefix="tip",
-    blurb='Tooltips covered end to end: seven looks, four placements that mirror in right-to-left, names for icon buttons and descriptions for text buttons, shortcuts, and disabled triggers that still explain themselves.',
+    blurb="Four placements that mirror in right-to-left, names for icon buttons and descriptions for text buttons, shortcuts, and disabled triggers that still explain themselves.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

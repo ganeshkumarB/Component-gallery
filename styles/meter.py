@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Usage meters",
     short="Meters",
     prefix="meter",
-    blurb="Quota and capacity meters covered end to end: seats, storage and API calls in six looks, with words near and over the limit, breakdowns, unlimited plans and reset dates.",
+    blurb="Seats, storage and API calls, with words near and over the limit, breakdowns, unlimited plans and reset dates.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Selects & comboboxes",
     short="Selects",
     prefix="select",
-    blurb="Selects covered end to end: one anatomy for a single select, a searchable list and chips, six looks, groups, no results, loading and options that can't be picked.",
+    blurb="One anatomy for a single select, a searchable list and chips, groups, no results, loading and options that can't be picked.",
     families=MODEL.FAMILIES,
 )
 

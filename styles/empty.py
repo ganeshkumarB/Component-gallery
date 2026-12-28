@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Empty states',
     short='Empty states',
     prefix="empty",
-    blurb="Empty states covered end to end: seven looks, five situations each with its own words and way forward, centred or start-aligned, sized for panels, sections and pages, and actions that show they're working.",
+    blurb="Five situations, each with its own words and way forward, centred or start-aligned, sized for panels, sections and pages, and actions that show they're working.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

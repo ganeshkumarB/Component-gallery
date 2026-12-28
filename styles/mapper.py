@@ -26,7 +26,7 @@ LOOK_STYLES = [
 ]
 
 # ------------------------------------------------------------------ patterns
-_BOX = "box-sizing: border-box; width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px;"
+_BOX = "box-sizing: border-box; width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 14px; line-height: 20px;"
 _RING = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
 _EDGE = "color-mix(in srgb, var(--muted, #666e7b) 70%, var(--bg, #ffffff))"
 _PICK = ("appearance: none; box-sizing: border-box; min-height: 40px; margin: 0; padding: 0 30px 0 12px; border: 1px solid " + _EDGE + "; border-radius: 10px; background: linear-gradient(45deg, transparent 50%, var(--muted, #666e7b) 50%) calc(100% - 17px) 52% / 5px 5px no-repeat, linear-gradient(135deg, var(--muted, #666e7b) 50%, transparent 50%) calc(100% - 12px) 52% / 5px 5px no-repeat, var(--bg, #ffffff); "
@@ -83,7 +83,7 @@ PATTERNS.append(dict(
   <div class="{c}__foot"><button class="{c}__btn" type="button">Skip</button><button class="{c}__btn {c}__go" type="submit">Merge</button></div>
 </form>''',
     css="\n".join([
-        f".{c} {{ {_BOX} max-width: 520px; margin-inline: auto; }}  .{c}__title {{ margin: 0 0 14px; font-size: 17px; font-weight: 600; line-height: 24px; }}  .{c}__rows {{ display: grid; gap: 6px; }}",
+        f".{c} {{ {_BOX} max-width: 520px; margin-inline: auto; }}  .{c}__title {{ margin: 0 0 18px; font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.015em; }}  .{c}__rows {{ display: grid; gap: 8px; }}",
         f".{c}__row {{ display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px; }}  .{c}__heads {{ padding-inline-start: 12px; color: var(--muted, #666e7b); font-size: 13px; }}  .{c}__key {{ color: var(--muted, #666e7b); }}",
         # the version kept is the one filled in
         f".{c}__opt {{ position: relative; display: flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; color: var(--muted, #666e7b); cursor: pointer; transition: background-color .15s, border-color .15s; }}  .{c}__radio {{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }}",
@@ -110,9 +110,9 @@ PATTERNS.append(dict(
   <a class="{c}__link" href="#">Download the 5 skipped rows</a>
 </section>''',
     css="\n".join([
-        f".{c} {{ {_BOX} max-width: 480px; margin-inline: auto; }}  .{c}__title {{ margin: 0; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -.02em; }}",
+        f".{c} {{ {_BOX} max-width: 480px; margin-inline: auto; }}  .{c}__title {{ margin: 0; font-size: 28px; font-weight: 650; line-height: 34px; letter-spacing: -.025em; }}",
         f".{c}__bar {{ display: flex; gap: 3px; height: 14px; margin-block: 20px; }}  .{c}__part {{ min-width: 8px; border-radius: 4px; }}  .{c}__part--a {{ background: var(--accent, #2f62e8); }}  .{c}__part--b {{ background: color-mix(in srgb, var(--accent, #2f62e8) 42%, var(--bg, #ffffff)); }}  .{c}__part--c {{ background: {_EDGE}; }}",
-        f".{c}__list {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }}  .{c}__item {{ display: grid; gap: 2px; }}  .{c}__key {{ display: flex; align-items: center; gap: 7px; color: var(--muted, #666e7b); font-size: 13px; }}  .{c}__dot {{ width: 8px; height: 8px; border-radius: 50%; }}  .{c}__num {{ margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; font-variant-numeric: tabular-nums; }}",
+        f".{c}__list {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }}  .{c}__item {{ display: grid; gap: 2px; }}  .{c}__key {{ display: flex; align-items: center; gap: 7px; color: var(--muted, #666e7b); font-size: 13px; }}  .{c}__dot {{ width: 8px; height: 8px; border-radius: 50%; }}  .{c}__num {{ margin: 0; font-size: 22px; font-weight: 650; line-height: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }}",
         f".{c}__link {{ display: inline-flex; align-items: center; min-height: 36px; margin-block-start: 14px; border-radius: 6px; color: inherit; font-weight: 500; text-underline-offset: 3px; }}",
         f".{c}__link:hover {{ text-decoration-thickness: 2px; }}",
         f".{c}__link:focus-visible {{ {_RING} }}",

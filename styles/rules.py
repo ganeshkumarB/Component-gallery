@@ -26,7 +26,7 @@ LOOK_STYLES = [
 ]
 
 # ------------------------------------------------------------------ patterns
-_BOX = "box-sizing: border-box; width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); color: var(--fg, #111318); font-size: 14px; line-height: 20px;"
+_BOX = "box-sizing: border-box; width: 100%; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 14px; line-height: 20px;"
 _RING = "outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px;"
 _EDGE = "color-mix(in srgb, var(--muted, #666e7b) 70%, var(--bg, #ffffff))"
 _PICK = ("appearance: none; box-sizing: border-box; min-height: 40px; margin: 0; padding: 0 30px 0 12px; border: 1px solid " + _EDGE + "; border-radius: 10px; background: linear-gradient(45deg, transparent 50%, var(--muted, #666e7b) 50%) calc(100% - 17px) 52% / 5px 5px no-repeat, linear-gradient(135deg, var(--muted, #666e7b) 50%, transparent 50%) calc(100% - 12px) 52% / 5px 5px no-repeat, var(--bg, #ffffff); "
@@ -46,7 +46,7 @@ PATTERNS = [dict(
     css="\n".join([
         f".{c} {{ {_BOX} max-width: 520px; margin-inline: auto; }}",
         f".{c}__pick {{ position: relative; }}  .{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
-        f".{c}__say {{ margin: 0; font-size: 19px; font-weight: 500; line-height: 44px; letter-spacing: -.01em; }}",
+        f".{c}__say {{ margin: 0; font-size: 20px; font-weight: 550; line-height: 46px; letter-spacing: -.01em; }}",
         f".{c}__in {{ appearance: none; box-sizing: border-box; min-height: 36px; margin: 0; padding: 0 10px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--accent, #2f62e8) 11%, var(--bg, #ffffff)); color: color-mix(in srgb, var(--accent, #2f62e8) 82%, var(--fg, #111318)); font: inherit; line-height: 28px; cursor: pointer; transition: background-color .15s; }}  .{c}__num {{ width: 56px; text-align: center; cursor: text; }}",
         f".{c}__in:hover {{ background: color-mix(in srgb, var(--accent, #2f62e8) 18%, var(--bg, #ffffff)); }}",
         f".{c}__in:focus-visible {{ {_RING} }}",
@@ -76,7 +76,7 @@ PATTERNS.append(dict(
   </ol>
 </form>''',
     css="\n".join([
-        f".{c} {{ {_BOX} max-width: 520px; margin-inline: auto; container-type: inline-size; }}  .{c}__title {{ margin: 0 0 12px; font-size: 17px; font-weight: 600; line-height: 24px; }}",
+        f".{c} {{ {_BOX} max-width: 520px; margin-inline: auto; container-type: inline-size; }}  .{c}__title {{ margin: 0 0 12px; font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.015em; }}",
         f".{c}__list {{ margin: 0; padding: 0; list-style: none; counter-reset: r; }}",
         # the numbers stand on one line that is read from the top; the last stop is hollow
         f".{c}__row {{ position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 168px; align-items: center; gap: 12px; padding-block: 8px; padding-inline-start: 40px; }}  .{c}__row::before {{ counter-increment: r; content: counter(r); position: absolute; inset-inline-start: 0; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--fg, #111318); color: var(--bg, #ffffff); font-size: 13px; font-weight: 600; }}  .{c}__row:not(:last-child)::after {{ content: \"\"; position: absolute; inset-block: 50% -50%; inset-inline-start: 12px; width: 2px; background: var(--line, #e5e7eb); }}",
@@ -96,8 +96,8 @@ _AUD = dict(title="Weekly tips", w_when="People where", w_empty="Everyone.", w_t
             fields=[_F("plan", "Plan", "choice", "Free|Team|Business"), _F("seen", "Last seen", "date"), _F("invites", "Invites sent", "number"), _F("country", "Country", "choice", "India|Portugal|Japan")],
             rows=[_r("plan", "is", "Free"), _r("invites", "under", "3")], acts=[_F("mail", "The email", "choice", "Weekly tips|What’s new"), _F("tip", "A tip in the app", "")], do=[_r("mail", "", "Weekly tips")])
 _look = dict(id="audience", rules=[
-    ".{c} { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); }  .{c}__part--then { margin-block-start: 14px; padding-block-start: 14px; border-block-start: 1px solid var(--line, #e5e7eb); }",
-    ".{c}__foot { order: -1; margin: 0 0 14px; }  .{c}__count { color: var(--_fg); font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -.02em; }  .{c}__count--bad { color: var(--_bad); font-size: 20px; }"])
+    ".{c} { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line, #e5e7eb); border-radius: 20px; background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }  .{c}__part--then { margin-block-start: 14px; padding-block-start: 14px; border-block-start: 1px solid var(--line, #e5e7eb); }",
+    ".{c}__foot { order: -1; margin: 0 0 14px; }  .{c}__count { color: var(--_fg); font-size: 34px; font-weight: 650; line-height: 42px; letter-spacing: -.03em; }  .{c}__count--bad { color: var(--_bad); font-size: 20px; }"])
 PATTERNS.append(dict(id="audience", name="Audience", family="Pattern", wide=True, tags=["pattern", "audience", "segment", "campaign", "email", "people"],
                      html=MODEL.render(_look, _AUD, "rules-audience"), css=MODEL.look_css(_look),
                      note="The same builder for choosing people. How many it reaches is the headline and changes with every condition."))

@@ -100,7 +100,7 @@ LOOKS = [
              ".{c}__item:hover{L} .{c}__desc { color: inherit; }",
              ".{c}__item:active{L} { background: #ffd23f; color: #111; }"],
      note="Its own yellow and cream, 2px rules and a hard shadow, so it reads on light and dark pages. Loud on purpose: one per screen."),
-    # ---- 0.64.0: six more looks, each a different idea (same anatomy, states, tones, sizes and edge cases)
+    # ---- 0.65.0: six more looks, each a different idea (same anatomy, states, tones, sizes and edge cases)
     dict(id="segmented", name="Segmented", family="Inset", geo=(36, 14, 8, 8, 2, 36, 32, 12),
          primary="--_trk: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); --_tfg: var(--fg, #111318); "
                  "--_ts: 0 1px 2px rgba(0, 0, 0, .16), 0 3px 8px -3px color-mix(in srgb, var(--accent, #2f62e8) 55%, transparent);",

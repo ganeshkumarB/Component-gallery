@@ -101,7 +101,7 @@ LOOKS = [
              ".{c}__item:active{L} { background: #ffd23f; color: #111; }"],
      note="Its own yellow and cream, 2px rules and a hard shadow, so it reads on light and dark pages. Loud on purpose: one per screen."),
     # ---- 0.64.0: six more looks, each a different idea (same anatomy, states, tones, sizes and edge cases)
-    dict(id="segmented", name="Segmented", family="Inset", geo=(32, 14, 8, 8, 2, 32, 32, 12),
+    dict(id="segmented", name="Segmented", family="Inset", geo=(36, 14, 8, 8, 2, 36, 32, 12),
          primary="--_trk: color-mix(in srgb, var(--accent, #2f62e8) 12%, var(--bg, #fff)); --_tfg: var(--fg, #111318); "
                  "--_ts: 0 1px 2px rgba(0, 0, 0, .16), 0 3px 8px -3px color-mix(in srgb, var(--accent, #2f62e8) 55%, transparent);",
          secondary="--_trk: var(--bg-2, #f4f5f7); --_ts: 0 1px 2px rgba(0, 0, 0, .1), 0 0 0 1px var(--line, #e5e7eb);",
@@ -109,11 +109,11 @@ LOOKS = [
          rules=[
              ".{c} { --_tww: max(24px, calc(var(--_tw) * var(--_k))); }",
              ".{c}--l { --_tww: max(44px, calc(var(--_tw) * var(--_k))); }",
-             ".{c}__group { position: relative; padding: 3px; border-radius: calc(var(--_r) + 3px); background: var(--_trk); }",
+             ".{c}__group { position: relative; padding: 2px; border-radius: calc(var(--_r) + 2px); background: var(--_trk); }",
              # the thumb: under the main action, it slides to the arrow while the menu is open
-             '.{c}__group::before { content: ""; position: absolute; inset-block: 3px; inset-inline-start: 3px; inset-inline-end: calc(5px + var(--_tww)); border-radius: var(--_r); '
+             '.{c}__group::before { content: ""; position: absolute; inset-block: 2px; inset-inline-start: 2px; inset-inline-end: calc(4px + var(--_tww)); border-radius: var(--_r); '
              "background: var(--_bg); box-shadow: var(--_ts); transition: inset-inline-start .24s cubic-bezier(.2, .8, .2, 1), inset-inline-end .24s cubic-bezier(.2, .8, .2, 1), opacity .12s; }",
-             '.{c}__group:has(> [aria-expanded="true"])::before { inset-inline-start: calc(100% - 3px - var(--_tww)); inset-inline-end: 3px; }',
+             '.{c}__group:has(> [aria-expanded="true"])::before { inset-inline-start: calc(100% - 2px - var(--_tww)); inset-inline-end: 2px; }',
              '.{c}__group:has(> .{c}__main[aria-disabled="true"]:not(.{c}__main--loading))::before { opacity: .45; }',
              # the half that holds the thumb carries its fill too, so contrast is measured on the real colours; the
              # fills swap around the slide: the one leaving goes at once, the one arriving lands when the thumb does
@@ -129,12 +129,12 @@ LOOKS = [
              "@media (prefers-reduced-motion: reduce) { .{c}__group::before { transition: none; } }",
              "@media (forced-colors: active) { .{c}__group::before { display: none; } }"],
      note="A track holding both halves, with a raised thumb under the main action that slides to the arrow while the menu is open, so the open state is plain to see."),
-    dict(id="nested", name="Nested", family="Inset", geo=(32, 14, 999, 999, 2, 32, 32, 14),
+    dict(id="nested", name="Nested", family="Inset", geo=(36, 14, 999, 999, 2, 36, 32, 14),
          primary="--_chip: color-mix(in srgb, var(--on-accent, #fff) 20%, var(--accent, #2f62e8)); --_chiph: color-mix(in srgb, var(--on-accent, #fff) 32%, var(--accent, #2f62e8));",
          secondary="--_chip: var(--bg-2, #f4f5f7); --_chiph: color-mix(in srgb, var(--fg, #111318) 10%, var(--bg-2, #f4f5f7));",
          quiet="--_chip: color-mix(in srgb, var(--fg, #111318) 7%, transparent); --_chiph: color-mix(in srgb, var(--fg, #111318) 13%, transparent);",
          rules=[
-             ".{c}__group { padding: 4px; padding-inline-start: 0; border: var(--_bw) solid var(--_bd); border-radius: 999px; background: var(--_bg); transition: background-color .12s; }",
+             ".{c}__group { padding: 3px; padding-inline-start: 0; border: var(--_bw) solid var(--_bd); border-radius: 999px; background: var(--_bg); transition: background-color .12s; }",
              ".{c}__main { --_bd: transparent; --_hov: transparent; --_act: transparent; background: transparent; padding-inline: calc(18px * var(--_k)) calc(10px * var(--_k)); font-weight: 600; }",
              ".{c}__group:has(> .{c}__main:hover{N}) { background: var(--_hov); }",
              ".{c}__group:has(> .{c}__main:active{N}) { background: var(--_act); }",

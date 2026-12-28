@@ -11,7 +11,7 @@ _spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="badge",
-    name='Badges & chips',
+    name='Badges',
     short='Badges',
     prefix="badge",
     blurb="Five tones that never rest on colour alone, dot or icon markers, counts that cap at 99+, and empty and loading values.",

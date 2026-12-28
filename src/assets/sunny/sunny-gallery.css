@@ -53,10 +53,13 @@ html.dock-stack .sunny.is-duo:not(.sunny--perch) .sunny__bubble { bottom: calc(1
 /* phones and small tablets: the edge tab, a little bigger and the same distance from both edges */
 html.dock-tab .sunny:not(.sunny--perch) { --dock: 68px; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 
-/* no extra page padding: only the footer makes room, so its last line is never under Sunny */
+/* the footer is never under Sunny: while it is on screen, sunny-site.js sets --foot-lift to the part of it that shows,
+   and the companions stand that much higher (margin, not bottom, so the engine's bottom transition doesn't trail it).
+   The room above the footer is where they stand at the very end of a page, so the last row of content stays clear. */
 html.has-sunny body { padding-bottom: 0; }
-html.has-sunny .foot { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
-html.has-sunny.dock-tab .foot { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+:is(.sunny:not(.sunny--perch), .puppy:not(.puppy--perch)) { margin-bottom: var(--foot-lift, 0px); }
+html.has-sunny .foot { margin-top: 120px; }
+html.has-sunny.dock-tab .foot { margin-top: 96px; }
 
 /* Mascot: Off in the theme panel */
 html.no-sunny .sunny, html.no-sunny .puppy, html.no-sunny .ask, html.no-sunny .sun-rain { display: none !important; }

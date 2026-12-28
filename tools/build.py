@@ -137,7 +137,6 @@ ICO = {
     "g-display": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.5" cy="8" r="1.5"/><path d="m17.5 13-4-4-7 7.5"/>',
     "g-data": '<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 8.5h15M7.5 8.5v8"/>',
     "g-workflows": '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M5 7v4.5A3.5 3.5 0 0 0 8.5 15H13"/>',
-    "g-mascots": '<circle cx="10" cy="10" r="7.5"/><path d="M7 11.6c.8 1.1 1.8 1.7 3 1.7s2.2-.6 3-1.7"/><path d="M7.6 8.2h.01M12.4 8.2h.01"/>',
     "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
     "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
@@ -356,23 +355,14 @@ def title_tile(slug):
     return f'<span class="head__tile" aria-hidden="true">{ico("g-" + g.lower())}</span>' if g else ""
 
 
-# Mascots page (kept at its address; no menu leads to it, the mascots have a gallery of their own): the portfolio's two characters and every emotion each has (art and CSS copied from portfolio-motion).
-# The names are the keys of EMOTIONS in assets/sunny/sunny.js and puppy.js, in their order.
-MASCOTS = [
-    ("sunny", "Sunny", "A little sun with a sprout, the site's companion.",
-     ["happy", "surprised", "curious", "wink", "sleepy", "shy", "excited", "dizzy", "angry", "sad", "love", "cool", "laugh", "whoa", "bored", "proud", "blush", "focused", "relaxed", "confused"]),
-    ("puppy", "Puppy", "Sunny's sidekick, drawn in Figma and traced to vector.",
-     ["happy", "curious", "surprised", "sleepy", "excited", "sad", "shy", "love", "proud", "dizzy", "scared", "mischievous", "confused"]),
-]
-
-PAGE_NAMES = {"icons": "Icons", "mascots": "Mascots", "home": "All components", "templates": "Page templates", "backgrounds": "Backgrounds", "changelog": "Changelog", "collection": "Your collection"}
+PAGE_NAMES = {"icons": "Icons", "home": "All components", "templates": "Page templates", "backgrounds": "Backgrounds", "changelog": "Changelog", "collection": "Your collection"}
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
 SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("backgrounds", "Backgrounds"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
 EXPLORE = [("describe", "Describe it", "g-describe"), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
-           ("changelog", "Changelog", "clock"), ("quiz", "Which component fits?", "check")]
+           ("changelog", "Changelog", "clock")]
 
 
 def section_of(current, comps):
@@ -435,7 +425,7 @@ def sidebar(rel, comps, current=None, own=()):
     sec = section_of(current, comps)
     hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "backgrounds": f"{rel}backgrounds/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
-             "changelog": f"{rel}changelog/", "quiz": f"{rel}quiz/", "describe": f"{rel}describe/"}
+             "changelog": f"{rel}changelog/", "describe": f"{rel}describe/"}
     SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "backgrounds": "g-backgrounds", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
@@ -510,12 +500,6 @@ def sidebar(rel, comps, current=None, own=()):
 ACCENTS = [("blue", "Blue", "#2f62e8"), ("violet", "Violet", "#6e56cf"), ("teal", "Teal", "#0b7a75"), ("green", "Green", "#18794e"),
            ("orange", "Orange", "#c2410c"), ("pink", "Pink", "#c2185b"), ("graphite", "Graphite", "#30333b")]
 FONTS = [("", "Geist"), ("system", "System"), ("serif", "Serif"), ("rounded", "Rounded"), ("mono", "Mono")]
-def theme_pick():
-    """The Theme menu: the same choice as the Theme panel's, where the styles are browsed."""
-    return ('<label class="ovt__sort"><span class="ovt__lab">Theme</span><select data-theme-pick>'
-            + "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in THEMES) + f'</select>{ico("down")}</label>')
-
-
 # the themes: one set of tokens each (src/assets/js/theme.js holds the values). Every style is drawn in whichever is picked.
 THEMES = [("current", "Default"), ("crisp", "Crisp"), ("soft", "Soft"), ("glass", "Glass"), ("warm", "Warm"), ("mono", "Mono")]
 
@@ -582,6 +566,9 @@ GUIDE_SECTIONS = [("a11y", "Accessibility at a glance"), ("overview", "When to u
                   ("keyboard", "Keyboard and screen readers"), ("responsive", "Responsive and environment")]
 
 
+CL_OPEN = 3   # the latest releases stand open on the changelog; the rest fold
+
+
 def changelog_page(comps):
     rel = "../"
     by_slug = {c["slug"]: c for c in comps}
@@ -595,10 +582,16 @@ def changelog_page(comps):
         groups = "".join(
             f'<h3 class="cl__type">{t}</h3><ul class="cl__list">{"".join(entry_html(e) for e in r["entries"] if e["type"] == t)}</ul>'
             for t in CHANGE_TYPES if any(e["type"] == t for e in r["entries"]))
-        rels.append(f'''<section class="cl" id="{vid(r["version"])}" aria-labelledby="{vid(r["version"])}-h">
+        if len(rels) < CL_OPEN:
+            rels.append(f'''<section class="cl" id="{vid(r["version"])}" aria-labelledby="{vid(r["version"])}-h">
     <header class="cl__head"><h2 class="cl__v" id="{vid(r["version"])}-h"><a href="#{vid(r["version"])}">{r["version"]}</a></h2>{when}<p class="cl__title">{esc(r["title"])}</p></header>
     <div class="cl__body">{groups}</div>
   </section>''')
+        else:   # older releases fold; gallery.js opens the one a link points at
+            rels.append(f'''<details class="clf" id="{vid(r["version"])}">
+    <summary class="clf__sum"><h2 class="cl__v" id="{vid(r["version"])}-h">{r["version"]}</h2>{when}<span class="cl__title">{esc(r["title"])}</span>{ico("down", "ico clf__chev")}</summary>
+    <div class="cl__body">{groups}</div>
+  </details>''')
     desc = f"What changed in each release of {SITE['name']}."
     return head(f"Changelog · {SITE['name']}", desc, rel, "", SITE["url"] + "changelog/") + sidebar(rel, comps, "changelog", [(f'#{vid(r["version"])}', r["version"]) for r in CHANGES[:10]]) + f'''<main id="main" class="page page--doc page--cl">
   <section class="head">
@@ -639,7 +632,7 @@ def search_index(comps):
     for l in backgrounds.LOOKS:
         add("Background", l["name"], None, f"backgrounds/#bg-{l['id']}", "mesh gradient animated background " + l["tags"])
     add("Page", "Your collection", None, "collection/", "saved starred favourites favorites share link bookmarks")
-    add("Page", "Which component fits?", None, "quiz/", "quiz learn game which component select radio toggle checkbox toast dialog")
+    add("Page", "Which component fits?", None, "guidelines/#quiz", "quiz learn game which component select radio toggle checkbox toast dialog")
     for c in comps:
         slug, M = c["slug"], c.get("model")
         add("Component", c["name"], None, f"{slug}/", " ".join([short(c), group.get(slug, ""), c["blurb"]]))
@@ -1065,7 +1058,6 @@ def component_browser(comps):
       <label class="ovt__sort"><span class="ovt__lab">Vibe</span><select data-ov-vibe>
         <option value="">Any</option>{"".join(f'<option value="{k}" title="{esc(t)}">{esc(n)}</option>' for k, n, t in vibes.VIBES)}
       </select>{ico("down")}</label>
-      {theme_pick()}
       <button class="chip chip--fav" type="button" data-ov-favs aria-pressed="false" title="Favourites" hidden>{ico("star")}<span class="chip__t">Favourites </span><span class="chip__n" data-ov-favn>0</span></button>
       <div class="ovt__view" role="group" aria-label="View">
         <button type="button" data-ov-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">{ico("grid")}</button>
@@ -1106,27 +1098,8 @@ def moved_page():
 
 
 
-def hero(comps, total):
-    """The banner over the list: the page's name with parts of the gallery standing in for its two o's. The toggle is the page's
-    own theme switch, and the big button copies a real style (the button the overview draws)."""
-    b = next(c for c in comps if c["slug"] == "button")
-    k = overview_pick(b)
-    code = json.dumps({"name": f'{k["name"]} button', "code": f'{k["html"]}\n\n<style>\n{k["css"]}\n</style>'}, ensure_ascii=False).replace("</", "<\\/")
-    return f'''<div class="hm-w"><section class="hm" data-hero>
-    <h1 class="sr">All components</h1>
-    <div class="hm__big">
-      <span class="hm__ln" aria-hidden="true">All</span>
-      <span class="hm__ln"><span aria-hidden="true">c</span><button class="hm__sw" type="button" role="switch" aria-checked="true" aria-label="Light theme" title="Light or dark" data-hero-theme><i></i></button><span aria-hidden="true">mp<i class="hm__o"></i>nents</span></span>
-    </div>
-    <button class="hm__copy" type="button" data-hero-copy aria-label="Copy the {esc(k["name"])} button, HTML and CSS"><span class="hm__copy-in"><img src="assets/clay/copy.webp" width="900" height="462" alt=""><b aria-hidden="true">Copy</b></span></button>
-    <script type="application/json" data-hero-code>{code}</script>
-    <p class="hm__p">{total} styles in plain HTML and CSS. No install, no framework.</p>
-    <button class="hm__sunny" type="button" data-hero-sunny aria-label="Ask Sunny" title="Ask Sunny"><img src="assets/clay/sunny.webp" width="300" height="348" alt=""></button>
-  </section></div>'''
-
-
 def discover_page(comps):
-    """docs/index.html: the front page: a banner, then every component, filtered in place."""
+    """docs/index.html: the front page: its title, then every component, filtered in place."""
     rel = ""
     total = sum(len(c["styles"]) for c in comps)
     order, group_of = ordered(comps)
@@ -1134,7 +1107,10 @@ def discover_page(comps):
     extra = f'<meta property="og:image" content="{SITE["url"]}share.jpg">\n'
     names = esc(json.dumps({c["slug"]: short(c) for c in comps}, separators=(",", ":")))
     return head(title, SITE["description"], rel, extra, SITE["url"]) + sidebar(rel, comps, "home") + f'''<main id="main" class="page page--home">
-  {hero(comps, total)}
+  <section class="head hm__head">
+    <h1 class="head__title">All components <span class="head__n">{len(comps)}</span></h1>
+    <p class="head__blurb">{total} styles in plain HTML and CSS. No install, no framework.</p>
+  </section>
   <section class="dv__sec hm__all" id="components" aria-label="List of components">
 {component_browser(comps)}  </section>
   <section class="dv__sec dv__recent" data-recent data-names="{names}" hidden aria-labelledby="dv-recent">
@@ -1202,7 +1178,7 @@ def styles_json(comp):
     return json.dumps({"name": comp["name"], "script": js or None, "styles": out}, ensure_ascii=False, separators=(",", ":"))
 
 
-def info_page(rel, comps, key, title, eyebrow, blurb, body, desc):
+def info_page(rel, comps, key, title, eyebrow, blurb, body, desc, scripts=""):
     """A plain reading page inside the frame (design tokens, accessibility, guidelines)."""
     parts = [(f"#{i}", H.unescape(re.sub(r"<[^>]+>", "", t)).strip()) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)(?:<span|</h2>)', body)]
     return head(f"{title} · {SITE['name']}", desc, rel, "", SITE["url"] + key + "/") + sidebar(rel, comps, key, parts) + f"""<main id="main" class="page page--info">
@@ -1215,7 +1191,7 @@ def info_page(rel, comps, key, title, eyebrow, blurb, body, desc):
 </main>
 {footer(rel)}
 </div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>{scripts}
 </body>
 </html>
 """
@@ -1363,10 +1339,11 @@ def guidelines_page(comps):
         cards += f'<section class="gdc" aria-labelledby="gdc-{i}"><h3 id="gdc-{i}">{esc(title)}</h3><dl>{items}</dl></section>'
     pick = (f'  <section class="gd gd--pick" aria-labelledby="gd-pick"><h2 id="gd-pick">Choosing between similar components <span class="head__n">{len(CHOOSE)}</span></h2>\n'
             f'    <div class="gdc__grid">{cards}</div>\n  </section>\n')
-    secs = pick + secs
+    secs = pick + secs + quiz_section(comps)
     return info_page(rel, comps, "guidelines", "Guidelines", "Using the components",
                      "Start with which component fits, then open a component's own guidelines: when to use it, its parts, keyboard map, do and don't.", secs,
-                     f"Usage guidelines for every {SITE['name']} component: when to use it, anatomy, keyboard map and rules.")
+                     f"Usage guidelines for every {SITE['name']} component: when to use it, anatomy, keyboard map and rules.",
+                     f'\n<script src="{rel}assets/js/quiz.js?v={VER}" defer></script>')
 
 
 def collection_page(comps):
@@ -1440,7 +1417,6 @@ def templates_page(comps, made):
     <h1 class="head__title">Page templates <span class="head__n">{n}</span></h1>
     <p class="head__blurb">Open one and use it. Every template runs its whole flow, including the parts that go wrong.</p>
   </section>
-  <div class="tplv__bar">{theme_pick()}</div>
   <div data-tpl-list>{groups}</div>
 </main>
 {footer(rel)}
@@ -1480,7 +1456,7 @@ def template_page(comps, m, made):
   </header>
   <section class="tpu" data-tpu="{m["id"]}" aria-label="{esc(m["name"])}, working">
     <div class="tpu__bar">{layouts}<label class="tpu__pick"><span>Show</span><select data-tpl-step><optgroup label="Flow">{opts(m["steps"])}</optgroup><optgroup label="States">{opts(m["states"])}</optgroup></select>{ico("down")}</label>
-      <div class="tpu__tools">{theme_pick()}<div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div></div></div>
+      <div class="tpu__tools"><div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div></div></div>
     <nav class="tpu__rail" aria-label="Steps and states">
       <h2 id="tpu-flow">Flow</h2><ol aria-labelledby="tpu-flow">{steps(m["steps"], True)}</ol>
       <h2 id="tpu-states">States</h2><ul aria-labelledby="tpu-states">{steps(m["states"], False)}</ul>
@@ -1537,7 +1513,6 @@ def backgrounds_page(comps):
       <button class="act bgx__pause" type="button" data-bg-pause aria-pressed="false">{ico("pause")}<span>Pause motion</span></button>
       <div class="seg" role="group" aria-label="Speed">{speeds}</div>
     </div>
-    {theme_pick()}
   </div>
   {sets}
 </main>
@@ -1773,7 +1748,8 @@ QUIZ = [
 ]
 
 
-def quiz_page(comps):
+def quiz_section(comps):
+    """The end of Guidelines: situations from real products, pick the component you'd use, each answer says why (quiz.js)."""
     rel = "../"
     slugs = {c["slug"] for c in comps}
     qs = []
@@ -1789,24 +1765,29 @@ def quiz_page(comps):
         <p class="qz__why" data-why aria-live="polite" hidden><b data-verdict></b> {esc(why)}{more}</p>
       </fieldset>
     </li>''')
-    desc = f"Which component fits? {len(QUIZ)} quick questions on picking the right control, with why."
-    return head(f"Which component fits? · {SITE['name']}", desc, rel, "", SITE["url"] + "quiz/") + sidebar(rel, comps, "quiz") + f'''<main id="main" class="page page--doc">
-  <section class="head">
-    {page_crumbs(rel, "Explore")}
-    <h1 class="head__title">Which component fits?</h1>
-    <p class="head__blurb">{len(QUIZ)} situations from real products. Pick the component you'd use; each answer says why.</p>
+    return f'''  <section class="gd gd--quiz" id="quiz" aria-labelledby="gd-quiz"><h2 id="gd-quiz">Which component fits? <span class="head__n">{len(QUIZ)}</span></h2>
     <p class="qz__score" aria-live="polite" data-qz-score>0 of {len(QUIZ)} answered</p>
-  </section>
   <ol class="qz" data-qz>
 {chr(10).join(qs)}
   </ol>
   <p><button class="act" type="button" data-qz-reset>Start again</button></p>
-</main>
-{footer(rel)}
-</div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
-<script src="{rel}assets/js/quiz.js?v={VER}" defer></script>
-</body>
+  </section>
+'''
+
+
+def quiz_moved():
+    """docs/quiz/index.html: the quiz is the last section of Guidelines now; old links land on it."""
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which component fits? · {SITE["name"]}</title>
+<link rel="canonical" href="{SITE["url"]}guidelines/#quiz">
+<script>location.replace("../guidelines/#quiz");</script>
+<noscript><meta http-equiv="refresh" content="0; url=../guidelines/#quiz"></noscript>
+</head>
+<body><p><a href="../guidelines/#quiz">Which component fits? is now part of Guidelines</a></p></body>
 </html>
 '''
 
@@ -1918,54 +1899,6 @@ def icons_page(comps, sz):
 '''
 
 
-def mascots_page(comps):
-    """The two mascots, live: a stage that follows the pointer and answers taps, and a picker of every emotion and
-    action. Everything is drawn by mascots.js (art and CSS copied from portfolio-motion)."""
-    rel = "../"
-    sunny = MASCOTS[0][3]
-    modes = "".join(f'<button type="button" data-msc-mode="{k}" aria-pressed="{"true" if k == "sunny" else "false"}">{n}</button>'
-                    for k, n in (("sunny", "Sunny"), ("puppy", "Puppy"), ("together", "Together")))
-    desc = "Sunny and Puppy, live: every emotion and action, and how they answer a tap."
-    css = f'<link rel="stylesheet" href="{rel}assets/css/mascots.css?v={VER}">\n'
-    return head(f"Mascots · {SITE['name']}", desc, rel, css, SITE["url"] + "mascots/") + sidebar(rel, comps, "mascots") + f'''<main id="main" class="page page--doc msc" data-msc>
-  <section class="head">
-    {page_crumbs(rel, "Mascots")}
-    <div class="head__row"><span class="head__tile" aria-hidden="true">{ico("g-mascots")}</span><h1 class="head__title">Mascots</h1></div>
-    <p class="head__blurb">Sunny and Puppy from the portfolio, live. They watch your pointer, answer a tap, and play any emotion or action you pick.</p>
-  </section>
-  <div class="msc__bar">
-    <div class="seg msc__modes" role="group" aria-label="On stage">{modes}</div>
-    <button class="act msc__sound" type="button" data-msc-sound aria-pressed="false">{ico("sound")}<span>Sound</span></button>
-  </div>
-  <div class="msc__play">
-    <div class="msc__left">
-      <div class="msc__stage" data-msc-stage data-mode="sunny"><div class="msc__floor"></div></div>
-      <div class="msc__status">
-        <p class="msc__now" data-msc-now>Sunny, resting</p>
-        <div class="msc__btns"><button class="act" type="button" data-msc-again>{ico("replay")}<span>Play again</span></button><button class="act" type="button" data-msc-rest>Rest</button></div>
-      </div>
-      <p class="msc__hint" id="msc-hint">Tap once, twice or three times. With a mouse, move slowly over it to pet it.</p>
-      <p class="sr" data-msc-live aria-live="polite"></p>
-    </div>
-    <div class="msc__panel">
-      <div class="ctabs msc__kinds"><div class="ctabs__list" role="tablist" aria-label="Pick from">
-        <button class="ctab msc__tab" type="button" role="tab" id="msc-k-emotions" data-msc-kind="emotions" aria-selected="true" aria-controls="msc-grid">Emotions<span class="ctab__n">{len(sunny)}</span></button>
-        <button class="ctab msc__tab" type="button" role="tab" id="msc-k-actions" data-msc-kind="actions" aria-selected="false" aria-controls="msc-grid" tabindex="-1">Actions<span class="ctab__n">21</span></button>
-      </div></div>
-      <div class="msc__scroll" role="tabpanel" id="msc-grid" aria-labelledby="msc-k-emotions" tabindex="0"><ul class="msc__grid" data-msc-grid></ul></div>
-    </div>
-  </div>
-  <noscript><p class="msc__hint">The mascots are drawn by script; turn JavaScript on to see them.</p></noscript>
-</main>
-{footer(rel)}
-</div></div>
-<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
-<script src="{rel}assets/js/mascots.js?v={VER}" defer></script>
-</body>
-</html>
-'''
-
-
 def embed_page():
     """docs/embed/: one style on its own, for an iframe in docs, a blog or a design review. ?c=<component>&s=<style id>,
     and &theme=dark or light (otherwise the reader's system). Draws the style from its component's styles.json with
@@ -2067,11 +2000,9 @@ def main(argv):
     (OUT / "components" / "index.html").write_text(moved_page())
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))
     (OUT / "quiz").mkdir(exist_ok=True)
-    (OUT / "quiz" / "index.html").write_text(quiz_page(comps_all))
+    (OUT / "quiz" / "index.html").write_text(quiz_moved())
     icons.write(OUT, VER)
     (OUT / "icons" / "index.html").write_text(icons_page(comps_all, icons.sizes(OUT)))
-    (OUT / "mascots").mkdir(exist_ok=True)
-    (OUT / "mascots" / "index.html").write_text(mascots_page(comps_all))
     (OUT / "embed").mkdir(exist_ok=True)
     (OUT / "embed" / "index.html").write_text(embed_page())
     (OUT / "changelog").mkdir(exist_ok=True)

@@ -11,7 +11,7 @@ _spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="alert",
-    name='Alerts & toasts',
+    name='Alerts',
     short='Alerts',
     prefix="alert",
     blurb="Four tones that never rest on colour alone, stacked or one line, announced or not, and the edge cases real products hit.",

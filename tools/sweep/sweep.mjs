@@ -21,7 +21,7 @@ import { args, browser, serve, sleep, COMPONENTS, MODULES, ROOT, hostPages, RUNS
 
 const A = args();
 const HOST = !!A.host;
-const OTHER = ["home", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "backgrounds", "mascots", "changelog", "collection", "quiz", "describe", "design-tokens", "accessibility", "guidelines"];
+const OTHER = ["home", "templates", "templates/dashboard", "templates/chat", "templates/settings", "templates/records", "templates/sign-in", "icons", "backgrounds", "changelog", "collection", "describe", "design-tokens", "accessibility", "guidelines"];
 const ALL = HOST ? COMPONENTS() : [...OTHER, ...COMPONENTS()];
 // --templates: every step and state of every template, and the page that shows it. Neighbours in the list are different
 // files, so each one is a fresh load. No baseline: anything but a control between 24 and 36px fails (--part 1/2 for half)
@@ -190,7 +190,7 @@ async function main() {
       if (run.forced) await pg.S("Page.addScriptToEvaluateOnNewDocument", { source: "window.__ugForced = true" });
       if (A.look) {  // picked the way a visitor does; the templates read it from there
         await pg.goto(srv.base + "templates/", 800);
-        await pg.evaluate(`(s => { s.value = ${JSON.stringify(A.look)}; s.dispatchEvent(new Event("change", { bubbles: true })); })(document.querySelector("[data-theme-pick]"))`);
+        await pg.evaluate(`(r => { if (!r) return; r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); })(document.querySelector('input[name="tp-style"][value=${JSON.stringify(A.look)}]'))`);
         if (!await pg.evaluate(`!!localStorage.getItem("ug-page")`)) throw new Error(`--look ${A.look}: no such theme`);
       }
       for (const p of PAGES) {

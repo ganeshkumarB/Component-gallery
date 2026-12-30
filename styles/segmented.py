@@ -131,14 +131,14 @@ PATTERNS = [
   </div>
 </fieldset>''',
         css=_base("seg-theme") + '''
-.seg-theme__track { display: flex; max-width: 100%; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg-2, #f4f5f7); }
-.seg-theme__option { position: relative; flex: 1 1 0; display: grid; place-items: center; min-width: 0; min-height: 44px; border-radius: 8px; color: var(--muted, #666e7b); font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s; }
+.seg-theme__track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 100%; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg-2, #f4f5f7); }
+.seg-theme__option { position: relative; display: grid; place-items: center; box-sizing: border-box; min-height: 44px; padding-inline: 12px; border-radius: 8px; color: var(--muted, #666e7b); font-weight: 500; cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s; }
 .seg-theme__label { display: inline-flex; align-items: center; gap: 8px; }
 .seg-theme__label svg { flex: none; }
 .seg-theme__option:hover:not(:has(:checked)) { color: var(--fg, #111318); background: color-mix(in srgb, var(--fg, #111318) 6%, transparent); }
 .seg-theme__option:has(:checked) { background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px var(--muted, #666e7b); }
 .seg-theme__input:checked + .seg-theme__label { color: var(--fg, #111318); }
-@media (max-width: 360px) { .seg-theme__label { flex-direction: column; gap: 2px; font-size: 12px; } }
+@media (max-width: 360px) { .seg-theme__option { padding-inline: 4px; } .seg-theme__label { flex-direction: column; gap: 2px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .seg-theme__option { transition: none; } }
 @media (forced-colors: active) { .seg-theme__option { forced-color-adjust: none; color: ButtonText; } .seg-theme__option:has(:checked) { background: Highlight; box-shadow: none; } .seg-theme__input:checked + .seg-theme__label { color: HighlightText; } }''',
         note="Light, Dark and System with an icon and a word each, filling the width of a settings panel. System is the safe default, so it's the one chosen.",

@@ -464,8 +464,7 @@ def sidebar(rel, comps, current=None, own=()):
            f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
            f'<div class="side__out">'
            f'<a class="top__home side__sheet" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'   # the top bar has it from 1024px
-           f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a>'
-           f'<a class="side__btn side__sheet" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub">{ico("github")}</a></div>')
+           f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a></div>')
     mine = side_own(rel, current, own)
     if current == "collection":   # what you save comes from the components, so they stand under it
         nav = f'<ul class="side__top side__only"><li><a href="./" aria-current="page"><span>Your collection</span></a></li></ul>' + nav
@@ -477,7 +476,6 @@ def sidebar(rel, comps, current=None, own=()):
     <a class="nav__worlds nav__wide" href="https://ganeshuxcraft.in/?w=2"><img src="{rel}assets/clay/worlds.webp" width="104" height="104" alt="">All worlds</a>
     <button class="side__btn" type="button" data-tp-open aria-expanded="false" aria-controls="ug-theme" aria-label="Customize theme" title="Customize theme">{ico("sliders")}</button>
     <button class="side__btn" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Theme">{ico("sun", "ico ico--sun")}{ico("moon", "ico ico--moon")}</button>
-    <a class="side__btn nav__wide" href="{SITE["repo"]}" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub">{ico("github")}</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="ug-side" data-menu>{ico("menu", "ico nav__open")}{ico("x", "ico nav__shut")}<span>Menu</span></button>
   </div>
 </header>
@@ -878,7 +876,7 @@ def component_page(comp, comps):
     <div class="bar__chips" role="group" aria-label="Family">{chips}</div>
     <div class="bar__right">
       <label class="search">{ico("search")}<input type="search" placeholder="Filter by name or tag" aria-label="Filter styles by name or tag" autocomplete="off"></label>
-      <a class="act act--dl" href="styles.css" download="{esc(comp["slug"])}-styles.css">{ico("download")}<span>styles.css</span></a>{script_link(comp, rel)}
+      {script_link(comp, rel)}
     </div>
   </div>
   <p class="count" aria-live="polite"><span data-shown>{len(comp["styles"])}</span> of {len(comp["styles"])} styles</p>

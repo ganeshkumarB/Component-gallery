@@ -90,6 +90,9 @@ SITE = dict(
     # The server behind "Describe it" (ai/README.md): the address `npx wrangler deploy` prints, with its closing slash.
     # Empty: the page still finds styles by the words typed, and doesn't offer screenshots.
     ai="",
+    # The WhatsApp channel people can follow: a banner on the front page, a line in the left column and in the footer.
+    # Empty url: none of the three is drawn.
+    channel=dict(url="https://whatsapp.com/channel/0029Vb9WydJKrWR2W2HZjy1a", name="Rayanuxvibes"),
 )
 BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions are dated, until its release has a date
 # Sidebar groups (label, slugs). ORDER below still decides sequence inside a group; the first component is where the site opens.
@@ -116,6 +119,7 @@ ICO = {
     "moon": '<path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z"/>',
     "github": '<path d="M10 2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3 3 0 0 1 .8-2.1 3 3 0 0 1 .1-2.1s.7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1 .2 1.8.1 2.1a3 3 0 0 1 .8 2.1c0 3.1-1.9 3.8-3.6 4 .3.3.5.7.5 1.4v2.2c0 .2.1.5.6.4A8 8 0 0 0 10 2Z"/>',
     "arrow": '<path d="M4 10h12"/><path d="m11 5 5 5-5 5"/>',
+    "whatsapp": '<path transform="translate(1 1) scale(.75)" fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>',
     "back": '<path d="M16 10H4"/><path d="m9 5-5 5 5 5"/>',
     "search": '<circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/>',
     "x": '<path d="m5 5 10 10M15 5 5 15"/>',
@@ -458,6 +462,7 @@ def sidebar(rel, comps, current=None, own=()):
            f'<a class="top__kit" href="{rel}figma-plugin.zip" download>{ico("download")}<span>Get the Figma plugin</span></a></div>'
            f'<div class="side__out">'
            f'<a class="top__home side__sheet" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'   # the top bar has it from 1024px
+           + (f'<a class="top__home side__wa" href="{SITE["channel"]["url"]}" rel="noopener">{ico("whatsapp")}<span>WhatsApp channel</span></a>' if SITE["channel"]["url"] else "") +
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a></div>')
     mine = side_own(rel, current, own)
     if current == "collection":   # what you save comes from the components, so they stand under it
@@ -640,9 +645,24 @@ def search_index(comps):
     return out
 
 
+def channel_banner():
+    """The front page's one invitation: the WhatsApp channel. Following can't be checked from here, so it is only asked."""
+    ch = SITE["channel"]
+    if not ch["url"]:
+        return ""
+    return f'''  <section class="wa" aria-labelledby="wa-h">
+    <span class="wa__mark">{ico("whatsapp")}</span>
+    <div class="wa__text"><h2 class="wa__h" id="wa-h">New styles, on WhatsApp</h2><p class="wa__p">The {esc(ch["name"])} channel. Free.</p></div>
+    <a class="dv__btn dv__btn--p wa__btn" href="{ch["url"]}" rel="noopener">Follow the channel</a>
+  </section>
+'''
+
+
 def footer(rel):
+    ch = SITE["channel"]["url"]
+    wa = f' · <a href="{ch}" rel="noopener">WhatsApp channel</a>' if ch else ""
     return f'''<footer class="foot">
-  <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a> · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
+  <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a>{wa} · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
   <p><a href="{rel}figma-plugin.zip" download>Figma plugin</a>: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
@@ -1106,7 +1126,7 @@ def discover_page(comps):
     <div class="dv__h"><h2 id="dv-recent">Pick up where you left off</h2></div>
     <ul class="dv__chips" data-recent-list></ul>
   </section>
-  <p class="hm__kit"><a class="dv__btn" href="figma-plugin.zip" download>{ico("download")}Get the Figma plugin</a><span>Every look as a Figma component, with the design tokens as variables.</span></p>
+{channel_banner()}  <p class="hm__kit"><a class="dv__btn" href="figma-plugin.zip" download>{ico("download")}Get the Figma plugin</a><span>Every look as a Figma component, with the design tokens as variables.</span></p>
 </main>
 {footer(rel)}
 </div></div>
@@ -1405,13 +1425,13 @@ def backgrounds_page(comps):
   {"".join(card(l) for l in B.LOOKS)}
     </ul>
   </section>''' for k, n, p in B.SETS)
-    desc = f"Animated mesh gradient backgrounds in plain CSS: {len(B.LOOKS)} kinds of motion, each following your theme, pausable, and still under reduced motion."
+    desc = f"Animated mesh gradient backgrounds in plain CSS: {len(B.LOOKS)} kinds of motion, each with its own palette and film grain, pausable, and still under reduced motion."
     css = f'<link rel="stylesheet" href="styles.css?v={VER}">\n'
     return head(f"Backgrounds · {SITE['name']}", desc, rel, css, SITE["url"] + "backgrounds/") + sidebar(rel, comps, "backgrounds", [(f'#bg-{l["id"]}', l["name"]) for l in B.LOOKS]) + f'''<main id="main" class="page">
   <section class="head">
     {page_crumbs(rel, "Backgrounds")}
     <h1 class="head__title">Backgrounds <span class="head__n">{len(B.LOOKS)}</span></h1>
-    <p class="head__blurb">Grounds for a page or a panel, in plain CSS that follows your theme. They stop under reduced motion, and each carries a pause.</p>
+    <p class="head__blurb">Grounds for a page or a panel, in plain CSS. They stop under reduced motion, and each carries a pause.</p>
   </section>
   <div class="tplv__bar bgx__bar">
     <div class="bgx__ctl">
@@ -1661,7 +1681,7 @@ def quiz_moved():
 '''
 
 
-# The page templates were taken out in 0.68.0: their old addresses send people to the components.
+# The page templates were taken out in 0.71.0: their old addresses send people to the components.
 OLD_TEMPLATES = ("dashboard", "chat", "records", "planning", "files", "sign-in", "start", "settings", "billing", "team", "approvals", "booking")
 OLD_TEMPLATE_PAGES = ("map", "plain", "split", "calendar", "tiles", "side", "two", "sections", "side", "cards", "one", "side")   # each one's second layout: <id>-<this>.html
 

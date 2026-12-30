@@ -1,111 +1,149 @@
 """Backgrounds: page grounds to copy, not components. The first set is mesh gradients, each with its own kind of motion.
 
 Every look is plain CSS on one wrapper, `.mesh mesh--<id>`, with empty `.mesh__l` layers first and your content after them.
-The colours come from the theme's accent (--accent) and ground (--bg), so a look follows whichever theme is picked.
+Redrawn in 0.69.0: each look is a finished picture with its own palette (a ground, --m1 to --m4 and an ink that reads on
+all of it), folds with one crisp edge, and a fine film grain. Set --m1 to --m4 on the wrapper to recolour one.
 Rules every look keeps:
   - the layers move by transform (or one filter on one layer); nothing animates a blur
   - `prefers-reduced-motion` stops the motion; `data-paused` on the wrapper pauses it (WCAG 2.2.2: motion over 5 s needs a pause)
-  - `--mesh-speed` scales every duration (1 is the drawn speed)
-  - no images and no addresses: the CSS works as copied
+  - `--mesh-speed` scales every duration (1 is the drawn speed); `--mesh-grain` is the strength of the grain (0 is none)
+  - no picture files: the grain is a few bytes of SVG inside the CSS, so it works as copied
+  - the ink keeps 4.5:1 on what passes behind the middle of the box; no look follows the page's light or dark theme
 """
 import json
 
-# Copied with every look. --m2…--m4 are turned from the accent where the browser can do it; the fixed colours stand in elsewhere.
-BASE_CSS = """.mesh { --m1: var(--accent, #6e56cf); --m2: #d2479f; --m3: #2a9fc9; --m4: #f0a23b; --mesh-speed: 1;
-  position: relative; isolation: isolate; overflow: hidden; background: var(--bg, #fff); color: var(--fg, #14161a); }
-@supports (color: oklch(from red l c h)) {
-  .mesh { --m2: oklch(from var(--m1) l c calc(h + 55)); --m3: oklch(from var(--m1) calc(l + .1) c calc(h - 70)); --m4: oklch(from var(--m1) calc(l + .18) calc(c * .8) calc(h + 140)); }
-}
-.mesh__l { position: absolute; z-index: -1; pointer-events: none; }
-.mesh[data-paused] .mesh__l { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .mesh .mesh__l { animation: none; transition: none; } }"""
+GRAIN = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' "
+         "baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.8 0 0 0 -.4 1.8 0 0 0 -.4 1.8 0 0 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E"
+         "%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E\")")
 
-BLOB = "border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 62%, transparent), transparent);"
+# Copied with every look.
+BASE_CSS = f""".mesh {{ --mesh-speed: 1; --mesh-grain: .22; position: relative; isolation: isolate; overflow: hidden; }}
+.mesh__l {{ position: absolute; z-index: -1; pointer-events: none; }}
+.mesh::after {{ content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: var(--mesh-grain); mix-blend-mode: overlay; background: {GRAIN} 0 0 / 200px; }}
+.mesh[data-paused] .mesh__l {{ animation-play-state: paused; }}
+@media (prefers-reduced-motion: reduce) {{ .mesh .mesh__l {{ animation: none; transition: none; }} }}"""
+
+# a glow with no visible centre, and a fold: bright along one crisp rim, fading inwards
+GLOW = ("border-radius: 50%; background: radial-gradient(closest-side, var(--c), color-mix(in oklab, var(--c) 72%, transparent) 34%, "
+        "color-mix(in oklab, var(--c) 26%, transparent) 68%, transparent);")
+FOLD = ("border-radius: 50%; background: radial-gradient(closest-side, transparent 22%, color-mix(in oklab, var(--c) 40%, transparent) 62%, "
+        "var(--c) 93%, transparent 99.5%);")
+
+
+# a quiet patch behind the middle, last of the layers, so the ink keeps its contrast whatever passes
+def _calm(c, k=88):
+    return f"inset: -8% -14%; width: auto; height: auto; aspect-ratio: auto; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, {c} {k}%, transparent) 30%, color-mix(in oklab, {c} {k * 2 // 3}%, transparent) 62%, transparent); -webkit-mask: none; mask: none; filter: none; animation: none;"
+
+
+def _d(s):
+    return f"calc({s}s / var(--mesh-speed))"
+
 
 LOOKS = [
-    dict(id="drift", name="Drift", layers=4, tags="blobs slow float calm",
-         blurb="Four soft patches wander past each other. The calmest of the set.",
-         css=f""".mesh--drift .mesh__l {{ width: 70%; aspect-ratio: 1; {BLOB} animation: mesh-drift calc(18s / var(--mesh-speed)) ease-in-out infinite alternate; }}
-.mesh--drift .mesh__l:nth-child(1) {{ --c: var(--m1); left: -20%; top: -40%; --x: 35%; --y: 25%; }}
-.mesh--drift .mesh__l:nth-child(2) {{ --c: var(--m2); right: -20%; top: -20%; --x: -30%; --y: 35%; animation-duration: calc(23s / var(--mesh-speed)); }}
-.mesh--drift .mesh__l:nth-child(3) {{ --c: var(--m3); left: 5%; bottom: -70%; --x: 30%; --y: -30%; animation-duration: calc(27s / var(--mesh-speed)); }}
-.mesh--drift .mesh__l:nth-child(4) {{ --c: var(--m4); right: 0; bottom: -80%; --x: -35%; --y: -20%; animation-duration: calc(21s / var(--mesh-speed)); }}
-@keyframes mesh-drift {{ to {{ transform: translate(var(--x), var(--y)) scale(1.15); }} }}"""),
-    dict(id="orbit", name="Orbit", layers=3, tags="circle rotate loop",
-         blurb="Three patches circle a point off their own centre, so the mix never repeats quite the same.",
-         css=f""".mesh--orbit .mesh__l {{ width: 62%; aspect-ratio: 1; {BLOB} animation: mesh-orbit calc(26s / var(--mesh-speed)) linear infinite; }}
-.mesh--orbit .mesh__l:nth-child(1) {{ --c: var(--m1); left: -5%; top: -45%; transform-origin: 88% 82%; }}
-.mesh--orbit .mesh__l:nth-child(2) {{ --c: var(--m3); right: -5%; top: -25%; transform-origin: 12% 74%; animation-direction: reverse; animation-duration: calc(34s / var(--mesh-speed)); }}
-.mesh--orbit .mesh__l:nth-child(3) {{ --c: var(--m2); left: 22%; bottom: -85%; transform-origin: 50% 8%; animation-duration: calc(41s / var(--mesh-speed)); }}
+    dict(id="drift", name="Drift", layers=5, tags="cream pink orange peach poster grain calm light warm",
+         blurb="Pink and tangerine folds wander over cream, like a printed poster.",
+         css=f""".mesh--drift {{ --m1: #ff7fb2; --m2: #ff5a36; --m3: #ffb45c; --m4: #fff3df; background: #fbeeda; color: #2a0f12; }}
+.mesh--drift .mesh__l {{ width: 90%; aspect-ratio: 1; {GLOW} animation: mesh-drift {_d(19)} ease-in-out infinite alternate; }}
+.mesh--drift .mesh__l:nth-child(1) {{ --c: var(--m3); right: -30%; top: -75%; --x: -22%; --y: 14%; }}
+.mesh--drift .mesh__l:nth-child(2) {{ --c: var(--m1); width: 105%; left: 12%; top: -12%; --x: -16%; --y: -12%; animation-duration: {_d(25)}; }}
+.mesh--drift .mesh__l:nth-child(3) {{ --c: var(--m2); width: 100%; left: -55%; bottom: -80%; --x: 18%; --y: -8%; animation-duration: {_d(29)}; }}
+.mesh--drift .mesh__l:nth-child(4) {{ --c: var(--m4); width: 120%; left: -30%; top: -118%; {FOLD} --x: 14%; --y: 10%; animation-duration: {_d(23)}; }}
+.mesh--drift .mesh__l:nth-child(5) {{ --c: var(--m2); width: 70%; right: -40%; bottom: -60%; --x: -14%; --y: 10%; animation-duration: {_d(21)}; }}
+@keyframes mesh-drift {{ to {{ transform: translate(var(--x), var(--y)) rotate(14deg) scale(1.08); }} }}"""),
+    dict(id="orbit", name="Orbit", layers=4, tags="navy blue mint green deep dark circle rotate loop", dark=True,
+         blurb="Pale blue and mint lobes circle through deep navy.",
+         css=f""".mesh--orbit {{ --m1: #1740d6; --m2: #7fb8ff; --m3: #35d39a; --m4: #04073a; background: #04073a; color: #f4f7ff; }}
+.mesh--orbit .mesh__l {{ width: 86%; aspect-ratio: 1; {GLOW} animation: mesh-orbit {_d(38)} linear infinite; }}
+.mesh--orbit .mesh__l:nth-child(1) {{ --c: var(--m1); width: 130%; left: -35%; top: -50%; transform-origin: 60% 56%; }}
+.mesh--orbit .mesh__l:nth-child(2) {{ --c: var(--m2); left: -48%; bottom: -92%; transform-origin: 114% 22%; {FOLD} animation-duration: {_d(46)}; }}
+.mesh--orbit .mesh__l:nth-child(3) {{ --c: var(--m3); width: 74%; right: -34%; top: -66%; transform-origin: 20% 101%; animation-direction: reverse; animation-duration: {_d(54)}; }}
+.mesh--orbit .mesh__l:nth-child(4) {{ {_calm("#0a1467", 92)} }}
 @keyframes mesh-orbit {{ to {{ transform: rotate(360deg); }} }}"""),
-    dict(id="breathe", name="Breathe", layers=3, tags="pulse scale glow",
-         blurb="The patches stay put and swell in turn, like slow breathing.",
-         css=f""".mesh--breathe .mesh__l {{ width: 66%; aspect-ratio: 1; {BLOB} animation: mesh-breathe calc(9s / var(--mesh-speed)) ease-in-out infinite alternate; }}
-.mesh--breathe .mesh__l:nth-child(1) {{ --c: var(--m1); left: -18%; top: -35%; }}
-.mesh--breathe .mesh__l:nth-child(2) {{ --c: var(--m4); right: -18%; top: -10%; animation-delay: calc(-3s / var(--mesh-speed)); }}
-.mesh--breathe .mesh__l:nth-child(3) {{ --c: var(--m2); left: 18%; bottom: -75%; animation-delay: calc(-6s / var(--mesh-speed)); }}
-@keyframes mesh-breathe {{ from {{ transform: scale(.72); opacity: .55; }} to {{ transform: scale(1.28); opacity: 1; }} }}"""),
-    dict(id="hue", name="Hue shift", layers=1, tags="colour cycle rainbow",
-         blurb="Nothing moves: the colours themselves turn through the wheel.",
-         css=""".mesh--hue .mesh__l { inset: 0; background:
-    radial-gradient(60% 85% at 12% 15%, color-mix(in oklab, var(--m1) 58%, transparent), transparent),
-    radial-gradient(55% 80% at 90% 20%, color-mix(in oklab, var(--m2) 55%, transparent), transparent),
-    radial-gradient(70% 90% at 55% 110%, color-mix(in oklab, var(--m3) 58%, transparent), transparent);
-  animation: mesh-hue calc(24s / var(--mesh-speed)) linear infinite; }
-@keyframes mesh-hue { to { filter: hue-rotate(360deg); } }"""),
-    dict(id="aurora", name="Aurora", layers=3, tags="dark night curtain northern lights", dark=True,
-         blurb="Tall curtains of light sway on a night ground. Dark in both themes, so the text on it is light.",
-         css=""".mesh--aurora { background: #070b1a; color: #f3f5ff; }
-.mesh--aurora .mesh__l { top: -30%; width: 42%; height: 160%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 70%, transparent), transparent);
-  animation: mesh-aurora calc(14s / var(--mesh-speed)) ease-in-out infinite alternate; }
-.mesh--aurora .mesh__l:nth-child(1) { --c: var(--m3); left: 2%; }
-.mesh--aurora .mesh__l:nth-child(2) { --c: var(--m1); left: 30%; animation-duration: calc(19s / var(--mesh-speed)); animation-delay: calc(-5s / var(--mesh-speed)); }
-.mesh--aurora .mesh__l:nth-child(3) { --c: var(--m2); left: 58%; animation-duration: calc(16s / var(--mesh-speed)); animation-delay: calc(-9s / var(--mesh-speed)); }
-@keyframes mesh-aurora { from { transform: translateX(-18%) skewX(-20deg) scaleY(.88); } to { transform: translateX(22%) skewX(-6deg) scaleY(1.08); } }"""),
-    dict(id="flow", name="Flow", layers=1, tags="stream pan slide linear",
-         blurb="One long gradient slides sideways without a seam.",
-         css=""".mesh--flow .mesh__l { left: 0; top: 0; width: 400%; height: 100%; background: linear-gradient(100deg,
-    color-mix(in oklab, var(--m1) 46%, var(--bg, #fff)), color-mix(in oklab, var(--m2) 42%, var(--bg, #fff)), color-mix(in oklab, var(--m4) 42%, var(--bg, #fff)), color-mix(in oklab, var(--m3) 44%, var(--bg, #fff)),
-    color-mix(in oklab, var(--m1) 46%, var(--bg, #fff)), color-mix(in oklab, var(--m2) 42%, var(--bg, #fff)), color-mix(in oklab, var(--m4) 42%, var(--bg, #fff)), color-mix(in oklab, var(--m3) 44%, var(--bg, #fff)),
-    color-mix(in oklab, var(--m1) 46%, var(--bg, #fff)));
-  animation: mesh-flow calc(28s / var(--mesh-speed)) linear infinite; }
-@keyframes mesh-flow { to { transform: translateX(-50%); } }"""),
-    dict(id="conic", name="Conic spin", layers=2, tags="wheel rotate sweep",
-         blurb="A colour wheel far larger than the box turns slowly; the middle is calmed so text sits on it.",
-         css=""".mesh--conic .mesh__l:nth-child(1) { left: 50%; top: 50%; width: 190%; aspect-ratio: 1; translate: -50% -50%; background: conic-gradient(
-    color-mix(in oklab, var(--m1) 50%, var(--bg, #fff)), color-mix(in oklab, var(--m3) 46%, var(--bg, #fff)), color-mix(in oklab, var(--m4) 44%, var(--bg, #fff)), color-mix(in oklab, var(--m2) 46%, var(--bg, #fff)), color-mix(in oklab, var(--m1) 50%, var(--bg, #fff)));
-  animation: mesh-conic calc(32s / var(--mesh-speed)) linear infinite; }
-.mesh--conic .mesh__l:nth-child(2) { inset: 0; background: radial-gradient(closest-side, color-mix(in oklab, var(--bg, #fff) 82%, transparent), transparent); }
-@keyframes mesh-conic { to { transform: rotate(360deg); } }"""),
-    dict(id="lava", name="Lava", layers=4, tags="lamp rise bubbles",
-         blurb="Rounder, firmer shapes rise and sink like a lava lamp. Drawn without a blur filter, so they pass rather than melt together.",
-         css=""".mesh--lava .mesh__l { bottom: -45%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--c) 60%, transparent) 55%, transparent);
-  animation: mesh-lava calc(16s / var(--mesh-speed)) ease-in-out infinite; }
-.mesh--lava .mesh__l:nth-child(1) { --c: var(--m1); left: 4%; }
-.mesh--lava .mesh__l:nth-child(2) { --c: var(--m2); left: 26%; width: 38%; animation-duration: calc(22s / var(--mesh-speed)); animation-delay: calc(-7s / var(--mesh-speed)); }
-.mesh--lava .mesh__l:nth-child(3) { --c: var(--m4); left: 55%; width: 26%; animation-duration: calc(13s / var(--mesh-speed)); animation-delay: calc(-4s / var(--mesh-speed)); }
-.mesh--lava .mesh__l:nth-child(4) { --c: var(--m3); left: 72%; width: 34%; animation-duration: calc(19s / var(--mesh-speed)); animation-delay: calc(-11s / var(--mesh-speed)); }
-@keyframes mesh-lava { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-190%) scale(1.25, .9); } }"""),
-    dict(id="morph", name="Morph", layers=2, tags="shape blob organic",
-         blurb="Two large shapes change outline as they turn. The outline is repainted each frame, so keep it to one area a page.",
-         css=""".mesh--morph .mesh__l { width: 75%; aspect-ratio: 1; animation: mesh-morph calc(20s / var(--mesh-speed)) ease-in-out infinite alternate; }
-.mesh--morph .mesh__l:nth-child(1) { left: -22%; top: -55%; background: linear-gradient(135deg, color-mix(in oklab, var(--m1) 55%, transparent), color-mix(in oklab, var(--m2) 30%, transparent)); }
-.mesh--morph .mesh__l:nth-child(2) { right: -25%; bottom: -95%; background: linear-gradient(315deg, color-mix(in oklab, var(--m3) 50%, transparent), color-mix(in oklab, var(--m4) 30%, transparent)); animation-duration: calc(26s / var(--mesh-speed)); animation-direction: alternate-reverse; }
-@keyframes mesh-morph { from { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); } to { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(120deg); } }"""),
-    dict(id="wave", name="Wave", layers=3, tags="sea tide water bands",
-         blurb="Three tinted swells roll along the bottom edge, each at its own pace.",
-         css=""".mesh--wave .mesh__l { left: -50%; width: 200%; aspect-ratio: 1; background: color-mix(in oklab, var(--c) 38%, transparent); animation: mesh-wave calc(16s / var(--mesh-speed)) linear infinite; }
-.mesh--wave .mesh__l:nth-child(1) { --c: var(--m3); top: 66%; border-radius: 43%; }
-.mesh--wave .mesh__l:nth-child(2) { --c: var(--m1); top: 74%; border-radius: 45%; animation-duration: calc(21s / var(--mesh-speed)); animation-direction: reverse; }
-.mesh--wave .mesh__l:nth-child(3) { --c: var(--m2); top: 82%; border-radius: 41%; animation-duration: calc(27s / var(--mesh-speed)); }
-@keyframes mesh-wave { to { transform: rotate(360deg); } }"""),
-    dict(id="pointer", name="Pointer follow", layers=2, tags="cursor mouse spotlight interactive",
-         blurb="A patch of light follows the pointer over a still mesh. Without the script, or on touch, it rests in the middle.",
-         css=""".mesh--pointer .mesh__l:nth-child(1) { inset: 0; background:
-    radial-gradient(60% 85% at 8% 10%, color-mix(in oklab, var(--m3) 45%, transparent), transparent),
-    radial-gradient(60% 85% at 95% 100%, color-mix(in oklab, var(--m2) 42%, transparent), transparent); }
-.mesh--pointer .mesh__l:nth-child(2) { left: 50%; top: 50%; width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--m1) 62%, transparent), transparent);
-  transform: translate(calc(-50% + var(--mesh-x, 0px)), calc(-50% + var(--mesh-y, 0px))); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }""",
+    dict(id="breathe", name="Breathe", layers=4, tags="ember orange black glow dark warm pulse grain", dark=True,
+         blurb="An ember glows and fades behind the edge of a black ground.",
+         css=f""".mesh--breathe {{ --m1: #ff5a1f; --m2: #ffb36b; --m3: #a3200d; --m4: #ffe9d2; --mesh-grain: .32; background: #0a0504; color: #fff4ec; }}
+.mesh--breathe .mesh__l {{ aspect-ratio: 1; {GLOW} animation: mesh-breathe {_d(9)} ease-in-out infinite alternate; }}
+.mesh--breathe .mesh__l:nth-child(1) {{ --c: var(--m3); width: 150%; right: -75%; top: -105%; }}
+.mesh--breathe .mesh__l:nth-child(2) {{ --c: var(--m1); width: 108%; right: -58%; top: -98%; animation-delay: {_d(-2)}; }}
+.mesh--breathe .mesh__l:nth-child(3) {{ --c: var(--m2); width: 70%; right: -44%; top: -78%; animation-delay: {_d(-4)}; }}
+.mesh--breathe .mesh__l:nth-child(4) {{ --c: var(--m4); width: 40%; right: -26%; top: -50%; animation-delay: {_d(-5)}; }}
+@keyframes mesh-breathe {{ from {{ transform: scale(.86); opacity: .7; }} to {{ transform: scale(1.1); opacity: 1; }} }}"""),
+    dict(id="hue", name="Hue shift", layers=1, tags="colour cycle aqua lime sky bright light fresh",
+         blurb="Nothing moves: the colours turn from aqua through lime to gold and back.",
+         css=f""".mesh--hue {{ --m1: #2fd6ff; --m2: #7df0c4; --m3: #ffe27a; --m4: #46a8ff; background: #a9f0ea; color: #062329; }}
+.mesh--hue .mesh__l {{ inset: 0; background:
+    radial-gradient(75% 60% at 50% 48%, rgb(255 255 255 / .62), transparent),
+    radial-gradient(60% 90% at 4% 0%, var(--m4), transparent),
+    radial-gradient(58% 80% at 100% 4%, var(--m3), transparent),
+    radial-gradient(70% 90% at 96% 104%, var(--m1), transparent),
+    radial-gradient(70% 80% at 8% 108%, var(--m2), transparent), #bdf3ea;
+  animation: mesh-hue {_d(14)} ease-in-out infinite alternate; }}
+@keyframes mesh-hue {{ to {{ filter: hue-rotate(-105deg); }} }}"""),
+    dict(id="aurora", name="Aurora", layers=6, tags="dark night curtain northern lights green teal", dark=True,
+         blurb="Green curtains with a bright lower hem sway over a night sky.",
+         css=f""".mesh--aurora {{ --m1: #2ef2a0; --m2: #12b5c9; --m3: #c8ff8a; --m4: #0b4a6b; background: linear-gradient(#020713, #04202c 70%, #06353a) #04202c; color: #f1fff9; }}
+.mesh--aurora .mesh__l {{ top: -46%; width: 34%; height: 120%; transform-origin: 50% 0; background: linear-gradient(transparent 10%, color-mix(in oklab, var(--c) 28%, transparent) 55%, color-mix(in oklab, var(--c) 78%, transparent) 90%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 30%, rgb(0 0 0 / .35) 48%, #000 66%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, rgb(0 0 0 / .35) 48%, #000 66%, transparent); animation: mesh-aurora {_d(13)} ease-in-out infinite alternate; }}
+.mesh--aurora .mesh__l:nth-child(1) {{ --c: var(--m4); left: -8%; width: 60%; height: 150%; }}
+.mesh--aurora .mesh__l:nth-child(2) {{ --c: var(--m2); left: 52%; width: 56%; height: 138%; animation-duration: {_d(17)}; animation-delay: {_d(-6)}; }}
+.mesh--aurora .mesh__l:nth-child(3) {{ --c: var(--m1); left: 0; animation-duration: {_d(15)}; animation-delay: {_d(-3)}; }}
+.mesh--aurora .mesh__l:nth-child(4) {{ --c: var(--m1); left: 34%; height: 98%; animation-duration: {_d(19)}; animation-delay: {_d(-9)}; }}
+.mesh--aurora .mesh__l:nth-child(5) {{ --c: var(--m3); left: 66%; width: 26%; height: 106%; animation-duration: {_d(12)}; animation-delay: {_d(-4)}; }}
+.mesh--aurora .mesh__l:nth-child(6) {{ {_calm("#03222b", 84)} }}
+@keyframes mesh-aurora {{ from {{ transform: translateX(-14%) skewX(-16deg) scaleY(.94); }} to {{ transform: translateX(16%) skewX(12deg) scaleY(1.06); }} }}"""),
+    dict(id="flow", name="Flow", layers=4, tags="silk pleats folds stream coral amber rose slide",
+         blurb="Silk pleats in coral, rose and gold slide past without a seam.",
+         css=f""".mesh--flow {{ --m1: #ff6242; --m2: #ff93ad; --m3: #ffbe5c; --m4: #fff1de; background: linear-gradient(100deg, #ffd9b8, #ffc1b8) #ffd0b8; color: #300b0b; }}
+.mesh--flow .mesh__l {{ left: 0; top: -45%; width: 400%; height: 190%; rotate: -8deg; animation: mesh-flow {_d(36)} linear infinite; background: radial-gradient(closest-side, transparent 8%, color-mix(in oklab, var(--c) 34%, transparent) 52%, var(--c) 94%, transparent 99.4%) 0 0 / var(--p) 100% repeat-x; }}
+.mesh--flow .mesh__l:nth-child(1) {{ --c: var(--m1); --p: 25%; }}
+.mesh--flow .mesh__l:nth-child(2) {{ --c: var(--m3); --p: 20%; top: -80%; animation-duration: {_d(47)}; }}
+.mesh--flow .mesh__l:nth-child(3) {{ --c: var(--m2); --p: 28%; top: -20%; animation-duration: {_d(30)}; }}
+.mesh--flow .mesh__l:nth-child(4) {{ --c: var(--m4); --p: 32%; top: -60%; animation-duration: {_d(58)}; }}
+@keyframes mesh-flow {{ to {{ transform: translateX(calc(var(--p) * -1)); }} }}"""),
+    dict(id="conic", name="Conic spin", layers=4, tags="halo ring light blue dark rotate sweep neon", dark=True,
+         blurb="A ring of light turns around your text, brightest where it leads.",
+         css=f""".mesh--conic {{ --m1: #8fd4ff; --m2: #1d6dff; --m3: #0a2a7a; --m4: #ffffff; background: radial-gradient(80% 90% at 50% 50%, #061334, #02040d) #040d26; color: #f2f8ff; }}
+.mesh--conic .mesh__l {{ left: 50%; top: 50%; width: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: conic-gradient(var(--m4), var(--m1) 5%, var(--m2) 18%, var(--m3) 42%, transparent 60%, var(--m3) 72%, var(--m2) 90%, var(--m1) 97%, var(--m4)); animation: mesh-conic {_d(16)} linear infinite; }}
+.mesh--conic .mesh__l:nth-child(1) {{ width: 128%; opacity: .75; -webkit-mask: radial-gradient(closest-side, transparent 40%, #000 66%, transparent); mask: radial-gradient(closest-side, transparent 40%, #000 66%, transparent); }}
+.mesh--conic .mesh__l:nth-child(2) {{ -webkit-mask: radial-gradient(closest-side, transparent 85%, rgb(0 0 0 / .5) 93%, #000 94.8%, #000 95.6%, transparent 97%); mask: radial-gradient(closest-side, transparent 85%, rgb(0 0 0 / .5) 93%, #000 94.8%, #000 95.6%, transparent 97%); }}
+.mesh--conic .mesh__l:nth-child(3) {{ width: 76%; opacity: .4; animation-direction: reverse; animation-duration: {_d(27)}; -webkit-mask: radial-gradient(closest-side, transparent 60%, rgb(0 0 0 / .5) 94%, transparent 98%); mask: radial-gradient(closest-side, transparent 60%, rgb(0 0 0 / .5) 94%, transparent 98%); }}
+.mesh--conic .mesh__l:nth-child(4) {{ width: 86%; background: radial-gradient(closest-side, #040d26 72%, rgb(4 13 38 / .7) 88%, transparent); animation: none; }}
+@keyframes mesh-conic {{ to {{ transform: rotate(360deg); }} }}"""),
+    dict(id="lava", name="Lava", layers=5, tags="lamp rise melt red orange hot dark", dark=True,
+         blurb="Molten shapes with a hot rim swell up through deep red and sink again.",
+         css=f""".mesh--lava {{ --m1: #ff4a1c; --m2: #ff9a3d; --m3: #d11a3f; --m4: #5a0716; background: linear-gradient(#1f0209, #4a0612 60%, #8f1712) #4a0612; color: #fff3ea; }}
+.mesh--lava .mesh__l {{ bottom: -70%; width: 62%; aspect-ratio: 1; border-radius: 46% 54% 52% 48%; background: radial-gradient(circle at 50% 30%, #2a030c 12%, color-mix(in oklab, var(--c) 48%, #2a030c) 48%, var(--c) 66%, color-mix(in oklab, var(--c) 40%, var(--m2)) 71%); filter: blur(9px);
+  animation: mesh-lava {_d(22)} ease-in-out infinite alternate; }}
+.mesh--lava .mesh__l:nth-child(1) {{ --c: var(--m3); left: 20%; bottom: -38%; width: 70%; --y: -18%; animation-duration: {_d(31)}; }}
+.mesh--lava .mesh__l:nth-child(2) {{ --c: var(--m1); left: -26%; --y: -52%; animation-delay: {_d(-9)}; }}
+.mesh--lava .mesh__l:nth-child(3) {{ --c: var(--m1); left: 66%; width: 54%; --y: -66%; animation-duration: {_d(26)}; animation-delay: {_d(-4)}; }}
+.mesh--lava .mesh__l:nth-child(4) {{ --c: var(--m2); left: 22%; width: 34%; bottom: -46%; --y: -34%; animation-duration: {_d(17)}; animation-delay: {_d(-13)}; }}
+.mesh--lava .mesh__l:nth-child(5) {{ {_calm("#35040e", 78)} }}
+@keyframes mesh-lava {{ from {{ transform: translateY(0) scale(1.08, .94) rotate(-14deg); }} to {{ transform: translateY(var(--y)) scale(.94, 1.08) rotate(16deg); }} }}"""),
+    dict(id="morph", name="Morph", layers=3, tags="shape petal organic cobalt ice blue white light clean",
+         blurb="A cobalt petal changes outline as it turns on ice white. One a page: its outline is repainted each frame.",
+         css=f""".mesh--morph {{ --m1: #0f3df2; --m2: #3fa2ff; --m3: #a9dcff; --m4: #ffffff; background: linear-gradient(160deg, #ffffff, #e3f1ff) #eef6ff; color: #06123d; }}
+.mesh--morph .mesh__l {{ width: 96%; aspect-ratio: 1; animation: mesh-morph {_d(22)} ease-in-out infinite alternate; }}
+.mesh--morph .mesh__l:nth-child(1) {{ right: -42%; top: -92%; background: radial-gradient(circle at 70% 24%, var(--m1) 26%, var(--m2) 50%, var(--m3) 68%, #e9f6ff 82%); }}
+.mesh--morph .mesh__l:nth-child(2) {{ left: -46%; bottom: -100%; background: radial-gradient(circle at 26% 78%, var(--m1) 22%, var(--m2) 48%, var(--m3) 66%, #e9f6ff 82%); animation-duration: {_d(28)}; animation-direction: alternate-reverse; }}
+.mesh--morph .mesh__l:nth-child(3) {{ width: 60%; right: -24%; bottom: -78%; background: radial-gradient(circle at 74% 74%, var(--m2) 20%, var(--m3) 54%, #f1f9ff 80%); animation-duration: {_d(33)}; }}
+@keyframes mesh-morph {{ from {{ border-radius: 60% 40% 34% 66% / 56% 36% 64% 44%; transform: rotate(-12deg); }} to {{ border-radius: 38% 62% 62% 38% / 44% 58% 42% 56%; transform: rotate(16deg); }} }}"""),
+    dict(id="wave", name="Wave", layers=4, tags="sea tide water teal swell layered light",
+         blurb="Four swells, each lit along its crest, roll from pale foam to deep teal.",
+         css=f""".mesh--wave {{ --m1: #a5ead9; --m2: #3fbdb6; --m3: #12808d; --m4: #0a4a5e; background: linear-gradient(#f6fbf3, #d3f2e8 72%) #e4f6ee; color: #04282f; }}
+.mesh--wave .mesh__l {{ width: 230%; aspect-ratio: 1; border-radius: 47% 53% 48% 52% / 52% 47% 53% 48%; background: radial-gradient(closest-side, var(--e) 82%, var(--c) 97%, color-mix(in oklab, var(--c) 45%, #d8fff4)); animation: mesh-wave {_d(64)} linear infinite; }}
+.mesh--wave .mesh__l:nth-child(1) {{ --c: #c9f3e6; --e: var(--m1); left: -128%; top: 58%; }}
+.mesh--wave .mesh__l:nth-child(2) {{ --c: var(--m1); --e: var(--m2); left: -14%; top: 66%; animation-direction: reverse; animation-duration: {_d(52)}; }}
+.mesh--wave .mesh__l:nth-child(3) {{ --c: var(--m2); --e: var(--m3); left: -112%; top: 73%; animation-duration: {_d(46)}; }}
+.mesh--wave .mesh__l:nth-child(4) {{ --c: var(--m3); --e: var(--m4); left: -28%; top: 83%; animation-direction: reverse; animation-duration: {_d(40)}; }}
+@keyframes mesh-wave {{ to {{ transform: rotate(360deg); }} }}"""),
+    dict(id="pointer", name="Pointer follow", layers=3, tags="cursor mouse spotlight interactive graphite dark", dark=True,
+         blurb="A warm light follows the pointer across dark graphite folds. Without the script, or on touch, it rests in the middle.",
+         css=f""".mesh--pointer {{ --m1: #ff7a3a; --m2: #b8381c; --m3: #6d5b4b; --m4: #211d1a; background: linear-gradient(150deg, #2b2622, #0e0c0b 60%) #0e0c0b; color: #fff7f2; }}
+.mesh--pointer .mesh__l:nth-child(1) {{ inset: 0; background: radial-gradient(90% 150% at -18% -40%, transparent 52%, var(--m4) 66%, var(--m3) 93%, transparent 99%), radial-gradient(80% 130% at 118% 130%, transparent 40%, var(--m4) 64%, var(--m3) 95%, transparent 100%); }}
+.mesh--pointer .mesh__l:nth-child(n + 2) {{ --c: var(--m2); left: 50%; top: 50%; width: 96%; aspect-ratio: 1; {GLOW} opacity: .72;
+  transform: translate(calc(-50% + var(--mesh-x, 0px)), calc(-50% + var(--mesh-y, 0px))); transition: transform 1s cubic-bezier(.2, .7, .2, 1); }}
+.mesh--pointer .mesh__l:nth-child(3) {{ --c: var(--m1); width: 46%; opacity: .2; transition-duration: .5s; }}""",
          js="""document.querySelectorAll(".mesh--pointer").forEach(function (m) {
   m.addEventListener("pointermove", function (e) {
     var r = m.getBoundingClientRect();
@@ -113,18 +151,19 @@ LOOKS = [
     m.style.setProperty("--mesh-y", (e.clientY - r.top - r.height / 2) + "px");
   });
 });"""),
-    dict(id="scroll", name="Scroll shift", layers=2, tags="scroll driven parallax timeline",
-         blurb="The patches slide as the block passes through the window: scrolling is the clock. Where a browser has no scroll timelines, it stays still.",
-         css=f""".mesh--scroll .mesh__l {{ width: 70%; aspect-ratio: 1; {BLOB} }}
-.mesh--scroll .mesh__l:nth-child(1) {{ --c: var(--m1); left: -15%; top: -40%; --y: 70%; }}
-.mesh--scroll .mesh__l:nth-child(2) {{ --c: var(--m4); right: -15%; bottom: -80%; --y: -70%; }}
+    dict(id="scroll", name="Scroll shift", layers=3, tags="sunset sky sun horizon scroll driven parallax timeline warm light",
+         blurb="The sun sinks as you scroll past. Where a browser has no scroll timelines, it stays still.",
+         css=f""".mesh--scroll {{ --m1: #ff7d4d; --m2: #ffd27a; --m3: #7fc4e8; --m4: #ff9d9a; background: linear-gradient(#8fcdec, #d9ecdf 34%, #ffe3a8 58%, #ffb37a 80%, #ff8a6a) #ffdca8; color: #35130a; }}
+.mesh--scroll .mesh__l:nth-child(1) {{ --c: #fff1c4; width: 110%; left: -5%; top: -34%; aspect-ratio: 1; {GLOW} --y: 16%; }}
+.mesh--scroll .mesh__l:nth-child(2) {{ width: 36%; left: 32%; top: 22%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#fff3c9, var(--m2) 45%, color-mix(in oklab, var(--m1) 55%, transparent)); filter: blur(2px); --y: 56%; }}
+.mesh--scroll .mesh__l:nth-child(3) {{ left: -40%; width: 180%; top: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #e8573a 88%, var(--m1) 96%, #ffd0a0 99.5%, transparent); --y: -4%; }}
 @supports (animation-timeline: view()) {{
   .mesh--scroll .mesh__l {{ animation: mesh-scroll linear both; animation-timeline: view(); }}
 }}
-@keyframes mesh-scroll {{ from {{ transform: translateY(calc(var(--y) * -1)); }} to {{ transform: translateY(var(--y)); filter: hue-rotate(60deg); }} }}"""),
+@keyframes mesh-scroll {{ from {{ transform: translateY(calc(var(--y) * -1)); }} to {{ transform: translateY(var(--y)); }} }}"""),
 ]
 
-SETS = [("mesh", "Mesh gradients", "Soft colour grounds for a hero, a sign-in screen or an empty state. Each moves in its own way.")]
+SETS = [("mesh", "Mesh gradients", "Rich colour with a fine grain, for a hero, a sign-in screen or an empty state. Each has its own palette and its own motion.")]
 
 
 def markup(look, inner="  <!-- your content -->"):

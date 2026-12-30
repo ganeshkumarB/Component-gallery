@@ -65,7 +65,7 @@ def build(site, groups, comps, changes, icon_count, icon_styles):
             "creative": fam.get("Creative", 0), "spotlight": fam.get("Spotlight", 0), "patterns": fam.get("Pattern", 0),
             "groups": sum(1 for _, sl in groups if any(s in by for s in sl)),
             "icons": icon_count, "iconStyles": len(icon_styles),
-            "templates": 0,   # the page templates were taken out in 0.68.0; kept at 0 so SCHEMA 1 readers still get a number
+            "templates": 0,   # the page templates were taken out in 0.71.0; kept at 0 so SCHEMA 1 readers still get a number
         },
         "groups": [{"name": label, "components": [by[s]["name"] for s in sl if s in by]} for label, sl in groups if any(s in by for s in sl)]
                   + ([{"name": "Other", "components": [c["name"] for c in comps if c["slug"] not in grouped]}] if any(c["slug"] not in grouped for c in comps) else []),

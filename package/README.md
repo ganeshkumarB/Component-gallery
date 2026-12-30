@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.67.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.67.1; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css

@@ -24,9 +24,8 @@
   if (!cfg || !cfg.apiKey || !cfg.projectId || !tools) return;
   var rel = meta.getAttribute("data-rel") || "";
   /* the WhatsApp channel (SITE["channel"]): an invitation above the Google button. Following can't be checked from
-     here, so it is asked, never required. The follower count is typed by hand in the build; 0 leaves it out. */
+     here, so it is asked, never required. */
   var chan = /^https:\/\/(www\.)?whatsapp\.com\/channel\//.test(meta.getAttribute("data-channel") || "") ? meta.getAttribute("data-channel") : "";
-  var fans = parseInt(meta.getAttribute("data-followers"), 10) || 0;
   var SDK = "https://www.gstatic.com/firebasejs/11.0.2/";
   var K = { saved: "ug-saved", fav: "ug-fav", acct: "ug-acct", dirty: "ug-acct-dirty" };
   var LIMIT = { saved: 500, fav: 200 }, RE = { saved: /^[a-z0-9-]+:[a-z0-9-]+$/, fav: /^[a-z0-9-]+$/ };
@@ -82,11 +81,14 @@
   /* ---- the button and its panel */
   var G = '<svg class="acct__g" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72a5.41 5.41 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.97 8.97 0 0 0 9 0 9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>';
   var PERSON = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.6-3 3.1-4.8 6.2-4.8s5.6 1.8 6.2 4.8"/></svg>';
-  var HORN = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 8v4h3l6 4V4L6 8z"/><path d="M15 7.5a3.5 3.5 0 0 1 0 5"/></svg>';
+  function icon(d) { return '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false">' + d + "</svg>"; }
+  var I = { star: '<path d="m10 3 2.1 4.4 4.9.6-3.6 3.3.9 4.8L10 13.8l-4.3 2.3.9-4.8L3 8l4.9-.6z"/>', out: '<path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/><path d="M12.5 13.5 16 10l-3.5-3.5M16 10H8"/>',
+    bin: '<path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6"/>', lock: '<rect x="4.5" y="9" width="11" height="7.5" rx="2"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/>' };
   function channel() {
     if (!chan) return "";
-    return '<a class="acct__chan" href="' + esc(chan) + '" target="_blank" rel="noopener">' + HORN + "<span><strong>Join the WhatsApp channel</strong>" +
-      "<small>New styles and updates" + (fans ? " · " + fans.toLocaleString("en") + (fans === 1 ? " follower" : " followers") : "") + '</small></span><span class="acct__new">Opens WhatsApp</span></a>';
+    var mark = document.querySelector(".side__wa .ico");   /* the left column carries the channel's real mark on every page */
+    return '<a class="acct__chan" href="' + esc(chan) + '" target="_blank" rel="noopener"><span class="acct__wa">' + (mark ? mark.outerHTML : "") + "</span><span><strong>Join the WhatsApp channel</strong>" +
+      '<small>New styles, first</small></span><span class="acct__new">Opens WhatsApp</span></a>';
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function say(t) { if (window.UGCopy && UGCopy.say) UGCopy.say(t); }
@@ -124,8 +126,8 @@
     var u = st.user, h, err = st.err ? '<p class="acct__err" role="alert">' + esc(st.err) + "</p>" : "";
     if (!u) {
       var wait = st.loading || st.busy === "in";
-      h = '<h2 class="acct__h" id="ug-acct-h">Your collection on every device</h2>' +
-        '<p class="acct__p">Sign in and the styles you save follow you to any browser. Everything else works without an account.</p>' +
+      h = '<h2 class="acct__h" id="ug-acct-h">Your collection, everywhere</h2>' +
+        '<p class="acct__p">Sign in to keep what you save on every device. The rest works without it.</p>' +
         channel() +
         '<button class="acct__google" type="button" data-acct-do="in"' + (wait ? ' aria-disabled="true"' : "") + ">" + G + "<span>" + (st.busy === "in" ? "Waiting for Google…" : st.loading ? "Getting ready…" : "Continue with Google") + "</span></button>" + err +
         '<p class="acct__fine">We keep your name, email and saved list. <a href="' + rel + 'privacy/">Privacy</a></p>';
@@ -138,11 +140,10 @@
       h = '<div class="acct__id"><span class="acct__dot acct__dot--lg" aria-hidden="true">' + esc(((u.name || u.email || "?").trim()[0] || "?").toUpperCase()) + "</span>" +
         '<div><h2 class="acct__h" id="ug-acct-h">' + esc(u.name || "Signed in") + "</h2>" + (u.email ? '<p class="acct__mail">' + esc(u.email) + "</p>" : "") + "</div></div>" +
         '<div class="acct__state">' + syncLine() + "</div>" + err +
-        '<div class="acct__menu"><a href="' + rel + 'collection/">Your collection</a>' +
-        (chan ? '<a href="' + esc(chan) + '" target="_blank" rel="noopener">WhatsApp channel</a>' : "") +
-        '<button type="button" data-acct-do="out"' + (st.busy === "out" ? ' aria-disabled="true"' : "") + ">Sign out</button>" +
-        '<button type="button" data-acct-do="ask-delete">Delete account…</button></div>' +
-        '<p class="acct__fine"><a href="' + rel + 'privacy/">Privacy</a></p>';
+        '<div class="acct__menu"><a href="' + rel + 'collection/">' + icon(I.star) + "Your collection</a>" +
+        '<a href="' + rel + 'privacy/">' + icon(I.lock) + "Privacy</a>" +
+        '<button type="button" data-acct-do="out"' + (st.busy === "out" ? ' aria-disabled="true"' : "") + ">" + icon(I.out) + (st.busy === "out" ? "Signing out…" : "Sign out") + "</button>" +
+        '<button type="button" data-acct-do="ask-delete">' + icon(I.bin) + "Delete account…</button></div>";
     }
     /* the panel is redrawn whole, so the control that had focus is found again by what it does */
     var at = document.activeElement, had = pop.contains(at) ? at.getAttribute("data-acct-do") || at.getAttribute("href") || "" : null;
@@ -150,7 +151,7 @@
     if ((focus || had !== null) && !pop.hidden) {
       var f = null;
       if (had && !focus) [].some.call(pop.querySelectorAll("button, a"), function (x) { return (x.getAttribute("data-acct-do") || x.getAttribute("href")) === had && (f = x); });
-      f = f || pop.querySelector("button:not([aria-disabled]), a[href]") || pop.querySelector("button, a"); if (f) f.focus();
+      f = f || pop.querySelector("[data-acct-do=in]") || (st.view === "delete" && pop.querySelector("[data-acct-do=back]")) || pop.querySelector("button:not([aria-disabled]), a[href]") || pop.querySelector("button, a"); if (f) f.focus();
     }
   }
   function set(patch, focus) { for (var k in patch) st[k] = patch[k]; draw(focus); }

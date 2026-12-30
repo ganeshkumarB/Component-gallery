@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="toggle",
     name="Toggles & switches",
     prefix="toggle",
-    blurb="Switches covered end to end: seven looks, two layouts, three sizes, saving and failed states, and the edge cases real settings pages hit.",
+    blurb="Two layouts, three sizes, saving and failed states, and the edge cases real settings pages hit.",
     families=MODEL.FAMILIES + ["Pattern", "Creative"],
 )
 

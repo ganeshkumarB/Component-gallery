@@ -240,6 +240,10 @@ D["seats"] = (R(100, 40, 120, 8, 4, "f-quiet") + "".join(R(84 + c * 26, 62 + r *
                                                          for r in range(4) for c in range(6)))
 D["gantt"] = (panel(56, 48, 208, 120, 12) + Pa("M112 48v120M150 48v120M188 48v120M226 48v120", "s-line") + R(70, 66, 76, 16, 8, "f-acc") + R(118, 92, 92, 16, 8, "f-tint s-acc")
               + R(164, 118, 62, 16, 8, "f-quiet") + R(198, 144, 52, 16, 8, "f-quiet") + Pa("M170 48v120", "s-acc"))
+D["diff"] = (panel(56, 50, 208, 116, 12) + Pa("M160 50v116", "s-line") + R(57, 96, 102, 24, 0, "f-quiet") + R(161, 96, 102, 24, 0, "f-tint")
+             + "".join(R(84, y, w, 6, 3, "f-quiet") + R(188, y, w, 6, 3, "f-quiet") for y, w in ((70, 56), (140, 44)))
+             + T(70, 113, "−", 14, 700, "t-mut") + T(84, 112, "14 days", 12, 500, "t-mut", "start") + Pa("M84 108h42", "s-mut")
+             + T(174, 113, "+", 14, 700, "t-ink") + T(188, 112, "30 days", 12, 600, "t-ink", "start") + Pa("M188 116h43", "s-acc"))
 D["orgchart"] = (Pa("M160 82v22M92 126v-22h136v22M160 104v22", "s-line") + panel(116, 46, 88, 36, 10) + T(160, 69, "Director", 12, 600)
                  + "".join(panel(x - 32, 126, 64, 34, 10) + T(x, 148, n, 12, 500) for x, n in ((92, "Design"), (160, "Build"), (228, "Support"))))
 D["mindmap"] = (Pa("M126 108C106 108 112 68 92 68M126 108C106 108 112 148 92 148M194 108c20 0 14-40 34-40M194 108c20 0 14 40 34 40", "s-acc")
@@ -249,6 +253,21 @@ D["weather"] = (T(84, 118, "18°", 46, 600, "t-ink", "start") + T(86, 144, "Ligh
                 + Pa("M186 128h40a15 15 0 0 0 1-30 22 22 0 0 0-42 5 13 13 0 0 0 1 25z", "f-panel s-edge2") + Pa("M194 138l-4 9M208 138l-4 9M222 138l-4 9", "s-acc"))
 D["mappins"] = (R(68, 44, 184, 128, 12, "f-quiet") + Pa("M68 128c40-22 74 10 108-8s46-34 76-30M132 44c-6 42 16 78 8 128", "s-line")
                 + "".join(Pa(f"M{x} {y}s15-14 15-26a15 15 0 0 0-30 0c0 12 15 26 15 26z", c) + Ci(x, y - 26, 5, "f-panel") for x, y, c in ((108, 108, "f-ink"), (176, 136, "f-acc"), (222, 92, "f-ink"))))
+D["chart"] = (panel(62, 34, 196, 132, 12) + R(80, 50, 52, 8, 4, "f-quiet") + T(80, 82, "2,306", 20, 700, "", "start")
+              + "".join(R(84 + i * 27, 150 - h, 16, h, 4, "f-acc" if i == 5 else "f-tint") for i, h in enumerate((22, 30, 38, 34, 46, 58))) + R(78, 150, 164, 1.5, 0, "f-quiet"))
+D["datagrid"] = (panel(58, 40, 204, 122, 12) + R(58, 40, 204, 26, 12, "f-quiet") + "".join(R(58, 66 + i * 32, 204, 1.5, 0, "f-quiet") for i in range(1, 3)) + "".join(R(x, 66, 1.5, 96, 0, "f-quiet") for x in (124, 194))
+                 + "".join(R(72, 78 + i * 32, w, 8, 4, "f-quiet") for i, w in enumerate((38, 30, 34))) + R(124, 98, 71, 32, 3, "f-tint s-acc") + T(182, 119, "£48", 13, 600, "", "end") + T(182, 87, "£320", 12, 500, "", "end") + T(182, 151, "£210", 12, 500, "", "end") + "".join(R(208, 78 + i * 32, w, 8, 4, "f-quiet") for i, w in enumerate((36, 28, 40))))
+D["approval"] = (panel(72, 34, 176, 132, 12) + "".join(R(103, y, 2, 18, 1, "f-acc" if i == 0 else "f-quiet") for i, y in enumerate((68, 106)))
+                 + "".join(Ci(104, 58 + i * 38, 11, c) for i, c in enumerate(("f-acc", "f-tint s-acc", "f-quiet"))) + check(104, 58) + Ci(104, 96, 3.5, "f-acc")
+                 + "".join(R(126, 50 + i * 38, w, 7, 3.5, "f-ink" if i < 2 else "f-quiet") + R(126, 61 + i * 38, w - 18, 5, 2.5, "f-quiet") for i, w in enumerate((58, 66, 52)))
+                 + T(234, 61, "Approved", 9, 600, "t-mut", "end") + T(234, 99, "Waiting", 9, 600, "t-mut", "end"))
+D["rules"] = (T(66, 62, "When", 14, 700, "", "start") + "".join(R(66 + x, y, w, 24, 7, "f-panel s-line") + R(76 + x, y + 9, w - 34, 6, 3, "f-quiet") + chev(52 + x + w, y + 12) for y in (74, 104) for x, w in ((0, 76), (82, 60)))
+              + R(214, 74, 40, 24, 7, "f-tint s-acc") + T(234, 90, "£500", 11, 600) + R(214, 104, 40, 24, 7, "f-panel s-line") + R(222, 113, 24, 6, 3, "f-quiet") + T(66, 156, "Then", 14, 700, "", "start") + R(108, 142, 104, 22, 7, "f-acc") + T(160, 157, "Ask Mateo", 11, 600, "t-onacc"))
+D["mapper"] = ("".join(R(56, 44 + i * 40, 66, 28, 8, "f-panel s-line") + R(68, 55 + i * 40, w, 6, 3, "f-quiet") for i, w in enumerate((40, 30, 36)))
+               + "".join(R(198, 44 + i * 40, 66, 28, 8, "f-tint s-acc") + R(210, 55 + i * 40, w, 6, 3, "f-acc") for i, w in enumerate((30, 42, 34)))
+               + "".join(Pa(f"M128 {58 + a * 40}C160 {58 + a * 40} 160 {58 + b * 40} 192 {58 + b * 40}", "s-acc") for a, b in ((0, 1), (1, 0), (2, 2))) + "".join(Ci(x, 58 + i * 40, 3.5, "f-acc") for x in (126, 194) for i in range(3)))
+D["savebar"] = (panel(72, 40, 176, 128, 12) + R(90, 58, 64, 8, 4, "f-quiet") + R(90, 74, 140, 18, 5, "f-tint s-acc") + R(90, 100, 140, 12, 5, "f-quiet")
+                + R(60, 126, 200, 36, 18, "f-ink sh2") + Ci(78, 144, 3.5, "f-acc") + T(90, 148, "2 unsaved", 12, 600, "t-inv", "start") + R(196, 133, 56, 22, 11, "f-panel") + T(224, 148, "Save", 11, 600))
 D["cropper"] = (R(84, 44, 152, 128, 10, "f-quiet") + R(112, 66, 96, 84, 2, "f-tint s-acc") + Pa("M144 66v84M176 66v84M112 94h96M112 122h96", "s-acc2")
                 + "".join(R(x - 4, y - 4, 8, 8, 2, "f-panel s-acc") for x in (112, 208) for y in (66, 150)))
 D["cart"] = (panel(72, 46, 176, 124, 12) + R(86, 60, 32, 32, 8, "f-tint") + T(128, 74, "Desk lamp", 12, 600, "t-ink", "start") + T(128, 89, "Qty 2", 11, 400, "t-mut", "start")
@@ -275,11 +294,44 @@ D["onboarding"] = (panel(84, 44, 152, 128, 12) + T(98, 68, "Get started", 13, 70
                    + R(98, 78, 124, 5, 2.5, "f-quiet") + R(98, 78, 62, 5, 2.5, "f-acc")
                    + "".join((Ci(106, 104 + i * 22, 7, "f-acc") + check(106, 104 + i * 22) if i < 2 else Ci(106, 104 + i * 22, 6.5, "f-panel s-edge2"))
                              + T(122, 108 + i * 22, n, 12, 400 if i < 2 else 600, "t-mut" if i < 2 else "t-ink", "start") for i, n in enumerate(("Create a workspace", "Invite your team", "Connect a tool"))))
+D["flow"] = (Pa("M160 76v30M112 124v-18h96v18", "s-line") + panel(112, 40, 96, 36, 10) + R(122, 51, 14, 14, 4, "f-acc") + T(144, 63, "Trigger", 12, 600, "t-ink", "start")
+             + "".join(panel(x - 40, 124, 80, 34, 10) + T(x, 146, n, 12, 500) for x, n in ((112, "Email"), (208, "Add to list")))
+             + Ci(160, 91, 9, "f-panel s-edge2") + Pa("M156 91h8M160 87v8", "s-acc"))
 D["kanban"] = "".join(T(84 + c * 76, 62, h, 10, 700, "t-mut", "start") + "".join(panel(82 + c * 76, 72 + k * 40, 64, 32, 7) + R(88 + c * 76, 80 + k * 40, 22, 5, 2.5, "f-acc" if (c, k) == (1, 0) else "f-tint")
                                                                                 + R(88 + c * 76, 90 + k * 40, 40, 5, 2.5, "f-quiet") for k in range(3 - c))
                       for c, h in enumerate(("TO DO", "DOING", "DONE")))
 
 
+# The part of the 320 x 216 box each drawing uses, so it fills its tile (at most 1.65 times larger). Measured in Chrome from the
+# drawing's own box; a drawing without a line here is shown whole. After changing a drawing, delete its line or measure it again.
+FIT = {
+    "button": "56.6 37.5 208.8 140.9", "split": "63.0 42.5 193.9 130.9", "toolbar": "62.4 42.1 195.3 131.8", "richtext": "24.4 16.5 271.2 183.1",
+    "menu": "45.1 30.5 229.7 155.1", "pagination": "53.3 26.5 241.4 162.9", "tabs": "58.1 26.6 227.8 153.8", "stepper": "80.7 51.8 198.8 134.2",
+    "accordion": "51.5 34.8 216.9 146.4", "appbar": "8.1 5.5 303.7 205.0", "megamenu": "19.0 12.8 282.0 190.4", "sidenav": "28.7 19.4 262.6 177.2",
+    "breadcrumb": "52.8 37.1 211.1 142.5", "bottomnav": "29.8 22.1 260.3 175.7", "palette": "40.7 27.5 238.6 161.1", "input": "63.0 43.9 193.9 130.9",
+    "searchbar": "46.1 31.1 227.8 153.8", "number": "63.0 42.5 193.9 130.9", "select": "57.4 44.8 205.1 138.5", "tags": "38.0 25.6 244.1 164.7",
+    "phone": "38.0 25.6 244.1 164.7", "code": "53.2 31.9 219.7 148.3", "datepicker": "63.5 35.5 193.9 130.9", "time": "67.7 39.5 203.0 137.0",
+    "colorpicker": "41.0 29.7 237.9 160.6", "password": "62.4 41.5 195.3 131.8", "checkbox": "52.7 44.5 193.9 130.9", "radio": "60.7 44.4 193.9 130.9",
+    "toggle": "63.0 43.5 193.9 130.9", "segmented": "54.2 36.6 211.5 142.8", "chips": "56.7 27.5 238.6 161.1", "rating": "63.0 52.4 193.9 130.9",
+    "seats": "35.9 16.9 246.2 166.2", "slider": "51.5 26.3 216.9 146.4", "upload": "53.3 36.0 213.3 144.0", "signature": "40.7 27.5 238.6 161.1",
+    "form": "23.4 29.2 273.2 184.4", "card": "20.5 13.8 279.0 188.3", "pricing": "16.4 11.1 287.2 193.8", "testimonial": "44.6 29.9 230.7 155.7",
+    "ticket": "24.4 16.5 271.2 183.1", "carousel": "48.8 36.4 222.4 150.1", "table": "40.7 27.5 238.6 161.1", "modal": "53.3 36.0 213.3 144.0",
+    "drawer": "28.7 19.4 262.6 177.2", "popover": "53.3 32.0 213.3 144.0", "alert": "29.8 20.1 260.3 175.7", "toast": "63.0 41.5 193.9 130.9",
+    "consent": "24.4 16.5 271.2 183.1", "lightbox": "16.4 11.1 287.2 193.8", "video": "27.9 21.2 264.2 178.3", "audio": "29.8 20.1 260.3 175.7",
+    "cropper": "28.7 19.4 262.6 177.2", "badge": "60.9 37.4 206.1 139.1", "avatar": "58.0 42.5 193.9 130.9", "stat": "61.5 41.5 196.9 132.9",
+    "tooltip": "63.0 39.5 193.9 130.9", "coachmark": "38.8 35.7 245.4 165.7", "loader": "66.0 49.9 193.9 130.9", "meter": "63.0 43.9 193.9 130.9",
+    "countdown": "56.9 50.8 206.1 139.1", "weather": "56.0 37.5 213.6 144.2", "empty": "34.9 34.5 250.3 168.9", "datagrid": "21.7 7.6 276.6 186.7",
+    "chart": "24.6 8.6 270.8 182.8", "filter": "46.1 38.5 227.8 153.8", "bulk": "21.7 15.6 276.6 186.7", "tree": "60.0 45.4 193.9 130.9",
+    "files": "28.7 19.4 262.6 177.2", "description": "63.0 38.4 193.9 130.9", "compare": "28.7 19.4 262.6 177.2", "diff": "19.0 12.8 282.0 190.4",
+    "list": "60.5 40.9 193.9 130.9", "timeline": "66.0 42.4 193.9 130.9", "gantt": "19.0 12.8 282.0 190.4", "calendar": "39.8 28.3 240.4 162.3",
+    "orgchart": "24.4 11.5 271.2 183.1", "mindmap": "5.9 6.9 298.9 201.7", "mappins": "28.7 19.4 262.6 177.2", "chat": "48.5 33.4 225.1 151.9",
+    "composer": "38.0 25.6 244.1 164.7", "comments": "53.2 46.0 193.9 130.9", "notifications": "63.0 45.5 193.9 130.9", "inline": "63.0 48.0 193.9 130.9",
+    "savebar": "24.4 12.5 271.2 183.1", "permissions": "47.7 41.5 215.9 145.7", "settings": "35.3 23.8 249.5 168.4", "approval": "24.6 8.6 270.8 182.8",
+    "rules": "32.5 20.0 254.9 172.1", "mapper": "19.0 2.8 282.0 190.4", "onboarding": "28.7 19.4 262.6 177.2", "kanban": "43.6 19.0 292.9 197.7",
+    "flow": "39.0 17.3 242.1 163.4", "cart": "32.8 22.2 254.4 171.7", "invoice": "8.2 5.5 303.6 204.9",
+}
+
+
 def svg(slug):
     """The drawing for one component, as an inline SVG (decorative: the tile names the component)."""
-    return f'<svg class="il" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">{D[slug]}</svg>'
+    return f'<svg class="il" viewBox="{FIT.get(slug, f'0 0 {W} {H}')}" aria-hidden="true" focusable="false">{D[slug]}</svg>'

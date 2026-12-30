@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Kanban boards",
     short="Kanban",
     prefix="kb",
-    blurb="Kanban boards covered end to end: work-in-progress limits, moving cards without dragging, keyboard pick-up with announcements, blocked and locked cards, and narrow screens.",
+    blurb="Work-in-progress limits, moving cards without dragging, keyboard pick-up with announcements, blocked and locked cards, and narrow screens.",
     families=MODEL.FAMILIES,
 )
 

@@ -1,0 +1,18 @@
+/* Kalai Kit · Charts · Liquid bars · https://gallery.ganeshuxcraft.in/chart/#look-liquid-bars */
+.chart-liquid-bars { --_liq: #ef4a2a; --_drop: #d8391b; min-width: 0; width: 360px; max-width: 100%; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 13px; line-height: 18px; }
+.chart-liquid-bars__title { float: inline-start; width: 100%; margin: 0 0 44px; padding: 0; font-size: 15px; font-weight: 600; line-height: 20px; }
+.chart-liquid-bars__plot { clear: both; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.chart-liquid-bars__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.chart-liquid-bars__day { position: relative; display: grid; justify-items: center; gap: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.chart-liquid-bars__tube { position: relative; display: block; width: 34px; max-width: 100%; height: 150px; border-radius: 999px; background: #eef0f3; box-shadow: inset 0 3px 7px rgb(16 24 40 / .24), inset 0 -2px 3px #fff, 0 0 0 1px rgb(16 24 40 / .08); }
+.chart-liquid-bars__liquid { position: absolute; inset: 4px; border-radius: 999px; overflow: hidden; }
+.chart-liquid-bars__liquid::before { content: ""; position: absolute; inset: calc(100% - var(--_v) * 1%) 0 0; border-radius: calc(13px * var(--rounding, 1)) calc(13px * var(--rounding, 1)) 0 0; background: radial-gradient(4px 8px at 8px 14px, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent), linear-gradient(90deg, color-mix(in srgb, var(--_liq) 66%, #fff), var(--_liq) 32% 68%, color-mix(in srgb, var(--_liq) 66%, #fff)); animation: chart-liquid-bars-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+.chart-liquid-bars__value { --_liq: var(--_drop); position: absolute; z-index: 1; left: 50%; bottom: calc(4px + (100% - 8px) * var(--_v) / 100 - 12px); display: grid; place-items: center; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: radial-gradient(9px 6px at 16px 11px, rgb(255 255 255 / .9), transparent), radial-gradient(90% 60% at 50% 112%, color-mix(in srgb, var(--_liq) 74%, #fff), transparent), var(--_liq); box-shadow: inset 0 1px 8px 1px color-mix(in srgb, var(--_liq) 42%, #fff), 0 8px 14px -6px rgb(16 24 40 / .42); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; scale: .3; transform-origin: 50% 85%; transition: scale .45s cubic-bezier(.34, 1.8, .64, 1), opacity .12s; pointer-events: none; }
+.chart-liquid-bars__name { color: var(--muted, #666e7b); }
+.chart-liquid-bars__day:has(:checked) .chart-liquid-bars__value, .chart-liquid-bars__day:hover .chart-liquid-bars__value { opacity: 1; scale: 1; }
+.chart-liquid-bars__day:hover .chart-liquid-bars__value { z-index: 2; }
+.chart-liquid-bars__day:has(:checked) .chart-liquid-bars__name { color: var(--fg, #111318); font-weight: 700; }
+.chart-liquid-bars__day:has(:focus-visible) .chart-liquid-bars__tube { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+@keyframes chart-liquid-bars-rise { from { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .chart-liquid-bars__liquid::before { animation: none; } .chart-liquid-bars__value { transition: none; } }
+@media (forced-colors: active) { .chart-liquid-bars__tube { outline: 1px solid CanvasText; } .chart-liquid-bars__liquid::before { forced-color-adjust: none; background: CanvasText; } .chart-liquid-bars__day:has(:checked) .chart-liquid-bars__liquid::before { background: Highlight; } .chart-liquid-bars__value { border: 1px solid CanvasText; } .chart-liquid-bars__day:has(:focus-visible) .chart-liquid-bars__tube { outline: 3px solid Highlight; } }

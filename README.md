@@ -2,7 +2,7 @@
 
 *Called UI Gallery until release 0.52.0. Kalai is Tamil for art.*
 
-Copy-paste UI component styles in plain HTML and CSS. No framework, no build step for the visitor, no sign-up. 87 components and 880 styles, each component covered end to end: several looks, every state, the edge cases real products hit, and guidelines. Light and dark through a small set of design tokens with fallbacks, and scoped classes that never collide with your code.
+Copy-paste UI component styles in plain HTML and CSS. No framework, no build step for the visitor, no sign-up. 95 components and 979 styles, each component covered end to end: several looks, every state, the edge cases real products hit, and guidelines. Light and dark through a small set of design tokens with fallbacks, and scoped classes that never collide with your code.
 
 Live: https://gallery.ganeshuxcraft.in/
 
@@ -11,9 +11,7 @@ Live: https://gallery.ganeshuxcraft.in/
 - **A look**: HTML, CSS, React, Vue, Svelte, Angular or a web component from any card or the Inspector, where you can also change its state, parts and text first.
 - **Figma**: a look as an interactive component (hover, press, focus), or with every state as a component set wired for prototypes; the plugin also adds the tokens as variables.
 - **Tokens**: `tokens.css` (light and dark), `tokens.json`, Tailwind v4 and v3 files. The theme panel (sliders in the sidebar) previews your accent, density and font, and exports them.
-- **Page templates**: twelve modules that work from start to end (dashboard, records, planning, files, messages, team, approvals, sign in, getting started, settings, billing, booking), each with its edge cases and two layouts, one HTML file each, in the theme you pick.
 - **Describe it**: say what you need and get the closest styles. With its server running ([ai/](ai/README.md): cost, limits, setup), Claude fills them in too and can match a screenshot.
-- **Package**: `package/` holds the tokens, every style's CSS and the scripts as an npm package (not published yet). The site no longer offers everything as one zip.
 - **Your collection**: star looks from any component, see them together, share them as a link.
 
 ## Layout
@@ -22,7 +20,7 @@ Live: https://gallery.ganeshuxcraft.in/
 styles/         one model per component (_<slug>_model.py: looks, states, parts, edge cases, guidelines) and its entry (<slug>.py)
 tokens/         design tokens in W3C format: primitives, light, dark
 src/            the gallery: assets/css, assets/js (patterns/ holds the scripts some components need)
-tools/          build.py (→ docs/ and package/), check.py, tokens.py, templates.py, complete.py (component pages)
+tools/          build.py (→ docs/ and package/), check.py, tokens.py, complete.py (component pages)
 figma-plugin/   the Figma plugin; the build zips it with the tokens inside
 docs/           the built site, served by GitHub Pages (main branch, /docs)
 ai/             the server behind Describe it (Cloudflare Worker), not deployed by this repo

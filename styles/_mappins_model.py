@@ -121,7 +121,7 @@ LOOKS = [
          note="Every pin says its place: a pill with a short name and a tail on the point, so the map reads without opening anything. Near the map's sides the pill slides along its tail and stays inside. The map and the list tiles share one soft tray. The same pill takes a price."),
     dict(id="dots", name="Quiet dots", family="Minimal", face="dot", art="rings",
          root="--_w: 640px; --_h: 280px; --_hn: 220px; --_rise: 16px; --_fall: 16px; --_rule: transparent; --_mr: 0px; --_pick: var(--fg, #111318); --_pickh: var(--accent, #2f62e8); " + LINES,
-         rules=[".{c}__place { padding-block: 2px 6px; }",
+         rules=[".{c}__place { padding-block: 2px 6px; } .{c}__state { padding: 0; border-radius: 0; background: none; color: var(--_mut); font-size: 13px; font-weight: 400; }",
                 # the card is a bar along one side of the map: the side the open place is not on
                 "@container (min-width: 420px) { .{c}__card:not([data-side=\"under\"]) { inset: 10px 10px auto; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; width: auto; padding-block: 8px; padding-inline-end: 54px; } .{c}__card[data-side=\"bottom\"] { inset: auto 10px 10px; } "
                 ".{c}__card:not([data-side=\"under\"]) .{c}__go { grid-area: 1 / 2 / span 3 / auto; } .{c}__cname, .{c}__caddr, .{c}__card > .{c}__state { grid-column: 1; } }",
@@ -144,7 +144,7 @@ LOOKS = [
          note="Its own dark surface with fixed light inks, so it reads the same on a light or a dark page: the map runs to the panel's edges, streets are fine lines, and amber heads stand on stems at each point. For media, events and dashboards that are already dark."),
     dict(id="grid", name="Grid reference", family="Mono", face="cross", art="survey", grid=True,
          root=("--_w: 560px; --_rise: 22px; --_fall: 22px; --_mr: 0px; --_pick: var(--fg, #111318); --_pickh: var(--accent, #2f62e8); " + LINES + MONO),
-         rules=[".{c}__ground { border: 1px solid var(--_edge); box-sizing: border-box; } .{c}__title { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; } .{c}__name { font-size: 14px; } .{c}__card { border-radius: 0; }",
+         rules=[".{c}__ground { border: 1px solid var(--_edge); box-sizing: border-box; } .{c}__title { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; } .{c}__name { font-size: 14px; } .{c}__card { border-radius: 0; } .{c}__state { padding: 0; border-radius: 0; background: none; color: var(--_mut); font-size: 13px; font-weight: 400; }",
                 ".{c}__axis { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 4px 0 auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-items: center; direction: ltr; color: var(--_mut); font-size: 11px; line-height: 14px; } .{c}__axis--y { inset: 0 auto 0 5px; grid-auto-flow: row; grid-auto-rows: 1fr; align-items: center; }",
                 ".{c}__place { padding-block: 0 8px; } .{c}__key { flex: none; width: 24px; color: var(--_mut); font-size: 13px; font-weight: 600; }",
                 "@container (min-width: 420px) { .{c}__list { grid-template-columns: minmax(0, 1fr); } }",
@@ -165,7 +165,7 @@ BASE_CSS = [
     # an opaque surface even where a theme makes --bg translucent: the ground never shows through a label or the card
     "--_sheet: linear-gradient(var(--bg, #ffffff), var(--bg, #ffffff)) var(--bg-2, #f4f5f7); --_hit: 36px; "
     "container-type: inline-size; position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(14px * var(--_k)); width: var(--_w, 520px); max-width: 100%; margin: 0; color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {root} }",
-    ".{c}__title { margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } .{c}__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); }",
+    ".{c}__title { margin: 0; font-size: 18px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } .{c}__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12px * var(--_k)); }",
     # the map: one grid cell. Pins and the card are placed against that cell, so a card under the map takes its own row
     ".{c}__plan { position: relative; isolation: isolate; display: grid; grid-template: auto auto / minmax(0, 1fr); min-width: 0; }",
     ".{c}__ground { grid-area: 1 / 1; display: block; width: 100%; height: var(--_hn, 250px); border-radius: var(--_mr, 14px); background: var(--_land); } .{c}__ground path { fill: none; vector-effect: non-scaling-stroke; }",
@@ -184,10 +184,10 @@ BASE_CSS = [
     ".{c}__pin.{c}__pin--many .{c}__face { position: static; display: grid; place-items: center; width: auto; min-width: 36px; max-width: none; height: 36px; padding: var(--_mpad, 0); border: 2px solid var(--_halo); border-radius: 999px; background: var(--_many); color: var(--_halo); font-size: 14px; font-weight: 700; line-height: 1; rotate: none; } .{c}__pin--many" + ON + " .{c}__face { box-shadow: 0 0 0 3px var(--_fg); }",
     ".{c}__pin--many:hover { --_many: color-mix(in srgb, var(--_fg) 82%, var(--_halo)); }",
     # the card: a panel under the map in a narrow container, beside its pin where there is room
-    ".{c}__card { position: relative; z-index: 4; grid-row: 2; box-sizing: border-box; display: grid; gap: 2px; margin-block-start: 10px; padding: 12px 14px 6px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--_sheet); }",
+    ".{c}__card { position: relative; z-index: 4; grid-row: 2; box-sizing: border-box; display: grid; gap: 4px; margin-block-start: 10px; padding: 14px 16px 8px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--_sheet); }",
     ".{c}__card[hidden], .{c}__show[hidden], .{c}__retry[hidden] { display: none; }",
-    ".{c}__cname { margin: 0; padding-inline-end: 32px; font-size: 15px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere; } .{c}__caddr { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
-    ".{c}__state { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; } .{c}__state::before { content: \"\"; display: inline-block; box-sizing: border-box; width: 8px; height: 8px; margin-inline-end: 6px; border: 2px solid currentColor; border-radius: 50%; background: currentColor; } .{c}__state--off::before { background: transparent; } .{c}__state:empty { display: none; }",
+    ".{c}__cname { margin: 0; padding-inline-end: 32px; font-size: 15px; font-weight: 650; line-height: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; } .{c}__caddr { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
+    ".{c}__state { width: fit-content; margin: 0; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--_fg) 7%, transparent); color: var(--_fg); font-size: 12px; font-weight: 600; line-height: 18px; } .{c}__state::before { content: \"\"; display: inline-block; box-sizing: border-box; width: 8px; height: 8px; margin-inline-end: 6px; border: 2px solid currentColor; border-radius: 50%; background: currentColor; } .{c}__state--off::before { background: transparent; } .{c}__state:empty { display: none; }",
     ".{c}__go { justify-self: start; display: inline-flex; align-items: center; min-height: 36px; border-radius: 6px; color: var(--_link); font-weight: 600; text-underline-offset: 3px; } .{c}__go:hover { text-decoration-thickness: 2px; }",
     ".{c}__close, .{c}__show { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--_mut); cursor: pointer; transition: background-color .15s, color .15s; } .{c}__close { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; }",
     ".{c}__close:hover, .{c}__show:hover { background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }",
@@ -213,7 +213,7 @@ TAIL_CSS = [
     "@media (prefers-reduced-motion: reduce) { .{c}__face, .{c}__close, .{c}__show, .{c}__button { transition: none; } .{c}__pin .{c}__face, .{c}__pin:hover .{c}__face { translate: none; } }",
     "@media (forced-colors: active) { .{c} { --_fg: CanvasText; --_bg: Canvas; --_mut: CanvasText; --_rule: CanvasText; --_edge: CanvasText; --_ring: Highlight; --_link: LinkText; --_pick: CanvasText; --_pickh: Highlight; --_halo: Canvas; --_many: CanvasText; --_pin-on: Highlight; --_sel: Highlight; --_onsel: HighlightText; --_sheet: Canvas; "
     "--_land: Canvas; --_park: Canvas; --_water: Canvas; --_road: GrayText; --_lane: GrayText; } .{c}__ground, .{c}__fail { box-sizing: border-box; border: 1px solid CanvasText; } .{c}__pin" + ON + " { --_pick: Highlight; --_many: Highlight; } "
-    ".{c}__state:not(.{c}__state--off)::before { background: CanvasText; } .{c}__bone { background: GrayText; } }",
+    ".{c}__state { border: 1px solid CanvasText; } .{c}__state:not(.{c}__state--off)::before { background: CanvasText; } .{c}__bone { background: GrayText; } }",
 ]
 
 

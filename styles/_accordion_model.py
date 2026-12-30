@@ -39,31 +39,31 @@ LOOKS = [
         ".{c}__head:hover{L} .{c}__marker { color: inherit; }",
         ".{c}__head:active{L} { opacity: .75; }"],
      note="The reference accordion: hairlines between sections, a 48px head and a chevron drawn in CSS. Hover takes the accent."),
-    dict(id="boxes", name="Boxes", family="Bordered", geo=(48, 16, 14, 10), rules=[
+    dict(id="boxes", name="Boxes", family="Bordered", geo=(52, 20, 14, 14), rules=[
         ".{c} { display: grid; gap: 8px; }",
-        ".{c}__item { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); transition: border-color .15s; }",
+        ".{c}__item { border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s; }",
         ".{c}__item[open] { border-color: color-mix(in srgb, var(--fg, #111318) 28%, var(--line, #e5e7eb)); }",
         ".{c}__head:hover{L} { background: var(--bg-2, #f4f5f7); }",
-        ".{c}__item[open] > .{c}__head { border-radius: 10px 10px 0 0; }",
+        ".{c}__item[open] > .{c}__head { border-radius: 14px 14px 0 0; }",
         ".{c}__head:active{L} { background: var(--line, #e5e7eb); }"],
      note="Each section is its own box with 8px between them; the open one's border darkens so it holds its body together."),
-    dict(id="card", name="Card", family="Card", geo=(52, 18, 14, 12), rules=[
-        ".{c} { overflow: hidden; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px -12px rgba(0, 0, 0, .12); }",
+    dict(id="card", name="Card", family="Card", geo=(56, 20, 14, 16), rules=[
+        ".{c} { overflow: hidden; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .12); }",
         ".{c}__item + .{c}__item { border-top: 1px solid var(--line, #e5e7eb); }",
         ".{c}__head { border-radius: 0; }",
         ".{c}__head:hover{L} { background: var(--bg-2, #f4f5f7); }",
         ".{c}__head:active{L} { background: var(--line, #e5e7eb); }"],
      note="One raised card holds the set, with hairlines between sections. For settings pages and side panels."),
-    dict(id="filled", name="Filled", family="Card", geo=(48, 14, 14, 8), rules=[
-        ".{c} { display: grid; gap: 4px; }",
-        ".{c}__head { border-radius: 8px; background: var(--bg-2, #f4f5f7); }",
+    dict(id="filled", name="Filled", family="Card", geo=(52, 16, 14, 12), rules=[
+        ".{c} { display: grid; gap: 6px; }",
+        ".{c}__head { border-radius: 12px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__item[open] > .{c}__head { background: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); }",
         ".{c}__item[open] > .{c}__head .{c}__marker { color: var(--accent, #2f62e8); }",
         ".{c}__head:hover{L} { background: color-mix(in srgb, var(--fg, #111318) 8%, var(--bg, #fff)); }",
         ".{c}__head:active{L} { background: color-mix(in srgb, var(--fg, #111318) 14%, var(--bg, #fff)); }",
         ".{c}__body { padding-top: 12px; }"],
      note="Filled heads on a soft surface; the open head takes an accent tint while its text stays ink, so contrast holds."),
-    dict(id="minimal", name="Minimal", family="Minimal", geo=(40, 0, 14, 4), rules=[
+    dict(id="minimal", name="Minimal", family="Minimal", geo=(44, 0, 14, 4), rules=[
         ".{c}__head:hover{L} .{c}__label { text-decoration: underline; text-underline-offset: 3px; }",
         ".{c}__head:active{L} { color: var(--fg, #111318); }",  # FG-34: press shows in full ink, not by fading
         ".{c}__item[open] > .{c}__head { color: var(--fg, #111318); }",
@@ -72,13 +72,13 @@ LOOKS = [
     dict(id="faq", name="FAQ", family="FAQ", geo=(64, 4, 18, 4), rules=[
         ".{c} { max-width: 720px; border-top: 1px solid var(--line, #e5e7eb); }",
         ".{c}__item { border-bottom: 1px solid var(--line, #e5e7eb); }",
-        ".{c}__head { font-weight: 600; letter-spacing: -.01em; }",
-        ".{c}__body { font-size: calc(15px * var(--_fk)); line-height: 1.6; }",
+        ".{c}__head { font-weight: 600; letter-spacing: -.015em; }",
+        ".{c}__body { padding-bottom: calc(24px * var(--_k)); font-size: calc(15px * var(--_fk)); line-height: 1.6; }",
         ".{c}__head:hover{L} { color: var(--accent, #2f62e8); }",
         ".{c}__head:hover{L} .{c}__marker { color: inherit; }",
         ".{c}__head:active{L} { opacity: .75; }"],
      note="18px questions, 64px heads and answers held to a readable measure, for help centres and pricing pages."),
-    dict(id="brutalist", name="Brutalist", family="Playful", geo=(48, 14, 13, 0), rules=[
+    dict(id="brutalist", name="Brutalist", family="Playful", geo=(52, 16, 13, 0), rules=[
         '.{c} { display: grid; gap: 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__item { border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); color: var(--fg, #111318); box-shadow: 4px 4px 0 var(--fg, #111318); }",
         ".{c}__head { color: var(--fg, #111318); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }",
@@ -101,13 +101,13 @@ def look_css(L):
     O = f".{c}__item[open] > {H}"
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_in: 0px; --_in2: 0px; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f"{H} {{ display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: calc({h}px * var(--_k)); padding: calc(8px * var(--_k)) calc({px}px * var(--_k)); border-radius: {r}px; list-style: none; color: var(--fg, #111318); font-size: calc({fs}px * var(--_fk)); font-weight: 500; line-height: 1.35; cursor: pointer; transition: background-color .12s, color .12s; }}",
+        f"{H} {{ display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: calc({h}px * var(--_k)); padding: calc(8px * var(--_k)) calc({px}px * var(--_k)); border-radius: {r}px; list-style: none; color: var(--fg, #111318); font-size: calc({fs}px * var(--_fk)); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; cursor: pointer; transition: background-color .12s, color .12s; }}",
         f"{H}::-webkit-details-marker {{ display: none; }}",
         f"{H}:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: -2px; }}",
         f".{c}__icon {{ flex: none; color: var(--muted, #666e7b); }}",
         f".{c}__title {{ display: grid; flex: 1; gap: 2px; min-width: 0; overflow-wrap: break-word; }}",
         f".{c}__desc {{ color: var(--muted, #666e7b); font-size: calc(12px * var(--_fk)); font-weight: 400; line-height: 16px; letter-spacing: 0; text-transform: none; }}",
-        f".{c}__count {{ display: inline-grid; flex: none; place-items: center; box-sizing: border-box; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }}",
+        f".{c}__count {{ display: inline-grid; flex: none; place-items: center; box-sizing: border-box; min-width: 24px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); font-size: 12px; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; }}",
         # the marker: a chevron from two borders, or a plus from two bars; it turns from [open]
         f"{M} {{ position: relative; flex: none; width: 16px; height: 16px; color: var(--muted, #666e7b); }}",
         f'{M}::before {{ content: ""; position: absolute; inset: 3px 4px 5px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }}',
@@ -120,7 +120,7 @@ def look_css(L):
         f".{c}--plus {M}::after {{ transform: rotate(90deg); }}",
         f".{c}--plus {O} {M}::before {{ transform: none; }}",
         f".{c}--plus {O} {M}::after {{ transform: rotate(0deg); }}",
-        f".{c}__body {{ padding: 0 calc({px}px * var(--_k)) calc(16px * var(--_k)) calc({px}px * var(--_k) + var(--_in) + var(--_in2)); color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.55; }}",
+        f".{c}__body {{ padding: 0 calc({px}px * var(--_k)) calc(20px * var(--_k)) calc({px}px * var(--_k) + var(--_in) + var(--_in2)); color: var(--muted, #666e7b); font-size: calc(13px * var(--_fk)); line-height: 1.6; }}",
         f".{c}__text {{ max-width: 65ch; margin: 0; }}",
         f".{c}__sr {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }}",
         f".{c}__loading {{ display: inline-flex; align-items: center; gap: 8px; }}",

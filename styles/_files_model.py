@@ -78,7 +78,7 @@ LOOKS = [
                "--_sel: color-mix(in srgb, var(--accent, #2f62e8) 14%, var(--bg, #ffffff));"),
          rules=[
              ".{c}__title { font-size: 16px; } .{c}__gridhead { border: 0; } .{c}__tiles { --_card: var(--bg-2, #f4f5f7); padding-block-start: 0; } .{c}__icon { border-radius: 10px; }",
-             ".{c}__tiles .{c}__item { padding-block: calc(12px * var(--_k)); border-color: transparent; border-radius: 14px; }",
+             ".{c}__tiles .{c}__item { padding-block: calc(16px * var(--_k)); padding-inline-start: 16px; border-color: transparent; border-radius: 16px; } .{c}__tiles .{c}__check { inset-block-start: calc(16px * var(--_k)); }",
              # while something is ticked the bar is one block in the page's ink: fill and ink both come from the tokens
              ".{c}__form:has(.{c}__box:checked) .{c}__bar { --_fg: var(--bg, #ffffff); --_mut: color-mix(in srgb, var(--bg, #ffffff) 92%, var(--fg, #111318)); --_edge: color-mix(in srgb, var(--bg, #ffffff) 80%, var(--fg, #111318)); "
              "--_ring: var(--bg, #ffffff); --_bad: var(--bg, #ffffff); padding-block: 6px; padding-inline: 14px 6px; border-radius: 14px; background: var(--fg, #111318); }",
@@ -89,18 +89,18 @@ LOOKS = [
          rules=[
              ".{c} > * { flex: 999 1 300px; min-width: 0; } .{c}__icon { width: 20px; }",
              # from 440px the path stands beside the list as a rail: one step in for each level, the view switch at its foot
-             "@container (min-width: 440px) { .{c}__top { flex: 1 1 124px; flex-flow: column nowrap; align-items: stretch; gap: 0; padding: 8px; border-radius: 12px; background: var(--bg-2, #f4f5f7); } "
+             "@container (min-width: 440px) { .{c}__top { flex: 1 1 124px; flex-flow: column nowrap; align-items: stretch; gap: 0; padding: 12px; border-radius: 14px; background: var(--bg-2, #f4f5f7); } "
              ".{c}__path { flex: none; } .{c}__crumbs { flex-direction: column; align-items: stretch; margin: 0; } .{c}__crumb + .{c}__crumb { padding-inline-start: 10px; } .{c}__crumb + .{c}__crumb + .{c}__crumb { padding-inline-start: 22px; } "
              '.{c}__crumb + .{c}__crumb::before { content: ""; flex: none; width: 6px; height: 6px; margin-inline: 2px 4px; border: solid currentColor; border-width: 0 0 1px 1px; translate: 0 -3px; } '
              ".{c}__title { padding-block: 6px; } .{c}__views { align-self: flex-start; margin: auto 0 0; padding-block-start: 12px; } }",
              ".{c}__crumb + .{c}__crumb:dir(rtl)::before { border-width: 0 1px 1px 0; }"],
          note="Two panes: the path stands down a tinted rail, one step in for each level, with the view switch at its foot; the list fills the rest. Under 440px the rail folds back into a path above the list. For a document library inside a larger app."),
     dict(id="mono", name="Mono", family="Mono",
-         root="--_w: 560px; --_tile: transparent; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--_bg); font-size: 13px; " + MONO,
+         root="--_w: 560px; --_tile: transparent; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--_bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); font-size: 13px; " + MONO,
          rules=[
-             ".{c}__top, .{c}__bar { padding: 2px 10px; background: var(--bg-2, #f4f5f7); } .{c}__top { border-block-end: 1px solid var(--_rule); border-radius: 9px 9px 0 0; } .{c}__bar { border-radius: 0 0 9px 9px; }",
+             ".{c}__top, .{c}__bar { padding: 4px 12px; background: var(--bg-2, #f4f5f7); } .{c}__top { border-block-end: 1px solid var(--_rule); border-radius: 11px 11px 0 0; } .{c}__bar { border-radius: 0 0 11px 11px; }",
              ".{c}__form { gap: 0; } .{c}__col, .{c}__gridhead, .{c}__kind { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; } .{c}__pick, .{c}__cell, .{c}__modified, .{c}__size, .{c}__owner { padding-block: 0; }",
-             ".{c}__icon { width: 20px; height: 36px; margin-block: 0; margin-inline-end: 8px; } .{c}__gridhead { padding-inline: 4px; } .{c}__tiles { padding: 10px; border-block-end: 1px solid var(--_rule); } .{c}__fail, .{c}__empty, .{c}__bones { margin: 10px; }",
+             ".{c}__icon { width: 20px; height: 36px; margin-block: 0; margin-inline-end: 8px; } .{c}__gridhead { padding-inline: 4px; } .{c}__tiles { padding: 12px; border-block-end: 1px solid var(--_rule); } .{c}__fail, .{c}__empty, .{c}__bones { margin: 12px; }",
              # one line a row once there is room: icon, name, the type word at the end of the name cell
              "@container (min-width: 421px) { .{c}__table .{c}__entry { grid-template: auto / auto minmax(0, 1fr) auto; } .{c}__table .{c}__icon { grid-area: 1 / 1; } "
              ".{c}__table .{c}__name { grid-area: 1 / 2; display: flex; align-items: center; margin-block-end: 0; padding-block-end: 0; } .{c}__table .{c}__meta { grid-area: 1 / 3; align-self: center; margin-inline-start: 12px; } }"],
@@ -122,10 +122,10 @@ LOOKS = [
                "--_ring: var(--fg, #111318); --_tile: var(--bg, #ffffff); --_hov: color-mix(in srgb, var(--bg, #ffffff) 78%, #ffcd05); --_sel: color-mix(in srgb, var(--bg, #ffffff) 62%, #ffcd05); "
                "gap: 0; border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); " + MONO),
          rules=[
-             ".{c}__top { padding: 4px 10px; border-block-end: 2px solid var(--_fg); } .{c}__title, .{c}__col, .{c}__gridhead { letter-spacing: .05em; text-transform: uppercase; } .{c}__form { gap: 0; } .{c}__name { font-weight: 700; }",
-             ".{c}__col, .{c}__pick, .{c}__cell, .{c}__modified, .{c}__size, .{c}__owner, .{c}__gridhead { border-block-end-width: 2px; } .{c}__gridhead { padding-inline: 4px; } .{c}__tiles { padding: 10px; border-block-end: 2px solid var(--_fg); }",
+             ".{c}__top { padding: 8px 12px; border-block-end: 2px solid var(--_fg); } .{c}__title, .{c}__col, .{c}__gridhead { letter-spacing: .05em; text-transform: uppercase; } .{c}__form { gap: 0; } .{c}__name { font-weight: 700; }",
+             ".{c}__col, .{c}__pick, .{c}__cell, .{c}__modified, .{c}__size, .{c}__owner, .{c}__gridhead { border-block-end-width: 2px; } .{c}__gridhead { padding-inline: 4px; } .{c}__tiles { padding: 12px; border-block-end: 2px solid var(--_fg); }",
              ".{c}__icon, .{c}__view, .{c}__order, .{c}__up, .{c}__name, .{c}__button, .{c}__act, .{c}__fail, .{c}__bone { border-radius: 0; } .{c}__icon { box-sizing: border-box; border: 2px solid var(--_fg); } .{c}__fail { border-width: 2px; }",
-             ".{c}__tiles .{c}__item { border: 2px solid var(--_fg); border-radius: 0; box-shadow: none; backdrop-filter: none; } .{c}__bar { padding: 8px 10px; } .{c}__fail, .{c}__empty, .{c}__bones { margin: 10px; }",
+             ".{c}__tiles .{c}__item { border: 2px solid var(--_fg); border-radius: 0; box-shadow: none; backdrop-filter: none; } .{c}__bar { padding: 8px 12px; } .{c}__fail, .{c}__empty, .{c}__bones { margin: 12px; }",
              ".{c}__button, .{c}__act { border-width: 2px; background: var(--bg, #ffffff); box-shadow: 2px 2px 0 var(--_fg); letter-spacing: .04em; text-transform: uppercase; transition: translate .12s, box-shadow .12s; }",
              ".{c}__button:hover, .{c}__act:hover { background: var(--bg, #ffffff); translate: -1px -1px; box-shadow: 3px 3px 0 var(--_fg); }",
              ".{c}__button:active, .{c}__act:active { translate: 2px 2px; box-shadow: 0 0 0 var(--_fg); }"],
@@ -147,13 +147,13 @@ BASE_CSS = [
     '.{c}__crumb + .{c}__crumb::before { content: "/"; content: "/" / ""; margin-inline: 2px 6px; }',
     ".{c}__up { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 4px; border-radius: 6px; color: inherit; text-decoration: none; }",
     ".{c}__up:hover { color: var(--_fg); text-decoration: underline; text-underline-offset: 3px; }",
-    ".{c}__title { margin: 0; padding-inline: 4px; color: var(--_fg); font-size: inherit; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; } .{c}__fine { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; }",
+    ".{c}__title { margin: 0; padding-inline: 4px; color: var(--_fg); font-size: inherit; font-weight: 600; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } .{c}__fine { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; }",
     # list or grid: two buttons with aria-pressed, shipped hidden because only the script can switch
     ".{c}__views { flex: none; display: inline-flex; gap: 2px; margin-inline-start: auto; } "
     ".{c}__view { display: grid; place-items: center; width: 36px; min-height: 36px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--_mut); cursor: pointer; transition: background-color .15s, color .15s; }",
     ".{c}__view:hover { color: var(--_fg); }",
     '.{c}__view[aria-pressed="true"] { background: color-mix(in srgb, var(--_fg) 12%, transparent); box-shadow: inset 0 0 0 1.5px var(--_fg); color: var(--_fg); }',
-    ".{c}__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--danger, #b42318); border-radius: 10px; } .{c}__warn { flex: none; color: var(--danger, #b42318); } "
+    ".{c}__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: calc(12px * var(--_k)) 16px; border: 1px solid var(--danger, #b42318); border-radius: 12px; } .{c}__warn { flex: none; color: var(--danger, #b42318); } "
     ".{c}__error { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 13px; line-height: 18px; }",
     ".{c}__button, .{c}__act { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--_edge); border-radius: 8px; background: transparent; "
     "color: var(--_fg); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s; }",
@@ -175,7 +175,7 @@ BASE_CSS = [
     '.{c}__col[aria-sort="descending"] .{c}__label::after, .{c}__order[data-dir="descending"]::after { rotate: 225deg; translate: 0 -2px; }',
     # a row (and a tile): hovered and ticked through one variable, so a look only changes the two tints
     ".{c}__item { background: var(--_row, var(--_card, transparent)); transition: background-color .15s; } "
-    ".{c}__pick, .{c}__cell, .{c}__modified, .{c}__size, .{c}__owner { padding: calc(6px * var(--_k)) 8px; border-block-end: 1px solid var(--_rule); font-weight: 400; text-align: start; vertical-align: middle; } "
+    ".{c}__pick, .{c}__cell, .{c}__modified, .{c}__size, .{c}__owner { padding: calc(8px * var(--_k)) 8px; border-block-end: 1px solid var(--_rule); font-weight: 400; text-align: start; vertical-align: middle; } "
     ".{c}__col--pick, .{c}__pick { width: 36px; padding-inline: 0; }",
     ".{c}__item:hover { --_mut: var(--_firm); --_row: var(--_hov); }",
     ".{c}__item:has(.{c}__box:checked) { --_mut: var(--_firm); --_row: var(--_sel); }",
@@ -184,7 +184,7 @@ BASE_CSS = [
     ".{c}__check { display: grid; place-items: center; width: 36px; min-height: 36px; cursor: pointer; } .{c}__box, .{c}__all { width: 16px; height: 16px; margin: 0; accent-color: var(--_ring); cursor: pointer; }",
     # the name cell: icon, name, then the type word. The link is 36px tall; the line under it lies over its lower padding
     ".{c}__entry { display: grid; grid-template: 1fr auto / auto minmax(0, 1fr); align-items: start; min-width: 0; } "
-    ".{c}__icon { grid-area: 1 / 1 / span 2 / auto; display: grid; place-items: center; width: 32px; height: 32px; margin-block: 2px; margin-inline-end: 10px; border-radius: 8px; background: var(--_tile, var(--bg-2, #f4f5f7)); color: var(--_fg); }",
+    ".{c}__icon { grid-area: 1 / 1 / span 2 / auto; display: grid; place-items: center; width: 32px; height: 32px; margin-block: 2px; margin-inline-end: 12px; border-radius: 10px; background: var(--_tile, var(--bg-2, #f4f5f7)); color: var(--_fg); }",
     # the name's target reaches 16px over the line under it, but takes only its own text's height in the grid: that line can wrap and never meets the name
     ".{c}__name { grid-area: 1 / 2; box-sizing: border-box; min-height: 36px; margin-block-end: -16px; padding-block-end: 16px; border-radius: 4px; color: var(--_fg); font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }",
     ".{c}__name[href]:hover { text-decoration: underline; text-underline-offset: 3px; }",
@@ -194,9 +194,9 @@ BASE_CSS = [
     # grid view: the same items as a list of tiles; Select all and the sort buttons move into a line above them
     ".{c}__gridhead { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; border-block-end: 1px solid var(--_rule); color: var(--_mut); font-size: 12px; font-weight: 600; } "
     ".{c}__sortby { display: flex; flex-wrap: wrap; column-gap: 14px; padding-inline: 6px; }",
-    ".{c}__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--_tw, 200px), 100%), 1fr)); gap: calc(8px * var(--_k)); margin: 0; padding: calc(10px * var(--_k)) 0 0; list-style: none; } "
-    ".{c}__tiles .{c}__item { position: relative; padding: calc(8px * var(--_k)) 10px; padding-inline-end: 40px; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; }",
-    '.{c}__tiles .{c}__check { position: absolute; inset-block-start: calc(8px * var(--_k)); inset-inline-end: 2px; z-index: 1; } .{c}__tiles .{c}__name::after { content: ""; position: absolute; inset: 0; } '
+    ".{c}__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--_tw, 200px), 100%), 1fr)); gap: calc(8px * var(--_k)); margin: 0; padding: calc(12px * var(--_k)) 0 0; list-style: none; } "
+    ".{c}__tiles .{c}__item { position: relative; padding: calc(12px * var(--_k)) 12px; padding-inline-end: 40px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; }",
+    '.{c}__tiles .{c}__check { position: absolute; inset-block-start: calc(12px * var(--_k)); inset-inline-end: 2px; z-index: 1; } .{c}__tiles .{c}__name::after { content: ""; position: absolute; inset: 0; } '
     ".{c}__tiles .{c}__date, .{c}__tiles .{c}__weight, .{c}__tiles .{c}__by { display: inline; }",
     ".{c}__tiles .{c}__item:has(.{c}__box:checked) { border-color: var(--_ring); }",
     # the bar: how many items, or how many are ticked, and what can be done with them

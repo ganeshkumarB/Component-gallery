@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="button",
     name="Buttons",
     prefix="btn",
-    blurb="Buttons covered end to end: eight looks in three tones and sizes, every state, and the edge cases real products hit.",
+    blurb="Three tones and sizes, every state, and the edge cases real products hit.",
     families=MODEL.FAMILIES + ["Pattern", "Creative"],
 )
 

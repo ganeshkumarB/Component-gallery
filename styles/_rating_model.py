@@ -40,7 +40,7 @@ LOOKS = [
     dict(id="dots", name="Dots", family="Shapes", shape="dot", on="var(--accent, #2f62e8)", off="var(--muted, #666e7b)", sw="1.5",
          note="Plain dots: a neutral scale for skills, difficulty or effort, where stars would read as praise."),
     dict(id="brutalist", name="Brutalist", family="Playful", shape="star", on="#111111", off="#111111", sw="1.75",
-         extra=[".{c}__stars, .{c}__meter { padding: 3px; border: 2px solid var(--fg, #111318); background: #ffd60a; box-shadow: 3px 3px 0 var(--fg, #111318); color: #111111; }"],
+         extra=[".{c}__stars, .{c}__meter { padding: 4px; border: 2px solid var(--fg, #111318); background: #ffd60a; box-shadow: 3px 3px 0 var(--fg, #111318); color: #111111; }"],
          note="Black stars in a yellow box with a hard shadow. Loud on purpose: playful products, one per screen."),
 ]
 FAMILIES = ["Stars", "Shapes", "Playful"]
@@ -55,11 +55,11 @@ def look_css(L):
     on, off = L["on"], L["off"]
     lines = [
         f".{c} {{ --_star: 24px; --_pad: 2px; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
-        f".{c}__legend {{ float: inline-start; width: 100%; margin: 0 0 6px; padding: 0; font-size: 13px; font-weight: 600; line-height: 18px; }}",
+        f".{c}__legend {{ float: inline-start; width: 100%; margin: 0 0 8px; padding: 0; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -.01em; }}",
         f".{c}__legend + * {{ clear: both; }}",
         f".{c}__row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }}",
         f".{c}__stars {{ display: inline-flex; }}",
-        f"{O} {{ position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: 4px; cursor: pointer; }}",
+        f"{O} {{ position: relative; display: grid; place-items: center; padding: var(--_pad); border-radius: 6px; cursor: pointer; }}",
         f".{c}__input {{ position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }}",
         f".{c}__text {{ {_HIDE} }}",
         f".{c}__star {{ display: block; flex: none; box-sizing: content-box; width: var(--_star); height: var(--_star); fill: transparent; stroke: {off}; stroke-width: {L['sw']}; stroke-linejoin: round; transition: fill .15s, stroke .15s, scale .15s; }}",
@@ -89,8 +89,8 @@ def look_css(L):
         f".{c}__track, .{c}__fill {{ display: flex; }}",
         f".{c}__meter .{c}__star {{ padding: var(--_pad); }}",
         f".{c}__fill {{ position: absolute; inset-block-start: 0; inset-inline-start: 0; width: calc(var(--_v) / 5 * 100%); overflow: hidden; }}",
-        f".{c}__value {{ font-weight: 700; font-variant-numeric: tabular-nums; }}",
-        f".{c}__count {{ color: var(--muted, #666e7b); }}",
+        f".{c}__value {{ font-size: 1.15em; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }}",
+        f".{c}__count {{ color: var(--muted, #666e7b); font-size: 13px; font-variant-numeric: tabular-nums; }}",
         # sizes: S keeps a 24px target, L a 44px one
         f".{c}--s {{ --_star: 18px; --_pad: 3px; font-size: 13px; }}",
         f".{c}--l {{ --_star: 32px; --_pad: 6px; font-size: 16px; }}",

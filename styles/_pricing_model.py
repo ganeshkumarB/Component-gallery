@@ -48,13 +48,13 @@ def svg(name, size=16):
 # rec: the same variables, re-set on the recommended card. extra: further rules, {c} = the look.
 LOOKS = [
     dict(id="classic", name="Classic", family="Classic",
-         vars="--_sh: var(--shadow-sm, 0 1px 2px rgba(16, 24, 40, 0.06));",
+         vars="--_sh: 0 1px 2px rgba(16, 24, 40, .04);",
          rec="--_bd: var(--accent, #2f62e8); --_bw: 2px; --_sh: var(--shadow-md, 0 4px 12px rgba(16, 24, 40, 0.10));",
          note="White cards with a quiet edge; the recommended plan gets a 2px accent edge, a Recommended badge in words and the one filled button. The reference pricing row for a public site."),
     dict(id="columns", name="Columns", family="Minimal",
          vars="--_bd: transparent; --_r: 0; --_badge: transparent; --_br: 6px; --_acc: var(--fg, #111318); --_on: var(--bg, #ffffff); --_acch: var(--fg-hover, #2a2d36);",
          rec="--_sh: inset 0 3px 0 var(--accent, #2f62e8);",
-         extra=[".{c}__plans { gap: 0; } .{c}__plan { padding-block: calc(16px * var(--_k)) calc(4px * var(--_k)); border-inline-start: 1px solid var(--line, #e5e7eb); } .{c}__plan:first-child { border-inline-start-color: transparent; }",
+         extra=[".{c}__plans { gap: 0; } .{c}__plan { padding-block: calc(20px * var(--_k)) calc(4px * var(--_k)); border-inline-start: 1px solid var(--line, #e5e7eb); } .{c}__plan:first-child { border-inline-start-color: transparent; }",
                 ".{c}__badge { padding: 0; text-transform: uppercase; letter-spacing: .06em; }",
                 ".{c}__billing { padding: 0; border: 0; border-radius: 0; background: transparent; gap: 16px; } .{c}__cycle { padding: 0 2px; border-radius: 0; border-block-end: 2px solid transparent; } .{c}__cycle:has(.{c}__bill:checked) { box-shadow: none; border-block-end-color: var(--fg, #111318); background: transparent; }",
                 "@container (max-width: 520px) { .{c}__plan { border-inline-start: 0; border-block-start: 1px solid var(--line, #e5e7eb); } .{c}__plan:first-child { border-block-start-color: transparent; } }"],
@@ -77,11 +77,11 @@ LOOKS = [
          vars="--_bd: transparent; --_r: 0;",
          rec="--_bg: color-mix(in srgb, var(--accent, #2f62e8) 6%, var(--bg, #ffffff)); --_mut: color-mix(in srgb, var(--fg, #111318) 78%, var(--bg, #ffffff));",
          extra=[".{c}__billing { justify-self: end; }",
-                ".{c}__plans { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 12px; overflow: hidden; }",
-                ".{c}__plan { grid-column: 1 / -1; grid-row: auto; grid-template-columns: subgrid; grid-template-rows: none; gap: calc(6px * var(--_k)) calc(20px * var(--_k)); padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }",
+                ".{c}__plans { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 0; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); overflow: hidden; }",
+                ".{c}__plan { grid-column: 1 / -1; grid-row: auto; grid-template-columns: subgrid; grid-template-rows: none; gap: calc(6px * var(--_k)) calc(24px * var(--_k)); padding: calc(20px * var(--_k)) calc(24px * var(--_k)); border-block-start: 1px solid var(--line, #e5e7eb); }",
                 ".{c}__plan:first-child { border-block-start-color: transparent; } .{c}__plan--rec { border-inline-start: 3px solid var(--accent, #2f62e8); }",
                 ".{c}__head, .{c}__for { grid-column: 1; } .{c}__price { grid-column: 2; grid-row: 1 / span 2; } .{c}__action { grid-column: 3; grid-row: 1 / span 2; align-self: center; }",
-                ".{c}__feats, .{c}__all { grid-column: 1 / -1; } .{c}__feats { display: flex; flex-wrap: wrap; gap: 4px 18px; } .{c}__num { font-size: 24px; line-height: 30px; } .{c}__tax { text-align: start; }",
+                ".{c}__feats, .{c}__all { grid-column: 1 / -1; } .{c}__feats { display: flex; flex-wrap: wrap; gap: 4px 18px; } .{c}__num { font-size: 26px; line-height: 32px; } .{c}__tax { text-align: start; }",
                 "@container (max-width: 520px) { .{c}__plans { grid-template-columns: minmax(0, 1fr); } .{c}__head, .{c}__for, .{c}__price, .{c}__action, .{c}__feats, .{c}__all { grid-column: 1; grid-row: auto; } .{c}__billing { justify-self: stretch; } }"],
          note="One plan per row in a single frame: name and who it's for, the price, the button, then the features in a line. Buttons stand in one column. Billing settings inside a product, where the plans sit in a narrow page."),
     dict(id="brutalist", name="Brutalist", family="Playful",
@@ -95,7 +95,7 @@ LOOKS = [
 ]
 FAMILIES = ["Classic", "Minimal", "Inverted", "Soft", "Rows", "Playful"]
 
-_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 12px; --_sh: none; --_br: 8px; "
+_DEF = ("--_bg: var(--bg, #ffffff); --_fg: var(--fg, #111318); --_mut: var(--muted, #666e7b); --_bd: var(--line, #e5e7eb); --_bw: 1px; --_r: 16px; --_sh: none; --_br: 10px; "
         "--_acc: var(--accent, #2f62e8); --_on: var(--on-accent, #ffffff); --_acch: color-mix(in srgb, var(--accent, #2f62e8) 86%, var(--fg, #111318)); "
         "--_cta: var(--muted, #666e7b); --_ring: var(--accent, #2f62e8); --_track: var(--bg-2, #f4f5f7); --_seg: var(--bg, #ffffff); --_segfg: var(--fg, #111318); "
         "--_segbd: var(--muted, #666e7b); --_save: var(--success, #067647); "
@@ -120,20 +120,20 @@ def look_css(L):
         f".{c}__said, .{c}__sr {{ {_HIDE} }}",
         # the chosen cycle's amounts and notes, in every card at once
         f".{c}:not(:has({Y})) .{c}__yearly, .{c}:has({Y}) .{c}__monthly {{ display: none; }}",
-        f".{c}__locked {{ display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: calc(10px * var(--_k)) calc(12px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 13px; }} .{c}__locked > svg {{ flex: none; margin-block-start: 2px; }}",
+        f".{c}__locked {{ display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: calc(12px * var(--_k)) calc(14px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); font-size: 13px; }} .{c}__locked > svg {{ flex: none; margin-block-start: 2px; }}",
         # the plans: a grid of cards; each card is a subgrid of the row's tracks (4 to 6, by the parts shown), so every part lines up
         f".{c}__plans {{ --_rows: 4; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: calc(16px * var(--_k)); margin: 0; padding: 0; list-style: none; }}",
         f".{c}__plans:has(.{c}__for) {{ --_rows: 5; }} .{c}__plans:has(.{c}__all) {{ --_rows: 5; }} .{c}__plans:has(.{c}__for):has(.{c}__all) {{ --_rows: 6; }}",
-        f".{c}__plan {{ display: grid; grid-row: span var(--_rows); grid-template-rows: subgrid; row-gap: calc(12px * var(--_k)); align-content: start; min-width: 0; padding: calc(20px * var(--_k)); border: var(--_bw) solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); box-shadow: var(--_sh); }}",
+        f".{c}__plan {{ display: grid; grid-row: span var(--_rows); grid-template-rows: subgrid; row-gap: calc(16px * var(--_k)); align-content: start; min-width: 0; padding: calc(24px * var(--_k)); border: var(--_bw) solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); box-shadow: var(--_sh); }}",
         f"@supports not (grid-template-rows: subgrid) {{ .{c}__plan {{ display: flex; flex-direction: column; }} }}",
         f".{c}__plan--rec {{ {L['rec']} }}",
         f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; }}",
-        f".{c}__name {{ margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }}",
-        f".{c}__badge {{ margin: 0; padding: 2px 8px; border-radius: 999px; background: var(--_badge); color: var(--_badgefg); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
+        f".{c}__name {{ margin: 0; font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: -.01em; overflow-wrap: anywhere; }}",
+        f".{c}__badge {{ margin: 0; padding: 2px 10px; border-radius: 999px; background: var(--_badge); color: var(--_badgefg); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
         f".{c}__for {{ margin: 0; color: var(--_mut); font-size: 13px; overflow-wrap: break-word; }}",
         f".{c}__price {{ display: grid; align-content: start; gap: 2px; }}",
         f".{c}__amount {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 0; }}",
-        f".{c}__num {{ font-size: 32px; font-weight: 700; line-height: 38px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
+        f".{c}__num {{ font-size: 32px; font-weight: 650; line-height: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }}",
         f".{c}__per, .{c}__note, .{c}__why {{ margin: 0; color: var(--_mut); font-size: 13px; }} .{c}__why {{ font-size: 12px; line-height: 16px; }}",
         f".{c}__action {{ display: grid; align-content: start; gap: 6px; }}",
         f".{c}__cta {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: calc(40px * var(--_k)); margin: 0; padding: 0 calc(16px * var(--_k)); border: 1px solid var(--_cta); border-radius: var(--_br); background: transparent; color: var(--_fg); font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }}",
@@ -145,7 +145,7 @@ def look_css(L):
         f".{c}__cta:focus-visible {{ {ring} }}",
         f".{c}__cta:disabled {{ border-style: dashed; border-color: var(--_mut); background: transparent; color: var(--_mut); cursor: not-allowed; }}",
         # features: a tick or a dash, and the words Included / Not included for screen readers
-        f".{c}__feats {{ display: grid; align-content: start; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; }}",
+        f".{c}__feats {{ display: grid; align-content: start; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 13px; }}",
         f".{c}__feat {{ display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }} .{c}__feat > svg {{ flex: none; margin-block-start: 2px; color: var(--_acc); }}",
         f".{c}__feat--no, .{c}__feat--no > svg {{ color: var(--_mut); }}",
         f".{c}__all {{ justify-self: start; display: inline-flex; align-items: center; min-height: 24px; color: var(--_fg); font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }}",

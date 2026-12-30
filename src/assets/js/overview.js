@@ -143,8 +143,8 @@
       var list = favs(), i = list.indexOf(b.dataset.fav);
       if (i > -1) list.splice(i, 1); else list.push(b.dataset.fav);
       try { localStorage.setItem("ug-fav", JSON.stringify(list)); } catch (err) {}
-      document.dispatchEvent(new CustomEvent("ug:store"));
       syncFavs();
+      document.dispatchEvent(new CustomEvent("ug:store"));
       say(i > -1 ? "Removed " + b.dataset.name + " from favourites" : "Added " + b.dataset.name + " to favourites · " + list.length + " in all");
       if (st.fav) { if (!list.length) { st.fav = false; favChip.setAttribute("aria-pressed", "false"); syncFavs(); } apply(st.group); }
     });

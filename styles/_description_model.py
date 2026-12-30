@@ -28,15 +28,15 @@ LOOKS = [
         ".{c}__pair + .{c}__pair { border-top: 1px solid var(--line, #e5e7eb); }"],
      note="The reference list: hairlines between rows and nothing else. For detail panes beside a table or a form."),
     dict(id="card", name="Card", family="Card", rules=[
-        ".{c} { padding: calc(14px * var(--_k)) calc(18px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); }",
+        ".{c} { padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__pair + .{c}__pair { border-top: 1px solid var(--line, #e5e7eb); }"],
      note="A bordered card with a title row: the summary panel at the top of a record page."),
     dict(id="striped", name="Striped", family="Striped", rules=[
-        ".{c}__pair { padding-inline: calc(10px * var(--_k)); border-radius: 6px; }",
+        ".{c}__pair { padding-inline: calc(12px * var(--_k)); border-radius: 8px; }",
         ".{c}__pair:nth-child(odd) { background: var(--bg-2, #f4f5f7); }"],
      note="Alternate rows tinted so the eye can follow a short term to a value far across a wide panel."),
     dict(id="panel", name="Panel", family="Panel", rules=[
-        ".{c} { padding: calc(14px * var(--_k)) calc(18px * var(--_k)); border-radius: 10px; background: var(--bg-2, #f4f5f7); }",
+        ".{c} { padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border-radius: 14px; background: var(--bg-2, #f4f5f7); }",
         ".{c}__pair + .{c}__pair { border-top: 1px solid var(--line, #e5e7eb); }"],
      note="A tinted surface with no border, for a secondary panel that sits quieter than the content around it."),
     dict(id="ledger", name="Ledger", family="Mono", rules=[
@@ -45,7 +45,7 @@ LOOKS = [
         ".{c}__pair + .{c}__pair { border-top: 1px dashed var(--line, #e5e7eb); }"],
      note="Small uppercase terms and monospaced values, like a printed statement: for IDs, keys and figures people compare character by character."),
     dict(id="brutalist", name="Brutalist", family="Playful", rules=[
-        '.{c} {  --bg-2: color-mix(in srgb, var(--bg, #ffffff) 89%, #6e6e6e); --muted: color-mix(in srgb, var(--fg, #111318) 56%, #93908a); --line: var(--fg, #111318); --accent: #2f62e8; padding: calc(12px * var(--_k)) calc(16px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); }',
+        '.{c} {  --bg-2: color-mix(in srgb, var(--bg, #ffffff) 89%, #6e6e6e); --muted: color-mix(in srgb, var(--fg, #111318) 56%, #93908a); --line: var(--fg, #111318); --accent: #2f62e8; padding: calc(16px * var(--_k)) calc(20px * var(--_k)); border: 2px solid var(--fg, #111318); background: var(--bg, #ffffff); box-shadow: 4px 4px 0 var(--fg, #111318); color: var(--fg, #111318); }',
         ".{c}__pair + .{c}__pair { border-top: 1.5px solid var(--fg, #111318); }",
         '.{c}__title { font-family: ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .04em; }'],
      note="A framed panel with a hard shadow; its own colours in light mode and the page's in dark mode."),
@@ -64,20 +64,20 @@ def look_css(L):
     foc = ", ".join(f"{x.strip()}:focus-visible" for x in b.split(","))
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fs: 14px; container-type: inline-size; position: relative; box-sizing: border-box; width: 100%; max-width: 560px; color: var(--fg, #111318); font-size: var(--_fs); line-height: 1.45; }}",
-        f".{c}__head {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(4px * var(--_k)); }}",
-        f".{c}__title {{ margin: 0; font-size: 1.07em; font-weight: 600; line-height: 1.3; }}",
+        f".{c}__head {{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: calc(8px * var(--_k)); }}",
+        f".{c}__title {{ margin: 0; font-size: 1.14em; font-weight: 650; line-height: 1.3; letter-spacing: -.01em; }}",
         f".{c}__list {{ margin: 0; }}",
-        f".{c}__pair {{ display: grid; gap: 2px 16px; padding-block: calc(9px * var(--_k)); }}",
+        f".{c}__pair {{ display: grid; gap: 2px 16px; padding-block: calc(12px * var(--_k)); }}",
         f".{c}--columns .{c}__pair {{ grid-template-columns: minmax(0, 10em) minmax(0, 1fr); align-items: baseline; }}",
         f".{c}--stacked .{c}__pair {{ grid-template-columns: minmax(0, 1fr); }}",
         f".{c}--grid .{c}__list {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }}",
-        f".{c}__term {{ margin: 0; color: {INK}; font-size: .93em; overflow-wrap: anywhere; }}",
+        f".{c}__term {{ margin: 0; color: {INK}; font-size: .93em; font-weight: 500; overflow-wrap: anywhere; }}",
         f".{c}__value {{ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; min-height: calc(24px * var(--_k)); margin: 0; }}",
         f".{c}__text {{ min-width: 0; overflow-wrap: anywhere; }}",
         f".{c}__text--mono {{ font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: .93em; }}",
         f".{c}__text--num {{ font-variant-numeric: tabular-nums; }}",
         f".{c}__text--empty {{ color: {INK}; font-style: italic; }}",
-        f".{c}__badge {{ display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 13%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 500; white-space: nowrap; }}",
+        f".{c}__badge {{ display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: 999px; background: color-mix(in srgb, #067647 12%, var(--bg, #fff)); color: color-mix(in srgb, #067647 58%, var(--fg, #111318)); font-size: .86em; font-weight: 600; white-space: nowrap; }}",
         f".{c}__dot {{ width: 6px; height: 6px; border-radius: 50%; background: #067647; }}",
         f"{b} {{ display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: max(24px, calc(28px * var(--_k))); height: max(24px, calc(28px * var(--_k))); padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: {INK}; font: inherit; font-size: .86em; font-weight: 500; cursor: pointer; }}",
         f"{hov} {{ background: var(--bg-2, #f4f5f7); color: var(--fg, #111318); }}",

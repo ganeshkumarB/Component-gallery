@@ -15,7 +15,7 @@ COMPONENT = dict(
     name='Steppers & progress steps',
     short='Steppers',
     prefix="step",
-    blurb='Steppers covered end to end: seven looks, horizontal and vertical, numbers or dots, errors and saving, and the edge cases multi-step flows hit.',
+    blurb="Horizontal and vertical, numbers or dots, errors and saving, and the edge cases multi-step flows hit.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

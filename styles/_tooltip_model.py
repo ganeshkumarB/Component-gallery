@@ -29,7 +29,7 @@ LOOKS = [
      note="Smaller and squarer: for toolbars full of icon buttons where the tooltip is only the name."),
     dict(id="light", name="Light", family="Light", rules=[
         ".{c} { --_bg: var(--bg, #fff); --_fg: var(--fg, #111318); --_bd: var(--line, #e5e7eb); }",
-        ".{c}__bubble { box-shadow: 0 6px 16px rgba(16, 24, 40, .12); }"],
+        ".{c}__bubble { box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 20px -4px rgba(16, 24, 40, .14); }"],
      note="The page's own surface with a hairline and a soft shadow: calmer on light screens with dense content."),
     dict(id="soft", name="Soft", family="Light", rules=[
         ".{c} { --_bg: color-mix(in srgb, var(--accent, #2f62e8) 10%, var(--bg, #fff)); --_fg: var(--fg, #111318); --_bd: color-mix(in srgb, var(--accent, #2f62e8) 28%, var(--bg, #fff)); }"],
@@ -53,13 +53,13 @@ def look_css(L):
     c = f"tip-{L['id']}"
     a = f".{c}__bubble::after"
     lines = [
-        f".{c} {{ --_bg: #111318; --_fg: #fff; --_bd: transparent; --_r: 6px; position: relative; display: inline-flex; vertical-align: middle; }}",
-        f".{c}__trigger {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 14px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
+        f".{c} {{ --_bg: #111318; --_fg: #fff; --_bd: transparent; --_r: 8px; position: relative; display: inline-flex; vertical-align: middle; }}",
+        f".{c}__trigger {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 36px; padding: 0 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-weight: 500; font-size: 14px; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__trigger--icon {{ width: 36px; padding: 0; }}",
         f".{c}__trigger:hover {{ background: var(--bg-2, #f4f5f7); }}",
         f".{c}__trigger:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f'.{c}__trigger[aria-disabled="true"] {{ background: var(--bg, #fff); color: var(--muted, #666e7b); border-style: dashed; cursor: not-allowed; }}',
-        f".{c}__bubble {{ position: absolute; z-index: 20; box-sizing: border-box; width: max-content; max-width: 240px; padding: 6px 10px; border: 1px solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font-size: 12px; font-weight: 400; line-height: 1.4; text-align: start; white-space: normal; overflow-wrap: break-word; opacity: 0; visibility: hidden; transition: opacity .12s, visibility .12s; }}",
+        f".{c}__bubble {{ position: absolute; z-index: 20; box-sizing: border-box; width: max-content; max-width: 240px; padding: 8px 12px; border: 1px solid var(--_bd); border-radius: var(--_r); background: var(--_bg); color: var(--_fg); font-size: 12px; font-weight: 500; line-height: 1.45; text-align: start; white-space: normal; overflow-wrap: break-word; opacity: 0; visibility: hidden; transition: opacity .12s, visibility .12s; }}",
         f'.{c}__bubble::before {{ content: ""; position: absolute; inset: -10px; }}',
         f".{c}:hover .{c}__bubble {{ opacity: 1; visibility: visible; transition-delay: .3s; }}",
         f".{c}:focus-within .{c}__bubble {{ opacity: 1; visibility: visible; transition-delay: 0s; }}",
@@ -75,7 +75,7 @@ def look_css(L):
         f".{c}--arrow.{c}--end {a} {{ inset-inline-end: 100%; top: 50%; margin-block-start: -4.5px; margin-inline-end: -4.5px; clip-path: polygon(0 0, 0 100%, 100% 100%); }}",
         f".{c}--arrow.{c}--start:dir(rtl) {a} {{ clip-path: polygon(0 0, 0 100%, 100% 100%); }}",
         f".{c}--arrow.{c}--end:dir(rtl) {a} {{ clip-path: polygon(0 0, 100% 0, 100% 100%); }}",
-        f".{c}__title {{ display: block; margin-bottom: 2px; font-weight: 600; }}",
+        f".{c}__title {{ display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: -.01em; }}",
         f".{c}__kbd {{ margin-inline-start: 8px; padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, currentColor 16%, transparent); font: 500 11px/1.4 ui-monospace, Menlo, monospace; white-space: nowrap; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]

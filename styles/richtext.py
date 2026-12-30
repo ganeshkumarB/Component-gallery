@@ -16,7 +16,7 @@ COMPONENT = dict(
     name="Rich text toolbars",
     short="Rich text",
     prefix="rte",
-    blurb="Rich text toolbars covered end to end: six looks for formats that are on, off or partly on, a text-style select, a link field, More when narrow and tools that say why they are off.",
+    blurb="Formats that are on, off or partly on, a text-style select, a link field, More when narrow and tools that say why they are off.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

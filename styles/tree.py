@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Tree views",
     short="Trees",
     prefix="tree",
-    blurb="Tree views covered end to end: six looks, single or multiple selection with mixed folders, the full keyboard, lazy loading and empty folders, deep nesting and right-to-left.",
+    blurb="Single or multiple selection with mixed folders, the full keyboard, lazy loading and empty folders, deep nesting and right-to-left.",
     families=MODEL.FAMILIES,
 )
 

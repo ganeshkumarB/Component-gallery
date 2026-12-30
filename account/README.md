@@ -33,11 +33,6 @@ The code is `src/assets/js/account.js`. The data is one Firestore document per p
   `https://gallery.ganeshuxcraft.in/*` and `https://<project>.firebaseapp.com/*`, so the key works nowhere else.
 - **OAuth consent screen:** add the privacy page, `https://gallery.ganeshuxcraft.in/privacy/`, and the home page.
 
-## The WhatsApp channel
-
-`SITE["channel"]` in `tools/build.py` holds the channel's link and, typed by hand, its follower count. WhatsApp gives
-no number a page can read, so update `followers` when you want the count to move; `0` leaves it out.
-
 ## What it costs
 
 Firebase's free plan covers 50,000 document reads and 20,000 writes a day, and sign in with Google is free. A signed-in

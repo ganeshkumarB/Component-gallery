@@ -1,0 +1,17 @@
+/* Kalai Kit · Usage meters · Liquid battery · https://gallery.ganeshuxcraft.in/meter/#look-liquid-battery */
+.meter-liquid-battery { --_liq: #ef4a2a; display: grid; gap: 14px; box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.meter-liquid-battery__cell { position: relative; height: 116px; margin-inline-end: 14px; border: 8px solid #fff; border-radius: calc(30px * var(--rounding, 1)); background: #eef0f3; box-shadow: inset 0 3px 7px rgb(16 24 40 / .24), inset 0 -2px 3px #fff, 0 0 0 1px rgb(16 24 40 / .08), 0 10px 20px -10px rgb(16 24 40 / .35); }
+.meter-liquid-battery__cell::before { content: ""; position: absolute; inset-inline-end: -20px; top: 50%; width: 10px; height: 38px; margin-top: -19px; border-radius: calc(4px * var(--rounding, 1)); background: #fff; box-shadow: inset 0 -3px 4px rgb(16 24 40 / .16), 0 0 0 1px rgb(16 24 40 / .08); }
+.meter-liquid-battery__liquid { position: absolute; inset: 0; overflow: hidden; border-radius: calc(22px * var(--rounding, 1)); filter: drop-shadow(0 -3px 0 color-mix(in srgb, var(--_liq) 58%, #fff)); }
+.meter-liquid-battery__liquid::before { content: ""; position: absolute; inset: calc((100 - var(--_v)) * 1%) -96px -8px; background: radial-gradient(60% 50% at 50% 104%, color-mix(in srgb, var(--_liq) 72%, #fff), transparent), var(--_liq); -webkit-mask: radial-gradient(66.86px at 50% 66.86px, #000 calc(100% - .7px), #0000) 0 0 / 96px 4.96px repeat-x, radial-gradient(66.86px at 50% -62.4px, #0000 calc(100% - .7px), #000) 48px 4.46px / 96px 100% repeat-x; mask: radial-gradient(66.86px at 50% 66.86px, #000 calc(100% - .7px), #0000) 0 0 / 96px 4.96px repeat-x, radial-gradient(66.86px at 50% -62.4px, #0000 calc(100% - .7px), #000) 48px 4.46px / 96px 100% repeat-x; animation: meter-liquid-battery-slosh 3.2s cubic-bezier(.2, .6, .3, 1), meter-liquid-battery-pour .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+.meter-liquid-battery__cell::after { content: ""; position: absolute; inset: 0; border-radius: calc(22px * var(--rounding, 1)); background: radial-gradient(13px 5px at 26px 78%, rgb(255 255 255 / .75), transparent); box-shadow: inset 0 3px 7px rgb(16 24 40 / .24), inset 0 -2px 8px rgb(255 255 255 / .55), inset 6px 0 8px -5px rgb(255 255 255 / .7), inset -6px 0 8px -5px rgb(255 255 255 / .7); }
+.meter-liquid-battery:hover .meter-liquid-battery__liquid::before { animation: meter-liquid-battery-again 3.2s cubic-bezier(.2, .6, .3, 1); }
+.meter-liquid-battery__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0; }
+.meter-liquid-battery__name { display: grid; font-weight: 600; }
+.meter-liquid-battery__state { color: var(--muted, #666e7b); font-weight: 400; }
+.meter-liquid-battery__pct { font-size: 32px; font-weight: 600; line-height: 36px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+@keyframes meter-liquid-battery-slosh { from { translate: -96px 0; } }
+@keyframes meter-liquid-battery-again { from { translate: -96px 0; } }
+@keyframes meter-liquid-battery-pour { from { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .meter-liquid-battery__liquid::before, .meter-liquid-battery:hover .meter-liquid-battery__liquid::before { animation: none; } }
+@media (forced-colors: active) { .meter-liquid-battery__cell { border: 2px solid CanvasText; } .meter-liquid-battery__liquid::before { forced-color-adjust: none; background: Highlight; } }

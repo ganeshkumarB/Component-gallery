@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.55.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.72.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -36,9 +36,9 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 47 | – |
-| Split buttons | `css/split.css` | 7 | `js/menu.js` |
-| Toolbars | `css/toolbar.css` | 8 | `js/toolbar.js` |
+| Buttons | `css/button.css` | 48 | – |
+| Split buttons | `css/split.css` | 13 | `js/menu.js` |
+| Toolbars | `css/toolbar.css` | 12 | `js/toolbar.js` |
 | Rich text toolbars | `css/richtext.css` | 10 | `js/toolbar.js` |
 | Text inputs | `css/input.css` | 11 | `js/input.js` |
 | Search bar | `css/searchbar.css` | 8 | `js/searchbar.js` |
@@ -53,16 +53,16 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Password strength | `css/password.css` | 8 | `js/password.js` |
 | Checkboxes & radios | `css/checkbox.css` | 19 | `js/checkbox.js` |
 | Radio buttons | `css/radio.css` | 7 | – |
-| Toggles & switches | `css/toggle.css` | 10 | – |
-| Segmented control | `css/segmented.css` | 7 | – |
+| Toggles & switches | `css/toggle.css` | 11 | – |
+| Segmented control | `css/segmented.css` | 8 | – |
 | Chips | `css/chips.css` | 8 | `js/chips.js` |
 | Rating | `css/rating.css` | 8 | – |
 | Seat pickers | `css/seats.css` | 10 | `js/seats.js` |
-| Sliders | `css/slider.css` | 9 | `js/slider.js` |
+| Sliders | `css/slider.css` | 11 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
 | Signature pads | `css/signature.css` | 10 | `js/signature.js` |
 | Form sections | `css/form.css` | 9 | `js/form.js` |
-| Tabs & segmented controls | `css/tabs.css` | 13 | `js/tabs.js` |
+| Tabs | `css/tabs.css` | 13 | `js/tabs.js` |
 | Dropdown menus | `css/menu.css` | 12 | `js/menu.js` |
 | Pagination | `css/pagination.css` | 13 | – |
 | Steppers & progress steps | `css/stepper.css` | 12 | – |
@@ -71,7 +71,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Breadcrumbs | `css/breadcrumb.css` | 7 | – |
 | Bottom navigation | `css/bottomnav.css` | 8 | `js/bottomnav.js` |
 | Command palettes | `css/palette.css` | 7 | `js/palette.js` |
-| Cards | `css/card.css` | 16 | – |
+| Cards | `css/card.css` | 17 | – |
 | Pricing cards | `css/pricing.css` | 9 | – |
 | Testimonial cards | `css/testimonial.css` | 10 | – |
 | Ticket cards | `css/ticket.css` | 10 | – |
@@ -81,19 +81,21 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Audio players | `css/audio.css` | 10 | `js/audio.js` |
 | Image croppers | `css/cropper.css` | 10 | `js/cropper.js` |
 | Tables | `css/table.css` | 13 | – |
+| Data grids | `css/datagrid.css` | 10 | `js/datagrid.js` |
 | Dialogs & modals | `css/modal.css` | 14 | – |
 | Drawers & side sheets | `css/drawer.css` | 8 | – |
 | Popovers | `css/popover.css` | 10 | – |
-| Alerts & toasts | `css/alert.css` | 14 | – |
+| Alerts | `css/alert.css` | 14 | – |
 | Toasts | `css/toast.css` | 7 | – |
 | Cookie consent | `css/consent.css` | 10 | `js/consent.js` |
-| Badges & chips | `css/badge.css` | 16 | – |
+| Badges | `css/badge.css` | 16 | – |
 | Avatars | `css/avatar.css` | 13 | – |
-| Stat cards | `css/stat.css` | 9 | – |
+| Stat cards | `css/stat.css` | 10 | – |
+| Charts | `css/chart.css` | 13 | `js/charts.js` |
 | Tooltips | `css/tooltip.css` | 12 | `js/tooltip.js` |
 | Coachmarks | `css/coachmark.css` | 10 | `js/coachmark.js` |
-| Loaders & progress | `css/loader.css` | 13 | – |
-| Usage meters | `css/meter.css` | 8 | – |
+| Loaders & progress | `css/loader.css` | 14 | – |
+| Usage meters | `css/meter.css` | 9 | – |
 | Countdown timers | `css/countdown.css` | 9 | `js/countdown.js` |
 | Weather widgets | `css/weather.css` | 10 | – |
 | Empty states | `css/empty.css` | 15 | – |
@@ -103,6 +105,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | File managers | `css/files.css` | 10 | `js/files.js` |
 | Description lists | `css/description.css` | 8 | – |
 | Comparison tables | `css/compare.css` | 10 | – |
+| Version compare | `css/diff.css` | 10 | `js/diff.js` |
 | List rows | `css/list.css` | 10 | `js/list.js` |
 | Activity timelines | `css/timeline.css` | 10 | – |
 | Gantt charts | `css/gantt.css` | 10 | – |
@@ -113,6 +116,10 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Top app bars | `css/appbar.css` | 7 | `js/appbar.js` |
 | Mega menus | `css/megamenu.css` | 10 | `js/megamenu.js` |
 | Inline edit | `css/inline.css` | 8 | `js/inline.js` |
+| Save bars | `css/savebar.css` | 10 | `js/savebar.js` |
+| Approval chains | `css/approval.css` | 9 | `js/approval.js` |
+| Rule builders | `css/rules.css` | 9 | `js/rules.js` |
+| Import mappers | `css/mapper.css` | 9 | `js/mapper.js` |
 | Permission matrices | `css/permissions.css` | 8 | `js/permissions.js` |
 | Settings panels | `css/settings.css` | 10 | `js/settings.js` |
 | Notification centres | `css/notifications.css` | 8 | – |
@@ -121,6 +128,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Comment threads | `css/comments.css` | 10 | `js/comments.js` |
 | Onboarding checklists | `css/onboarding.css` | 10 | `js/onboarding.js` |
 | Kanban boards | `css/kanban.css` | 8 | `js/kanban.js` |
+| Workflow builder | `css/flow.css` | 10 | `js/flow.js` |
 | Shopping carts | `css/cart.css` | 10 | `js/cart.js` |
 | Invoices | `css/invoice.css` | 10 | – |
 

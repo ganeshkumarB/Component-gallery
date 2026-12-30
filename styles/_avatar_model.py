@@ -25,7 +25,7 @@ PEOPLE = [dict(name="Priya Nair", initials="PN", hue=0, presence="online"), dict
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 LOOKS = [
     dict(id="soft", name="Soft", family="Initials", rules=[
-        ".{c}__face { background: var(--_bg); color: var(--_ink); }"],
+        ".{c}__face { background: var(--_bg); color: var(--_ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_ink) 10%, transparent); }"],
      note="The reference avatar: a pastel from the name's colour pair with its dark ink (7:1 or better), the same on light and dark pages."),
     dict(id="solid", name="Solid", family="Initials", rules=[
         ".{c}__face { background: var(--_ink); color: #fff; }"],
@@ -57,7 +57,7 @@ def look_css(L):
     for i, (bg, ink) in enumerate(PAIRS):
         lines.append(f".{c}--c{i} {{ --_bg: {bg}; --_ink: {ink}; }}")
     lines += [
-        f".{c}__face {{ display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-size: calc(var(--_s) * .38); font-weight: 600; line-height: 1; letter-spacing: .02em; white-space: nowrap; user-select: none; }}",
+        f".{c}__face {{ display: grid; place-items: center; overflow: hidden; border-radius: 50%; font-size: calc(var(--_s) * .38); font-weight: 600; line-height: 1; letter-spacing: -.01em; white-space: nowrap; user-select: none; }}",
         f".{c}--square .{c}__face {{ border-radius: 25%; }}",
         f".{c}__status {{ position: absolute; inset-inline-end: 0; bottom: 0; box-sizing: border-box; width: max(8px, calc(var(--_s) * .28)); height: max(8px, calc(var(--_s) * .28)); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg, #fff); }}",
         f".{c}--square .{c}__status {{ inset-inline-end: -2px; bottom: -2px; }}",
@@ -66,7 +66,7 @@ def look_css(L):
         f".{c}__status--busy {{ background: #d92d20; }}",
         f'.{c}__status--busy::after {{ content: ""; position: absolute; inset: 42% 22%; border-radius: 1px; background: #fff; }}',
         f".{c}__status--offline {{ background: var(--bg, #fff); box-shadow: 0 0 0 2px var(--bg, #fff), inset 0 0 0 2px color-mix(in srgb, #98a2b3 85%, var(--fg, #111318)); }}",
-        f".{c}__count {{ position: absolute; top: -4px; inset-inline-end: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #b42318; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg, #fff); }}",
+        f".{c}__count {{ position: absolute; top: -4px; inset-inline-end: -6px; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 6px; border-radius: 999px; background: #b42318; color: #fff; font-size: 11px; font-weight: 650; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--bg, #fff); }}",
         f".{c}--unnamed .{c}__face {{ background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1px var(--line, #e5e7eb); }}",
         f".{c}--off .{c}__face {{ background: var(--bg-2, #f4f5f7); color: var(--muted, #666e7b); box-shadow: inset 0 0 0 1.5px var(--line, #e5e7eb); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1.5px; }}",
         f".{c}--loading .{c}__face {{ background: var(--bg-2, #f4f5f7) linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg, #111318) 7%, transparent), transparent) 0 0 / 50% 100% no-repeat; box-shadow: none; animation: {c}-shimmer 1.4s ease-in-out infinite; }}",
@@ -75,7 +75,7 @@ def look_css(L):
         f".{c}--s .{c}__count {{ top: -6px; }}",
         f".{c}--l {{ --_s: 56px; }}",
         f".{c}--xl {{ --_s: 80px; }}",
-        f".{c}--xl .{c}__face {{ font-size: 28px; }}",
+        f".{c}--xl .{c}__face {{ font-size: 28px; letter-spacing: -.02em; }}",
     ]
     lines += [x.replace("{c}", c) for x in L["rules"]]
     lines += [

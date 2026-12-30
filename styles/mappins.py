@@ -78,7 +78,7 @@ _html, _css = _pattern(
     [".{c}__face { padding: 0 12px; font-size: 14px; font-weight: 700; } .{c}__face::before { display: none; }",
      # full: a dashed edge and a struck price; the pin's name and the list say it in words
      ".{c}__pin--off .{c}__face { border-style: dashed; color: var(--_mut); font-weight: 500; text-decoration: line-through; } .{c}__pin--off" + MODEL.ON + " .{c}__face { color: var(--_onsel); }",
-     ".{c}__place { padding-block: 2px 8px; } .{c}__line { flex-direction: column-reverse; } .{c}__place .{c}__state { color: var(--_fg); font-weight: 600; } .{c}__place .{c}__state--off { color: var(--_mut); font-weight: 400; } .{c}__state::before { display: none; }"])
+     ".{c}__place { padding-block: 2px 8px; } .{c}__line { flex-direction: column-reverse; } .{c}__place .{c}__state { padding: 0; border-radius: 0; background: none; color: var(--_fg); font-size: 13px; font-weight: 600; } .{c}__place .{c}__state--off { color: var(--_mut); font-weight: 400; } .{c}__state::before { display: none; }"])
 PATTERNS.append(dict(
     id="stays", name="Stays with prices", family="Pattern", tags=["stays", "prices", "travel", "booking"],
     html=_html, css=_css,

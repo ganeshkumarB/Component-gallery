@@ -94,7 +94,7 @@ def look_css(L):
     c = f"tags-{L['id']}"
     ring = "outline: 2px solid var(--_ring); outline-offset: 2px;"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_r: 8px; --_tr: 6px; --_field: var(--bg, #ffffff); --_edge: var(--muted, #666e7b); --_ink: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_tag: var(--bg-2, #f4f5f7); --_tagline: var(--line, #e5e7eb); --_tagfg: var(--fg, #111318); --_danger: var(--danger, #b42318); --_ring: var(--accent, #2f62e8); --_off: var(--bg-2, #f4f5f7); --_offfg: var(--muted, #666e7b); --_ro: transparent; position: relative; display: grid; gap: 6px; box-sizing: border-box; width: 100%; max-width: 360px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
+        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_r: 10px; --_tr: 8px; --_field: var(--bg, #ffffff); --_edge: var(--muted, #666e7b); --_ink: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_tag: var(--bg-2, #f4f5f7); --_tagline: var(--line, #e5e7eb); --_tagfg: var(--fg, #111318); --_danger: var(--danger, #b42318); --_ring: var(--accent, #2f62e8); --_off: var(--bg-2, #f4f5f7); --_offfg: var(--muted, #666e7b); --_ro: transparent; position: relative; display: grid; gap: 8px; box-sizing: border-box; width: 100%; max-width: 360px; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}--s {{ --_k: calc(.85 * var(--density, 1)); }}",
         f".{c}--l {{ --_k: calc(1.2 * var(--density, 1)); }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
@@ -104,8 +104,8 @@ def look_css(L):
         f".{c}:has(.{c}__field:focus-visible) .{c}__control {{ border-color: var(--_ring); {ring} }}",
         f".{c}__list {{ display: flex; flex-wrap: wrap; gap: calc(4px * var(--_k)); min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }}",
         f".{c}__list[hidden], .{c}__tag[hidden], .{c}__msg[hidden] {{ display: none; }}",
-        f".{c}__tag {{ display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 0; min-height: calc(28px * var(--_k)); padding-block: 1px; padding-inline: calc(8px * var(--_k)) 2px; border: 1px solid var(--_tagline); border-radius: var(--_tr); background: var(--_tag); color: var(--_tagfg); font-size: 13px; line-height: 18px; }}",
-        f".{c}__tag:not(:has(.{c}__x)) {{ padding-inline-end: calc(8px * var(--_k)); }}",
+        f".{c}__tag {{ display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box; max-width: 100%; min-width: 0; min-height: calc(28px * var(--_k)); padding-block: 1px; padding-inline: calc(10px * var(--_k)) 2px; border: 1px solid var(--_tagline); border-radius: var(--_tr); background: var(--_tag); color: var(--_tagfg); font-size: 13px; font-weight: 500; line-height: 18px; }}",
+        f".{c}__tag:not(:has(.{c}__x)) {{ padding-inline-end: calc(10px * var(--_k)); }}",
         f".{c}__text {{ min-width: 0; overflow-wrap: anywhere; }}",
         f".{c}__icon {{ flex: none; }}",
         f".{c}__x {{ flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: max(2px, calc(var(--_tr) - 2px)); background: transparent; color: inherit; cursor: pointer; transition: background-color .15s; }}",
@@ -119,7 +119,7 @@ def look_css(L):
         f".{c}__tag--locked .{c}__icon {{ opacity: .8; }}",
         f".{c}__tag--dup {{ outline: 2px solid var(--warning, #b54708); outline-offset: 1px; }}",
         f".{c}__fold {{ display: flex; }}",
-        f".{c}__more {{ box-sizing: border-box; min-height: calc(28px * var(--_k)); padding: 0 calc(8px * var(--_k)); border: 1px dashed var(--_edge); border-radius: var(--_tr); background: transparent; color: var(--_ink); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__more {{ box-sizing: border-box; min-height: calc(28px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px dashed var(--_edge); border-radius: var(--_tr); background: transparent; color: var(--_ink); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__more:hover {{ background: color-mix(in srgb, var(--_ink) 8%, transparent); }}",
         f".{c}__more:active {{ background: color-mix(in srgb, var(--_ink) 16%, transparent); }}",
         f".{c}__more:focus-visible {{ {ring} }}",

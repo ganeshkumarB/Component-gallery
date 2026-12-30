@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Time pickers",
     short="Time pickers",
     prefix="time",
-    blurb="Time pickers covered end to end: a field that takes typed times, suggestions every 15 or 30 minutes, the time zone, ranges with durations, and business hours.",
+    blurb="A field that takes typed times, suggestions every 15 or 30 minutes, the time zone, ranges with durations, and business hours.",
     families=MODEL.FAMILIES,
 )
 

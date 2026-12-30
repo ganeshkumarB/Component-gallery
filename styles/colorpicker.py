@@ -16,7 +16,7 @@ COMPONENT = dict(
     name="Colour pickers",
     short="Colour pickers",
     prefix="color",
-    blurb="Colour pickers covered end to end: a field you can type or paste into, a panel with real sliders and named swatches, three formats, and a contrast hint in words.",
+    blurb="A field you can type or paste into, a panel with real sliders and named swatches, three formats, and a contrast hint in words.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

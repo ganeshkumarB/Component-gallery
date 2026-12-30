@@ -14,13 +14,13 @@ COMPONENT = dict(
     name="Stat cards",
     short="Stat cards",
     prefix="stat",
-    blurb="KPI tiles covered end to end: six looks, link tiles, metrics where up is bad, loading, empty, failed, stale and hidden figures, and real number formats.",
+    blurb="KPI tiles: link tiles, metrics where up is bad, loading, empty, failed, stale and hidden figures, and real number formats.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 
 LOOK_STYLES = [
     dict(id=L["id"], name=L["name"], family=L["family"], tags=[L["family"].lower(), "kpi"],
-         html=MODEL.render(L, {}, f"mrr-{L['id']}"), css=MODEL.look_css(L), note=L["note"], look=True)
+         html=MODEL.render(L, {"spark": True}, f"mrr-{L['id']}"), css=MODEL.look_css(L), note=L["note"], look=True)
     for L in MODEL.LOOKS
 ]
 

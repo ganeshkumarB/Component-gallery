@@ -388,9 +388,9 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     notes.addEventListener("change", function () { setNotes(notes.checked); try { localStorage.setItem("ug-notes", notes.checked ? "1" : "0"); } catch (e) {} });
   }
 
-  /* ---- the Download menu closes on a pick, a press outside, and Esc (focus back on its button) */
+  /* ---- the Inspector's menus close on a pick, a press outside, and Esc (focus back on its button) */
   $$("details[data-menu]").forEach(function (m) {
-    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest(".head__menu a, [data-menu-pick]"))) { var had = m.contains(document.activeElement) && m.contains(e.target); m.open = false; if (had) $("summary", m).focus({ preventScroll: true }); } });
+    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest("[data-menu-pick]"))) { var had = m.contains(document.activeElement) && m.contains(e.target); m.open = false; if (had) $("summary", m).focus({ preventScroll: true }); } });
     m.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; $("summary", m).focus(); } });
   });
 
@@ -1029,4 +1029,22 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
   new MutationObserver(later).observe(canvas, { attributes: true, attributeFilter: ["data-preview"] });
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if ("ResizeObserver" in window) new ResizeObserver(fit).observe(canvas); else window.addEventListener("resize", fit);
+})();
+
+/* A small piece (under 260px) is drawn up to a quarter larger on its card, so a button is not lost in it. Wide pieces, an open style
+   and copied code keep the real size. Set before the card is on screen, and the card's height never changes. */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      var spec = e.target.querySelector(".canvas > .specimen"), box = spec && spec.parentNode;
+      if (!spec || !spec.children.length || !box.clientWidth) return;
+      var w = 0; [].forEach.call(spec.children, function (c) { w = Math.max(w, c.getBoundingClientRect().width); });
+      var h = spec.getBoundingClientRect().height, k = Math.min(1.25, box.clientWidth * .7 / w, box.clientHeight * .6 / h);
+      if (w && w < 260 && k > 1.05) spec.style.zoom = k.toFixed(2);
+    });
+  }, { rootMargin: "400px" });
+  document.querySelectorAll(".card--tile").forEach(function (c) { near.observe(c); });
 })();

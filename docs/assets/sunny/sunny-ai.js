@@ -179,7 +179,7 @@
       return gAns(comp.name + ": " + num(comp.styles) + " styles in Kalai Kit. " + (f ? f.what : ""), [A(gUrl(comp.path), comp.name), open], [GQ.figma, GQ.code, GQ.fresh], "comp");
     }
     if (/how many|number of|count|styles|components|size|big|large/.test(n) && !/which|list|what components|kinds/.test(n)) {
-      return gAns(num(C.styles) + " styles across " + num(C.components) + " components in " + C.groups + " groups, as of version " + G.version + ". " + num(C.looks) + " are looks with every state; the rest are patterns and the Creative and Spotlight sets. Plus " + num(C.icons) + " icons in " + C.iconStyles + " styles and " + C.templates + " page templates.", [open], [GQ.list, GQ.sets, GQ.fresh], "count");
+      return gAns(num(C.styles) + " styles across " + num(C.components) + " components in " + C.groups + " groups, as of version " + G.version + ". " + num(C.looks) + " are looks with every state; the rest are patterns and the Creative and Spotlight sets. Plus " + num(C.icons) + " icons in " + C.iconStyles + " styles" + (C.templates ? " and " + C.templates + " page templates" : "") + ".", [open], [GQ.list, GQ.sets, GQ.fresh], "count");
     }
     if (/which components|what components|list|groups|categories|kinds|what('s| is) (in|inside)|what does it have|what can i find/.test(n)) {
       return gAns(G.groups.map(function (g) { return g.name + " (" + g.components.length + "): " + g.components.join(", "); }).join(". ") + ".", [open], [GQ.sets, GQ.figma, GQ.fresh], "list");
@@ -189,7 +189,7 @@
       : /theme|accent|density|dark mode|light mode|corners|colou?r blind|vision/.test(n) ? "Theme panel" : /collection|star|favou?rite|save/.test(n) ? "Your collection"
       : /quiz|which component (fits|should)|choose a component/.test(n) ? "Which component fits?" : null;
     if (pickF) {
-      var ft = feature(pickF);
+      var ft = feature(pickF) || (pickF === "The kit" ? feature("Figma") : null);   // no kit zip any more: the plugin is the download
       if (ft && pickF === "Theme panel") {
         var r0 = gAns(ft.what, ON_GALLERY ? [] : [open], [GQ.figma, GQ.fresh], "f-theme");
         if (ON_GALLERY && document.querySelector("[data-tp-open]")) { r0.text += " Opening it for you."; r0.do = "tp"; }

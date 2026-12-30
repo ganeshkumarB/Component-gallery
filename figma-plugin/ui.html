@@ -1,55 +1,115 @@
 <meta charset="utf-8">
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: light dark;
+    --fg: var(--figma-color-text, #1e1e1e); --muted: var(--figma-color-text-secondary, #6b6b6b); --bg: var(--figma-color-bg, #fff);
+    --soft: var(--figma-color-bg-secondary, #f5f5f5); --line: var(--figma-color-border, #e6e6e6); --strong: var(--figma-color-border-strong, #c4c4c4);
+    --brand: var(--figma-color-border-brand-strong, #0d99ff); --brand-bg: var(--figma-color-bg-brand-tertiary, #eef7ff); --brand-fg: var(--figma-color-text-brand, #007be5);
+    --ok: var(--figma-color-text-success, #14ae5c); --ok-bg: var(--figma-color-bg-success-tertiary, #ebf8f1);
+    --bad: var(--figma-color-text-danger, #e03e1a); --bad-bg: var(--figma-color-bg-danger-tertiary, #fdf0ec); }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 12px; font: 12px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text, #1e1e1e); background: var(--figma-color-bg, #fff); }
-  .drop { position: relative; display: grid; place-items: center; height: 116px; border: 1px dashed var(--figma-color-border-strong, #b3b3b3); border-radius: 6px; text-align: center; padding: 12px; }
-  .drop:focus-within { border-style: solid; border-color: var(--figma-color-border-brand-strong, #0d99ff); }
-  .drop strong { display: block; font-size: 13px; font-weight: 600; }
-  .drop span { color: var(--figma-color-text-secondary, #666); }
-  kbd { font: inherit; padding: 0 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 3px; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px; font: 12px/1.45 Inter, system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  kbd { font: inherit; font-weight: 600; min-width: 22px; padding: 1px 6px; border: 1px solid var(--strong); border-bottom-width: 2px; border-radius: 5px; color: var(--fg); background: var(--bg); text-align: center; }
+
+  .top { display: flex; align-items: center; gap: 8px; }
+  .top svg { width: 24px; height: 28px; }
+  .top b { font-size: 13px; font-weight: 600; }
+
+  /* the whole window is about this one box */
+  .drop { position: relative; flex: 1; display: grid; place-items: center; min-height: 190px; padding: 16px; border: 1.5px dashed var(--strong); border-radius: 12px; text-align: center; cursor: text; transition: background-color .15s, border-color .15s; }
+  .drop .face { display: none; justify-items: center; gap: 8px; }
+  .drop[data-state="idle"] .face--idle, .drop[data-state="ready"] .face--idle, .drop[data-state="busy"] .face--busy,
+  .drop[data-state="done"] .face--done, .drop[data-state="error"] .face--error { display: grid; }
+  .drop:hover { border-color: var(--brand); }
+  .drop[data-state="ready"] { border: 1.5px solid var(--brand); background: var(--brand-bg); }
+  .drop[data-state="done"] { border: 1.5px solid var(--ok); background: var(--ok-bg); }
+  .drop[data-state="error"] { border: 1.5px solid var(--bad); background: var(--bad-bg); }
+  .face strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .face span { max-width: 230px; color: var(--muted); }
+  .keys { display: flex; gap: 4px; }
+  .face svg { width: 28px; height: 28px; }
+  .face--done svg { color: var(--ok); }
+  .face--error svg { color: var(--bad); }
+  .spin { width: 24px; height: 24px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: s .8s linear infinite; }
+  @keyframes s { to { rotate: 1turn; } }
   textarea { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; resize: none; border: 0; cursor: text; }
-  .vars { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--figma-color-border, #e6e6e6); }
-  .vars span { color: var(--figma-color-text-secondary, #666); }
-  button { flex: none; height: 28px; padding: 0 10px; border: 1px solid var(--figma-color-border-strong, #b3b3b3); border-radius: 5px; background: transparent; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
-  button:focus-visible { outline: 2px solid var(--figma-color-border-brand-strong, #0d99ff); outline-offset: 1px; }
-  .status { min-height: 34px; margin: 10px 0 0; color: var(--figma-color-text-secondary, #666); }
-  .status[data-tone="ok"] { color: var(--figma-color-text-success, #14ae5c); }
-  .status[data-tone="error"] { color: var(--figma-color-text-danger, #f24822); }
+
+  /* one quiet line: where the copy comes from */
+  .hint { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); }
+  .chip { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; }
+  .chip i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: var(--muted); }
+  .chip i:first-child { color: var(--brand-fg); background: var(--brand-bg); }
+  .chip svg { width: 11px; height: 11px; }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); }
+  button { height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--fg); font: inherit; font-weight: 500; cursor: pointer; }
+  button:hover { background: var(--soft); }
+  button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } .drop { transition: none; } }
+  @media (forced-colors: active) { .drop[data-state] { border-color: CanvasText; } .drop[data-state="ready"] { border-color: Highlight; } .chip i:first-child { outline: 1px solid Highlight; } }
 </style>
-<div class="drop">
+
+<header class="top"><svg viewBox="0 0 260 300" width="35" height="40" aria-hidden="true" focusable="false"><defs><linearGradient id="kk-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd861"/><stop offset="1" stop-color="#ffe9a3"/></linearGradient></defs><g><polygon points="92,86 168,86 260,275 0,275" fill="url(#kk-cone)"/><circle cx="130" cy="86" r="13" fill="#ffd54a"/><path fill="currentColor" d="M78 84A52 40 0 0 1 182 84Z"/><rect fill="currentColor" x="76" y="82" width="108" height="5" rx="2.5"/><path fill="none" stroke="currentColor" d="M130 2V46" stroke-width="5" stroke-linecap="round"/></g><ellipse cx="130" cy="275" rx="130" ry="22" fill="#ffd54a"/><path transform="translate(-4 0)" d="M112 135 V267 Q112 275.6 125 276 V279.6 H78 V276 Q92 275.6 92 267 V156 Q92 146.6 78 146.2 V143 Q98 141.6 112 135 Z M125 226 L142 211 L174.5 263 Q182 274.6 192 276 V279.6 H146 V276 Q158 275 152.6 266.5 Z M111 237.5 V231.5 C131 219 143 207 151 197 C157 189.4 163.5 186.4 170.5 186.4 A9.4 9.4 0 1 1 161.4 198 C160.6 194.6 157.4 195.6 154.4 199.4 C146 210 132 224.4 111 237.5 Z" fill="#15161a"/></svg><b>Kalai Kit</b></header>
+
+<div class="drop" data-state="idle">
   <div aria-hidden="true">
-    <strong>Paste a Kalai Kit style</strong>
-    <span>Click Figma or Component in Kalai Kit, then press <kbd>&#8984;V</kbd> / <kbd>Ctrl V</kbd> here</span>
+    <div class="face face--idle"><strong>Paste here</strong><span class="keys"><kbd class="k1">&#8984;</kbd><kbd>V</kbd></span></div>
+    <div class="face face--busy"><div class="spin"></div><strong id="busy">Building</strong></div>
+    <div class="face face--done">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>
+      <strong id="done">Added</strong><span id="done-more"></span>
+    </div>
+    <div class="face face--error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+      <strong id="err">Not a Figma copy</strong><span id="fix">Use the Figma button, then paste again.</span>
+    </div>
   </div>
-  <textarea id="paste" aria-label="Paste the copied style here" autofocus spellcheck="false"></textarea>
+  <textarea id="paste" aria-label="Paste the style you copied from Kalai Kit" autofocus spellcheck="false"></textarea>
 </div>
-<div class="vars"><span>Tokens as Light and Dark variables</span><button type="button" id="vars">Add variables</button></div>
-<p class="status" id="status" role="status" aria-live="polite">Builds a style as auto layout frames, or a look with every state as a component set.</p>
+<p class="sr" id="status" role="status" aria-live="polite"></p>
+
+<p class="hint"><span class="chip" aria-hidden="true"><i><svg viewBox="0 0 10 15"><path fill="currentColor" d="M2.5 15A2.5 2.5 0 0 0 5 12.5V10H2.5a2.5 2.5 0 0 0 0 5zM0 7.5A2.5 2.5 0 0 1 2.5 5H5v5H2.5A2.5 2.5 0 0 1 0 7.5zM0 2.5A2.5 2.5 0 0 1 2.5 0H5v5H2.5A2.5 2.5 0 0 1 0 2.5zM5 0h2.5a2.5 2.5 0 0 1 0 5H5zM10 7.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg></i><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3.5 11H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v.5"/></svg></i></span>Copy a style with the Figma button</p>
+
+<div class="foot"><span id="vars-note">Colour tokens</span><button type="button" id="vars" title="Kalai Kit's colours as Light and Dark variables in this file. Once per file.">Add variables</button></div>
+
 <script>
-  var box = document.getElementById("paste"), note = document.getElementById("status"); /* not "status": that is window.status, a string */
-  function say(text, tone) { note.textContent = text; note.dataset.tone = tone || ""; }
+  var box = document.getElementById("paste"), drop = document.querySelector(".drop"), live = document.getElementById("status");
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent), settled = false;
+  if (!mac) document.querySelector(".k1").textContent = "Ctrl";
+  function show(state, say) { drop.dataset.state = state; settled = state === "done" || state === "error"; if (say) live.textContent = say; }
+  function idle() { if (!settled && drop.dataset.state !== "busy") drop.dataset.state = document.activeElement === box ? "ready" : "idle"; }
+  function fail(title, fix) { document.getElementById("err").textContent = title; document.getElementById("fix").textContent = fix; show("error", title + ". " + fix); }
   function read(text) {
     var m = /<metadata id="ug-layout">([A-Za-z0-9+/=\s]+)<\/metadata>/.exec(text || "");
     if (!m) {
-      say(/<svg/.test(text || "") ? "This is plain SVG without layout. Copy the style again from Kalai Kit." : "Nothing to build. Click Figma on a Kalai Kit card first.", "error");
+      if (/<svg/.test(text || "")) fail("No layout in this copy", "Copy it again with the Figma button.");
+      else if (/<[a-z]/i.test(text || "")) fail("That's the code copy", "Use the Figma button next to Copy.");
+      else fail("Nothing to paste yet", "Copy a style with the Figma button first.");
       return;
     }
     try {
       var data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, "")))));
       if (!data || data.src !== "ui-gallery" || !(data.tree || (data.kind === "set" && data.variants))) throw new Error("not a Kalai Kit layout");
-      say(data.kind === "set" ? "Building " + data.variants.length + " variants…" : "Building…");
+      var what = data.kind === "set" ? "Building " + data.variants.length + " variants" : "Building";
+      document.getElementById("busy").textContent = what; show("busy", what);
       parent.postMessage({ pluginMessage: { type: "build", data: data } }, "*");
-    } catch (e) { say("Could not read this paste: " + e.message, "error"); }
+    } catch (e) { fail("Couldn't read this", "Copy it again with the Figma button."); }
   }
   box.addEventListener("paste", function (e) { e.preventDefault(); read(e.clipboardData && e.clipboardData.getData("text/plain")); });
   box.addEventListener("input", function () { if (box.value) { read(box.value); box.value = ""; } });
+  box.addEventListener("focus", function () { settled = false; idle(); });
+  box.addEventListener("blur", idle);
+  box.addEventListener("pointerdown", function () { settled = false; });
   window.onmessage = function (e) {
     var m = e.data && e.data.pluginMessage; if (!m) return;
-    if (m.type === "done") say(m.text, "ok");
-    if (m.type === "error") say("Could not build it: " + m.message, "error");
+    if (m.type === "done" && m.text.indexOf(" · ") < 0) { document.getElementById("vars-note").textContent = "Colour tokens added"; live.textContent = m.text; return; }
+    if (m.type === "done") { var parts = m.text.split(" · "); document.getElementById("done").textContent = parts[0];
+      document.getElementById("done-more").textContent = (parts[1] || "").split(".")[0].replace(/\s*\(.*?\)/, ""); show("done", m.text); }
+    if (m.type === "error") fail("Couldn't build it", m.message);
     box.focus();
   };
-  document.getElementById("vars").addEventListener("click", function () { say("Adding variables…"); parent.postMessage({ pluginMessage: { type: "variables" } }, "*"); });
-  window.addEventListener("focus", function () { if (document.activeElement !== document.getElementById("vars")) box.focus(); });
+  document.getElementById("vars").addEventListener("click", function () { live.textContent = "Adding colour variables"; parent.postMessage({ pluginMessage: { type: "variables" } }, "*"); });
+  window.addEventListener("focus", function () { var a = document.activeElement; if (!a || a === document.body) box.focus(); });
+  idle();
 </script>

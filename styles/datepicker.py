@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Date pickers",
     short="Date pickers",
     prefix="date",
-    blurb="Date pickers covered end to end: a field you can type in, a calendar with one tab stop and real arrow keys, single dates and ranges, unavailable days, and two week starts.",
+    blurb="A field you can type in, a calendar with one tab stop and real arrow keys, single dates and ranges, unavailable days, and two week starts.",
     families=MODEL.FAMILIES,
 )
 

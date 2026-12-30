@@ -1,5 +1,5 @@
 """Split buttons, covered end to end. The anatomy (a main action, the arrow beside it and the menu it opens), the
-seven looks, tones, sizes, every state and the edge cases live in styles/_split_model.py; tools/build.py renders
+thirteen looks, tones, sizes, every state and the edge cases live in styles/_split_model.py; tools/build.py renders
 them into the complete component page. STYLES keeps the default of each look (for counts, the home tile and
 styles.css). The menu runs on the dropdown menu's script, menu.js, unchanged: the arrow is its menu button."""
 import importlib.util as _u
@@ -14,7 +14,7 @@ COMPONENT = dict(
     name="Split buttons",
     short="Split buttons",
     prefix="split",
-    blurb="A main action with a menu of its variants: seven looks, three tones, three sizes and the edge cases.",
+    blurb="A main action with a menu of its variants, in three tones and sizes, with the edge cases.",
     families=MODEL.FAMILIES,
 )
 

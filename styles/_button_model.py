@@ -34,22 +34,22 @@ NOT = ':not(:disabled):not([aria-disabled="true"])'
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 # vars: the neutral tone, when the look has its own. box: the resting look. hover / active / focus: what changes.
 LOOKS = [
-    dict(id="solid", name="Solid", family="Solid", radius="8px",
+    dict(id="solid", name="Solid", family="Solid", radius="10px",
          box="background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000);",
          hover="background: color-mix(in srgb, var(--_t) 86%, var(--_to, var(--bg, #fff)));",
          active="background: color-mix(in srgb, var(--_t) 74%, var(--_to, var(--bg, #fff)));",
          note="The primary action. Neutral reads as ink on light and as paper on dark; use one Solid accent button per view."),
-    dict(id="soft", name="Soft", family="Soft", radius="8px",
+    dict(id="soft", name="Soft", family="Soft", radius="10px",
          box="background: color-mix(in srgb, var(--_t) 10%, transparent); color: var(--_ink);",
          hover="background: color-mix(in srgb, var(--_t) 16%, transparent);",
          active="background: color-mix(in srgb, var(--_t) 24%, transparent);",
          note="A tinted secondary action. The label carries the contrast (4.5:1 on light and dark); the tint only groups it."),
-    dict(id="outline", name="Outline", family="Outline", radius="8px",
-         box="border: 1px solid color-mix(in srgb, var(--_t) 55%, var(--muted, #666e7b)); background: var(--bg, #fff); color: var(--_ink); box-shadow: var(--lift, 0 0 #0000);",
+    dict(id="outline", name="Outline", family="Outline", radius="10px",
+         box="border: 1px solid color-mix(in srgb, var(--_t) 55%, var(--muted, #666e7b)); background: var(--bg, #fff); color: var(--_ink); box-shadow: var(--lift, 0 0 #0000), 0 1px 2px rgba(16, 24, 40, .04);",
          hover="border-color: var(--_ink); background: color-mix(in srgb, var(--_t) 6%, var(--bg, #fff));",
          active="background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff));",
          note="The everyday secondary button: Cancel, Export, Edit. Sits beside a Solid button without competing with it."),
-    dict(id="ghost", name="Ghost", family="Ghost", radius="8px",
+    dict(id="ghost", name="Ghost", family="Ghost", radius="10px",
          box="background: transparent; color: var(--_ink);",
          hover="background: color-mix(in srgb, var(--_t) 8%, transparent);",
          active="background: color-mix(in srgb, var(--_t) 14%, transparent);",
@@ -59,7 +59,7 @@ LOOKS = [
          hover="background: color-mix(in srgb, var(--_t) 88%, var(--bg, #fff)); box-shadow: 0 6px 14px -8px var(--_t); transform: translateY(-1px);",
          active="background: color-mix(in srgb, var(--_t) 78%, var(--bg, #fff)); box-shadow: none; transform: none;",
          note="Friendly and marketing-led: invitations, onboarding, empty states. Lifts 1px on hover; still under reduced motion."),
-    dict(id="mono", name="Mono", family="Developer", radius="4px", mono=True,
+    dict(id="mono", name="Mono", family="Developer", radius="6px", mono=True,
          box="background: var(--_t); color: var(--_on); box-shadow: var(--lift, 0 0 #0000), var(--raise, 0 0 #0000);",
          hover="background: color-mix(in srgb, var(--_t) 84%, var(--_to, var(--bg, #fff)));",
          active="background: color-mix(in srgb, var(--_t) 72%, var(--_to, var(--bg, #fff)));",
@@ -82,8 +82,8 @@ FAMILIES = ["Solid", "Soft", "Outline", "Ghost", "Rounded", "Developer", "Depth"
 def look_css(L):
     c = f"btn-{L['id']}"
     pad = L.get("pad", 16)
-    font = ('font: 500 12px/20px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase;'
-            if L.get("mono") else "font: inherit; font-size: 14px; font-weight: 500; line-height: 20px;")
+    font = ('font: 600 12px/20px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase;'
+            if L.get("mono") else "font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -.01em;")
     off = f'.{c}:disabled, .{c}[aria-disabled="true"]'
     lines = [
         f".{c} {{ --_t: var(--fg, #111318); --_on: var(--bg, #fff); --_ink: color-mix(in srgb, var(--_t) 65%, var(--fg, #111318)); {L.get('vars', '')} position: relative; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px {pad}px; border: 0; border-radius: {L['radius']}; {font} text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s, transform .15s; {L['box']} }}",
@@ -106,7 +106,7 @@ def look_css(L):
         f".{c}:hover{NOT} .{c}__arrow {{ translate: 2px 0; }}",
         f".{c}:dir(rtl) .{c}__arrow svg {{ transform: scaleX(-1); }}",
         f".{c}:dir(rtl):hover{NOT} .{c}__arrow {{ translate: -2px 0; }}",
-        f".{c}__count {{ flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }}",
+        f".{c}__count {{ flex: none; min-width: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, currentColor 16%, transparent); font-size: 12px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; letter-spacing: 0; }}",
         f".{c}__wrap {{ display: inline-grid; justify-items: start; gap: 8px; }}",
         f".{c}__why {{ margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; text-transform: none; letter-spacing: 0; }}",
         # disabled: unavailable for now. aria-disabled keeps it focusable, so a reason can be found

@@ -477,6 +477,44 @@
     }
   });
 
+  /* 24 · approvals, rules and imports: no server here either. A decision takes a moment and holds; a rule is tried on forty
+     made-up expenses; an import counts up and is done */
+  document.addEventListener("ug:approval", function (e) {
+    if (!spec(e.target) || e.detail.action === "undo") return;
+    e.preventDefault();
+    setTimeout(e.detail.done, 700);
+  });
+  document.addEventListener("ug:rules", function (e) {
+    if (!spec(e.target) || !e.detail.valid || !e.detail.count) return;
+    var said = e.target.querySelector('[class$="__count"]'), old = said && (said.ugSaid = said.ugSaid || said.textContent); if (!old) return;
+    var teams = ["Design", "Sales", "Support"], kinds = ["Travel", "Software", "Meals"], hit = 0;
+    for (var i = 0; i < 40; i++) if (UGRules.test(e.detail.value, { amount: (i * 137) % 900, team: teams[i % 3], category: kinds[(i * 7) % 3], note: i % 4 ? "taxi" : "", date: "2025-0" + (i % 9 + 1) + "-12", plan: i % 3 ? "Free" : "Team", invites: i % 6 })) hit++;
+    setTimeout(function () { e.detail.count(/^Matches/.test(old) ? "Matches " + (hit === 40 ? "all" : hit || "none") + " of 40 expenses" : old); }, 500);
+  });
+  document.addEventListener("ug:import", function (e) {
+    if (!spec(e.target)) return;
+    e.preventDefault();
+    var all = e.detail.rows.length, n = 0;
+    (function step() { n++; if (n > all) return e.detail.done(); e.detail.progress(n); setTimeout(step, Math.max(60, 900 / all)); })();
+  });
+
+  /* 23 · data grids: no server here, so each cell takes a moment to save and works */
+  document.addEventListener("ug:cell", function (e) {
+    if (!spec(e.target)) return;
+    e.preventDefault();
+    setTimeout(e.detail.done, 600);
+  });
+
+  /* 22 · save bars: there is no server here, so a save takes a second and works; a bar with no form around it comes back */
+  document.addEventListener("ug:save", function (e) {
+    if (!spec(e.target)) return;
+    e.preventDefault();
+    setTimeout(function () {
+      e.detail.done();
+      if (!e.detail.form) setTimeout(function () { if (window.UGSavebar) UGSavebar.state(e.target); }, 2200);
+    }, 1100);
+  });
+
   /* 21 · keyboard map (Guidelines): a key pressed in the demo lights its cap and the table rows about it */
   function keyTok(e) {
     if (e.key === " ") return "Space";

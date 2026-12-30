@@ -106,7 +106,7 @@ LOOKS = [
          note="The auditorium with the lights down: its own dark surface with fixed light inks, so it reads the same on a light or a dark page. Small round seats under a lit bar marked Screen, amber for what is chosen, and the total in large figures. A wide house scrolls sideways inside a named region."),
     dict(id="brutalist", name="Brutalist", family="Playful", fit=False,
          root=("--_w: 420px; --_bg: color-mix(in srgb, var(--bg, #ffffff) 90%, #ffcd05); --_mut: var(--fg, #111318); --_rule: var(--fg, #111318); --_edge: var(--fg, #111318); --_r: 0px; " + ACCENT_BTN +
-               "--_chover: var(--accent, #2f62e8); padding: calc(16px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); " + MONO),
+               "--_chover: var(--accent, #2f62e8); padding: calc(20px * var(--_k)); border: 2px solid var(--_fg); background: var(--_bg); box-shadow: 4px 4px 0 var(--_fg); " + MONO),
          rules=[
              ".{c}__title { font-size: 16px; letter-spacing: .04em; text-transform: uppercase; } .{c}__front { width: 100%; padding: 4px 0; border: 2px solid var(--_fg); border-radius: 0; background: var(--_fg); color: var(--bg, #ffffff); }",
              ".{c}__mark { border-width: 2px; font-size: 12px; } .{c}__input:checked + .{c}__mark, .{c}__mark--on { border-color: var(--_fg); box-shadow: 2px 2px 0 var(--_fg); }",
@@ -131,10 +131,10 @@ BASE_CSS = [
     "container-type: inline-size; position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(16px * var(--_k)); width: var(--_w, 400px); max-width: 100%; margin: 0; "
     "color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; {root} }",
     # the group: a fieldset whose legend is the title. The legend floats so it lays out like any block
-    ".{c}__map { min-width: 0; margin: 0; padding: 0; border: 0; } .{c}__title { float: inline-start; width: 100%; margin: 0; padding: 0; color: inherit; font-size: 18px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } "
+    ".{c}__map { min-width: 0; margin: 0; padding: 0; border: 0; } .{c}__title { float: inline-start; width: 100%; margin: 0; padding: 0; color: inherit; font-size: 18px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; overflow-wrap: anywhere; } "
     ".{c}__title + * { clear: both; }",
     ".{c}__sub, .{c}__hint { margin: 2px 0 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
-    ".{c}__fail { clear: both; display: flex; align-items: flex-start; gap: 8px; margin-block-start: calc(12px * var(--_k)); padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--_bad); border-radius: 10px; } "
+    ".{c}__fail { clear: both; display: flex; align-items: flex-start; gap: 8px; margin-block-start: calc(12px * var(--_k)); padding: calc(12px * var(--_k)) 14px; border: 1px solid var(--_bad); border-radius: 12px; background: color-mix(in srgb, var(--_bad) 6%, var(--_bg)); } "
     ".{c}__warn { flex: none; margin-block-start: 1px; color: var(--_bad); } .{c}__error { flex: 1 1 0; min-width: 0; margin: 0; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }",
     ".{c}__tools { clear: both; display: flex; margin-block-start: calc(12px * var(--_k)); } .{c}__fail[hidden], .{c}__tools[hidden] { display: none; }",
     # the map: its wrapper is the only thing that ever scrolls sideways. The padding keeps a seat's focus ring inside it
@@ -174,11 +174,11 @@ BASE_CSS = [
     ".{c}__seat--bone { cursor: default; } .{c}__mark--bone { border-color: transparent; background: color-mix(in srgb, var(--_fg) 14%, transparent); }",
     # the key: the same shapes, each with its word
     ".{c}__key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; color: var(--_mut); font-size: 13px; line-height: 20px; } "
-    ".{c}__keyitem { display: inline-flex; align-items: center; gap: 6px; } .{c}__key .{c}__mark { flex: none; width: 20px; }",
+    ".{c}__keyitem { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; } .{c}__key .{c}__mark { flex: none; width: 20px; }",
     # the foot: what the limit is, what is chosen and what it costs, then the way on
     ".{c}__foot { display: flex; flex-wrap: wrap; align-items: center; gap: calc(10px * var(--_k)) 16px; padding-block-start: calc(14px * var(--_k)); border-block-start: 1px solid var(--_rule); } "
     ".{c}__limit { flex: 1 1 100%; margin: 0; font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; } .{c}__limit:empty, .{c}__picked:empty { display: none; }",
-    ".{c}__sum { flex: 1 1 9em; min-width: 0; } .{c}__summary { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } "
+    ".{c}__sum { flex: 1 1 9em; min-width: 0; } .{c}__summary { margin: 0; font-size: 18px; font-weight: 650; line-height: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } "
     ".{c}__picked { margin: 0; color: var(--_mut); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }",
     ".{c}__book { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: max(36px, calc(44px * var(--_k))); margin: 0; padding: 0 20px; border: 1px solid transparent; border-radius: 10px; "
     "background: var(--_cbg, var(--_fg)); color: var(--_cfg, var(--_bg)); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s; }",

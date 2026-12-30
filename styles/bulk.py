@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Bulk action bars",
     short="Bulk actions",
     prefix="bulk",
-    blurb="Bulk action bars covered end to end: six looks, a count that announces itself, select all across pages, Delete set apart, and inline or floating placement.",
+    blurb="A count that announces itself, select all across pages, Delete set apart, and inline or floating placement.",
     families=MODEL.FAMILIES,
 )
 

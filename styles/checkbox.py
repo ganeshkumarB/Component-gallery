@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="checkbox",
     name="Checkboxes & radios",
     prefix="check",
-    blurb="Checkboxes and radios covered end to end: seven looks, three sizes, every state, and the edge cases real forms hit.",
+    blurb="Three sizes, every state, and the edge cases real forms hit.",
     families=MODEL.FAMILIES + ["Pattern", "Creative"],
 )
 

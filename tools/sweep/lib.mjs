@@ -23,9 +23,6 @@ export const urlOf = (base, run, page) => run.mode ? `${base}_host/${page.split(
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CALL_TIMEOUT = Number(process.env.UG_CALL_TIMEOUT || 120000);  // ms for one browser call
 
-// the template modules, from tools/tpl: id, layouts, scenes (every step and state) and one file name for each layout
-export const MODULES = () => JSON.parse(execFileSync("python3", ["-c", "import json, tpl; print(json.dumps([dict(id=m['id'], layouts=[l[0] for l in m['layouts']], scenes=[s[0] for s in m['steps'] + m['states']]) for m in tpl.MODULES]))"], { cwd: join(ROOT, "tools"), encoding: "utf8" }))
-  .map(m => ({ ...m, files: m.layouts.map((l, i) => m.id + (i ? "-" + l : "")) }));
 export const COMPONENTS = () => readdirSync(DOCS).filter(d => !d.startsWith("_") && existsSync(join(DOCS, d, "styles.json"))).sort();
 
 export function args(argv = process.argv.slice(2)) {
@@ -74,7 +71,9 @@ function chromePath() {
 async function launch() {
   const profile = mkdtempSync(join(tmpdir(), "ug-sweep-"));
   const proc = spawn(chromePath(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run",
-    "--no-default-browser-check", "--disable-extensions", "--no-proxy-server", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"],
+    "--no-default-browser-check", "--disable-extensions", "--no-proxy-server", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []),
+    // SWEEP_NO_MOUSE=1 draws pages as GitHub's Linux Chrome does: no mouse there, so (hover: none) rules apply
+    ...(process.env.SWEEP_NO_MOUSE ? ["--blink-settings=primaryHoverType=1,availableHoverTypes=1,primaryPointerType=1,availablePointerTypes=1"] : []), "about:blank"],
     { stdio: "ignore" });
   let port;
   for (let i = 0; i < 300 && !port && proc.exitCode === null; i++) {

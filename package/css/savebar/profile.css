@@ -1,0 +1,24 @@
+/* Kalai Kit · Save bars · Profile settings · https://gallery.ganeshuxcraft.in/savebar/#look-profile */
+.savebar-profile { box-sizing: border-box; width: 560px; max-width: 100%; border: 1px solid var(--edge, var(--line, #e5e7eb)); border-radius: calc(18px * var(--rounding, 1)); background: var(--bg, #ffffff); box-shadow: var(--lift, 0 0 #0000), 0 1px 2px rgba(16, 24, 40, .04); color: var(--fg, #111318); font-size: 14px; line-height: 20px; text-align: start; backdrop-filter: var(--blur, none); }
+.savebar-profile__title { margin: 0; font-size: 18px; font-weight: 650; line-height: 26px; letter-spacing: -.015em; }
+.savebar-profile__field { display: grid; gap: 6px; min-width: 0; font-weight: 500; }
+.savebar-profile__input { box-sizing: border-box; width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--muted, #666e7b); border-radius: calc(10px * var(--rounding, 1)); background: var(--bg, #ffffff); color: var(--fg, #111318); font: inherit; font-weight: 400; transition: border-color .15s; box-shadow: var(--lift, 0 0 #0000); }
+.savebar-profile__input:hover { border-color: var(--fg, #111318); }
+.savebar-profile__input:focus-visible { border-color: var(--accent, #2f62e8); outline: 2px solid var(--accent, #2f62e8); outline-offset: 0; }
+.savebar-profile__dock { --_tone: var(--warning, #b54708); --_dot: #f79009; transition: opacity .2s, transform .25s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+.savebar-profile__dock[data-state="saving"] { --_tone: var(--accent, #2f62e8); --_dot: var(--_tone); }  .savebar-profile__dock[data-state="saved"] { --_tone: var(--success, #067647); --_dot: var(--_tone); }  .savebar-profile__dock[data-state="failed"], .savebar-profile__dock[data-state="invalid"], .savebar-profile__dock[data-state="conflict"] { --_tone: var(--danger, #b42318); --_dot: var(--_tone); }
+.savebar-profile__dock[data-state="clean"] { visibility: hidden; opacity: 0; transform: translateY(10px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.savebar-profile__status { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.savebar-profile__btn { box-sizing: border-box; height: 40px; padding: 0 16px; border: 0; border-radius: calc(10px * var(--rounding, 1)); background: none; color: var(--fg, #111318); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .15s, transform .15s; }
+.savebar-profile__btn:hover { background: color-mix(in srgb, var(--fg, #111318) 7%, transparent); }  .savebar-profile__btn:active { transform: translateY(1px); }  .savebar-profile__btn:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.savebar-profile__save { background: var(--accent, #2f62e8); color: var(--on-accent, #ffffff); }  .savebar-profile__save:hover { background: color-mix(in srgb, var(--accent, #2f62e8) 88%, var(--fg, #111318)); }
+.savebar-profile__btn[aria-disabled="true"] { opacity: .55; cursor: progress; transform: none; }  .savebar-profile__btn[hidden] { display: none; }
+.savebar-profile__dock[data-state="saved"] .savebar-profile__btn[hidden] { display: block; visibility: hidden; }
+.savebar-profile__title { padding: 24px 24px 0; }
+.savebar-profile__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px 16px; padding: 20px 24px 28px; }
+.savebar-profile__pick { position: relative; display: block; }  .savebar-profile__pick .savebar-profile__input { padding-inline-end: 34px; appearance: none; cursor: pointer; }  .savebar-profile__pick::after { content: ""; position: absolute; inset-block-start: 14px; inset-inline-end: 15px; width: 7px; height: 7px; border: solid var(--muted, #666e7b); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.savebar-profile__dock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; box-sizing: border-box; min-height: 56px; margin: 0 8px 8px; padding: 8px 8px 8px 16px; border-radius: calc(12px * var(--rounding, 1)); background: color-mix(in srgb, var(--_dot) 11%, var(--bg, #ffffff)); }
+.savebar-profile__text { flex: 1 1 160px; min-width: 0; }  .savebar-profile__detail { margin: 0; color: color-mix(in srgb, var(--muted, #666e7b) 70%, var(--fg, #111318)); font-size: 13px; }  .savebar-profile__detail[hidden] { display: none; }
+.savebar-profile__acts { display: flex; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .savebar-profile__dock, .savebar-profile__dock[data-state="clean"], .savebar-profile__btn { transition: none; transform: none; } }
+@media (forced-colors: active) { .savebar-profile, .savebar-profile__dock { border: 1px solid CanvasText; } .savebar-profile__btn { border: 1px solid ButtonText; } }

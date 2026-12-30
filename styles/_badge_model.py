@@ -26,7 +26,7 @@ TONE_VARS = {"neutral": ("#667085", "#eaecf0"), "info": ("#2f62e8", "#dbeafe"), 
 INK = "color-mix(in srgb, var(--_t) 58%, var(--fg, #111318))"
 LOOKS = [
     dict(id="soft", name="Soft", family="Tinted", rules=[
-        ".{c} { background: color-mix(in srgb, var(--_t) 13%, var(--bg, #fff)); color: " + INK + "; }"],
+        ".{c} { background: color-mix(in srgb, var(--_t) 12%, var(--bg, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_t) 14%, transparent); color: " + INK + "; }"],
      note="The reference badge: a light tint of the tone and text mixed from the tone and the page's ink, so it reads on light and dark."),
     dict(id="solid", name="Solid", family="Bold", rules=[
         ".{c} { background: var(--_t); color: #fff; }",
@@ -56,7 +56,7 @@ FAMILIES = ["Tinted", "Bold", "Outline", "Neutral", "Playful"]
 def look_css(L):
     c = f"badge-{L['id']}"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 999px; display: inline-flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; max-width: 100%; height: calc(22px * var(--_k)); padding: 0 calc(8px * var(--_k)); border-radius: var(--_r); font-size: calc(12px * var(--_fk)); font-weight: 500; line-height: 1; white-space: nowrap; vertical-align: middle; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_r: 999px; display: inline-flex; align-items: center; gap: calc(6px * var(--_k)); box-sizing: border-box; max-width: 100%; height: calc(24px * var(--_k)); padding: 0 calc(10px * var(--_k)); border-radius: var(--_r); font-size: calc(12px * var(--_fk)); font-weight: 600; line-height: 1; white-space: nowrap; vertical-align: middle; }}",
     ]
     for t in TONES:
         col, pastel = TONE_VARS[t]

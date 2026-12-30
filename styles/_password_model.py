@@ -75,16 +75,16 @@ FOCUS = "outline: 2px solid var(--_fc); outline-offset: 2px;"
 _HAS_F = ".{c}__control:has(.{c}__field:focus-visible), .{c}__control:has(.{c}__confirm:focus-visible)"
 LOOKS = [
     dict(id="outline", name="Outline", family="Outline", vars="", rules=[
-        ".{c}__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }",
+        ".{c}__control { border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__control:hover { border-color: var(--fg, #111318); }",
         _HAS_F + " { border-color: var(--accent, #2f62e8); " + FOCUS + " }"],
      note="The reference: an outlined field with Show as its end segment, three bars under it and a checklist whose rings fill with a tick. Use it wherever a new password is set."),
-    dict(id="soft", name="Soft card", family="Filled", vars="--_r: 10px; --_sh: 6px; --_ms: 18px;", rules=[
+    dict(id="soft", name="Soft card", family="Filled", vars="--_r: 12px; --_sh: 6px; --_ms: 18px;", rules=[
         ".{c}__control { border: 1px solid transparent; border-bottom-color: var(--muted, #666e7b); background: var(--bg-2, #f4f5f7); }",
         ".{c}__control:hover { border-bottom-color: var(--fg, #111318); }",
         _HAS_F + " { border-color: var(--accent, #2f62e8); background: var(--bg, #fff); " + FOCUS + " }",
         ".{c}__toggle { border-inline-start-color: transparent; }",
-        ".{c}[data-ug-ready] .{c}__rules { padding: calc(10px * var(--_k)) 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg-2, #f4f5f7); }"],
+        ".{c}[data-ug-ready] .{c}__rules { gap: calc(6px * var(--_k)); padding: calc(14px * var(--_k)) 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg-2, #f4f5f7); }"],
      note="A filled field with the rules on a quiet card and thicker bars, for onboarding and settings pages with room. The field keeps a --muted baseline so its edge passes 3:1."),
     dict(id="underline", name="Underline", family="Editorial", vars="--_r: 0px; --_sh: 2px; --_sr: 0px; --_sg: 2px; --_ms: 14px;", rules=[
         ".{c} { gap: calc(8px * var(--_k)); }",
@@ -108,7 +108,7 @@ LOOKS = [
         '.{c}[data-ug-ready] .{c}__rule[data-state="met"] { border-color: var(--success, #067647); background: color-mix(in srgb, var(--success, #067647) 10%, var(--bg, #fff)); color: var(--fg, #111318); }',
         ".{c}__mark { margin-top: 0; }"],
      note="A 48px pill with a 46px Show button, dots for the meter and the rules as chips that fill in as they are met. A touch-first field for consumer sign-up."),
-    dict(id="console", name="Console", family="Dense", vars="--_h: 36px; --_r: 4px; --_sh: 10px; --_sf: 0 0 10px; --_sr: 1px; --_sg: 3px; --_ms: 14px; --_mr: 2px;", rules=[
+    dict(id="console", name="Console", family="Dense", vars="--_h: 36px; --_r: 6px; --_sh: 10px; --_sf: 0 0 10px; --_sr: 1px; --_sg: 3px; --_ms: 14px; --_mr: 2px;", rules=[
         ".{c} { gap: calc(5px * var(--_k)); font-size: 13px; }",
         ".{c}__control { padding-inline-start: 10px; border: 1px solid var(--muted, #666e7b); background: var(--bg, #fff); }",
         ".{c}__control:hover { border-color: var(--fg, #111318); }",
@@ -130,7 +130,7 @@ LOOKS = [
         ".{c}__seg[data-on] { box-shadow: inset 0 0 0 2px var(--fg, #111318); }",
         ".{c}__mark { border: 2px solid var(--fg, #111318); }",
         '.{c}__rule[data-state="met"] .{c}__mark { border-color: var(--fg, #111318); }',
-        ".{c}__word { font-family: ui-monospace, monospace; text-transform: uppercase; }"],
+        ".{c}__word { border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--fg, #111318); font-family: ui-monospace, monospace; text-transform: uppercase; }"],
      note="Hard edges, a hard shadow and framed blocks that fill in, on a warm Show button that follows the page's theme. For internal tools with a personality."),
 ]
 FAMILIES = ["Outline", "Filled", "Dense", "Editorial", "Rounded", "Playful"]
@@ -141,11 +141,11 @@ def look_css(L):
     note = f".{c}__err, .{c}__caps, .{c}__space, .{c}__match"
     off = f".{c}:not([data-ug-ready])"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_r: 8px; --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b); {L['vars']} "
+        f".{c} {{ --_k: var(--density, 1); --_h: 40px; --_r: 10px; --_sh: 4px; --_sf: 1; --_sr: 999px; --_sg: 4px; --_ms: 16px; --_mr: 50%; --_fc: var(--accent, #2f62e8); --_lv: var(--muted, #666e7b); {L['vars']} "
         f"position: relative; display: grid; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 300px; max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }}",
         f".{c}__label {{ font-size: 13px; font-weight: 500; line-height: 18px; overflow-wrap: anywhere; }}",
         f".{c}__hint {{ margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
-        f".{c}__control {{ display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 12px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
+        f".{c}__control {{ display: flex; align-items: center; box-sizing: border-box; min-height: calc(var(--_h) * var(--_k)); padding-inline-start: 14px; border-radius: var(--_r); transition: border-color .15s, background-color .15s, box-shadow .15s; }}",
         # the field: no length cap, paste allowed, and its text never styled away
         f".{c}__field, .{c}__confirm {{ flex: 1; box-sizing: border-box; width: 100%; min-width: 0; height: calc((var(--_h) - 4px) * var(--_k)); margin: 0; padding: 0; padding-inline-end: 8px; border: 0; background: transparent; color: inherit; font: inherit; }}",
         f".{c}__field:focus-visible, .{c}__confirm:focus-visible {{ outline: none; }}",
@@ -164,7 +164,8 @@ def look_css(L):
         f'.{c}__strength[data-level="fair"] {{ --_lv: var(--warning, #b54708); }}',
         f'.{c}__strength[data-level="strong"] {{ --_lv: var(--success, #067647); }}',
         f".{c}__level {{ display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; color: var(--muted, #666e7b); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
-        f".{c}__word {{ color: var(--fg, #111318); font-weight: 600; }}",
+        # the level word is a tinted pill in its own tone: a 12% wash behind text mixed from the tone and the page ink
+        f".{c}__word {{ padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--_lv) 12%, transparent); color: color-mix(in srgb, var(--_lv) 58%, var(--fg, #111318)); font-weight: 600; }}",
         f".{c}__word:empty {{ display: none; }}",
         # notices: the error (names what is still needed), Caps Lock, a space at either end, the confirm field's match
         f"{note} {{ display: flex; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }}",
@@ -196,7 +197,7 @@ def look_css(L):
     lines += [
         f"@media (prefers-reduced-motion: reduce) {{ .{c}__control, .{c}__toggle, .{c}__seg, .{c}__mark {{ transition: none; }} }}",
         # forced colours: filled segments and ticks are solid system colours, hollow ones keep a CanvasText edge
-        f"@media (forced-colors: active) {{ .{c}__control {{ border: 1px solid CanvasText; box-shadow: none; }} .{c}__seg {{ border: 1px solid CanvasText; box-shadow: none; }} .{c}__seg[data-on] {{ forced-color-adjust: none; background: CanvasText; }} "
+        f"@media (forced-colors: active) {{ .{c}__control {{ border: 1px solid CanvasText; box-shadow: none; }} .{c}__word {{ border: 1px solid CanvasText; }} .{c}__seg {{ border: 1px solid CanvasText; box-shadow: none; }} .{c}__seg[data-on] {{ forced-color-adjust: none; background: CanvasText; }} "
         f'.{c}__rule[data-state="met"] .{c}__mark {{ forced-color-adjust: none; border-color: Highlight; background: Highlight; }} .{c}__rule[data-state="met"] .{c}__mark::after {{ border-color: HighlightText; }} '
         f'.{c}__control:has(.{c}__field[aria-invalid="true"]), .{c}__control:has(.{c}__confirm[aria-invalid="true"]) {{ border-width: 2px; }} '
         f".{c}__control:has(.{c}__field:focus-visible), .{c}__control:has(.{c}__confirm:focus-visible), .{c}__toggle:focus-visible {{ outline-color: Highlight; }} }}",

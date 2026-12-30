@@ -49,7 +49,7 @@ def icon(name, size=16, cls=""):
 # Each look mostly re-points the private variables the base rules read (--_bg, --_new, --_hover, --_acc ...).
 LOOKS = [
     dict(id="panel", name="Popover panel", family="Panel", rules=[
-        ".{c} { --_new: color-mix(in srgb, var(--accent, #2f62e8) 6%, var(--bg, #ffffff)); border: 1px solid var(--_line); border-radius: 12px; box-shadow: 0 16px 40px -16px rgba(16, 24, 40, .28), 0 2px 6px rgba(16, 24, 40, .06); overflow: hidden; }",
+        ".{c} { --_new: color-mix(in srgb, var(--accent, #2f62e8) 6%, var(--bg, #ffffff)); border: 1px solid var(--_line); border-radius: 16px; box-shadow: 0 16px 40px -16px rgba(16, 24, 40, .28), 0 2px 6px rgba(16, 24, 40, .06); overflow: hidden; }",
         ".{c}__filter { gap: calc(16px * var(--_k)); padding-bottom: 0; border-bottom: 1px solid var(--_line); }",
         ".{c}__chip { min-height: 36px; padding-inline: 2px; border: 0; border-radius: 4px 4px 0 0; box-shadow: inset 0 -2px 0 transparent; }",
         ".{c}__chip:hover { box-shadow: inset 0 -2px 0 var(--_line); }",
@@ -67,9 +67,9 @@ LOOKS = [
         ".{c}__foot { border-top-color: var(--_line); }"],
      note="No frame and hairline rows, for the full notifications page or an inbox column, where a panel's border would be a box in a box."),
     dict(id="cards", name="Card feed", family="Feed", rules=[
-        ".{c} { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 4%, var(--bg, #ffffff)); --_rowr: 10px; padding-block-end: calc(8px * var(--_k)); border-radius: 14px; }",
+        ".{c} { --_bg: var(--bg-2, #f4f5f7); --_hover: color-mix(in srgb, var(--fg, #111318) 4%, var(--bg, #ffffff)); --_rowr: 12px; padding-block-end: calc(8px * var(--_k)); border-radius: 16px; }",
         ".{c}__list { display: flex; flex-direction: column; gap: calc(8px * var(--_k)); padding-inline: calc(8px * var(--_k)); }",
-        ".{c}__item { border: 1px solid var(--_line); background: var(--_card); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }",
+        ".{c}__item { border: 1px solid var(--_line); background: var(--_card); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }",
         ".{c}__item--unread { border-color: color-mix(in srgb, var(--accent, #2f62e8) 45%, var(--_line)); }",
         ".{c}__day { padding-inline: calc(12px * var(--_k)); }",
         ".{c}__bar:not(.{c}__bar--sr):has(.{c}__live:not(:empty)) { border: 1px solid var(--_line); background: var(--_card); }",
@@ -90,12 +90,12 @@ LOOKS = [
         ".{c}__item + .{c}__item { border-top: 1px dashed var(--_line); }",
         '.{c} :is(.{c}__time, .{c}__n, .{c}__tag) { font-family: ui-monospace, "SF Mono", Menlo, monospace; }',
         ".{c}__lead { border: 1px solid currentColor; border-radius: 4px; background: none; }",
-        ".{c}__tag { border-radius: 0; letter-spacing: .05em; text-transform: uppercase; }",
+        ".{c}__tag { border: 1px solid var(--_line); border-radius: 0; background: none; letter-spacing: .05em; text-transform: uppercase; }",
         ".{c} :is(.{c}__dot, .{c}__plus) { border-radius: 2px; }",
         ".{c}__chip { border-radius: 4px; }"],
      note="Monospaced times, outlined square initials and dashed rules: for admin consoles where people read notifications like a log and scan by time."),
     dict(id="dark", name="Dark", family="Contained", rules=[
-        ".{c} { --_fg: #e6e8ee; --_muted: #a0a7b4; --_line: rgba(255, 255, 255, .12); --_bg: #14161c; --_card: #1b1e26; --_hover: rgba(255, 255, 255, .06); --_press: rgba(255, 255, 255, .1); --_new: rgba(143, 176, 255, .08); --_acc: #8fb0ff; --_onacc: #0b1020; --_ok: #47cd89; --_bad: #ff9c8f; --_ring: #8fb0ff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 40px -16px rgba(0, 0, 0, .5); color-scheme: dark; }",
+        ".{c} { --_fg: #e6e8ee; --_muted: #a0a7b4; --_line: rgba(255, 255, 255, .12); --_bg: #14161c; --_card: #1b1e26; --_hover: rgba(255, 255, 255, .06); --_press: rgba(255, 255, 255, .1); --_new: rgba(143, 176, 255, .08); --_acc: #8fb0ff; --_onacc: #0b1020; --_ok: #47cd89; --_bad: #ff9c8f; --_ring: #8fb0ff; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 40px -16px rgba(0, 0, 0, .5); color-scheme: dark; }",
         ".{c}__chip:has(:checked) { border-color: #8fb0ff; background: #8fb0ff; color: #0b1020; }",
         ".{c}__chip:has(:checked) .{c}__n { background: #0b1020; color: #8fb0ff; }",
         ".{c}__lead { background: rgba(143, 176, 255, .16); color: #c9d7ff; }",
@@ -162,12 +162,12 @@ def look_css(L):
     lines = [
         f".{c} {{ --_k: var(--density, 1); --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_bg: var(--bg, #ffffff); --_card: var(--bg, #ffffff); "
         f"--_hover: var(--bg-2, #f4f5f7); --_press: color-mix(in srgb, var(--fg, #111318) 9%, var(--bg, #ffffff)); --_new: transparent; --_acc: {A}; --_onacc: var(--on-accent, #ffffff); "
-        f"--_ok: var(--success, #067647); --_bad: var(--danger, #b42318); --_ring: {A}; --_r: 8px; --_rowr: 0px; --_px: calc(14px * var(--_k)); --_py: calc(12px * var(--_k)); "
+        f"--_ok: var(--success, #067647); --_bad: var(--danger, #b42318); --_ring: {A}; --_r: 8px; --_rowr: 0px; --_px: calc(16px * var(--_k)); --_py: calc(14px * var(--_k)); "
         f"--_gap: calc(12px * var(--_k)); --_av: calc(32px * var(--_k)); --_btn: max(24px, calc(28px * var(--_k))); "
         f"position: relative; box-sizing: border-box; width: 100%; max-width: 440px; background: var(--_bg); color: var(--_fg); font-size: 14px; line-height: 20px; }}",
         # header: the title, Mark all as read and the settings link
-        f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: calc(12px * var(--_k)) var(--_px) calc(8px * var(--_k)); }}",
-        f".{c}__title {{ margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; }}",
+        f".{c}__head {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: calc(16px * var(--_k)) var(--_px) calc(10px * var(--_k)); }}",
+        f".{c}__title {{ margin: 0; color: var(--_fg); font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }}",
         f".{c}__tools {{ display: flex; align-items: center; gap: 4px; margin-inline-end: -6px; }}",
         f".{c}__read-all {{ box-sizing: border-box; min-height: var(--_btn); padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--_acc); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .12s; }}",
         f'.{c}__read-all:hover:not([aria-disabled="true"]) {{ background: color-mix(in srgb, var(--_acc) 10%, transparent); }}',
@@ -178,7 +178,7 @@ def look_css(L):
         f".{c}__set:active {{ background: color-mix(in srgb, var(--_fg) 14%, transparent); }}",
         f".{c} :is(.{c}__read-all, .{c}__set, .{c}__act, .{c}__btn, .{c}__view-all):focus-visible {{ outline: 2px solid var(--_ring); outline-offset: 2px; }}",
         # the filter: native radios, one tab stop, arrow keys choose
-        f".{c}__filter {{ display: flex; flex-wrap: wrap; gap: 6px; min-inline-size: 0; margin: 0; padding: 0 var(--_px) calc(8px * var(--_k)); border: 0; }}",
+        f".{c}__filter {{ display: flex; flex-wrap: wrap; gap: 6px; min-inline-size: 0; margin: 0; padding: 0 var(--_px) calc(10px * var(--_k)); border: 0; }}",
         f".{c}__chip {{ position: relative; display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: max(24px, calc(28px * var(--_k))); padding-inline: calc(10px * var(--_k)); border: 1px solid var(--_line); border-radius: 999px; color: var(--_muted); font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color .12s, color .12s; }}",
         f".{c}__radio {{ position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }}",
         f".{c}__chip:hover {{ border-color: var(--_muted); color: var(--_fg); }}",
@@ -191,7 +191,7 @@ def look_css(L):
         f".{c}__live {{ flex: 1 1 14em; margin: 0; color: var(--_fg); font-size: 13px; line-height: 18px; }}",
         f".{c}__bar:not(.{c}__bar--sr):has(.{c}__live:not(:empty)) {{ margin-block-end: calc(8px * var(--_k)); padding-block: calc(6px * var(--_k)); padding-inline: calc(12px * var(--_k)) calc(6px * var(--_k)); border-radius: var(--_r); background: var(--_hover); }}",
         # buttons: Approve, Decline, Retry, Undo, Show, Try again
-        f".{c}__btn {{ box-sizing: border-box; min-height: max(28px, calc(32px * var(--_k))); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_line); border-radius: var(--_r); background: var(--_card); color: var(--_fg); font: inherit; font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; cursor: pointer; transition: background-color .12s; }}",
+        f".{c}__btn {{ box-sizing: border-box; min-height: max(28px, calc(32px * var(--_k))); padding: 0 calc(12px * var(--_k)); border: 1px solid var(--_line); border-radius: var(--_r); background: var(--_card); color: var(--_fg); font: inherit; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; cursor: pointer; transition: background-color .12s; }}",
         f".{c}__btn:hover:not(:disabled) {{ background: var(--_hover); }}",
         f".{c}__btn:active:not(:disabled) {{ background: var(--_press); }}",
         f".{c}__btn:disabled {{ opacity: .5; cursor: not-allowed; }}",
@@ -199,7 +199,7 @@ def look_css(L):
         f".{c}__btn--primary:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 86%, var(--fg, #111318)); }}",
         f".{c}__btn--primary:active:not(:disabled) {{ background: color-mix(in srgb, var(--_acc) 76%, var(--fg, #111318)); }}",
         # day groups and rows; one link per row, stretched over it, the buttons above it
-        f".{c}__day {{ margin: 0; padding: calc(8px * var(--_k)) var(--_px) calc(4px * var(--_k)); color: var(--_muted); font-size: 12px; font-weight: 600; line-height: 16px; }}",
+        f".{c}__day {{ margin: 0; padding: calc(12px * var(--_k)) var(--_px) calc(4px * var(--_k)); color: var(--_muted); font-size: 12px; font-weight: 600; line-height: 16px; }}",
         f".{c}__list {{ margin: 0; padding: 0; list-style: none; container-type: inline-size; }}",
         f".{c}__item {{ position: relative; display: flex; align-items: flex-start; gap: var(--_gap); padding: var(--_py) var(--_px); border-radius: var(--_rowr); background: var(--_rowbg, transparent); transition: background-color .12s; }}",
         f".{c}__item--unread {{ --_rowbg: var(--_new); }}",
@@ -226,8 +226,8 @@ def look_css(L):
         f".{c}__detail {{ margin: 2px 0 0; overflow: hidden; color: var(--_muted); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }}",
         f".{c}__meta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 4px 0 0; color: var(--_muted); font-size: 12px; line-height: 16px; }}",
         f".{c}__time {{ font-variant-numeric: tabular-nums; white-space: nowrap; }}",
-        f".{c}__tag {{ padding: 0 6px; border: 1px solid var(--_line); border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap; }}",
-        f".{c}__item--failed .{c}__tag {{ border-color: currentColor; color: var(--_bad); }}",
+        f".{c}__tag {{ padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--_muted) 12%, transparent); color: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); font-size: 11px; font-weight: 600; line-height: 18px; white-space: nowrap; }}",
+        f".{c}__item--failed .{c}__tag {{ background: color-mix(in srgb, var(--_bad) 12%, transparent); color: color-mix(in srgb, var(--_bad) 85%, var(--_fg)); }}",
         f".{c}__do {{ position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: calc(8px * var(--_k)); }}",
         f".{c}__result {{ display: flex; align-items: center; gap: 6px; margin: calc(8px * var(--_k)) 0 0; color: var(--_ok); font-size: 13px; font-weight: 600; line-height: 18px; }}",
         f".{c}__result svg {{ flex: none; }}",
@@ -238,7 +238,7 @@ def look_css(L):
         f".{c}__act:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_fg) 9%, transparent); color: var(--_fg); }}",
         f".{c}__act:active:not(:disabled) {{ background: color-mix(in srgb, var(--_fg) 15%, transparent); }}",
         f".{c}__act:disabled {{ opacity: .45; cursor: not-allowed; }}",
-        f".{c}__foot {{ display: flex; justify-content: center; padding: calc(10px * var(--_k)) var(--_px); border-top: 1px solid var(--_line); }}",
+        f".{c}__foot {{ display: flex; justify-content: center; padding: calc(12px * var(--_k)) var(--_px); border-top: 1px solid var(--_line); }}",
         f".{c}__view-all {{ display: inline-flex; align-items: center; min-height: 24px; border-radius: 4px; color: var(--_acc); font-size: 13px; font-weight: 500; text-decoration: none; }}",
         f".{c}__view-all:hover {{ text-decoration: underline; text-underline-offset: 2px; }}",
         f".{c}__view-all:active {{ color: var(--_fg); }}",

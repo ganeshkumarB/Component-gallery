@@ -36,26 +36,26 @@ def icon(name, size=16, cls=""):
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 # geo: block padding, inline padding, radius (px). vs: the figure's size (px). rules: the look's own CSS, {c} = its class.
 LOOKS = [
-    dict(id="outline", name="Outline", family="Outline", geo=(16, 16, 12), vs=28, rules=[
-        ".{c} { border: 1px solid var(--_line); background: var(--bg, #ffffff); transition: border-color .15s, background-color .15s; }",
+    dict(id="outline", name="Outline", family="Outline", geo=(20, 20, 16), vs=32, rules=[
+        ".{c} { border: 1px solid var(--_line); background: var(--bg, #ffffff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); transition: border-color .15s, background-color .15s; }",
         ".{c}--link:hover { border-color: color-mix(in srgb, var(--_fg) 32%, var(--_line)); }",
         ".{c}--link:active { background: var(--_soft); }"],
      note="The reference tile: a hairline border on the page. Start here for most dashboards; hover darkens the border and nothing moves."),
-    dict(id="soft", name="Soft", family="Surface", geo=(16, 16, 10), vs=28, rules=[
+    dict(id="soft", name="Soft", family="Surface", geo=(20, 20, 16), vs=32, rules=[
         ".{c} { --_soft: var(--bg, #ffffff); background: var(--bg-2, #f4f5f7); transition: box-shadow .15s; }",
         ".{c}__btn { background: var(--bg, #ffffff); }",
         ".{c}__btn:hover:not(:disabled) { background: color-mix(in srgb, var(--fg, #111318) 6%, var(--bg, #ffffff)); }",
         ".{c}--link:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, #111318) 26%, transparent); }",
         ".{c}--link:active { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fg, #111318) 26%, transparent); }"],
      note="No border: the tint alone separates tiles. For dense dashboards where a grid of outlines turns into a cage of lines."),
-    dict(id="divided", name="Divided", family="Minimal", geo=(4, 16, 0), vs=22, rules=[
+    dict(id="divided", name="Divided", family="Minimal", geo=(4, 20, 0), vs=26, rules=[
         ".{c} { border-inline-start: 1px solid var(--_line); transition: background-color .15s; }",
         ".{c}__label { font-size: calc(12px * var(--_fk)); }",
         ".{c}__row { gap: calc(16px * var(--density, 1)) 0; }",
         ".{c}--link:hover { background: var(--_soft); }",
         ".{c}--link:active { background: color-mix(in srgb, var(--_fg) 8%, var(--_soft)); }"],
      note="No box: a hairline on the start side and a smaller figure. For the key facts in a record page header, where boxes would outweigh the content below."),
-    dict(id="editorial", name="Big number", family="Minimal", geo=(12, 0, 0), vs=40, rules=[
+    dict(id="editorial", name="Big number", family="Minimal", geo=(14, 0, 0), vs=44, rules=[
         ".{c} { border-top: 2px solid var(--_fg); }",
         ".{c}__value { order: -1; font-weight: 500; letter-spacing: -.03em; }",
         ".{c}__skel--value { order: -1; }",
@@ -64,13 +64,13 @@ LOOKS = [
         ".{c}--link:hover .{c}__value { color: var(--_link); }",
         ".{c}--link:active { scale: .985; }"],  # FG-34: fading to show the press took the text under 4.5:1
      note="The figure leads at 40px with the label under it and a 2px rule on top. For executive summaries and reports where two or three numbers carry the page."),
-    dict(id="dark", name="Wallboard", family="Surface", geo=(18, 18, 14), vs=34, rules=[
+    dict(id="dark", name="Wallboard", family="Surface", geo=(20, 20, 16), vs=36, rules=[
         ".{c} { --_fg: #eef1f6; --_muted: #a7afbc; --_line: rgba(255, 255, 255, .16); --_soft: rgba(255, 255, 255, .08); --_link: #9db4ff; --_good: #5fd897; --_bad: #ff8b7b; --_warn: #fdb022; background: #11151d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px -14px rgba(0, 0, 0, .5); transition: box-shadow .15s, background-color .15s; }",
         ".{c}__value { font-weight: 500; }",
         ".{c}--link:hover { background: #171c27; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 16px 36px -14px rgba(0, 0, 0, .6); }",
         ".{c}--link:active { background: #0c0f15; }"],
      note="Its own dark surface and a 34px figure, the same on light and dark pages. For operations wallboards and dark analytics canvases."),
-    dict(id="brutalist", name="Brutalist", family="Playful", geo=(16, 16, 0), vs=28, rules=[
+    dict(id="brutalist", name="Brutalist", family="Playful", geo=(18, 18, 0), vs=32, rules=[
         '.{c} { --_fg: var(--fg, #111318); --_muted: color-mix(in srgb, var(--fg, #111318) 63%, #807c74); --_line: var(--fg, #111318); --_soft: color-mix(in srgb, var(--bg, #ffffff) 83%, #ad890e); --_link: var(--fg, #111318); --_good: var(--fg, #111318); --_bad: var(--fg, #111318); --_warn: color-mix(in srgb, var(--fg, #111318) 50%, #e35300); border: 2px solid var(--fg, #111318); background: color-mix(in srgb, var(--bg, #ffffff) 96%, #ffcd05); box-shadow: 5px 5px 0 var(--fg, #111318); font-family: ui-monospace, "SF Mono", Menlo, monospace; transition: transform .1s, box-shadow .1s; }',
         ".{c}__change { border: 1.5px solid var(--fg, #111318); border-radius: 0; }",
         ".{c}__delta--good .{c}__change { background: #b9f2c8; color: #111111; }",
@@ -91,7 +91,7 @@ def look_css(L):
     c = f"stat-{L['id']}"
     py, px, r = L["geo"]
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_vs: {L['vs']}px; --_r: {r}px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_soft: var(--bg-2, #f4f5f7); --_link: var(--accent, #2f62e8); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_warn: var(--warning, #b54708); position: relative; display: flex; flex-direction: column; gap: calc(6px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 320px; min-width: 0; margin: 0; padding: calc({py}px * var(--_k)) calc({px}px * var(--_k)); border-radius: var(--_r); color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; --_vs: {L['vs']}px; --_r: {r}px; --_fg: var(--fg, #111318); --_muted: var(--muted, #666e7b); --_line: var(--line, #e5e7eb); --_soft: var(--bg-2, #f4f5f7); --_link: var(--accent, #2f62e8); --_good: var(--success, #067647); --_bad: var(--danger, #b42318); --_warn: var(--warning, #b54708); position: relative; display: flex; flex-direction: column; gap: calc(8px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 320px; min-width: 0; margin: 0; padding: calc({py}px * var(--_k)) calc({px}px * var(--_k)); border-radius: var(--_r); color: var(--_fg); font-size: 14px; line-height: 20px; text-align: start; overflow-wrap: break-word; }}",
         # FG-34: muted and good/bad/warning text on a pressed card stays at 4.5:1 (each moved toward the look's text ink)
         f".{c} {{ --_mutedon: color-mix(in srgb, var(--_muted) 70%, var(--_fg)); --_goodon: color-mix(in srgb, var(--_good) 80%, var(--_fg)); --_badon: color-mix(in srgb, var(--_bad) 80%, var(--_fg)); --_warnon: color-mix(in srgb, var(--_warn) 80%, var(--_fg)); }}",
         f".{c}--link:active {{ --_muted: var(--_mutedon); --_good: var(--_goodon); --_bad: var(--_badon); --_warn: var(--_warnon); }}",
@@ -103,18 +103,18 @@ def look_css(L):
         f".{c}--link:hover .{c}__label {{ color: var(--_fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }}",
         f".{c}__link:focus-visible {{ outline: none; }}",
         f".{c}__link:focus-visible::after {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
-        f".{c}__value {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; margin: 0; color: var(--_fg); font-size: calc(var(--_vs) * var(--_fk)); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }}",
+        f".{c}__value {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; margin: 0; color: var(--_fg); font-size: calc(var(--_vs) * var(--_fk)); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }}",
         # the figure is isolated left to right so a sign or unit can't jump ends in right-to-left text
         f".{c}__num {{ unicode-bidi: isolate; direction: ltr; white-space: nowrap; }}",
         f".{c}__unit {{ color: var(--_muted); font-size: calc(14px * var(--_fk)); font-weight: 500; letter-spacing: 0; }}",
         f".{c}__mask {{ color: var(--_muted); letter-spacing: .08em; }}",
         f".{c}__delta {{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 0; color: var(--_muted); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
-        f".{c}__change {{ display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 4px; border-radius: 999px; background: color-mix(in srgb, currentColor 8%, transparent); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }}",
+        f".{c}__change {{ display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }}",
         f".{c}__change svg {{ flex: none; }}",
         f".{c}__delta--good .{c}__change {{ color: var(--_good); }}",
         f".{c}__delta--bad .{c}__change {{ color: var(--_bad); }}",
         f".{c}__delta:is(.{c}__delta--flat, .{c}__delta--neutral) .{c}__change {{ color: var(--_fg); }}",
-        f".{c}__spark {{ display: block; width: 100%; height: calc(28px * var(--_k)); color: var(--_link); overflow: visible; }}",
+        f".{c}__spark {{ display: block; width: 100%; height: calc(32px * var(--_k)); margin: calc(2px * var(--_k)) 0; color: var(--_link); overflow: visible; }}",
         f".{c}__foot {{ display: flex; align-items: flex-start; gap: 6px; margin: auto 0 0; padding-top: calc(2px * var(--_k)); color: var(--_muted); font-size: calc(12px * var(--_fk)); line-height: 16px; }}",
         f".{c}__foot svg, .{c}__note svg {{ flex: none; margin-top: 1px; }}",
         f".{c}__foot--stale {{ color: var(--_warn); font-weight: 500; }}",

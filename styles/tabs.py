@@ -12,9 +12,9 @@ _spec.loader.exec_module(MODEL)
 
 COMPONENT = dict(
     slug="tabs",
-    name="Tabs & segmented controls",
+    name="Tabs",
     prefix="tabs",
-    blurb="Tabs covered end to end: seven looks, two widths, three sizes, a loading panel, and the edge cases real product screens hit.",
+    blurb="Two widths, three sizes, a loading panel, and the edge cases real product screens hit.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

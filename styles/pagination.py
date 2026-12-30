@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Pagination',
     short='Pagination',
     prefix="pager",
-    blurb='Pagination covered end to end: real links, seven looks, a compact layout, three sizes, a loading state, and the edge cases long lists hit.',
+    blurb="Real links, a compact layout, three sizes, a loading state, and the edge cases long lists hit.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

@@ -24,16 +24,16 @@ TONES = ("info", "success", "warning", "danger")
 # ------------------------------------------------------------------ looks (the skin over the anatomy)
 LOOKS = [
     dict(id="soft", name="Soft", family="Tinted", rules=[
-        ".{c} { border: 1px solid color-mix(in srgb, var(--_t) 28%, var(--bg, #fff)); border-radius: 10px; background: color-mix(in srgb, var(--_t) 8%, var(--bg, #fff)); }"],
+        ".{c} { border: 1px solid color-mix(in srgb, var(--_t) 28%, var(--bg, #fff)); border-radius: 14px; background: color-mix(in srgb, var(--_t) 8%, var(--bg, #fff)); }"],
      note="The reference alert: a light tint of the tone, a matching hairline and a coloured icon. Text stays in the page's colours."),
     dict(id="outline", name="Outline", family="Neutral", rules=[
-        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .05); }"],
+        ".{c} { border: 1px solid var(--line, #e5e7eb); border-radius: 14px; background: var(--bg, #fff); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }"],
      note="A neutral card where only the icon carries the tone: calm enough to sit in a busy screen without shouting."),
     dict(id="rail", name="Rail", family="Tinted", rules=[
-        ".{c} { border-inline-start: 3px solid var(--_t); border-radius: 4px; background: color-mix(in srgb, var(--_t) 6%, var(--bg, #fff)); }"],
+        ".{c} { border-inline-start: 3px solid var(--_t); border-radius: 6px; background: color-mix(in srgb, var(--_t) 6%, var(--bg, #fff)); }"],
      note="A 3px rail in the tone on the start side: callouts inside documents, settings and forms."),
     dict(id="filled", name="Filled", family="Bold", rules=[
-        ".{c} { border-radius: 10px; background: var(--_s); color: var(--_on); }",
+        ".{c} { border-radius: 14px; background: var(--_s); color: var(--_on); }",
         ".{c} :is(.{c}__title, .{c}__text, .{c}__icon, .{c}__link, .{c}__close) { color: var(--_on); }",
         ".{c}__action { border-color: color-mix(in srgb, var(--_on) 45%, transparent); background: transparent; color: var(--_on); }",
         ".{c}__action:hover:not(:disabled) { border-color: var(--_on); background: transparent; }",  # FG-34: a lighter fill took the text under 4.5:1
@@ -45,7 +45,7 @@ LOOKS = [
         ".{c} { padding-inline: 0; }"],
      note="No box at all: the icon and the words. For quiet status lines under a heading or above a list."),
     dict(id="toast", name="Toast", family="Floating", rules=[
-        ".{c} { --_fg: #e6e8ee; --_muted: #a4abb7; max-width: 380px; border-radius: 12px; background: #1b1d23; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 40px -12px rgba(0, 0, 0, .45); }",
+        ".{c} { --_fg: #e6e8ee; --_muted: #a4abb7; max-width: 380px; border-radius: 16px; background: #1b1d23; color: var(--_fg); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 16px 40px -12px rgba(0, 0, 0, .45); }",
         ".{c} :is(.{c}__title, .{c}__close:hover) { color: var(--_fg); }",
         ".{c} :is(.{c}__text, .{c}__close) { color: var(--_muted); }",
         ".{c}__icon { color: var(--_tl); }",
@@ -74,24 +74,24 @@ TONE_TOKENS = {"info": "--accent", "success": "--success", "warning": "--warning
 def look_css(L):
     c = f"alert-{L['id']}"
     lines = [
-        f".{c} {{ --_k: var(--density, 1); --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(14px * var(--_k)) calc(16px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }}",
+        f".{c} {{ --_k: var(--density, 1); --_fk: 1; position: relative; display: flex; align-items: flex-start; gap: calc(12px * var(--_k)); box-sizing: border-box; width: 100%; max-width: 560px; padding: calc(16px * var(--_k)) calc(20px * var(--_k)); color: var(--fg, #111318); font-size: calc(14px * var(--_fk)); line-height: 1.45; overflow-wrap: break-word; }}",
     ]
     for t in TONES:
         col, on, light, pastel = TONE_VARS[t]
         lines.append(f".{c}--{t} {{ --_t: var({TONE_TOKENS[t]}, {col}); --_s: {col}; --_on: {on}; --_tl: {light}; --_p: {pastel}; }}")
     lines += [
         f".{c}__icon {{ display: grid; flex: none; place-items: center; height: calc(20px * var(--_fk)); color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); }}",
-        f".{c}__content {{ display: grid; flex: 1; gap: 2px; min-width: 0; }}",
-        f".{c}__title {{ margin: 0; color: var(--fg, #111318); font-weight: 600; }}",
+        f".{c}__content {{ display: grid; flex: 1; gap: 4px; min-width: 0; }}",
+        f".{c}__title {{ margin: 0; color: var(--fg, #111318); font-weight: 600; letter-spacing: -.01em; }}",
         f".{c}__text {{ margin: 0; color: color-mix(in srgb, var(--fg, #111318) 78%, var(--bg, #fff)); }}",
-        f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: calc(8px * var(--_k)); }}",
-        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(30px * var(--_k)); padding: 0 calc(10px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_t) 35%, var(--line, #e5e7eb)); border-radius: 7px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 500; cursor: pointer; transition: background-color .15s; }}",
+        f".{c}__actions {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: calc(10px * var(--_k)); }}",
+        f".{c}__action {{ display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: calc(30px * var(--_k)); padding: 0 calc(12px * var(--_k)); border: 1px solid color-mix(in srgb, var(--_t) 35%, var(--line, #e5e7eb)); border-radius: 8px; background: var(--bg, #fff); color: var(--fg, #111318); font: inherit; font-size: calc(13px * var(--_fk)); font-weight: 600; cursor: pointer; transition: background-color .15s; }}",
         f".{c}__action:hover:not(:disabled) {{ background: color-mix(in srgb, var(--_t) 10%, var(--bg, #fff)); }}",
         f".{c}__action:active:not(:disabled) {{ transform: translateY(1px); }}",
         f".{c}__action:disabled {{ cursor: progress; }}",
         f".{c}__link {{ color: color-mix(in srgb, var(--_t) 85%, var(--fg, #111318)); font-size: calc(13px * var(--_fk)); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }}",
         f".{c}__link:hover {{ text-decoration-thickness: 2px; }}",
-        f".{c}__close {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: 6px; background: none; color: var(--muted, #666e7b); cursor: pointer; }}",
+        f".{c}__close {{ display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin: -4px -6px -4px 0; margin-inline: 0 -6px; border: 0; border-radius: 8px; background: none; color: var(--muted, #666e7b); cursor: pointer; }}",
         f".{c}__close:hover {{ background: color-mix(in srgb, var(--fg, #111318) 8%, transparent); color: var(--fg, #111318); }}",
         f".{c} :is(.{c}__action, .{c}__close, .{c}__link):focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",
         f".{c}__action:first-child:focus-visible {{ outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }}",

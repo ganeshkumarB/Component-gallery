@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Bottom navigation",
     short="Bottom nav",
     prefix="bnav",
-    blurb="Bottom navigation for phones covered end to end: three to five labelled links, badges read as words, a centre New button, the safe area, and hiding on scroll that respects reduced motion.",
+    blurb="For phones: three to five labelled links, badges read as words, a centre New button, the safe area, and hiding on scroll that respects reduced motion.",
     families=MODEL.FAMILIES,
 )
 

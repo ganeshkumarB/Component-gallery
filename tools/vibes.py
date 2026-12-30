@@ -34,11 +34,11 @@ FAMILY = {
     **dict.fromkeys(["Classic", "Outline", "Standard", "Neutral", "Bordered", "Boxed", "Numbered", "Stars", "Single",
                      "Drop zone", "Add-on", "Joined", "Segmented", "Track", "Thread", "Bubbles", "Cards", "Layout",
                      "Alert", "Feed", "Status", "Rail", "Box", "Bar", "List", "Separated", "Outlined", "Row", "Desk",
-                     "Contained", "Dense", "Striped", "Beacon", "Shape"], "classic"),
+                     "Contained", "Dense", "Striped", "Beacon", "Shape", "Docked", "Labelled"], "classic"),
     **dict.fromkeys(["Minimal", "Underline", "Line", "Text", "Open", "Flat", "Editorial", "Ledger", "Light", "Inline",
                      "Ghost", "Mono", "Developer", "Tabular", "Seamless", "Rows", "Document"], "minimal"),
     **dict.fromkeys(["Rounded", "Filled", "Card", "Floating", "Panel", "Surface", "Tinted", "Pill", "Soft", "Raised",
-                     "Glass", "Initials", "Indicator", "Shapes", "Chat", "Grouped", "Bubble"], "soft"),
+                     "Glass", "Initials", "Indicator", "Shapes", "Chat", "Grouped", "Bubble", "Inset"], "soft"),
     **dict.fromkeys(["Bold", "Brand", "Colour", "Solid", "Accent", "Hero", "Visual"], "bold"),
     **dict.fromkeys(["Dark", "Inverted", "Elevated", "Immersive", "Native", "Terminal"], "dark"),
 }
@@ -51,6 +51,11 @@ STYLE = {
     ("meter", "accent"): "minimal",
     ("bottomnav", "filled"): "bold",
     ("timeline", "rail"): "minimal",
+    ("savebar", "island"): "dark",
+    ("chart", "blocks"): "bold",
+    ("split", "tactile"): "bold",
+    ("split", "spotlight"): "dark",
+    ("split", "stack"): "soft",
 }
 
 

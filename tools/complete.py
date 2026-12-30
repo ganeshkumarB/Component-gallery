@@ -9,7 +9,6 @@ build.py passes itself in as B for the shared shell (head, sidebar, footer, card
 """
 import json
 import rounding
-import gzip
 import re
 
 FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus"), "active": (":active",)}
@@ -195,10 +194,18 @@ GESTURES = {
     ('swipe', 'Swipe sideways', "Scrolls the hours inside their own frame when they don't fit. The page itself never scrolls sideways."),
     ('none', 'Pull to refresh', 'Not built in: use Refresh, which appears when the data is old.'),
     ('none', 'Swipe between places', 'Not built in: one widget is one place. For several, use the Trip forecast pattern or a list.')],
+"diff": [('tap', 'Tap', 'Tap Side by side or One column to change the layout, or a run of unchanged lines to fold it and open it again. Layout options, fold buttons and Try again are 44px tall on touch screens. A line does nothing when tapped, so its text can be selected and copied.'),
+    ('swipe', 'Swipe sideways', 'Only code scrolls sideways, inside its own frame. Text wraps, and under 560px the two versions become one column, so the page itself never scrolls sideways.'),
+    ('none', 'Swipe a change to accept or reject it', 'Not built in: this compare is for reading. Put Accept and Reject buttons in your own review screen.'),
+    ('none', 'Pinch to zoom', "Not built in: there is no zoom of its own. The browser's pinch zoom works, and the text wraps to fit.")],
 "mindmap": [('tap', 'Tap', 'Tap a branch name to fold its ideas and tap it again to open them; tap an idea to follow its link. Branch buttons and idea links are 44px tall on touch screens.'),
     ('swipe', 'Swipe sideways', 'Only a map set to Wide scrolls sideways, inside its own frame. Every other map fits, and in a narrow column it turns into an indented list.'),
     ('none', 'Drag a branch or add an idea', 'Not built in: this map is for reading. Use a whiteboard or diagram tool to draw one.'),
     ('none', 'Pinch to zoom the map', "Not built in: the map has no zoom of its own. The browser's pinch zoom works, and folding branches makes a large map smaller.")],
+"flow": [('tap', 'Tap', 'Tap a step to select it; Move up, Move down and Remove appear in its card. Tap a plus on the line to add a step there. The whole card is the target, add buttons get 44px of their own on touch screens, and Move and Remove are 44px.'),
+    ('swipe', 'Swipe', 'A flow with three branches or a nested condition scrolls sideways inside its own frame, and a capped one scrolls up and down. The page itself never scrolls sideways. In a narrow column the branches stack and nothing scrolls sideways.'),
+    ('none', 'Drag a step or draw a line', 'Not built in: a drag needs a pointer and a steady hand. Move up and Move down do the same job with a tap, and the lines follow from the order of the steps.'),
+    ('none', 'Pinch to zoom the canvas', "Not built in: the canvas has no zoom of its own. The browser's pinch zoom works.")],
 "orgchart": [('tap', 'Tap', 'Tap a person to open their page, or the count of reports to fold the team and open it again. They are two separate targets, each at least 36px tall, 44px on touch screens.'),
     ('swipe', 'Swipe sideways', "In Hairline, Left to right and Night circles a chart wider than its frame scrolls sideways inside it, so the page itself doesn't. On a phone every look is an indented list and nothing scrolls sideways."),
     ('none', 'Drag or pinch the chart', "Not built in: there is no canvas to pan. The browser's own zoom works, and the chart turns into the list as room runs out.")],
@@ -206,6 +213,25 @@ GESTURES = {
     ('tap', 'Tap a cluster', 'Fires ug:cluster so your own map can zoom in. If nothing answers it, the card lists the places it stands for.'),
     ('none', 'Pinch, pan or zoom', "Not built in: the ground is a drawing that stands in for your map. Your map library moves; then set each pin's --_x and --_y and call UGMappins.place(section)."),
     ('none', 'Drag a pin', "Not built in: a pin shows where a place is. Change a place's position in a form.")],
+"chart": [("tap", "Tap", "Tap anywhere in a column to see its values. The whole height counts, not only the bar."),
+    ("drag", "Drag along the plot", "The tip follows from month to month. Dragging up or down still scrolls the page."),
+    ("none", "Pinch to zoom in", "Not built in: a zoomed axis hides where it starts. Offer shorter periods as buttons.")],
+"datagrid": [("tap", "Tap, then tap again", "The first tap picks a cell, the second opens it to type. A tick turns on the first."),
+    ("drag", "Drag the edge of a header", "Changes the width of its column. Double-click it to fit; Shift with ← → from the keyboard."),
+    ("swipe", "Swipe sideways", "Scrolls the columns under the frozen one."),
+    ("none", "Drag to select, on a touch screen", "Not built in: the same drag scrolls the grid. Hold Shift with the arrows, or use a mouse.")],
+"savebar": [("tap", "Tap", "Tap Save or Discard. In a narrow form they share a row of their own and are 44px tall."),
+    ("none", "Swipe the bar away", "Not built in: a swipe that threw changes away would be easy to do by accident. Use Discard, which offers Undo."),
+    ("none", "Pull to refresh with something unsaved", "The browser reloads the page. With data-leave=\"ask\" it asks first.")],
+"approval": [("tap", "Tap", "Tap Approve or Send back. In a narrow card they share the row and are 44px tall."),
+    ("tap", "Tap Undo", "Stands in the same place for ten seconds after a decision, so a slip costs nothing."),
+    ("none", "Swipe to approve", "Not built in: a decision about money should not happen while scrolling. Use the button.")],
+"rules": [("tap", "Tap", "Tap a field to choose with the phone's own list. On a phone every control is 44px tall and a condition takes two lines."),
+    ("none", "Drag to reorder", "Not built in: the order of conditions changes nothing. Where order counts, as in First match wins, add Move up and Move down."),
+    ("none", "Swipe a condition away", "Not built in: use the cross beside it, which offers Undo.")],
+"mapper": [("tap", "Tap", "Tap a field to choose with the phone's own list. On a phone each column is above its field and everything is 44px tall."),
+    ("none", "Drag a column to a field", "Not built in: a list does the same without a drag. In Wires the line is a picture of the choice."),
+    ("none", "Drop the file here", "That is the step before: use File upload, then hand the text to UGMapper.load().")],
 "cropper": [("drag", "Drag the box", "Drag inside the box to move it; it stops at the picture's edges, and a zoomed picture slides under it there. The box holds still under your finger (touch-action: none), so the page doesn't scroll."),
                 ("drag", "Drag a handle", "Drag a corner (or a side, in Side panel and Document scan) to resize. Handles are 12px dots with a 44px hit area on touch screens, and a locked ratio keeps its shape."),
                 ("tap", "Tap", "Tap the picture outside the box to centre the box there, so nothing needs a drag. Ratios, Rotate, Reset and Apply are 44px targets, and zoom is a slider with a 44px row."),
@@ -431,6 +457,7 @@ def page(comp, comps, B):
             <div class="seg seg--dev" role="group" aria-label="Device preview">{"".join(f'<button type="button" data-device="{k}" data-w="{w}" aria-pressed="false" aria-label="{n} preview, {w} pixels wide" title="{n} · {w}">{ico("dev-" + k)}<span class="seg__w">{w}</span></button>' for k, n, w in [("phone", "Phone", 390), ("tablet", "Tablet", 768), ("desktop", "Desktop", 1280)])}</div>
             <details class="imenu imenu--view" data-menu><summary class="act" title="View">{ico("sliders")}<span>View</span>{ico("down", "ico imenu__chev")}</summary>
               <div class="imenu__pop">
+                <label class="sw sw--notes imenu__sw" title="Plays every preview at a quarter of its speed"><input type="checkbox" data-slow><span class="sw__track" aria-hidden="true"></span><span>Slow-mo</span></label>
                 <p class="imenu__h">{esc(getattr(M, "WIDTH_LABEL", "Field width"))}</p>
                 <div class="seg seg--fill" role="group" aria-label="{esc(getattr(M, "WIDTH_LABEL", "Field width"))}">{seg("data-canvas-width", [("narrow", "Narrow"), ("default", "Default"), ("wide", "Wide")], "default")}</div>
                 <label class="insp__pair"><span>Compare with</span><select class="insp__select" data-pair><option value="">Nothing</option></select></label>
@@ -595,31 +622,13 @@ def page(comp, comps, B):
                    free={s["id"]: free_meta(comp, s, B) for s in free})
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
 
-    # --- header: the title and its files, what it is, then the three counts that matter
-    def kb(n):
-        return (f"{n / 1024:.1f}".rstrip("0").rstrip(".") + " KB") if n >= 1024 else f"{n} B"
-    slug = esc(comp["slug"])
-    gz = "Gzipped. Copy one style and you carry only its part."
-    files = [("styles.css", f'href="styles.css" download="{slug}-styles.css"', kb(len(gzip.compress(B.component_css(comp).encode(), mtime=0))),
-              f'All {len(comp["styles"])} styles in one file')]
-    if js:
-        facts = js["facts"][:1].upper() + js["facts"][1:]
-        files.append((js["file"], f'href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}"',
-                      kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))), facts))
-    if len(files) == 1:
-        name, attrs, size, _ = files[0]
-        download = f'<a class="act head__dl" {attrs}>{ico("download")}<span><span class="head__dlw">Download </span>{esc(name)}</span><small title="{gz}">{size}</small></a>'
-    else:
-        items = "".join(f'<a class="head__file" {attrs}><span><b>{esc(name)}</b><small>{esc(what)}</small></span><span class="head__kb" title="{gz}">{size}</span></a>'
-                        for name, attrs, size, what in files)
-        download = (f'<details class="head__dl" data-menu><summary class="act">{ico("download")}<span>Download</span>{ico("chev", "ico head__chev")}</summary>'
-                    f'<div class="head__menu">{items}</div></details>')
+    # --- header: the title, what it is, then the three counts that matter (no download button: copy a style, or use the kit)
     def stat(href, n, label):
         return f'<li><a href="#{href}"><b>{n}</b><span>{label}</span></a></li>'
     stats = stat("looks", len(all_styles), "Styles") + stat("states", len(states), "States") + stat("edges", len(edges), "Edge cases")
     meta = []
     if js:
-        link = f'<a {files[1][1]}>{esc(js["file"])}</a>'
+        link = f'<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>'
         meta += [f"<span>Needs {link}</span>"] if js.get("required") else ["<span>CSS only</span>", f"<span>{link} optional</span>"]
     else:
         meta.append("<span>CSS only</span>")
@@ -676,17 +685,19 @@ def page(comp, comps, B):
       <dl class="rules">{resp}</dl>
     </div>
 '''
-    vc = B.vibes.counts(comp["slug"], all_styles)
-    chips = "" if len(vc) < 2 else (
+    # a vibe chip shows only when it narrows the grid to at least three styles; with none of those, the row goes
+    # (the Theme panel in the top bar sets how the styles are drawn)
+    vc = {k: n for k, n in B.vibes.counts(comp["slug"], all_styles).items() if n >= 3}
+    if len(vc) == 1 and next(iter(vc.values())) == len(all_styles):
+        vc = {}   # one chip that holds every style is the same as All
+    chips = "" if not vc else (
         '<div class="vibes__chips" role="group" aria-label="Vibe">'
         f'<button class="chip" type="button" data-vibe="" aria-pressed="true">All<span class="chip__n">{len(all_styles)}</span></button>'
-        + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}"'
-                  f'{"" if k in vc else " disabled"}>{esc(n)}<span class="chip__n">{vc.get(k, 0)}</span></button>' for k, n, t in B.vibes.VIBES)
+        + "".join(f'<button class="chip" type="button" data-vibe="{k}" aria-pressed="false" title="{esc(t)}">{esc(n)}<span class="chip__n">{vc[k]}</span></button>'
+                  for k, n, t in B.vibes.VIBES if k in vc)
         + "</div>")
-    # one row over the grid: which styles (vibe) on the left, how they are drawn (theme) on the right
-    vibe_bar = (f'<div class="vibes" data-vibes>{chips or "<span></span>"}<div class="vibes__end">'
-                + (f'<p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p>' if chips else "")
-                + f'{B.theme_pick()}</div></div>')
+    vibe_bar = (f'<div class="vibes" data-vibes>{chips}<div class="vibes__end">'
+                f'<p class="vibes__n" aria-live="polite"><span data-shown>{len(all_styles)}</span> of {len(all_styles)}</p></div></div>') if chips else ""
     grp = B.group_of(comp["slug"])
     crumbs = f'<a href="{rel}">Components</a>' + (f'<span aria-hidden="true">/</span><a href="{rel}#{esc(grp.lower())}">{esc(grp)}</a>' if grp else "")
     jump = "".join(f'<a href="#{h}" data-tab="{h}">{n}</a>' for h, n, on in [("looks", "Styles", True), ("states", "States", True), ("edges", "Edge cases", True), ("guidelines", "Guidelines", True)] if on)
@@ -696,11 +707,11 @@ def page(comp, comps, B):
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
   <header class="head head--complete cph">
     <nav class="cph__crumbs" aria-label="Breadcrumb">{crumbs}</nav>
-    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1>{download}</div>
+    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1></div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <div class="head__base">
       <ul class="head__stats" aria-label="Coverage">{stats}</ul>
-      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes" title="Plays every preview at a quarter of its speed"><input type="checkbox" data-slow><span class="sw__track" aria-hidden="true"></span><span>Slow-mo</span></label><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
+      <div class="cph__end"><p class="head__meta">{"".join(meta)}</p><label class="sw sw--notes"><input type="checkbox" data-notes><span class="sw__track" aria-hidden="true"></span><span>Notes</span></label></div>
     </div>
   </header>
   <div class="tabsbar" data-tabsbar>

@@ -13,7 +13,7 @@ COMPONENT = dict(
     slug="input",
     name="Text inputs",
     prefix="input",
-    blurb="Text fields covered end to end: seven looks, every state, and the edge cases real forms hit.",
+    blurb="Every state, and the edge cases real forms hit.",
     families=MODEL.FAMILIES + ["Pattern"],
 )
 

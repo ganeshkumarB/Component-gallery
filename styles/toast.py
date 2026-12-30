@@ -13,7 +13,7 @@ COMPONENT = dict(
     name="Toasts",
     short="Toasts",
     prefix="toast",
-    blurb="Toasts covered end to end: a live region that announces without moving focus, six looks, five tones, Undo, a timer that pauses on hover and focus, stacking and failures that stay.",
+    blurb="A live region that announces without moving focus, five tones, Undo, a timer that pauses on hover and focus, stacking and failures that stay.",
     families=MODEL.FAMILIES,
 )
 

@@ -9,7 +9,6 @@
   "use strict";
   var me = document.currentScript, base = me.src.replace(/sunny-site\.js.*$/, ""), q = (me.src.match(/\?.*$/) || [""])[0];
   var root = document.documentElement;
-  var stage = document.querySelector("[data-msc]"); /* the Mascots page has its own stage: settings only, no dock */
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode: this visit only */ } }
   var MODES = ["sunny", "puppy", "together"];
@@ -49,13 +48,11 @@
     }
     set("pref:sunny", "on");
     root.classList.remove("no-sunny");
-    if (stage) { set("pref:companion", t.value); return; }
     if (window.Sunny && Sunny.el) Sunny.setMode(t.value); else { set("pref:companion", t.value); load(); }
   });
   syncPicks();
 
   /* pages without the frame (embeds, templates) never load this file */
-  if (stage) return;
   if (!on()) { root.classList.add("no-sunny"); return; }
 
   var loading = false;
@@ -81,6 +78,17 @@
       }).observe(toast, { attributes: true, attributeFilter: ["class"] });
     }, 100);
   }
+  /* while the footer is on screen, the dock rides on top of it, so neither Sunny nor its bubble covers the footer's
+     links. The lift follows the scroll frame by frame through margin-bottom, which nothing animates, so it moves
+     without animation whatever the motion setting. */
+  var foot = document.querySelector(".foot"), liftRaf = 0;
+  function lift() {
+    liftRaf = 0;
+    var r = foot.getBoundingClientRect(), v = Math.max(0, Math.min(r.height, innerHeight - r.top));
+    root.style.setProperty("--foot-lift", Math.round(v) + "px");
+  }
+  function askLift() { if (!liftRaf) liftRaf = requestAnimationFrame(lift); }
+  if (foot) { addEventListener("scroll", askLift, { passive: true }); addEventListener("resize", askLift); lift(); }
   function idle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 2500 }); else setTimeout(fn, 800); }
   if (document.readyState === "complete") idle(load); else addEventListener("load", function () { idle(load); });
 })();

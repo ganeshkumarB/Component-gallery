@@ -14,7 +14,7 @@ COMPONENT = dict(
     name='Cards',
     short='Cards',
     prefix="card",
-    blurb='Cards covered end to end: seven looks, static, link or selectable, vertical or horizontal, unavailable, loading and failed cards, and the edge cases real data hits.',
+    blurb="Static, link or selectable, vertical or horizontal, unavailable, loading and failed cards, and the edge cases real data hits.",
     families=MODEL.FAMILIES + (["Pattern"] if True else []),
 )
 

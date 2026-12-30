@@ -1,7 +1,7 @@
 """docs/sunny.json: what Sunny (the portfolio's mascot) knows about Kalai Kit.
 
 Written by every full build, from the same data the site is built from (the style modules, changelog.json, the
-icon set and the templates), so the numbers Sunny says are the numbers the site shows. Sunny reads this file live
+icon set), so the numbers Sunny says are the numbers the site shows. Sunny reads this file live
 on both sites (https://gallery.ganeshuxcraft.in/sunny.json, CORS open on GitHub Pages); the portfolio also keeps a
 snapshot of it in assets/sunny/knowledge.js (portfolio-motion tools/sync_gallery.py) for when the fetch fails.
 
@@ -21,16 +21,14 @@ SETS = {
     "Pattern": "single-purpose patterns for a component's real jobs, each with its own markup",
 }
 
-# (name, what it is, where it lives in docs/). {icons}, {icon_styles} and {templates} are filled from the build.
+# (name, what it is, where it lives in docs/). {icons} and {icon_styles} are filled from the build.
 FEATURES = [
     ("Copy code", "Every look copies as HTML and CSS, or as React, Vue, Svelte, Angular or a web component, from its card or the Inspector, where you can change its state, parts and text first.", "button/index.html"),
     ("Figma", "Copy a look into Figma as an interactive component, or with every state as a component set wired for prototypes. The Figma plugin builds auto layout frames and adds the tokens as variables.", "figma-plugin.zip"),
     ("Design tokens", "tokens.css (light and dark), tokens.json, and Tailwind v4 and v3 files set the colours every style reads.", "tokens/tokens.css"),
     ("Theme panel", "Preview every style with your own accent, density, corners, font, direction and motion, see it under colour-blindness simulations, then export the tokens.", "index.html"),
     ("Icons", "{icons} Phosphor icons in {icon_styles} styles, as an icon font or SVG, PNG and WebP downloads in any colour.", "icons/index.html"),
-    ("Page templates", "{templates} page templates (a dashboard, a chat app, settings, a records list and sign in), one HTML file each, built from the looks, in the theme you pick.", "templates/index.html"),
     ("Describe it", "Say what you need in a sentence and get the gallery styles closest to it.", "describe/index.html"),
-    ("The kit", "Tokens, every style's CSS, the scripts, page templates and the Figma plugin in one zip.", "ui-gallery-kit.zip"),
     ("Your collection", "Star looks from any component, see them together, and share them as a link. Kept in your browser.", "collection/index.html"),
     ("Which component fits?", "A short quiz on choosing the right component, at the end of Guidelines.", "guidelines/index.html"),
     ("Changelog", "Every release, with what was added, changed and fixed.", "changelog/index.html"),
@@ -39,14 +37,14 @@ FEATURES = [
 FRAMEWORKS = ["HTML and CSS", "React", "Vue", "Svelte", "Angular", "Web component"]
 
 
-def build(site, groups, comps, changes, icon_count, icon_styles, template_names):
+def build(site, groups, comps, changes, icon_count, icon_styles):
     by = {c["slug"]: c for c in comps}
     grouped = {s for _, sl in groups for s in sl}
     fam = Counter(s.get("family") for c in comps for s in c["styles"])
     looks = sum(1 for c in comps for s in c["styles"] if s.get("look"))
     total = sum(len(c["styles"]) for c in comps)
     latest = changes[0]
-    fill = dict(icons=f"{icon_count:,}", icon_styles=len(icon_styles), templates=len(template_names))
+    fill = dict(icons=f"{icon_count:,}", icon_styles=len(icon_styles))
     return {
         "schema": SCHEMA,
         "name": site["name"],
@@ -66,14 +64,15 @@ def build(site, groups, comps, changes, icon_count, icon_styles, template_names)
             "components": len(comps), "styles": total, "looks": looks,
             "creative": fam.get("Creative", 0), "spotlight": fam.get("Spotlight", 0), "patterns": fam.get("Pattern", 0),
             "groups": sum(1 for _, sl in groups if any(s in by for s in sl)),
-            "icons": icon_count, "iconStyles": len(icon_styles), "templates": len(template_names),
+            "icons": icon_count, "iconStyles": len(icon_styles),
+            "templates": 0,   # the page templates were taken out in 0.68.0; kept at 0 so SCHEMA 1 readers still get a number
         },
         "groups": [{"name": label, "components": [by[s]["name"] for s in sl if s in by]} for label, sl in groups if any(s in by for s in sl)]
                   + ([{"name": "Other", "components": [c["name"] for c in comps if c["slug"] not in grouped]}] if any(c["slug"] not in grouped for c in comps) else []),
         "components": [{"slug": c["slug"], "name": c["name"], "styles": len(c["styles"]), "path": c["slug"] + "/"} for c in comps],
         "sets": [{"name": n, "count": fam[n], "what": w} for n, w in SETS.items() if fam.get(n)],
         "frameworks": FRAMEWORKS,
-        "templates": list(template_names),
+        "templates": [],
         "features": [{"name": n, "what": w.format(**fill), "path": p.replace("index.html", "")} for n, w, p in FEATURES],
     }
 

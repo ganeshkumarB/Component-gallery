@@ -23,9 +23,6 @@ export const urlOf = (base, run, page) => run.mode ? `${base}_host/${page.split(
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CALL_TIMEOUT = Number(process.env.UG_CALL_TIMEOUT || 120000);  // ms for one browser call
 
-// the template modules, from tools/tpl: id, layouts, scenes (every step and state) and one file name for each layout
-export const MODULES = () => JSON.parse(execFileSync("python3", ["-c", "import json, tpl; print(json.dumps([dict(id=m['id'], layouts=[l[0] for l in m['layouts']], scenes=[s[0] for s in m['steps'] + m['states']]) for m in tpl.MODULES]))"], { cwd: join(ROOT, "tools"), encoding: "utf8" }))
-  .map(m => ({ ...m, files: m.layouts.map((l, i) => m.id + (i ? "-" + l : "")) }));
 export const COMPONENTS = () => readdirSync(DOCS).filter(d => !d.startsWith("_") && existsSync(join(DOCS, d, "styles.json"))).sort();
 
 export function args(argv = process.argv.slice(2)) {

@@ -24,8 +24,6 @@ import behaviour
 import rounding
 import history
 import complete
-import templates
-import tpl
 import backgrounds
 import ai_catalog
 import icons
@@ -145,7 +143,6 @@ ICO = {
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
     "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
     "g-backgrounds": '<rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7.5" cy="8.5" r="2.6"/><path d="M11 16.5a5 5 0 0 1 6.5-4.8"/>',
-    "g-templates": '<rect x="2.5" y="3" width="15" height="14" rx="2"/><path d="M2.5 7.5h15M8 7.5V17"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
     "export": '<path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M4 11v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/>',
     "down": '<path d="m5 8 5 5 5-5"/>',
@@ -359,11 +356,11 @@ def title_tile(slug):
     return f'<span class="head__tile" aria-hidden="true">{ico("g-" + g.lower())}</span>' if g else ""
 
 
-PAGE_NAMES = {"icons": "Icons", "home": "All components", "templates": "Page templates", "backgrounds": "Backgrounds", "changelog": "Changelog", "collection": "Your collection"}
+PAGE_NAMES = {"icons": "Icons", "home": "All components", "backgrounds": "Backgrounds", "changelog": "Changelog", "collection": "Your collection"}
 
 
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
-SECTIONS = [("components", "Components"), ("templates", "Templates"), ("icons", "Icons"), ("backgrounds", "Backgrounds"), ("collection", "Collection")]
+SECTIONS = [("components", "Components"), ("icons", "Icons"), ("backgrounds", "Backgrounds"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
 EXPLORE = [("describe", "Describe it", "g-describe"), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
            ("changelog", "Changelog", "clock")]
@@ -398,14 +395,12 @@ addEventListener("pagehide",function(){var o=[];g.forEach(function(d){if(d.open)
 
 def side_own(rel, current, own=()):
     """The column's list on the pages that aren't about components: what this section holds, in the component list's own rows.
-    Templates and Icons list what they show; the Explore pages list each other, with the open one's parts under it."""
+    Icons lists what it shows; the Explore pages list each other, with the open one's parts under it."""
     row = lambda href, name, n="", cur="", more="": f'<li><a href="{href}"{cur}{more}><span>{esc(name)}</span>{f"""<span class="side__n">{n}</span>""" if n != "" else ""}</a></li>'
     page = ' aria-current="page"'
     parts = "".join(row(*o) for o in own)
-    if current in ("templates", "icons"):
-        name, n = ("All templates", len(own)) if current == "templates" else ("All icons", f"{len(icons.icons()):,}")
-        inside = any(o[3:4] and o[3] for o in own)
-        top = row(("../" if inside else "#main") if current == "templates" else "#", name, n, "" if inside else page, ' data-side-cat=""' if current == "icons" else "")
+    if current == "icons":
+        top = row("#", "All icons", f"{len(icons.icons()):,}", page, ' data-side-cat=""')
         return f'<ul class="side__top">{top}</ul><ul class="side__items">{parts}</ul>'
     if current == "backgrounds":
         return f'<ul class="side__top">{row("#main", "All backgrounds", len(own), page)}</ul><ul class="side__items">{parts}</ul>'
@@ -427,10 +422,10 @@ def sidebar(rel, comps, current=None, own=()):
     on narrow ones they make a bar, and the column is the Menu sheet."""
     home = rel or "./"
     sec = section_of(current, comps)
-    hrefs = {"components": f"{rel or './'}", "templates": f"{rel}templates/", "icons": f"{rel}icons/", "backgrounds": f"{rel}backgrounds/", "collection": f"{rel}collection/",
+    hrefs = {"components": f"{rel or './'}", "icons": f"{rel}icons/", "backgrounds": f"{rel}backgrounds/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
              "changelog": f"{rel}changelog/", "describe": f"{rel}describe/"}
-    SEC_ICO = {"components": "grid", "templates": "g-templates", "icons": "g-icons", "backgrounds": "g-backgrounds", "collection": "star"}
+    SEC_ICO = {"components": "grid", "icons": "g-icons", "backgrounds": "g-backgrounds", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
         if k == "collection":
@@ -463,9 +458,8 @@ def sidebar(rel, comps, current=None, own=()):
     here = " is-here" if current in [e[0] for e in EXPLORE] else ""
     explore = (f'<li><details class="tb__more{here}" data-explore><summary>Explore{ico("down")}</summary><div class="tb__pop">' + "".join(explink(*e) for e in EXPLORE) +
                f'<button type="button" data-tp-jump>{ico("eye", "ico side__si")}<span>Vision simulation</span></button></div></details></li>')
-    out = (f'<div class="side__kit"><p class="side__kit-h">The kit</p><p class="side__kit-p">Every look, the design tokens and the page templates in one zip. MIT licensed.</p>'
-           f'<a class="top__kit" href="{rel}ui-gallery-kit.zip" download>{ico("download")}<span>Download the kit</span></a>'
-           f'<a class="side__kit-fig" href="{rel}figma-plugin.zip" download>Get the Figma plugin</a></div>'
+    out = (f'<div class="side__kit"><p class="side__kit-h">Figma plugin</p><p class="side__kit-p">Every look as a Figma component, with the design tokens as variables. MIT licensed.</p>'
+           f'<a class="top__kit" href="{rel}figma-plugin.zip" download>{ico("download")}<span>Get the Figma plugin</span></a></div>'
            f'<div class="side__out">'
            f'<a class="top__home side__sheet" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'   # the top bar has it from 1024px
            + (f'<a class="top__home side__wa" href="{SITE["channel"]["url"]}" rel="noopener">{ico("whatsapp")}<span>WhatsApp channel</span></a>' if SITE["channel"]["url"] else "") +
@@ -624,10 +618,7 @@ def search_index(comps):
     add("Page", "Accessibility", None, "accessibility/", "accessibility a11y contrast keyboard focus forced colours reduced motion checks")
     add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
-    add("Page", "Page templates", None, "templates/", "templates pages screens layouts starter " + " ".join(m["name"] for m in tpl.MODULES))
     add("Page", "Describe it", None, "describe/", "ai describe build generate ask screenshot match picture image find similar")
-    for m in tpl.ordered():
-        add("Template", m["name"], None, f"templates/{m['id']}/", " ".join([m["blurb"], m["group"], *(n for _k, n in m["steps"] + m["states"])]))
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
     for i in icons.icons():
         add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
@@ -1135,7 +1126,7 @@ def discover_page(comps):
     <div class="dv__h"><h2 id="dv-recent">Pick up where you left off</h2></div>
     <ul class="dv__chips" data-recent-list></ul>
   </section>
-{channel_banner()}  <p class="hm__kit"><a class="dv__btn" href="ui-gallery-kit.zip" download>{ico("download")}Download the kit</a><span>Every style, the design tokens and the page templates in one zip. MIT licence.</span></p>
+{channel_banner()}  <p class="hm__kit"><a class="dv__btn" href="figma-plugin.zip" download>{ico("download")}Get the Figma plugin</a><span>Every look as a Figma component, with the design tokens as variables.</span></p>
 </main>
 {footer(rel)}
 </div></div>
@@ -1407,90 +1398,6 @@ def collection_page(comps):
 '''
 
 
-def tpl_rows(rel, current=None):
-    """The column's list on the template pages: every template, the open one marked."""
-    return [(f"{rel}{m['id']}/", m["name"], "", ' aria-current="page"' if m["id"] == current else "") for m in tpl.ordered()]
-
-
-def tpl_scripts(rel):
-    return "".join(f'<script src="{rel}assets/js/{f}.js?v={VER}" defer></script>\n' for f in ("gallery", "demos", "templates"))
-
-
-def templates_page(comps, made):
-    rel = "../"
-    def card(m):
-        return f'''<li class="tplv" id="{m["id"]}"><a class="tplv__link" href="{m["id"]}/">
-    <span class="tplv__frame"><iframe src="{m["id"]}.html" title="{esc(m["name"])} preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></span>
-    <span class="tplv__body"><span class="tplv__name">{esc(m["name"])}</span><span class="tplv__blurb">{esc(m["blurb"])}</span></span>
-  </a></li>'''
-    groups = "".join(f'''<section class="tplv__grp" aria-labelledby="tg-{g.lower()}">
-    <h2 class="tplv__h" id="tg-{g.lower()}">{esc(g)}</h2>
-    <ul class="tplv__list">{"".join(card(m) for m in ms)}</ul>
-  </section>''' for g, ms in tpl.grouped())
-    n = len(tpl.MODULES)
-    desc = f"{n} working page templates made from {SITE['name']} components. Each one runs its whole flow, with its empty, loading and error states."
-    return head(f"Page templates · {SITE['name']}", desc, rel, "", SITE["url"] + "templates/") + sidebar(rel, comps, "templates", tpl_rows("")) + f'''<main id="main" class="page">
-  <section class="head">
-    {page_crumbs(rel, "Templates")}
-    <h1 class="head__title">Page templates <span class="head__n">{n}</span></h1>
-    <p class="head__blurb">Open one and use it. Every template runs its whole flow, including the parts that go wrong.</p>
-  </section>
-  <div data-tpl-list>{groups}</div>
-</main>
-{footer(rel)}
-</div></div>
-{tpl_scripts(rel)}</body>
-</html>
-'''
-
-
-def template_page(comps, m, made):
-    """One template, in use: its steps and states beside the live page, each a link that goes straight there."""
-    rel, by = "../../", {c["slug"]: c for c in comps}
-    files = [(t["layout"], t["id"], dict(m["layouts"])[t["layout"]], t["uses"]) for t, _doc in made if t.get("module") == m["id"]]
-    skip = m.get("skip") or {}
-    def steps(rows, numbered):
-        return "".join(f'''<li><a href="#{k}" data-step="{k}"{f' data-not="{" ".join(l for l, ks in skip.items() if k in ks)}"' if any(k in ks for ks in skip.values()) else ""}>{f'<span class="tpu__n" aria-hidden="true">{i + 1}</span>' if numbered else ""}<span>{esc(n)}</span></a></li>''' for i, (k, n) in enumerate(rows))
-    opts = lambda rows: "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in rows)
-    layouts = "" if len(files) < 2 else '<div class="seg" role="group" aria-label="Layout">' + "".join(
-        f'<button type="button" data-layout="{lid}" data-file="{fid}.html" aria-pressed="{"true" if not i else "false"}">{esc(n)}</button>' for i, (lid, fid, n, _u) in enumerate(files)) + "</div>"
-    sizes = "".join(f'<button type="button" data-tpl-size="{k}" aria-pressed="{"true" if k == "desktop" else "false"}" aria-label="{n} preview" title="{n}">{ico("dev-" + k)}</button>' for k, n in (("desktop", "Desktop"), ("tablet", "Tablet"), ("phone", "Phone")))
-    uses = {}
-    for _l, _f, _n, us in files:
-        for s, lid, nm in us:
-            uses.setdefault(s, (lid, nm))
-    chips = "".join(f'<li><a href="{rel}{s}/#look-{lid}">{comp_ico(s)}<span>{esc(short(by[s]))}</span></a></li>' for s, (lid, nm) in uses.items())
-    order = tpl.ordered()
-    at = [x["id"] for x in order].index(m["id"])
-    near = lambda x, word, cls: f'<a class="tpu__near {cls}" href="../{x["id"]}/"><span>{word}</span><strong>{esc(x["name"])}</strong></a>'
-    first = files[0][1]
-    sunny = f'<script src="{rel}assets/sunny/sunny-site.js?v={VER}" defer></script>\n'   # stands where the template shows its own messages
-    desc = f"{m['name']} template: {m['blurb']} {len(m['steps'])} steps and {len(m['states'])} states, in one HTML file."
-    return head(f"{m['name']} template · {SITE['name']}", desc, rel, "", f"{SITE['url']}templates/{m['id']}/") + sidebar(rel, comps, "templates", tpl_rows("../", m["id"])) + f'''<main id="main" class="page page--tpu">
-  <header class="tpu__head">
-    <nav class="cph__crumbs" aria-label="Breadcrumb"><a href="{rel}">{esc(SITE["name"])}</a><span aria-hidden="true">/</span><a href="../">Templates</a><span aria-hidden="true">/</span><span aria-current="page">{esc(m["name"])}</span></nav>
-    <div class="tpu__title"><div><h1>{esc(m["name"])}</h1><p>{esc(m["blurb"])}</p></div>
-      <div class="tpu__get"><a class="act" href="../{first}.html" data-tpl-open>{ico("arrow")}<span>Open full page</span></a><button class="act" type="button" data-tpl-copy>{ico("copy")}<span>Copy code</span></button><a class="act act--code" href="../{first}.html" download="{first}.html">{ico("download")}<span>Download</span></a></div></div>
-  </header>
-  <section class="tpu" data-tpu="{m["id"]}" aria-label="{esc(m["name"])}, working">
-    <div class="tpu__bar">{layouts}<label class="tpu__pick"><span>Show</span><select data-tpl-step><optgroup label="Flow">{opts(m["steps"])}</optgroup><optgroup label="States">{opts(m["states"])}</optgroup></select>{ico("down")}</label>
-      <div class="tpu__tools"><div class="seg seg--dev" role="group" aria-label="Preview width">{sizes}</div></div></div>
-    <nav class="tpu__rail" aria-label="Steps and states">
-      <h2 id="tpu-flow">Flow</h2><ol aria-labelledby="tpu-flow">{steps(m["steps"], True)}</ol>
-      <h2 id="tpu-states">States</h2><ul aria-labelledby="tpu-states">{steps(m["states"], False)}</ul>
-    </nav>
-    <div class="tpu__stage" data-size="desktop"><div class="tpu__frame"><iframe src="../{first}.html" title="{esc(m["name"])}, working template"></iframe></div></div>
-  </section>
-  <section class="tpu__uses" aria-labelledby="tpu-uses"><h2 id="tpu-uses">Built from</h2><ul>{chips}</ul></section>
-  <nav class="tpu__more" aria-label="More templates">{near(order[at - 1], "Previous", "") if at else "<span></span>"}{near(order[at + 1], "Next", "tpu__near--next") if at + 1 < len(order) else ""}</nav>
-</main>
-{footer(rel).replace(sunny, "")}
-</div></div>
-{tpl_scripts(rel)}</body>
-</html>
-'''
-
-
 def backgrounds_page(comps):
     """Backgrounds: grounds to copy, drawn live with a line of sample text on each so legibility can be judged."""
     rel = "../"
@@ -1685,42 +1592,6 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 """ + "\n".join(rows) + "\n\nMIT licensed.\n")
 
 
-def write_kit(comps):
-    """docs/ui-gallery-kit.zip: everything in one download. The package folder (tokens, Tailwind, CSS, scripts),
-    the page templates and the Figma plugin with its tokens, with fixed dates so rebuilds don't churn."""
-    import zipfile
-    def put(z, arc, data):
-        info = zipfile.ZipInfo("ui-gallery-kit/" + arc, date_time=(2026, 1, 1, 0, 0, 0))
-        info.compress_type = zipfile.ZIP_DEFLATED
-        z.writestr(info, data)
-    with zipfile.ZipFile(OUT / "ui-gallery-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(PKG.rglob("*")):
-            if f.is_file() and f.name not in ("package.json", "README.md"):
-                rel = f.relative_to(PKG).as_posix()
-                put(z, ("tokens/" + rel) if f.parent == PKG and f.suffix in (".css", ".json", ".js") else rel, f.read_bytes())
-        for f in sorted(tokens.DIR.glob("*.json")):
-            put(z, "tokens/source/" + f.name, f.read_bytes())
-        for t in templates.FILES:
-            put(z, f"templates/{t['id']}.html", templates.standalone((OUT / "templates" / f"{t['id']}.html").read_text()).encode())
-        with zipfile.ZipFile(OUT / "figma-plugin.zip") as fz:
-            for n in sorted(fz.namelist()):
-                if not n.endswith("/"):
-                    put(z, "figma-plugin/" + n.split("/", 1)[1], fz.read(n))
-        put(z, "README.md", f"""# {SITE['name']} kit · {VERSION}
-
-Everything from {SITE['url']} in one folder. MIT licensed.
-
-- tokens/          tokens.css (light and dark), tokens.json, tailwind.css (v4), tailwind.preset.js (v3), source/ (W3C format)
-- css/             every style on its own (css/<component>/<style>.css) and per component (css/<component>.css)
-- js/              the scripts some components need for their behaviour; load once per page
-- templates/       whole pages built from the looks, one HTML file each: open them in a browser
-- figma-plugin/    in Figma desktop: Plugins > Development > Import plugin from manifest, pick manifest.json
-
-Start: link tokens/tokens.css, then the CSS of the looks you use, and copy their HTML from the gallery
-(HTML, React, Vue, Svelte, Angular or Web component tab). What changed in each release: {SITE['url']}changelog/
-""".encode())
-
-
 # ---------------------------------------------------------------- quiz: which component fits?
 
 QUIZ = [
@@ -1808,6 +1679,41 @@ def quiz_moved():
 <body><p><a href="../guidelines/#quiz">Which component fits? is now part of Guidelines</a></p></body>
 </html>
 '''
+
+
+# The page templates were taken out in 0.71.0: their old addresses send people to the components.
+OLD_TEMPLATES = ("dashboard", "chat", "records", "planning", "files", "sign-in", "start", "settings", "billing", "team", "approvals", "booking")
+OLD_TEMPLATE_PAGES = ("map", "plain", "split", "calendar", "tiles", "side", "two", "sections", "side", "cards", "one", "side")   # each one's second layout: <id>-<this>.html
+
+
+def write_templates_moved():
+    """docs/templates/: what the Templates section left behind is cleared, and each old address lands on All components."""
+    tdir = OUT / "templates"
+    if tdir.exists():
+        shutil.rmtree(tdir)
+    tdir.mkdir()
+    def stub(up):
+        home = "../" * up
+        return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{SITE["name"]}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE["url"]}">
+<script>location.replace("{home}");</script>
+<noscript><meta http-equiv="refresh" content="0; url={home}"></noscript>
+</head>
+<body><p><a href="{home}">The page templates have been taken out. All components are here.</a></p></body>
+</html>
+'''
+    (tdir / "index.html").write_text(stub(1))
+    for t, second in zip(OLD_TEMPLATES, OLD_TEMPLATE_PAGES):
+        (tdir / t).mkdir()
+        (tdir / t / "index.html").write_text(stub(2))
+        for f in (t, f"{t}-{second}"):
+            (tdir / f"{f}.html").write_text(stub(1))
 
 
 ICON_SWATCHES = [("text", "Text", ""), ("violet", "Violet", "#7c3aed"), ("red", "Red", "#dc2626"),
@@ -1991,7 +1897,7 @@ def main(argv):
     if (OUT / "assets").exists():
         shutil.rmtree(OUT / "assets")
     shutil.copytree(SRC / "assets", OUT / "assets")
-    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES, [m["name"] for m in tpl.ordered()])
+    facts = sunny_facts.build(SITE, GROUPS, comps_all, CHANGES, len(icons.icons()), icons.STYLES)
     sunny_facts.inject(OUT / "assets" / "sunny" / "knowledge.js", facts)
     (OUT / "assets" / "css" / "theme.css").write_text(tokens.gallery_css(TOKENS))
     (OUT / "assets" / "search.json").write_text(json.dumps(search_index(comps_all), ensure_ascii=False, separators=(",", ":")))
@@ -2025,16 +1931,7 @@ def main(argv):
     (OUT / "embed" / "index.html").write_text(embed_page())
     (OUT / "changelog").mkdir(exist_ok=True)
     (OUT / "changelog" / "index.html").write_text(changelog_page(comps_all))
-    tdir = OUT / "templates"
-    tdir.mkdir(exist_ok=True)
-    made = templates.make({c["slug"]: c for c in comps_all if c.get("model")}, tokens.public_css(TOKENS),
-                          lambda f: (SRC / "assets" / "js" / "patterns" / f).read_text())
-    for t, doc in made:
-        (tdir / f"{t['id']}.html").write_text(doc)
-    (tdir / "index.html").write_text(templates_page(comps_all, made))
-    for m in tpl.MODULES:
-        (tdir / m["id"]).mkdir(exist_ok=True)
-        (tdir / m["id"] / "index.html").write_text(template_page(comps_all, m, made))
+    write_templates_moved()
     (OUT / "backgrounds").mkdir(exist_ok=True)
     (OUT / "backgrounds" / "styles.css").write_text(backgrounds.css_all())
     (OUT / "backgrounds" / "index.html").write_text(backgrounds_page(comps_all))
@@ -2048,7 +1945,6 @@ def main(argv):
     shutil.copyfile(SRC / "share.jpg", OUT / "share.jpg")
     if not only:
         write_package(comps_all)
-        write_kit(comps_all)
         sunny_facts.write(OUT, facts)
     total = sum(len(c["styles"]) for c in comps_all)
     print(f"docs/: entry + {len(comps)} component page(s) built · {len(comps_all)} components · {total} styles")

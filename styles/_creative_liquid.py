@@ -162,7 +162,8 @@ def _toggle():
 @keyframes ~-run {{ 35% {{ scale: 1.45 .74; }} 70% {{ scale: .92 1.06; }} }}
 @keyframes ~-back {{ 35% {{ scale: 1.45 .74; }} 70% {{ scale: .92 1.06; }} }}
 @media (prefers-reduced-motion: reduce) {{ .~__track::before, .~__input:checked + .~__track::before, .~__drop {{ transition: none; }} .~__input + .~__track .~__drop {{ animation: none !important; }} }}
-@media (forced-colors: active) {{ .~__track {{ outline: 1px solid CanvasText; }} .~__track::before, .~__drop {{ forced-color-adjust: none; }} .~ {{ --_liq: Highlight; }} .~__input:focus-visible + .~__track {{ outline: 3px solid Highlight; }} }}''', b)
+@media (forced-colors: active) {{ .~__track {{ outline: 1px solid CanvasText; }} .~__track, .~__drop {{ forced-color-adjust: none; }} .~__track {{ background: Canvas; }} .~__track::before {{ display: none; }} .~__drop {{ background: CanvasText; box-shadow: none; }}
+  .~__input:checked + .~__track {{ background: Highlight; }} .~__input:checked + .~__track .~__drop {{ background: Canvas; }} .~__input:focus-visible + .~__track {{ outline: 3px solid Highlight; }} }}''', b)
     return _style("liquid", "Liquid", ["liquid", "glossy", "large", "switch"], html, css,
                   "The colour floods out from the drop as it runs across, and the drop stretches on the way. Large on purpose (84 by 46): it suits a device or a settings screen with a few switches, not a dense table.")
 
@@ -220,7 +221,7 @@ def _segmented():
 @keyframes ~-b {{ 30% {{ scale: 1.22 .76; }} 65% {{ scale: .95 1.05; }} }}
 @keyframes ~-c {{ 30% {{ scale: 1.22 .76; }} 65% {{ scale: .95 1.05; }} }}
 @media (prefers-reduced-motion: reduce) {{ .~__pool {{ transition: none; animation: none !important; }} }}
-@media (forced-colors: active) {{ .~__track {{ outline: 1px solid CanvasText; }} .~__pool {{ forced-color-adjust: none; background: Highlight; }} .~__option {{ forced-color-adjust: none; color: CanvasText; }} .~__option:has(:checked) {{ color: HighlightText; }} .~__track {{ background: Canvas; }} }}''', b)
+@media (forced-colors: active) {{ .~__track {{ outline: 1px solid CanvasText; }} .~__pool {{ display: none; }} .~__option {{ forced-color-adjust: none; color: CanvasText; }} .~__option:has(:checked) {{ background: Highlight; color: HighlightText; }} .~__track {{ background: Canvas; }} }}''', b)
     return _style("liquid", "Liquid", ["liquid", "glossy", "slide", "filter"], html, css,
                   "The selection is a pool that runs to the next option, thinning as it goes. Real radios, so the arrow keys move it. For four options, change the 3 in the grid and in the pool's width and add a fourth --_i rule.")
 

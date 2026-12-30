@@ -1,6 +1,6 @@
 # ui-gallery-css
 
-The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.67.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
+The looks from [Kalai Kit](https://gallery.ganeshuxcraft.in/) as plain CSS files. Version 0.69.0; see the [changelog](https://gallery.ganeshuxcraft.in/changelog/).
 
 ```sh
 npm install ui-gallery-css
@@ -36,7 +36,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 
 | Component | All styles | Styles | Script |
 |---|---|---|---|
-| Buttons | `css/button.css` | 47 | – |
+| Buttons | `css/button.css` | 48 | – |
 | Split buttons | `css/split.css` | 13 | `js/menu.js` |
 | Toolbars | `css/toolbar.css` | 12 | `js/toolbar.js` |
 | Rich text toolbars | `css/richtext.css` | 10 | `js/toolbar.js` |
@@ -53,12 +53,12 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Password strength | `css/password.css` | 8 | `js/password.js` |
 | Checkboxes & radios | `css/checkbox.css` | 19 | `js/checkbox.js` |
 | Radio buttons | `css/radio.css` | 7 | – |
-| Toggles & switches | `css/toggle.css` | 10 | – |
-| Segmented control | `css/segmented.css` | 7 | – |
+| Toggles & switches | `css/toggle.css` | 11 | – |
+| Segmented control | `css/segmented.css` | 8 | – |
 | Chips | `css/chips.css` | 8 | `js/chips.js` |
 | Rating | `css/rating.css` | 8 | – |
 | Seat pickers | `css/seats.css` | 10 | `js/seats.js` |
-| Sliders | `css/slider.css` | 9 | `js/slider.js` |
+| Sliders | `css/slider.css` | 11 | `js/slider.js` |
 | File uploads | `css/upload.css` | 9 | – |
 | Signature pads | `css/signature.css` | 10 | `js/signature.js` |
 | Form sections | `css/form.css` | 9 | `js/form.js` |
@@ -71,7 +71,7 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Breadcrumbs | `css/breadcrumb.css` | 7 | – |
 | Bottom navigation | `css/bottomnav.css` | 8 | `js/bottomnav.js` |
 | Command palettes | `css/palette.css` | 7 | `js/palette.js` |
-| Cards | `css/card.css` | 16 | – |
+| Cards | `css/card.css` | 17 | – |
 | Pricing cards | `css/pricing.css` | 9 | – |
 | Testimonial cards | `css/testimonial.css` | 10 | – |
 | Ticket cards | `css/ticket.css` | 10 | – |
@@ -90,12 +90,12 @@ Either gives `bg-accent`, `text-muted`, `border-line` and the other tokens as ut
 | Cookie consent | `css/consent.css` | 10 | `js/consent.js` |
 | Badges | `css/badge.css` | 16 | – |
 | Avatars | `css/avatar.css` | 13 | – |
-| Stat cards | `css/stat.css` | 9 | – |
-| Charts | `css/chart.css` | 12 | `js/charts.js` |
+| Stat cards | `css/stat.css` | 10 | – |
+| Charts | `css/chart.css` | 13 | `js/charts.js` |
 | Tooltips | `css/tooltip.css` | 12 | `js/tooltip.js` |
 | Coachmarks | `css/coachmark.css` | 10 | `js/coachmark.js` |
-| Loaders & progress | `css/loader.css` | 13 | – |
-| Usage meters | `css/meter.css` | 8 | – |
+| Loaders & progress | `css/loader.css` | 14 | – |
+| Usage meters | `css/meter.css` | 9 | – |
 | Countdown timers | `css/countdown.css` | 9 | `js/countdown.js` |
 | Weather widgets | `css/weather.css` | 10 | – |
 | Empty states | `css/empty.css` | 15 | – |

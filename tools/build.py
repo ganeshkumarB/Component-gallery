@@ -1500,13 +1500,13 @@ def backgrounds_page(comps):
   {"".join(card(l) for l in B.LOOKS)}
     </ul>
   </section>''' for k, n, p in B.SETS)
-    desc = f"Animated mesh gradient backgrounds in plain CSS: {len(B.LOOKS)} kinds of motion, each following your theme, pausable, and still under reduced motion."
+    desc = f"Animated mesh gradient backgrounds in plain CSS: {len(B.LOOKS)} kinds of motion, each with its own palette and film grain, pausable, and still under reduced motion."
     css = f'<link rel="stylesheet" href="styles.css?v={VER}">\n'
     return head(f"Backgrounds · {SITE['name']}", desc, rel, css, SITE["url"] + "backgrounds/") + sidebar(rel, comps, "backgrounds", [(f'#bg-{l["id"]}', l["name"]) for l in B.LOOKS]) + f'''<main id="main" class="page">
   <section class="head">
     {page_crumbs(rel, "Backgrounds")}
     <h1 class="head__title">Backgrounds <span class="head__n">{len(B.LOOKS)}</span></h1>
-    <p class="head__blurb">Grounds for a page or a panel, in plain CSS that follows your theme. They stop under reduced motion, and each carries a pause.</p>
+    <p class="head__blurb">Grounds for a page or a panel, in plain CSS. They stop under reduced motion, and each carries a pause.</p>
   </section>
   <div class="tplv__bar bgx__bar">
     <div class="bgx__ctl">

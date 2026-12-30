@@ -1,4 +1,4 @@
-/* Kalai Kit · Sliders · 9 styles · https://gallery.ganeshuxcraft.in/slider/
+/* Kalai Kit · Sliders · 11 styles · https://gallery.ganeshuxcraft.in/slider/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -339,3 +339,57 @@
 @media (forced-colors: active) { .slider-stepped { --_fill: Highlight; --_rail: Canvas; } .slider-stepped__control::before { forced-color-adjust: none; outline: 1px solid CanvasText; } .slider-stepped__control::after { display: none; } .slider-stepped__input { forced-color-adjust: none; } .slider-stepped__input::-webkit-slider-thumb { background: Canvas }
 .slider-stepped__input::-moz-range-thumb { background: Canvas } .slider-stepped__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight }
 .slider-stepped__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight } }
+
+/* Liquid · .slider-liquid */
+.slider-liquid { --_liq: #1268dc; --_k: 48px; --_b: 0; box-sizing: border-box; width: min(100%, 320px); color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.slider-liquid__label { display: grid; gap: 58px; }
+.slider-liquid__name { font-weight: 600; }
+.slider-liquid__control { position: relative; display: block; height: var(--_k); border-radius: 999px; background: #eef0f3; box-shadow: inset 0 3px 7px rgb(16 24 40 / .24), inset 0 -2px 3px #fff, 0 0 0 1px rgb(16 24 40 / .08); }
+.slider-liquid__fill { position: absolute; inset-block: 9px; inset-inline-start: 9px; width: calc(calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100) - 9px); border-start-start-radius: 999px; border-end-start-radius: 999px; background: radial-gradient(11px 3px at 22px 6px, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent) no-repeat, linear-gradient(color-mix(in srgb, var(--_liq) 62%, #fff), var(--_liq) 24% 78%, color-mix(in srgb, var(--_liq) 62%, #fff)); }
+.slider-liquid__fill::before { content: ""; position: absolute; inset-inline-end: 9px; inset-block: -5px; width: min(30px, 100% - 9px); background: linear-gradient(90deg, transparent, var(--_liq) 50%); -webkit-mask: radial-gradient(28px 9px at 0 0, #0000 97%, #000) 0 0 / 100% 50% no-repeat, radial-gradient(28px 9px at 0 100%, #0000 97%, #000) 0 100% / 100% 50% no-repeat; mask: radial-gradient(28px 9px at 0 0, #0000 97%, #000) 0 0 / 100% 50% no-repeat, radial-gradient(28px 9px at 0 100%, #0000 97%, #000) 0 100% / 100% 50% no-repeat; }
+.slider-liquid:dir(rtl) .slider-liquid__fill::before { transform: scaleX(-1); }
+.slider-liquid__fill::after { content: ""; position: absolute; inset-inline-end: calc(var(--_k) / -2); top: calc(50% - var(--_k) / 2); width: var(--_k); height: var(--_k); border-radius: 50%; background: radial-gradient(8px 5px at 34% 24%, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent), radial-gradient(circle at 58% 58%, var(--_liq) 42%, color-mix(in srgb, var(--_liq) 66%, #fff) 72%); box-shadow: 0 8px 14px -6px rgb(16 24 40 / .42); transition: scale .5s cubic-bezier(.34, 1.8, .64, 1); }
+.slider-liquid__value { position: absolute; z-index: 1; inset-inline-start: calc(var(--_k) / 2 + (100% - var(--_k)) * var(--_b) / 100); bottom: calc(100% + 8px); display: grid; place-items: center; width: 46px; height: 46px; margin-inline-start: -23px; border-radius: 50%; background: radial-gradient(90% 60% at 50% 112%, color-mix(in srgb, var(--_liq) 74%, #fff), transparent), var(--_liq); box-shadow: inset 0 1px 8px 1px color-mix(in srgb, var(--_liq) 42%, #fff), 0 8px 14px -6px rgb(16 24 40 / .42); color: #fff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; transform-origin: 50% 130%; transition: scale .5s cubic-bezier(.34, 1.8, .64, 1), translate .5s cubic-bezier(.34, 1.8, .64, 1); }
+.slider-liquid__value::after { content: ""; position: absolute; top: calc(100% + 1px); left: 50%; width: 7px; height: 7px; margin-inline-start: -3.5px; border-radius: 50%; background: var(--_liq); transition: scale .25s; }
+.slider-liquid__input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: inherit; background: transparent; cursor: grab; }
+.slider-liquid__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-liquid__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-liquid__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--_k); height: var(--_k); border: 0; border-radius: 50%; background: transparent; box-shadow: none }
+.slider-liquid__input::-moz-range-thumb { -webkit-appearance: none; appearance: none; width: var(--_k); height: var(--_k); border: 0; border-radius: 50%; background: transparent; box-shadow: none }
+.slider-liquid__input:active { cursor: grabbing; }
+.slider-liquid__input:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.slider-liquid__control:has(.slider-liquid__input:hover) .slider-liquid__fill::after { scale: 1.05; }
+.slider-liquid__control:has(.slider-liquid__input:active) .slider-liquid__fill::after { scale: 1.16 .92; }
+.slider-liquid__control:has(.slider-liquid__input:active) .slider-liquid__value { scale: .94 1.1; translate: 0 -4px; }
+.slider-liquid__control:has(.slider-liquid__input:active) .slider-liquid__value::after { scale: .4; }
+.slider-liquid:has(:disabled) { opacity: .5; }
+.slider-liquid__input:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .slider-liquid__value, .slider-liquid__value::after, .slider-liquid__fill::after { transition: none; } .slider-liquid__control:has(.slider-liquid__input:active) :is(.slider-liquid__value, .slider-liquid__fill::after) { scale: none; translate: none; } }
+@media (forced-colors: active) { .slider-liquid__control { outline: 1px solid CanvasText; } .slider-liquid__fill, .slider-liquid__fill::after { forced-color-adjust: none; background: Highlight; } .slider-liquid__value { border: 1px solid CanvasText; } .slider-liquid__input:focus-visible { outline: 3px solid Highlight; } }
+
+/* Liquid dial · .slider-liquid-dial */
+.slider-liquid-dial { --_liq: #ef4a2a; --_well: #d5d9df calc(100% - var(--_w)), #eef0f3 calc(100% - var(--_w) * .8), #f8f9fa calc(100% - var(--_w) * .2), #cdd2d9; --_pour: color-mix(in srgb, var(--_liq) 62%, #fff) calc(100% - var(--_w)), var(--_liq) calc(100% - var(--_w) * .72) calc(100% - var(--_w) * .3), color-mix(in srgb, var(--_liq) 58%, #fff); --_d: 240px; --_w: 40px; --_b: 0; --_a: acos(1 - var(--_b) / 50); position: relative; width: var(--_d); max-width: 100%; color: var(--fg, #111318); font-size: 14px; line-height: 20px; }
+.slider-liquid-dial__label { display: block; position: relative; }
+.slider-liquid-dial__control { position: relative; display: block; height: calc((var(--_d) + var(--_w)) / 2); }
+.slider-liquid-dial__arc, .slider-liquid-dial__control::before { content: ""; position: absolute; inset: 0; border-radius: 999px 999px 0 0; }
+.slider-liquid-dial__control::before { height: var(--_d); border-radius: 50%; background: radial-gradient(closest-side, transparent calc(100% - var(--_w)), var(--_well)); clip-path: inset(0 0 50% 0); }
+.slider-liquid-dial__control::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--_w) / 2 + .5px); background: linear-gradient(270deg, var(--_pour)) 0 0 / var(--_w) 100% no-repeat, linear-gradient(90deg, var(--_well)) 100% 0 / var(--_w) 100% no-repeat; -webkit-mask: radial-gradient(calc(var(--_w) / 2) at calc(var(--_w) / 2) 0, #000 98%, #0000), radial-gradient(calc(var(--_w) / 2) at calc(100% - var(--_w) / 2) 0, #000 98%, #0000); mask: radial-gradient(calc(var(--_w) / 2) at calc(var(--_w) / 2) 0, #000 98%, #0000), radial-gradient(calc(var(--_w) / 2) at calc(100% - var(--_w) / 2) 0, #000 98%, #0000); }
+.slider-liquid-dial__arc { height: var(--_d); border-radius: 50%; background: radial-gradient(closest-side, transparent calc(100% - var(--_w)), var(--_pour)); -webkit-mask: conic-gradient(from -90deg, #000 var(--_a), #0000 0); mask: conic-gradient(from -90deg, #000 var(--_a), #0000 0); }
+.slider-liquid-dial__knob { position: absolute; z-index: 1; left: calc(var(--_w) / 2 + (100% - var(--_w)) * var(--_b) / 100); top: calc(var(--_d) / 2 - (var(--_d) - var(--_w)) / 2 * sin(var(--_a))); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(10px 7px at 34% 24%, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent), radial-gradient(90% 60% at 50% 112%, color-mix(in srgb, var(--_liq) 74%, #fff), transparent), var(--_liq); box-shadow: inset 0 1px 8px 1px color-mix(in srgb, var(--_liq) 42%, #fff), 0 8px 14px -6px rgb(16 24 40 / .42); transition: scale .5s cubic-bezier(.34, 1.8, .64, 1); pointer-events: none; }
+.slider-liquid-dial__input { -webkit-appearance: none; appearance: none; position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; cursor: grab; direction: ltr; }
+.slider-liquid-dial__input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.slider-liquid-dial__input::-moz-range-track { height: 100%; background: transparent; }
+.slider-liquid-dial__input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--_w); height: 100%; border: 0; background: transparent; box-shadow: none }
+.slider-liquid-dial__input::-moz-range-thumb { -webkit-appearance: none; appearance: none; width: var(--_w); height: 100%; border: 0; background: transparent; box-shadow: none }
+.slider-liquid-dial__input:active { cursor: grabbing; }
+.slider-liquid-dial__input:focus-visible { outline: none; }
+.slider-liquid-dial__control:has(.slider-liquid-dial__input:hover) .slider-liquid-dial__knob { scale: 1.05; }
+.slider-liquid-dial__control:has(.slider-liquid-dial__input:active) .slider-liquid-dial__knob { scale: 1.14; }
+.slider-liquid-dial__control:has(.slider-liquid-dial__input:focus-visible) .slider-liquid-dial__knob { outline: 2px solid var(--accent, #2f62e8); outline-offset: 2px; }
+.slider-liquid-dial__read { position: absolute; inset-inline: 0; top: calc(var(--_d) / 2 - 44px); display: grid; justify-items: center; pointer-events: none; }
+.slider-liquid-dial__value { font-size: 44px; font-weight: 600; line-height: 48px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.slider-liquid-dial__name, .slider-liquid-dial__scale { color: var(--muted, #666e7b); }
+.slider-liquid-dial__scale { display: flex; justify-content: space-between; margin-top: 8px; padding-inline: 6px; direction: ltr; font-size: 13px; font-variant-numeric: tabular-nums; }
+.slider-liquid-dial:has(:disabled) { opacity: .5; }
+@media (prefers-reduced-motion: reduce) { .slider-liquid-dial__knob { transition: none; } }
+@media (forced-colors: active) { .slider-liquid-dial__arc, .slider-liquid-dial__knob, .slider-liquid-dial__control::before { forced-color-adjust: none; } .slider-liquid-dial { --_liq: Highlight; } .slider-liquid-dial__knob { background: Highlight; border: 2px solid CanvasText; } }

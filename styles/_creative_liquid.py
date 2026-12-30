@@ -44,7 +44,7 @@ def _battery():
   <p class="{b}__row" aria-hidden="true"><span class="{b}__name">Speaker<span class="{b}__state">Charging</span></span><span class="{b}__pct">72%</span></p>
 </div>'''
     css = _t(f'''
-.~ {{ --_liq: $bright; display: grid; gap: 14px; box-sizing: border-box; width: min(100%, 300px); color: $fg; font-size: 14px; line-height: 20px; }}
+.~ {{ --_liq: $bright; display: grid; gap: 14px; box-sizing: border-box; width: 300px; max-width: 100%; color: $fg; font-size: 14px; line-height: 20px; }}
 .~__cell {{ position: relative; height: 116px; margin-inline-end: 14px; border: 8px solid #fff; border-radius: 30px; $well, 0 10px 20px -10px rgb(16 24 40 / .35); }}
 .~__cell::before {{ content: ""; position: absolute; inset-inline-end: -20px; top: 50%; width: 10px; height: 38px; margin-top: -19px; border-radius: 4px; background: #fff; box-shadow: inset 0 -3px 4px rgb(16 24 40 / .16), 0 0 0 1px rgb(16 24 40 / .08); }}
 .~__liquid {{ position: absolute; inset: 0; overflow: hidden; border-radius: 22px; filter: drop-shadow(0 -3px 0 color-mix(in srgb, var(--_liq) 58%, #fff)); }}
@@ -73,7 +73,7 @@ def _slider():
             f'<span class="{b}__control"><span class="{b}__value" aria-hidden="true">64%</span><span class="{b}__fill" aria-hidden="true"></span>'
             f'<input class="{b}__input" type="range" min="0" max="100" value="64" aria-valuetext="64%"></span></label></div>')
     css = _t(f'''
-.~ {{ --_liq: $sea; --_k: 48px; --_b: 0; box-sizing: border-box; width: min(100%, 320px); color: $fg; font-size: 14px; line-height: 20px; }}
+.~ {{ --_liq: $sea; --_k: 48px; --_b: 0; box-sizing: border-box; width: 320px; max-width: 100%; color: $fg; font-size: 14px; line-height: 20px; }}
 .~__label {{ display: grid; gap: 58px; }}
 .~__name {{ font-weight: 600; }}
 .~__control {{ position: relative; display: block; height: var(--_k); border-radius: 999px; $well; }}
@@ -202,7 +202,7 @@ def _segmented():
         f'    <label class="{b}__option"><input class="{b}__input" type="radio" name="{b}" value="{o.lower()}"{" checked" if i == 1 else ""}><span class="{b}__label">{o}</span></label>\n'
         for i, o in enumerate(opts)) + f'    <span class="{b}__pool" aria-hidden="true"></span>\n  </div>\n</fieldset>'
     css = _t(f'''
-.~ {{ --_liq: $sea; min-width: 0; width: min(100%, 320px); margin: 0; padding: 0; border: 0; font-size: 15px; line-height: 20px; }}
+.~ {{ --_liq: $sea; min-width: 0; width: 320px; max-width: 100%; margin: 0; padding: 0; border: 0; font-size: 15px; line-height: 20px; }}
 .~__legend {{ float: inline-start; width: 100%; margin: 0 0 8px; padding: 0; color: $fg; font-size: 14px; font-weight: 600; }}
 .~__track {{ --_i: 0; clear: both; position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 5px; border-radius: 999px; $well; }}
 .~__track:has(.~__option:nth-child(2) :checked) {{ --_i: 1; }}
@@ -235,12 +235,12 @@ def _bars():
         f'    <label class="{b}__day" style="--_v: {v}"><input class="{b}__input" type="radio" name="{b}" value="{d.lower()}"{" checked" if d == "Sat" else ""}><span class="{b}__tube"><span class="{b}__liquid"></span><span class="{b}__value">{t}</span></span><span class="{b}__name">{d}</span></label>\n'
         for d, v, t in data) + "  </div>\n</fieldset>"
     css = _t(f'''
-.~ {{ --_liq: $bright; --_drop: $coral; min-width: 0; width: min(100%, 360px); margin: 0; padding: 0; border: 0; color: $fg; font-size: 13px; line-height: 18px; }}
+.~ {{ --_liq: $bright; --_drop: $coral; min-width: 0; width: 360px; max-width: 100%; margin: 0; padding: 0; border: 0; color: $fg; font-size: 13px; line-height: 18px; }}
 .~__title {{ float: inline-start; width: 100%; margin: 0 0 44px; padding: 0; font-size: 15px; font-weight: 600; line-height: 20px; }}
 .~__plot {{ clear: both; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }}
 .~__input {{ $hide }}
 .~__day {{ position: relative; display: grid; justify-items: center; gap: 8px; cursor: pointer; -webkit-tap-highlight-color: transparent; }}
-.~__tube {{ position: relative; display: block; width: min(100%, 34px); height: 150px; border-radius: 999px; $well; }}
+.~__tube {{ position: relative; display: block; width: 34px; max-width: 100%; height: 150px; border-radius: 999px; $well; }}
 .~__liquid {{ position: absolute; inset: 4px; border-radius: 999px; overflow: hidden; }}
 .~__liquid::before {{ content: ""; position: absolute; inset: calc(100% - var(--_v) * 1%) 0 0; border-radius: 13px 13px 0 0; background: radial-gradient(4px 8px at 8px 14px, $glint), linear-gradient(90deg, color-mix(in srgb, var(--_liq) 66%, #fff), var(--_liq) 32% 68%, color-mix(in srgb, var(--_liq) 66%, #fff)); animation: ~-rise .8s $ease backwards; }}
 .~__value {{ --_liq: var(--_drop); position: absolute; z-index: 1; left: 50%; bottom: calc(4px + (100% - 8px) * var(--_v) / 100 - 12px); display: grid; place-items: center; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: radial-gradient(9px 6px at 16px 11px, rgb(255 255 255 / .9), transparent), $shade; box-shadow: $body, $cast; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; scale: .3; transform-origin: 50% 85%; transition: scale .45s $spring, opacity .12s; pointer-events: none; }}
@@ -298,7 +298,7 @@ def _card():
   <p class="{b}__row"><span>Maya Lind</span><span>08/29</span></p>
 </article>'''
     css = _t(f'''
-.~ {{ --_liq: $coral; position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto auto; gap: 6px; box-sizing: border-box; width: min(100%, 340px); min-height: 216px; padding: 34px 36px; color: #fff; font-size: 14px; line-height: 20px; }}
+.~ {{ --_liq: $coral; position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto auto; gap: 6px; box-sizing: border-box; width: 340px; max-width: 100%; min-height: 216px; padding: 34px 36px; color: #fff; font-size: 14px; line-height: 20px; }}
 .~__skin {{ position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 12px rgb(16 24 40 / .28)); }}
 .~__rim, .~__fill {{ transition: d .9s $soft; }}
 .~__rim {{ fill: color-mix(in srgb, var(--_liq) 58%, #fff); }}
@@ -325,7 +325,7 @@ def _spend():
     html = f'<figure class="{b}">\n  <figcaption class="{b}__head"><span class="{b}__name">Spent in March</span><span class="{b}__total">$99k</span></figcaption>\n  <ul class="{b}__pool">\n' + "".join(
         f'    <li class="{b}__drop" style="--_x: {x}; --_y: {y}; --_s: {s}"><span class="{b}__amount">{a}</span><span class="{b}__label">{n}</span></li>\n' for n, a, x, y, s in rows) + "  </ul>\n</figure>"
     css = _t(f'''
-.~ {{ --_liq: $sea; display: grid; gap: 12px; box-sizing: border-box; width: min(100%, 300px); margin: 0; color: $fg; font-size: 13px; line-height: 16px; }}
+.~ {{ --_liq: $sea; display: grid; gap: 12px; box-sizing: border-box; width: 300px; max-width: 100%; margin: 0; color: $fg; font-size: 13px; line-height: 16px; }}
 .~__head {{ display: grid; gap: 2px; }}
 .~__name {{ color: $muted; font-size: 14px; line-height: 20px; }}
 .~__total {{ color: $fg; font-size: 32px; font-weight: 600; line-height: 38px; letter-spacing: -.03em; }}

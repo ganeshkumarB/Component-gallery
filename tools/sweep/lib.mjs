@@ -83,6 +83,9 @@ async function launch() {
   return { profile, proc, port };
 }
 
+// the requests page reads its list from the real database: here it gets a few made-up rows, so a check never depends on it
+const REQUESTS = `;window.UGRequestsBackend=window.UGRequestsBackend||{list:function(){return Promise.resolve([{id:"a",name:"Date range picker",status:"planned",component:"",at:1766000000000,changed:0},{id:"b",name:"Image comparison slider",status:"building",component:"",at:1765000000000,changed:0},{id:"c",name:"Seat map",status:"added",component:"seats",at:1764000000000,changed:1766000000000}])}}`;
+
 export async function browser() {
   let { profile, proc, port } = await launch();
   if (!port) { console.error("Chrome did not start; trying once more with a fresh profile"); ({ profile, proc, port } = await launch()); }
@@ -115,7 +118,7 @@ export async function browser() {
     if (forced) features.push({ name: "forced-colors", value: "active" });
     if (reduce) features.push({ name: "prefers-reduced-motion", value: "reduce" });
     await S("Emulation.setEmulatedMedia", { features });
-    await S("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("ug-theme","${theme}")}catch(e){}` + (allStates ? ";window.__ugAllStates=true" : "") });
+    await S("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("ug-theme","${theme}")}catch(e){}` + (allStates ? ";window.__ugAllStates=true" : "") + REQUESTS });
     // allStates: States draws every core look's row (a visitor sees one look at a time), so the sweep measures every look in every state
     let errors = [];
     const L = m => {

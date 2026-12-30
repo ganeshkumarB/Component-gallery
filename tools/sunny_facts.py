@@ -29,6 +29,7 @@ FEATURES = [
     ("Theme panel", "Preview every style with your own accent, density, corners, font, direction and motion, see it under colour-blindness simulations, then export the tokens.", "index.html"),
     ("Icons", "{icons} Phosphor icons in {icon_styles} styles, as an icon font or SVG, PNG and WebP downloads in any colour.", "icons/index.html"),
     ("Describe it", "Say what you need in a sentence and get the gallery styles closest to it.", "describe/index.html"),
+    ("Request a component", "Ask for a component the gallery doesn't have, with a picture if you like, and see which requests are planned or added.", "requests/index.html"),
     ("Your collection", "Star looks from any component, see them together, and share them as a link. Kept in your browser.", "collection/index.html"),
     ("Which component fits?", "A short quiz on choosing the right component, at the end of Guidelines.", "guidelines/index.html"),
     ("Changelog", "Every release, with what was added, changed and fixed.", "changelog/index.html"),

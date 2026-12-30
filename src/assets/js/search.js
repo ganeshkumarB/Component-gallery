@@ -51,6 +51,7 @@
       : found.length ? (found.length > MAX ? "Showing " + MAX + " of " + found.length + " results" : found.length + (found.length === 1 ? " result" : " results"))
       : "No results for “" + q.trim() + "”.";
     if (ask) { ask.hidden = !q.trim() || !!found.length; ask.href = dlg.getAttribute("data-gs-root") + "describe/?q=" + encodeURIComponent(q.trim().slice(0, 300)); }
+    var req = dlg.querySelector(".gs__ask--req"); if (req) { req.hidden = !q.trim() || !!found.length; req.href = dlg.getAttribute("data-gs-root") + "requests/?name=" + encodeURIComponent(q.trim().slice(0, 60)); }
     setActive(items.length ? 0 : -1);
     /* a search that finds nothing is worth knowing about: counted once the typing stops (track.js) */
     clearTimeout(noneT);

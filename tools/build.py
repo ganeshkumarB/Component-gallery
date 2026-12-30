@@ -94,7 +94,7 @@ SITE = dict(
     # shows for the project, e.g. dict(apiKey="...", authDomain="<project>.firebaseapp.com", projectId="<project>", appId="...").
     # They are public by design: what protects the data is account/firestore.rules. Empty: no button, no script, and
     # the privacy page leaves the sign-in section out.
-    signin={},
+    signin=dict(apiKey="AIzaSyADUMFX3E7pu7maiegius_COez90HVp8jI", authDomain="kalai-kit.firebaseapp.com", projectId="kalai-kit", appId="1:1017575120543:web:cc1b498887d3f3db404caa"),
     # The WhatsApp channel people can follow: a banner on the front page, a line in the left column and in the footer,
     # and a row in the sign-in panel. Empty url: none of them is drawn.
     channel=dict(url="https://whatsapp.com/channel/0029Vb9WydJKrWR2W2HZjy1a", name="Rayanuxvibes"),

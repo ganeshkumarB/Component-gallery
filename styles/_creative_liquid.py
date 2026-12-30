@@ -306,7 +306,7 @@ def _card():
 .~:hover :is(.~__rim, .~__fill) {{ d: path("{CARD_FLOW}"); }}
 .~::before {{ content: ""; position: absolute; left: 34px; top: 17px; width: 40px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, $glint); rotate: -4deg; }}
 .~::after {{ content: ""; position: absolute; left: 82px; top: 17px; width: 8px; height: 5px; border-radius: 50%; background: radial-gradient(closest-side, $glint); }}
-.~__bank, .~__number, .~__row {{ margin: 0; }}
+.~__bank, .~__number, .~__row {{ margin: 0; background: var(--_liq); }}
 .~__bank {{ font-size: 18px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; }}
 .~__number {{ font-size: 18px; font-weight: 600; line-height: 26px; letter-spacing: .06em; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .~__row {{ display: flex; justify-content: space-between; gap: 16px; font-weight: 500; }}

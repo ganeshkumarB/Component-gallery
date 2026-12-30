@@ -35,7 +35,7 @@
         var field = function (n) { return { fieldPath: n }; };
         return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ structuredQuery: {
           select: { fields: ["name", "status", "component", "at", "changed"].map(field) }, from: [{ collectionId: "requests" }],
-          where: { fieldFilter: { field: field("status"), op: "IN", value: { arrayValue: { values: PUBLIC.map(function (s) { return { stringValue: s }; }) } } } }, limit: 300 } }) })
+          where: { fieldFilter: { field: field("open"), op: "EQUAL", value: { booleanValue: true } } }, limit: 300 } }) })
           .then(function (r) { if (!r.ok) throw new Error("list " + r.status); return r.json(); })
           .then(function (a) {
             return a.filter(function (x) { return x.document; }).map(function (x) {
@@ -50,11 +50,11 @@
       detail: function (id) { return f(function (F, db) { return F.getDoc(F.doc(db, "requestDetails", id)).then(function (s) { return s.exists() ? s.data() : { use: "", image: "" }; }); }); },
       send: function (uid, id, d) { return f(function (F, db) {
         var b = F.writeBatch(db);
-        b.set(F.doc(db, "requests", id), { uid: uid, name: d.name, status: "new", at: F.serverTimestamp() });
+        b.set(F.doc(db, "requests", id), { uid: uid, name: d.name, status: "new", open: false, at: F.serverTimestamp() });
         b.set(F.doc(db, "requestDetails", id), { use: d.use, image: d.image });
         return b.commit();
       }); },
-      mark: function (id, status, component) { return f(function (F, db) { return F.updateDoc(F.doc(db, "requests", id), { status: status, component: component, changed: F.serverTimestamp() }); }); },
+      mark: function (id, status, component) { return f(function (F, db) { return F.updateDoc(F.doc(db, "requests", id), { status: status, open: PUBLIC.indexOf(status) > -1, component: component, changed: F.serverTimestamp() }); }); },
       drop: function (id) { return f(function (F, db) { var b = F.writeBatch(db); b.delete(F.doc(db, "requests", id)); b.delete(F.doc(db, "requestDetails", id)); return b.commit(); }); }
     };
   }

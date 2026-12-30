@@ -263,7 +263,7 @@
   };
 
   var sunny = {
-    what: "Sunny is the site companion: a small sun with a sprout who lives in the bottom-right corner of every page. It began as a Figma drawing and now runs in real-time 3D in the browser. Press and hold Sunny to see its own power, Bloom light: flowers open along the page.",
+    what: "Sunny is the site companion: a small sun with a sprout who lives in the bottom-right corner of every page. It began as a Figma drawing and now runs in real-time 3D in the browser. Press and hold Sunny to see its own power, Bloom light: it lights up from head to toe.",
     personality: "Curious, warm, a little mischievous, observant and concise. Quiet most of the time, expressive at meaningful moments.",
     does: "Keeps itself busy with small acts (waving, reading, yoga, fishing, a selfie), reacts to clicks, scrolling, the theme and the visitor leaving or returning, notices which section you are reading, and answers questions in the Ask panel (click Sunny or Puppy, or press A).",
     ai: "Without a server Sunny answers from a fixed list written from the site. With the worker deployed it answers in natural language with Claude, only from the facts on the site, through Ganesh’s own server; the API key never ships with the page. Nothing is stored.",

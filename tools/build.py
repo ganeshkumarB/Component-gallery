@@ -1445,6 +1445,7 @@ def backgrounds_page(comps):
     <div class="bgx__body">
       <div class="bgx__txt"><h3 class="bgx__name">{esc(l["name"])}</h3><p class="bgx__blurb">{esc(l["blurb"])}</p></div>
       <div class="bgx__act">
+        <button class="act" type="button" data-bg-copy="both" aria-label="Copy the HTML and CSS of {esc(l["name"])}{", with its script" if l.get("js") else ""}, ready to paste into one file">{ico("copy")}<span>HTML &amp; CSS</span></button>
         <button class="act" type="button" data-bg-copy="html" aria-label="Copy the HTML of {esc(l["name"])}">{ico("copy")}<span>HTML</span></button>
         <button class="act" type="button" data-bg-copy="css" aria-label="Copy the CSS of {esc(l["name"])}">{ico("copy")}<span>CSS</span></button>
         {js}

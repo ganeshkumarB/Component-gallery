@@ -1,0 +1,16 @@
+rules_version = '2';
+// Kalai Kit · sign in. One document per person: users/<their id> = { saved: [...], fav: [...], at: <time> }.
+// A person reads and writes their own document and nobody else's. The lists are short lists of short strings.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['saved', 'fav', 'at'])
+        && request.resource.data.saved is list && request.resource.data.saved.size() <= 500
+        && request.resource.data.fav is list && request.resource.data.fav.size() <= 200
+        && request.resource.data.at == request.time;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

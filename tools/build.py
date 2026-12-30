@@ -90,8 +90,13 @@ SITE = dict(
     # The server behind "Describe it" (ai/README.md): the address `npx wrangler deploy` prints, with its closing slash.
     # Empty: the page still finds styles by the words typed, and doesn't offer screenshots.
     ai="",
-    # The WhatsApp channel people can follow: a banner on the front page, a line in the left column and in the footer.
-    # Empty url: none of the three is drawn.
+    # Optional sign in with Google (assets/js/account.js; setup in account/README.md): the web app settings Firebase
+    # shows for the project, e.g. dict(apiKey="...", authDomain="<project>.firebaseapp.com", projectId="<project>", appId="...").
+    # They are public by design: what protects the data is account/firestore.rules. Empty: no button, no script, and
+    # the privacy page leaves the sign-in section out.
+    signin=dict(apiKey="AIzaSyADUMFX3E7pu7maiegius_COez90HVp8jI", authDomain="kalai-kit.firebaseapp.com", projectId="kalai-kit", appId="1:1017575120543:web:cc1b498887d3f3db404caa"),
+    # The WhatsApp channel people can follow: a banner on the front page, a line in the left column and in the footer,
+    # and a row in the sign-in panel. Empty url: none of them is drawn.
     channel=dict(url="https://whatsapp.com/channel/0029Vb9WydJKrWR2W2HZjy1a", name="Rayanuxvibes"),
 )
 BUILD_DAY = time.strftime("%Y-%m-%d")  # what an unreleased version's additions are dated, until its release has a date
@@ -333,6 +338,8 @@ def head(title, description, rel, extra_css="", canonical=""):
 <link rel="stylesheet" href="{rel}assets/css/gallery.css?v={VER}">
 {f'<meta name="ug-analytics" content="{esc(SITE["analytics"])}">' if SITE.get("analytics") else ''}
 <script src="{rel}assets/js/track.js?v={VER}" defer></script>
+{f"""<meta name="ug-signin" data-rel="{rel}" data-channel="{esc(SITE["channel"]["url"])}" content="{esc(json.dumps(SITE["signin"], separators=(",", ":")))}">
+<script src="{rel}assets/js/account.js?v={VER}" defer></script>""" if SITE.get("signin") else ''}
 <script src="{rel}assets/js/search.js?v={VER}" defer></script>
 <script src="{rel}assets/js/theme.js?v={VER}" defer></script>
 {extra_css}</head>
@@ -662,7 +669,7 @@ def footer(rel):
     ch = SITE["channel"]["url"]
     wa = f' · <a href="{ch}" rel="noopener">WhatsApp channel</a>' if ch else ""
     return f'''<footer class="foot">
-  <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a>{wa} · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
+  <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a>{wa} · <a href="{rel}privacy/">Privacy</a> · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
   <p><a href="{rel}figma-plugin.zip" download>Figma plugin</a>: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>
@@ -1355,6 +1362,33 @@ def guidelines_page(comps):
                      f'\n<script src="{rel}assets/js/quiz.js?v={VER}" defer></script>')
 
 
+def privacy_page(comps):
+    """docs/privacy/: what the site keeps and where. The sign-in section is only written when sign in is switched on."""
+    rel = "../"
+    def sec(i, title, *ps):
+        return f'  <section class="gd pv" aria-labelledby="{i}"><h2 id="{i}">{title}</h2>' + "".join(f"<p>{p}</p>" for p in ps) + "</section>\n"
+    body = sec("pv-browser", "Kept in your browser",
+               "Your theme, the styles you save, the components you mark as favourites and a few interface choices are kept in this browser's own storage. They stay on your device, and clearing the site's data in your browser removes them.",
+               f"{esc(SITE['name'])} sets no cookies.")
+    if SITE.get("signin"):
+        body += sec("pv-account", "If you sign in",
+                    "Signing in is optional. Every style and download works without an account.",
+                    "When you sign in with Google we receive your name, your email address and an account id from Google. With them we keep two lists: the ids of the styles you saved and the ids of the components you marked as favourites. Nothing else is stored against your account.",
+                    "The account and the lists are held in Google Firebase. Only you can read or change your lists. They are not sold, shared or used for advertising, and we don't send email to the address.",
+                    "Sign out and the lists stay in the browser but stop following the account. <strong>Delete account</strong>, in the account menu, removes the account and both lists from the server straight away.")
+    body += sec("pv-numbers", "Usage numbers",
+                ("Page views and a few actions, such as which style was copied, are counted with GoatCounter. It uses no cookies and keeps nothing that identifies a person. Nothing is counted when your browser sends Do Not Track or Global Privacy Control."
+                 if SITE.get("analytics") else f"{esc(SITE['name'])} does not count visits or actions."))
+    body += sec("pv-others", "Other services the pages use",
+                "The pages are served by GitHub Pages and the typeface is loaded from Google Fonts. Both see your IP address when your browser asks them for a file, as any web server does."
+                + (" Opening the account menu loads Google's sign-in library; before that nothing is sent to it." if SITE.get("signin") else ""))
+    body += sec("pv-ask", "Questions",
+                f'Open an issue on <a href="{SITE["repo"]}/issues" rel="noopener">GitHub</a>.')
+    return info_page(rel, comps, "privacy", "Privacy", "About",
+                     "What this site keeps, where it keeps it, and how to remove it.", body,
+                     f"What {SITE['name']} keeps about you and where: browser storage, the optional account, usage numbers.")
+
+
 def collection_page(comps):
     rel = "../"
     desc = f"The styles you saved in {SITE['name']}, with their code. Kept in this browser; share it as a link."
@@ -1917,7 +1951,7 @@ def main(argv):
                                           # Creative styles too, so their hover and press can be drawn for Figma (gallery.js pointerStates)
                                           + "\n" + "\n".join(complete.forced_css(L["css"]) for L in c["styles"] if not L.get("look")) + "\n")
     (OUT / "index.html").write_text(discover_page(comps_all))
-    for key, fn in (("design-tokens", tokens_page), ("accessibility", accessibility_page), ("guidelines", guidelines_page)):
+    for key, fn in (("design-tokens", tokens_page), ("accessibility", accessibility_page), ("guidelines", guidelines_page), ("privacy", privacy_page)):
         (OUT / key).mkdir(exist_ok=True)
         (OUT / key / "index.html").write_text(fn(comps_all))
     (OUT / "components").mkdir(exist_ok=True)

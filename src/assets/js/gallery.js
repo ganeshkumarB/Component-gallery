@@ -58,7 +58,7 @@
   /* the collection: "slug:id" keys in this browser, shown as pressed stars and a count in the sidebar */
   var SAVE_KEY = "ug-saved";
   function savedList() { try { var v = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); return Array.isArray(v) ? v.filter(function (k) { return typeof k === "string"; }) : []; } catch (e) { return []; } }
-  function setSaved(list) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); } catch (e) {} syncSaved(); }
+  function setSaved(list) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); } catch (e) {} syncSaved(); document.dispatchEvent(new CustomEvent("ug:store")); /* account.js follows the list */ }
   function syncSaved() {
     var list = savedList();
     $$("[data-save]").forEach(function (b) {

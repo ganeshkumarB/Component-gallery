@@ -228,7 +228,7 @@
     var b = document.querySelector("[data-tp-open]"); if (b) b.classList.toggle("is-custom", custom());
     readout();
   }
-  /* the same theme for a whole page (docs/templates/): kept beside the settings, so a template opened from here wears it.
+  /* the same theme for a whole page (the Describe it previews): kept beside the settings, so a page opened from here wears it.
      Its own surface paints the body instead of a preview. Nothing is kept for the default theme. */
   function pageCss() {
     if (state.style === DEF.style && state.accent.toLowerCase() === DEF.accent && state.density === DEF.density && state.rounding === DEF.rounding && !FONTS[state.font]) return "";

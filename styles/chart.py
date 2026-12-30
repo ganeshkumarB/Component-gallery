@@ -189,6 +189,17 @@ PATTERNS.append(dict(
 
 STYLES = LOOK_STYLES + PATTERNS
 
+
+# Creative set: styles/_creative.py and styles/_creative_*.py
+import importlib.util as _cu
+from pathlib import Path as _CP
+_cs = _cu.spec_from_file_location("_creative", _CP(__file__).with_name("_creative.py"))
+_creative = _cu.module_from_spec(_cs)
+_cs.loader.exec_module(_creative)
+if _creative.CREATIVE.get("chart"):
+    STYLES = list(STYLES) + _creative.CREATIVE["chart"]
+    COMPONENT["families"] = list(COMPONENT["families"]) + ["Creative"]
+
 # Curation (styles/_retired.py): styles that are dated, repeat another style's idea or belong to another component
 # are taken off the page here. Their definitions stay above, so removing one line from the list brings one back.
 import importlib.util as _ru

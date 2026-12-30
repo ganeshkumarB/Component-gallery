@@ -1,4 +1,4 @@
-/* Kalai Kit · Buttons · 47 styles · https://gallery.ganeshuxcraft.in/button/
+/* Kalai Kit · Buttons · 48 styles · https://gallery.ganeshuxcraft.in/button/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -450,6 +450,22 @@
 @media (forced-colors: active) { .btn-progress-morph { border: 1px solid ButtonText; } .btn-progress-morph__bar { background: GrayText; } .btn-progress-morph__bar::before { background: ButtonText; } }
 @media (prefers-reduced-motion: reduce) { .btn-progress-morph__label, .btn-progress-morph__busy, .btn-progress-morph__bar, .btn-progress-morph__bar::before { translate: none; transition: none; } }
 @media (prefers-reduced-motion: reduce) { .btn-progress-morph[data-state="busy"] .btn-progress-morph__label, .btn-progress-morph[data-state="busy"] .btn-progress-morph__busy, .btn-progress-morph[data-state="busy"] .btn-progress-morph__bar { transition: none; } }
+
+/* Splash · .btn-splash */
+.btn-splash { --_liq: #d8391b; position: relative; isolation: isolate; padding: 0; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 16px; font-weight: 650; line-height: 24px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn-splash__face { position: relative; display: block; padding: 18px 34px; border-radius: 999px; background: radial-gradient(90% 60% at 50% 112%, color-mix(in srgb, var(--_liq) 74%, #fff), transparent), var(--_liq); box-shadow: inset 0 1px 8px 1px color-mix(in srgb, var(--_liq) 42%, #fff), 0 14px 20px -10px rgb(16 24 40 / .5); transform-origin: 50% 100%; transition: scale .6s cubic-bezier(.34, 1.8, .64, 1), border-radius .4s; }
+.btn-splash__face::before { content: ""; position: absolute; left: 20px; top: 6px; width: 34px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent); rotate: -8deg; }
+.btn-splash__face::after { content: ""; position: absolute; right: 26px; top: 8px; width: 7px; height: 5px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .98) 30%, rgb(255 255 255 / .5) 62%, transparent); }
+.btn-splash__drops { position: absolute; z-index: -1; left: 50%; top: 40%; }
+.btn-splash__drop { position: absolute; width: var(--_z); height: var(--_z); margin: calc(var(--_z) / -2); border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fff 8%, transparent 32%), var(--_liq); opacity: 0; translate: var(--_x) calc(var(--_y) + 46px); scale: .3; transition: translate .7s cubic-bezier(.1, .9, .4, 1), scale .7s ease-in, opacity .25s .45s; }
+.btn-splash:hover .btn-splash__face { scale: 1.03 .99; }
+.btn-splash:active:not(:disabled) .btn-splash__face { scale: 1.08 .74; border-radius: calc(40px * var(--rounding, 1)) / calc(30px * var(--rounding, 1)); transition: scale .1s ease-out; }
+.btn-splash:active:not(:disabled) .btn-splash__drop { opacity: 1; translate: 0 0; scale: 1; transition: none; }
+.btn-splash:not(:active) .btn-splash__drop { translate: var(--_x) var(--_y); }
+.btn-splash:focus-visible { outline: 2px solid var(--accent, #2f62e8); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .btn-splash__drops { display: none; } .btn-splash .btn-splash__face, .btn-splash:active:not(:disabled) .btn-splash__face { scale: none; transition: none; } .btn-splash:active:not(:disabled) .btn-splash__face { filter: brightness(.9); } }
+@media (forced-colors: active) { .btn-splash__face { border: 1px solid ButtonText; } .btn-splash__drops { display: none; } }
+.btn-splash:disabled, .btn-splash[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; transform: none; }
 
 /* Ticket · .btn-ticket */
 .btn-ticket { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 44px; margin: 0; padding-block: 0; padding-inline: 22px; border: 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; isolation: isolate; min-height: 48px; padding-inline: 0; gap: 0; border-radius: calc(8px * var(--rounding, 1)); background: none; color: #111318; --_d: 1; }

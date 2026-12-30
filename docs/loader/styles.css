@@ -1,4 +1,4 @@
-/* Kalai Kit · Loaders & progress · 13 styles · https://gallery.ganeshuxcraft.in/loader/
+/* Kalai Kit · Loaders & progress · 14 styles · https://gallery.ganeshuxcraft.in/loader/
    Plain CSS, MIT licensed. Each block is one independent style; copy only what you use.
    Theme variables (--bg, --fg, --muted, --line, --accent…) are optional: every value has a fallback. */
 
@@ -221,3 +221,19 @@
 @keyframes loader-done-burst-draw { from { stroke-dashoffset: 1; } }
 @media (prefers-reduced-motion: reduce) { .loader-done-burst__fill { transition: none; } .loader-done-burst__check, .loader-done-burst__check::after, .loader-done-burst__path { animation: none; } }
 @media (forced-colors: active) { :is(.loader-done-burst, [class*="loader-done-burst__"]):is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.loader-done-burst, [class*="loader-done-burst__"]) :is(input:checked, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-checked="mixed"], [aria-current]:not([aria-current="false"])), :is(.loader-done-burst, [class*="loader-done-burst__"]) input:checked + * { outline: 2px solid Highlight; outline-offset: -2px; } :is(.loader-done-burst, [class*="loader-done-burst__"]):focus-visible, :is(.loader-done-burst, [class*="loader-done-burst__"]) :focus-visible, :is(.loader-done-burst, [class*="loader-done-burst__"]) input:focus-visible + * { outline: 2px solid Highlight; outline-offset: 2px; } }
+
+/* Liquid merge · .loader-liquid-merge */
+.loader-liquid-merge { --_liq: #ef4a2a; display: grid; justify-items: center; gap: 16px; color: var(--fg, #111318); font-size: 14px; font-weight: 500; line-height: 20px; }
+.loader-liquid-merge__well { position: relative; isolation: isolate; display: block; width: 176px; height: 72px; border-radius: 999px; overflow: hidden; background: #fff; }
+.loader-liquid-merge__goo { position: absolute; inset: 0; background: #fff; filter: contrast(18); }
+.loader-liquid-merge__drop { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: #000; filter: blur(6px); }
+.loader-liquid-merge__drop:nth-child(1) { animation: loader-liquid-merge-left 2.4s ease-in-out infinite; }
+.loader-liquid-merge__drop:nth-child(2) { animation: loader-liquid-merge-right 2.4s ease-in-out infinite; }
+.loader-liquid-merge__drop:nth-child(3) { width: 40px; height: 40px; margin: -20px; animation: loader-liquid-merge-mid 2.4s ease-in-out infinite; }
+.loader-liquid-merge__well::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(color-mix(in srgb, var(--_liq) 60%, #fff) 26%, var(--_liq) 42% 60%, color-mix(in srgb, var(--_liq) 66%, #fff) 76%); mix-blend-mode: lighten; }
+.loader-liquid-merge__well::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: inherit; box-shadow: inset 0 3px 7px rgb(16 24 40 / .24), inset 0 0 0 1px rgb(16 24 40 / .1); background: rgb(16 24 40 / .05); }
+@keyframes loader-liquid-merge-left { 0%, 100% { translate: -52px 0; } 50% { translate: 6px 0; } }
+@keyframes loader-liquid-merge-right { 0%, 100% { translate: 52px 0; } 50% { translate: -6px 0; } }
+@keyframes loader-liquid-merge-mid { 0%, 100% { scale: .8; } 50% { scale: 1.15; } }
+@media (prefers-reduced-motion: reduce) { .loader-liquid-merge__drop:nth-child(n) { animation: none; } .loader-liquid-merge__drop:nth-child(1) { translate: -34px 0; } .loader-liquid-merge__drop:nth-child(2) { translate: 34px 0; } }
+@media (forced-colors: active) { .loader-liquid-merge__well { forced-color-adjust: none; outline: 1px solid CanvasText; } }

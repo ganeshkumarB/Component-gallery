@@ -87,7 +87,7 @@
   function channel() {
     if (!chan) return "";
     var mark = document.querySelector(".side__wa .ico");   /* the left column carries the channel's real mark on every page */
-    return '<a class="acct__chan" href="' + esc(chan) + '" target="_blank" rel="noopener"><span class="acct__wa">' + (mark ? mark.outerHTML : "") + "</span><span><strong>Join the WhatsApp channel</strong>" +
+    return '<a class="acct__chan" href="' + esc(chan) + '" target="_blank" rel="noopener"><span class="acct__wa">' + (mark ? mark.outerHTML : "") + "</span><span><strong>Join the WhatsApp community</strong>" +
       '<small>New styles, first</small></span><span class="acct__new">Opens WhatsApp</span></a>';
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }

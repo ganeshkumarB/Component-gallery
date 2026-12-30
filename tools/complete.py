@@ -9,7 +9,6 @@ build.py passes itself in as B for the shared shell (head, sidebar, footer, card
 """
 import json
 import rounding
-import gzip
 import re
 
 FORCE = {"hover": (":hover",), "focus": (":focus-visible", ":focus-within", ":focus"), "active": (":active",)}
@@ -623,31 +622,13 @@ def page(comp, comps, B):
                    free={s["id"]: free_meta(comp, s, B) for s in free})
     payload = json.dumps(dict(styles=data, inspect=inspect), ensure_ascii=False).replace("</", "<\\/")
 
-    # --- header: the title and its files, what it is, then the three counts that matter
-    def kb(n):
-        return (f"{n / 1024:.1f}".rstrip("0").rstrip(".") + " KB") if n >= 1024 else f"{n} B"
-    slug = esc(comp["slug"])
-    gz = "Gzipped. Copy one style and you carry only its part."
-    files = [("styles.css", f'href="styles.css" download="{slug}-styles.css"', kb(len(gzip.compress(B.component_css(comp).encode(), mtime=0))),
-              f'All {len(comp["styles"])} styles in one file')]
-    if js:
-        facts = js["facts"][:1].upper() + js["facts"][1:]
-        files.append((js["file"], f'href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}"',
-                      kb(len(gzip.compress((B.SRC / "assets" / "js" / "patterns" / js["file"]).read_bytes(), mtime=0))), facts))
-    if len(files) == 1:
-        name, attrs, size, _ = files[0]
-        download = f'<a class="act head__dl" {attrs}>{ico("download")}<span><span class="head__dlw">Download </span>{esc(name)}</span><small title="{gz}">{size}</small></a>'
-    else:
-        items = "".join(f'<a class="head__file" {attrs}><span><b>{esc(name)}</b><small>{esc(what)}</small></span><span class="head__kb" title="{gz}">{size}</span></a>'
-                        for name, attrs, size, what in files)
-        download = (f'<details class="head__dl" data-menu><summary class="act">{ico("download")}<span>Download</span>{ico("chev", "ico head__chev")}</summary>'
-                    f'<div class="head__menu">{items}</div></details>')
+    # --- header: the title, what it is, then the three counts that matter (no download button: copy a style, or use the kit)
     def stat(href, n, label):
         return f'<li><a href="#{href}"><b>{n}</b><span>{label}</span></a></li>'
     stats = stat("looks", len(all_styles), "Styles") + stat("states", len(states), "States") + stat("edges", len(edges), "Edge cases")
     meta = []
     if js:
-        link = f'<a {files[1][1]}>{esc(js["file"])}</a>'
+        link = f'<a href="{rel}assets/js/patterns/{js["file"]}" download="{js["file"]}">{esc(js["file"])}</a>'
         meta += [f"<span>Needs {link}</span>"] if js.get("required") else ["<span>CSS only</span>", f"<span>{link} optional</span>"]
     else:
         meta.append("<span>CSS only</span>")
@@ -726,7 +707,7 @@ def page(comp, comps, B):
     return B.head(title, desc, rel, css_links, B.SITE["url"] + comp["slug"] + "/") + B.sidebar(rel, comps, comp["slug"]) + f'''<main id="main" class="page page--complete" data-component="{esc(comp["slug"])}">
   <header class="head head--complete cph">
     <nav class="cph__crumbs" aria-label="Breadcrumb">{crumbs}</nav>
-    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1>{download}</div>
+    <div class="head__top"><h1 class="head__title cp__title">{esc(comp["name"])}</h1></div>
     <p class="head__blurb">{esc(comp["blurb"])}</p>
     <div class="head__base">
       <ul class="head__stats" aria-label="Coverage">{stats}</ul>

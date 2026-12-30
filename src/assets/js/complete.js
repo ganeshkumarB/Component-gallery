@@ -388,9 +388,9 @@ try { for (var ck = localStorage.length - 1; ck >= 0; ck--) { var kk = localStor
     notes.addEventListener("change", function () { setNotes(notes.checked); try { localStorage.setItem("ug-notes", notes.checked ? "1" : "0"); } catch (e) {} });
   }
 
-  /* ---- the Download menu closes on a pick, a press outside, and Esc (focus back on its button) */
+  /* ---- the Inspector's menus close on a pick, a press outside, and Esc (focus back on its button) */
   $$("details[data-menu]").forEach(function (m) {
-    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest(".head__menu a, [data-menu-pick]"))) { var had = m.contains(document.activeElement) && m.contains(e.target); m.open = false; if (had) $("summary", m).focus({ preventScroll: true }); } });
+    document.addEventListener("click", function (e) { if (m.open && (!m.contains(e.target) || e.target.closest("[data-menu-pick]"))) { var had = m.contains(document.activeElement) && m.contains(e.target); m.open = false; if (had) $("summary", m).focus({ preventScroll: true }); } });
     m.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; $("summary", m).focus(); } });
   });
 

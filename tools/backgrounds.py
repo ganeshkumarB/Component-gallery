@@ -172,8 +172,57 @@ def markup(look, inner="  <!-- your content -->"):
     return f'<div class="mesh mesh--{look["id"]}">\n{layers}\n{inner}\n</div>'
 
 
+# Copied only, never on the gallery's page (its previews are sized by the page): without it a pasted box is as tall as its content.
+COPY_LAYOUT = "/* Size and layout: yours to change */\n.mesh { min-height: 320px; display: grid; place-items: center; padding: 24px; }"
+
+
+def pretty(css):
+    """Copied CSS, one declaration per line, two-space indents. Quotes and brackets are kept whole (the grain is a data URL)."""
+    out, buf, depth, i, q, paren = [], "", 0, 0, "", 0
+    def line(t):
+        out.append("  " * depth + t)
+    while i < len(css):
+        c = css[i]
+        if q:
+            buf += c; q = "" if c == q else q
+        elif c in "\"'":
+            buf += c; q = c
+        elif css.startswith("/*", i):
+            j = css.index("*/", i) + 2
+            if buf.strip(): line(" ".join(buf.split())); buf = ""
+            line(css[i:j]); i = j; continue
+        elif c == "(":
+            buf += c; paren += 1
+        elif c == ")":
+            buf += c; paren -= 1
+        elif paren:
+            buf += c
+        elif c == "{":
+            line(" ".join(buf.split()) + " {"); buf = ""; depth += 1
+        elif c == ";":
+            line(" ".join(buf.split()) + ";"); buf = ""
+        elif c == "}":
+            if buf.strip(): line(" ".join(buf.split()) + ";")
+            buf = ""; depth -= 1; line("}")
+            if depth == 0: out.append("")
+        else:
+            buf += c
+        i += 1
+    return "\n".join(out).strip() + "\n"
+
+
 def css_of(look):
-    return BASE_CSS + "\n" + look["css"]
+    """The CSS button: what the look needs, readable, with how to change it on top."""
+    note = (f"/* Kalai Kit · {look['name']} background. Put your content after the empty layers.\n"
+            "   Recolour with --m1 to --m4 on .mesh--" + look["id"] + "; --mesh-speed: 2 is twice as fast; --mesh-grain: 0 has no grain.\n"
+            "   Motion stops under reduced motion; data-paused on the wrapper pauses it. */\n\n")
+    return note + pretty(BASE_CSS) + "\n" + pretty(COPY_LAYOUT) + "\n" + pretty(look["css"])
+
+
+def both_of(look):
+    """HTML & CSS: one paste that works in a blank file, the markup, then its CSS, then its script if it has one."""
+    js = f"\n\n<script>\n{look['js']}\n</script>" if look.get("js") else ""
+    return markup(look) + "\n\n<style>\n" + css_of(look).rstrip() + "\n</style>" + js
 
 
 def css_all():
@@ -183,5 +232,5 @@ def css_all():
 
 def data_json():
     """What the Copy buttons write, keyed by look. `</` is broken so the JSON can sit in a script element."""
-    d = {l["id"]: dict(name=l["name"], html=markup(l), css=css_of(l), js=l.get("js", "")) for l in LOOKS}
+    d = {l["id"]: dict(name=l["name"], html=markup(l), css=css_of(l), both=both_of(l), js=l.get("js", "")) for l in LOOKS}
     return json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

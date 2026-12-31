@@ -163,6 +163,9 @@ LOOKS = [
 @keyframes mesh-scroll {{ from {{ transform: translateY(calc(var(--y) * -1)); }} to {{ transform: translateY(var(--y)); }} }}"""),
 ]
 
+import backgrounds_more  # fifty more, drawn from ten compositions (0.74.0)
+LOOKS += backgrounds_more.more(GLOW, FOLD, _calm, _d)
+
 SETS = [("mesh", "Mesh gradients", "Rich colour with a fine grain, for a hero, a sign-in screen or an empty state. Each has its own palette and its own motion.")]
 
 

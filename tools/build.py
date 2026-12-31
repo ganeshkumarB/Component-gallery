@@ -95,7 +95,7 @@ SITE = dict(
     # They are public by design: what protects the data is account/firestore.rules. Empty: no button, no script, and
     # the privacy page leaves the sign-in section out.
     signin=dict(apiKey="AIzaSyADUMFX3E7pu7maiegius_COez90HVp8jI", authDomain="kalai-kit.firebaseapp.com", projectId="kalai-kit", appId="1:1017575120543:web:cc1b498887d3f3db404caa"),
-    # The WhatsApp channel people can follow: a banner on the front page, a line in the left column and in the footer,
+    # The WhatsApp channel people can follow, called "community" on the site: a banner on the front page, a line in the left column and in the footer,
     # and a row in the sign-in panel. Empty url: none of them is drawn.
     channel=dict(url="https://whatsapp.com/channel/0029Vb9WydJKrWR2W2HZjy1a", name="Rayanuxvibes"),
 )
@@ -469,7 +469,7 @@ def sidebar(rel, comps, current=None, own=()):
            f'<a class="top__kit" href="{rel}figma-plugin.zip" download>{ico("download")}<span>Get the Figma plugin</span></a></div>'
            f'<div class="side__out">'
            f'<a class="top__home side__sheet" href="https://ganeshuxcraft.in/?w=2">{ico("back")}<span>All worlds</span></a>'   # the top bar has it from 1024px
-           + (f'<a class="top__home side__wa" href="{SITE["channel"]["url"]}" rel="noopener">{ico("whatsapp")}<span>WhatsApp channel</span></a>' if SITE["channel"]["url"] else "") +
+           + (f'<a class="top__home side__wa" href="{SITE["channel"]["url"]}" rel="noopener">{ico("whatsapp")}<span>WhatsApp community</span></a>' if SITE["channel"]["url"] else "") +
            f'<a class="top__home" href="{SITE["author_url"]}">{ico("back")}<span>Portfolio</span></a></div>')
     mine = side_own(rel, current, own)
     if current == "collection":   # what you save comes from the components, so they stand under it
@@ -659,15 +659,15 @@ def channel_banner():
         return ""
     return f'''  <section class="wa" aria-labelledby="wa-h">
     <span class="wa__mark">{ico("whatsapp")}</span>
-    <div class="wa__text"><h2 class="wa__h" id="wa-h">New styles, on WhatsApp</h2><p class="wa__p">The {esc(ch["name"])} channel. Free.</p></div>
-    <a class="dv__btn dv__btn--p wa__btn" href="{ch["url"]}" rel="noopener">Follow the channel</a>
+    <div class="wa__text"><h2 class="wa__h" id="wa-h">New styles, on WhatsApp</h2><p class="wa__p">The {esc(ch["name"])} community. Free.</p></div>
+    <a class="dv__btn dv__btn--p wa__btn" href="{ch["url"]}" rel="noopener">Join the community</a>
   </section>
 '''
 
 
 def footer(rel):
     ch = SITE["channel"]["url"]
-    wa = f' · <a href="{ch}" rel="noopener">WhatsApp channel</a>' if ch else ""
+    wa = f' · <a href="{ch}" rel="noopener">WhatsApp community</a>' if ch else ""
     return f'''<footer class="foot">
   <p>Made by <a href="{SITE["author_url"]}" rel="author">{esc(SITE["author"])}</a> · MIT licence · <a href="{SITE["repo"]}" rel="noopener">GitHub</a> · <a href="{SITE["repo"]}/issues/new?template=new-look.yml" rel="noopener">Suggest a look</a>{wa} · <a href="{rel}privacy/">Privacy</a> · Tokens: <a href="{rel}tokens/tokens.css" download>CSS</a>, <a href="{rel}tokens/tokens.json" download>JSON</a>, <a href="{rel}tokens/tailwind.css" download>Tailwind v4</a>, <a href="{rel}tokens/tailwind.preset.js" download>v3</a></p>
   <p><a href="{rel}figma-plugin.zip" download>Figma plugin</a>: unzip, then in Figma desktop choose Plugins › Development › Import plugin from manifest.</p>
@@ -1445,6 +1445,7 @@ def backgrounds_page(comps):
     <div class="bgx__body">
       <div class="bgx__txt"><h3 class="bgx__name">{esc(l["name"])}</h3><p class="bgx__blurb">{esc(l["blurb"])}</p></div>
       <div class="bgx__act">
+        <button class="act" type="button" data-bg-copy="both" aria-label="Copy the HTML and CSS of {esc(l["name"])}{", with its script" if l.get("js") else ""}, ready to paste into one file">{ico("copy")}<span>HTML &amp; CSS</span></button>
         <button class="act" type="button" data-bg-copy="html" aria-label="Copy the HTML of {esc(l["name"])}">{ico("copy")}<span>HTML</span></button>
         <button class="act" type="button" data-bg-copy="css" aria-label="Copy the CSS of {esc(l["name"])}">{ico("copy")}<span>CSS</span></button>
         {js}

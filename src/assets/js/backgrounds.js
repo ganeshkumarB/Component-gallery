@@ -7,7 +7,7 @@
   var data = {}; try { data = JSON.parse(document.getElementById("bg-data").textContent); } catch (e) {}
   var meshes = Array.prototype.slice.call(document.querySelectorAll(".bgx .mesh"));
   var say = function (t) { if (window.UGCopy) window.UGCopy.say(t); };
-  var WHAT = { html: "HTML", css: "CSS", js: "Script" };
+  var WHAT = { both: "HTML and CSS", html: "HTML", css: "CSS", js: "Script" };   /* both: markup, then its CSS in a style element (and its script), ready for one file */
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-bg-copy]"); if (!b || !window.UGCopy) return;

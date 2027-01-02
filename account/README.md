@@ -1,4 +1,4 @@
-# Sign in with Google
+# Sign in with Google, and component requests
 
 Optional sign in for Kalai Kit. Nothing on the site needs an account; signing in keeps the saved styles and favourite
 components the same on every device. Until the settings below are filled in, the site has no sign-in button at all.
@@ -26,6 +26,29 @@ The code is `src/assets/js/account.js`. The data is one Firestore document per p
 
    These values are public by design (every Firebase web app ships them). What protects the data is the rules file.
 8. Build (`python3 tools/build.py`) and publish as usual.
+
+## Component requests
+
+`docs/requests/` (`src/assets/js/requests.js`) keeps what people ask for in the same database. Two steps, once:
+
+1. **Publish the rules again.** Firestore → **Rules** → replace everything with `account/firestore.rules` → **Publish**.
+   Do this before the version with the requests page goes live: until then the list can't load, and Delete account
+   can't clear a person's requests.
+2. **Say who may mark requests.** Authentication → **Users** → copy your own **User UID**. Then Firestore → **Data** →
+   **Start collection** → `admins` → for the document ID paste the UID → **Save**. No fields are needed. Nobody can add themselves
+   from the site. Your id stays in the database and out of this repository.
+
+Then sign in on the requests page. New requests are under **New**. Open one, set its status, **Save**:
+
+| Status | Who sees it |
+|---|---|
+| New, Not planned | its sender and you |
+| Planned, In progress | everyone, under Coming up |
+| Added | everyone, under Added, with a link to the component you choose |
+
+What a person wrote and their picture are never public. The site sends no email about a new request; the New tab is
+where they appear. An account can hold 20 requests. Pictures are made smaller in the browser (under 700 KB each) and
+kept in the database, whose free plan holds 1 GB.
 
 ## Recommended, before many people use it
 

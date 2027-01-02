@@ -146,6 +146,7 @@ ICO = {
     "g-workflows": '<circle cx="5" cy="5" r="2"/><circle cx="15" cy="15" r="2"/><path d="M5 7v4.5A3.5 3.5 0 0 0 8.5 15H13"/>',
     "sound": '<path d="M3.5 8v4h3l4 3.5v-11L6.5 8z"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.6 5.4a6.5 6.5 0 0 1 0 9.2"/>',
     "g-icons": '<circle cx="6.5" cy="6.5" r="3"/><rect x="11" y="3.5" width="6" height="6" rx="1.2"/><path d="M6.5 11.2 9.6 16.8H3.4Z"/><path d="M14 11.5v5.5M11.25 14.25h5.5"/>',
+    "g-request": '<path d="M3.5 6.5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3z"/><path d="M10 7v6M7 10h6"/>',
     "g-describe": '<path d="M3.5 4.5h13v9H9.8L6.5 16.5v-3h-3z"/><path d="M7 8h6M7 10.5h3.5"/>',
     "g-backgrounds": '<rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><circle cx="7.5" cy="8.5" r="2.6"/><path d="M11 16.5a5 5 0 0 1 6.5-4.8"/>',
     "chev": '<path d="m8 5 5 5-5 5"/>',
@@ -369,7 +370,7 @@ PAGE_NAMES = {"icons": "Icons", "home": "All components", "backgrounds": "Backgr
 # Pages that sit under Components in the top bar and show the component list beside them; every other page is full width.
 SECTIONS = [("components", "Components"), ("icons", "Icons"), ("backgrounds", "Backgrounds"), ("collection", "Collection")]
 # Secondary pages: one Explore menu in the top bar, plain rows in the narrow Menu sheet. Only pages that exist are listed.
-EXPLORE = [("describe", "Describe it", "g-describe"), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
+EXPLORE = [("describe", "Describe it", "g-describe"), *([("requests", "Request a component", "g-request")] if SITE.get("signin") else []), ("design-tokens", "Design tokens", "sliders"), ("accessibility", "Accessibility", "eye"), ("guidelines", "Guidelines", "rows"),
            ("changelog", "Changelog", "clock")]
 
 
@@ -431,7 +432,7 @@ def sidebar(rel, comps, current=None, own=()):
     sec = section_of(current, comps)
     hrefs = {"components": f"{rel or './'}", "icons": f"{rel}icons/", "backgrounds": f"{rel}backgrounds/", "collection": f"{rel}collection/",
              "design-tokens": f"{rel}design-tokens/", "accessibility": f"{rel}accessibility/", "guidelines": f"{rel}guidelines/",
-             "changelog": f"{rel}changelog/", "describe": f"{rel}describe/"}
+             "changelog": f"{rel}changelog/", "describe": f"{rel}describe/", "requests": f"{rel}requests/"}
     SEC_ICO = {"components": "grid", "icons": "g-icons", "backgrounds": "g-backgrounds", "collection": "star"}
     def seclink(k, name):
         cur = ' aria-current="page"' if k == sec else ""
@@ -554,6 +555,10 @@ def theme_panel(rel, comps):
 </section>'''
 
 
+# the way out of a search that finds nothing
+REQUEST_ASK = '<a class="gs__ask gs__ask--req" href="{rel}requests/" hidden>Request it</a>' if SITE.get("signin") else ""
+
+
 def search_dialog(rel):
     return f'''<dialog class="gs" aria-label="Search the gallery" data-gs data-gs-index="{rel}assets/search.json?v={VER}" data-gs-root="{rel}">
   <div class="gs__field">{ico("search")}
@@ -562,7 +567,7 @@ def search_dialog(rel):
   </div>
   <ul class="gs__list" id="gs-list" role="listbox" aria-label="Results"></ul>
   <p class="gs__status" role="status" aria-live="polite"></p>
-  <a class="gs__ask" href="{rel}describe/" hidden>Describe it instead</a>
+  <a class="gs__ask" href="{rel}describe/" hidden>Describe it instead</a>{REQUEST_ASK.format(rel=rel)}
 </dialog>'''
 
 
@@ -626,6 +631,8 @@ def search_index(comps):
     add("Page", "Guidelines", None, "guidelines/", "guidelines when to use anatomy keyboard rules do dont")
     add("Page", "Changelog", None, "changelog/", "releases versions what changed new " + " ".join(r["version"] for r in CHANGES))
     add("Page", "Describe it", None, "describe/", "ai describe build generate ask screenshot match picture image find similar")
+    if SITE.get("signin"):
+        add("Page", "Request a component", None, "requests/", "request ask suggest missing new component idea wish feedback form")
     add("Page", "Icons", None, "icons/", f"icons icon font svg png glyphs symbols {len(icons.icons())} thin light regular bold fill duotone phosphor")
     for i in icons.icons():
         add("Icon", i["n"], None, f"icons/#{i['n']}", " ".join(i["t"][:6]))
@@ -1091,7 +1098,7 @@ def component_browser(comps):
   <ul class="ov__grid" aria-label="Components" data-ov-grid data-index="{rel}assets/search.json">
   {tiles}
   </ul>
-  <p class="ov__empty" data-ov-empty hidden>No components match. <button class="link" type="button" data-ov-reset>Clear filters</button></p>
+  <p class="ov__empty" data-ov-empty hidden>No components match. <button class="link" type="button" data-ov-reset>Clear filters</button>{" or <a class='link' href='requests/' data-ov-request>request one</a>" if SITE.get("signin") else ""}</p>
 '''
 
 
@@ -1362,6 +1369,51 @@ def guidelines_page(comps):
                      f'\n<script src="{rel}assets/js/quiz.js?v={VER}" defer></script>')
 
 
+def requests_page(comps):
+    """docs/requests/: ask for a component, and see what was asked for (assets/js/requests.js, account/firestore.rules).
+    Built only with sign in switched on: sending a request needs an account."""
+    rel = "../"
+    names = json.dumps([[c["slug"], c["name"]] for c in sorted(comps, key=lambda c: c["name"])], separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
+    desc = f"Ask for a component {SITE['name']} doesn't have yet, and see which requests are planned and added."
+    return head(f"Request a component · {SITE['name']}", desc, rel, "", SITE["url"] + "requests/") + sidebar(rel, comps, "requests") + f'''<main id="main" class="page">
+  <section class="head">
+    {page_crumbs(rel, "Explore")}
+    <h1 class="head__title">Request a component</h1>
+    <p class="head__blurb">Tell us what's missing. We'll mark it here when it's added.</p>
+  </section>
+  <div class="rq" data-rq data-rel="{rel}">
+    <form class="rq__form" aria-label="Request a component" novalidate data-rq-form>
+      <div class="rq__field"><label class="rq__lab" for="rq-name">What do you need?</label>
+        <input class="rq__inp" id="rq-name" type="text" maxlength="60" autocomplete="off" required placeholder="Date range picker" aria-describedby="rq-name-err rq-near" data-rq-name>
+        <p class="rq__err" id="rq-name-err" hidden></p>
+        <p class="rq__near" id="rq-near" role="status" data-rq-near hidden></p></div>
+      <div class="rq__field"><label class="rq__lab" for="rq-use">What should it do? <span>Optional</span></label>
+        <textarea class="rq__inp rq__inp--area" id="rq-use" rows="4" maxlength="600" data-rq-use></textarea></div>
+      <div class="rq__field"><span class="rq__drop" data-rq-zone><input class="rq__file" id="rq-file" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="rq-file-err" data-rq-file><label class="rq__add" for="rq-file">{ico("g-icons")}<span>Add an image <span>Optional</span></span></label></span>
+        <div class="rq__shot" data-rq-shot hidden><img alt="Your image" data-rq-img><span class="rq__shotname" data-rq-shotname></span><button class="rq__ghost" type="button" data-rq-unshot>Remove</button></div>
+        <p class="rq__err" id="rq-file-err" role="alert" hidden></p></div>
+      <button class="rq__go" type="submit" data-rq-go><span>Sign in and send</span></button>
+      <p class="rq__told" role="status" data-rq-told></p>
+      <p class="rq__fine">Only the name is shown on this page. <a href="{rel}privacy/">Privacy</a></p>
+    </form>
+    <section class="rq__board" aria-label="Requests">
+      <div class="rq__tabs" role="tablist" aria-label="Requests" data-rq-tabs></div>
+      <div class="rq__panel" id="rq-panel" role="tabpanel" data-rq-panel></div>
+    </section>
+    <script type="application/json" data-rq-comps>{names}</script>
+  </div>
+  <noscript><p class="rq__none">This page needs JavaScript. <a href="{SITE["repo"]}/issues" rel="noopener">Ask on GitHub</a> instead.</p></noscript>
+</main>
+{footer(rel)}
+</div></div>
+<script src="{rel}assets/js/gallery.js?v={VER}" defer></script>
+<script src="{rel}assets/js/demos.js?v={VER}" defer></script>
+<script src="{rel}assets/js/requests.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+
+
 def privacy_page(comps):
     """docs/privacy/: what the site keeps and where. The sign-in section is only written when sign in is switched on."""
     rel = "../"
@@ -1373,15 +1425,16 @@ def privacy_page(comps):
     if SITE.get("signin"):
         body += sec("pv-account", "If you sign in",
                     "Signing in is optional. Every style and download works without an account.",
-                    "When you sign in with Google we receive your name, your email address and an account id from Google. With them we keep two lists: the ids of the styles you saved and the ids of the components you marked as favourites. Nothing else is stored against your account.",
-                    "The account and the lists are held in Google Firebase. Only you can read or change your lists. They are not sold, shared or used for advertising, and we don't send email to the address.",
-                    "Sign out and the lists stay in the browser but stop following the account. <strong>Delete account</strong>, in the account menu, removes the account and both lists from the server straight away.")
+                    "When you sign in with Google we receive your name, your email address and an account id from Google. With them we keep two lists: the ids of the styles you saved and the ids of the components you marked as favourites. If you request a component we also keep the request. Nothing else is stored against your account.",
+                    "A request's name and status are shown on the <a href=\"../requests/\">requests page</a> once it is planned, without your name. What you wrote about it and the picture you added can only be opened by you and by the person who runs the site. The picture is made smaller in your browser before it is sent, which also removes details such as where a photo was taken. You can delete a request at any time.",
+                    "The account and the lists are held in Google Firebase. Only you can read or change your lists. Nothing here is sold, shared or used for advertising, and we don't send email to the address.",
+                    "Sign out and the lists stay in the browser but stop following the account. <strong>Delete account</strong>, in the account menu, removes the account, both lists and your requests from the server straight away.")
     body += sec("pv-numbers", "Usage numbers",
                 ("Page views and a few actions, such as which style was copied, are counted with GoatCounter. It uses no cookies and keeps nothing that identifies a person. Nothing is counted when your browser sends Do Not Track or Global Privacy Control."
                  if SITE.get("analytics") else f"{esc(SITE['name'])} does not count visits or actions."))
     body += sec("pv-others", "Other services the pages use",
                 "The pages are served by GitHub Pages and the typeface is loaded from Google Fonts. Both see your IP address when your browser asks them for a file, as any web server does."
-                + (" Opening the account menu loads Google's sign-in library; before that nothing is sent to it." if SITE.get("signin") else ""))
+                + (" Opening the account menu, or starting on the request form, loads Google's sign-in library. The requests page reads its list from Google Firebase. Other pages send nothing to either unless you are signed in." if SITE.get("signin") else ""))
     body += sec("pv-ask", "Questions",
                 f'Open an issue on <a href="{SITE["repo"]}/issues" rel="noopener">GitHub</a>.')
     return info_page(rel, comps, "privacy", "Privacy", "About",
@@ -1955,6 +2008,9 @@ def main(argv):
     for key, fn in (("design-tokens", tokens_page), ("accessibility", accessibility_page), ("guidelines", guidelines_page), ("privacy", privacy_page)):
         (OUT / key).mkdir(exist_ok=True)
         (OUT / key / "index.html").write_text(fn(comps_all))
+    if SITE.get("signin"):
+        (OUT / "requests").mkdir(exist_ok=True)
+        (OUT / "requests" / "index.html").write_text(requests_page(comps_all))
     (OUT / "components").mkdir(exist_ok=True)
     (OUT / "components" / "index.html").write_text(moved_page())
     (OUT / "assets" / "css" / "overview.css").write_text(overview_css(comps_all))

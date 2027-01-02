@@ -23,7 +23,7 @@
      Favourites are whole components, kept in this browser (ug-fav); saved styles stay in the collection (ug-saved). */
   var grid = document.querySelector("[data-ov-grid]"), qIn = document.querySelector("[data-ov-q]"), sortSel = document.querySelector("[data-ov-sort]"),
       viewBtns = $$("[data-ov-view]"), favChip = document.querySelector("[data-ov-favs]"), favN = document.querySelector("[data-ov-favn]"),
-      empty = document.querySelector("[data-ov-empty]"), vibeSel = document.querySelector("[data-ov-vibe]"),
+      empty = document.querySelector("[data-ov-empty]"), ask = document.querySelector("[data-ov-request]"), vibeSel = document.querySelector("[data-ov-vibe]"),
       st = { group: "", q: "", fav: false, sort: "group", view: "grid", vibe: "" };
   /* how many of a component's styles have the chosen vibe (data-vibes="classic:3 soft:2") */
   function vn(t) { var m = (" " + (t.dataset.vibes || "") + " ").match(new RegExp(" " + st.vibe + ":(\\d+) ")); return m ? +m[1] : 0; }
@@ -87,6 +87,7 @@
     $$(".rail [data-rail]").forEach(function (a) { if (a.dataset.rail === group) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     if (shown) shown.textContent = n;
     if (empty) empty.hidden = n > 0;
+    if (!n && ask) ask.href = "requests/" + (st.q ? "?name=" + encodeURIComponent(st.q.slice(0, 60)) : "");
     /* no buttons for the groups: the count says which one is showing, and Show all is the way back */
     if (inGroup) { inGroup.hidden = !group; inGroup.querySelector("[data-ov-group]").textContent = group.charAt(0).toUpperCase() + group.slice(1); }
     if (allBtn) allBtn.hidden = !group;

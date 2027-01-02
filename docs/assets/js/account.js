@@ -68,10 +68,15 @@
       signIn: function () { return A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
       signOut: function () { return A.signOut(auth); },
       read: function (uid) { return F.getDoc(doc(uid)).then(function (s) { return s.exists() ? s.data() : null; }); },
+      fire: function () { return boot().then(function () { return { F: F, db: db }; }); },   /* requests.js keeps its own documents */
       write: function (uid, d) { return F.setDoc(doc(uid), { saved: d.saved, fav: d.fav, at: F.serverTimestamp() }); },
       remove: function (again) {
         var u = auth.currentUser; if (!u) return Promise.resolve();
         return (again ? A.reauthenticateWithPopup(u, new A.GoogleAuthProvider()) : Promise.resolve())
+          .then(function () { return F.getDocs(F.query(F.collection(db, "requests"), F.where("uid", "==", u.uid))); })
+          .then(function (all) {   /* what they asked for goes with the account, pictures included */
+            return Promise.all(all.docs.map(function (r) { var b = F.writeBatch(db); b.delete(r.ref); b.delete(F.doc(db, "requestDetails", r.id)); return b.commit(); }));
+          })
           .then(function () { return F.deleteDoc(doc(u.uid)); }).then(function () { return A.deleteUser(u); });
       }
     };
@@ -133,7 +138,7 @@
         '<p class="acct__fine">We keep your name, email and saved list. <a href="' + rel + 'privacy/">Privacy</a></p>';
     } else if (st.view === "delete") {
       h = '<h2 class="acct__h" id="ug-acct-h">Delete your account?</h2>' +
-        '<p class="acct__p">This removes your saved list and your account from our server. It can\'t be undone. The styles saved in this browser stay here.</p>' + err +
+        '<p class="acct__p">This removes your saved list, your requests and your account from our server. It can\'t be undone. The styles saved in this browser stay here.</p>' + err +
         '<div class="acct__row"><button class="acct__danger" type="button" data-acct-do="delete"' + (st.busy === "delete" ? ' aria-disabled="true"' : "") + ">" + (st.busy === "delete" ? "Deleting…" : "Delete account") + "</button>" +
         '<button class="acct__ghost" type="button" data-acct-do="back">Cancel</button></div>';
     } else {
@@ -178,6 +183,7 @@
   function onUser(u) {
     var first = !st.known, was = st.user;
     st.known = true; st.user = u; st.busy = ""; st.view = "main";
+    document.dispatchEvent(new CustomEvent("ug:account"));
     if (!u) { flag(K.acct, null); flag(K.dirty, null); st.sync = ""; draw(!first && !!was); return; }
     var fresh = flag(K.acct) !== u.uid;
     draw(!first && !was);
@@ -243,6 +249,15 @@
       });
     }
   });
+
+  /* for the requests page (requests.js): who is signed in, and the same service */
+  window.UGAccount = {
+    user: function () { return st.user; }, known: function () { return st.known; }, returning: function () { return !!flag(K.acct); },
+    begin: begin, signIn: function () { return backend.signIn(); }, fire: function () { return backend.fire(); }, google: G,
+    why: function (er) {   /* the words for a sign in that didn't happen; empty when the person closed the window themself */
+      var c = (er && er.code) || ""; return /popup-closed-by-user|cancelled-popup-request|user-cancelled/.test(c) ? "" : MSG[c] || "Sign in didn't work. Try again.";
+    }
+  };
 
   draw(false);
   /* already signed in on this browser: catch up quietly once the page is idle */
